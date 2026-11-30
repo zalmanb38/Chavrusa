@@ -154,11 +154,21 @@ export async function GET(request: Request) {
   // means somebody hears about the same arrivals twice, which is the
   // right way round: the alternative is stamping first and silently
   // dropping a week.
+  //
+  // On notification_preferences, where 0039 put the column — this wrote
+  // to profiles until now, which has no such column, so every run that
+  // sent anything ended in a logged error and nobody's window ever moved
+  // on. Upsert rather than update: a recipient who has never touched a
+  // notification setting has no row, and the digest query left-joins for
+  // exactly that reason.
   if (sentTo.length > 0) {
+    const stampedAt = new Date().toISOString();
     const { error: stampError } = await admin
-      .from("profiles")
-      .update({ last_new_member_email_at: new Date().toISOString() })
-      .in("id", sentTo);
+      .from("notification_preferences")
+      .upsert(
+        sentTo.map((id) => ({ id, last_new_member_email_at: stampedAt })),
+        { onConflict: "id" },
+      );
 
     if (stampError) {
       console.error("new-member-digest: stamp failed", stampError);
