@@ -177,16 +177,18 @@ export default async function HomePage({
                 {topicNameHe(subject)}
               </span>
               <span className="text-[17px]">{topicNameEn(subject)}</span>
-              {/* Omitted rather than shown as zero: a card reading "0
-                  learners" is worse than one that simply doesn't claim a
-                  number yet. */}
-              {(learnersByTopic.get(subject) ?? 0) > 0 && (
-                <span className="text-[12.5px] text-muted">
-                  {t("subjectLearners", {
-                    count: learnersByTopic.get(subject) ?? 0,
-                  })}
-                </span>
-              )}
+              {/* Never shown as zero: a card reading "0 learners" is
+                  worse than one that doesn't claim a number. An invitation
+                  goes there instead, which also keeps every tile the same
+                  height — a subject nobody has picked yet used to sit a
+                  line shorter than its neighbours. */}
+              <span className="text-[12.5px] text-muted">
+                {(learnersByTopic.get(subject) ?? 0) > 0
+                  ? t("subjectLearners", {
+                      count: learnersByTopic.get(subject) ?? 0,
+                    })
+                  : t("subjectBeFirst")}
+              </span>
             </Link>
           ))}
         </div>
