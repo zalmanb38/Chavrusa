@@ -609,7 +609,8 @@
     "session_counteredHeading": "{name} suggested a different time",
     "session_counteredBody": "{name} would prefer a different time for your session on Chavrusa Link. You can confirm the new time, or suggest another.",
     "session_counteredAction": "View the new time",
-    "session_counteredFootnote": "You're receiving this because a Chavrusa you're matched with changed a proposed time."
+    "session_counteredFootnote": "You're receiving this because a Chavrusa you're matched with changed a proposed time.",
+    "unsubscribeLink": "Unsubscribe from these emails"
   },
   "ErrorPages": {
     "notFoundTitle": "Page not found",
@@ -642,8 +643,10 @@
     "changeEmailCancel": "Cancel",
     "changeEmailSent": "Check both {email} and your current address to confirm the change.",
     "emailUpdated": "Your account email has been updated.",
+    "activityEmailsLabel": "Email me about my own requests, chavrusas and messages",
+    "activityEmailsHint": "Turn this off and you'll only see them on the site when you sign in. Text messages aren't affected.",
     "newMemberEmailsLabel": "Email me when people join who learn what I learn",
-    "newMemberEmailsHint": "At most one a week, and only when somebody has actually joined. Nothing else is emailed to you unless it is about your own requests, chavrusas or messages.",
+    "newMemberEmailsHint": "At most one a week, and only when somebody has actually joined.",
     "emailPrefsSaved": "Saved",
     "emailPrefsError": "Couldn't save that. Please try again."
   },
@@ -783,5 +786,16 @@
     "emptyBody": "Nobody on the site learns the subjects on your profile yet. Browsing everyone is the quickest way to find somebody in the meantime.",
     "emptyCta": "Browse everyone",
     "heldBack": "{count, plural, =1 {# more person shares your subjects} other {# more people share your subjects}} — the subject headings link to all of them."
+  },
+  "Unsubscribe": {
+    "title": "These emails are off",
+    "activityBody": "We won't email you about your requests, chavrusas or messages any more. You'll still see them on the site when you sign in.",
+    "communityBody": "We won't send you the weekly email about people who have joined.",
+    "accountNote": "Emails about your account, like a password reset, still come through.",
+    "resubscribeAction": "Turn these emails back on",
+    "resubscribed": "These emails are back on.",
+    "invalidTitle": "That link didn't work",
+    "invalidBody": "You can change your email settings on your profile page.",
+    "profileLink": "Go to your profile"
   }
 }

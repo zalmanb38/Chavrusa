@@ -6,6 +6,11 @@ import { sendEmail } from "@/lib/email";
 import { countSegments, sendSms, smsAvailableFor } from "@/lib/sms";
 import { renderEmailHtml, renderEmailText } from "@/lib/email-template";
 import { SITE_URL } from "@/lib/site";
+import {
+  unsubscribeHeaders,
+  unsubscribePageUrl,
+  unsubscribeToken,
+} from "@/lib/unsubscribe";
 
 /**
  * Everything the site tells a member about. Each one is an email, a
@@ -79,6 +84,8 @@ interface Recipient {
 interface Preference {
   channel: NotificationChannel;
   sms_opted_out_at: string | null;
+  /** False means no email about their own requests at all. */
+  activity_emails: boolean;
 }
 
 /**
@@ -120,7 +127,7 @@ export async function deliver({
         .maybeSingle(),
       admin
         .from("notification_preferences")
-        .select("channel, sms_opted_out_at")
+        .select("channel, sms_opted_out_at, activity_emails")
         .eq("id", recipientId)
         .maybeSingle(),
       admin.auth.admin.getUserById(recipientId),
@@ -155,7 +162,13 @@ export async function deliver({
   const preference = (preferenceRow as Preference | null) ?? {
     channel: "email" as NotificationChannel,
     sms_opted_out_at: null,
+    activity_emails: true,
   };
+
+  // An older row, written before 0043, has no value here; so does a row
+  // somebody wrote through a client that does not know the column yet.
+  // Either way the member has not asked for silence.
+  const activityEmails = preference.activity_emails ?? true;
 
   const wantsEmail =
     preference.channel === "email" || preference.channel === "both";
@@ -185,7 +198,13 @@ export async function deliver({
   // The fallback is the point: somebody who chose texts only, and then
   // lost their verified number or replied STOP, must not quietly stop
   // hearing from the site altogether.
-  const sendTheEmail = wantsEmail || !smsSent;
+  //
+  // Unless they asked for no email. Then the opt-out wins over the
+  // fallback too — an unsubscribe that still sends mail whenever a text
+  // fails is not an unsubscribe.
+  const sendTheEmail = activityEmails && (wantsEmail || !smsSent);
+
+  if (!activityEmails) notes.push("email_skipped_unsubscribed");
 
   let emailSent = false;
 
@@ -200,11 +219,24 @@ export async function deliver({
     } else {
       if (!wantsEmail) notes.push("email_sent_as_fallback");
 
+      // Null only when the server has no key to sign with, in which case
+      // the email goes out with no way to stop it from inside — the
+      // setting on the profile page is still there.
+      const token = unsubscribeToken(recipientId, "activity");
+
       const content = {
         heading: t(`${copy.prefix}Heading`, { name }),
         paragraphs: [t(`${copy.prefix}Body`, { name })],
         action: { label: t(`${copy.prefix}Action`), path },
         footnote: t(`${copy.prefix}Footnote`),
+        ...(token
+          ? {
+              unsubscribe: {
+                label: tShared("unsubscribeLink"),
+                url: unsubscribePageUrl(token, locale),
+              },
+            }
+          : {}),
       };
 
       const result = await sendEmail({
@@ -212,6 +244,7 @@ export async function deliver({
         subject: t(`${copy.prefix}Subject`, { name }),
         text: renderEmailText(content, locale),
         html: renderEmailHtml(content, locale),
+        ...(token ? { headers: unsubscribeHeaders(token) } : {}),
       });
 
       emailSent = result.sent;

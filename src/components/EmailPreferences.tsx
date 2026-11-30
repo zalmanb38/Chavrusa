@@ -6,8 +6,13 @@ import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
 
 /**
- * The one standing email the site sends that is not about something the
- * reader did: "people have joined who learn what you learn".
+ * Which emails the site may send: the ones about the reader's own
+ * requests, chavrusas and messages, and the weekly "people have joined
+ * who learn what you learn".
+ *
+ * Not account email — confirming an address, resetting a password — which
+ * has no switch here and no unsubscribe link in it either: there would be
+ * no way back into the account afterwards.
  *
  * Saves on the flip rather than waiting for the profile form's Save
  * button below it. A notification preference is the one setting people
@@ -17,18 +22,26 @@ import ErrorNote from "@/components/ErrorNote";
  */
 export default function EmailPreferences({
   initialEnabled,
+  initialActivityEnabled,
 }: {
+  /** The weekly new-members email. */
   initialEnabled: boolean;
+  /** Email about their own requests, chavrusas and messages. */
+  initialActivityEnabled: boolean;
 }) {
   const t = useTranslations("Account");
   const [enabled, setEnabled] = useState(initialEnabled);
+  const [activityEnabled, setActivityEnabled] = useState(
+    initialActivityEnabled,
+  );
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
 
-  async function handleChange(next: boolean) {
-    // Moved first so the switch answers the click; put back below if the
-    // write is refused, which is the only case where it lied.
-    setEnabled(next);
+  async function save(
+    column: "new_member_emails" | "activity_emails",
+    next: boolean,
+    revert: (value: boolean) => void,
+  ) {
     setError(null);
     setSaved(false);
 
@@ -37,17 +50,17 @@ export default function EmailPreferences({
     const id = userData.user?.id;
 
     if (!id) {
-      setEnabled(!next);
+      revert(!next);
       setError(t("emailPrefsError"));
       return;
     }
 
     const { error: updateError } = await supabase
       .from("notification_preferences")
-      .upsert({ id, new_member_emails: next }, { onConflict: "id" });
+      .upsert({ id, [column]: next }, { onConflict: "id" });
 
     if (updateError) {
-      setEnabled(!next);
+      revert(!next);
       setError(t("emailPrefsError"));
       return;
     }
@@ -56,20 +69,47 @@ export default function EmailPreferences({
   }
 
   return (
-    <section className="flex flex-col gap-1.5 border-t border-border pt-5">
-      <label className="flex items-center gap-2 text-sm font-medium">
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(e) => handleChange(e.target.checked)}
-          className="accent-primary h-4 w-4 shrink-0"
-          aria-describedby="new-member-emails-hint"
-        />
-        {t("newMemberEmailsLabel")}
-      </label>
-      <p id="new-member-emails-hint" className="text-xs text-muted">
-        {t("newMemberEmailsHint")}
-      </p>
+    <section className="flex flex-col gap-4 border-t border-border pt-5">
+      <div className="flex flex-col gap-1.5">
+        <label className="flex items-center gap-2 text-sm font-medium">
+          <input
+            type="checkbox"
+            checked={activityEnabled}
+            onChange={(e) => {
+              const next = e.target.checked;
+              setActivityEnabled(next);
+              void save("activity_emails", next, setActivityEnabled);
+            }}
+            className="accent-primary h-4 w-4 shrink-0"
+            aria-describedby="activity-emails-hint"
+          />
+          {t("activityEmailsLabel")}
+        </label>
+        <p id="activity-emails-hint" className="text-xs text-muted">
+          {t("activityEmailsHint")}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label className="flex items-center gap-2 text-sm font-medium">
+          <input
+            type="checkbox"
+            checked={enabled}
+            onChange={(e) => {
+              const next = e.target.checked;
+              setEnabled(next);
+              void save("new_member_emails", next, setEnabled);
+            }}
+            className="accent-primary h-4 w-4 shrink-0"
+            aria-describedby="new-member-emails-hint"
+          />
+          {t("newMemberEmailsLabel")}
+        </label>
+        <p id="new-member-emails-hint" className="text-xs text-muted">
+          {t("newMemberEmailsHint")}
+        </p>
+      </div>
+
       {saved && <p className="text-xs text-accent">{t("emailPrefsSaved")}</p>}
       {error && <ErrorNote>{error}</ErrorNote>}
     </section>
