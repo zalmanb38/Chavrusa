@@ -121,83 +121,120 @@ export default async function ProfilePage({
   });
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-6 py-8 sm:px-8">
-      {/* First on the page: the one element that answers "is this
-          working yet?", and the only one that can send somebody
-          straight to the answer that is still missing. */}
-      <ProfileProgressStrip progress={progress} />
-      <div id={ANCHORS.phone} className="scroll-mt-20">
-        <PhoneVerification
-          initialPhone={phone}
-          initialVerified={
-            (profile as { phone_verified: boolean } | null)?.phone_verified ??
-            false
-          }
-        />
+    <div className="mx-auto w-full max-w-[1060px] px-6 py-8 sm:px-8">
+      {/*
+        Two columns from lg.
+
+        The form is the longest page on the site and it was a 640px
+        column with the rest of a desktop empty beside it. The dial and
+        its list of what is still missing belong in that empty space,
+        where they stay in view while the fields they point at are being
+        filled — rather than at the top, where they scroll away as soon
+        as somebody starts answering.
+      */}
+      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[230px_1fr]">
+        <aside className="lg:sticky lg:top-20 lg:self-start">
+          {/* First on the page: the one element that answers "is this
+              working yet?", and the only one that can send somebody
+              straight to the answer that is still missing. */}
+          <ProfileProgressStrip progress={progress} />
+        </aside>
+
+        <div className="flex min-w-0 flex-col gap-6">
+          {/* The person's own answers first. Everything to do with the
+              account — the number, how we reach them, the address they
+              signed in with, the photo — used to sit above the "Edit
+              profile" heading, so the first thing anybody saw on their
+              own profile was a verification box. It is all still here,
+              below, under the form it supports. */}
+          <ProfileForm
+            initialProfile={profileRow}
+            initialContacts={contactRow}
+            initialFullName={(nameRow as { full_name: string } | null)?.full_name ?? ""}
+            accountEmail={user.email ?? ""}
+          />
+
+          <div className="flex flex-col gap-6 border-t-2 border-brass pt-6">
+            {/* The number and what we do with it, side by side on a
+                wide screen: the second box is about the first, and
+                stacking them put a question and its answer a screen
+                apart. */}
+            <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+            <div id={ANCHORS.phone} className="scroll-mt-20">
+              <PhoneVerification
+                initialPhone={phone}
+                initialVerified={
+                  (profile as { phone_verified: boolean } | null)
+                    ?.phone_verified ?? false
+                }
+              />
+            </div>
+
+            {/* Directly under the phone box, because the two text options
+                depend on the number in it — and because a reason to
+                verify is worth putting next to the thing it is a reason
+                for. */}
+            <NotificationChannel
+              initialChannel={preferenceRow?.channel ?? "email"}
+              phone={phone}
+              phoneVerified={
+                (profile as { phone_verified: boolean } | null)
+                  ?.phone_verified ?? false
+              }
+              /* With no number on file yet there is no country to rule
+                 out, so the card asks them to verify rather than telling
+                 them their country is unsupported. */
+              countryAllowed={!phone || smsAvailableFor(phone)}
+              optedOut={Boolean(preferenceRow?.sms_opted_out_at)}
+            />
+            </div>
+
+            {/* The next screen after an OAuth round-trip, so this is
+                where the one-time linking notice lands. */}
+            <Suspense fallback={null}>
+              <AccountLinkedBanner />
+            </Suspense>
+
+            {/* Where the confirmation link lands after an email change. */}
+            <Suspense fallback={null}>
+              <EmailUpdatedBanner />
+            </Suspense>
+
+            {/* The address is the account's identity, so changing it is
+                an auth operation, not a profile edit — it lives in
+                auth.users and moves only after the confirmation link is
+                clicked. Shown because people forget which address they
+                signed up with, and it is only ever your own, never
+                anyone else's, at any match status. */}
+            <section className="flex flex-col gap-1 border-t border-border pt-5">
+              <h2 className="text-[11.5px] tracking-[0.14em] text-muted uppercase">
+                {tAccount("emailLabel")}
+              </h2>
+              <p dir="ltr" className="text-[15px]">
+                {user.email}
+              </p>
+              <p className="text-xs text-muted">{tAccount("emailHint")}</p>
+              <ChangeEmailForm locale={locale} />
+            </section>
+
+            {/* Directly under the address it is sent to, which is the
+                question anybody reading a mail setting asks first. */}
+            <EmailPreferences
+              initialEnabled={preferenceRow?.new_member_emails ?? true}
+              initialActivityEnabled={preferenceRow?.activity_emails ?? true}
+            />
+
+            <div id={ANCHORS.photo} className="scroll-mt-20">
+              <PhotoUpload
+                initialStatus={photoRow?.status ?? null}
+                initialUrl={photoUrl}
+                initialNote={photoRow?.review_note ?? ""}
+                initialPublic={profile?.photo_public ?? false}
+              />
+            </div>
+          </div>
+        </div>
       </div>
-      {/* Directly under the phone box, because the two text options
-          depend on the number in it — and because a reason to verify is
-          worth putting next to the thing it is a reason for. */}
-      <NotificationChannel
-        initialChannel={preferenceRow?.channel ?? "email"}
-        phone={phone}
-        phoneVerified={
-          (profile as { phone_verified: boolean } | null)?.phone_verified ?? false
-        }
-        /* With no number on file yet there is no country to rule out,
-           so the card asks them to verify rather than telling them
-           their country is unsupported. */
-        countryAllowed={!phone || smsAvailableFor(phone)}
-        optedOut={Boolean(preferenceRow?.sms_opted_out_at)}
-      />
-      {/* The next screen after an OAuth round-trip, so this is where the
-          one-time linking notice lands. */}
-      <Suspense fallback={null}>
-        <AccountLinkedBanner />
-      </Suspense>
-
-      {/* Where the confirmation link lands after an email change. */}
-      <Suspense fallback={null}>
-        <EmailUpdatedBanner />
-      </Suspense>
-
-      {/* The address is the account's identity, so changing it is an auth
-          operation, not a profile edit — it lives in auth.users and moves
-          only after the confirmation link is clicked. Shown because people
-          forget which address they signed up with, and it is only ever
-          your own, never anyone else's, at any match status. */}
-      <section className="flex flex-col gap-1 border-t border-border pt-5">
-        <h2 className="text-[11.5px] tracking-[0.14em] text-muted uppercase">
-          {tAccount("emailLabel")}
-        </h2>
-        <p dir="ltr" className="text-[15px]">
-          {user.email}
-        </p>
-        <p className="text-xs text-muted">{tAccount("emailHint")}</p>
-        <ChangeEmailForm locale={locale} />
-      </section>
-
-      {/* Directly under the address it is sent to, which is the question
-          anybody reading a mail setting asks first. */}
-      <EmailPreferences
-        initialEnabled={preferenceRow?.new_member_emails ?? true}
-        initialActivityEnabled={preferenceRow?.activity_emails ?? true}
-      />
-
-      <div id={ANCHORS.photo} className="scroll-mt-20">
-        <PhotoUpload
-          initialStatus={photoRow?.status ?? null}
-          initialUrl={photoUrl}
-          initialNote={photoRow?.review_note ?? ""}
-          initialPublic={profile?.photo_public ?? false}
-        />
-      </div>
-      <ProfileForm
-        initialProfile={profileRow}
-        initialContacts={contactRow}
-        initialFullName={(nameRow as { full_name: string } | null)?.full_name ?? ""}
-        accountEmail={user.email ?? ""}
-      />
     </div>
   );
 }
