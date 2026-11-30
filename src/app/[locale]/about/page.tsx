@@ -30,7 +30,7 @@ export default async function AboutPage({
           direction="Beis medrash — shtenders and seforim, no faces"
           src="/photos/p6-beis-medrash.jpg"
           alt=""
-          height={330}
+          height={280}
         />
       </div>
 
@@ -45,7 +45,7 @@ export default async function AboutPage({
           direction="A set of seforim on a shelf"
           src="/photos/p2-seforim-shelf.jpg"
           alt=""
-          height={240}
+          height={200}
         />
       </div>
     </>
