@@ -51,10 +51,20 @@ const STRIP_DIMENSIONS = FIT_DIMENSIONS.filter(
 export default function FitStrip({
   cells,
   leadTopic,
+  compact = false,
 }: {
   cells: FitCell[];
   /** The subject whose section this row is in; shown first. */
   leadTopic?: string;
+  /**
+   * Three suggestions across instead of one, so the four columns become
+   * four items on a wrapping line. The signal is unchanged — a gold rule
+   * over what the two of you share, a grey one over what you don't, and
+   * the count still readable without reading the values — but a column
+   * the two have nothing in common in now shrinks to its label and a
+   * dash instead of holding a quarter of the width open.
+   */
+  compact?: boolean;
 }) {
   const t = useTranslations("Suggested");
   const tProfile = useTranslations("Profile");
@@ -111,7 +121,13 @@ export default function FitStrip({
 
   return (
     <div className="flex flex-col gap-2">
-      <dl className="grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-4">
+      <dl
+        className={
+          compact
+            ? "flex flex-wrap gap-x-2 gap-y-1.5"
+            : "grid grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-4"
+        }
+      >
         {STRIP_DIMENSIONS.map((dimension) => {
           const cell = byDimension.get(dimension);
           const shared = Boolean(cell?.shared && cell.values.length > 0);
@@ -137,7 +153,9 @@ export default function FitStrip({
           return (
             <div
               key={dimension}
-              className={`flex flex-col gap-0.5 border-t-2 px-2 pt-1.5 pb-2 ${
+              className={`flex flex-col gap-0.5 border-t-2 ${
+                compact ? "px-1.5 pt-1 pb-1.5" : "px-2 pt-1.5 pb-2"
+              } ${
                 shared
                   ? "border-brass bg-neutral-100"
                   : "border-neutral-300 bg-transparent"
@@ -147,7 +165,7 @@ export default function FitStrip({
                 {t(dimensionLabelKey[dimension])}
               </dt>
               <dd
-                className={`text-[13.5px] leading-snug ${
+                className={`${compact ? "text-[12.5px]" : "text-[13.5px]"} leading-snug ${
                   shared ? "font-medium text-foreground" : "text-neutral-400"
                 }`}
               >
