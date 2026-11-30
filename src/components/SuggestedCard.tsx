@@ -12,6 +12,7 @@ import BlockButton from "@/components/BlockButton";
 import FitStrip from "@/components/FitStrip";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import ProfileDialog from "@/components/ProfileDialog";
+import UserText from "@/components/UserText";
 
 /**
  * One suggested chavrusa.
@@ -98,7 +99,7 @@ export default function SuggestedCard({
               onClick={() => setDetailsOpen(true)}
               className="text-start underline-offset-4 hover:text-brass hover:underline"
             >
-              {profile.name}
+              <UserText>{profile.name}</UserText>
             </button>
           </h3>
           <ProfileHandle username={profile.username} className="text-[13.5px]" />

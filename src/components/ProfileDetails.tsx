@@ -16,6 +16,7 @@ import {
 import { topicLabels, topicLabelsHe } from "@/lib/topic-names";
 import { formatLocationShort } from "@/lib/locations";
 import { visibleAgeRange } from "@/lib/browse-filters";
+import UserText from "@/components/UserText";
 
 /**
  * Everything about a person that is safe to show before a match.
@@ -49,7 +50,11 @@ export type ProfileDetailFields = Pick<
 
 export function ProfileLocation({ profile }: { profile: ProfileDetailFields }) {
   const location = formatLocationShort(profile);
-  return location ? <span>{location}</span> : null;
+  return location ? (
+    <span>
+      <UserText>{location}</UserText>
+    </span>
+  ) : null;
 }
 
 /**
@@ -78,7 +83,7 @@ function Tag({
           : "bg-neutral-200 text-neutral-800"
       }`}
     >
-      {children}
+      <UserText>{children}</UserText>
     </span>
   );
 }
@@ -90,7 +95,9 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
       <span className="text-[11px] tracking-[0.14em] text-muted uppercase">
         {label}
       </span>
-      <span className="text-[14.5px] text-muted">{children}</span>
+      <span className="text-[14.5px] text-muted">
+        <UserText>{children}</UserText>
+      </span>
     </div>
   );
 }
@@ -193,7 +200,7 @@ export default function ProfileDetails({
             compact ? "line-clamp-1" : ""
           }`}
         >
-          {profile.blurb}
+          <UserText>{profile.blurb}</UserText>
         </p>
       )}
     </div>

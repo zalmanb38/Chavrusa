@@ -16,6 +16,7 @@ import ProfileDetails, {
 import ProfileHandle from "@/components/ProfileHandle";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
+import UserText from "@/components/UserText";
 
 interface ProfileSummary {
   id: string;
@@ -185,8 +186,14 @@ function PersonRow({
           {name.trim().charAt(0).toUpperCase()}
         </span>
         <div className="flex flex-col gap-0.5">
-          <p className="text-[17px] font-medium">{name}</p>
-          {city && <p className="text-[13.5px] text-muted">{city}</p>}
+          <p className="text-[17px] font-medium">
+            <UserText>{name}</UserText>
+          </p>
+          {city && (
+            <p className="text-[13.5px] text-muted">
+              <UserText>{city}</UserText>
+            </p>
+          )}
         </div>
       </div>
       {children && (
@@ -369,7 +376,7 @@ export default async function RequestsPage({
 
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <p className="text-[21px] leading-tight font-semibold">
-                      {row.requester.name}
+                      <UserText>{row.requester.name}</UserText>
                     </p>
                     <ProfileHandle
                       username={row.requester.username}

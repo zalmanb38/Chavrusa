@@ -17,6 +17,7 @@ import ProfileDetails, {
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
 import BlockButton from "@/components/BlockButton";
 import type { StudySession } from "@/lib/sessions";
+import UserText from "@/components/UserText";
 
 export default async function MatchDetailPage({
   params,
@@ -154,7 +155,9 @@ export default async function MatchDetailPage({
         )}
 
       <div className="flex flex-col gap-2">
-        <h1 className="text-[2rem] font-semibold sm:text-[34px]">{otherName}</h1>
+        <h1 className="text-[2rem] font-semibold sm:text-[34px]">
+          <UserText>{otherName}</UserText>
+        </h1>
         <ProfileHandle
           username={otherProfile?.username}
           className="text-sm"
@@ -165,7 +168,9 @@ export default async function MatchDetailPage({
           </p>
         )}
         {otherProfile?.city && (
-          <p className="text-sm text-muted">{otherProfile.city}</p>
+          <p className="text-sm text-muted">
+            <UserText>{otherProfile.city}</UserText>
+          </p>
         )}
 
         {otherProfile && (
