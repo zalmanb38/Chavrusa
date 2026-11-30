@@ -72,8 +72,8 @@ export default async function UnsubscribePage({
 
   if (!done || !claim || !token) {
     return (
-      <div className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-12">
-        <h1 className="text-[2rem] font-semibold sm:text-[34px]">
+      <div className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-8">
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
           {t("invalidTitle")}
         </h1>
         <p className="text-base">{t("invalidBody")}</p>
@@ -87,8 +87,8 @@ export default async function UnsubscribePage({
   }
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-12">
-      <h1 className="text-[2rem] font-semibold sm:text-[34px]">{t("title")}</h1>
+    <div className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-8">
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("title")}</h1>
 
       <p className="text-base">
         {claim.list === "activity" ? t("activityBody") : t("communityBody")}

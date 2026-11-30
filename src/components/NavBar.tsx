@@ -4,6 +4,7 @@ import LocaleSwitcher from "./LocaleSwitcher";
 import LogoutButton from "./LogoutButton";
 import NavMenu from "./NavMenu";
 import Logo from "./Logo";
+import NavLink from "./NavLink";
 
 // Auth state is resolved once in the locale layout and passed down, so the
 // nav doesn't repeat the same profile query on every page render.
@@ -19,7 +20,7 @@ export default async function NavBar({
   const t = await getTranslations("Nav");
   const common = await getTranslations("Common");
 
-  const linkClass = "text-[15px] hover:text-slate-600 hover:underline";
+  const linkClass = "text-[14.5px] hover:text-slate-600 hover:underline";
 
   /**
    * The links, written once and rendered twice — inline on a wide screen,
@@ -47,11 +48,11 @@ export default async function NavBar({
    * sitting in the bar rather than as loose text under the wordmark.
    */
   const chipClass =
-    "bg-slate-100 px-3 py-1.5 text-[15px] text-slate-700 hover:bg-slate-200";
+    "bg-slate-100 px-3 py-1.5 text-[14.5px] text-slate-700 hover:bg-slate-200";
 
   const renderLinks = (variant: "bar" | "menu" = "bar") =>
     links.map((link) => (
-      <Link
+      <NavLink
         key={link.href}
         href={link.href}
         className={`${variant === "menu" ? chipClass : linkClass} flex items-center gap-2`}
@@ -65,20 +66,20 @@ export default async function NavBar({
             {link.badge}
           </span>
         )}
-      </Link>
+      </NavLink>
     ));
 
   return (
     // A hairline, not a shadow or a tinted bar: the design uses elevation
     // only for the modal layer.
     <header className="sticky top-0 z-20 border-b border-border bg-background">
-      <nav className="relative mx-auto flex max-w-[1240px] items-center gap-8 px-6 py-4 sm:px-14 xl:py-5">
+      <nav className="relative mx-auto flex max-w-[1240px] items-center gap-8 px-6 py-3 sm:px-14 xl:py-3.5">
         {/* Wordmark pushed left, everything else trailing it. */}
         <Link
           href="/"
-          className="me-auto flex shrink-0 items-center gap-3 whitespace-nowrap text-[21px] sm:me-0 xl:me-auto"
+          className="me-auto flex shrink-0 items-center gap-3 whitespace-nowrap text-[19px] sm:me-0 xl:me-auto"
         >
-          <Logo className="size-[30px] xl:size-[34px]" />
+          <Logo className="size-[26px] xl:size-[29px]" />
           {common("appName")}
         </Link>
 
@@ -90,7 +91,7 @@ export default async function NavBar({
           ) : (
             <Link
               href="/signup"
-              className="bg-primary px-5 py-2.5 text-[15px] font-semibold text-primary-foreground hover:bg-slate-600"
+              className="bg-primary px-5 py-2 text-[14.5px] font-semibold text-primary-foreground hover:bg-slate-600"
             >
               {t("signup")}
             </Link>
@@ -133,7 +134,7 @@ export default async function NavBar({
                with everything else. */
             <Link
               href="/signup"
-              className="w-full bg-primary px-5 py-1.5 text-center text-[15px] font-semibold text-primary-foreground hover:bg-slate-600 sm:w-auto"
+              className="w-full bg-primary px-5 py-1.5 text-center text-[14.5px] font-semibold text-primary-foreground hover:bg-slate-600 sm:w-auto"
             >
               {t("signup")}
             </Link>

@@ -97,8 +97,8 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[420px] flex-col gap-6 px-6 py-16 sm:py-24">
-      <h1 className="text-[2rem] font-semibold sm:text-[34px]">{t("signupTitle")}</h1>
+    <div className="mx-auto flex w-full max-w-[420px] flex-col gap-5 px-6 py-10 sm:py-14">
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("signupTitle")}</h1>
 
       <MenOnlyNotice />
 

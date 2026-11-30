@@ -133,7 +133,7 @@ function EmptyState({
   return (
     // items-start, and the words in their own column: on a narrow screen
     // a wrapping line used to push the icon onto a row of its own.
-    <div className="flex max-w-[46em] items-start gap-3.5 border-s-2 border-brass bg-surface px-5 py-4">
+    <div className="flex max-w-[46em] items-start gap-3 py-2.5">
       <RequestSectionIcon
         kind={kind}
         className="mt-0.5 size-5 shrink-0 text-brass"
@@ -325,7 +325,7 @@ export default async function RequestsPage({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-9 px-6 py-12 sm:px-11">
+    <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-6 py-8 sm:px-11">
       <ImageSlot
         direction="Two chavrusas' seforim, side by side"
         src="/photos/p4-two-seforim.jpg"
@@ -333,7 +333,7 @@ export default async function RequestsPage({
         height={180}
       />
 
-      <h1 className="text-[2rem] font-semibold sm:text-[34px]">{t("title")}</h1>
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("title")}</h1>
 
       <section className="flex flex-col gap-4">
         <SectionHead
@@ -353,7 +353,7 @@ export default async function RequestsPage({
             {incomingRows.map((row) => (
               <li
                 key={row.id}
-                className="flex flex-col gap-3 border-t border-border py-5"
+                className="flex flex-col gap-3 border-t border-border py-4"
               >
                 {/* Photo and identity on one line, details underneath:
                     the thumbnail belongs to the name beside it, not to

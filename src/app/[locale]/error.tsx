@@ -35,7 +35,7 @@ export default function Error({
         alt=""
         height={200}
       />
-      <h1 className="text-[2rem] font-semibold sm:text-[34px]">{t("errorTitle")}</h1>
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("errorTitle")}</h1>
       <p className="text-muted">{t("errorBody")}</p>
 
       <div className="flex flex-wrap gap-3">

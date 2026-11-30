@@ -26,8 +26,8 @@ export default async function ContactPage({
   const t = await getTranslations("Contact");
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col gap-6 px-4 py-12">
-      <h1 className="text-[2rem] font-semibold sm:text-[34px]">{t("title")}</h1>
+    <div className="mx-auto flex max-w-lg flex-col gap-6 px-4 py-8">
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("title")}</h1>
 
       <ContactForm />
 

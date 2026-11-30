@@ -97,7 +97,7 @@ export default async function AdminPhotosPage({
 
   return (
     <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-6 py-12 sm:px-10">
-      <h1 className="text-[2rem] font-semibold sm:text-[34px]">{t("photosTitle")}</h1>
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("photosTitle")}</h1>
       <AdminNav />
 
       <p className="text-sm text-muted">{t("photosIntro")}</p>

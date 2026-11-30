@@ -25,7 +25,7 @@ export default async function AboutPage({
 
   return (
     <>
-      <div className="mx-auto w-full max-w-2xl px-4 pt-12">
+      <div className="mx-auto w-full max-w-2xl px-4 pt-8">
         <ImageSlot
           direction="Beis medrash — shtenders and seforim, no faces"
           src="/photos/p6-beis-medrash.jpg"
