@@ -13,6 +13,7 @@ import FitStrip from "@/components/FitStrip";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import ProfileDialog from "@/components/ProfileDialog";
 import UserText from "@/components/UserText";
+import CardMenu from "@/components/CardMenu";
 
 /**
  * One suggested chavrusa.
@@ -46,6 +47,7 @@ export default function SuggestedCard({
   photoUrl?: string | null;
 }) {
   const t = useTranslations("Browse");
+  const tNav = useTranslations("Nav");
   const { profile } = suggestion;
   const [detailsOpen, setDetailsOpen] = useState(false);
   // Shared by the row's Connect button and the dialog's, so connecting
@@ -66,18 +68,23 @@ export default function SuggestedCard({
   );
 
   return (
-    <li className="grid gap-x-6 gap-y-4 border-t border-border py-6 transition-colors hover:bg-surface lg:grid-cols-[2.5rem_1fr_200px]">
-      {/* The gold numeral: "gold — rules, numerals, ornament". It gives
-          each row a visible start, which is what keeps four of them from
-          reading as one block of text. */}
-      <p
-        className="hidden text-[26px] leading-none font-semibold text-brass lg:block"
-        aria-hidden
-      >
-        {rank}
-      </p>
+    // One column, so three of these sit side by side. The right rail
+    // this used to carry cost 200px of every row to two buttons and left
+    // the same person repeated down a single column of a wide screen.
+    <li className="flex flex-col border-t border-border py-4 transition-colors hover:bg-surface">
+      <div className="flex items-start gap-3">
+        {/* The gold numeral: "gold — rules, numerals, ornament". It gives
+            each card a visible start, which is what keeps three of them
+            in a row from reading as one block of text. Beside the photo
+            now rather than in a column of its own, which a card three to
+            a row cannot spare. */}
+        <p
+          className="w-3 pt-0.5 text-[13px] leading-none font-semibold text-brass"
+          aria-hidden
+        >
+          {rank}
+        </p>
 
-      <div className="flex items-start gap-4">
         {photoUrl ? (
           /* Signed Supabase URLs are short-lived and host-specific, so
              they don't fit next/image's remotePatterns model. */
@@ -93,7 +100,7 @@ export default function SuggestedCard({
 
       <div className="flex min-w-0 flex-col gap-3">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-          <h3 className="text-[23px] leading-tight font-semibold">
+          <h3 className="text-[17px] leading-tight font-semibold">
             <button
               type="button"
               onClick={() => setDetailsOpen(true)}
@@ -102,46 +109,49 @@ export default function SuggestedCard({
               <UserText>{profile.name}</UserText>
             </button>
           </h3>
-          <ProfileHandle username={profile.username} className="text-[13.5px]" />
-          <span className="text-[13.5px] text-muted">
+          <ProfileHandle username={profile.username} className="text-[13px]" />
+          <span className="text-[13px] text-muted">
             <ProfileLocation profile={profile} />
           </span>
           {profile.match_count > 0 && (
-            <span className="text-[13.5px] text-muted">
+            <span className="text-[13px] text-muted">
               {t("alreadyLearning")}
             </span>
           )}
         </div>
 
-        <FitStrip cells={suggestion.cells} leadTopic={topic} />
+        <FitStrip cells={suggestion.cells} leadTopic={topic} compact />
 
         {profile.blurb && (
-          <p className="max-w-[46em] border-s-2 border-brass ps-3 text-[14.5px] text-muted italic">
+          <p className="line-clamp-2 border-s-2 border-brass ps-3 text-[13.5px] text-muted italic">
             {profile.blurb}
           </p>
         )}
-        {/* The strip says what the two of you have in common; this says
-            everything else about them, without leaving the page. */}
-        <button
-          type="button"
-          onClick={() => setDetailsOpen(true)}
-          className="w-fit text-[13.5px] text-slate-600 underline underline-offset-2 hover:text-brass"
-        >
-          {t("moreInfo")}
-        </button>
-      </div>
-      </div>
+        {/* The strip says what the two of you have in common; "More
+            info" says everything else about them, without leaving the
+            page. Report and Block sit behind the menu, the same as on
+            Browse. */}
+        <div className="mt-1 flex items-center gap-3">
+          {connect}
 
-      <div className="flex flex-col items-start gap-3 lg:border-s lg:border-border lg:ps-6">
-        {connect}
-        <div className="flex gap-3">
-          <ReportButton currentUserId={currentUserId} reportedId={profile.id} />
-          <BlockButton
-            currentUserId={currentUserId}
-            blockedId={profile.id}
-            blockedName={profile.name}
-          />
+          <button
+            type="button"
+            onClick={() => setDetailsOpen(true)}
+            className="text-[13.5px] text-slate-600 underline underline-offset-2 hover:text-brass"
+          >
+            {t("moreInfo")}
+          </button>
+
+          <CardMenu label={tNav("menu")}>
+            <ReportButton currentUserId={currentUserId} reportedId={profile.id} />
+            <BlockButton
+              currentUserId={currentUserId}
+              blockedId={profile.id}
+              blockedName={profile.name}
+            />
+          </CardMenu>
         </div>
+      </div>
       </div>
 
       {detailsOpen && (
