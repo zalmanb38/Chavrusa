@@ -323,8 +323,11 @@ export default async function RequestsPage({
     unreadByMatch.set(row.id, unreadCount(forThread, userId));
   }
 
+  // A reading column, not the whole desktop. Every list on this page is
+  // one line per person, and a line that runs 1240px wide puts the name
+  // and the thing you do about it at opposite ends of the screen.
   return (
-    <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-6 py-8 sm:px-11">
+    <div className="mx-auto flex w-full max-w-[940px] flex-col gap-6 px-6 py-8 sm:px-8">
       <div className="flex flex-col gap-3">
         <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
           {t("title")}
@@ -386,51 +389,63 @@ export default async function RequestsPage({
             {incomingRows.map((row) => (
               <li
                 key={row.id}
-                className="flex flex-col gap-3 border-t border-border py-4"
+                /*
+                  One row, the same shape as a sent request and a
+                  chavrusa below it. This was a stacked block — a 64px
+                  photograph, then the name, then every tag the profile
+                  carries, then the two buttons — which took most of a
+                  screen each and made four pending requests read as four
+                  pages.
+                */
+                className="flex flex-col gap-3 border-t border-border py-4 sm:flex-row sm:items-start sm:gap-4"
               >
-                {/* Photo and identity on one line, details underneath:
-                    the thumbnail belongs to the name beside it, not to
-                    the whole block, and a tall column of subjects should
-                    not drag the face away from it. */}
-                <div className="flex items-start gap-4">
-                  {photoByRequester.has(row.requester.id) ? (
-                    /* Signed Supabase URLs are short-lived and
-                       host-specific, so they don't fit next/image's
-                       remotePatterns model. */
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={photoByRequester.get(row.requester.id)}
-                      alt=""
-                      className="size-16 shrink-0 rounded-2xl object-cover"
-                    />
-                  ) : (
-                    <PhotoPlaceholder className="size-16 shrink-0" />
-                  )}
+                {photoByRequester.has(row.requester.id) ? (
+                  /* Signed Supabase URLs are short-lived and
+                     host-specific, so they don't fit next/image's
+                     remotePatterns model. */
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={photoByRequester.get(row.requester.id)}
+                    alt=""
+                    className="size-12 shrink-0 rounded-2xl object-cover"
+                  />
+                ) : (
+                  <PhotoPlaceholder className="size-12 shrink-0" />
+                )}
 
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <p className="text-[21px] leading-tight font-semibold">
+                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                    <p className="text-[17px] leading-tight font-semibold">
                       <UserText>{row.requester.name}</UserText>
                     </p>
                     <ProfileHandle
                       username={row.requester.username}
-                      className="text-[13.5px]"
+                      className="text-[13px]"
                     />
-                    <ProfileLocation profile={row.requester} />
+                    <span className="text-[13px] text-muted">
+                      <ProfileLocation profile={row.requester} />
+                    </span>
                   </div>
+
+                  {/* The same short form Browse shows, rather than every
+                      answer on the profile: the decision here is whether
+                      to say yes, and "More info" on their profile is one
+                      click away for the rest. */}
+                  <ProfileDetails profile={row.requester} compact />
                 </div>
 
-                <ProfileDetails profile={row.requester} />
-
-                {row.status === "admin_resolved" ? (
-                  <div className="flex flex-col items-start gap-1">
-                    <span className="text-sm text-muted">
-                      {t("adminResolved")}
-                    </span>
-                    <RemoveResolvedRequestButton requestId={row.id} />
-                  </div>
-                ) : (
-                  <RespondButtons requestId={row.id} />
-                )}
+                <div className="shrink-0 sm:pt-0.5">
+                  {row.status === "admin_resolved" ? (
+                    <div className="flex flex-col items-start gap-1">
+                      <span className="text-sm text-muted">
+                        {t("adminResolved")}
+                      </span>
+                      <RemoveResolvedRequestButton requestId={row.id} />
+                    </div>
+                  ) : (
+                    <RespondButtons requestId={row.id} />
+                  )}
+                </div>
               </li>
             ))}
           </ul>
