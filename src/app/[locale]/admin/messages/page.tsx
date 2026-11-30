@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { requireAdmin } from "@/lib/admin";
 import AdminNav from "@/components/AdminNav";
 import AdminMessageActions from "@/components/AdminMessageActions";
+import { scoreMessage } from "@/lib/spam-signals";
 
 interface ContactMessage {
   id: string;
@@ -94,6 +95,15 @@ export default async function AdminMessagesPage({
         <ul className="flex flex-col gap-3">
           {messages.map((m) => {
             const sent = repliesFor(m.id);
+            // Scored at render time rather than stored, so a correction
+            // to the rules re-judges every message, old ones included.
+            // It flags only: nothing is hidden or answered on its say-so.
+            const { likelySpam } = scoreMessage({
+              message: m.message,
+              email: m.email,
+              topic: m.topic,
+              userId: m.user_id,
+            });
             return (
               <li
                 key={m.id}
@@ -132,6 +142,11 @@ export default async function AdminMessagesPage({
                   {m.spam && (
                     <span className="rounded-sm border border-border px-2 py-0.5 text-muted">
                       {t("spamBadge")}
+                    </span>
+                  )}
+                  {likelySpam && !m.spam && (
+                    <span className="rounded-sm border border-border px-2 py-0.5 text-muted">
+                      {t("likelySpamBadge")}
                     </span>
                   )}
                   {sent.length > 0 && (
