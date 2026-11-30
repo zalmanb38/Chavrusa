@@ -468,6 +468,7 @@
     "markSpam": "Marcar como spam",
     "notSpam": "No es spam",
     "spamBadge": "Spam",
+    "likelySpamBadge": "Posible spam",
     "showSpam": "Mostrar spam ({count})",
     "hideSpam": "Ocultar spam",
     "hiddenByUser": "oculto por el usuario",

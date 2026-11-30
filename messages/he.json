@@ -468,6 +468,7 @@
     "markSpam": "סימון כספאם",
     "notSpam": "לא ספאם",
     "spamBadge": "ספאם",
+    "likelySpamBadge": "חשד לספאם",
     "showSpam": "הצגת ספאם ({count})",
     "hideSpam": "הסתרת ספאם",
     "hiddenByUser": "הוסתר על ידי המשתמש",
