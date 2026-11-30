@@ -32,7 +32,7 @@ export const es: LegalContent = {
       },
       {
         type: "p",
-        text: "**Datos de contacto para la conexión.** Número de WhatsApp, número de teléfono o enlace de Zoom que elijas añadir, compartidos únicamente con un compañero de estudio conectado contigo y solo después de que ambos confirméis una sesión.",
+        text: "**Datos de contacto para la conexión.** Número de WhatsApp, número de teléfono o dirección de correo electrónico que elijas añadir, compartidos únicamente con un chavrusa y solo después de que ambos confirméis una sesión.",
       },
       {
         type: "p",
@@ -67,7 +67,7 @@ export const es: LegalContent = {
         type: "ul",
         items: [
           "Tu nombre, idiomas, temas, nivel, ciudad y disponibilidad son visibles para otros usuarios registrados mientras exploran, en cuanto tu perfil tiene un nombre y estás buscando un chavrusa. Tu número de teléfono no se muestra en tu perfil.",
-          "Tus datos de contacto (WhatsApp, teléfono o Zoom) se comparten **únicamente** con un usuario conectado contigo, y **solo después** de que ambos confirméis una sesión de estudio.",
+          "Tus datos de contacto (WhatsApp, teléfono o dirección de correo electrónico) se comparten **únicamente** con un chavrusa, y **solo después** de que ambos confirméis una sesión de estudio.",
           "Los reportes que envías solo son visibles para los administradores de Chavrusa Link, nunca para la persona reportada.",
         ],
       },
