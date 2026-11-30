@@ -21,7 +21,8 @@
     "ctaBody": "Find a suitable local or remote Chavrusa today.",
     "ctaEmailLabel": "Email address",
     "ctaEmailPlaceholder": "you@example.com",
-    "subjectLearners": "{count, plural, =1 {# learner} other {# learners}}"
+    "subjectLearners": "{count, plural, =1 {# learner} other {# learners}}",
+    "subjectBeFirst": "Be the first"
   },
   "Common": {
     "appName": "Chavrusa Link",
@@ -35,6 +36,9 @@
     "suspendedTitle": "Your account is suspended",
     "suspendedBody": "An administrator has suspended this account. If you think this is a mistake, please get in touch.",
     "suspendedContact": "Contact us"
+  },
+  "Meta": {
+    "description": "Find the right Chavrusa — in person, by phone, or by video."
   },
   "Nav": {
     "home": "Home",

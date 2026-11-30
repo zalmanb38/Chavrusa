@@ -21,7 +21,8 @@
     "ctaBody": "Créez un profil en une dizaine de minutes et voyez qui, près de chez vous, cherche le même seder.",
     "ctaEmailLabel": "Adresse e-mail",
     "ctaEmailPlaceholder": "vous@exemple.com",
-    "subjectLearners": "{count, plural, one {# apprenant} other {# apprenants}}"
+    "subjectLearners": "{count, plural, one {# apprenant} other {# apprenants}}",
+    "subjectBeFirst": "Soyez le premier"
   },
   "Common": {
     "appName": "Chavrusa Link",
@@ -35,6 +36,9 @@
     "suspendedTitle": "Votre compte est suspendu",
     "suspendedBody": "Un administrateur a suspendu ce compte. Si vous pensez qu'il s'agit d'une erreur, veuillez nous contacter.",
     "suspendedContact": "Nous contacter"
+  },
+  "Meta": {
+    "description": "Trouvez le bon Chavrusa — en personne, par téléphone ou en visio."
   },
   "Nav": {
     "home": "Accueil",

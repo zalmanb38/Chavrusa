@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -57,6 +58,22 @@ const filterLabelClass =
 const selectClass =
   "w-full border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none";
 
+
+/**
+ * A title of its own, so a tab, a bookmark and a search result all say
+ * what this page is. The word is the navigation's own label rather than a
+ * new string to translate — and deliberately not the page heading
+ * ("Browse Learners"), which is longer than a tab can show.
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Nav" });
+  return { title: `${t("browse")} · Chavrusa Link` };
+}
 
 export default async function BrowsePage({
   params,

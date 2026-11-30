@@ -21,7 +21,8 @@
     "ctaBody": "הקימו פרופיל בערך בעשר דקות וראו מי בסביבתכם מחפש את אותו הסדר.",
     "ctaEmailLabel": "כתובת אימייל",
     "ctaEmailPlaceholder": "you@example.com",
-    "subjectLearners": "{count, plural, one {לומד אחד} two {# לומדים} other {# לומדים}}"
+    "subjectLearners": "{count, plural, one {לומד אחד} two {# לומדים} other {# לומדים}}",
+    "subjectBeFirst": "היו הראשונים"
   },
   "Common": {
     "appName": "Chavrusa Link",
@@ -35,6 +36,9 @@
     "suspendedTitle": "החשבון שלך מושעה",
     "suspendedBody": "מנהל השעה את החשבון הזה. אם לדעתך מדובר בטעות, אנא צור/צרי קשר.",
     "suspendedContact": "יצירת קשר"
+  },
+  "Meta": {
+    "description": "מצאו את החברותא הנכונה — פנים אל פנים, בטלפון או בווידאו."
   },
   "Nav": {
     "home": "בית",
