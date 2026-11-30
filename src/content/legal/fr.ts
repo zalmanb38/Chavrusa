@@ -32,7 +32,7 @@ export const fr: LegalContent = {
       },
       {
         type: "p",
-        text: "**Coordonnées pour la mise en relation.** Numéro WhatsApp, numéro de téléphone ou lien Zoom que vous choisissez d'ajouter, partagés uniquement avec un partenaire d'étude mis en relation avec vous, après que vous avez tous deux confirmé une séance.",
+        text: "**Coordonnées pour la mise en relation.** Numéro WhatsApp, numéro de téléphone ou adresse e-mail que vous choisissez d'ajouter, partagés uniquement avec un chavrusa, après que vous avez tous deux confirmé une séance.",
       },
       {
         type: "p",
@@ -67,7 +67,7 @@ export const fr: LegalContent = {
         type: "ul",
         items: [
           "Votre nom, vos langues, vos sujets, votre niveau, votre ville et votre disponibilité sont visibles par les autres utilisateurs connectés lorsqu'ils parcourent le site, dès lors que votre profil porte un nom et que vous cherchez un chavrusa. Votre numéro de téléphone n'apparaît pas sur votre profil.",
-          "Vos coordonnées (WhatsApp / téléphone / Zoom) sont partagées **uniquement** avec un utilisateur mis en relation avec vous, et **seulement après** qu'une séance d'étude a été confirmée par vous deux.",
+          "Vos coordonnées (WhatsApp, téléphone ou adresse e-mail) sont partagées **uniquement** avec un chavrusa, et **seulement après** qu'une séance d'étude a été confirmée par vous deux.",
           "Les signalements que vous soumettez ne sont visibles que par les administrateurs de Chavrusa Link, et jamais par la personne signalée.",
         ],
       },

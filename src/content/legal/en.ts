@@ -29,7 +29,7 @@ export const en: LegalContent = {
       },
       {
         type: "p",
-        text: "**Contact information for matching.** WhatsApp number, phone number, or Zoom link that you choose to add, shared only with a matched study partner after both of you confirm a session.",
+        text: "**Contact information for matching.** WhatsApp number, phone number, or email address that you choose to add, shared only with a Chavrusa after both of you confirm a session.",
       },
       {
         type: "p",
@@ -64,7 +64,7 @@ export const en: LegalContent = {
         type: "ul",
         items: [
           "Your name, languages, topics, level, city, and availability are visible to other signed-in users while browsing, once your profile has a name and you are looking for a Chavrusa. Your phone number is not shown on your profile.",
-          "Your contact information (WhatsApp/phone/Zoom) is shared **only** with a matched user, **only after** a study session is mutually confirmed.",
+          "Your contact information (WhatsApp, phone or email address) is shared **only** with a Chavrusa, **only after** a study session is mutually confirmed.",
           "Reports you submit are visible only to Chavrusa Link administrators, not to the person you reported.",
         ],
       },
