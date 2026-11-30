@@ -73,7 +73,7 @@ export default async function ProfilePage({
   // the setting existed.
   const { data: preference } = await supabase
     .from("notification_preferences")
-    .select("channel, sms_opted_out_at, new_member_emails")
+    .select("channel, sms_opted_out_at, new_member_emails, activity_emails")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -81,6 +81,7 @@ export default async function ProfilePage({
     channel: Channel;
     sms_opted_out_at: string | null;
     new_member_emails: boolean;
+    activity_emails: boolean;
   } | null;
 
   const phone = (profile as { phone: string | null } | null)?.phone ?? null;
@@ -145,6 +146,7 @@ export default async function ProfilePage({
           anybody reading a mail setting asks first. */}
       <EmailPreferences
         initialEnabled={preferenceRow?.new_member_emails ?? true}
+        initialActivityEnabled={preferenceRow?.activity_emails ?? true}
       />
 
       <PhotoUpload

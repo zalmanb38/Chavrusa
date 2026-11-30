@@ -7,6 +7,11 @@ import { renderEmailHtml, renderEmailText } from "@/lib/email-template";
 import { topicName } from "@/lib/topic-names";
 import { isTopicKey } from "@/lib/profile-options";
 import { routing } from "@/i18n/routing";
+import {
+  unsubscribeHeaders,
+  unsubscribePageUrl,
+  unsubscribeToken,
+} from "@/lib/unsubscribe";
 
 export const dynamic = "force-dynamic";
 
@@ -102,6 +107,14 @@ export async function GET(request: Request) {
       .map((key) => topicName(key, locale))
       .join(", ");
 
+    // This is the one standing email that is not about something the
+    // reader did, so it is the one that most needs a way out of it: a
+    // link in the footer, and the List-Unsubscribe header that gives a
+    // mail client its own unsubscribe button. Null only if the server
+    // has no key to sign with.
+    const token = unsubscribeToken(row.recipient_id, "community");
+    const tEmail = await getTranslations({ locale, namespace: "Email" });
+
     const content = {
       heading: t("newMembersHeading", { count: row.new_member_count }),
       paragraphs: [
@@ -109,6 +122,14 @@ export async function GET(request: Request) {
       ],
       action: { label: t("newMembersAction"), path: "/browse" },
       footnote: t("newMembersFootnote"),
+      ...(token
+        ? {
+            unsubscribe: {
+              label: tEmail("unsubscribeLink"),
+              url: unsubscribePageUrl(token, locale),
+            },
+          }
+        : {}),
     };
 
     const result = await sendEmail({
@@ -116,6 +137,7 @@ export async function GET(request: Request) {
       subject: t("newMembersSubject", { count: row.new_member_count }),
       text: renderEmailText(content, locale),
       html: renderEmailHtml(content, locale),
+      ...(token ? { headers: unsubscribeHeaders(token) } : {}),
     });
 
     if (result.sent) {

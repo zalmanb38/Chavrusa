@@ -41,6 +41,11 @@ export interface EmailContent {
   action?: { label: string; path: string } | { label: string; url: string };
   /** Quiet line under the action — context, not instruction. */
   footnote?: string;
+  /**
+   * The footer link that stops this kind of email. Absent on account
+   * email, which has nothing to unsubscribe from.
+   */
+  unsubscribe?: { label: string; url: string };
 }
 
 function resolveActionUrl(
@@ -87,6 +92,13 @@ export function renderEmailHtml(content: EmailContent, locale: string): string {
   // degrades to whatever the client has, since webfonts don't load here.
   const dir = locale === "he" ? "rtl" : "ltr";
 
+  // In the footer beside the site name rather than under the footnote:
+  // the footnote explains why this email arrived, and somebody looking
+  // for the way out looks at the bottom.
+  const unsubscribe = content.unsubscribe
+    ? ` &nbsp;·&nbsp; <a href="${escapeHtml(content.unsubscribe.url)}" style="color:${MUTED};">${escapeHtml(content.unsubscribe.label)}</a>`
+    : "";
+
   return `<!doctype html>
 <html lang="${locale}" dir="${dir}">
   <body style="margin:0;padding:0;background:${PAPER};">
@@ -103,7 +115,7 @@ export function renderEmailHtml(content: EmailContent, locale: string): string {
 
       <div style="border-top:1px solid ${HAIRLINE};margin-top:36px;padding-top:16px;">
         <p style="margin:0;font-size:12px;line-height:1.5;color:${MUTED};">
-          <a href="${SITE_URL}/${locale}" style="color:${MUTED};">chavrusalink.com</a>
+          <a href="${SITE_URL}/${locale}" style="color:${MUTED};">chavrusalink.com</a>${unsubscribe}
         </p>
       </div>
     </div>
@@ -124,5 +136,10 @@ export function renderEmailText(content: EmailContent, locale: string): string {
   }
   if (content.footnote) lines.push("", content.footnote);
   lines.push("", `${SITE_URL}/${locale}`);
+  if (content.unsubscribe) {
+    lines.push(
+      `${content.unsubscribe.label}: ${content.unsubscribe.url}`,
+    );
+  }
   return lines.join("\n");
 }

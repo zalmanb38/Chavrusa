@@ -609,7 +609,8 @@
     "session_counteredHeading": "{name} propuso otro horario",
     "session_counteredBody": "{name} prefiere otro horario para tu sesión en Chavrusa Link. Puedes confirmar el nuevo horario o proponer uno distinto.",
     "session_counteredAction": "Ver el nuevo horario",
-    "session_counteredFootnote": "Recibes este correo porque una Chavrusa con la que tienes match cambió un horario propuesto."
+    "session_counteredFootnote": "Recibes este correo porque una Chavrusa con la que tienes match cambió un horario propuesto.",
+    "unsubscribeLink": "Darse de baja de estos correos"
   },
   "ErrorPages": {
     "notFoundTitle": "Página no encontrada",
@@ -642,8 +643,10 @@
     "changeEmailCancel": "Cancelar",
     "changeEmailSent": "Revisa tanto {email} como tu dirección actual para confirmar el cambio.",
     "emailUpdated": "El correo de tu cuenta se ha actualizado.",
+    "activityEmailsLabel": "Enviarme correos sobre mis solicitudes, mis chavrusas y mis mensajes",
+    "activityEmailsHint": "Si lo desactivas, solo los verás en el sitio al iniciar sesión. Los mensajes de texto no se ven afectados.",
     "newMemberEmailsLabel": "Avísame por correo cuando se unan personas que estudian lo que yo estudio",
-    "newMemberEmailsHint": "Como mucho una vez por semana, y solo cuando alguien se haya unido de verdad. Por lo demás, solo te escribimos sobre tus solicitudes, tus chavrusas y tus mensajes.",
+    "newMemberEmailsHint": "Como mucho una vez por semana, y solo cuando alguien se haya unido de verdad.",
     "emailPrefsSaved": "Guardado",
     "emailPrefsError": "No se ha podido guardar. Inténtalo de nuevo."
   },
@@ -783,5 +786,16 @@
     "emptyBody": "Nadie en el sitio estudia aún los temas de tu perfil. Mientras tanto, explorar a todos es la forma más rápida de encontrar a alguien.",
     "emptyCta": "Explorar a todos",
     "heldBack": "{count, plural, =1 {# persona más comparte tus temas} other {# personas más comparten tus temas}}: los títulos de arriba llevan a todas."
+  },
+  "Unsubscribe": {
+    "title": "Estos correos están desactivados",
+    "activityBody": "Ya no te escribiremos sobre tus solicitudes, tus chavrusas ni tus mensajes. Seguirás viéndolos en el sitio al iniciar sesión.",
+    "communityBody": "Ya no te enviaremos el correo semanal sobre las personas que se han unido.",
+    "accountNote": "Los correos sobre tu cuenta, como el restablecimiento de contraseña, se seguirán enviando.",
+    "resubscribeAction": "Volver a activar estos correos",
+    "resubscribed": "Estos correos están activados de nuevo.",
+    "invalidTitle": "Ese enlace no funcionó",
+    "invalidBody": "Puedes cambiar tus preferencias de correo en tu página de perfil.",
+    "profileLink": "Ir a tu perfil"
   }
 }

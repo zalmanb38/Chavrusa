@@ -19,6 +19,7 @@ export async function sendEmail({
   text,
   html,
   replyTo,
+  headers,
 }: {
   to: string;
   subject: string;
@@ -26,6 +27,13 @@ export async function sendEmail({
   text: string;
   html?: string;
   replyTo?: string;
+  /**
+   * Extra headers, for the one thing that cannot be said in the body:
+   * List-Unsubscribe, which is what gives a mail client its own built-in
+   * unsubscribe button. Never set on account email — see
+   * src/lib/unsubscribe.ts for why.
+   */
+  headers?: Record<string, string>;
 }): Promise<SendEmailResult> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { sent: false, reason: "no_api_key" };
@@ -46,6 +54,7 @@ export async function sendEmail({
         subject,
         text,
         ...(html ? { html } : {}),
+        ...(headers && Object.keys(headers).length > 0 ? { headers } : {}),
       }),
     });
 
