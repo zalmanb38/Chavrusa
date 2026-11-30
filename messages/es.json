@@ -186,6 +186,27 @@
     "lookingMatchedNote": "Si ya estás estudiando con alguien, puedes dejar esto activado para encontrar una Chavrusa para otro tema.",
     "topicsMatchedHint": "¿Ya estudias uno de estos con alguien? Desmárcalo y deja los demás — sigues siendo visible para los temas en los que aún buscas Chavrusa."
   },
+  "ProfileProgress": {
+    "label": "Progreso del perfil",
+    "counting": "{done} de {total} pasos completados",
+    "next": "Siguiente: {step}",
+    "completeShort": "Perfil completo",
+    "listed": "Ya apareces al explorar",
+    "suggestedLeft": "· {count, plural, one {queda 1 sugerencia} other {quedan # sugerencias}}",
+    "toggle": "Mostrar los pasos",
+    "requiredHeading": "Obligatorio",
+    "suggestedHeading": "Sugerido",
+    "doneSr": "Completado",
+    "todoSr": "Pendiente",
+    "step_name": "Añade tu nombre visible",
+    "step_subjects": "Elige un tema que quieras estudiar",
+    "step_location": "Añade tu ciudad",
+    "step_contact": "Añade una forma de contactarte",
+    "step_looking": "Activa «Buscando Chavrusa»",
+    "step_phone": "Verifica tu número de teléfono",
+    "step_photo": "Añade una foto",
+    "step_blurb": "Cuenta qué estás buscando"
+  },
   "Topics": {
     "chumash": "Jumash",
     "gemara": "Guemará",

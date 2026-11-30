@@ -186,6 +186,27 @@
     "lookingMatchedNote": "If you're already learning with someone, you can leave this on to find a Chavrusa for a different subject.",
     "topicsMatchedHint": "Already learning one of these with someone? Uncheck it and leave the rest on — you stay findable for the subjects you still want a Chavrusa for."
   },
+  "ProfileProgress": {
+    "label": "Profile progress",
+    "counting": "{done} of {total} steps done",
+    "next": "Next: {step}",
+    "completeShort": "Profile complete",
+    "listed": "You're listed on Browse",
+    "suggestedLeft": "· {count, plural, =1 {1 suggestion left} other {# suggestions left}}",
+    "toggle": "Show the steps",
+    "requiredHeading": "Required",
+    "suggestedHeading": "Suggested",
+    "doneSr": "Done",
+    "todoSr": "Still to do",
+    "step_name": "Add your display name",
+    "step_subjects": "Choose a subject you'd like to learn",
+    "step_location": "Add your city",
+    "step_contact": "Add one way to reach you",
+    "step_looking": "Switch on Looking for a Chavrusa",
+    "step_phone": "Verify your phone number",
+    "step_photo": "Add a photo",
+    "step_blurb": "Say what you're looking for"
+  },
   "Topics": {
     "chumash": "Chumash",
     "gemara": "Gemara",

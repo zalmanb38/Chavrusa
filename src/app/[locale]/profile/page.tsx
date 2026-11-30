@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ProfileForm from "@/components/ProfileForm";
+import ProfileProgressStrip from "@/components/ProfileProgress";
 import PhoneVerification from "@/components/PhoneVerification";
 import NotificationChannel from "@/components/NotificationChannel";
 import PhotoUpload from "@/components/PhotoUpload";
@@ -15,6 +16,7 @@ import { smsAvailableFor } from "@/lib/sms";
 import type { NotificationChannel as Channel } from "@/lib/notifications";
 import type { Profile } from "@/lib/profile-options";
 import type { ProfileContacts } from "@/lib/contacts";
+import { ANCHORS, profileProgress } from "@/lib/profile-progress";
 
 export default async function ProfilePage({
   params,
@@ -92,14 +94,47 @@ export default async function ProfilePage({
     .eq("id", user.id)
     .maybeSingle();
 
+  const contactRow = contacts as ProfileContacts | null;
+  const profileRow = profile as Profile | null;
+
+  // Measured on what is saved, not on what is typed: the meter answers
+  // "is my profile working?", and until Save has run the answer is
+  // still whatever the database holds.
+  const progress = profileProgress({
+    name: profileRow?.name ?? "",
+    topics: profileRow?.topics ?? [],
+    preference: profileRow?.preference ?? "both",
+    country: profileRow?.country ?? "",
+    city: profileRow?.city ?? "",
+    isLooking: profileRow?.is_looking ?? false,
+    phoneVerified:
+      (profile as { phone_verified: boolean } | null)?.phone_verified ?? false,
+    // Any one of them counts, a Zoom link saved before 0040 included.
+    hasContact: Boolean(
+      (contactRow?.whatsapp ?? "").trim() ||
+        (contactRow?.contact_phone ?? "").trim() ||
+        (contactRow?.contact_email ?? "").trim() ||
+        (contactRow?.zoom_link ?? "").trim(),
+    ),
+    photoStatus: photoRow?.status ?? null,
+    blurb: profileRow?.blurb ?? "",
+  });
+
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-6 py-12 sm:px-8">
-      <PhoneVerification
-        initialPhone={phone}
-        initialVerified={
-          (profile as { phone_verified: boolean } | null)?.phone_verified ?? false
-        }
-      />
+      {/* First on the page: the one element that answers "is this
+          working yet?", and the only one that can send somebody
+          straight to the answer that is still missing. */}
+      <ProfileProgressStrip progress={progress} />
+      <div id={ANCHORS.phone} className="scroll-mt-20">
+        <PhoneVerification
+          initialPhone={phone}
+          initialVerified={
+            (profile as { phone_verified: boolean } | null)?.phone_verified ??
+            false
+          }
+        />
+      </div>
       {/* Directly under the phone box, because the two text options
           depend on the number in it — and because a reason to verify is
           worth putting next to the thing it is a reason for. */}
@@ -149,15 +184,17 @@ export default async function ProfilePage({
         initialActivityEnabled={preferenceRow?.activity_emails ?? true}
       />
 
-      <PhotoUpload
-        initialStatus={photoRow?.status ?? null}
-        initialUrl={photoUrl}
-        initialNote={photoRow?.review_note ?? ""}
-        initialPublic={profile?.photo_public ?? false}
-      />
+      <div id={ANCHORS.photo} className="scroll-mt-20">
+        <PhotoUpload
+          initialStatus={photoRow?.status ?? null}
+          initialUrl={photoUrl}
+          initialNote={photoRow?.review_note ?? ""}
+          initialPublic={profile?.photo_public ?? false}
+        />
+      </div>
       <ProfileForm
-        initialProfile={profile as Profile | null}
-        initialContacts={contacts as ProfileContacts | null}
+        initialProfile={profileRow}
+        initialContacts={contactRow}
         initialFullName={(nameRow as { full_name: string } | null)?.full_name ?? ""}
         accountEmail={user.email ?? ""}
       />

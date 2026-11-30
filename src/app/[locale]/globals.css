@@ -107,6 +107,12 @@
   --brass: #c48f2a;
   --brass-deep: #7a5713;
   --brass-tint: #e8cd8a;
+
+  /* One green, and only for "done". The palette has no success colour,
+     and the browser's default green is far too bright for paper ground —
+     this is a muted sage with the same warmth as the rest. */
+  --sage: #4a7a52;
+  --sage-deep: #35603c;
   --ivory: #faf8f3;
 
   /* Warm neutral ramp */
@@ -172,6 +178,11 @@
     --primary-foreground: #0a1a31;
     --accent: var(--brass-tint);
     --accent-foreground: #14191f;
+
+    /* Stepped lighter so the done colour clears contrast on slate, the
+       same way the two accents are. */
+    --sage: #7fb188;
+    --sage-deep: #a6cfac;
     --muted: var(--color-neutral-400);
   }
 }
@@ -216,6 +227,8 @@
   --color-brass: var(--brass);
   --color-brass-deep: var(--brass-deep);
   --color-brass-tint: var(--brass-tint);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
   --color-ivory: var(--ivory);
 
   /* One serif for everything, chrome included — so sans and serif are the

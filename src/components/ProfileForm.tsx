@@ -36,6 +36,7 @@ import { locationRequired } from "@/lib/locations";
 import ErrorNote from "@/components/ErrorNote";
 import UsernameField from "@/components/UsernameField";
 import RequiredMark from "@/components/RequiredMark";
+import { ANCHORS } from "@/lib/profile-progress";
 
 const inputClass =
   "rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none";
@@ -300,7 +301,10 @@ export default function ProfileForm({
         someone whose circumstances change should find it where they left
         it.
       */}
-      <div className="flex flex-col gap-1.5 border-t border-border pt-5">
+      <div
+        id={ANCHORS.looking}
+        className="flex scroll-mt-20 flex-col gap-1.5 border-t border-border pt-5"
+      >
         {/* One line: the box sits with its own wording, so the section
             needs no separate heading above it to repeat. */}
         <label className="flex items-center gap-2 text-sm font-medium">
@@ -324,7 +328,10 @@ export default function ProfileForm({
         )}
       </div>
 
-      <label className="flex flex-col gap-1.5 text-sm">
+      <label
+        id={ANCHORS.name}
+        className="flex scroll-mt-20 flex-col gap-1.5 text-sm"
+      >
         <span>
           {t("displayName")} <RequiredMark />
         </span>
@@ -378,7 +385,10 @@ export default function ProfileForm({
         </div>
       </fieldset>
 
-      <fieldset className="flex flex-col gap-3 border-t border-border pt-5">
+      <fieldset
+        id={ANCHORS.subjects}
+        className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5"
+      >
         <legend className="px-1 text-sm font-medium">
           {t("topicsOfInterest")} <RequiredMark />
         </legend>
@@ -548,7 +558,10 @@ export default function ProfileForm({
         </label>
       </div>
 
-      <label className="flex flex-col gap-1.5 text-sm">
+      <label
+        id={ANCHORS.blurb}
+        className="flex scroll-mt-20 flex-col gap-1.5 text-sm"
+      >
         {t("blurb")}
         <textarea
           value={blurb}
@@ -581,11 +594,13 @@ export default function ProfileForm({
         </div>
       </fieldset>
 
-      <LocationFields
-        value={location}
-        onChange={setLocation}
-        required={locationRequired(preference)}
-      />
+      <div id={ANCHORS.location} className="scroll-mt-20">
+        <LocationFields
+          value={location}
+          onChange={setLocation}
+          required={locationRequired(preference)}
+        />
+      </div>
 
       <label className="flex flex-col gap-1.5 text-sm">
         {t("availability")}
@@ -598,7 +613,10 @@ export default function ProfileForm({
         />
       </label>
 
-      <fieldset className="flex flex-col gap-4 border-t border-border pt-5">
+      <fieldset
+        id={ANCHORS.contact}
+        className="flex scroll-mt-20 flex-col gap-4 border-t border-border pt-5"
+      >
         <legend className="px-1 text-sm font-medium">
           {t("contactSectionTitle")} <RequiredMark />
         </legend>
