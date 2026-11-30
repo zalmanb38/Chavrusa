@@ -69,21 +69,35 @@ export function splitPhone(e164: string | null): {
 }
 
 /**
- * The same shape the SMS route enforces on the verified number, applied
- * to the two contact fields beside it. They were free text: anything at
- * all was accepted and then handed to a confirmed match as their only way
- * of reaching the person.
+ * The two contact fields beside the verified number — a WhatsApp number
+ * and a phone number — are optional, so empty passes.
  *
- * Both fields are optional, so empty passes. A country code is required
- * rather than merely encouraged — these numbers are given to people who
- * may well be in another country, where a number without one cannot be
- * dialled.
+ * These are not the verified number, which has its own E.164 check in the
+ * SMS routes and is left alone. Nothing in the app dials these or builds a
+ * wa.me/tel: link out of them: they are shown as plain text to a confirmed
+ * chavrusa, who reads the number and dials it by hand. So a country code
+ * earns nothing here, and demanding one turned "write the number someone
+ * can call you on" into a puzzle.
  *
- * Separators are stripped before the test but not before storing: "+1 555
- * 123 4567" is easier to read than "+15551234567", and the reader is a
- * person, not a dialler.
+ * The rule is therefore: digits and separators only, and enough digits to
+ * be a whole number rather than half of one.
+ *
+ *   - Starting "+" or "00", the number names its own country: 8–15 digits,
+ *     the same range as before.
+ *   - Otherwise it is a national number: 9–15 digits. Nine rather than
+ *     ten, because a Spanish mobile number is nine digits and the app is
+ *     read in Spanish; ten would have told those members their own number
+ *     was wrong. Nine still catches the mistake worth catching, a number
+ *     typed without its area code.
+ *
+ * Separators are stripped before the test but not before storing: "(555)
+ * 123-4567" is easier to read than "+15551234567", and nothing is added to
+ * a number that arrived without a country code. Reformatting it would only
+ * put the app's guess about where someone lives in front of the person
+ * trying to reach them.
  */
-const E164 = /^\+[1-9]\d{7,14}$/;
+const INTERNATIONAL = /^(?:\+|00)[1-9]\d{7,14}$/;
+const NATIONAL = /^\d{9,15}$/;
 
 export function normalisePhoneInput(raw: string): string {
   return raw.replace(/[\s()./\u2010-\u2015-]/g, "");
@@ -91,5 +105,9 @@ export function normalisePhoneInput(raw: string): string {
 
 export function isValidOptionalPhone(raw: string): boolean {
   const value = normalisePhoneInput(raw.trim());
-  return value === "" || E164.test(value);
+  if (value === "") return true;
+  if (value.startsWith("+") || value.startsWith("00")) {
+    return INTERNATIONAL.test(value);
+  }
+  return NATIONAL.test(value);
 }
