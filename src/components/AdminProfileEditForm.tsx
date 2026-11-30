@@ -1,0 +1,249 @@
+"use client";
+
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useRouter, Link } from "@/i18n/navigation";
+import {
+  TOPIC_KEYS,
+  OTHER_TOPIC,
+  type TopicKey,
+} from "@/lib/profile-options";
+import { topicName } from "@/lib/topic-names";
+import LocationFields, { type LocationValue } from "@/components/LocationFields";
+import ErrorNote from "@/components/ErrorNote";
+
+const inputClass =
+  "rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none";
+
+export interface AdminEditableProfile {
+  id: string;
+  name: string;
+  username: string;
+  fullName: string;
+  topics: TopicKey[];
+  topicOther: string;
+  country: string;
+  region: string;
+  city: string;
+  neighborhood: string;
+  meetingSpot: string;
+  blurb: string;
+}
+
+/**
+ * The admin's version of the profile form, and deliberately a short one.
+ *
+ * It carries the fields an admin would correct for somebody — a name, a
+ * handle, where they are, what they want to learn, how they describe
+ * themselves — and nothing that decides who may reach them or what the
+ * site is allowed to show. Availability, the looking switch, hidden
+ * fields and contact details stay the member's own, because each of
+ * those is a choice rather than a fact that can be wrong.
+ */
+export default function AdminProfileEditForm({
+  profile,
+}: {
+  profile: AdminEditableProfile;
+}) {
+  const t = useTranslations("Admin");
+  const tProfile = useTranslations("Profile");
+  const tCommon = useTranslations("Common");
+  const locale = useLocale();
+  const router = useRouter();
+
+  const [name, setName] = useState(profile.name);
+  const [username, setUsername] = useState(profile.username);
+  const [fullName, setFullName] = useState(profile.fullName);
+  const [topics, setTopics] = useState<TopicKey[]>(profile.topics);
+  const [topicOther, setTopicOther] = useState(profile.topicOther);
+  const [location, setLocation] = useState<LocationValue>({
+    country: profile.country,
+    region: profile.region,
+    city: profile.city,
+    neighborhood: profile.neighborhood,
+    meetingSpot: profile.meetingSpot,
+  });
+  const [blurb, setBlurb] = useState(profile.blurb);
+
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSaved(false);
+    setError(null);
+
+    if (topics.length === 0) {
+      setError(tProfile("topicsRequired"));
+      return;
+    }
+
+    setSaving(true);
+
+    const response = await fetch("/api/admin/profile", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        profileId: profile.id,
+        name,
+        username,
+        fullName,
+        topics,
+        topicOther: topics.includes(OTHER_TOPIC) ? topicOther : "",
+        country: location.country,
+        region: location.region,
+        city: location.city,
+        neighborhood: location.neighborhood,
+        meetingSpot: location.meetingSpot,
+        blurb,
+      }),
+    }).catch(() => null);
+
+    setSaving(false);
+
+    const result = await response?.json().catch(() => null);
+
+    if (!response?.ok) {
+      // The handle has its own two answers; everything else is one
+      // message, because an admin cannot act on the difference between
+      // a failed update and a failed upsert.
+      if (result?.error === "username_taken") {
+        setError(tProfile("usernameTaken"));
+      } else if (result?.error === "username_invalid") {
+        setError(tProfile("usernameInvalid"));
+      } else {
+        setError(t("editSaveFailed"));
+      }
+      return;
+    }
+
+    setSaved(true);
+    router.refresh();
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <p className="rounded-2xl border border-border bg-surface p-4 text-sm text-muted">
+        {t("editIntro")}
+      </p>
+
+      <label className="flex flex-col gap-1.5 text-sm">
+        {tProfile("displayName")}
+        <input
+          type="text"
+          required
+          maxLength={60}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className={inputClass}
+        />
+      </label>
+
+      <label className="flex flex-col gap-1.5 text-sm">
+        {tProfile("fullName")}
+        <input
+          type="text"
+          maxLength={120}
+          value={fullName}
+          onChange={(e) => setFullName(e.target.value)}
+          className={inputClass}
+        />
+      </label>
+
+      <label className="flex flex-col gap-1.5 text-sm">
+        {tProfile("username")}
+        <input
+          type="text"
+          maxLength={20}
+          value={username}
+          dir="ltr"
+          onChange={(e) =>
+            setUsername(e.target.value.trim().toLowerCase())
+          }
+          className={inputClass}
+        />
+        <span className="text-xs text-muted">{tProfile("usernameHint")}</span>
+      </label>
+
+      <fieldset className="flex flex-col gap-3 border-t border-border pt-5">
+        <legend className="px-1 text-sm font-medium">
+          {tProfile("topicsOfInterest")}
+        </legend>
+        <div className="grid grid-cols-1 gap-x-10 gap-y-2 sm:grid-cols-[repeat(2,max-content)]">
+          {TOPIC_KEYS.map((key) => (
+            <label key={key} className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={topics.includes(key)}
+                onChange={() =>
+                  setTopics((prev) =>
+                    prev.includes(key)
+                      ? prev.filter((topic) => topic !== key)
+                      : [...prev, key],
+                  )
+                }
+                className="shrink-0 accent-primary"
+              />
+              {topicName(key, locale)}
+            </label>
+          ))}
+        </div>
+
+        {topics.includes(OTHER_TOPIC) && (
+          <label className="flex flex-col gap-1.5 text-sm">
+            {tProfile("topicOtherLabel")}
+            <input
+              type="text"
+              maxLength={100}
+              value={topicOther}
+              onChange={(e) => setTopicOther(e.target.value)}
+              className={inputClass}
+            />
+          </label>
+        )}
+      </fieldset>
+
+      <div className="flex flex-col gap-3 border-t border-border pt-5">
+        {/* required={false}: the rule that ties a location to meeting in
+            person belongs to the member's own form, where the preference
+            that triggers it can be changed in the same breath. */}
+        <LocationFields
+          value={location}
+          onChange={setLocation}
+          required={false}
+        />
+      </div>
+
+      <label className="flex flex-col gap-1.5 border-t border-border pt-5 text-sm">
+        {tProfile("blurb")}
+        <textarea
+          rows={4}
+          maxLength={2000}
+          value={blurb}
+          onChange={(e) => setBlurb(e.target.value)}
+          className={inputClass}
+        />
+      </label>
+
+      {error && <ErrorNote>{error}</ErrorNote>}
+      {saved && <p className="text-sm text-accent">{t("editSaved")}</p>}
+
+      <div className="flex flex-wrap items-center gap-4">
+        <button
+          type="submit"
+          disabled={saving}
+          className="rounded-sm bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+        >
+          {tCommon("save")}
+        </button>
+        <Link
+          href={`/admin/profiles/${profile.id}`}
+          className="text-sm text-muted underline"
+        >
+          {t("backToProfile")}
+        </Link>
+      </div>
+    </form>
+  );
+}

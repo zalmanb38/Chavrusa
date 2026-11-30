@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { requireAdmin } from "@/lib/admin";
+import { createAdminClient } from "@/lib/supabase/admin";
 import AdminNav from "@/components/AdminNav";
 import AdminUserActions from "@/components/AdminUserActions";
 import {
@@ -40,6 +41,25 @@ interface FullProfile {
   created_at: string;
 }
 
+/**
+ * Every action the log can hold, mapped to how it is said. A row whose
+ * action is not in here is skipped rather than printed raw: the log is
+ * read by a person, not by the code that wrote it.
+ */
+const ACTION_LABEL_KEYS = {
+  profile_edited: "adminLogProfileEdited",
+  account_deleted: "adminLogAccountDeleted",
+  email_confirmed: "adminLogEmailConfirmed",
+  confirmation_resent: "adminLogConfirmationResent",
+} as const;
+
+interface AdminActionRow {
+  id: string;
+  action: string;
+  created_at: string;
+  admin: { name: string } | null;
+}
+
 interface ContactInfo {
   whatsapp: string;
   contact_phone: string;
@@ -60,7 +80,7 @@ export default async function AdminProfileDetailPage({
   const tLanguages = await getTranslations("Languages");
   const tLocation = await getTranslations("Location");
 
-  const { supabase } = await requireAdmin(locale);
+  const { supabase, userId } = await requireAdmin(locale);
 
   const [
     { data: profile },
@@ -69,6 +89,7 @@ export default async function AdminProfileDetailPage({
     { count: blockCount },
     { data: email },
     { data: nameRow },
+    { data: actions },
   ] = await Promise.all([
     supabase
       .from("profiles")
@@ -96,7 +117,24 @@ export default async function AdminProfileDetailPage({
       .select("full_name")
       .eq("id", id)
       .maybeSingle(),
+    // Admins only, by policy. The query is tolerant of the table not
+    // being there yet: an error comes back as data null, and the section
+    // simply does not render.
+    supabase
+      .from("admin_actions")
+      .select(
+        "id, action, created_at, admin:profiles!admin_actions_admin_id_fkey(name)",
+      )
+      .eq("target_id", id)
+      .order("created_at", { ascending: false })
+      .limit(20),
   ]);
+
+  // auth.users is not reachable from an admin's own session, and whether
+  // the sign-up link was ever opened lives there.
+  const { data: account } = await createAdminClient()
+    .auth.admin.getUserById(id);
+  const emailConfirmed = Boolean(account?.user?.email_confirmed_at);
 
   if (!profile) {
     notFound();
@@ -148,6 +186,9 @@ export default async function AdminProfileDetailPage({
 
       <AdminUserActions
         profileId={p.id}
+        email={(email as string | null) ?? ""}
+        emailConfirmed={emailConfirmed}
+        isSelf={p.id === userId}
         isActive={p.is_active}
         isSuspended={p.suspended}
         isVerified={p.phone_verified}
@@ -267,6 +308,38 @@ export default async function AdminProfileDetailPage({
           )}
         </div>
       </section>
+
+      {/* Only once the log table exists, and only with something in it:
+          an empty panel on every profile would be noise on the page that
+          matters most. */}
+      {(actions ?? []).length > 0 && (
+        <section className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5 text-sm">
+          <h2 className="text-base font-medium">{t("adminLogTitle")}</h2>
+          <ul className="flex flex-col gap-2">
+            {(actions as unknown as AdminActionRow[])
+              .filter((entry) => entry.action in ACTION_LABEL_KEYS)
+              .map((entry) => (
+              <li key={entry.id} className="flex flex-wrap gap-x-2 text-sm">
+                <span>
+                  {t(
+                    ACTION_LABEL_KEYS[
+                      entry.action as keyof typeof ACTION_LABEL_KEYS
+                    ],
+                  )}
+                </span>
+                <span className="text-muted">
+                  {t("adminLogBy", {
+                    name: entry.admin?.name || t("unknownUser"),
+                  })}
+                </span>
+                <span className="text-muted">
+                  {new Date(entry.created_at).toLocaleString(locale)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
