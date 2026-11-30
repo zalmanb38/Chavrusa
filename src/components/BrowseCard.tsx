@@ -12,6 +12,7 @@ import BlockButton from "@/components/BlockButton";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import ProfileDialog from "@/components/ProfileDialog";
 import UserText from "@/components/UserText";
+import CardMenu from "@/components/CardMenu";
 
 /**
  * One learner, as shown in Browse.
@@ -51,6 +52,7 @@ export default function BrowseCard({
   showMatchedNote?: boolean;
 }) {
   const t = useTranslations("Browse");
+  const tNav = useTranslations("Nav");
   const [detailsOpen, setDetailsOpen] = useState(false);
   // One source of truth for the two Connect buttons — the row's and the
   // dialog's. Without it, connecting from the dialog would leave the row
@@ -76,11 +78,16 @@ export default function BrowseCard({
     // A hairline row, not a card: "no boxes for layout — sections are
     // separated by whitespace and, where a boundary is needed, a single
     // 1px rule." The hover tint is the row's own, per the design.
-    <li className="grid gap-6 border-t border-border py-4 transition-colors hover:bg-surface lg:grid-cols-[1fr_200px]">
+    //
+    // One column, so two of these fit side by side on a wide screen.
+    // The right rail this used to carry put Connect about 700px from the
+    // name it belonged to and left the other half of every row empty;
+    // the actions now sit under the words they act on.
+    <li className="flex flex-col border-t border-border py-4 transition-colors hover:bg-surface">
       {/* Photo and words side by side, the words free to wrap in their
           own column: a long name and a column of tags should not drag
           the face away from the line it belongs to. */}
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-3.5">
         {photoUrl ? (
           /* Signed Supabase URLs are short-lived and host-specific, so
              they don't fit next/image's remotePatterns model. */
@@ -100,7 +107,7 @@ export default function BrowseCard({
               looking at it, so the fuller view opens from the thing they
               are looking at rather than from a control somewhere else.
               "More info" below says so for anyone who wouldn't guess. */}
-          <h2 className="text-[21px] leading-tight font-semibold">
+          <h2 className="text-[17px] leading-tight font-semibold">
             <button
               type="button"
               onClick={() => setDetailsOpen(true)}
@@ -115,10 +122,10 @@ export default function BrowseCard({
               more than it says. Hidden with the name on the map, where
               identifying someone by their place is the whole point of
               not naming them. */}
-          {showName && <ProfileHandle username={profile.username} className="text-[13.5px]" />}
+          {showName && <ProfileHandle username={profile.username} className="text-[13px]" />}
           {/* Meta voice: smaller, quieter, and clearly not part of the
               name it sits beside. */}
-          <span className="text-[13.5px] text-muted">
+          <span className="text-[13px] text-muted">
             <ProfileLocation profile={profile} />
           </span>
           {/*
@@ -131,7 +138,7 @@ export default function BrowseCard({
             would read as a status the card is about.
           */}
           {showMatchedNote && profile.match_count > 0 && (
-            <span className="text-[13.5px] text-muted">
+            <span className="text-[13px] text-muted">
               {t("alreadyLearning")}
             </span>
           )}
@@ -139,32 +146,31 @@ export default function BrowseCard({
 
         <ProfileDetails profile={profile} compact />
 
-        {/* Everything the row no longer carries — level, age, languages,
-            when they are free — is behind this, so the decision to reach
-            out can be made without leaving the list. */}
-        <button
-          type="button"
-          onClick={() => setDetailsOpen(true)}
-          className="w-fit text-[13.5px] text-slate-600 underline underline-offset-2 hover:text-brass"
-        >
-          {t("moreInfo")}
-        </button>
-      </div>
-      </div>
+        {/* Connect, the way to the fuller view, and everything else out
+            of the way. "More info" carries level, age, languages and
+            when they are free, so the decision to reach out can be made
+            without leaving the list. */}
+        <div className="mt-1 flex items-center gap-3">
+          {connect}
 
-      {/* Right rail, opened by a hairline on the inline-start edge so it
-          mirrors correctly in Hebrew. */}
-      <div className="flex flex-col items-start gap-3 lg:border-s lg:border-border lg:ps-6">
-        {connect}
+          <button
+            type="button"
+            onClick={() => setDetailsOpen(true)}
+            className="text-[13.5px] text-slate-600 underline underline-offset-2 hover:text-brass"
+          >
+            {t("moreInfo")}
+          </button>
 
-        <div className="flex gap-3">
-          <ReportButton currentUserId={currentUserId} reportedId={profile.id} />
-          <BlockButton
-            currentUserId={currentUserId}
-            blockedId={profile.id}
-            blockedName={displayName}
-          />
+          <CardMenu label={tNav("menu")}>
+            <ReportButton currentUserId={currentUserId} reportedId={profile.id} />
+            <BlockButton
+              currentUserId={currentUserId}
+              blockedId={profile.id}
+              blockedName={displayName}
+            />
+          </CardMenu>
         </div>
+      </div>
       </div>
 
       {detailsOpen && (

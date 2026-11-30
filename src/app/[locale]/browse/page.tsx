@@ -39,6 +39,7 @@ import BrowseCard from "@/components/BrowseCard";
 import ImageSlot from "@/components/ImageSlot";
 import BrowseWall from "@/components/BrowseWall";
 import MultiSelectFilter from "@/components/MultiSelectFilter";
+import FilterPopover from "@/components/FilterPopover";
 import BrowseMapView from "@/components/BrowseMapView";
 import SuggestedSections from "@/components/SuggestedSections";
 import { buildSuggestions, type Viewer } from "@/lib/suggestions";
@@ -88,6 +89,12 @@ export default async function BrowsePage({
   const { view: _view, ...filterQuery } = filters;
   void _view;
   const advancedFilterCount = countAdvancedFilters(filters);
+  // What the Place button shows on its face: the three inputs behind it
+  // count as one filter each, the same way a chip does.
+  const placeFilterCount =
+    toValues(filters.country).length +
+    (filters.region ? 1 : 0) +
+    (filters.city ? 1 : 0);
   const selectedAges = toValues(filters.age);
   const selectedTopics = toValues(filters.topic);
   const selectedLanguages = toValues(filters.language);
@@ -345,9 +352,9 @@ export default async function BrowsePage({
   return (
     <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-11">
       {/* ── Header block ───────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-end justify-between gap-4 pt-9 pb-5">
+      <div className="flex flex-wrap items-end justify-between gap-4 pt-6 pb-4">
         <div className="flex flex-col gap-1">
-          <h1 className="text-[2rem] font-semibold sm:text-[40px]">
+          <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
             {t("title")}
           </h1>
           <p className="max-w-[44em] text-[13.5px] text-muted">
@@ -422,20 +429,34 @@ export default async function BrowsePage({
             steps. The subject headings link into Browse for anyone who
             wants the controls back. */}
         {!suggestedView && (
-<form className="flex flex-col gap-5 border-t border-border py-6">
-          <label className="flex flex-col gap-1.5">
-            <span className={filterLabelClass}>{t("filterKeyword")}</span>
+<form className="flex flex-col gap-3 border-t border-border py-4">
+          {/*
+            One row, not a panel.
+
+            The filters used to be a stacked form: a labelled search box,
+            then four labelled controls on a grid, then a checkbox, then a
+            disclosure, then a button — 560px of chrome on a desktop and
+            800px on a phone, which put every person on the page below the
+            fold. Nobody comes to Browse to look at the filters.
+
+            Each control now carries its own label on its face and is
+            sized to its text, so the whole set fits on one line beside
+            the search box and the people start where the page does. The
+            chips under the results stay the record of what is actually
+            applied.
+          */}
+          <div className="flex flex-wrap items-center gap-2">
             <input
               type="search"
               name="q"
               defaultValue={filters.q ?? ""}
               placeholder={t("filterKeywordPlaceholder")}
-              className={selectClass}
+              aria-label={t("filterKeyword")}
+              className="min-w-[12rem] flex-1 border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none"
             />
-          </label>
 
-          <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
             <MultiSelectFilter
+              inline
               name="topic"
               label={t("filterTopic")}
               options={TOPIC_KEYS.map((key) => ({
@@ -447,6 +468,7 @@ export default async function BrowsePage({
             />
 
             <MultiSelectFilter
+              inline
               name="language"
               label={t("filterLanguage")}
               options={LANGUAGE_CODES.map((code) => ({
@@ -462,6 +484,7 @@ export default async function BrowsePage({
                 filter value it selected everyone — which is what leaving
                 this empty means. */}
             <MultiSelectFilter
+              inline
               name="preference"
               label={t("filterPreference")}
               options={PREFERENCES.filter((p) => p !== "both").map((p) => ({
@@ -472,11 +495,26 @@ export default async function BrowsePage({
               emptyLabel={t("all")}
             />
 
-            <LocationFilter
-              initialCountries={selectedCountries}
-              initialRegion={filters.region ?? ""}
-              initialCity={filters.city ?? ""}
-            />
+            {/* Three inputs that narrow each other, so they travel
+                together behind one button rather than taking three
+                places in the row. */}
+            <FilterPopover
+              label={tSuggested("dimPlace")}
+              count={placeFilterCount}
+            >
+              <LocationFilter
+                initialCountries={selectedCountries}
+                initialRegion={filters.region ?? ""}
+                initialCity={filters.city ?? ""}
+              />
+            </FilterPopover>
+
+            <button
+              type="submit"
+              className="bg-primary px-4 py-2 text-[13.5px] font-semibold text-primary-foreground hover:bg-slate-600"
+            >
+              {t("applyFilters")}
+            </button>
           </div>
 
           {/*
@@ -490,7 +528,7 @@ export default async function BrowsePage({
             which is also what makes the "clear all" link and the chips
             above the results work on it without a special case.
           */}
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex w-fit items-center gap-2 text-[13.5px]">
             <input
               type="checkbox"
               name="notMatched"
@@ -510,8 +548,8 @@ export default async function BrowsePage({
             so an applied filter is never hidden behind a closed section —
             that would leave people wondering why their results look odd.
           */}
-          <details className="group border-t border-border pt-4" open={advancedFilterCount > 0}>
-            <summary className="cursor-pointer text-sm font-medium select-none">
+          <details className="group" open={advancedFilterCount > 0}>
+            <summary className="w-fit cursor-pointer text-[13.5px] text-slate-600 underline underline-offset-4 select-none hover:text-brass">
               <span className="group-open:hidden">
                 {t("moreFilters")}
                 {advancedFilterCount > 0 && ` (${advancedFilterCount})`}
@@ -614,12 +652,6 @@ export default async function BrowsePage({
 
           {mapView && <input type="hidden" name="view" value="map" />}
 
-          <button
-            type="submit"
-            className="w-fit rounded-sm bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground"
-          >
-            {t("applyFilters")}
-          </button>
         </form>
         )}
 
@@ -630,7 +662,7 @@ export default async function BrowsePage({
               // one on what fixes it, one action — the page's rule for
               // every empty state.
               <div className="flex max-w-[34em] flex-col items-start gap-4 py-6">
-                <h2 className="text-[24px] font-semibold">
+                <h2 className="text-[19px] font-semibold">
                   {tSuggested("noSubjectsTitle")}
                 </h2>
                 <p className="text-[15px] text-muted">
@@ -645,7 +677,7 @@ export default async function BrowsePage({
               </div>
             ) : suggestions.groups.length === 0 ? (
               <div className="flex max-w-[34em] flex-col items-start gap-4 py-6">
-                <h2 className="text-[24px] font-semibold">
+                <h2 className="text-[19px] font-semibold">
                   {tSuggested("emptyTitle")}
                 </h2>
                 <p className="text-[15px] text-muted">
@@ -718,7 +750,7 @@ export default async function BrowsePage({
                 alt=""
                 height={200}
               />
-              <h2 className="text-[24px] font-semibold">
+              <h2 className="text-[19px] font-semibold">
                 {filterChips.length > 0
                   ? t("emptyFilteredTitle")
                   : t("emptyTitle")}
@@ -747,7 +779,10 @@ export default async function BrowsePage({
           ) : (
             <>
               {freeToStart.length > 0 && (
-                <ul className="flex flex-col">
+                /* Two columns from xl. A row that fills the width of a
+                   desktop holds one person's name and then 700px of
+                   paper; two of them hold two people. */
+                <ul className="grid gap-x-10 xl:grid-cols-2">
                   {freeToStart.map((profile) => (
                     <BrowseCard
                       key={profile.id}
@@ -775,7 +810,7 @@ export default async function BrowsePage({
                   <p className="text-[13px] text-muted">
                     {t("matchedSectionBody")}
                   </p>
-                  <ul className="mt-2 flex flex-col">
+                  <ul className="mt-2 grid gap-x-10 xl:grid-cols-2">
                     {alreadyLearning.map((profile) => (
                       <BrowseCard
                         key={profile.id}
