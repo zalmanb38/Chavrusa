@@ -36,7 +36,7 @@ export default function SuggestedSections({
   const locale = useLocale();
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-8">
       {groups.map((group) => {
         // Both names here, unlike the rows below: a heading is read once
         // on the way past, where the pair is an ornament rather than
@@ -47,8 +47,8 @@ export default function SuggestedSections({
             {/* Subject heading on a gold rule — the design's one ornament,
                 used here because a section break has to be readable at a
                 glance while scrolling past four of them. */}
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t-2 border-brass bg-surface px-3 pt-2.5 pb-2.5">
-              <h2 className="text-[27px] leading-tight font-semibold">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t-2 border-brass bg-surface px-3 py-2">
+              <h2 className="text-[19px] leading-tight font-semibold">
                 {subject}
               </h2>
               <div className="flex items-baseline gap-4">
@@ -64,7 +64,10 @@ export default function SuggestedSections({
               </div>
             </div>
 
-            <ul className="flex flex-col">
+            {/* Three across on a wide screen, two on a tablet. A single
+                column put the same four people down 700px of paper with
+                the rest of the row empty. */}
+            <ul className="grid gap-x-8 lg:grid-cols-2 xl:grid-cols-3">
               {group.suggestions.map((suggestion, index) => (
                 <SuggestedCard
                   key={suggestion.profile.id}
