@@ -22,6 +22,7 @@ export default function MultiSelectFilter({
   initialSelected,
   emptyLabel,
   onSelectionChange,
+  inline = false,
 }: {
   name: string;
   label: string;
@@ -35,6 +36,14 @@ export default function MultiSelectFilter({
    * the RSC boundary.
    */
   onSelectionChange?: (values: string[]) => void;
+  /**
+   * The filter-bar form. One button carrying its own label and the
+   * number of values chosen, sized to its text rather than to a grid
+   * column — so four filters and a search box fit on one line instead of
+   * on four. The stacked form, with the label above the control, is
+   * still what the profile and the advanced panel use.
+   */
+  inline?: boolean;
 }) {
   // The "3 selected" summary is translated here rather than passed in as
   // a formatter. Only serializable values cross the server/client
@@ -74,6 +83,58 @@ export default function MultiSelectFilter({
             .map((o) => o.label)
             .join(", ")
         : t("nSelected", { count: selected.length });
+
+  if (inline) {
+    return (
+      <div ref={containerRef} className="relative text-sm">
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((v) => !v)}
+          className={`flex items-center gap-2 border px-3 py-2 text-start text-[13.5px] whitespace-nowrap focus:outline-none ${
+            selected.length > 0
+              ? "border-primary bg-slate-100 text-slate-600"
+              : "border-border hover:bg-surface"
+          }`}
+        >
+          {label}
+          {selected.length > 0 && (
+            <span className="font-semibold">{selected.length}</span>
+          )}
+          <span aria-hidden className="text-neutral-400">
+            {open ? "\u25b4" : "\u25be"}
+          </span>
+        </button>
+
+        <div
+          id={panelId}
+          hidden={!open}
+          className="absolute top-full z-20 mt-1 flex max-h-64 w-max min-w-full flex-col gap-2 overflow-y-auto border border-border bg-surface p-3 shadow-sm"
+        >
+          {options.map((option) => (
+            <label key={option.value} className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                name={name}
+                value={option.value}
+                checked={selected.includes(option.value)}
+                onChange={() => {
+                  const next = selected.includes(option.value)
+                    ? selected.filter((v) => v !== option.value)
+                    : [...selected, option.value];
+                  setSelected(next);
+                  onSelectionChange?.(next);
+                }}
+                className="accent-primary"
+              />
+              {option.label}
+            </label>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div ref={containerRef} className="relative flex flex-col gap-1.5 text-sm">
