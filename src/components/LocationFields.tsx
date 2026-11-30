@@ -52,12 +52,16 @@ export default function LocationFields({
     (value.city !== "" && !cities.includes(value.city));
 
   return (
-    <fieldset className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
+    <fieldset className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4">
       <legend className="px-1 text-sm font-medium">{t("sectionTitle")}</legend>
       <p className="-mt-2 text-xs text-muted">
         {required ? t("requiredHint") : t("optionalHint")}
       </p>
 
+      {/* Country, state and city are one answer given in three steps, so
+          they sit on one row rather than three. The two below them are a
+          pair for the same reason. */}
+      <div className="grid gap-4 sm:grid-cols-3">
       <label className="flex flex-col gap-1.5 text-sm">
         {/* The mark comes and goes with the learning preference above:
             these three are compulsory only for someone who meets in
@@ -159,7 +163,9 @@ export default function LocationFields({
           )}
         </label>
       )}
+      </div>
 
+      <div className="grid gap-4 sm:grid-cols-2">
       <label className="flex flex-col gap-1.5 text-sm">
         {t("neighborhood")}
         <input
@@ -184,6 +190,7 @@ export default function LocationFields({
         />
         <span className="text-xs text-muted">{t("meetingSpotHint")}</span>
       </label>
+      </div>
     </fieldset>
   );
 }

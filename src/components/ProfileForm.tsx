@@ -265,7 +265,7 @@ export default function ProfileForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
         {initialProfile?.name ? t("editTitle") : t("title")}
       </h1>
@@ -328,6 +328,10 @@ export default function ProfileForm({
         )}
       </div>
 
+      {/* Two to a row from sm. These are short answers, and a column of
+          one-line fields each the width of the page reads as a longer
+          form than it is. */}
+      <div className="grid gap-5 sm:grid-cols-2">
       <label
         id={ANCHORS.name}
         className="flex scroll-mt-20 flex-col gap-1.5 text-sm"
@@ -360,13 +364,15 @@ export default function ProfileForm({
         <span className="text-xs text-muted">{t("fullNameHint")}</span>
       </label>
 
+      </div>
+
       <UsernameField
         value={username}
         onChange={setUsername}
         inputClass={inputClass}
       />
 
-      <fieldset className="flex flex-col gap-3 border-t border-border pt-5">
+      <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
         <legend className="px-1 text-sm font-medium">
           {t("languagesSpoken")}
         </legend>
@@ -387,7 +393,7 @@ export default function ProfileForm({
 
       <fieldset
         id={ANCHORS.subjects}
-        className="flex scroll-mt-20 flex-col gap-3 border-t border-border pt-5"
+        className="flex scroll-mt-20 flex-col gap-2.5 border-t border-border pt-4"
       >
         <legend className="px-1 text-sm font-medium">
           {t("topicsOfInterest")} <RequiredMark />
@@ -401,8 +407,10 @@ export default function ProfileForm({
         {/* Columns sized to the longest pair of names rather than to a
             share of the row: an even split left the two columns far
             apart, with every label trailing white space. One column on a
-            phone, where the pair needs the full width. */}
-        <div className="grid grid-cols-1 gap-x-10 gap-y-2 sm:grid-cols-[repeat(2,max-content)]">
+            phone, where the pair needs the full width; three where there
+            is room, which takes seventeen subjects from nine rows to
+            six. */}
+        <div className="grid grid-cols-1 gap-x-10 gap-y-2 sm:grid-cols-[repeat(2,max-content)] lg:grid-cols-[repeat(3,max-content)]">
           {TOPIC_KEYS.map((key) => (
             <label key={key} className="flex items-center gap-2 text-sm">
               <input
@@ -431,6 +439,7 @@ export default function ProfileForm({
         )}
       </fieldset>
 
+      <div className="grid gap-5 sm:grid-cols-2">
       <label className="flex flex-col gap-1.5 text-sm">
         {t("learningLevel")}
         <select
@@ -487,8 +496,9 @@ export default function ProfileForm({
         )}
         <span className="text-xs text-muted">{t("ageRangeVisibilityHint")}</span>
       </label>
+      </div>
 
-      <fieldset className="flex flex-col gap-3 border-t border-border pt-5">
+      <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
         <legend className="px-1 text-sm font-medium">
           {t("studyLanguages")}
         </legend>
@@ -574,7 +584,7 @@ export default function ProfileForm({
         <span className="text-xs text-muted">{t("blurbHint")}</span>
       </label>
 
-      <fieldset className="flex flex-col gap-3 border-t border-border pt-5">
+      <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
         <legend className="px-1 text-sm font-medium">
           {t("learningPreference")}
         </legend>
@@ -626,6 +636,7 @@ export default function ProfileForm({
             a mark on a group needs a sentence to be read correctly. */}
         <p className="-mt-1 text-xs text-muted">{t("contactRequiredHint")}</p>
 
+        <div className="grid gap-5 sm:grid-cols-3">
         <label className="flex flex-col gap-1.5 text-sm">
           {t("whatsapp")}
           <input
@@ -658,6 +669,7 @@ export default function ProfileForm({
             className={inputClass}
           />
         </label>
+        </div>
         {/* Offered, never filled in by itself: an address that appeared
             in a shared field on its own would be a privacy surprise
             however it was labelled. */}
@@ -673,15 +685,27 @@ export default function ProfileForm({
       </fieldset>
 
       {error && <ErrorNote>{error}</ErrorNote>}
-      {success && <p className="text-sm text-accent">{t("saveSuccess")}</p>}
 
-      <button
-        type="submit"
-        disabled={saving}
-        className="w-fit rounded-sm bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
-      >
-        {tCommon("save")}
-      </button>
+      {/*
+        Save travels with you.
+
+        The form is the longest page on the site, and the button used to
+        sit at the end of it: somebody who corrected their city had to
+        scroll past everything below it to save the correction, which is
+        exactly the moment a form loses an edit. Sticky to the bottom of
+        the viewport, on the page's own ground so the fields do not show
+        through it.
+      */}
+      <div className="sticky bottom-0 -mx-1 flex items-center gap-4 border-t border-border bg-background/95 px-1 py-3 backdrop-blur-[2px]">
+        <button
+          type="submit"
+          disabled={saving}
+          className="w-fit rounded-sm bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+        >
+          {tCommon("save")}
+        </button>
+        {success && <p className="text-sm text-accent">{t("saveSuccess")}</p>}
+      </div>
     </form>
   );
 }
