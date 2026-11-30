@@ -5,7 +5,6 @@ import RespondButtons from "@/components/RespondButtons";
 import UnblockButton from "@/components/UnblockButton";
 import RemoveResolvedRequestButton from "@/components/RemoveResolvedRequestButton";
 import UnmatchButton from "@/components/UnmatchButton";
-import ImageSlot from "@/components/ImageSlot";
 import { MESSAGE_COLUMNS, unreadCount, type Message } from "@/lib/messages";
 import { PROFILE_DETAIL_FIELDS } from "@/lib/browse-filters";
 import RequestSectionIcon from "@/components/RequestSectionIcon";
@@ -92,19 +91,19 @@ function SectionHead({
   const warm = tone === "warm";
   return (
     <div
-      className={`flex items-center gap-3 border-t-2 pt-5 ${
+      className={`flex items-center gap-2.5 border-t-2 pt-4 ${
         warm ? "border-brass" : "border-border"
       }`}
     >
       <RequestSectionIcon
         kind={kind}
-        className={`size-[22px] shrink-0 ${warm ? "text-brass" : "text-muted"}`}
+        className={`size-[18px] shrink-0 ${warm ? "text-brass" : "text-muted"}`}
       />
-      <h2 className="text-[21px] font-semibold">{title}</h2>
+      <h2 className="text-[17px] font-semibold">{title}</h2>
       {/* Shown at zero too: a section that states its count reads as a
           part of the product, where one that goes quiet reads unfinished. */}
       <span
-        className={`text-[15px] ${warm && count > 0 ? "text-brass-deep" : "text-muted"}`}
+        className={`text-[14px] ${warm && count > 0 ? "text-brass-deep" : "text-muted"}`}
       >
         · {count}
       </span>
@@ -326,16 +325,50 @@ export default async function RequestsPage({
 
   return (
     <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-6 py-8 sm:px-11">
-      <ImageSlot
-        direction="Two chavrusas' seforim, side by side"
-        src="/photos/p4-two-seforim.jpg"
-        alt=""
-        height={180}
-      />
+      <div className="flex flex-col gap-3">
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
+          {t("title")}
+        </h1>
 
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("title")}</h1>
+        {/*
+          Four sections, four counts, on one line at the top.
 
-      <section className="flex flex-col gap-4">
+          The page is a stack of lists most of which are empty most of
+          the time, so what somebody actually comes here to read — "is
+          there anything new?" — was spread over four screens. Each one
+          is a link to its own section, so the strip answers the question
+          and then takes you to the part that answered it.
+        */}
+        <nav className="-mb-1 flex flex-wrap gap-x-6 gap-y-2 border-b border-border pb-2 text-[14.5px]">
+          {[
+            { id: "requests-incoming", label: t("incomingTitle"), count: incomingRows.length },
+            { id: "requests-outgoing", label: t("outgoingTitle"), count: outgoingRows.length },
+            { id: "requests-matched", label: t("matchedTitle"), count: matchedRows.length, warm: true },
+            { id: "requests-blocked", label: tSafety("blockedSectionTitle"), count: blockedRows.length },
+          ].map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`flex items-baseline gap-1.5 pb-1 hover:text-brass ${
+                item.warm && item.count > 0
+                  ? "border-b-2 border-brass font-semibold"
+                  : ""
+              }`}
+            >
+              {item.label}
+              <span
+                className={
+                  item.count > 0 ? "text-brass-deep" : "text-neutral-400"
+                }
+              >
+                {item.count}
+              </span>
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <section id="requests-incoming" className="flex scroll-mt-20 flex-col gap-3">
         <SectionHead
           kind="incoming"
           title={t("incomingTitle")}
@@ -404,7 +437,7 @@ export default async function RequestsPage({
         )}
       </section>
 
-      <section className="flex flex-col gap-4">
+      <section id="requests-outgoing" className="flex scroll-mt-20 flex-col gap-3">
         <SectionHead
           kind="outgoing"
           title={t("outgoingTitle")}
@@ -443,7 +476,7 @@ export default async function RequestsPage({
         )}
       </section>
 
-      <section className="flex flex-col gap-4">
+      <section id="requests-matched" className="flex scroll-mt-20 flex-col gap-3">
         <SectionHead
           kind="matched"
           tone="warm"
@@ -494,7 +527,7 @@ export default async function RequestsPage({
         )}
       </section>
 
-      <section className="flex flex-col gap-4">
+      <section id="requests-blocked" className="flex scroll-mt-20 flex-col gap-3">
         <SectionHead
           kind="blocked"
           title={tSafety("blockedSectionTitle")}
