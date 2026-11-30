@@ -25,9 +25,9 @@ export default function ProseDocument({
   translationNote?: string;
 }) {
   return (
-    <article className="mx-auto flex max-w-2xl flex-col gap-5 px-4 py-12">
+    <article className="mx-auto flex max-w-2xl flex-col gap-5 px-4 py-8">
       <header className="flex flex-col gap-2">
-        <h1 className="border-b-[3px] border-primary pb-3 text-[2.25rem] font-semibold sm:text-[40px]">
+        <h1 className="border-b-[3px] border-primary pb-3 text-[1.9rem] font-semibold sm:text-[32px]">
           {doc.title}
         </h1>
         {doc.lastUpdated && (

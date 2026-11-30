@@ -17,7 +17,7 @@ export default async function NotFound() {
         alt=""
         height={200}
       />
-      <h1 className="text-[2rem] font-semibold sm:text-[34px]">{t("notFoundTitle")}</h1>
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("notFoundTitle")}</h1>
       <p className="text-muted">{t("notFoundBody")}</p>
       <Link
         href="/"

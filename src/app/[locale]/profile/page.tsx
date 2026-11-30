@@ -121,7 +121,7 @@ export default async function ProfilePage({
   });
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-6 py-12 sm:px-8">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-6 py-8 sm:px-8">
       {/* First on the page: the one element that answers "is this
           working yet?", and the only one that can send somebody
           straight to the answer that is still missing. */}

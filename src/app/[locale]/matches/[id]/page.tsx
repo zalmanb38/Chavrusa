@@ -155,7 +155,7 @@ export default async function MatchDetailPage({
         )}
 
       <div className="flex flex-col gap-2">
-        <h1 className="text-[2rem] font-semibold sm:text-[34px]">
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
           <UserText>{otherName}</UserText>
         </h1>
         <ProfileHandle

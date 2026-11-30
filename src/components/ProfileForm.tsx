@@ -266,7 +266,7 @@ export default function ProfileForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-      <h1 className="text-[2rem] font-semibold sm:text-[34px]">
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
         {initialProfile?.name ? t("editTitle") : t("title")}
       </h1>
       {!initialProfile?.name && (

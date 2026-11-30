@@ -71,7 +71,7 @@ export default async function AdminMessagesPage({
   return (
     <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-6 py-12 sm:px-10">
       <div className="flex flex-col gap-4">
-        <h1 className="text-[2rem] font-semibold sm:text-[34px]">{t("messagesTitle")}</h1>
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("messagesTitle")}</h1>
         <AdminNav />
       </div>
 
