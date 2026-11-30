@@ -19,6 +19,7 @@ import {
 import { topicLabels } from "@/lib/topic-names";
 import { formatLocation } from "@/lib/locations";
 import { visibleAgeRange } from "@/lib/browse-filters";
+import UserText from "@/components/UserText";
 
 /**
  * The fuller view of one person, over the page rather than in it.
@@ -217,14 +218,16 @@ export default function ProfileDialog({
               id={labelledById}
               className="text-[27px] leading-tight font-semibold"
             >
-              {name}
+              <UserText>{name}</UserText>
             </h2>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[13.5px] text-muted">
               <ProfileHandle
                 username={profile.username ?? null}
                 className="text-[13.5px]"
               />
-              <span>{place}</span>
+              <span>
+                <UserText>{place}</UserText>
+              </span>
               {matchedNote && <span>{t("alreadyLearning")}</span>}
             </div>
           </div>
@@ -242,7 +245,7 @@ export default function ProfileDialog({
                   key={topic}
                   className="bg-slate-100 px-2 py-0.5 text-[14px] leading-snug text-slate-700"
                 >
-                  {topic}
+                  <UserText>{topic}</UserText>
                 </span>
               ))}
             </div>
@@ -266,7 +269,7 @@ export default function ProfileDialog({
                   value ? "text-foreground" : "text-neutral-400"
                 }`}
               >
-                {value || unanswered}
+                <UserText>{value || unanswered}</UserText>
               </dd>
             </div>
           ))}
@@ -276,7 +279,7 @@ export default function ProfileDialog({
           <span className={labelClass}>{tProfile("blurb")}</span>
           {profile.blurb?.trim() ? (
             <p className="border-s-2 border-brass ps-3 text-[15px] leading-relaxed text-muted italic">
-              {profile.blurb}
+              <UserText>{profile.blurb}</UserText>
             </p>
           ) : (
             <span className="text-[15px] text-neutral-400">{unanswered}</span>

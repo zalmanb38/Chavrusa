@@ -11,6 +11,7 @@ import ReportButton from "@/components/ReportButton";
 import BlockButton from "@/components/BlockButton";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import ProfileDialog from "@/components/ProfileDialog";
+import UserText from "@/components/UserText";
 
 /**
  * One learner, as shown in Browse.
@@ -105,7 +106,7 @@ export default function BrowseCard({
               onClick={() => setDetailsOpen(true)}
               className="text-start hover:text-brass hover:underline underline-offset-4"
             >
-              {displayName}
+              <UserText>{displayName}</UserText>
             </button>
           </h2>
           {/* The handle rides in the same baseline row as the name rather
