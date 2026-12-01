@@ -23,13 +23,14 @@ export default function GlobalError({
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          textAlign: "center",
           background: "#f8f6f0",
           color: "#1b2430",
           fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
           padding: "1.5rem",
         }}
       >
-        <div style={{ maxWidth: "28rem", display: "grid", gap: "1rem" }}>
+        <div style={{ maxWidth: "32rem", display: "grid", gap: "0.75rem", justifyItems: "center" }}>
           <h1
             style={{
               margin: 0,
@@ -48,13 +49,13 @@ export default function GlobalError({
             </a>
             .
           </p>
-          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}>
+          <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", justifyContent: "center", marginTop: "0.75rem" }}>
             <button
               type="button"
               onClick={reset}
               style={{
                 border: "none",
-                borderRadius: "100px",
+                borderRadius: "2px",
                 padding: "0.65rem 1.25rem",
                 background: "#1c4b8f",
                 color: "#faf8f3",
@@ -73,7 +74,7 @@ export default function GlobalError({
             <a
               href="/"
               style={{
-                borderRadius: "100px",
+                borderRadius: "2px",
                 padding: "0.65rem 1.25rem",
                 border: "1px solid rgba(27, 36, 48, 0.16)",
                 color: "#1b2430",

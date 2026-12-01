@@ -5,10 +5,12 @@ export const en: ProseDoc = {
   blocks: [
     {
       type: "p",
+      emphasis: "lead",
       text: "Chavrusa Link was created to meet a simple need in the Jewish community: making it easier to find the right Chavrusa.",
     },
     {
       type: "p",
+      emphasis: "quote",
       text: "Learning with a Chavrusa is central to the way Torah has always been learned. As the Mitteler Rebbe taught, and the Rebbe later included in Hayom Yom for 20 Teves, when two people learn Torah together, their two G-dly souls join forces against a single natural soul. Learning together brings a unique strength that learning alone cannot provide.",
     },
     {

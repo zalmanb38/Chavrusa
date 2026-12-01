@@ -9,7 +9,6 @@ import GoogleSignInButton from "@/components/GoogleSignInButton";
 import ErrorNote from "@/components/ErrorNote";
 import MenOnlyNotice from "@/components/MenOnlyNotice";
 import PasswordField from "@/components/PasswordField";
-import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
 export default function SignupPage() {
   const t = useTranslations("Auth");
@@ -22,6 +21,10 @@ export default function SignupPage() {
 
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  // Kept so the confirmation screen can name the address the mail went to.
+  // "Check your email" is only actionable if you know which inbox, and a
+  // typo in the address is the commonest reason the mail never lands.
+  const [sentTo, setSentTo] = useState("");
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -93,76 +96,102 @@ export default function SignupPage() {
       router.push(next);
       router.refresh();
     } else {
+      setSentTo(email);
       setInfo(t("checkEmail"));
     }
   }
 
+  // Once the confirmation mail is out there is nothing left to do on this
+  // form, and leaving it up invites a second press — which Supabase answers
+  // with a rate-limit refusal rather than a second mail. The form is
+  // replaced by a screen of its own: a mail mark, the instruction at
+  // reading size rather than as a footnote, and the address it went to,
+  // which is the one fact that makes "check your email" actionable and the
+  // one thing a typo breaks. The sign-up title and the men-only notice go
+  // with the form — neither has anything to say to somebody who has
+  // already signed up.
+  if (info) {
+    return (
+      <div
+        data-signup-sent
+        className="flex w-full flex-col items-center gap-5 py-6 text-center sm:py-10"
+      >
+        <MailMark />
+
+        <p className="text-balance text-[17px] leading-snug">{info}</p>
+
+        {sentTo && (
+          <p className="border-s-2 border-brass ps-3 text-start text-sm font-medium break-all">
+            {sentTo}
+          </p>
+        )}
+
+        <Link
+          href="/login"
+          className="mt-1 text-sm font-medium text-primary underline"
+        >
+          {t("backToLogin")}
+        </Link>
+      </div>
+    );
+  }
+
   return (
-    <>
-      <PageMasthead src={MASTHEAD_PHOTOS.auth} width="form" priority>
-        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("signupTitle")}</h1>
-      </PageMasthead>
+    <div className="flex w-full flex-col gap-5">
 
-    <div className="mx-auto flex w-full max-w-[420px] flex-col gap-5 px-6 pt-8 pb-12 sm:pt-10 sm:pb-16">
+      {/* An aside, not a second headline. It has to be read before anyone
+          invests effort, so it stays above the form — but at 13px and in
+          muted ink it reads as the note it is, instead of competing with
+          the title for the loudest thing on the page. */}
+      <MenOnlyNotice className="text-[13px] leading-snug text-muted lg:hidden" />
 
-      <MenOnlyNotice />
+      <div className="flex flex-col gap-5">
+        <GoogleSignInButton next={next} />
 
-
-      {/* Once the confirmation mail is out there is nothing left to do on
-          this form, and leaving it up invites a second press — which
-          Supabase answers with a rate-limit refusal rather than a second
-          mail. Show the note in its place. */}
-      {info ? (
-        <p className="text-sm text-accent">{info}</p>
-      ) : (
-        <div className="flex flex-col gap-6">
-          <GoogleSignInButton next={next} />
-
-          <div className="flex items-center gap-3 text-xs text-muted">
-            <span className="h-px flex-1 bg-border" />
-            {t("orUseEmail")}
-            <span className="h-px flex-1 bg-border" />
-          </div>
-
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <label className="flex flex-col gap-1.5 text-sm">
-              {t("email")}
-              <input
-                type="email"
-                name="email"
-                required
-                autoComplete="email"
-                className="rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
-              />
-            </label>
-
-            <PasswordField
-              label={t("password")}
-              name="password"
-              hint={t("passwordHint")}
-              autoComplete="new-password"
-              minLength={8}
-            />
-
-            <PasswordField
-              label={t("confirmPassword")}
-              name="confirmPassword"
-              autoComplete="new-password"
-              minLength={8}
-            />
-
-            {error && <ErrorNote>{error}</ErrorNote>}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
-            >
-              {t("signupButton")}
-            </button>
-          </form>
+        <div className="flex items-center gap-3 text-xs text-muted">
+          <span className="h-px flex-1 bg-border" />
+          {t("orUseEmail")}
+          <span className="h-px flex-1 bg-border" />
         </div>
-      )}
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+          <label className="flex flex-col gap-1.5 text-sm">
+            {t("email")}
+            <input
+              type="email"
+              name="email"
+              required
+              autoComplete="email"
+              className="rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
+            />
+          </label>
+
+          <PasswordField
+            label={t("password")}
+            name="password"
+            hint={t("passwordHint")}
+            autoComplete="new-password"
+            minLength={8}
+          />
+
+          <PasswordField
+            label={t("confirmPassword")}
+            name="confirmPassword"
+            autoComplete="new-password"
+            minLength={8}
+          />
+
+          {error && <ErrorNote>{error}</ErrorNote>}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-1 rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+          >
+            {t("signupButton")}
+          </button>
+        </form>
+      </div>
 
       <p className="text-center text-sm text-muted">
         {t("haveAccount")}{" "}
@@ -171,6 +200,39 @@ export default function SignupPage() {
         </Link>
       </p>
     </div>
-    </>
+  );
+}
+
+/**
+ * An open envelope, drawn to the same rules as the book in the wordmark:
+ * line art, 1.8 stroke, currentColor, no fill. It marks the confirmation
+ * screen as a place you have arrived at rather than a message left behind
+ * on the form.
+ */
+function MailMark() {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="size-8 text-brass"
+      aria-hidden="true"
+    >
+      <rect
+        x="3.5"
+        y="7.5"
+        width="25"
+        height="17"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+      <path
+        d="M3.5 8.5 16 17.5 28.5 8.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

@@ -7,16 +7,28 @@ import { createClient } from "@/lib/supabase/client";
 import { notify } from "@/lib/notify";
 import ErrorNote from "@/components/ErrorNote";
 
+/**
+ * Suggesting a time.
+ *
+ * A permanently-open boxed form at the foot of the page meant two empty
+ * fields sat under every conversation whether or not anybody was about to
+ * fill them. It opens from a line of its own instead — and starts open
+ * when there is no session yet, which is the one case where filling it in
+ * is the next thing to do.
+ */
 export default function ProposeSessionForm({
   connectRequestId,
   currentUserId,
+  defaultOpen = false,
 }: {
   connectRequestId: string;
   currentUserId: string;
+  defaultOpen?: boolean;
 }) {
   const t = useTranslations("Schedule");
   const router = useRouter();
 
+  const [open, setOpen] = useState(defaultOpen);
   const [scheduledAt, setScheduledAt] = useState("");
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
@@ -58,44 +70,67 @@ export default function ProposeSessionForm({
     router.refresh();
   }
 
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="w-fit border-t border-transparent py-2 text-[13.5px] font-medium text-accent underline underline-offset-4 hover:text-brass-deep"
+      >
+        {t("proposeTitle")}
+      </button>
+    );
+  }
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5"
+      className="flex flex-col gap-3 border-t border-border pt-4"
     >
-      <h3 className="font-serif text-lg font-medium">{t("proposeTitle")}</h3>
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="flex flex-col gap-1 text-[13.5px]">
+          {t("dateTimeLabel")}
+          <input
+            type="datetime-local"
+            required
+            value={scheduledAt}
+            onChange={(e) => setScheduledAt(e.target.value)}
+            className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
+          />
+        </label>
 
-      <label className="flex flex-col gap-1.5 text-sm">
-        {t("dateTimeLabel")}
-        <input
-          type="datetime-local"
-          required
-          value={scheduledAt}
-          onChange={(e) => setScheduledAt(e.target.value)}
-          className="rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
-        />
-      </label>
-
-      <label className="flex flex-col gap-1.5 text-sm">
-        {t("noteLabel")}
-        <input
-          type="text"
-          value={note}
-          placeholder={t("notePlaceholder")}
-          onChange={(e) => setNote(e.target.value)}
-          className="rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
-        />
-      </label>
+        <label className="flex min-w-[14rem] flex-1 flex-col gap-1 text-[13.5px]">
+          {t("noteLabel")}
+          <input
+            type="text"
+            value={note}
+            placeholder={t("notePlaceholder")}
+            onChange={(e) => setNote(e.target.value)}
+            className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
+          />
+        </label>
+      </div>
 
       {error && <ErrorNote size="xs">{error}</ErrorNote>}
 
-      <button
-        type="submit"
-        disabled={saving}
-        className="w-fit rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
-      >
-        {t("proposeSubmit")}
-      </button>
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="submit"
+          disabled={saving}
+          className="w-fit rounded-sm bg-primary px-4 py-1.5 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
+        >
+          {t("proposeSubmit")}
+        </button>
+        {!defaultOpen && (
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline"
+          >
+            {t("cancel")}
+          </button>
+        )}
+      </div>
     </form>
   );
 }

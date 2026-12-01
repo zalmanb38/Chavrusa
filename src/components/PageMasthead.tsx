@@ -37,7 +37,7 @@ export default function PageMasthead({
    * The column the page itself uses, so the title inside the band lines
    * up with the content below it.
    */
-  width?: "wide" | "reading" | "profile" | "form";
+  width?: "wide" | "reading" | "profile" | "form" | "formWithRail";
   priority?: boolean;
 }) {
   const column = {
@@ -45,6 +45,10 @@ export default function PageMasthead({
     reading: "max-w-[940px] px-6 sm:px-8",
     profile: "max-w-[1060px] px-6 sm:px-8",
     form: "max-w-[420px] px-6",
+    // Sign-up: a 420px form with a rail beside it on wide screens. The
+    // title lines up with the form, not with the pair, so this is the
+    // grid's own width and the band's text starts at its left edge.
+    formWithRail: "max-w-[420px] px-6 lg:max-w-[880px]",
   }[width];
 
   return (
@@ -92,5 +96,9 @@ export const MASTHEAD_PHOTOS = {
   suggested: "/photos/p2-seforim-shelf.jpg",
   requests: "/photos/p4-two-seforim.jpg",
   profile: "/photos/p1-gemara-shtender.jpg",
+  /* The page for one accepted chavrusa. A tefillin bag beside an open
+     gemara: the only unused frame left, and the one that still reads at
+     band height. */
+  match: "/photos/p7-tefillin-bag.jpg",
   auth: "/photos/p5-chumash-ribbon.jpg",
 } as const;

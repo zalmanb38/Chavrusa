@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { notify } from "@/lib/notify";
 import type { StudySession } from "@/lib/sessions";
 import ErrorNote from "@/components/ErrorNote";
+import UserText from "@/components/UserText";
 
 export default function SessionCard({
   session,
@@ -84,36 +85,58 @@ export default function SessionCard({
           ? t("statusYourTurn")
           : t("statusWaiting", { name: otherUserName });
 
+  // "Done" is the one thing on this page with a colour of its own; a
+  // proposal waiting on you is brass, which is what the rest of the site
+  // uses for "this one is yours to act on".
   const statusClass =
     session.status === "confirmed"
-      ? "text-accent"
+      ? "text-sage-deep"
       : session.status === "cancelled"
         ? "text-muted/70"
-        : "text-muted";
+        : isMyTurn
+          ? "text-brass-deep"
+          : "text-muted";
 
   return (
-    <li className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-medium">
+    /*
+      A row on a hairline, not a card on a tinted panel. Three of these
+      filled a screen each; the same three now read as a list of dates,
+      which is what they are.
+    */
+    <li
+      className={`flex flex-col gap-1.5 border-t border-border py-3.5 ${
+        session.status === "cancelled" ? "opacity-60" : ""
+      }`}
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <span
+          className={`text-[15px] font-medium ${
+            session.status === "cancelled" ? "line-through" : ""
+          }`}
+        >
           {format.dateTime(new Date(session.scheduled_at), {
             dateStyle: "medium",
             timeStyle: "short",
           })}
         </span>
-        <span className={`text-sm ${statusClass}`}>{statusLabel}</span>
+        <span className={`text-[13.5px] ${statusClass}`}>{statusLabel}</span>
       </div>
 
-      {session.note && <p className="text-sm text-muted">{session.note}</p>}
+      {session.note && (
+        <p className="text-[13.5px] text-muted">
+          <UserText>{session.note}</UserText>
+        </p>
+      )}
 
       {error && <ErrorNote size="xs">{error}</ErrorNote>}
 
       {isMyTurn && !showCounter && (
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex flex-wrap items-center gap-2 pt-0.5">
           <button
             type="button"
             onClick={() => updateSession("confirm", { status: "confirmed" })}
             disabled={loading !== null}
-            className="rounded-sm bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+            className="rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
           >
             {t("confirm")}
           </button>
@@ -121,7 +144,7 @@ export default function SessionCard({
             type="button"
             onClick={() => setShowCounter(true)}
             disabled={loading !== null}
-            className="rounded-sm border border-border px-3.5 py-1.5 text-sm font-medium hover:bg-foreground/5 disabled:opacity-50"
+            className="rounded-sm border border-border px-3 py-1 text-[13.5px] font-medium hover:bg-foreground/5 disabled:opacity-50"
           >
             {t("suggestDifferentTime")}
           </button>
@@ -129,7 +152,7 @@ export default function SessionCard({
             type="button"
             onClick={() => updateSession("cancel", { status: "cancelled" })}
             disabled={loading !== null}
-            className="rounded-sm px-3.5 py-1.5 text-sm text-muted disabled:opacity-50"
+            className="rounded-sm px-2 py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
           >
             {t("cancel")}
           </button>
@@ -141,27 +164,27 @@ export default function SessionCard({
           onSubmit={handleCounterSubmit}
           className="flex flex-wrap items-end gap-2 pt-1"
         >
-          <label className="flex flex-col gap-1 text-sm">
+          <label className="flex flex-col gap-1 text-[13.5px]">
             {t("dateTimeLabel")}
             <input
               type="datetime-local"
               required
               value={counterTime}
               onChange={(e) => setCounterTime(e.target.value)}
-              className="rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
+              className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
             />
           </label>
           <button
             type="submit"
             disabled={loading !== null}
-            className="rounded-sm bg-primary px-3.5 py-1.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+            className="rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
           >
             {t("proposeSubmit")}
           </button>
           <button
             type="button"
             onClick={() => setShowCounter(false)}
-            className="rounded-sm px-3.5 py-1.5 text-sm text-muted"
+            className="rounded-sm px-2 py-1 text-[13.5px] text-muted"
           >
             {t("cancel")}
           </button>
@@ -173,7 +196,7 @@ export default function SessionCard({
           type="button"
           onClick={() => updateSession("cancel", { status: "cancelled" })}
           disabled={loading !== null}
-          className="w-fit rounded-sm px-3.5 py-1.5 text-sm text-muted disabled:opacity-50"
+          className="w-fit rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
         >
           {t("withdraw")}
         </button>

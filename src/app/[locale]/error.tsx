@@ -3,11 +3,15 @@
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import ImageSlot from "@/components/ImageSlot";
+import MessageScreen from "@/components/MessageScreen";
 
 /**
  * Catches render failures below the locale layout, so the nav and footer
  * survive and the reader still has somewhere to go.
+ *
+ * No photograph here, unlike the 404: this screen appears when something
+ * has already failed to load, and the one thing the reader wants is the
+ * Try again button, as high up as it will go.
  *
  * Next.js deliberately withholds the real message in production, handing
  * over only a digest — the same opaque "Error 327152004" seen during the
@@ -16,10 +20,13 @@ import ImageSlot from "@/components/ImageSlot";
  */
 export default function Error({
   error,
-  reset,
+  retry,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
+  // `reset` still works, but `retry` is what this version of Next prefers:
+  // it re-fetches the segment rather than only re-rendering it, which is
+  // what actually recovers from a failed server render.
+  retry: () => void;
 }) {
   const t = useTranslations("ErrorPages");
 
@@ -28,44 +35,41 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="mx-auto flex max-w-md flex-col items-start gap-4 px-4 py-24">
-      <ImageSlot
-        direction="A well-worn siddur"
-        src="/photos/p8-worn-siddur.jpg"
-        alt=""
-        height={200}
-      />
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("errorTitle")}</h1>
-      <p className="text-muted">{t("errorBody")}</p>
-
-      <div className="flex flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={reset}
-          className="rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
-        >
-          {t("tryAgain")}
-        </button>
-        <Link
-          href="/"
-          className="rounded-sm border border-border px-5 py-2.5 text-sm font-medium hover:bg-foreground/5"
-        >
-          {t("backHome")}
-        </Link>
-      </div>
-
-      <p className="text-sm text-muted">
-        {t("errorPersists")}{" "}
-        <Link href="/contact" className="font-medium text-primary underline">
-          {t("contactUs")}
-        </Link>
-      </p>
-
-      {error.digest && (
-        <p className="text-xs text-muted" dir="ltr">
-          {t("referenceCode")}: {error.digest}
-        </p>
-      )}
-    </div>
+    <MessageScreen
+      title={t("errorTitle")}
+      body={t("errorBody")}
+      actions={
+        <>
+          <button
+            type="button"
+            onClick={() => retry()}
+            className="rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+          >
+            {t("tryAgain")}
+          </button>
+          <Link
+            href="/"
+            className="rounded-sm border border-border px-5 py-2.5 text-sm font-medium hover:bg-foreground/5"
+          >
+            {t("backHome")}
+          </Link>
+        </>
+      }
+      note={
+        <>
+          <p>
+            {t("errorPersists")}{" "}
+            <Link href="/contact" className="font-medium text-primary underline">
+              {t("contactUs")}
+            </Link>
+          </p>
+          {error.digest && (
+            <p className="mt-1 text-xs" dir="ltr">
+              {t("referenceCode")}: {error.digest}
+            </p>
+          )}
+        </>
+      }
+    />
   );
 }
