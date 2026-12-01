@@ -335,13 +335,13 @@
     "closeDetails": "Close"
   },
   "Requests": {
-    "title": "Connect Requests",
-    "incomingTitle": "Requests you've received",
+    "title": "Your chavrusas",
+    "incomingTitle": "Waiting for your answer",
     "outgoingTitle": "Requests you've sent",
-    "matchedTitle": "Your chavrusas",
+    "matchedTitle": "Learning together",
     "noIncoming": "No pending requests.",
     "noOutgoing": "You haven't sent any requests yet.",
-    "noMatched": "No chavrusas yet — find someone and send a connect request.",
+    "noMatched": "No chavrusas yet — find someone to learn with.",
     "accept": "Accept",
     "decline": "Decline",
     "pending": "Pending",
@@ -349,7 +349,14 @@
     "adminResolved": "Resolved — dismissed by site administrator",
     "removeResolved": "Remove",
     "viewProfile": "View profile",
-    "unreadCount": "{count, plural, =1 {# new message} other {# new messages}}"
+    "unreadCount": "{count, plural, =1 {# new message} other {# new messages}}",
+    "waitingLede": "{count, plural, =1 {1 person is waiting for your answer.} other {# people are waiting for your answer.}}",
+    "askedToday": "asked today",
+    "askedDays": "{count, plural, =1 {asked yesterday} other {asked # days ago}}",
+    "askedWeeks": "{count, plural, =1 {asked last week} other {asked # weeks ago}}",
+    "askedMonths": "{count, plural, =1 {asked last month} other {asked # months ago}}",
+    "chavrusaSince": "chavrusas since {month}",
+    "open": "Open"
   },
   "Schedule": {
     "proposeTitle": "Suggest a time",

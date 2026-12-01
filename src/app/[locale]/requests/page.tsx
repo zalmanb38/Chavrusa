@@ -9,14 +9,17 @@ import { MESSAGE_COLUMNS, unreadCount, type Message } from "@/lib/messages";
 import { PROFILE_DETAIL_FIELDS } from "@/lib/browse-filters";
 import RequestSectionIcon from "@/components/RequestSectionIcon";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
+import CardMenu from "@/components/CardMenu";
 import ProfileDetails, {
   ProfileLocation,
   type ProfileDetailFields,
 } from "@/components/ProfileDetails";
 import ProfileHandle from "@/components/ProfileHandle";
+import ProfileNameButton from "@/components/ProfileNameButton";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
 import UserText from "@/components/UserText";
+import { askedAgo } from "@/lib/asked-ago";
 
 interface ProfileSummary {
   id: string;
@@ -28,27 +31,26 @@ interface ProfileSummary {
 type RequesterHandle = { username: string };
 
 /**
- * An incoming request shows the requester's whole public profile, not
- * just a name — the recipient hasn't browsed to them, so this is their
- * only chance to judge the fit before answering. Their photo comes with
- * it, for the same reason: you are being asked to decide about a
- * stranger. The full name is not, and stays governed by the
- * match-reveal rule.
+ * Every list on this page now carries the whole public profile, not just
+ * a name — because every name on the page opens the fuller view of that
+ * person, the same way a name does in Browse. It costs no extra round
+ * trip: these are more columns of rows the page was already reading, and
+ * RLS decides what comes back exactly as it does for Browse.
  */
-type RequesterProfile = ProfileSummary & ProfileDetailFields & RequesterHandle;
+type FullProfile = ProfileSummary & ProfileDetailFields & RequesterHandle;
 
 interface IncomingRow {
   id: string;
   created_at: string;
   status: string;
-  requester: RequesterProfile;
+  requester: FullProfile;
 }
 
 interface OutgoingRow {
   id: string;
   created_at: string;
   status: string;
-  recipient: ProfileSummary;
+  recipient: FullProfile;
 }
 
 interface MatchedRow {
@@ -60,22 +62,15 @@ interface MatchedRow {
 
 interface BlockedRow {
   id: string;
-  blocked: ProfileSummary;
+  blocked: FullProfile;
 }
 
-const PROFILE_SUMMARY_FIELDS = "id, name, city";
-
 /**
- * The page's shared furniture.
+ * The head of one of the two sections the page is really about.
  *
- * Four sections that each list people were four slightly different sets
- * of class names, and the difference showed: this is one section head,
- * one empty state and one person row, used four times.
- *
- * The treatment follows Browse — hairline rules and whitespace — with
- * one departure: this page is mostly empty for most people most of the
- * time, so the empty state is its usual appearance rather than an edge
- * case, and it carries the brass the rest of the site uses for emphasis.
+ * Four sections used to carry equal weight, three of them usually empty.
+ * Two do now — what is waiting for you, and who you learn with — and the
+ * other two have moved to the quiet strip at the foot of the page.
  */
 function SectionHead({
   kind,
@@ -86,7 +81,7 @@ function SectionHead({
   kind: "incoming" | "outgoing" | "matched" | "blocked";
   title: string;
   count: number;
-  /** Matches are what the page is for, so they lead in brass. */
+  /** Chavrusas are what the page is for, so they lead in brass. */
   tone?: "neutral" | "warm";
 }) {
   const warm = tone === "warm";
@@ -115,11 +110,10 @@ function SectionHead({
 /**
  * An empty section, said deliberately.
  *
- * A solid parchment panel rather than a dashed outline — dashes read as
- * scaffolding someone forgot to replace. The message sits beside its own
- * icon at the start of the line instead of floating in the middle of a
- * wide rectangle, and where there is something useful to do next, it
- * carries the way there rather than ending the sentence.
+ * The message sits beside its own icon at the start of the line rather
+ * than floating in the middle of a wide rectangle, and where there is
+ * something useful to do next, it carries the way there rather than
+ * ending the sentence.
  */
 function EmptyState({
   kind,
@@ -154,50 +148,41 @@ function EmptyState({
 }
 
 /**
- * One person in a list.
+ * The head of a column in the quiet strip.
  *
- * The initial stands in for a photograph. Used for the lists where
- * there is no photo to show: a request you sent, a match (whose photo
- * belongs on the match page), someone you blocked. Incoming requests are
- * laid out differently and carry the requester's photo themselves.
+ * Small caps rather than a section heading: these two lists are
+ * reference — what you have already done, and who you have shut out —
+ * and they should read as a footnote to the page rather than as two more
+ * things demanding an answer.
  */
-function PersonRow({
-  name,
-  city,
-  warm = false,
+function QuietHead({ title, count }: { title: string; count: number }) {
+  return (
+    <h2 className="flex items-baseline gap-2 text-[12.5px] font-semibold tracking-[0.08em] text-muted uppercase">
+      {title}
+      <span className="text-[12px] font-normal tracking-normal text-neutral-400 normal-case">
+        · {count}
+      </span>
+    </h2>
+  );
+}
+
+/** One line in the quiet strip: who, and the one thing to know about it. */
+function QuietRow({
   children,
+  trailing,
 }: {
-  name: string;
-  city?: string;
-  warm?: boolean;
-  children?: React.ReactNode;
+  children: React.ReactNode;
+  trailing?: React.ReactNode;
 }) {
   return (
-    <li className="flex flex-wrap items-center justify-between gap-3 border-t border-border py-4 transition-colors hover:bg-surface">
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden
-          className={`flex size-10 shrink-0 items-center justify-center rounded-full text-[17px] font-semibold ${
-            warm
-              ? "bg-brass-tint text-brass-deep"
-              : "bg-surface text-muted"
-          }`}
-        >
-          {name.trim().charAt(0).toUpperCase()}
+    <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border py-2.5 text-[14.5px]">
+      <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+        {children}
+      </span>
+      {trailing && (
+        <span className="flex items-center gap-2 text-[13px] text-muted">
+          {trailing}
         </span>
-        <div className="flex flex-col gap-0.5">
-          <p className="text-[17px] font-medium">
-            <UserText>{name}</UserText>
-          </p>
-          {city && (
-            <p className="text-[13.5px] text-muted">
-              <UserText>{city}</UserText>
-            </p>
-          )}
-        </div>
-      </div>
-      {children && (
-        <div className="flex flex-wrap items-center gap-3">{children}</div>
       )}
     </li>
   );
@@ -216,6 +201,7 @@ export default async function RequestsPage({
   // The way out of an empty section is Browse, and it already has an
   // approved label there — reused rather than written again here.
   const tHome = await getTranslations("Home");
+  const tNav = await getTranslations("Nav");
 
   const supabase = await createClient();
   const {
@@ -239,21 +225,23 @@ export default async function RequestsPage({
         .order("created_at", { ascending: false }),
       supabase
         .from("connect_requests")
-        .select(`id, created_at, status, recipient:recipient_id(${PROFILE_SUMMARY_FIELDS})`)
+        .select(
+          `id, created_at, status, recipient:recipient_id(${PROFILE_DETAIL_FIELDS})`,
+        )
         .eq("requester_id", userId)
         .in("status", ["pending", "admin_resolved"])
         .order("created_at", { ascending: false }),
       supabase
         .from("connect_requests")
         .select(
-          `id, created_at, requester:requester_id(${PROFILE_SUMMARY_FIELDS}), recipient:recipient_id(${PROFILE_SUMMARY_FIELDS})`,
+          `id, created_at, requester:requester_id(id, name, city), recipient:recipient_id(id, name, city)`,
         )
         .or(`requester_id.eq.${userId},recipient_id.eq.${userId}`)
         .eq("status", "accepted")
         .order("created_at", { ascending: false }),
       supabase
         .from("blocks")
-        .select(`id, blocked:blocked_id(${PROFILE_SUMMARY_FIELDS})`)
+        .select(`id, blocked:blocked_id(${PROFILE_DETAIL_FIELDS})`)
         .eq("blocker_id", userId)
         .order("created_at", { ascending: false }),
     ]);
@@ -276,7 +264,7 @@ export default async function RequestsPage({
   );
 
   // Unread counts per match. One query for every thread rather than one
-  // per row: a handful of matches shouldn't cost a handful of round trips.
+  // per row: a handful of chavrusas shouldn't cost a handful of round trips.
   const matchIds = matchedRows.map((row) => row.id);
   const { data: threadMessages } = matchIds.length
     ? await supabase
@@ -324,6 +312,9 @@ export default async function RequestsPage({
     unreadByMatch.set(row.id, unreadCount(forThread, userId));
   }
 
+  const waiting = incomingRows.filter((row) => row.status === "pending").length;
+  const monthName = new Intl.DateTimeFormat(locale, { month: "long" });
+
   // A reading column, not the whole desktop. Every list on this page is
   // one line per person, and a line that runs 1240px wide puts the name
   // and the thing you do about it at opposite ends of the screen.
@@ -333,246 +324,287 @@ export default async function RequestsPage({
         src={MASTHEAD_PHOTOS.requests}
         width="reading"
         priority
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-1.5"
       >
         <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
           {t("title")}
         </h1>
-
         {/*
-          Four sections, four counts, on one line at the top.
-
-          The page is a stack of lists most of which are empty most of
-          the time, so what somebody actually comes here to read — "is
-          there anything new?" — was spread over four screens. Each one
-          is a link to its own section, so the strip answers the question
-          and then takes you to the part that answered it.
+          What somebody comes to this page to find out, said in one line
+          before they have read anything else. A strip of four counts
+          answered it too, but it answered three questions nobody asked
+          alongside the one they did, and it did it in the same breath as
+          offering to navigate somewhere. Only shown when the answer is
+          yes — a line saying nothing is waiting is a line about nothing.
         */}
-        <nav className="-mb-1 flex flex-wrap gap-x-6 gap-y-2 border-b border-border pb-2 text-[14.5px]">
-          {[
-            { id: "requests-incoming", label: t("incomingTitle"), count: incomingRows.length },
-            { id: "requests-outgoing", label: t("outgoingTitle"), count: outgoingRows.length },
-            { id: "requests-matched", label: t("matchedTitle"), count: matchedRows.length, warm: true },
-            { id: "requests-blocked", label: tSafety("blockedSectionTitle"), count: blockedRows.length },
-          ].map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={`flex items-baseline gap-1.5 pb-1 hover:text-brass ${
-                item.warm && item.count > 0
-                  ? "border-b-2 border-brass font-semibold"
-                  : ""
-              }`}
-            >
-              {item.label}
-              <span
-                className={
-                  item.count > 0 ? "text-brass-deep" : "text-neutral-400"
-                }
-              >
-                {item.count}
-              </span>
-            </a>
-          ))}
-        </nav>
+        {waiting > 0 && (
+          <p className="text-[15px] font-semibold text-brass-deep">
+            {t("waitingLede", { count: waiting })}
+          </p>
+        )}
       </PageMasthead>
 
-    <div className="mx-auto flex w-full max-w-[940px] flex-col gap-6 px-6 pt-6 pb-8 sm:px-8">
-
-      <section id="requests-incoming" className="flex scroll-mt-20 flex-col gap-3">
-        <SectionHead
-          kind="incoming"
-          title={t("incomingTitle")}
-          count={incomingRows.length}
-        />
-        {incomingRows.length === 0 ? (
-          <EmptyState
+      <div className="mx-auto flex w-full max-w-[940px] flex-col px-6 pt-6 pb-10 sm:px-8">
+        <section id="requests-incoming" className="flex scroll-mt-20 flex-col gap-3">
+          <SectionHead
             kind="incoming"
-            action={{ href: "/browse", label: tHome("browseChavrusas") }}
-          >
-            {t("noIncoming")}
-          </EmptyState>
-        ) : (
-          <ul className="flex flex-col">
-            {incomingRows.map((row) => (
-              <li
-                key={row.id}
-                /*
-                  One row, the same shape as a sent request and a
-                  chavrusa below it. This was a stacked block — a 64px
-                  photograph, then the name, then every tag the profile
-                  carries, then the two buttons — which took most of a
-                  screen each and made four pending requests read as four
-                  pages.
-                */
-                className="flex flex-col gap-3 border-t border-border py-4 sm:flex-row sm:items-start sm:gap-4"
-              >
-                {photoByRequester.has(row.requester.id) ? (
-                  /* Signed Supabase URLs are short-lived and
-                     host-specific, so they don't fit next/image's
-                     remotePatterns model. */
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={photoByRequester.get(row.requester.id)}
-                    alt=""
-                    className="size-12 shrink-0 rounded-2xl object-cover"
-                  />
-                ) : (
-                  <PhotoPlaceholder className="size-12 shrink-0" />
-                )}
+            title={t("incomingTitle")}
+            count={incomingRows.length}
+          />
+          {incomingRows.length === 0 ? (
+            <EmptyState
+              kind="incoming"
+              action={{ href: "/browse", label: tHome("browseChavrusas") }}
+            >
+              {t("noIncoming")}
+            </EmptyState>
+          ) : (
+            <ul className="flex flex-col">
+              {incomingRows.map((row) => {
+                const asked = askedAgo(row.created_at);
+                return (
+                  <li
+                    key={row.id}
+                    /*
+                      One row per person: photo, who they are, what they
+                      want to learn, and the answer. On a phone the two
+                      buttons take the full width of the row underneath
+                      rather than squeezing the name into a column.
+                    */
+                    className="flex flex-wrap items-start gap-x-4 gap-y-3 border-t border-border py-4 sm:flex-nowrap"
+                  >
+                    {photoByRequester.has(row.requester.id) ? (
+                      /* Signed Supabase URLs are short-lived and
+                         host-specific, so they don't fit next/image's
+                         remotePatterns model. */
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={photoByRequester.get(row.requester.id)}
+                        alt=""
+                        className="size-12 shrink-0 rounded-2xl object-cover"
+                      />
+                    ) : (
+                      <PhotoPlaceholder className="size-12 shrink-0" />
+                    )}
 
-                <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                    <p className="text-[17px] leading-tight font-semibold">
-                      <UserText>{row.requester.name}</UserText>
-                    </p>
-                    <ProfileHandle
-                      username={row.requester.username}
-                      className="text-[13px]"
-                    />
-                    <span className="text-[13px] text-muted">
-                      <ProfileLocation profile={row.requester} />
-                    </span>
-                  </div>
+                    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                        {/* The name is the way in to everything the row
+                            doesn't have space for — level, languages,
+                            when they are free, what they wrote about
+                            themselves — without leaving the page. */}
+                        <ProfileNameButton
+                          profile={row.requester}
+                          name={row.requester.name}
+                          photoUrl={photoByRequester.get(row.requester.id) ?? null}
+                          className="text-[17px] leading-tight font-semibold"
+                        />
+                        <ProfileHandle
+                          username={row.requester.username}
+                          className="text-[13px]"
+                        />
+                        <span className="text-[13px] text-muted">
+                          <ProfileLocation profile={row.requester} />
+                        </span>
+                        <span className="text-[12.5px] text-neutral-400">
+                          {t(asked.key, { count: asked.count })}
+                        </span>
+                      </div>
 
-                  {/* The same short form Browse shows, rather than every
-                      answer on the profile: the decision here is whether
-                      to say yes, and "More info" on their profile is one
-                      click away for the rest. */}
-                  <ProfileDetails profile={row.requester} compact />
-                </div>
-
-                <div className="shrink-0 sm:pt-0.5">
-                  {row.status === "admin_resolved" ? (
-                    <div className="flex flex-col items-start gap-1">
-                      <span className="text-sm text-muted">
-                        {t("adminResolved")}
-                      </span>
-                      <RemoveResolvedRequestButton requestId={row.id} />
+                      {/* The same short form Browse shows, rather than every
+                          answer on the profile: the decision here is whether
+                          to say yes, and the name above carries the rest. */}
+                      <ProfileDetails profile={row.requester} compact />
                     </div>
-                  ) : (
-                    <RespondButtons requestId={row.id} />
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
 
-      <section id="requests-outgoing" className="flex scroll-mt-20 flex-col gap-3">
-        <SectionHead
-          kind="outgoing"
-          title={t("outgoingTitle")}
-          count={outgoingRows.length}
-        />
-        {outgoingRows.length === 0 ? (
-          <EmptyState
-            kind="outgoing"
-            action={{ href: "/browse", label: tHome("browseChavrusas") }}
-          >
-            {t("noOutgoing")}
-          </EmptyState>
-        ) : (
-          <ul className="flex flex-col">
-            {outgoingRows.map((row) => (
-              <PersonRow
-                key={row.id}
-                name={row.recipient.name}
-                city={row.recipient.city}
-              >
-                {row.status === "admin_resolved" ? (
-                  <div className="flex flex-col items-end gap-1">
-                    <span className="border border-border px-3.5 py-1.5 text-sm text-muted">
-                      {t("adminResolved")}
-                    </span>
-                    <RemoveResolvedRequestButton requestId={row.id} />
-                  </div>
-                ) : (
-                  <span className="border border-border px-3.5 py-1.5 text-sm text-muted">
-                    {t("pending")}
-                  </span>
-                )}
-              </PersonRow>
-            ))}
-          </ul>
-        )}
-      </section>
+                    <div className="w-full shrink-0 sm:w-auto sm:pt-0.5">
+                      {row.status === "admin_resolved" ? (
+                        <div className="flex flex-col items-start gap-1">
+                          <span className="text-sm text-muted">
+                            {t("adminResolved")}
+                          </span>
+                          <RemoveResolvedRequestButton requestId={row.id} />
+                        </div>
+                      ) : (
+                        <RespondButtons requestId={row.id} />
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
 
-      <section id="requests-matched" className="flex scroll-mt-20 flex-col gap-3">
-        <SectionHead
-          kind="matched"
-          tone="warm"
-          title={t("matchedTitle")}
-          count={matchedRows.length}
-        />
-        {matchedRows.length === 0 ? (
-          <EmptyState
+        <section
+          id="requests-matched"
+          className="mt-9 flex scroll-mt-20 flex-col gap-3"
+        >
+          <SectionHead
             kind="matched"
-            action={{ href: "/browse", label: tHome("browseChavrusas") }}
-          >
-            {t("noMatched")}
-          </EmptyState>
-        ) : (
-          <ul className="flex flex-col">
-            {matchedRows.map((row) => {
-              const other =
-                row.requester.id === userId ? row.recipient : row.requester;
-              return (
-                <PersonRow key={row.id} name={other.name} city={other.city} warm>
-                  <div className="flex flex-col items-end gap-2">
-                    {/* This was a "Matched" pill, which read as a status
-                        badge rather than the way through to the person —
-                        so the one place their full name, photo and
-                        scheduling live was easy to miss. */}
-                    <Link
-                      href={`/matches/${row.id}`}
-                      className="bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-slate-600"
+            tone="warm"
+            title={t("matchedTitle")}
+            count={matchedRows.length}
+          />
+          {matchedRows.length === 0 ? (
+            <EmptyState
+              kind="matched"
+              action={{ href: "/browse", label: tHome("browseChavrusas") }}
+            >
+              {t("noMatched")}
+            </EmptyState>
+          ) : (
+            <ul className="flex flex-col">
+              {matchedRows.map((row) => {
+                const other =
+                  row.requester.id === userId ? row.recipient : row.requester;
+                const unread = unreadByMatch.get(row.id) ?? 0;
+                return (
+                  <li
+                    key={row.id}
+                    className="flex items-center gap-3 border-t border-border py-4 transition-colors hover:bg-surface"
+                  >
+                    <span
+                      aria-hidden
+                      className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brass-tint text-[17px] font-semibold text-brass-deep"
                     >
-                      {t("viewProfile")}
-                    </Link>
-                    {(unreadByMatch.get(row.id) ?? 0) > 0 && (
-                      <span className="bg-brass-tint px-2 py-0.5 text-[12px] text-brass-deep">
-                        {t("unreadCount", {
-                          count: unreadByMatch.get(row.id) ?? 0,
+                      {other.name.trim().charAt(0).toUpperCase()}
+                    </span>
+
+                    <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        {/* Their page, not a dialog: once you are learning
+                            together there is more about them than a
+                            summary — their full name, their photo, the
+                            thread and the times you have arranged. */}
+                        <Link
+                          href={`/matches/${row.id}`}
+                          className="text-[17px] leading-tight font-medium underline-offset-4 hover:text-brass hover:underline"
+                        >
+                          <UserText>{other.name}</UserText>
+                        </Link>
+                        {/* Beside the name rather than in the action
+                            column: unread messages are a fact about the
+                            person, not a third button. */}
+                        {unread > 0 && (
+                          <span className="bg-brass-tint px-2 py-0.5 text-[12px] font-semibold text-brass-deep">
+                            {t("unreadCount", { count: unread })}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[13.5px] text-muted">
+                        {other.city && (
+                          <>
+                            <UserText>{other.city}</UserText> ·{" "}
+                          </>
+                        )}
+                        {t("chavrusaSince", {
+                          month: monthName.format(new Date(row.created_at)),
                         })}
+                      </p>
+                    </div>
+
+                    {/* One action, and the rare one behind the dots —
+                        Unmatch used to sit under the way through to the
+                        person at nearly the same weight. */}
+                    <div className="flex shrink-0 items-center gap-1">
+                      <Link
+                        href={`/matches/${row.id}`}
+                        className="bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-slate-600"
+                      >
+                        {t("open")}
+                      </Link>
+                      <CardMenu label={tNav("menu")}>
+                        <UnmatchButton
+                          requestId={row.id}
+                          partnerName={other.name}
+                        />
+                      </CardMenu>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
+        {/*
+          The footnote of the page: what you have already sent, and who
+          you have blocked. Both were full sections with their own rules
+          and their own empty states, and between them they filled a
+          screen to report that nothing had happened. Side by side on a
+          wide screen, one under the other on a phone.
+        */}
+        <div className="mt-10 grid gap-7 border-t border-border pt-5 sm:grid-cols-2 sm:gap-10">
+          <section id="requests-outgoing" className="scroll-mt-20">
+            <QuietHead title={t("outgoingTitle")} count={outgoingRows.length} />
+            {outgoingRows.length === 0 ? (
+              <p className="pt-2.5 text-sm text-neutral-400">{t("noOutgoing")}</p>
+            ) : (
+              <ul className="mt-2 flex flex-col">
+                {outgoingRows.map((row) => (
+                  <QuietRow
+                    key={row.id}
+                    trailing={
+                      row.status === "admin_resolved" ? (
+                        <>
+                          <span>{t("adminResolved")}</span>
+                          <RemoveResolvedRequestButton requestId={row.id} />
+                        </>
+                      ) : (
+                        <span>{t("pending")}</span>
+                      )
+                    }
+                  >
+                    <ProfileNameButton
+                      profile={row.recipient}
+                      name={row.recipient.name}
+                      className="font-medium"
+                    />
+                    {row.recipient.city && (
+                      <span className="text-[13px] text-muted">
+                        · <UserText>{row.recipient.city}</UserText>
                       </span>
                     )}
-                    <UnmatchButton
-                      requestId={row.id}
-                      partnerName={other.name}
-                    />
-                  </div>
-                </PersonRow>
-              );
-            })}
-          </ul>
-        )}
-      </section>
+                  </QuietRow>
+                ))}
+              </ul>
+            )}
+          </section>
 
-      <section id="requests-blocked" className="flex scroll-mt-20 flex-col gap-3">
-        <SectionHead
-          kind="blocked"
-          title={tSafety("blockedSectionTitle")}
-          count={blockedRows.length}
-        />
-        {blockedRows.length === 0 ? (
-          <EmptyState kind="blocked">{tSafety("noBlocked")}</EmptyState>
-        ) : (
-          <ul className="flex flex-col">
-            {blockedRows.map((row) => (
-              <PersonRow
-                key={row.id}
-                name={row.blocked.name}
-                city={row.blocked.city}
-              >
-                <UnblockButton blockId={row.id} />
-              </PersonRow>
-            ))}
-          </ul>
-        )}
-      </section>
-    </div>
+          <section id="requests-blocked" className="scroll-mt-20">
+            <QuietHead
+              title={tSafety("blockedSectionTitle")}
+              count={blockedRows.length}
+            />
+            {blockedRows.length === 0 ? (
+              <p className="pt-2.5 text-sm text-neutral-400">
+                {tSafety("noBlocked")}
+              </p>
+            ) : (
+              <ul className="mt-2 flex flex-col">
+                {blockedRows.map((row) => (
+                  <QuietRow
+                    key={row.id}
+                    trailing={<UnblockButton blockId={row.id} />}
+                  >
+                    <ProfileNameButton
+                      profile={row.blocked}
+                      name={row.blocked.name}
+                      className="font-medium"
+                    />
+                    {row.blocked.city && (
+                      <span className="text-[13px] text-muted">
+                        · <UserText>{row.blocked.city}</UserText>
+                      </span>
+                    )}
+                  </QuietRow>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+      </div>
     </>
   );
 }

@@ -335,13 +335,13 @@
     "closeDetails": "סגירה"
   },
   "Requests": {
-    "title": "בקשות התחברות",
-    "incomingTitle": "בקשות שקיבלת",
+    "title": "החברותות שלך",
+    "incomingTitle": "מחכות לתשובה שלך",
     "outgoingTitle": "בקשות ששלחת",
-    "matchedTitle": "החברותות שלך",
+    "matchedTitle": "לומדים יחד",
     "noIncoming": "אין בקשות ממתינות.",
     "noOutgoing": "עדיין לא שלחת בקשות.",
-    "noMatched": "אין עדיין חברותות — מצאו מישהו ושלחו בקשת התחברות.",
+    "noMatched": "אין עדיין חברותות — מצא/י עם מי ללמוד.",
     "accept": "אישור",
     "decline": "דחייה",
     "pending": "ממתין",
@@ -349,7 +349,14 @@
     "adminResolved": "טופל — נסגר על ידי מנהל האתר",
     "removeResolved": "הסרה",
     "viewProfile": "צפייה בפרופיל",
-    "unreadCount": "{count, plural, one {הודעה חדשה} two {# הודעות חדשות} other {# הודעות חדשות}}"
+    "unreadCount": "{count, plural, one {הודעה חדשה} two {# הודעות חדשות} other {# הודעות חדשות}}",
+    "waitingLede": "{count, plural, =1 {אדם אחד מחכה לתשובה שלך.} other {# אנשים מחכים לתשובה שלך.}}",
+    "askedToday": "נשלחה היום",
+    "askedDays": "{count, plural, =1 {נשלחה אתמול} =2 {נשלחה לפני יומיים} other {נשלחה לפני # ימים}}",
+    "askedWeeks": "{count, plural, =1 {נשלחה לפני שבוע} =2 {נשלחה לפני שבועיים} other {נשלחה לפני # שבועות}}",
+    "askedMonths": "{count, plural, =1 {נשלחה לפני חודש} =2 {נשלחה לפני חודשיים} other {נשלחה לפני # חודשים}}",
+    "chavrusaSince": "חברותות מאז {month}",
+    "open": "פתיחה"
   },
   "Schedule": {
     "proposeTitle": "הצע/י זמן",
