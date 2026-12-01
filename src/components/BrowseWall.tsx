@@ -4,6 +4,10 @@ import ImageSlot from "@/components/ImageSlot";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
 import type { TopicKey } from "@/lib/profile-options";
 
+// "Label — the only chrome voice": 11px here, matching ProfileDetails'
+// own field labels rather than the page's section labels.
+const labelClass = "text-[11px] tracking-[0.14em] text-muted uppercase";
+
 /**
  * What a signed-out visitor gets at /browse.
  *
@@ -113,73 +117,60 @@ export default async function BrowseWall({
         <section className="mx-auto w-full max-w-[1240px] px-6 pb-12 sm:px-14">
           <div className="border-t border-border pt-6">
             <h2 className="text-[24px] font-semibold">{t("previewTitle")}</h2>
+            <p className="mt-2 max-w-[40em] text-[15px] text-muted">
+              {t("previewBody")}
+            </p>
           </div>
 
           {/*
-            A list of what is being learned here, not four card-shaped
-            blanks.
+            The cards keep their tint, and lose what wasn't real.
 
-            Everything this section may honestly show is two facts per
-            subject: its name and how many people here learn it. The
-            cards this replaces dressed those two facts as four
-            people — a grey portrait that stands for nobody, then
-            sixteen blurred bars standing in for availability, place and
-            frequency, each under its own copy of "Sign in to view full
-            profile". That was the tallest block on the page and the one
-            carrying the least: 520px on a desktop and 680px on a phone
-            to say four names and four numbers, with the picture of
-            absence louder than any of them.
+            What was wrong with this section was never that it used
+            cards. It was that about two thirds of each one was a
+            picture of absence: a grey circle standing for a photograph
+            nobody gets before a match, then four blurred bars standing
+            for availability, place and frequency, closing with a fifth
+            copy of "sign in". That cost 520px on a desktop and 680px on
+            a phone, and the two facts the section may honestly show —
+            the subject and how many people here learn it — were the
+            smallest things in it.
 
-            The rule about not inventing listings is kept exactly — no
-            value here that isn't real. What goes is the decoration of
-            what's missing, which was never the point: the lock says
-            itself once, under the list, instead of four times inside it.
-            The rows are the site's own hairline vocabulary, so the list
-            reads as the same paper as a signed-in Browse row.
+            So the shapes go and the card stays. Each one is now the
+            label, the subject in both names, and the count, on the
+            surface tint that gives this page most of its texture. The
+            same four subjects, the same four numbers, about a third of
+            the height, and the section says "sign in" once, above,
+            rather than once above and four times inside.
           */}
-          <ul className="mt-6 grid border-border sm:grid-cols-2 sm:gap-x-12">
+          <div className="mt-6 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
             {subjects.map(({ topic, learners }) => (
-              /* The count follows the name rather than being pushed to
-                 the far end of the row. Justified against the column
-                 edge it sat 400px from the subject it counts, which is
-                 the same stranding the signed-in Browse rows were
-                 redesigned to stop — and the longest name then wrapped
-                 its number onto a line of its own. */
-              <li
+              <div
                 key={topic}
-                className="flex flex-wrap items-baseline gap-x-3.5 gap-y-0.5 border-t border-border py-3.5"
+                className="flex flex-col gap-1 bg-surface px-5 py-[18px]"
               >
-                <span className="flex flex-wrap items-baseline gap-x-2.5">
-                  {/* A pure-Hebrew run with no dir of its own, so bidi
-                      sets it right-to-left inside a line that keeps the
-                      page's own direction — which is what lets the pair
-                      start at the row's start edge in both locales. */}
-                  <span
-                    lang="he"
-                    className="text-[21px] leading-tight text-brass-deep"
-                  >
-                    {topicNameHe(topic)}
-                  </span>
-                  <span className="text-[17px] leading-tight">
-                    {topicNameEn(topic)}
-                  </span>
+                <span className={labelClass}>{t("previewFocus")}</span>
+
+                {/* A pure-Hebrew run with no dir of its own, so bidi
+                    sets it right-to-left while the card keeps the
+                    page's direction — which is what aligns it to the
+                    card's start edge in both locales instead of the
+                    opposite corner from the name below it. */}
+                <span
+                  lang="he"
+                  className="text-start text-[21px] leading-tight text-brass-deep"
+                >
+                  {topicNameHe(topic)}
+                </span>
+                <span className="text-[17px] leading-tight">
+                  {topicNameEn(topic)}
                 </span>
 
-                <span className="text-[13px] text-muted">
+                <span className="mt-1.5 text-[12.5px] text-muted">
                   {t("previewLearners", { count: learners })}
                 </span>
-              </li>
+              </div>
             ))}
-          </ul>
-
-          {/* The one sign-in line of the section, under the list it is
-              true of, rather than above it and again inside each of four
-              cards. "previewLocked" said the same thing in the singular
-              for a single card and has nothing left to label. */}
-          <p className="mt-5 flex items-start gap-2 text-[13.5px] text-muted">
-            <LockIcon className="mt-px h-[15px] w-[15px] shrink-0 text-brass" />
-            <span>{t("previewBody")}</span>
-          </p>
+          </div>
         </section>
       )}
 

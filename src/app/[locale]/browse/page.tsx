@@ -155,14 +155,9 @@ export default async function BrowsePage({
     if (countError) console.error("Browse wall count failed", countError);
     if (countsError) console.error("Browse wall subjects failed", countsError);
 
-    // The best-attended subjects first. Anything that is not a subject we
-    // still offer is dropped rather than shown by its raw key, and a
-    // subject nobody has listed never reaches the page.
-    //
-    // Eight rather than four: the wall showed these as a row of four
-    // cards, so four was what fitted. As a list a row costs about 50px,
-    // and the fuller answer to "what is learned here" is the better
-    // argument — eight is where two columns stop being worth a scroll.
+    // Four cards, the best-attended subjects first. Anything that is not
+    // a subject we still offer is dropped rather than shown by its raw
+    // key, and a subject nobody has listed never reaches the page.
     const subjects = ((counts ?? []) as { topic: string; learners: number }[])
       .filter((row) => isTopicKey(row.topic) && Number(row.learners) > 0)
       .map((row) => ({
@@ -170,7 +165,7 @@ export default async function BrowsePage({
         learners: Number(row.learners),
       }))
       .sort((a, b) => b.learners - a.learners)
-      .slice(0, 8);
+      .slice(0, 4);
 
     return (
       <BrowseWall learnerCount={Number(count ?? 0)} subjects={subjects} />
