@@ -9,6 +9,7 @@ import GoogleSignInButton from "@/components/GoogleSignInButton";
 import ErrorNote from "@/components/ErrorNote";
 import MenOnlyNotice from "@/components/MenOnlyNotice";
 import PasswordField from "@/components/PasswordField";
+import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
 export default function SignupPage() {
   const t = useTranslations("Auth");
@@ -97,8 +98,12 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[420px] flex-col gap-5 px-6 py-10 sm:py-14">
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("signupTitle")}</h1>
+    <>
+      <PageMasthead src={MASTHEAD_PHOTOS.auth} width="form" priority>
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("signupTitle")}</h1>
+      </PageMasthead>
+
+    <div className="mx-auto flex w-full max-w-[420px] flex-col gap-5 px-6 pt-8 pb-12 sm:pt-10 sm:pb-16">
 
       <MenOnlyNotice />
 
@@ -166,5 +171,6 @@ export default function SignupPage() {
         </Link>
       </p>
     </div>
+    </>
   );
 }

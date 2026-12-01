@@ -8,6 +8,7 @@ import UnmatchButton from "@/components/UnmatchButton";
 import { MESSAGE_COLUMNS, unreadCount, type Message } from "@/lib/messages";
 import { PROFILE_DETAIL_FIELDS } from "@/lib/browse-filters";
 import RequestSectionIcon from "@/components/RequestSectionIcon";
+import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 import ProfileDetails, {
   ProfileLocation,
   type ProfileDetailFields,
@@ -327,8 +328,13 @@ export default async function RequestsPage({
   // one line per person, and a line that runs 1240px wide puts the name
   // and the thing you do about it at opposite ends of the screen.
   return (
-    <div className="mx-auto flex w-full max-w-[940px] flex-col gap-6 px-6 py-8 sm:px-8">
-      <div className="flex flex-col gap-3">
+    <>
+      <PageMasthead
+        src={MASTHEAD_PHOTOS.requests}
+        width="reading"
+        priority
+        className="flex flex-col gap-3"
+      >
         <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
           {t("title")}
         </h1>
@@ -369,7 +375,9 @@ export default async function RequestsPage({
             </a>
           ))}
         </nav>
-      </div>
+      </PageMasthead>
+
+    <div className="mx-auto flex w-full max-w-[940px] flex-col gap-6 px-6 pt-6 pb-8 sm:px-8">
 
       <section id="requests-incoming" className="flex scroll-mt-20 flex-col gap-3">
         <SectionHead
@@ -565,5 +573,6 @@ export default async function RequestsPage({
         )}
       </section>
     </div>
+    </>
   );
 }

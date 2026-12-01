@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ContactForm from "@/components/ContactForm";
 import { SUPPORT_EMAIL } from "@/lib/site";
+import { localeAlternates } from "@/lib/seo";
 
 // Public by design: no auth check, so anyone — including someone locked
 // out of their account, or suspended — can reach us.
@@ -12,7 +13,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Contact" });
-  return { title: `${t("title")} · Chavrusa Link` };
+  return {
+    title: `${t("title")} · Chavrusa Link`,
+    alternates: localeAlternates(locale, "/contact"),
+  };
 }
 
 export default async function ContactPage({

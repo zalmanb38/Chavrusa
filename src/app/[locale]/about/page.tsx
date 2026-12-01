@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import ProseDocument from "@/components/ProseDocument";
 import ImageSlot from "@/components/ImageSlot";
 import { getAboutContent } from "@/content/about";
+import { localeAlternates } from "@/lib/seo";
 
 // Public by design: no auth check, so it renders for signed-out visitors
 // and for crawlers.
@@ -12,7 +13,10 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: `${getAboutContent(locale).title} · Chavrusa Link` };
+  return {
+    title: `${getAboutContent(locale).title} · Chavrusa Link`,
+    alternates: localeAlternates(locale, "/about"),
+  };
 }
 
 export default async function AboutPage({

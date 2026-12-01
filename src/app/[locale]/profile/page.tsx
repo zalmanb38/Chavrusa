@@ -4,6 +4,7 @@ import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ProfileForm from "@/components/ProfileForm";
 import ProfileProgressStrip from "@/components/ProfileProgress";
+import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 import PhoneVerification from "@/components/PhoneVerification";
 import NotificationChannel from "@/components/NotificationChannel";
 import PhotoUpload from "@/components/PhotoUpload";
@@ -26,6 +27,7 @@ export default async function ProfilePage({
   const { locale } = await params;
   setRequestLocale(locale);
   const tAccount = await getTranslations("Account");
+  const tProfile = await getTranslations("Profile");
 
   const supabase = await createClient();
   const {
@@ -121,7 +123,14 @@ export default async function ProfilePage({
   });
 
   return (
-    <div className="mx-auto w-full max-w-[1060px] px-6 py-8 sm:px-8">
+    <>
+      <PageMasthead src={MASTHEAD_PHOTOS.profile} width="profile" priority>
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
+          {profileRow?.name ? tProfile("editTitle") : tProfile("title")}
+        </h1>
+      </PageMasthead>
+
+    <div className="mx-auto w-full max-w-[1060px] px-6 pt-6 pb-8 sm:px-8">
       {/*
         Two columns from lg.
 
@@ -152,6 +161,7 @@ export default async function ProfilePage({
             initialContacts={contactRow}
             initialFullName={(nameRow as { full_name: string } | null)?.full_name ?? ""}
             accountEmail={user.email ?? ""}
+            titleInMasthead
           />
 
           <div className="flex flex-col gap-6 border-t-2 border-brass pt-6">
@@ -236,5 +246,6 @@ export default async function ProfilePage({
         </div>
       </div>
     </div>
+    </>
   );
 }
