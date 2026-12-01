@@ -87,14 +87,18 @@ export default function PageMasthead({
 /**
  * The photograph each page carries, in one place.
  *
- * Different per page on purpose: going from Browse to Requests should
+ * Different per page on purpose: going from Browse to Suggested should
  * feel like turning a page of the same publication rather than
  * reloading one.
+ *
+ * Requests is the exception, and deliberately: Zalman asked on
+ * 2026-12-01 for it to carry the same frame as the profile, so the two
+ * pages a member lives on read as one place rather than two.
  */
 export const MASTHEAD_PHOTOS = {
   browse: "/photos/p6-beis-medrash.jpg",
   suggested: "/photos/p2-seforim-shelf.jpg",
-  requests: "/photos/p4-two-seforim.jpg",
+  requests: "/photos/p1-gemara-shtender.jpg",
   profile: "/photos/p1-gemara-shtender.jpg",
   /* The page for one accepted chavrusa. A tefillin bag beside an open
      gemara: the only unused frame left, and the one that still reads at
