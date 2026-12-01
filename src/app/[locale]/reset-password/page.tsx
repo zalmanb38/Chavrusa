@@ -7,6 +7,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
 import PasswordField from "@/components/PasswordField";
+import AuthCard from "@/components/AuthCard";
 
 export default function ResetPasswordPage() {
   const t = useTranslations("Auth");
@@ -157,66 +158,70 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[420px] flex-col gap-5 px-6 py-10 sm:py-14">
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
-        {t("resetPasswordTitle")}
-      </h1>
+    <AuthCard
+      title={t("resetPasswordTitle")}
+      footer={
+        // The one step of the flow with no way back out of it until now:
+        // a link that has expired left the page with nothing on it but the
+        // refusal.
+        <Link href="/login" className="font-medium text-primary underline">
+          {t("backToLogin")}
+        </Link>
+      }
+    >
+      {verifying ? (
+        <p className="text-sm text-muted">{t("verifyingLink")}</p>
+      ) : verifyError ? (
+        <div className="flex flex-col gap-2">
+          <ErrorNote>
+            {verifyError}{" "}
+            <Link href="/forgot-password" className="underline">
+              {t("requestNewLink")}
+            </Link>
+          </ErrorNote>
+          {errorDetail && (
+            <p className="text-xs text-muted" dir="ltr">
+              {errorDetail}
+            </p>
+          )}
+        </div>
+      ) : success ? (
+        <p className="text-sm text-accent">{t("resetPasswordSuccess")}</p>
+      ) : (
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <PasswordField
+            label={t("newPassword")}
+            name="password"
+            hint={t("passwordHint")}
+            autoComplete="new-password"
+            minLength={8}
+          />
 
-      <div className="flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6">
-        {verifying ? (
-          <p className="text-sm text-muted">{t("verifyingLink")}</p>
-        ) : verifyError ? (
-          <div className="flex flex-col gap-2">
+          <PasswordField
+            label={t("confirmNewPassword")}
+            name="confirmPassword"
+            autoComplete="new-password"
+            minLength={8}
+          />
+
+          {error && (
             <ErrorNote>
-              {verifyError}{" "}
+              {error}{" "}
               <Link href="/forgot-password" className="underline">
                 {t("requestNewLink")}
               </Link>
             </ErrorNote>
-            {errorDetail && (
-              <p className="text-xs text-muted" dir="ltr">
-                {errorDetail}
-              </p>
-            )}
-          </div>
-        ) : success ? (
-          <p className="text-sm text-accent">{t("resetPasswordSuccess")}</p>
-        ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <PasswordField
-              label={t("newPassword")}
-              name="password"
-              hint={t("passwordHint")}
-              autoComplete="new-password"
-              minLength={8}
-            />
+          )}
 
-            <PasswordField
-              label={t("confirmNewPassword")}
-              name="confirmPassword"
-              autoComplete="new-password"
-              minLength={8}
-            />
-
-            {error && (
-              <ErrorNote>
-                {error}{" "}
-                <Link href="/forgot-password" className="underline">
-                  {t("requestNewLink")}
-                </Link>
-              </ErrorNote>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
-            >
-              {t("resetPasswordButton")}
-            </button>
-          </form>
-        )}
-      </div>
-    </div>
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-1 rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+          >
+            {t("resetPasswordButton")}
+          </button>
+        </form>
+      )}
+    </AuthCard>
   );
 }
