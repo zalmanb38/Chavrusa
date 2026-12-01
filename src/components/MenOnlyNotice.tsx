@@ -21,7 +21,10 @@ export default function MenOnlyNotice({ className }: { className?: string }) {
   const t = useTranslations("Notice");
 
   return (
-    <p className={`border-s-2 border-brass ps-3 text-sm ${className ?? ""}`}>
+    // The size is the caller's: on sign-up this is an aside beneath the
+    // title, not a second headline, so it asks for smaller type than the
+    // form it sits above. Only the brass rule is fixed here.
+    <p className={`border-s-2 border-brass ps-3 ${className ?? "text-sm"}`}>
       {t.rich("menOnly", {
         link: (chunks) => (
           <Link
