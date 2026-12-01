@@ -101,7 +101,7 @@ export default async function BrowseWall({
           direction={t("heroImageDirection")}
           src="/photos/p4-two-seforim.jpg"
           alt=""
-          height={300}
+          height={340}
           priority
         />
       </section>
@@ -110,7 +110,7 @@ export default async function BrowseWall({
       {/* Hidden rather than shown empty: a preview of nothing argues
           against the count above it. */}
       {subjects.length > 0 && (
-        <section className="mx-auto w-full max-w-[1240px] px-6 pb-12 sm:px-14">
+        <section className="mx-auto w-full max-w-[1240px] px-6 pb-10 sm:px-14">
           <div className="border-t border-border pt-6">
             <h2 className="text-[24px] font-semibold">{t("previewTitle")}</h2>
           </div>
@@ -156,11 +156,11 @@ export default async function BrowseWall({
                       start at the row's start edge in both locales. */}
                   <span
                     lang="he"
-                    className="text-[19px] leading-tight text-brass-deep"
+                    className="text-[21px] leading-tight text-brass-deep"
                   >
                     {topicNameHe(topic)}
                   </span>
-                  <span className="text-[16px] leading-tight">
+                  <span className="text-[17px] leading-tight">
                     {topicNameEn(topic)}
                   </span>
                 </span>
@@ -183,11 +183,39 @@ export default async function BrowseWall({
         </section>
       )}
 
+      {/*
+        ── A photographic beat, edge to edge ──────────────────────────
+
+        The page's middle was a hero photograph and then nothing but
+        words and rules all the way to the footer, which is the reading
+        this page came back with: plain. A band here is the cheapest
+        visual event the layout has — it is a 3.4:1 panorama, so 180px
+        of height shows most of the shot rather than a slice of it, and
+        full bleed is what makes it read as a picture rather than a
+        thumbnail dropped into a column.
+
+        The beis medrash rather than another still life: it is the only
+        photograph in the set that shows the thing this page is asking
+        somebody to join. It is also on About, which is a different
+        visit — and on a page whose whole subject is learning in pairs
+        it earns the repeat.
+
+        Hidden from assistive tech and carrying no caption, because it
+        argues rather than informs; everything it says, the three steps
+        under it say in words.
+      */}
+      <div className="mb-12">
+        <ImageSlot
+          direction="Beis medrash — shtenders and seforim, no faces"
+          src="/photos/p6-beis-medrash.jpg"
+          alt=""
+          height={180}
+        />
+      </div>
+
       {/* ── How it works ─────────────────────────────────────────────── */}
       <section className="mx-auto w-full max-w-[1240px] px-6 pb-12 sm:px-14">
-        <div className="border-t border-border pt-6">
-          <h2 className="text-[24px] font-semibold">{t("howTitle")}</h2>
-        </div>
+        <h2 className="text-[24px] font-semibold">{t("howTitle")}</h2>
 
         {/* Hairline dividers between the steps rather than cards: the rule
             is the site's only separator. They are start-edge borders, so
