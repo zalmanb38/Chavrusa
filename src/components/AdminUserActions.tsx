@@ -7,7 +7,10 @@ import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
 
 const buttonClass =
-  "rounded-sm border border-border px-3.5 py-1.5 text-sm font-medium hover:bg-foreground/5 disabled:opacity-50";
+  "rounded-sm border border-border px-3 py-1.5 text-[13px] font-medium hover:bg-foreground/5 disabled:opacity-50";
+
+const primaryClass =
+  "rounded-sm bg-primary px-3.5 py-1.5 text-[13px] font-semibold text-primary-foreground hover:bg-slate-600 disabled:opacity-50";
 
 export default function AdminUserActions({
   profileId,
@@ -93,17 +96,19 @@ export default function AdminUserActions({
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5">
-      <h2 className="text-base font-medium">{t("actionsTitle")}</h2>
+    <div className="flex flex-col gap-3">
+      <h2 className="text-[13px] font-medium tracking-[0.1em] text-muted uppercase">
+        {t("actionsTitle")}
+      </h2>
 
       {isAdminUser && (
         <p className="text-xs text-muted">{t("adminUserNotice")}</p>
       )}
 
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-2">
         <Link
           href={`/admin/profiles/${profileId}/edit`}
-          className={buttonClass}
+          className={primaryClass}
         >
           {t("editProfile")}
         </Link>
@@ -144,7 +149,7 @@ export default function AdminUserActions({
           address is confirmed, neither button has anything to do. */}
       {!emailConfirmed && (
         <div className="flex flex-col gap-2 border-t border-border pt-3">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => accountAction("confirm_email")}
@@ -167,7 +172,13 @@ export default function AdminUserActions({
         </div>
       )}
 
-      <div className="flex flex-col gap-2 border-t border-border pt-3">
+      {/* Behind a disclosure: the warning is the longest paragraph on the
+          page and the action is the rarest one on it. */}
+      <details className="flex flex-col gap-2 border-t border-border pt-3">
+        <summary className="w-fit cursor-pointer text-xs text-clay underline select-none">
+          {t("deleteAccount")}
+        </summary>
+        <div className="mt-2 flex flex-col gap-2">
         {confirmingDelete ? (
           <div className="flex flex-col gap-2">
             <ErrorNote size="xs">
@@ -196,13 +207,14 @@ export default function AdminUserActions({
             type="button"
             onClick={() => setConfirmingDelete(true)}
             disabled={loading !== null || isAdminUser || isSelf}
-            className="w-fit text-xs text-clay underline disabled:opacity-50"
+            className="w-fit rounded-sm border border-clay/40 px-3 py-1 text-[13px] text-clay disabled:opacity-50"
           >
             {t("deleteAccount")}
           </button>
         )}
         <p className="text-xs text-muted">{t("deleteHint")}</p>
-      </div>
+        </div>
+      </details>
 
       {error && <ErrorNote>{error}</ErrorNote>}
     </div>

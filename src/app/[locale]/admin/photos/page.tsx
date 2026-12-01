@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import UserText from "@/components/UserText";
 import { requireAdmin } from "@/lib/admin";
-import AdminNav from "@/components/AdminNav";
+import AdminTabs from "@/components/AdminTabs";
 import AdminPhotoActions from "@/components/AdminPhotoActions";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
@@ -96,26 +97,31 @@ export default async function AdminPhotosPage({
   const TABS = ["pending", "approved", "rejected"] as const;
 
   return (
-    <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-6 py-12 sm:px-10">
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("photosTitle")}</h1>
-      <AdminNav />
+    <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-5 px-6 py-7 sm:px-10">
+      <div className="flex flex-col gap-3">
+        <h1 className="text-[22px] font-semibold sm:text-[24px]">
+          {t("photosTitle")}
+        </h1>
+        <AdminTabs />
+      </div>
 
-      <p className="text-sm text-muted">{t("photosIntro")}</p>
-
-      <div className="flex gap-2">
+      <div className="flex flex-wrap items-center gap-2 border-b border-border pb-2 text-[13px]">
         {TABS.map((tab) => (
           <Link
             key={tab}
             href={{ pathname: "/admin/photos", query: { status: tab } }}
             className={
               tab === status
-                ? "rounded-sm bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground"
-                : "rounded-sm border border-border px-4 py-1.5 text-sm"
+                ? "rounded-sm bg-primary px-3 py-1 font-semibold text-primary-foreground"
+                : "rounded-sm border border-border px-3 py-1"
             }
           >
             {tPhoto(`status_${tab}`)} ({countFor[tab]})
           </Link>
         ))}
+        <p className="ms-auto max-w-[60ch] text-[12px] text-muted">
+          {t("photosIntro")}
+        </p>
       </div>
 
       {/*
@@ -124,18 +130,15 @@ export default async function AdminPhotosPage({
         place. Say which one it is.
       */}
       {error ? (
-        <p className="rounded-2xl border border-border bg-surface p-5 text-sm">
+        <p className="border border-border bg-surface p-4 text-sm">
           {t("photosQueryFailed")}
         </p>
       ) : withUrls.length === 0 ? (
         <p className="text-sm text-muted">{t("photosEmpty")}</p>
       ) : (
-        <ul className="flex flex-col gap-4">
+        <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
           {withUrls.map(({ row, url }) => (
-            <li
-              key={row.id}
-              className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-start"
-            >
+            <li key={row.id} className="flex gap-3 border-b border-border py-3">
               {url ? (
                 /* Signed Supabase URLs are short-lived and host-specific,
                    so they don't fit next/image's remotePatterns model. */
@@ -143,39 +146,52 @@ export default async function AdminPhotosPage({
                 <img
                   src={url}
                   alt=""
-                  className="h-40 w-40 shrink-0 rounded-xl object-cover"
+                  className="h-24 w-24 shrink-0 object-cover"
                 />
               ) : (
-                <PhotoPlaceholder className="h-40 w-40 shrink-0" />
+                <PhotoPlaceholder className="h-24 w-24 shrink-0" />
               )}
 
-              <div className="flex flex-1 flex-col gap-2 text-sm">
-                <Link
-                  href={`/admin/profiles/${row.id}`}
-                  className="font-medium underline"
-                >
-                  {nameById.get(row.id) || t("unknownUser")}
-                </Link>
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex flex-wrap items-baseline gap-x-2">
+                  <Link
+                    href={`/admin/profiles/${row.id}`}
+                    className="font-medium underline"
+                  >
+                    <UserText>{nameById.get(row.id) || t("unknownUser")}</UserText>
+                  </Link>
+                  <time
+                    className="text-[12px] text-muted tabular-nums"
+                    dateTime={row.uploaded_at}
+                  >
+                    {new Date(row.uploaded_at).toLocaleString(locale)}
+                  </time>
+                </div>
 
-                <p className="text-xs text-muted">
-                  {t("photoUploadedAt")}:{" "}
-                  {new Date(row.uploaded_at).toLocaleString(locale)}
-                </p>
-
-                <p className="text-xs">
+                <p className="text-[12.5px] text-muted">
                   {t("photoAutoCheck")}:{" "}
-                  <span className="font-medium">
+                  <span
+                    className={
+                      row.moderation_verdict === "clean"
+                        ? "text-accent"
+                        : row.moderation_verdict === "borderline" ||
+                            row.moderation_verdict === "rejected"
+                          ? "text-clay"
+                          : "text-muted"
+                    }
+                  >
                     {tPhoto(`verdict_${row.moderation_verdict}`)}
                   </span>
+                  {row.moderation_detail && (
+                    <>
+                      {" · "}
+                      <span dir="ltr">{row.moderation_detail}</span>
+                    </>
+                  )}
                 </p>
-                {row.moderation_detail && (
-                  <p className="text-xs text-muted" dir="ltr">
-                    {row.moderation_detail}
-                  </p>
-                )}
 
                 {row.reviewed_at && (
-                  <p className="text-xs text-muted">
+                  <p className="text-[12.5px] text-muted">
                     {t("photoReviewedAt")}:{" "}
                     {new Date(row.reviewed_at).toLocaleString(locale)}
                     {row.review_note ? ` — ${row.review_note}` : ""}

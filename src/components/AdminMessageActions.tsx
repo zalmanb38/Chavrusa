@@ -115,7 +115,7 @@ export default function AdminMessageActions({
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-end gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         {!composing && !spam && (
           <button
             type="button"
@@ -144,7 +144,7 @@ export default function AdminMessageActions({
       </div>
 
       {error && (
-        <div className="flex justify-end">
+        <div className="flex">
           <ErrorNote size="xs">{error}</ErrorNote>
         </div>
       )}

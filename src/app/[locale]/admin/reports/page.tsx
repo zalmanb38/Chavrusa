@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import UserText from "@/components/UserText";
 import { Link } from "@/i18n/navigation";
 import { requireAdmin } from "@/lib/admin";
-import AdminNav from "@/components/AdminNav";
+import AdminTabs from "@/components/AdminTabs";
 import AdminPager, {
   ADMIN_PAGE_SIZE,
   pageFrom,
@@ -100,99 +101,118 @@ export default async function AdminReportsPage({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-6 px-6 py-12 sm:px-10">
-      <div className="flex flex-col gap-4">
-        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("reportsTitle")}</h1>
-        <AdminNav />
+    <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-5 px-6 py-7 sm:px-10">
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h1 className="text-[22px] font-semibold sm:text-[24px]">
+            {t("reportsTitle")}
+          </h1>
+          {total > 0 && (
+            <p className="text-[13px] text-muted">
+              {total} {t("queueReports", { count: total })}
+            </p>
+          )}
+        </div>
+        <AdminTabs />
       </div>
 
       {reportRows.length === 0 ? (
         <p className="text-sm text-muted">{t("noReports")}</p>
       ) : (
-        <ul className="flex flex-col gap-3">
-          {reportRows.map((row) => (
-            <li
-              key={row.id}
-              className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4"
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-                <p>
-                  <span className="font-medium">
-                    {row.reporter ? (
-                      <Link
-                        href={`/admin/profiles/${row.reporter.id}`}
-                        className="underline"
-                      >
-                        {row.reporter.name || t("unknownUser")}
-                      </Link>
-                    ) : (
-                      t("unknownUser")
-                    )}
-                  </span>{" "}
-                  <span className="text-muted">{t("reportedArrow")}</span>{" "}
-                  <span className="font-medium">
-                    {row.reported ? (
-                      <Link
-                        href={`/admin/profiles/${row.reported.id}`}
-                        className="underline"
-                      >
-                        {row.reported.name || t("unknownUser")}
-                      </Link>
-                    ) : (
-                      t("unknownUser")
-                    )}
-                  </span>
+        <ul className="flex flex-col border-t border-border">
+          {reportRows.map((row) => {
+            const thread = row.connect_request_id
+              ? (threadsByRequest.get(row.connect_request_id) ?? [])
+              : [];
+            return (
+              <li
+                key={row.id}
+                className="flex flex-col gap-1.5 border-b border-border py-3"
+              >
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <p className="text-[14.5px]">
+                    <span className="font-medium">
+                      {row.reporter ? (
+                        <Link
+                          href={`/admin/profiles/${row.reporter.id}`}
+                          className="underline"
+                        >
+                          <UserText>{row.reporter.name || t("unknownUser")}</UserText>
+                        </Link>
+                      ) : (
+                        t("unknownUser")
+                      )}
+                    </span>{" "}
+                    <span className="text-muted">{t("reportedArrow")}</span>{" "}
+                    <span className="font-medium">
+                      {row.reported ? (
+                        <Link
+                          href={`/admin/profiles/${row.reported.id}`}
+                          className="underline"
+                        >
+                          <UserText>{row.reported.name || t("unknownUser")}</UserText>
+                        </Link>
+                      ) : (
+                        t("unknownUser")
+                      )}
+                    </span>
+                  </p>
                   {row.reported && !row.reported.is_active && (
-                    <span className="ms-2 rounded-sm border border-border px-2 py-0.5 text-xs text-muted">
+                    <span className="rounded-sm border border-border px-1.5 py-px text-[11px] text-muted">
                       {t("inactiveBadge")}
                     </span>
                   )}
-                </p>
-                <time className="text-xs text-muted" dateTime={row.created_at}>
-                  {new Date(row.created_at).toLocaleString(locale)}
-                </time>
-              </div>
-              <p className="text-sm">{row.reason}</p>
+                  <time
+                    className="ms-auto text-[13px] text-muted tabular-nums"
+                    dateTime={row.created_at}
+                  >
+                    {new Date(row.created_at).toLocaleString(locale)}
+                  </time>
+                </div>
 
-              {row.connect_request_id && (
-                <details className="border-t border-border pt-3">
-                  <summary className="cursor-pointer text-sm font-medium select-none">
-                    {t("reportedConversation")}
-                  </summary>
-                  <ol className="mt-3 flex flex-col gap-2">
-                    {(threadsByRequest.get(row.connect_request_id) ?? []).map(
-                      (message) => (
+                <p className="max-w-[85ch] text-[14.5px]">
+                  <UserText>{row.reason}</UserText>
+                </p>
+
+                {row.connect_request_id && (
+                  <details>
+                    <summary className="w-fit cursor-pointer text-[12.5px] text-primary underline select-none">
+                      {t("reportedConversation", { count: thread.length })}
+                    </summary>
+                    <ol className="mt-2 flex flex-col gap-2">
+                      {thread.map((message) => (
                         <li key={message.id} className="text-sm">
                           <span className="text-[11px] tracking-[0.14em] text-muted uppercase">
                             {nameById.get(message.sender_id) ?? t("unknownUser")}
                             {" · "}
                             {new Date(message.created_at).toLocaleString(locale)}
                           </span>
-                          <p className="whitespace-pre-wrap">{message.body}</p>
+                          <p className="whitespace-pre-wrap">
+                            <UserText>{message.body}</UserText>
+                          </p>
                         </li>
-                      ),
-                    )}
-                    {(threadsByRequest.get(row.connect_request_id) ?? [])
-                      .length === 0 && (
-                      <li className="text-sm text-muted">
-                        {t("conversationEmpty")}
-                      </li>
-                    )}
-                  </ol>
-                </details>
-              )}
-
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                {row.reported && (
-                  <AdminDeactivateButton
-                    profileId={row.reported.id}
-                    isActive={row.reported.is_active}
-                  />
+                      ))}
+                      {thread.length === 0 && (
+                        <li className="text-sm text-muted">
+                          {t("conversationEmpty")}
+                        </li>
+                      )}
+                    </ol>
+                  </details>
                 )}
-                <AdminDismissReportButton reportId={row.id} />
-              </div>
-            </li>
-          ))}
+
+                <div className="flex flex-wrap items-center gap-3 pt-0.5">
+                  {row.reported && (
+                    <AdminDeactivateButton
+                      profileId={row.reported.id}
+                      isActive={row.reported.is_active}
+                    />
+                  )}
+                  <AdminDismissReportButton reportId={row.id} />
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
 
