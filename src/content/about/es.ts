@@ -5,10 +5,12 @@ export const es: ProseDoc = {
   blocks: [
     {
       type: "p",
+      emphasis: "lead",
       text: "Chavrusa Link nació para responder a una necesidad sencilla dentro de la comunidad judía: facilitar que cada persona encuentre un compañero de estudio.",
     },
     {
       type: "p",
+      emphasis: "quote",
       text: "Estudiar con un javruta es esencial a la manera en que la Torá está destinada a aprenderse. Como enseñó el Mitteler Rebe, y como el Rebe recogió más tarde en el Hayom Yom (20 de Tevet), cuando dos personas estudian Torá juntas, sus dos almas divinas unen fuerzas frente a una sola alma natural. Estudiar juntos aporta una fuerza singular que el estudio en solitario no alcanza. Dos personas que aprenden juntas pueden desafiarse y apoyarse mutuamente, llegar a mayor profundidad, ganar más claridad y lograr más en su estudio.",
     },
     {
