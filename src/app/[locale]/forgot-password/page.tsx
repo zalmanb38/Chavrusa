@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
+import AuthCard from "@/components/AuthCard";
+import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("Auth");
@@ -43,13 +45,21 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[420px] flex-col gap-5 px-6 py-10 sm:py-14">
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
-        {t("forgotPasswordTitle")}
-      </h1>
-      <p className="text-sm text-muted">{t("forgotPasswordSubtitle")}</p>
+    <>
+      <PageMasthead src={MASTHEAD_PHOTOS.auth} width="form" priority>
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
+          {t("forgotPasswordTitle")}
+        </h1>
+      </PageMasthead>
 
-      <div className="flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6">
+      <AuthCard
+        intro={sent ? undefined : t("forgotPasswordSubtitle")}
+        footer={
+          <Link href="/login" className="font-medium text-primary underline">
+            {t("backToLogin")}
+          </Link>
+        }
+      >
         {sent ? (
           <p className="text-sm text-accent">{t("resetLinkSent")}</p>
         ) : (
@@ -71,19 +81,13 @@ export default function ForgotPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+              className="mt-1 rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
             >
               {t("sendResetLink")}
             </button>
           </form>
         )}
-      </div>
-
-      <p className="text-center text-sm text-muted">
-        <Link href="/login" className="font-medium text-primary underline">
-          {t("backToLogin")}
-        </Link>
-      </p>
-    </div>
+      </AuthCard>
+    </>
   );
 }

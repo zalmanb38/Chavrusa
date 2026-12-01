@@ -29,6 +29,7 @@ import { useTranslations } from "next-intl";
  */
 export default function PasswordField({
   label,
+  labelAction,
   name,
   hint,
   autoComplete,
@@ -37,6 +38,16 @@ export default function PasswordField({
 }: {
   /** Already translated by the caller, which holds the message namespace. */
   label: string;
+  /**
+   * A link sitting at the far end of the label's own row — "Forgot
+   * password?" on the log-in page, and nothing anywhere else.
+   *
+   * It used to hang below the field, right-aligned and pulled up by a
+   * negative margin, where it belonged to neither the field above it nor
+   * the button below. On the label row it reads as what it is: the other
+   * thing you can do about this password.
+   */
+  labelAction?: React.ReactNode;
   /** The key this field appears under in the form's data. */
   name: string;
   /** Already translated: the rule, shown before anyone can break it. */
@@ -52,7 +63,10 @@ export default function PasswordField({
 
   return (
     <div className="flex flex-col gap-1.5 text-sm">
-      <label htmlFor={id}>{label}</label>
+      <div className="flex items-baseline justify-between gap-3">
+        <label htmlFor={id}>{label}</label>
+        {labelAction}
+      </div>
 
       <div className="relative">
         <input

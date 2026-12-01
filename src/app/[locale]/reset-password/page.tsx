@@ -7,6 +7,8 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
 import PasswordField from "@/components/PasswordField";
+import AuthCard from "@/components/AuthCard";
+import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
 export default function ResetPasswordPage() {
   const t = useTranslations("Auth");
@@ -157,12 +159,23 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[420px] flex-col gap-5 px-6 py-10 sm:py-14">
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
-        {t("resetPasswordTitle")}
-      </h1>
+    <>
+      <PageMasthead src={MASTHEAD_PHOTOS.auth} width="form" priority>
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
+          {t("resetPasswordTitle")}
+        </h1>
+      </PageMasthead>
 
-      <div className="flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6">
+      <AuthCard
+        footer={
+          // The one step of the flow with no way back out of it until
+          // now: a link that has expired left the page with nothing on it
+          // but the refusal.
+          <Link href="/login" className="font-medium text-primary underline">
+            {t("backToLogin")}
+          </Link>
+        }
+      >
         {verifying ? (
           <p className="text-sm text-muted">{t("verifyingLink")}</p>
         ) : verifyError ? (
@@ -210,13 +223,13 @@ export default function ResetPasswordPage() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+              className="mt-1 rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
             >
               {t("resetPasswordButton")}
             </button>
           </form>
         )}
-      </div>
-    </div>
+      </AuthCard>
+    </>
   );
 }
