@@ -63,12 +63,15 @@ export default function ProfileForm({
   initialContacts,
   initialFullName,
   accountEmail,
+  titleInMasthead = false,
 }: {
   initialProfile: Profile | null;
   initialContacts: ProfileContacts | null;
   initialFullName: string;
   /** Offered as a one-click fill, never filled in by itself. */
   accountEmail: string;
+  /** The page is showing the heading above the form, in its masthead. */
+  titleInMasthead?: boolean;
 }) {
   const t = useTranslations("Profile");
   const tCommon = useTranslations("Common");
@@ -266,9 +269,13 @@ export default function ProfileForm({
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
-        {initialProfile?.name ? t("editTitle") : t("title")}
-      </h1>
+      {/* The page puts this in its masthead, over the photograph; it is
+          still rendered here wherever the form is used without one. */}
+      {!titleInMasthead && (
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
+          {initialProfile?.name ? t("editTitle") : t("title")}
+        </h1>
+      )}
       {!initialProfile?.name && (
         <p className="text-sm text-muted">{t("completeYourProfile")}</p>
       )}

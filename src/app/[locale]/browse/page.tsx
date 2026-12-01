@@ -39,6 +39,7 @@ import {
 import LocationFilter from "@/components/LocationFilter";
 import BrowseCard from "@/components/BrowseCard";
 import ImageSlot from "@/components/ImageSlot";
+import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 import BrowseWall from "@/components/BrowseWall";
 import MultiSelectFilter from "@/components/MultiSelectFilter";
 import FilterPopover from "@/components/FilterPopover";
@@ -374,9 +375,13 @@ export default async function BrowsePage({
   });
 
   return (
-    <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-11">
-      {/* ── Header block ───────────────────────────────────────────── */}
-      <div className="flex flex-wrap items-end justify-between gap-4 pt-6 pb-4">
+    <>
+      {/* ── Masthead ────────────────────────────────────── */}
+      <PageMasthead
+        src={suggestedView ? MASTHEAD_PHOTOS.suggested : MASTHEAD_PHOTOS.browse}
+        priority
+        className="flex flex-wrap items-end justify-between gap-4"
+      >
         <div className="flex flex-col gap-1">
           <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
             {t("title")}
@@ -413,7 +418,9 @@ export default async function BrowsePage({
             );
           })}
         </div>
-      </div>
+      </PageMasthead>
+
+      <div className="mx-auto w-full max-w-[1240px] px-6 pt-6 sm:px-11">
 
       {viewerHidden && (
         <div className="mb-6 flex flex-col gap-2 border-s-2 border-brass bg-surface p-4">
@@ -857,5 +864,6 @@ export default async function BrowsePage({
         </main>
       </div>
     </div>
+    </>
   );
 }
