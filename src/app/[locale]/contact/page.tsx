@@ -30,12 +30,19 @@ export default async function ContactPage({
   const t = await getTranslations("Contact");
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col gap-6 px-4 py-8">
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("title")}</h1>
+    <div className="mx-auto max-w-2xl px-4 py-8">
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
+        {t("title")}
+      </h1>
+      <div className="mt-1.5 border-t-2 border-brass" />
 
-      <ContactForm />
+      <div className="mt-6">
+        <ContactForm />
+      </div>
 
-      <p className="text-sm text-muted">
+      {/* The fallback for anyone the form fails, kept as a footnote under
+          a hairline rather than a paragraph with the weight of the form. */}
+      <p className="mt-6 border-t border-border pt-3 text-sm text-muted">
         {t("orEmail")}{" "}
         <a
           href={`mailto:${SUPPORT_EMAIL}`}

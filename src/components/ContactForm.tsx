@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import ErrorNote from "@/components/ErrorNote";
+import RequiredMark from "@/components/RequiredMark";
 
 const TOPICS = ["general", "safety", "technical", "feedback"] as const;
 
@@ -11,6 +12,10 @@ const fieldClass =
 
 export default function ContactForm() {
   const t = useTranslations("Contact");
+  // The legend sentence the profile form already uses, in all four
+  // languages — borrowed rather than re-worded, so the two forms say the
+  // same thing about the same asterisk.
+  const tProfile = useTranslations("Profile");
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -49,53 +54,72 @@ export default function ContactForm() {
     setSent(true);
   }
 
+  // One line under a brass rule, the way the other pages say a short
+  // thing — not a tinted box the size of the form it replaced.
   if (sent) {
     return (
-      <div className="rounded-2xl border border-accent/40 bg-accent/10 p-6">
+      <div className="py-1">
         <p className="font-medium">{t("successTitle")}</p>
-        <p className="mt-1 text-sm text-muted">{t("successBody")}</p>
+        <p className="mt-0.5 text-sm text-muted">{t("successBody")}</p>
       </div>
     );
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6"
-    >
-      <label className="flex flex-col gap-1.5 text-sm">
-        {t("nameLabel")}
-        <input
-          type="text"
-          required
-          maxLength={200}
-          autoComplete="name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className={fieldClass}
-        />
-      </label>
+    <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+      {/* Said once, at the top, the same way the profile form says it. */}
+      <p className="text-sm text-muted">
+        {/* An asterisk is a neutral character, so at the head of a Hebrew
+            line it would be laid out as if it belonged to the Latin run
+            and jump to the far end. bdi isolates it. */}
+        <bdi aria-hidden="true" className="text-clay">
+          *
+        </bdi>{" "}
+        {tProfile("requiredLegend")}
+      </p>
 
-      <label className="flex flex-col gap-1.5 text-sm">
-        {t("emailLabel")}
-        <input
-          type="email"
-          required
-          maxLength={320}
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className={fieldClass}
-        />
-      </label>
+      {/* Name and email are both short and both about the sender: one row
+          on anything wider than a phone, so the message field — the part
+          that actually takes thought — starts above the fold. */}
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <label className="flex flex-col gap-1.5 text-sm">
+          <span>
+            {t("nameLabel")} <RequiredMark />
+          </span>
+          <input
+            type="text"
+            required
+            maxLength={200}
+            autoComplete="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className={fieldClass}
+          />
+        </label>
 
-      <label className="flex flex-col gap-1.5 text-sm">
+        <label className="flex flex-col gap-1.5 text-sm">
+          <span>
+            {t("emailLabel")} <RequiredMark />
+          </span>
+          <input
+            type="email"
+            required
+            maxLength={320}
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className={fieldClass}
+          />
+        </label>
+      </div>
+
+      {/* Kept, and kept named "topic": the admin inbox files messages by
+          it and the spam badge reads it. */}
+      <label className="flex flex-col gap-1.5 text-sm sm:max-w-xs">
         {t("topicLabel")}
         <select
           value={topic}
-          onChange={(e) =>
-            setTopic(e.target.value as (typeof TOPICS)[number])
-          }
+          onChange={(e) => setTopic(e.target.value as (typeof TOPICS)[number])}
           className={fieldClass}
         >
           {TOPICS.map((key) => (
@@ -107,10 +131,12 @@ export default function ContactForm() {
       </label>
 
       <label className="flex flex-col gap-1.5 text-sm">
-        {t("messageLabel")}
+        <span>
+          {t("messageLabel")} <RequiredMark />
+        </span>
         <textarea
           required
-          rows={6}
+          rows={5}
           maxLength={5000}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
