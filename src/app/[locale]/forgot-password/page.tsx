@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
 import AuthCard from "@/components/AuthCard";
+import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("Auth");
@@ -44,42 +45,49 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <AuthCard
-      title={t("forgotPasswordTitle")}
-      intro={sent ? undefined : t("forgotPasswordSubtitle")}
-      footer={
-        <Link href="/login" className="font-medium text-primary underline">
-          {t("backToLogin")}
-        </Link>
-      }
-    >
-      {sent ? (
-        <p className="text-sm text-accent">{t("resetLinkSent")}</p>
-      ) : (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <label className="flex flex-col gap-1.5 text-sm">
-            {t("email")}
-            <input
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
-            />
-          </label>
+    <>
+      <PageMasthead src={MASTHEAD_PHOTOS.auth} width="form" priority>
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
+          {t("forgotPasswordTitle")}
+        </h1>
+      </PageMasthead>
 
-          {error && <ErrorNote>{error}</ErrorNote>}
+      <AuthCard
+        intro={sent ? undefined : t("forgotPasswordSubtitle")}
+        footer={
+          <Link href="/login" className="font-medium text-primary underline">
+            {t("backToLogin")}
+          </Link>
+        }
+      >
+        {sent ? (
+          <p className="text-sm text-accent">{t("resetLinkSent")}</p>
+        ) : (
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <label className="flex flex-col gap-1.5 text-sm">
+              {t("email")}
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
+              />
+            </label>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="mt-1 rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
-          >
-            {t("sendResetLink")}
-          </button>
-        </form>
-      )}
-    </AuthCard>
+            {error && <ErrorNote>{error}</ErrorNote>}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="mt-1 rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+            >
+              {t("sendResetLink")}
+            </button>
+          </form>
+        )}
+      </AuthCard>
+    </>
   );
 }

@@ -9,6 +9,7 @@ import GoogleSignInButton from "@/components/GoogleSignInButton";
 import ErrorNote from "@/components/ErrorNote";
 import PasswordField from "@/components/PasswordField";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
+import AuthCard from "@/components/AuthCard";
 
 export default function LoginPage() {
   const t = useTranslations("Auth");
@@ -54,9 +55,16 @@ export default function LoginPage() {
         <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("loginTitle")}</h1>
       </PageMasthead>
 
-    <div className="mx-auto flex w-full max-w-[420px] flex-col gap-5 px-6 pt-8 pb-12 sm:pt-10 sm:pb-16">
-
-      <div className="flex flex-col gap-6">
+      <AuthCard
+        footer={
+          <>
+            {t("noAccount")}{" "}
+            <Link href="/signup" className="font-medium text-primary underline">
+              {t("signupLink")}
+            </Link>
+          </>
+        }
+      >
         <GoogleSignInButton next={next} />
 
         <div className="flex items-center gap-3 text-xs text-muted">
@@ -79,36 +87,29 @@ export default function LoginPage() {
 
           <PasswordField
             label={t("password")}
+            labelAction={
+              <Link
+                href="/forgot-password"
+                className="text-xs text-primary underline"
+              >
+                {t("forgotPassword")}
+              </Link>
+            }
             name="password"
             autoComplete="current-password"
           />
-
-          <Link
-            href="/forgot-password"
-            className="-mt-2 self-end text-sm text-primary underline"
-          >
-            {t("forgotPassword")}
-          </Link>
 
           {error && <ErrorNote>{error}</ErrorNote>}
 
           <button
             type="submit"
             disabled={loading}
-            className="rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+            className="mt-1 rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
           >
             {t("loginButton")}
           </button>
         </form>
-      </div>
-
-      <p className="text-center text-sm text-muted">
-        {t("noAccount")}{" "}
-        <Link href="/signup" className="font-medium text-primary underline">
-          {t("signupLink")}
-        </Link>
-      </p>
-    </div>
+      </AuthCard>
     </>
   );
 }
