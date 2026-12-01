@@ -32,7 +32,7 @@ export const es: LegalContent = {
       },
       {
         type: "p",
-        text: "**Datos de contacto para la conexión.** Número de WhatsApp, número de teléfono o dirección de correo electrónico que elijas añadir, compartidos únicamente con un chavrusa y solo después de que ambos confirméis una sesión.",
+        text: "**Datos de contacto.** Número de WhatsApp, número de teléfono o dirección de correo electrónico que elijas añadir, compartidos únicamente con un chavrusa y solo después de que ambos confirméis una sesión.",
       },
       {
         type: "p",
