@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import ErrorNote from "@/components/ErrorNote";
 import { MAX_MESSAGE_LENGTH, type Message } from "@/lib/messages";
+import UserText from "@/components/UserText";
 
 /**
  * The conversation on a match page.
@@ -26,6 +27,11 @@ export default function MessageThread({
   partnerName: string;
 }) {
   const t = useTranslations("Messages");
+  // Rendered through next-intl rather than toLocaleString: the server
+  // formatted these in the server's locale and time zone and the browser
+  // then reformatted them in the reader's, which is a hydration mismatch
+  // on every thread with a message in it.
+  const format = useFormatter();
   const router = useRouter();
 
   const [messages, setMessages] = useState(initialMessages);
@@ -102,12 +108,10 @@ export default function MessageThread({
   }
 
   return (
-    <section className="flex flex-col gap-4 border-t border-border pt-6">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-[11.5px] tracking-[0.14em] text-muted uppercase">
-          {t("title")}
-        </h2>
-        <p className="text-xs text-muted">{t("hint")}</p>
+    <section className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1 border-t-2 border-border pt-3">
+        <h2 className="text-[17px] font-semibold">{t("title")}</h2>
+        <p className="text-[12.5px] text-muted">{t("hint")}</p>
       </div>
 
       {messages.length === 0 ? (
@@ -130,10 +134,16 @@ export default function MessageThread({
                       : "bg-surface"
                   }`}
                 >
-                  {message.body}
+                  {/* Somebody's own words, in whichever script they
+                      typed: isolated, so an English message in the Hebrew
+                      interface keeps its own punctuation at its own end. */}
+                  <UserText>{message.body}</UserText>
                 </div>
                 <span className="text-[11px] text-muted">
-                  {new Date(message.created_at).toLocaleString()}
+                  {format.dateTime(new Date(message.created_at), {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })}
                 </span>
               </li>
             );

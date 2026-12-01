@@ -96,5 +96,9 @@ export const MASTHEAD_PHOTOS = {
   suggested: "/photos/p2-seforim-shelf.jpg",
   requests: "/photos/p4-two-seforim.jpg",
   profile: "/photos/p1-gemara-shtender.jpg",
+  /* The page for one accepted chavrusa. A tefillin bag beside an open
+     gemara: the only unused frame left, and the one that still reads at
+     band height. */
+  match: "/photos/p7-tefillin-bag.jpg",
   auth: "/photos/p5-chumash-ribbon.jpg",
 } as const;
