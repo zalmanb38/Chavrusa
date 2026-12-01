@@ -335,13 +335,13 @@
     "closeDetails": "Fermer"
   },
   "Requests": {
-    "title": "Demandes de connexion",
-    "incomingTitle": "Demandes reçues",
+    "title": "Vos chavrusas",
+    "incomingTitle": "En attente de votre réponse",
     "outgoingTitle": "Demandes envoyées",
-    "matchedTitle": "Vos chavroutas",
+    "matchedTitle": "Apprendre ensemble",
     "noIncoming": "Aucune demande en attente.",
     "noOutgoing": "Vous n'avez encore envoyé aucune demande.",
-    "noMatched": "Pas encore de chavrouta — trouvez quelqu'un et envoyez une demande de connexion.",
+    "noMatched": "Pas encore de chavrusa — trouvez avec qui apprendre.",
     "accept": "Accepter",
     "decline": "Refuser",
     "pending": "En attente",
@@ -349,7 +349,14 @@
     "adminResolved": "Résolu — rejeté par l'administrateur du site",
     "removeResolved": "Supprimer",
     "viewProfile": "Voir le profil",
-    "unreadCount": "{count, plural, one {# nouveau message} other {# nouveaux messages}}"
+    "unreadCount": "{count, plural, one {# nouveau message} other {# nouveaux messages}}",
+    "waitingLede": "{count, plural, =1 {1 personne attend votre réponse.} other {# personnes attendent votre réponse.}}",
+    "askedToday": "demandé aujourd'hui",
+    "askedDays": "{count, plural, =1 {demandé hier} other {demandé il y a # jours}}",
+    "askedWeeks": "{count, plural, =1 {demandé la semaine dernière} other {demandé il y a # semaines}}",
+    "askedMonths": "{count, plural, =1 {demandé le mois dernier} other {demandé il y a # mois}}",
+    "chavrusaSince": "chavrusas depuis {month}",
+    "open": "Ouvrir"
   },
   "Schedule": {
     "proposeTitle": "Proposer un horaire",
