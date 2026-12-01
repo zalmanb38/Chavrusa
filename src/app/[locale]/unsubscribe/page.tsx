@@ -25,6 +25,55 @@ export async function generateMetadata({
 }
 
 /**
+ * The shell both states share.
+ *
+ * This is an arrival page, not a document: one sentence, one action, and
+ * nothing else on it. So it is centred in the space between nav and
+ * footer and held to a single short measure, rather than hugging the top
+ * left of an otherwise empty 900px screen. The brass rule carries the
+ * same job the heading rule does elsewhere — it marks the top of a
+ * statement — without introducing a box, which this design system
+ * doesn't use.
+ */
+function Arrival({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-[60vh] items-center px-4 py-12">
+      <div className="mx-auto flex w-full max-w-[26rem] flex-col items-center gap-4 text-center">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The mark above the heading.
+ *
+ * Square, hairline, 40px: the same vocabulary as everything else on the
+ * site, and quiet enough that it reads as punctuation rather than as an
+ * illustration. The tick is the one thing the page has to say before any
+ * of the words are read — this did happen, you can stop reading.
+ */
+function DoneMark() {
+  return (
+    <span
+      aria-hidden
+      className="flex size-10 items-center justify-center border border-brass"
+    >
+      <svg
+        viewBox="0 0 20 20"
+        className="size-5 text-sage-deep"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="square"
+      >
+        <path d="M4 10.5 L8 14.5 L16 5.5" />
+      </svg>
+    </span>
+  );
+}
+
+/**
  * Where the footer link in an email lands.
  *
  * Public by design, and it acts on arrival rather than asking for a
@@ -72,31 +121,43 @@ export default async function UnsubscribePage({
 
   if (!done || !claim || !token) {
     return (
-      <div className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-8">
+      <Arrival>
         <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
           {t("invalidTitle")}
         </h1>
-        <p className="text-base">{t("invalidBody")}</p>
-        <p>
-          <Link href="/profile" className="font-medium text-primary underline">
-            {t("profileLink")}
-          </Link>
-        </p>
-      </div>
+        <p className="text-base text-muted">{t("invalidBody")}</p>
+        {/* The only way onward from a dead link, so it carries the
+            weight of one rather than sitting as a line of body text. */}
+        <Link
+          href="/profile"
+          className="mt-1 rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+        >
+          {t("profileLink")}
+        </Link>
+      </Arrival>
     );
   }
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-8">
-      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("title")}</h1>
+    <Arrival>
+      <DoneMark />
+
+      <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
+        {t("title")}
+      </h1>
 
       <p className="text-base">
         {claim.list === "activity" ? t("activityBody") : t("communityBody")}
       </p>
 
-      <p className="text-sm text-muted">{t("accountNote")}</p>
-
-      <ResubscribeButton token={token} />
-    </div>
+      {/* Everything below the rule is the small print and the way back,
+          grouped tightly so the sentence above it can be the whole read
+          for anybody who stops there. */}
+      <div className="mt-3 flex flex-col items-center gap-3">
+        <hr className="w-10 border-0 border-t border-border" />
+        <p className="text-sm text-muted">{t("accountNote")}</p>
+        <ResubscribeButton token={token} />
+      </div>
+    </Arrival>
   );
 }
