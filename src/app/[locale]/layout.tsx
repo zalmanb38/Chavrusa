@@ -6,6 +6,7 @@ import "./globals.css";
 import { getTranslations } from "next-intl/server";
 import { routing, isRtl, type Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
+import MessageScreen from "@/components/MessageScreen";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { createClient } from "@/lib/supabase/server";
@@ -153,18 +154,18 @@ export default async function LocaleLayout({
           />
           <main className="flex-1">
             {suspended ? (
-              <div className="mx-auto flex max-w-md flex-col gap-3 px-4 py-24 text-center">
-                <h1 className="font-serif text-2xl font-medium">
-                  {t("suspendedTitle")}
-                </h1>
-                <p className="text-sm text-muted">{t("suspendedBody")}</p>
-                <Link
-                  href="/contact"
-                  className="mx-auto w-fit rounded-sm bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground"
-                >
-                  {t("suspendedContact")}
-                </Link>
-              </div>
+              <MessageScreen
+                title={t("suspendedTitle")}
+                body={t("suspendedBody")}
+                actions={
+                  <Link
+                    href="/contact"
+                    className="rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+                  >
+                    {t("suspendedContact")}
+                  </Link>
+                }
+              />
             ) : (
               children
             )}
