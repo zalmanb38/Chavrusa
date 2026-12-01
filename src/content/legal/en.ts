@@ -29,7 +29,7 @@ export const en: LegalContent = {
       },
       {
         type: "p",
-        text: "**Contact information for matching.** WhatsApp number, phone number, or email address that you choose to add, shared only with a Chavrusa after both of you confirm a session.",
+        text: "**Contact information.** WhatsApp number, phone number, or email address that you choose to add, shared only with a Chavrusa after both of you confirm a session.",
       },
       {
         type: "p",

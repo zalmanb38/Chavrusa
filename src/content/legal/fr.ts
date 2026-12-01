@@ -32,7 +32,7 @@ export const fr: LegalContent = {
       },
       {
         type: "p",
-        text: "**Coordonnées pour la mise en relation.** Numéro WhatsApp, numéro de téléphone ou adresse e-mail que vous choisissez d'ajouter, partagés uniquement avec un chavrusa, après que vous avez tous deux confirmé une séance.",
+        text: "**Coordonnées.** Numéro WhatsApp, numéro de téléphone ou adresse e-mail que vous choisissez d'ajouter, partagés uniquement avec un chavrusa, après que vous avez tous deux confirmé une séance.",
       },
       {
         type: "p",
