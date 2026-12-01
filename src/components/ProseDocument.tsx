@@ -25,7 +25,7 @@ export default function ProseDocument({
   translationNote?: string;
 }) {
   return (
-    <article className="mx-auto flex max-w-2xl flex-col gap-5 px-4 py-8">
+    <article className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-8">
       <header className="flex flex-col gap-2">
         <h1 className="border-b-[3px] border-primary pb-3 text-[1.9rem] font-semibold sm:text-[32px]">
           {doc.title}
@@ -44,7 +44,7 @@ export default function ProseDocument({
       {doc.blocks.map((block, i) => {
         if (block.type === "h2") {
           return (
-            <h2 key={i} className="mt-3 font-serif text-xl font-medium">
+            <h2 key={i} className="mt-4 font-serif text-[19px] font-semibold">
               {block.text}
             </h2>
           );
