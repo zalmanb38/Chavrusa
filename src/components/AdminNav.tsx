@@ -4,16 +4,29 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
 const TABS = [
-  { href: "/admin", key: "dashboardTitle" },
-  { href: "/admin/reports", key: "reportsTitle" },
-  { href: "/admin/photos", key: "photosTitle" },
-  { href: "/admin/matches", key: "matchesTitle" },
-  { href: "/admin/messages", key: "messagesTitle" },
-  { href: "/admin/users", key: "usersTitle" },
-  { href: "/admin/blocks", key: "blocksTitle" },
+  { href: "/admin", key: "dashboardTitle", queue: null },
+  { href: "/admin/reports", key: "reportsTitle", queue: "reports" },
+  { href: "/admin/photos", key: "photosTitle", queue: "photos" },
+  { href: "/admin/matches", key: "matchesTitle", queue: null },
+  { href: "/admin/messages", key: "messagesTitle", queue: "messages" },
+  { href: "/admin/users", key: "usersTitle", queue: null },
+  { href: "/admin/blocks", key: "blocksTitle", queue: null },
 ] as const;
 
-export default function AdminNav() {
+export interface AdminQueueCounts {
+  reports: number;
+  photos: number;
+  messages: number;
+}
+
+/**
+ * The admin tabs, with the three queues carrying their count.
+ *
+ * The counts ride in the nav rather than only on the dashboard because
+ * the one person who reads this area needs to know what is waiting from
+ * wherever they happen to be, not after a trip back to the dashboard.
+ */
+export default function AdminNav({ counts }: { counts?: AdminQueueCounts }) {
   const t = useTranslations("Admin");
   const pathname = usePathname();
 
@@ -29,18 +42,25 @@ export default function AdminNav() {
               (tab.href === "/admin/users" &&
                 pathname.startsWith("/admin/profiles"));
 
+        const waiting = tab.queue && counts ? counts[tab.queue] : 0;
+
         return (
           <Link
             key={tab.href}
             href={tab.href}
             aria-current={active ? "page" : undefined}
-            className={`shrink-0 rounded-t-lg border-b-2 px-3.5 py-2 text-sm transition-colors ${
+            className={`flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-1.5 text-sm transition-colors ${
               active
                 ? "border-primary font-medium text-foreground"
                 : "border-transparent text-muted hover:text-foreground"
             }`}
           >
             {t(tab.key)}
+            {waiting > 0 && (
+              <span className="bg-brass-tint px-1.5 text-[12px] leading-5 text-brass-deep tabular-nums">
+                {waiting}
+              </span>
+            )}
           </Link>
         );
       })}

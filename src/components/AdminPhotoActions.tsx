@@ -43,22 +43,16 @@ export default function AdminPhotoActions({
 
   return (
     <div className="flex flex-col gap-2 pt-1">
-      <input
-        type="text"
-        value={note}
-        maxLength={500}
-        placeholder={t("photoNotePlaceholder")}
-        onChange={(e) => setNote(e.target.value)}
-        className="rounded-xl border border-border bg-transparent px-3 py-2 text-sm"
-      />
-
-      <div className="flex flex-wrap gap-2">
+      {/* Buttons first and the note beside them: the note is used on a
+          minority of rejections, and giving it its own row above put a
+          text field between every photo and its verdict. */}
+      <div className="flex flex-wrap items-center gap-2">
         {status !== "approved" && (
           <button
             type="button"
             disabled={busy}
             onClick={() => review("approve")}
-            className="rounded-sm bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground disabled:opacity-60"
+            className="rounded-sm bg-primary px-3.5 py-1 text-[13px] font-semibold text-primary-foreground disabled:opacity-60"
           >
             {t("photoApprove")}
           </button>
@@ -68,11 +62,20 @@ export default function AdminPhotoActions({
             type="button"
             disabled={busy}
             onClick={() => review("reject")}
-            className="rounded-sm border border-border px-4 py-1.5 text-sm disabled:opacity-60"
+            className="rounded-sm border border-border px-3 py-1 text-[13px] disabled:opacity-60"
           >
             {t("photoReject")}
           </button>
         )}
+
+        <input
+          type="text"
+          value={note}
+          maxLength={500}
+          placeholder={t("photoNotePlaceholder")}
+          onChange={(e) => setNote(e.target.value)}
+          className="min-w-0 flex-1 border border-border bg-transparent px-2.5 py-1 text-[12.5px]"
+        />
       </div>
 
       {error && <ErrorNote>{error}</ErrorNote>}
