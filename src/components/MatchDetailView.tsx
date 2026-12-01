@@ -17,7 +17,7 @@ import ProfileDetails, {
 import BlockButton from "@/components/BlockButton";
 import type { StudySession } from "@/lib/sessions";
 import UserText from "@/components/UserText";
-import ImageSlot from "@/components/ImageSlot";
+import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
 export interface MatchContacts {
   whatsapp: string | null;
@@ -101,51 +101,32 @@ export default function MatchDetailView({
   const openSessions = sessions.filter((s) => s.status !== "cancelled");
 
   return (
-    <div className="mx-auto w-full max-w-[1100px] px-6 py-8 sm:px-8">
-      {/* The way back. A match page is always arrived at from the list of
-          them, and until now it was a dead end you left with the browser. */}
-      <Link
-        href="/requests"
-        className="inline-flex items-center gap-1.5 text-[13.5px] text-muted hover:text-brass"
-      >
-        <span aria-hidden className="rtl:rotate-180">
-          ←
-        </span>
-        {tRequests("title")}
-      </Link>
-
+    <>
       {/*
-        A photograph at the head of the page.
-
-        The density pass took the page down to type and hairlines, which
-        reads as efficient and a little bare — and this is the page two
-        people open to arrange learning together, so it is the one that
-        can least afford to feel like an admin screen. A slim band, in the
-        site's own art direction (objects and texts, never faces) and
-        through the same newsprint screen the rest of the photography
-        uses: a shelf of Shas, which is the room this page is about.
+        The page opens on a photograph, the way Browse, Requests and
+        Profile now do — the title block printed over it rather than
+        pushed down by it. This page's title block is a person: their
+        photograph, their name, and the way back to the list they came
+        from.
       */}
-      <ImageSlot
-        direction="A shelf of Shas, spines out"
-        src="/photos/p2-seforim-shelf.jpg"
-        alt=""
-        height={168}
-        className="mt-4 hidden sm:block [&_img]:object-[center_42%]"
-        priority
-      />
-      <ImageSlot
-        direction="A shelf of Shas, spines out"
-        src="/photos/p2-seforim-shelf.jpg"
-        alt=""
-        height={116}
-        className="mt-4 sm:hidden [&_img]:object-[center_42%]"
-        priority
-      />
+      <PageMasthead src={MASTHEAD_PHOTOS.match} width="profile" priority>
+        <div className="flex flex-col gap-3">
+          {/* The way back. A chavrusa page is always arrived at from the
+              list of them, and until now it was a dead end you left with
+              the browser button. */}
+          <Link
+            href="/requests"
+            className="inline-flex w-fit items-center gap-1.5 text-[13.5px] text-muted hover:text-brass"
+          >
+            <span aria-hidden className="rtl:rotate-180">
+              ←
+            </span>
+            {tRequests("title")}
+          </Link>
 
-      <div className="mt-6 flex flex-col gap-8 lg:grid lg:grid-cols-[20.5rem_1fr] lg:items-start lg:gap-12">
-        {/* ── Who you are learning with ─────────────────────────────── */}
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
-          <div className="flex items-start gap-4">
+          {/* Capped, so the ··· stays beside the name rather than
+              stranded at the far edge of a 1060px band. */}
+          <div className="flex max-w-[44em] items-start gap-4">
             {partnerPhotoUrl ? (
               /* Signed Supabase URLs are short-lived and host-specific, so
                  they don't fit next/image's remotePatterns model. */
@@ -160,20 +141,20 @@ export default function MatchDetailView({
             )}
 
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <h1 className="text-[22px] leading-tight font-semibold sm:text-[24px]">
+              <h1 className="text-[24px] leading-tight font-semibold sm:text-[28px]">
                 <UserText>{otherName}</UserText>
               </h1>
-              <ProfileHandle username={otherUsername} className="text-[13.5px]" />
-              {otherFullName && otherFullName !== otherName && (
-                <p className="text-[13.5px] text-muted">
-                  {t("fullNameLabel", { name: otherFullName })}
-                </p>
-              )}
-              {otherProfile?.city && (
-                <p className="text-[13.5px] text-muted">
-                  <UserText>{otherProfile.city}</UserText>
-                </p>
-              )}
+              <div className="flex flex-wrap items-baseline gap-x-3 text-[13.5px] text-muted">
+                <ProfileHandle username={otherUsername} />
+                {otherFullName && otherFullName !== otherName && (
+                  <span>{t("fullNameLabel", { name: otherFullName })}</span>
+                )}
+                {otherProfile?.city && (
+                  <span>
+                    <UserText>{otherProfile.city}</UserText>
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* Report, Block and End this match were three links at body
@@ -199,12 +180,14 @@ export default function MatchDetailView({
               />
             </CardMenu>
           </div>
+        </div>
+      </PageMasthead>
 
-          {otherProfile && (
-            <div className="border-t border-border pt-4">
-              <ProfileDetails profile={otherProfile} />
-            </div>
-          )}
+      <div className="mx-auto w-full max-w-[1060px] px-6 py-8 sm:px-8">
+      <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[19.5rem_1fr] lg:items-start lg:gap-12">
+        {/* ── Who you are learning with ─────────────────────────────── */}
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
+          {otherProfile && <ProfileDetails profile={otherProfile} />}
 
           {/* Contact details, which exist on this page only once a session
               is confirmed. Same gate as before; a quieter panel, because
@@ -327,6 +310,7 @@ export default function MatchDetailView({
           </Link>
         </p>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
