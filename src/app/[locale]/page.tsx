@@ -1,7 +1,7 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import ImageSlot from "@/components/ImageSlot";
 import ShareButton from "@/components/ShareButton";
 import LaunchProgress from "@/components/LaunchProgress";
 import LaunchStatsCard from "@/components/LaunchStatsCard";
@@ -74,8 +74,38 @@ export default async function HomePage({
   return (
     <div className="flex flex-col">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="mx-auto grid w-full max-w-[1240px] items-center gap-14 px-6 pt-16 pb-16 sm:px-14 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="flex flex-col items-start gap-5">
+      {/* Full-bleed masthead: the same single photograph, run to the
+          edge of the window and faded into the paper rather than parked
+          in a box beside the text. One picture, used properly. */}
+      {/* On a phone the photograph is a band of its own above the words:
+          a column 390px wide has no room beside the text for a picture to
+          be seen in, and behind the text it washes out to nothing. */}
+      <div className="relative h-[230px] w-full sm:hidden">
+        <Image
+          src="/photos/p1-gemara-shtender.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+          aria-hidden
+          className="halftone object-cover object-[60%_45%]"
+        />
+      </div>
+
+      <section className="relative isolate overflow-hidden">
+        <Image
+          src="/photos/p1-gemara-shtender.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          aria-hidden
+          className="-z-10 hidden object-cover object-[70%_40%] sm:block"
+        />
+        {/* Paper over the reading side, photograph over the far side.
+            Mirrored for Hebrew, where the reading side is the right. */}
+        <div className="absolute inset-0 -z-10 hidden bg-linear-to-r from-background from-30% via-background/85 to-background/25 sm:block rtl:bg-linear-to-l" />
+        <div className="mx-auto w-full max-w-[1240px] px-6 pt-10 pb-12 sm:px-14 sm:pt-24 sm:pb-24 lg:pt-28 lg:pb-28">
+          <div className="flex max-w-[34em] flex-col items-start gap-4">
           {/*
             Pirkei Avos 1:6. The nikud is part of the text and must not be
             stripped; lang and dir are set on the span itself because this
@@ -85,44 +115,41 @@ export default async function HomePage({
           <p
             lang="he"
             dir="rtl"
-            className="text-[32px] text-brass-deep"
+            className="text-[25px] text-brass-deep"
           >
             וּקְנֵה לְךָ חָבֵר
           </p>
 
-          <h1 className="max-w-[14em] text-[2.75rem] leading-[1.04] font-semibold sm:text-[3.875rem]">
+          <h1 className="max-w-[14em] text-[2.125rem] leading-[1.06] font-semibold sm:text-[3.125rem]">
             {t("heroTitle")}
           </h1>
 
-          <p className="max-w-[30em] text-[19px] leading-relaxed">
+          <p className="max-w-[34em] text-[16.5px] leading-[1.65]">
             {t("heroLead")}
           </p>
 
-          <div className="flex flex-wrap gap-3 pt-1">
+          {/* Each button sized to its own text rather than filling the
+              column: two full-width blocks stacked read as a form to work
+              through rather than as a choice between two ways in. */}
+          <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
             <Link
               href="/signup"
-              className="bg-primary px-[26px] py-[14px] text-base font-semibold text-primary-foreground hover:bg-slate-600"
+              className="bg-primary px-[22px] py-[11px] text-[15px] font-semibold text-primary-foreground hover:bg-slate-600"
             >
               {t("getStarted")}
             </Link>
             <Link
               href="/browse"
-              className="border border-border px-[26px] py-[14px] text-base hover:bg-surface"
+              className="border border-border px-[22px] py-[11px] text-[15px] hover:bg-surface"
             >
               {t("browseChavrusas")}
             </Link>
           </div>
 
-          <p className="text-[13.5px] text-muted">{t("heroReassurance")}</p>
+          <p className="text-[13px] text-muted">{t("heroReassurance")}</p>
         </div>
 
-        <ImageSlot
-          direction={t("heroImageDirection")}
-          src="/photos/p1-gemara-shtender.jpg"
-          alt=""
-          height={400}
-          priority
-        />
+        </div>
       </section>
 
       {/* ── Soft-launch progress ─────────────────────────────────────── */}
@@ -130,27 +157,34 @@ export default async function HomePage({
       <LaunchProgress />
 
       {/* ── How the matching works ───────────────────────────────────── */}
-      <section id="how" className="mx-auto w-full max-w-[1240px] px-6 pb-20 sm:px-14">
-        <div className="border-t border-border pt-6">
-          <h2 className="text-[30px] font-semibold">{t("howTitle")}</h2>
+      <section id="how" className="mx-auto w-full max-w-[1240px] px-6 pb-14 sm:px-14">
+        <div className="border-t border-border pt-5">
+          <h2 className="text-[24px] font-semibold">{t("howTitle")}</h2>
         </div>
 
         {/* Row gap is the larger one: once the grid folds to two columns and
             then one, the steps stack, and the space that reads as "between
             columns" horizontally is far too tight vertically. */}
-        <div className="mt-12 grid items-start gap-x-[34px] gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-7 grid items-start gap-x-[30px] gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((numeral, i) => (
-            <div key={numeral} className="flex flex-col border-t-2 border-brass pt-4">
-              <span className="mb-3 text-[48px] leading-none text-brass">
-                {numeral}
-              </span>
-              {/* Two lines' worth of floor: titles run to one or two lines
-                  depending on the language, and without it the bodies start
-                  at different heights across the four columns. */}
-              <h3 className="mb-2 text-[21px] font-semibold text-balance lg:min-h-[3em]">
-                {t(`step${i + 1}Title`)}
-              </h3>
-              <p className="text-[15px] leading-[1.7] text-muted text-pretty">
+            <div key={numeral} className="flex flex-col border-t-2 border-brass pt-3">
+              {/* The numeral sits on the title's own line rather than on a
+                  line of its own: four 48px figures each reserving a row
+                  was most of this section's height on a phone, and the
+                  number means nothing apart from the step it counts. */}
+              <div className="mb-1.5 flex items-baseline gap-2.5">
+                <span className="text-[26px] leading-none text-brass">
+                  {numeral}
+                </span>
+                {/* Two lines' worth of floor: titles run to one or two
+                    lines depending on the language, and without it the
+                    bodies start at different heights across the four
+                    columns. */}
+                <h3 className="text-[17.5px] leading-[1.25] font-semibold text-balance lg:min-h-[2.5em]">
+                  {t(`step${i + 1}Title`)}
+                </h3>
+              </div>
+              <p className="text-[14.5px] leading-[1.6] text-muted text-pretty">
                 {t(`step${i + 1}Body`)}
               </p>
             </div>
@@ -159,9 +193,9 @@ export default async function HomePage({
       </section>
 
       {/* ── What people are learning ─────────────────────────────────── */}
-      <section className="mx-auto w-full max-w-[1240px] px-6 pb-16 sm:px-14">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-border pt-6">
-          <h2 className="text-[30px] font-semibold">{t("subjectsTitle")}</h2>
+      <section className="mx-auto w-full max-w-[1240px] px-6 pb-12 sm:px-14">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-border pt-5">
+          <h2 className="text-[24px] font-semibold">{t("subjectsTitle")}</h2>
           <Link
             href="/browse"
             className="text-sm text-slate-600 underline hover:text-brass"
@@ -170,32 +204,36 @@ export default async function HomePage({
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+<div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {SUBJECTS.map((subject) => (
             <Link
               key={subject}
               href={{ pathname: "/browse", query: { topic: subject } }}
-              className="flex flex-col gap-1 bg-surface px-6 py-[22px] hover:bg-neutral-200"
+              className="flex flex-col gap-0.5 bg-surface px-4 py-3.5 hover:bg-neutral-200"
             >
-              {/* Hebrew as an accent inside an English interface — its own
+              {/* Hebrew as an accent inside the interface — its own
                   direction, not the tile's. dir stays for correct shaping,
-                  but the alignment is overridden: left to itself, rtl put
-                  this line in the tile's opposite corner from the English
-                  one below it. */}
+                  but on an English page the alignment is overridden, or
+                  rtl puts this line in the tile's opposite corner from the
+                  English one below it. On a Hebrew page the tile is
+                  already right-aligned and the override would be the thing
+                  splitting the two lines apart, so it is LTR-only. */}
               <span
                 lang="he"
                 dir="rtl"
-                className="text-left text-[26px] leading-tight text-brass-deep"
+                className="text-[20px] leading-tight text-brass-deep ltr:text-left"
               >
                 {topicNameHe(subject)}
               </span>
-              <span className="text-[17px]">{topicNameEn(subject)}</span>
+              <span className="text-[15px] leading-tight">
+                {topicNameEn(subject)}
+              </span>
               {/* Never shown as zero: a card reading "0 learners" is
                   worse than one that doesn't claim a number. An invitation
                   goes there instead, which also keeps every tile the same
                   height — a subject nobody has picked yet used to sit a
                   line shorter than its neighbours. */}
-              <span className="text-[12.5px] text-muted">
+              <span className="text-[12px] text-muted">
                 {(learnersByTopic.get(subject) ?? 0) > 0
                   ? t("subjectLearners", {
                       count: learnersByTopic.get(subject) ?? 0,
@@ -214,12 +252,14 @@ export default async function HomePage({
             sitting shorter and centered beside it. If the goal has been
             met, LaunchStatsCard renders nothing and the right column is
             simply air — which is the page's own rule for this layout. */}
-        <div className="mx-auto grid w-full max-w-[1240px] items-stretch gap-10 px-6 py-16 sm:px-14 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="flex flex-col gap-3">
-            <h2 className="text-[2rem] font-semibold sm:text-[38px]">
+        <div className="mx-auto grid w-full max-w-[1240px] items-stretch gap-8 px-6 py-12 sm:px-14 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="flex flex-col justify-center gap-3">
+            <h2 className="text-[1.75rem] font-semibold sm:text-[30px]">
               {t("ctaTitle")}
             </h2>
-            <p className="max-w-[34em] text-ivory/90">{t("ctaBody")}</p>
+            <p className="max-w-[34em] text-[15.5px] text-ivory/90">
+              {t("ctaBody")}
+            </p>
 
             {/*
               A plain GET form rather than a scripted capture: it hands the
@@ -230,7 +270,7 @@ export default async function HomePage({
             */}
             <form
               action={`/${locale}/signup`}
-              className="mt-2 flex max-w-[420px] flex-col gap-3"
+              className="mt-1.5 flex max-w-[460px] flex-col gap-2.5 sm:flex-row"
             >
               <label htmlFor="cta-email" className="sr-only">
                 {t("ctaEmailLabel")}
@@ -240,11 +280,11 @@ export default async function HomePage({
                 type="email"
                 name="email"
                 placeholder={t("ctaEmailPlaceholder")}
-                className="min-h-[46px] border border-ivory/30 bg-ivory/10 px-4 text-ivory placeholder:text-ivory/60 focus:border-ivory focus:outline-none"
+                className="min-h-[44px] flex-1 border border-ivory/30 bg-ivory/10 px-4 text-[15px] text-ivory placeholder:text-ivory/60 focus:border-ivory focus:outline-none"
               />
               <button
                 type="submit"
-                className="min-h-[46px] bg-brass px-6 font-semibold text-slate-900 hover:bg-brass-tint"
+                className="min-h-[44px] bg-brass px-6 text-[15px] font-semibold whitespace-nowrap text-slate-900 hover:bg-brass-tint"
               >
                 {t("getStarted")}
               </button>
@@ -257,8 +297,8 @@ export default async function HomePage({
         {/* Below the sign-up rather than beside it: passing the site on is
             the thing you do once you have read the case for it, and on a
             narrow screen this column order is the reading order. */}
-        <div className="mx-auto w-full max-w-[1240px] px-6 pb-14 sm:px-14">
-          <ShareButton className="border-t border-ivory/20 pt-5" />
+        <div className="mx-auto w-full max-w-[1240px] px-6 pb-10 sm:px-14">
+          <ShareButton className="border-t border-ivory/20 pt-4" />
         </div>
       </section>
     </div>
