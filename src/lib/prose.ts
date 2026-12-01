@@ -4,7 +4,18 @@
 // being reviewable.
 
 export type ProseBlock =
-  | { type: "p"; text: string }
+  | {
+      type: "p";
+      text: string;
+      /**
+       * Set only on About, whose renderer reads it. A `lead` paragraph is
+       * the standfirst; a `quote` paragraph is set apart behind a brass
+       * rule. Both are about how a paragraph is set, never about what it
+       * says — the words are identical either way. ProseDocument ignores
+       * the field, so Privacy and Terms are unaffected.
+       */
+      emphasis?: "lead" | "quote";
+    }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] };
 
