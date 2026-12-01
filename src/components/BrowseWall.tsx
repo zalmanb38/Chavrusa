@@ -4,10 +4,6 @@ import ImageSlot from "@/components/ImageSlot";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
 import type { TopicKey } from "@/lib/profile-options";
 
-// "Label — the only chrome voice": 11px here, matching ProfileDetails'
-// own field labels rather than the page's section labels.
-const labelClass = "text-[11px] tracking-[0.14em] text-muted uppercase";
-
 /**
  * What a signed-out visitor gets at /browse.
  *
@@ -62,7 +58,7 @@ export default async function BrowseWall({
   return (
     <div className="flex flex-col">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="mx-auto grid w-full max-w-[1240px] items-center gap-12 px-6 pt-10 pb-12 sm:px-14 lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="mx-auto grid w-full max-w-[1240px] items-center gap-10 px-6 pt-8 pb-10 sm:px-14 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="flex flex-col items-start gap-4">
           {/* A Hebrew run inside an otherwise-English page, so lang and dir
               sit on the line itself rather than on the section. */}
@@ -70,15 +66,15 @@ export default async function BrowseWall({
             מי לומד כאן
           </p>
 
-          <h1 className="text-[2.25rem] leading-[1.05] font-semibold sm:text-[3.25rem]">
+          <h1 className="text-[30px] leading-[1.08] font-semibold sm:text-[34px]">
             {t("heading")}
           </h1>
 
-          <p className="max-w-[24em] text-[19px] font-semibold text-balance sm:text-[21px]">
+          <p className="max-w-[24em] text-[20px] font-semibold text-balance sm:text-[22px]">
             {t("count", { count: learnerCount })}
           </p>
 
-          <p className="max-w-[32em] text-[17px] leading-relaxed">{t("body")}</p>
+          <p className="max-w-[34em] text-[16px] leading-relaxed">{t("body")}</p>
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
@@ -105,7 +101,7 @@ export default async function BrowseWall({
           direction={t("heroImageDirection")}
           src="/photos/p4-two-seforim.jpg"
           alt=""
-          height={360}
+          height={300}
           priority
         />
       </section>
@@ -117,75 +113,73 @@ export default async function BrowseWall({
         <section className="mx-auto w-full max-w-[1240px] px-6 pb-12 sm:px-14">
           <div className="border-t border-border pt-6">
             <h2 className="text-[24px] font-semibold">{t("previewTitle")}</h2>
-            <p className="mt-2 max-w-[40em] text-[15px] text-muted">
-              {t("previewBody")}
-            </p>
           </div>
 
-          <div className="mt-8 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
-            {subjects.map(({ topic, learners }) => (
-              <div
-                key={topic}
-                className="flex flex-col gap-3 bg-surface px-5 py-5"
-              >
-                <div className="flex items-start gap-3">
-                  {/* The portrait a signed-in visitor doesn't get either:
-                      photographs are match-only, so this one stays a
-                      shape at every stage. */}
-                  <span
-                    aria-hidden
-                    className="mt-0.5 h-10 w-10 shrink-0 rounded-full bg-neutral-300"
-                  />
-                  <span className="flex flex-col">
-                    <span className={labelClass}>{t("previewFocus")}</span>
-                    {/* A pure-Hebrew run, so bidi sets it right-to-left on
-                        its own; no dir of its own, which is what lets it
-                        align to the card's start edge in both directions
-                        instead of sitting in the opposite corner from the
-                        English name below it. */}
-                    <span
-                      lang="he"
-                      className="text-start text-[19px] leading-tight text-brass-deep"
-                    >
-                      {topicNameHe(topic)}
-                    </span>
-                    <span className="text-[16px] leading-tight">
-                      {topicNameEn(topic)}
-                    </span>
-                  </span>
-                </div>
+          {/*
+            A list of what is being learned here, not four card-shaped
+            blanks.
 
-                <span className="text-[12.5px] text-muted">
-                  {t("previewLearners", { count: learners })}
+            Everything this section may honestly show is two facts per
+            subject: its name and how many people here learn it. The
+            cards this replaces dressed those two facts as four
+            people — a grey portrait that stands for nobody, then
+            sixteen blurred bars standing in for availability, place and
+            frequency, each under its own copy of "Sign in to view full
+            profile". That was the tallest block on the page and the one
+            carrying the least: 520px on a desktop and 680px on a phone
+            to say four names and four numbers, with the picture of
+            absence louder than any of them.
+
+            The rule about not inventing listings is kept exactly — no
+            value here that isn't real. What goes is the decoration of
+            what's missing, which was never the point: the lock says
+            itself once, under the list, instead of four times inside it.
+            The rows are the site's own hairline vocabulary, so the list
+            reads as the same paper as a signed-in Browse row.
+          */}
+          <ul className="mt-6 grid border-border sm:grid-cols-2 sm:gap-x-12">
+            {subjects.map(({ topic, learners }) => (
+              /* The count follows the name rather than being pushed to
+                 the far end of the row. Justified against the column
+                 edge it sat 400px from the subject it counts, which is
+                 the same stranding the signed-in Browse rows were
+                 redesigned to stop — and the longest name then wrapped
+                 its number onto a line of its own. */
+              <li
+                key={topic}
+                className="flex flex-wrap items-baseline gap-x-3.5 gap-y-0.5 border-t border-border py-3.5"
+              >
+                <span className="flex flex-wrap items-baseline gap-x-2.5">
+                  {/* A pure-Hebrew run with no dir of its own, so bidi
+                      sets it right-to-left inside a line that keeps the
+                      page's own direction — which is what lets the pair
+                      start at the row's start edge in both locales. */}
+                  <span
+                    lang="he"
+                    className="text-[19px] leading-tight text-brass-deep"
+                  >
+                    {topicNameHe(topic)}
+                  </span>
+                  <span className="text-[16px] leading-tight">
+                    {topicNameEn(topic)}
+                  </span>
                 </span>
 
-                {/* The fields that belong to a person — availability,
-                    place, how often — behind the lock that actually
-                    holds them. Shapes, not sample values: inventing the
-                    values is the one thing this page must not do. */}
-                <div className="relative mt-1">
-                  <div
-                    aria-hidden
-                    className="flex min-h-[112px] flex-col justify-between gap-3 opacity-40 blur-[1.5px]"
-                  >
-                    <div className="h-3.5 w-4/5 bg-neutral-300" />
-                    <div className="h-3.5 w-3/5 bg-neutral-300" />
-                    <div className="h-3.5 w-2/3 bg-neutral-300" />
-                    <div className="h-3.5 w-1/2 bg-neutral-300" />
-                  </div>
-
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-center">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brass-tint">
-                      <LockIcon className="h-4 w-4 text-slate-900" />
-                    </span>
-                    <span className="text-[12.5px] leading-tight text-muted">
-                      {t("previewLocked")}
-                    </span>
-                  </div>
-                </div>
-              </div>
+                <span className="text-[13px] text-muted">
+                  {t("previewLearners", { count: learners })}
+                </span>
+              </li>
             ))}
-          </div>
+          </ul>
+
+          {/* The one sign-in line of the section, under the list it is
+              true of, rather than above it and again inside each of four
+              cards. "previewLocked" said the same thing in the singular
+              for a single card and has nothing left to label. */}
+          <p className="mt-5 flex items-start gap-2 text-[13.5px] text-muted">
+            <LockIcon className="mt-px h-[15px] w-[15px] shrink-0 text-brass" />
+            <span>{t("previewBody")}</span>
+          </p>
         </section>
       )}
 
@@ -221,29 +215,42 @@ export default async function BrowseWall({
         </div>
       </section>
 
-      {/* ── Closing panel ────────────────────────────────────────────── */}
-      {/* A tinted panel rather than the homepage's full-bleed band: this
-          page already carries a photograph above the fold, and two
-          full-width colour events would fight each other. */}
-      <section className="mx-auto w-full max-w-[1240px] px-6 pb-20 sm:px-14">
-        <div className="flex flex-col items-start justify-between gap-6 bg-slate-100 px-7 py-8 sm:px-10 sm:py-9 lg:flex-row lg:items-center">
+      {/* ── Closing band ─────────────────────────────────────────────── */}
+      {/*
+        The site's own closing band, which is the homepage's: deep slate,
+        ivory text, brass button. It used to be a pale-blue panel
+        (`bg-slate-100`), the one fill of that colour anywhere on the
+        site and a stranger on a warm paper ground — and it was the
+        loudest block on the page while carrying a near-repeat of the
+        hero three sections above it.
+
+        Full-bleed like the homepage's. The worry in the note this
+        replaces was that a second colour event would fight the
+        photograph; it doesn't, because they are a thousand pixels and
+        three sections apart, which is exactly the homepage's own
+        arrangement.
+      */}
+      <section className="bg-primary text-ivory">
+        <div className="mx-auto flex w-full max-w-[1240px] flex-col items-start justify-between gap-6 px-6 py-12 sm:px-14 lg:flex-row lg:items-center">
           <div className="flex max-w-[34em] flex-col gap-2">
-            <h2 className="text-[26px] font-semibold sm:text-[30px]">
+            <h2 className="text-[24px] font-semibold sm:text-[28px]">
               {t("finalTitle")}
             </h2>
-            <p className="text-[16px] leading-relaxed">{t("finalBody")}</p>
+            <p className="text-[15.5px] leading-relaxed text-ivory/90">
+              {t("finalBody")}
+            </p>
           </div>
 
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href={signupHref}
-              className="bg-primary px-[26px] py-[14px] text-base font-semibold text-primary-foreground hover:bg-slate-600"
+              className="bg-brass px-[26px] py-[13px] text-base font-semibold text-slate-900 hover:bg-brass-tint"
             >
               {t("createAccount")}
             </Link>
             <Link
               href={loginHref}
-              className="border border-border bg-background px-[26px] py-[14px] text-base hover:bg-surface"
+              className="border border-ivory/35 px-[26px] py-[13px] text-base hover:bg-ivory/10"
             >
               {t("signIn")}
             </Link>
