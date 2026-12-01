@@ -24,6 +24,7 @@ import {
 } from "@/lib/profile-options";
 import { topicName } from "@/lib/topic-names";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
+import { localeAlternates } from "@/lib/seo";
 import {
   PROFILE_COLUMNS,
   proximityOptions,
@@ -72,7 +73,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Nav" });
-  return { title: `${t("browse")} · Chavrusa Link` };
+  return {
+    title: `${t("browse")} · Chavrusa Link`,
+    // The filters live in the query string, so every filtered view points
+    // at the plain /browse address as its canonical one rather than
+    // asking to be indexed as a page of its own.
+    alternates: localeAlternates(locale, "/browse"),
+  };
 }
 
 export default async function BrowsePage({

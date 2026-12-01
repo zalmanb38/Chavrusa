@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ImageSlot from "@/components/ImageSlot";
@@ -6,6 +7,7 @@ import LaunchProgress from "@/components/LaunchProgress";
 import LaunchStatsCard from "@/components/LaunchStatsCard";
 import { createClient } from "@/lib/supabase/server";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
+import { localeAlternates } from "@/lib/seo";
 
 /**
  * The homepage, rebuilt to the Broadsheet handoff.
@@ -31,6 +33,17 @@ const SUBJECTS = [
 ] as const;
 
 const STEPS = ["1", "2", "3", "4"] as const;
+
+// The title stays the bare app name, inherited from the layout; this is
+// here only for the canonical and hreflang links.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return { alternates: localeAlternates(locale, "") };
+}
 
 export default async function HomePage({
   params,

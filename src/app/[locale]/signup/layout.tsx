@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { localeAlternates } from "@/lib/seo";
 
 /**
  * Here only to give the page a title of its own. The sign-up page is a
@@ -16,7 +17,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Nav" });
-  return { title: `${t("signup")} · Chavrusa Link` };
+  return {
+    title: `${t("signup")} · Chavrusa Link`,
+    alternates: localeAlternates(locale, "/signup"),
+  };
 }
 
 export default function SignupLayout({
