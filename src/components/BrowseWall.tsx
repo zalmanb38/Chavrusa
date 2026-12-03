@@ -289,58 +289,103 @@ export default async function BrowseWall({
                 .map(({ label, value }) => ({ label, value }));
 
               return (
-                // A hairline row, the same one BrowseCard draws: the
-                // point of this preview is that it is the real card, so
-                // it borrows the real card's shape rather than inventing
-                // a tile of its own.
-                <li
-                  key={i}
-                  className="flex items-start gap-3.5 border-t border-border py-4"
-                >
-                  {/* The slot everybody's row has. Most members keep
-                      their photo private, so this placeholder is the
-                      ordinary case on a signed-in row too — it is not
-                      standing in for something withheld here. */}
-                  <PhotoPlaceholder className="size-14 shrink-0" />
-
-                  <div className="flex min-w-0 flex-col gap-2">
+                // BrowseCard's own row, drawn from data that never
+                // carried a name. Same hairline, same photo slot, same
+                // tags, same action rail — a visitor should recognise
+                // this row when they sign in and meet it again.
+                <li key={i} className="flex flex-col border-t border-border py-4">
+                  <div className="flex items-start gap-3.5">
                     {/*
-                      No name line at all.
+                      The photo slot, blurred, with the brass lock the
+                      page already uses.
 
-                      The row this imitates opens with a name, and the
-                      obvious fill was Browse's own "A learner nearby" —
-                      the string the map uses where a row deliberately
-                      isn't named. But the map's rows really are nearby,
-                      and here the same words sit above "Israel" for a
-                      reader in Brooklyn. Zalman's call (3 Dec) was to
-                      drop the line rather than reword it: a stand-in for
-                      a name is still a picture of something missing, and
-                      the card says more without one.
+                      Nothing real is behind the blur: the function hands
+                      out no photograph at all, so this is the ordinary
+                      book placeholder with a filter on it. A CSS blur
+                      over a real image would be no privacy — the file
+                      would still be in the page.
                     */}
-                    {/* Labelled boxes, as on a Suggested row. A label
-                        over each value so the card reads as a profile
-                        rather than as a run of loose phrases. */}
-                    <dl className="flex flex-wrap gap-x-2 gap-y-1.5">
-                      {boxes.map(({ label, value }) => (
-                        <div
-                          key={label}
-                          className="flex min-w-0 flex-col gap-0.5 border-t border-brass bg-surface px-2.5 py-1.5"
-                        >
-                          <dt className={labelClass}>{label}</dt>
-                          <dd className="text-[14px] leading-snug">{value}</dd>
-                        </div>
-                      ))}
-                    </dl>
+                    <div className="relative size-14 shrink-0">
+                      <PhotoPlaceholder className="size-14 blur-[2.5px]" />
+                      <span className="absolute inset-0 flex items-center justify-center">
+                        <LockIcon className="h-4 w-4 text-brass" />
+                      </span>
+                    </div>
 
-                    {/* Where Connect sits on the real row. It is a sign-in
-                        link, not a dead button: a control that looks live
-                        and does nothing is worse than no control. */}
-                    <Link
-                      href={loginHref}
-                      className="mt-1 w-fit rounded-sm bg-accent/15 px-3.5 py-1.5 text-sm font-medium text-accent hover:bg-accent/25"
-                    >
-                      {t("signIn")}
-                    </Link>
+                    <div className="flex min-w-0 flex-col gap-2">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                        {/*
+                          Where the name goes.
+
+                          Blurred, because that is what Zalman asked for
+                          (3 Dec) — the row should look like the row you
+                          meet after signing in, with the private part
+                          smudged rather than missing. But the smudge is
+                          drawn, not applied: no name is sent to the
+                          browser, so there is nothing to read in the
+                          page source. Two marks rather than one, so it
+                          reads as a name rather than as a bar loading.
+                        */}
+                        <span
+                          aria-hidden
+                          className="flex h-[17px] items-center gap-1.5 blur-[3.5px]"
+                        >
+                          <span className="block h-[11px] w-[58px] bg-foreground/35" />
+                          <span className="block h-[11px] w-[34px] bg-foreground/35" />
+                        </span>
+                        {/*
+                          Where the city, region and country sit on a
+                          signed-in row. Blurred for the same reason as
+                          the name: in a community this size a
+                          neighbourhood and a subject together are a
+                          name. The country itself is readable, in the
+                          Place box below, so the row still says where
+                          somebody is without saying which street.
+                        */}
+                        <span
+                          aria-hidden
+                          className="flex h-[13px] items-center gap-1.5 blur-[3px]"
+                        >
+                          <span className="block h-[8px] w-[42px] bg-foreground/22" />
+                          <span className="block h-[8px] w-[52px] bg-foreground/22" />
+                          <span className="block h-[8px] w-[30px] bg-foreground/22" />
+                        </span>
+                      </div>
+
+                      {/* The labelled boxes from the row Zalman
+                          pointed at: Subject, When, Language, Place,
+                          each under its own label. */}
+                      <dl className="flex flex-wrap gap-x-2 gap-y-1.5">
+                        {boxes.map(({ label, value }) => (
+                          <div
+                            key={label}
+                            className="flex min-w-0 flex-col gap-0.5 border-t border-brass bg-surface px-2.5 py-1.5"
+                          >
+                            <dt className={labelClass}>{label}</dt>
+                            <dd className="text-[14px] leading-snug">{value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+
+                      {/* The action rail, in the place and the styling a
+                          signed-in row uses for Connect and More info.
+                          Both lead to the sign-in: a control that looks
+                          live and does nothing is worse than none. */}
+                      <div className="mt-1 flex items-center gap-3">
+                        <Link
+                          href={loginHref}
+                          className="w-fit rounded-sm bg-accent/15 px-3.5 py-1.5 text-sm font-medium text-accent hover:bg-accent/25"
+                        >
+                          {t("signIn")}
+                        </Link>
+                        <Link
+                          href={signupHref}
+                          className="text-[13.5px] text-slate-600 underline underline-offset-2 hover:text-brass"
+                        >
+                          {t("createAccount")}
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                 </li>
               );
