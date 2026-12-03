@@ -366,9 +366,6 @@ export default async function BrowsePage({
     timeOfDay: (v: string) => tProfile(timeOfDayMessageKey[v as TimeOfDay]),
     sessionLength: (v: string) => tProfile("sessionLengthValue", { minutes: Number(v) }),
     country: (v: string) => tLocation(`country_${v}`),
-    // One value, "1", so the chip is named after the filter rather than
-    // after what it holds.
-    notMatched: () => t("filterNotMatched"),
   });
 
   return (
@@ -545,27 +542,6 @@ export default async function BrowsePage({
             </button>
           </div>
 
-          {/*
-            Off by default, deliberately. Showing only unmatched people is
-            a reasonable thing to want, but as a default it would hide
-            everyone who has found one chavrusa and is looking for a
-            second — which is the case this whole feature exists to keep
-            open.
-
-            A bare checkbox with no value: present in the query means on,
-            which is also what makes the "clear all" link and the chips
-            above the results work on it without a special case.
-          */}
-          <label className="flex w-fit items-center gap-2 text-[13.5px]">
-            <input
-              type="checkbox"
-              name="notMatched"
-              value="1"
-              defaultChecked={Boolean(filters.notMatched)}
-              className="accent-primary"
-            />
-            {t("filterNotMatched")}
-          </label>
 
           {/*
             A plain <details> rather than a client component: it needs no

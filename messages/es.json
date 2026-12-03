@@ -188,7 +188,7 @@
     "lookingToggle": "Estoy buscando Chavrusa",
     "lookingHint": "Deja esta casilla marcada mientras estés abierto a estudiar con alguien nuevo: es lo que te hace aparecer al explorar y en el mapa. Si lo desactivas, tu perfil deja de verse.",
     "lookingMatchedNote": "Si ya estás estudiando con alguien, puedes dejar esto activado para encontrar una Chavrusa para otro tema.",
-    "topicsMatchedHint": "¿Ya estudias uno de estos con alguien? Desmárcalo y deja los demás — sigues siendo visible para los temas en los que aún buscas Chavrusa."
+    "topicsMatchedHint": "Marca solo los temas para los que todavía buscas un chavrusa. Si ya tienes uno para un tema, déjalo sin marcar."
   },
   "ProfileProgress": {
     "label": "Progreso del perfil",
@@ -323,7 +323,6 @@
     "widenSearch": "Ampliar la búsqueda",
     "emptyTitle": "Todavía no hay nadie que mostrar.",
     "emptyBody": "La lista se irá llenando conforme se una más gente. Si conoces a alguien que busca un chavrusa, invitarlo es la forma más rápida de llenarla.",
-    "filterNotMatched": "Solo personas que aún no tienen Chavrusa",
     "notLookingTitle": "Tu perfil está oculto al explorar",
     "notLookingBody": "Has desactivado la búsqueda de Chavrusa, así que nadie puede encontrarte aquí. Tus conexiones, tus sesiones y tus mensajes no se ven afectados.",
     "notLookingFix": "Volver a activarlo",

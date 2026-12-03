@@ -188,7 +188,7 @@
     "lookingToggle": "I'm looking for a Chavrusa",
     "lookingHint": "Leave this checked while you're open to learning with someone new — it's what puts you in Browse and on the map. Turn it off and your profile is hidden.",
     "lookingMatchedNote": "If you're already learning with someone, you can leave this on to find a Chavrusa for a different subject.",
-    "topicsMatchedHint": "Already learning one of these with someone? Uncheck it and leave the rest on — you stay findable for the subjects you still want a Chavrusa for."
+    "topicsMatchedHint": "Check only the subjects you still want a Chavrusa for. If you already have someone for a subject, leave it unchecked."
   },
   "ProfileProgress": {
     "label": "Profile progress",
@@ -323,7 +323,6 @@
     "widenSearch": "Widen the search",
     "emptyTitle": "Nobody to show yet.",
     "emptyBody": "As more people join, this fills up. If you know somebody looking for a Chavrusa, inviting them is the quickest way to fill it.",
-    "filterNotMatched": "Only people without a Chavrusa yet",
     "notLookingTitle": "Your profile is hidden from Browse",
     "notLookingBody": "You've turned off looking for a Chavrusa, so nobody can find you here. Your matches, sessions and messages are unaffected.",
     "notLookingFix": "Turn it back on",
