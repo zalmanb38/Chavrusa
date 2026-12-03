@@ -113,14 +113,18 @@ export interface SuggestionResult {
   heldBack: number;
 }
 
-/** Shown per subject before "see all" takes over. */
-export const PER_TOPIC = 4;
+/**
+ * Shown per subject before "see all" takes over. A subject is a row that
+ * scrolls sideways, so this is how far the arrows can travel rather than
+ * how much paper the section costs: three are in view at any moment.
+ */
+export const PER_TOPIC = 12;
 /**
  * Rows on the page, however many subjects the viewer lists. Rows and not
  * people: one person can appear under each subject they share, so a page
  * of twenty-four rows may be a dozen people seen from several angles.
  */
-export const TOTAL_ROWS = 24;
+export const TOTAL_ROWS = 48;
 
 const levelIndex = (level: Level | null): number =>
   level ? LEVELS.indexOf(level) : -1;

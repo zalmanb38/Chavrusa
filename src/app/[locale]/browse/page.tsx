@@ -311,16 +311,13 @@ export default async function BrowsePage({
     totalDiscoverable = count ?? 0;
   }
 
-  // The list is in two parts, and the order is the point: whoever is free
-  // comes first, and the people already learning sit at the end under a
-  // heading that says so. They stay on the page — one chavrusa for Gemara
-  // is no reason to be unreachable about Chumash — but nobody has to read
-  // past them to find somebody unattached.
-  //
-  // The map gets no sections: there is no "bottom" of a map, so there the
-  // card says it for itself.
-  const freeToStart = profiles.filter((p) => p.match_count === 0);
-  const alreadyLearning = profiles.filter((p) => p.match_count > 0);
+  // One list, in one order. It used to be split, with everybody who had
+  // a chavrusa pushed to the bottom under a heading that explained why —
+  // but the subjects on a profile are the subjects that person still
+  // wants somebody for, so a chavrusa for Gemara says nothing about the
+  // Chumash they are listed under. Sorting on it ranked people by a fact
+  // that has no bearing on the pairing in front of the reader.
+  // (Zalman, 2 Dec 2026.)
 
   // Suggestions are arithmetic over the rows already read — no second
   // query, no stored ranking, nothing anybody else can see.
@@ -369,9 +366,6 @@ export default async function BrowsePage({
     timeOfDay: (v: string) => tProfile(timeOfDayMessageKey[v as TimeOfDay]),
     sessionLength: (v: string) => tProfile("sessionLengthValue", { minutes: Number(v) }),
     country: (v: string) => tLocation(`country_${v}`),
-    // One value, "1", so the chip is named after the filter rather than
-    // after what it holds.
-    notMatched: () => t("filterNotMatched"),
   });
 
   return (
@@ -554,27 +548,6 @@ export default async function BrowsePage({
             </button>
           </div>
 
-          {/*
-            Off by default, deliberately. Showing only unmatched people is
-            a reasonable thing to want, but as a default it would hide
-            everyone who has found one chavrusa and is looking for a
-            second — which is the case this whole feature exists to keep
-            open.
-
-            A bare checkbox with no value: present in the query means on,
-            which is also what makes the "clear all" link and the chips
-            above the results work on it without a special case.
-          */}
-          <label className="flex w-fit items-center gap-2 text-[13.5px]">
-            <input
-              type="checkbox"
-              name="notMatched"
-              value="1"
-              defaultChecked={Boolean(filters.notMatched)}
-              className="accent-primary"
-            />
-            {t("filterNotMatched")}
-          </label>
 
           {/*
             A plain <details> rather than a client component: it needs no
@@ -815,12 +788,12 @@ export default async function BrowsePage({
             />
           ) : (
             <>
-              {freeToStart.length > 0 && (
+              {profiles.length > 0 && (
                 /* Two columns from xl. A row that fills the width of a
                    desktop holds one person's name and then 700px of
                    paper; two of them hold two people. */
                 <ul className="grid gap-x-10 xl:grid-cols-2">
-                  {freeToStart.map((profile) => (
+                  {profiles.map((profile) => (
                     <BrowseCard
                       key={profile.id}
                       profile={profile}
@@ -835,34 +808,6 @@ export default async function BrowsePage({
                 </ul>
               )}
 
-              {alreadyLearning.length > 0 && (
-                <section className="flex flex-col gap-1 pt-6">
-                  {/* Section voice, not a second page heading: the same
-                      quiet uppercase label the filters use, so the list
-                      below it reads as a continuation rather than a
-                      different kind of result. */}
-                  <h2 className={filterLabelClass}>
-                    {t("matchedSectionTitle")}
-                  </h2>
-                  <p className="text-[13px] text-muted">
-                    {t("matchedSectionBody")}
-                  </p>
-                  <ul className="mt-2 grid gap-x-10 xl:grid-cols-2">
-                    {alreadyLearning.map((profile) => (
-                      <BrowseCard
-                        key={profile.id}
-                        profile={profile}
-                        currentUserId={user.id}
-                        connectStatus={connectStatuses[profile.id]?.status ?? "none"}
-                        requestId={connectStatuses[profile.id]?.requestId ?? null}
-                        retryAfter={connectStatuses[profile.id]?.retryAfter ?? null}
-                        photoUrl={photoUrls[profile.id] ?? null}
-                        showName
-                      />
-                    ))}
-                  </ul>
-                </section>
-              )}
             </>
           )}
             </>

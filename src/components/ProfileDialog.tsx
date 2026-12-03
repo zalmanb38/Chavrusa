@@ -40,7 +40,6 @@ export default function ProfileDialog({
   name,
   photoUrl = null,
   labelledById,
-  matchedNote = false,
   children,
   onClose,
 }: {
@@ -49,8 +48,6 @@ export default function ProfileDialog({
   name: string;
   photoUrl?: string | null;
   labelledById: string;
-  /** True where the card says they already have a chavrusa. */
-  matchedNote?: boolean;
   /** The action rail, repeated at the foot of the dialog. */
   children?: React.ReactNode;
   onClose: () => void;
@@ -228,7 +225,6 @@ export default function ProfileDialog({
               <span>
                 <UserText>{place}</UserText>
               </span>
-              {matchedNote && <span>{t("alreadyLearning")}</span>}
             </div>
           </div>
         </div>

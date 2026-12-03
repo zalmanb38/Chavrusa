@@ -18,10 +18,8 @@ import CardMenu from "@/components/CardMenu";
  * One learner, as shown in Browse.
  *
  * Shared by the list and the map so the two can't drift apart as either
- * one is edited. Two props are the difference between them: `showName`,
- * because a map cluster deliberately doesn't attach names to a place, and
- * `showMatchedNote`, because the list says it with a section heading and
- * a map has no bottom to put one at.
+ * one is edited. One prop is the difference between them: `showName`,
+ * because a map cluster deliberately doesn't attach names to a place.
  *
  * The photo slot is always drawn, with or without a photo in it. Most
  * people's will be private — the default — and a row that only grows a
@@ -36,7 +34,6 @@ export default function BrowseCard({
   retryAfter,
   photoUrl = null,
   showName,
-  showMatchedNote = false,
 }: {
   profile: Profile;
   currentUserId: string;
@@ -49,7 +46,6 @@ export default function BrowseCard({
    */
   photoUrl?: string | null;
   showName: boolean;
-  showMatchedNote?: boolean;
 }) {
   const t = useTranslations("Browse");
   const tNav = useTranslations("Nav");
@@ -129,19 +125,11 @@ export default function BrowseCard({
             <ProfileLocation profile={profile} />
           </span>
           {/*
-            Somebody learning with one chavrusa may still be looking for
-            another, so this says what is true rather than closing the
-            card: they are here because they are still looking, and the
-            person reading deserves to know they are not the first.
-
-            Meta voice like the location beside it, and no box — a badge
-            would read as a status the card is about.
+            No "already has a chavrusa" line. Whether somebody is learning
+            something else with somebody else has no bearing on the
+            subject they are listed under here, which is a subject they
+            still want a chavrusa for. (Zalman, 2 Dec 2026.)
           */}
-          {showMatchedNote && profile.match_count > 0 && (
-            <span className="text-[13px] text-muted">
-              {t("alreadyLearning")}
-            </span>
-          )}
         </div>
 
         <ProfileDetails profile={profile} compact />
@@ -179,7 +167,6 @@ export default function BrowseCard({
           name={displayName}
           photoUrl={photoUrl}
           labelledById={headingId}
-          matchedNote={showMatchedNote && profile.match_count > 0}
           onClose={() => setDetailsOpen(false)}
         >
           {connect}

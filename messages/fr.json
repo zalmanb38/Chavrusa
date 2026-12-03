@@ -188,7 +188,7 @@
     "lookingToggle": "Je cherche un Chavrusa",
     "lookingHint": "Laissez cette case cochée tant que vous êtes ouvert à étudier avec quelqu'un de nouveau — c'est elle qui vous fait apparaître dans la recherche et sur la carte. Désactivez-la et votre profil n'est plus visible.",
     "lookingMatchedNote": "Si vous étudiez déjà avec quelqu'un, vous pouvez laisser cette option activée pour trouver un Chavrusa pour un autre sujet.",
-    "topicsMatchedHint": "Vous étudiez déjà l'un de ces sujets avec quelqu'un ? Décochez-le et laissez les autres cochés — vous restez visible pour les sujets pour lesquels vous cherchez encore un Chavrusa."
+    "topicsMatchedHint": "Cochez seulement les sujets pour lesquels vous cherchez encore un chavrusa. Si vous en avez déjà un pour un sujet, ne le cochez pas."
   },
   "ProfileProgress": {
     "label": "Progression du profil",
@@ -323,13 +323,9 @@
     "widenSearch": "Élargir la recherche",
     "emptyTitle": "Personne à afficher pour l'instant.",
     "emptyBody": "La liste se remplira à mesure que d'autres nous rejoignent. Si vous connaissez quelqu'un qui cherche un chavrusa, l'inviter est le moyen le plus rapide de la remplir.",
-    "alreadyLearning": "A déjà un Chavrusa",
-    "filterNotMatched": "Uniquement les personnes sans Chavrusa",
     "notLookingTitle": "Votre profil n'apparaît pas dans la recherche",
     "notLookingBody": "Vous avez désactivé la recherche d'un Chavrusa, donc personne ne peut vous trouver ici. Vos mises en relation, vos séances et vos messages ne sont pas affectés.",
     "notLookingFix": "Réactiver",
-    "matchedSectionTitle": "Étudient déjà avec quelqu'un",
-    "matchedSectionBody": "Ils ont un Chavrusa et restent ouverts à un autre.",
     "suggestedView": "Suggestions",
     "moreInfo": "Plus d'infos",
     "closeDetails": "Fermer"
@@ -822,6 +818,8 @@
     "placeRemote": "À distance vous convient à tous les deux",
     "sectionCount": "{count, plural, =1 {# autre personne étudie cela} other {# autres personnes étudient cela}}",
     "seeAll": "Voir tous ceux qui étudient {subject}",
+    "carouselPrev": "Suggestions précédentes",
+    "carouselNext": "Plus de suggestions",
     "noSubjectsTitle": "Dites ce que vous étudiez et cette page se remplira.",
     "noSubjectsBody": "Les suggestions se construisent à partir des sujets de votre profil. Ajoutez-en un ou deux et nous pourrons vous proposer des personnes qui étudient la même chose.",
     "noSubjectsCta": "Ajouter mes sujets",
