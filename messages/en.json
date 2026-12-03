@@ -787,7 +787,7 @@
     "channelSms": "Text message",
     "channelBoth": "Email and text message",
     "needsVerified": "needs a verified number",
-    "verifyPrompt": "Verify your phone number above to get text messages. Some email providers file our mail under promotions, and a text does not get filed anywhere.",
+    "verifyPrompt": "Verify your phone number above to get text messages. Some providers place our emails under promotions.",
     "sentTo": "Texts go to",
     "stopNote": "Reply STOP to any text to turn them off. Message and data rates may apply.",
     "optedOut": "You replied STOP, so texts are off. Choose text message again to turn them back on.",
