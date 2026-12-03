@@ -227,6 +227,11 @@ export default async function BrowseWall({
                   ? tLocation(`country_${card.country}`)
                   : "";
 
+              // Always the same four, in the same order, on every
+              // card — Zalman's rule (3 Dec): a reader learns the shape
+              // once and then reads down it. A box with nothing in it
+              // shows a dash and goes quiet rather than disappearing,
+              // which would shuffle the ones around it.
               const boxes: { label: string; value: string }[] = [
                 {
                   label: tSuggested("dimSubject"),
@@ -273,9 +278,7 @@ export default async function BrowseWall({
                 {
                   label: tSuggested("dimPlace"),
                   // The country rides here rather than on a line of its
-                  // own: with no name above it, a bare country sitting
-                  // alone at the top of the card read as a heading for
-                  // the whole card rather than as one fact about it.
+                  // own, because the line it used to sit on is a smudge.
                   value: [
                     place,
                     card.preference &&
@@ -284,16 +287,21 @@ export default async function BrowseWall({
                     .filter(Boolean)
                     .join(" · "),
                 },
-              ]
-                .filter((box) => box.value)
-                .map(({ label, value }) => ({ label, value }));
+              ];
 
               return (
                 // BrowseCard's own row, drawn from data that never
                 // carried a name. Same hairline, same photo slot, same
-                // tags, same action rail — a visitor should recognise
+                // tags — a visitor should recognise
                 // this row when they sign in and meet it again.
-                <li key={i} className="flex flex-col border-t border-border py-4">
+                // The hover tint a Suggested card carries, so the row
+                // reads as one block under the pointer rather than as
+                // loose boxes. Pulled out by its own padding so the
+                // tinted area is the card, not the text inside it.
+                <li
+                  key={i}
+                  className="-mx-3 flex flex-col border-t border-border px-3 py-4 transition-colors hover:bg-surface"
+                >
                   <div className="flex items-start gap-3.5">
                     {/*
                       The photo slot, blurred, with the brass lock the
@@ -353,38 +361,33 @@ export default async function BrowseWall({
                       </div>
 
                       {/* The labelled boxes from the row Zalman
-                          pointed at: Subject, When, Language, Place,
-                          each under its own label. */}
-                      <dl className="flex flex-wrap gap-x-2 gap-y-1.5">
+                          pointed at: Subject, When, Language, Place.
+                          A grid rather than a wrapping line, so every
+                          box on every card is the same width and the
+                          four read as a block — the wrapping version
+                          gave each card a different ragged shape. */}
+                      <dl className="grid grid-cols-2 gap-x-2.5 gap-y-2">
                         {boxes.map(({ label, value }) => (
                           <div
                             key={label}
-                            className="flex min-w-0 flex-col gap-0.5 border-t border-brass bg-surface px-2.5 py-1.5"
+                            className={`flex min-w-0 flex-col gap-0.5 border-t-2 px-2.5 py-1.5 ${
+                              value
+                                ? "border-brass bg-neutral-100"
+                                : "border-neutral-300 bg-transparent"
+                            }`}
                           >
                             <dt className={labelClass}>{label}</dt>
-                            <dd className="text-[14px] leading-snug">{value}</dd>
+                            <dd
+                              className={`text-[14px] leading-snug ${
+                                value ? "" : "text-neutral-400"
+                              }`}
+                            >
+                              {value || "—"}
+                            </dd>
                           </div>
                         ))}
                       </dl>
 
-                      {/* The action rail, in the place and the styling a
-                          signed-in row uses for Connect and More info.
-                          Both lead to the sign-in: a control that looks
-                          live and does nothing is worse than none. */}
-                      <div className="mt-1 flex items-center gap-3">
-                        <Link
-                          href={loginHref}
-                          className="w-fit rounded-sm bg-accent/15 px-3.5 py-1.5 text-sm font-medium text-accent hover:bg-accent/25"
-                        >
-                          {t("signIn")}
-                        </Link>
-                        <Link
-                          href={signupHref}
-                          className="text-[13.5px] text-slate-600 underline underline-offset-2 hover:text-brass"
-                        >
-                          {t("createAccount")}
-                        </Link>
-                      </div>
                     </div>
                   </div>
                 </li>
