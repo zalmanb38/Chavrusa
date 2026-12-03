@@ -10,9 +10,14 @@
 --
 --   id, name, username, photo   nothing that identifies or lets a row be
 --                               followed back to a person.
---   city, region, neighborhood  country only. With a community this
---                               size a neighbourhood plus a subject is a
---                               name to anybody local.
+--   neighborhood                the one piece of the address that, with
+--                               a subject beside it, is a name to
+--                               anybody local. City and region are
+--                               returned: they are what a signed-in
+--                               Browse or Suggested row already shows,
+--                               and Zalman's call (3 Dec) was that a
+--                               country on its own tells a visitor
+--                               nothing worth reading.
 --   availability, blurb         free text. People write their shul, their
 --                               seder and their phone number in these,
 --                               and no amount of coarsening fixes that.
@@ -35,10 +40,17 @@
 --
 -- Safe to re-run.
 
-create or replace function public.browse_preview_cards(wanted integer default 4)
+-- The returned columns changed on 3 Dec (city and region added), and
+-- Postgres will not replace a function whose OUT columns differ, so the
+-- old one is dropped first. Harmless where it does not exist.
+drop function if exists public.browse_preview_cards(integer);
+
+create function public.browse_preview_cards(wanted integer default 4)
 returns table (
   topics text[],
   level text,
+  city text,
+  region text,
   country text,
   preference text,
   frequency text,
@@ -52,7 +64,7 @@ stable
 security definer
 set search_path = public
 as $$
-  select p.topics, p.level, p.country, p.preference, p.frequency,
+  select p.topics, p.level, p.city, p.region, p.country, p.preference, p.frequency,
          p.time_of_day, p.session_length, p.languages, p.study_languages
   from public.profiles p
   where p.is_active

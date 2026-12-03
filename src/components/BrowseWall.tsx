@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ImageSlot from "@/components/ImageSlot";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
+import { formatLocationShort } from "@/lib/locations";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
 import {
   frequencyMessageKey,
@@ -18,6 +19,8 @@ import {
 export type PreviewCard = {
   topics: string[] | null;
   level: string | null;
+  city: string | null;
+  region: string | null;
   country: string | null;
   preference: string | null;
   frequency: string | null;
@@ -220,12 +223,22 @@ export default async function BrowseWall({
             {cards.map((card, i) => {
               const topics = (card.topics ?? []).filter(isTopicKey);
 
-              // Country alone, and only where the member gave one that
-              // we have a name for. "OTHER" says nothing worth a line.
+              // The place a signed-in Browse row shows, minus the
+              // neighbourhood: "Brooklyn, New York", not "Crown
+              // Heights, Brooklyn, New York". Zalman asked for the city
+              // (3 Dec) because a bare country told a visitor nothing;
+              // the neighbourhood is the one piece that, next to a
+              // subject, names somebody to anybody local, and the
+              // function does not hand it out at all.
               const place =
-                card.country && card.country !== "OTHER"
+                formatLocationShort({
+                  city: card.city,
+                  region: card.region,
+                  country: card.country,
+                }) ||
+                (card.country && card.country !== "OTHER"
                   ? tLocation(`country_${card.country}`)
-                  : "";
+                  : "");
 
               // Always the same four, in the same order, on every
               // card — Zalman's rule (3 Dec): a reader learns the shape
