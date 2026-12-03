@@ -114,8 +114,18 @@ export default async function HomePage({
         {/* Paper over the reading side, photograph over the far side.
             Mirrored for Hebrew, where the reading side is the right. */}
         <div className="absolute inset-0 -z-10 hidden bg-linear-to-r from-background from-30% via-background/85 to-background/25 sm:block rtl:bg-linear-to-l" />
-        <div className="mx-auto w-full max-w-[1240px] px-6 pt-10 pb-12 sm:px-14 sm:pt-24 sm:pb-24 lg:pt-28 lg:pb-28">
-          <div className="flex max-w-[34em] flex-col items-start gap-4">
+        {/* The band is only as tall as what is in it. It carried 112px
+            of padding top and bottom, which on a wide screen put a
+            screen's worth of empty paper above the verse and below the
+            free line, and pushed the section under it off the fold for
+            no one's benefit. */}
+        <div className="mx-auto w-full max-w-[1240px] px-6 pt-9 pb-10 sm:px-14 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
+          {/* Wide enough for the headline to hold one line in every
+              language. The measure that matters for reading is on the
+              lead paragraph, which keeps its own; capping the whole
+              column at it was what broke the headline in two and left
+              the right half of the band empty. */}
+          <div className="flex max-w-[44em] flex-col items-start gap-4">
           {/*
             Pirkei Avos 1:6. The nikud is part of the text and must not be
             stripped; lang and dir are set on the span itself because this
@@ -130,11 +140,11 @@ export default async function HomePage({
             וּקְנֵה לְךָ חָבֵר
           </p>
 
-          <h1 className="max-w-[14em] text-[2.125rem] leading-[1.06] font-semibold sm:text-[3.125rem]">
+          <h1 className="text-[2.125rem] leading-[1.06] font-semibold text-balance sm:text-[3.125rem]">
             {t("heroTitle")}
           </h1>
 
-          <p className="max-w-[34em] text-[16.5px] leading-[1.65]">
+          <p className="max-w-[38em] text-[16.5px] leading-[1.65]">
             {t("heroLead")}
           </p>
 
