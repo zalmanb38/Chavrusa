@@ -107,6 +107,9 @@ export default async function BrowseWall({
           alt=""
           height={340}
           priority
+          /* This is the file #83 named: the same generated lettering as
+             the homepage hero, and here it runs 620px wide. */
+          blur
         />
       </section>
 
