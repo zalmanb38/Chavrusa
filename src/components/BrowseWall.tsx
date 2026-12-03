@@ -62,7 +62,7 @@ export default async function BrowseWall({
   return (
     <div className="flex flex-col">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="mx-auto grid w-full max-w-[1240px] items-center gap-12 px-6 pt-10 pb-12 sm:px-14 lg:grid-cols-[1.15fr_0.85fr]">
+      <section className="mx-auto grid w-full max-w-[1240px] items-center gap-10 px-6 pt-8 pb-10 sm:px-14 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="flex flex-col items-start gap-4">
           {/* A Hebrew run inside an otherwise-English page, so lang and dir
               sit on the line itself rather than on the section. */}
@@ -70,15 +70,15 @@ export default async function BrowseWall({
             מי לומד כאן
           </p>
 
-          <h1 className="text-[2.25rem] leading-[1.05] font-semibold sm:text-[3.25rem]">
+          <h1 className="text-[30px] leading-[1.08] font-semibold sm:text-[34px]">
             {t("heading")}
           </h1>
 
-          <p className="max-w-[24em] text-[19px] font-semibold text-balance sm:text-[21px]">
+          <p className="max-w-[24em] text-[20px] font-semibold text-balance sm:text-[22px]">
             {t("count", { count: learnerCount })}
           </p>
 
-          <p className="max-w-[32em] text-[17px] leading-relaxed">{t("body")}</p>
+          <p className="max-w-[34em] text-[16px] leading-relaxed">{t("body")}</p>
 
           <div className="flex flex-wrap gap-3 pt-1">
             <Link
@@ -105,7 +105,7 @@ export default async function BrowseWall({
           direction={t("heroImageDirection")}
           src="/photos/p4-two-seforim.jpg"
           alt=""
-          height={360}
+          height={340}
           priority
         />
       </section>
@@ -122,67 +122,52 @@ export default async function BrowseWall({
             </p>
           </div>
 
-          <div className="mt-8 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+          {/*
+            The cards keep their tint, and lose what wasn't real.
+
+            What was wrong with this section was never that it used
+            cards. It was that about two thirds of each one was a
+            picture of absence: a grey circle standing for a photograph
+            nobody gets before a match, then four blurred bars standing
+            for availability, place and frequency, closing with a fifth
+            copy of "sign in". That cost 520px on a desktop and 680px on
+            a phone, and the two facts the section may honestly show —
+            the subject and how many people here learn it — were the
+            smallest things in it.
+
+            So the shapes go and the card stays. Each one is now the
+            label, the subject in both names, and the count, on the
+            surface tint that gives this page most of its texture. The
+            same four subjects, the same four numbers, about a third of
+            the height, and the section says "sign in" once, above,
+            rather than once above and four times inside.
+          */}
+          <div className="mt-6 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
             {subjects.map(({ topic, learners }) => (
               <div
                 key={topic}
-                className="flex flex-col gap-3 bg-surface px-5 py-5"
+                className="flex flex-col gap-1 bg-surface px-5 py-[18px]"
               >
-                <div className="flex items-start gap-3">
-                  {/* The portrait a signed-in visitor doesn't get either:
-                      photographs are match-only, so this one stays a
-                      shape at every stage. */}
-                  <span
-                    aria-hidden
-                    className="mt-0.5 h-10 w-10 shrink-0 rounded-full bg-neutral-300"
-                  />
-                  <span className="flex flex-col">
-                    <span className={labelClass}>{t("previewFocus")}</span>
-                    {/* A pure-Hebrew run, so bidi sets it right-to-left on
-                        its own; no dir of its own, which is what lets it
-                        align to the card's start edge in both directions
-                        instead of sitting in the opposite corner from the
-                        English name below it. */}
-                    <span
-                      lang="he"
-                      className="text-start text-[19px] leading-tight text-brass-deep"
-                    >
-                      {topicNameHe(topic)}
-                    </span>
-                    <span className="text-[16px] leading-tight">
-                      {topicNameEn(topic)}
-                    </span>
-                  </span>
-                </div>
+                <span className={labelClass}>{t("previewFocus")}</span>
 
-                <span className="text-[12.5px] text-muted">
-                  {t("previewLearners", { count: learners })}
+                {/* A pure-Hebrew run with no dir of its own, so bidi
+                    sets it right-to-left while the card keeps the
+                    page's direction — which is what aligns it to the
+                    card's start edge in both locales instead of the
+                    opposite corner from the name below it. */}
+                <span
+                  lang="he"
+                  className="text-start text-[21px] leading-tight text-brass-deep"
+                >
+                  {topicNameHe(topic)}
+                </span>
+                <span className="text-[17px] leading-tight">
+                  {topicNameEn(topic)}
                 </span>
 
-                {/* The fields that belong to a person — availability,
-                    place, how often — behind the lock that actually
-                    holds them. Shapes, not sample values: inventing the
-                    values is the one thing this page must not do. */}
-                <div className="relative mt-1">
-                  <div
-                    aria-hidden
-                    className="flex min-h-[112px] flex-col justify-between gap-3 opacity-40 blur-[1.5px]"
-                  >
-                    <div className="h-3.5 w-4/5 bg-neutral-300" />
-                    <div className="h-3.5 w-3/5 bg-neutral-300" />
-                    <div className="h-3.5 w-2/3 bg-neutral-300" />
-                    <div className="h-3.5 w-1/2 bg-neutral-300" />
-                  </div>
-
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-center">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brass-tint">
-                      <LockIcon className="h-4 w-4 text-slate-900" />
-                    </span>
-                    <span className="text-[12.5px] leading-tight text-muted">
-                      {t("previewLocked")}
-                    </span>
-                  </div>
-                </div>
+                <span className="mt-1.5 text-[12.5px] text-muted">
+                  {t("previewLearners", { count: learners })}
+                </span>
               </div>
             ))}
           </div>
@@ -221,29 +206,42 @@ export default async function BrowseWall({
         </div>
       </section>
 
-      {/* ── Closing panel ────────────────────────────────────────────── */}
-      {/* A tinted panel rather than the homepage's full-bleed band: this
-          page already carries a photograph above the fold, and two
-          full-width colour events would fight each other. */}
-      <section className="mx-auto w-full max-w-[1240px] px-6 pb-20 sm:px-14">
-        <div className="flex flex-col items-start justify-between gap-6 bg-slate-100 px-7 py-8 sm:px-10 sm:py-9 lg:flex-row lg:items-center">
+      {/* ── Closing band ─────────────────────────────────────────────── */}
+      {/*
+        The site's own closing band, which is the homepage's: deep slate,
+        ivory text, brass button. It used to be a pale-blue panel
+        (`bg-slate-100`), the one fill of that colour anywhere on the
+        site and a stranger on a warm paper ground — and it was the
+        loudest block on the page while carrying a near-repeat of the
+        hero three sections above it.
+
+        Full-bleed like the homepage's. The worry in the note this
+        replaces was that a second colour event would fight the
+        photograph; it doesn't, because they are a thousand pixels and
+        three sections apart, which is exactly the homepage's own
+        arrangement.
+      */}
+      <section className="bg-primary text-ivory">
+        <div className="mx-auto flex w-full max-w-[1240px] flex-col items-start justify-between gap-6 px-6 py-12 sm:px-14 lg:flex-row lg:items-center">
           <div className="flex max-w-[34em] flex-col gap-2">
-            <h2 className="text-[26px] font-semibold sm:text-[30px]">
+            <h2 className="text-[24px] font-semibold sm:text-[28px]">
               {t("finalTitle")}
             </h2>
-            <p className="text-[16px] leading-relaxed">{t("finalBody")}</p>
+            <p className="text-[15.5px] leading-relaxed text-ivory/90">
+              {t("finalBody")}
+            </p>
           </div>
 
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href={signupHref}
-              className="bg-primary px-[26px] py-[14px] text-base font-semibold text-primary-foreground hover:bg-slate-600"
+              className="bg-brass px-[26px] py-[13px] text-base font-semibold text-slate-900 hover:bg-brass-tint"
             >
               {t("createAccount")}
             </Link>
             <Link
               href={loginHref}
-              className="border border-border bg-background px-[26px] py-[14px] text-base hover:bg-surface"
+              className="border border-ivory/35 px-[26px] py-[13px] text-base hover:bg-ivory/10"
             >
               {t("signIn")}
             </Link>
