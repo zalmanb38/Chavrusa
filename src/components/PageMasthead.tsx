@@ -61,7 +61,9 @@ export default function PageMasthead({
     on each side of it — the band read as three pictures stitched
     together. Those get a symmetrical wash instead, heaviest in the
     middle where the form is, and no RTL mirror because it is the same
-    either way round.
+    either way round. It stops at 88% rather than going to near-solid:
+    whiting the photograph out under the title is its own kind of ugly,
+    and a 28px bold serif does not need more than this.
   */
   const centred = width === "form" || width === "formWithRail";
 
@@ -73,7 +75,7 @@ export default function PageMasthead({
   const edgeWash =
     "bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-bg)_92%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_78%,transparent)_45%,color-mix(in_srgb,var(--color-bg)_46%,transparent)_100%)] rtl:bg-[linear-gradient(to_left,color-mix(in_srgb,var(--color-bg)_92%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_78%,transparent)_45%,color-mix(in_srgb,var(--color-bg)_46%,transparent)_100%)]";
   const centreWash =
-    "bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-bg)_40%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_95%,transparent)_22%,color-mix(in_srgb,var(--color-bg)_97%,transparent)_50%,color-mix(in_srgb,var(--color-bg)_95%,transparent)_78%,color-mix(in_srgb,var(--color-bg)_40%,transparent)_100%)]";
+    "bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-bg)_38%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_84%,transparent)_24%,color-mix(in_srgb,var(--color-bg)_88%,transparent)_50%,color-mix(in_srgb,var(--color-bg)_84%,transparent)_76%,color-mix(in_srgb,var(--color-bg)_38%,transparent)_100%)]";
 
   return (
     <div className="relative isolate border-b border-brass/50 bg-surface">
