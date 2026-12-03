@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ShareButton from "@/components/ShareButton";
-import LaunchProgress from "@/components/LaunchProgress";
 import LaunchStatsCard from "@/components/LaunchStatsCard";
 import { createClient } from "@/lib/supabase/server";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
@@ -171,10 +170,6 @@ export default async function HomePage({
 
         </div>
       </section>
-
-      {/* ── Soft-launch progress ─────────────────────────────────────── */}
-      {/* Takes itself off the page once the goal is met. */}
-      <LaunchProgress />
 
       {/* ── How the matching works ───────────────────────────────────── */}
       <section id="how" className="mx-auto w-full max-w-[1240px] px-6 pb-14 sm:px-14">

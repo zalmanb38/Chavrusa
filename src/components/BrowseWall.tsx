@@ -62,8 +62,14 @@ export default async function BrowseWall({
   return (
     <div className="flex flex-col">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="mx-auto grid w-full max-w-[1240px] items-center gap-10 px-6 pt-8 pb-10 sm:px-14 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="flex flex-col items-start gap-4">
+      {/* On a phone the subject cards are the reason to read this page, and
+          they used to sit below a 340px photograph. The section is a flex
+          column there so the three blocks can be ordered — text, cards,
+          photograph — and the identical two-column grid from lg up, where
+          the photograph sits beside the text and the cards run full width
+          underneath. */}
+      <section className="mx-auto flex w-full max-w-[1240px] flex-col gap-10 px-6 pt-8 pb-12 sm:px-14 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+        <div className="flex flex-col items-start gap-4 lg:order-1">
           {/* A Hebrew run inside an otherwise-English page, so lang and dir
               sit on the line itself rather than on the section. */}
           <p lang="he" dir="rtl" className="text-[22px] text-brass-deep">
@@ -102,6 +108,7 @@ export default async function BrowseWall({
         </div>
 
         <ImageSlot
+          className="order-last lg:order-2"
           direction={t("heroImageDirection")}
           src="/photos/p4-two-seforim.jpg"
           alt=""
@@ -111,13 +118,11 @@ export default async function BrowseWall({
              the homepage hero, and here it runs 620px wide. */
           blur
         />
-      </section>
-
       {/* ── Gated preview of what is behind the wall ─────────────── */}
       {/* Hidden rather than shown empty: a preview of nothing argues
           against the count above it. */}
       {subjects.length > 0 && (
-        <section className="mx-auto w-full max-w-[1240px] px-6 pb-12 sm:px-14">
+        <div className="lg:order-3 lg:col-span-2">
           <div className="border-t border-border pt-6">
             <h2 className="text-[24px] font-semibold">{t("previewTitle")}</h2>
             <p className="mt-2 max-w-[40em] text-[15px] text-muted">
@@ -174,8 +179,9 @@ export default async function BrowseWall({
               </div>
             ))}
           </div>
-        </section>
+        </div>
       )}
+      </section>
 
       {/* ── How it works ─────────────────────────────────────────────── */}
       <section className="mx-auto w-full max-w-[1240px] px-6 pb-12 sm:px-14">
