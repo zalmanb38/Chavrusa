@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ImageSlot from "@/components/ImageSlot";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
+import { formatLocationShort } from "@/lib/locations";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
 import {
   frequencyMessageKey,
@@ -18,6 +19,8 @@ import {
 export type PreviewCard = {
   topics: string[] | null;
   level: string | null;
+  city: string | null;
+  region: string | null;
   country: string | null;
   preference: string | null;
   frequency: string | null;
@@ -220,13 +223,28 @@ export default async function BrowseWall({
             {cards.map((card, i) => {
               const topics = (card.topics ?? []).filter(isTopicKey);
 
-              // Country alone, and only where the member gave one that
-              // we have a name for. "OTHER" says nothing worth a line.
+              // The place a signed-in Browse row shows, minus the
+              // neighbourhood: "Brooklyn, New York", not "Crown
+              // Heights, Brooklyn, New York". Zalman asked for the city
+              // (3 Dec) because a bare country told a visitor nothing;
+              // the neighbourhood is the one piece that, next to a
+              // subject, names somebody to anybody local, and the
+              // function does not hand it out at all.
               const place =
-                card.country && card.country !== "OTHER"
+                formatLocationShort({
+                  city: card.city,
+                  region: card.region,
+                  country: card.country,
+                }) ||
+                (card.country && card.country !== "OTHER"
                   ? tLocation(`country_${card.country}`)
-                  : "";
+                  : "");
 
+              // Always the same four, in the same order, on every
+              // card — Zalman's rule (3 Dec): a reader learns the shape
+              // once and then reads down it. A box with nothing in it
+              // shows a dash and goes quiet rather than disappearing,
+              // which would shuffle the ones around it.
               const boxes: { label: string; value: string }[] = [
                 {
                   label: tSuggested("dimSubject"),
@@ -273,9 +291,7 @@ export default async function BrowseWall({
                 {
                   label: tSuggested("dimPlace"),
                   // The country rides here rather than on a line of its
-                  // own: with no name above it, a bare country sitting
-                  // alone at the top of the card read as a heading for
-                  // the whole card rather than as one fact about it.
+                  // own, because the line it used to sit on is a smudge.
                   value: [
                     place,
                     card.preference &&
@@ -284,63 +300,108 @@ export default async function BrowseWall({
                     .filter(Boolean)
                     .join(" · "),
                 },
-              ]
-                .filter((box) => box.value)
-                .map(({ label, value }) => ({ label, value }));
+              ];
 
               return (
-                // A hairline row, the same one BrowseCard draws: the
-                // point of this preview is that it is the real card, so
-                // it borrows the real card's shape rather than inventing
-                // a tile of its own.
+                // BrowseCard's own row, drawn from data that never
+                // carried a name. Same hairline, same photo slot, same
+                // tags — a visitor should recognise
+                // this row when they sign in and meet it again.
+                // The hover tint a Suggested card carries, so the row
+                // reads as one block under the pointer rather than as
+                // loose boxes. Pulled out by its own padding so the
+                // tinted area is the card, not the text inside it.
                 <li
                   key={i}
-                  className="flex items-start gap-3.5 border-t border-border py-4"
+                  className="-mx-3 flex flex-col border-t border-border px-3 py-4 transition-colors hover:bg-surface"
                 >
-                  {/* The slot everybody's row has. Most members keep
-                      their photo private, so this placeholder is the
-                      ordinary case on a signed-in row too — it is not
-                      standing in for something withheld here. */}
-                  <PhotoPlaceholder className="size-14 shrink-0" />
-
-                  <div className="flex min-w-0 flex-col gap-2">
+                  <div className="flex items-start gap-3.5">
                     {/*
-                      No name line at all.
+                      The photo slot, blurred, with the brass lock the
+                      page already uses.
 
-                      The row this imitates opens with a name, and the
-                      obvious fill was Browse's own "A learner nearby" —
-                      the string the map uses where a row deliberately
-                      isn't named. But the map's rows really are nearby,
-                      and here the same words sit above "Israel" for a
-                      reader in Brooklyn. Zalman's call (3 Dec) was to
-                      drop the line rather than reword it: a stand-in for
-                      a name is still a picture of something missing, and
-                      the card says more without one.
+                      Nothing real is behind the blur: the function hands
+                      out no photograph at all, so this is the ordinary
+                      book placeholder with a filter on it. A CSS blur
+                      over a real image would be no privacy — the file
+                      would still be in the page.
                     */}
-                    {/* Labelled boxes, as on a Suggested row. A label
-                        over each value so the card reads as a profile
-                        rather than as a run of loose phrases. */}
-                    <dl className="flex flex-wrap gap-x-2 gap-y-1.5">
-                      {boxes.map(({ label, value }) => (
-                        <div
-                          key={label}
-                          className="flex min-w-0 flex-col gap-0.5 border-t border-brass bg-surface px-2.5 py-1.5"
-                        >
-                          <dt className={labelClass}>{label}</dt>
-                          <dd className="text-[14px] leading-snug">{value}</dd>
-                        </div>
-                      ))}
-                    </dl>
+                    <div className="relative size-14 shrink-0">
+                      <PhotoPlaceholder className="size-14 blur-[2.5px]" />
+                      <span className="absolute inset-0 flex items-center justify-center">
+                        <LockIcon className="h-4 w-4 text-brass" />
+                      </span>
+                    </div>
 
-                    {/* Where Connect sits on the real row. It is a sign-in
-                        link, not a dead button: a control that looks live
-                        and does nothing is worse than no control. */}
-                    <Link
-                      href={loginHref}
-                      className="mt-1 w-fit rounded-sm bg-accent/15 px-3.5 py-1.5 text-sm font-medium text-accent hover:bg-accent/25"
-                    >
-                      {t("signIn")}
-                    </Link>
+                    <div className="flex min-w-0 flex-col gap-2">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                        {/*
+                          Where the name goes.
+
+                          Blurred, because that is what Zalman asked for
+                          (3 Dec) — the row should look like the row you
+                          meet after signing in, with the private part
+                          smudged rather than missing. But the smudge is
+                          drawn, not applied: no name is sent to the
+                          browser, so there is nothing to read in the
+                          page source. Two marks rather than one, so it
+                          reads as a name rather than as a bar loading.
+                        */}
+                        <span
+                          aria-hidden
+                          className="flex h-[17px] items-center gap-1.5 blur-[3.5px]"
+                        >
+                          <span className="block h-[11px] w-[58px] bg-foreground/35" />
+                          <span className="block h-[11px] w-[34px] bg-foreground/35" />
+                        </span>
+                        {/*
+                          Where the city, region and country sit on a
+                          signed-in row. Blurred for the same reason as
+                          the name: in a community this size a
+                          neighbourhood and a subject together are a
+                          name. The country itself is readable, in the
+                          Place box below, so the row still says where
+                          somebody is without saying which street.
+                        */}
+                        <span
+                          aria-hidden
+                          className="flex h-[13px] items-center gap-1.5 blur-[3px]"
+                        >
+                          <span className="block h-[8px] w-[42px] bg-foreground/22" />
+                          <span className="block h-[8px] w-[52px] bg-foreground/22" />
+                          <span className="block h-[8px] w-[30px] bg-foreground/22" />
+                        </span>
+                      </div>
+
+                      {/* The labelled boxes from the row Zalman
+                          pointed at: Subject, When, Language, Place.
+                          A grid rather than a wrapping line, so every
+                          box on every card is the same width and the
+                          four read as a block — the wrapping version
+                          gave each card a different ragged shape. */}
+                      <dl className="grid grid-cols-2 gap-x-2.5 gap-y-2">
+                        {boxes.map(({ label, value }) => (
+                          <div
+                            key={label}
+                            className={`flex min-w-0 flex-col gap-0.5 border-t-2 px-2.5 py-1.5 ${
+                              value
+                                ? "border-brass bg-neutral-100"
+                                : "border-neutral-300 bg-transparent"
+                            }`}
+                          >
+                            <dt className={labelClass}>{label}</dt>
+                            <dd
+                              className={`text-[14px] leading-snug ${
+                                value ? "" : "text-neutral-400"
+                              }`}
+                            >
+                              {value || "—"}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+
+                    </div>
                   </div>
                 </li>
               );
