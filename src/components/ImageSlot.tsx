@@ -20,6 +20,7 @@ export default function ImageSlot({
   alt,
   className,
   priority = false,
+  blur = false,
 }: {
   /** Art direction for this slot, shown while empty. */
   direction: string;
@@ -30,6 +31,23 @@ export default function ImageSlot({
   className?: string;
   /** Set on the homepage hero, which is the page's largest paint. */
   priority?: boolean;
+  /**
+   * Blur a photograph whose Hebrew lettering is generated, so that
+   * nothing in it resolves into letters.
+   *
+   * Not a style choice, and the same treatment #83 put on the homepage
+   * hero. Some of these files show an open sefer whose header is real
+   * — p4-two-seforim reads "מאימתי פרק ראשון ברכות" — while the columns
+   * under it are shapes with no tzuras hadaf around them. At any size
+   * worth looking at, that is legible enough to notice and wrong enough
+   * to be worth noticing. Blurred, the picture still says "an open
+   * sefer", which is all it was ever doing, and stops claiming to be a
+   * daf anyone could follow.
+   *
+   * Take it off a slot only when a real photograph replaces that file,
+   * never because the picture looks soft.
+   */
+  blur?: boolean;
 }) {
   if (src) {
     return (
@@ -46,7 +64,9 @@ export default function ImageSlot({
           alt={alt ?? ""}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1240px) 50vw, 620px"
-          className="halftone object-cover"
+          /* scale-105 with the blur because a blur samples past its
+             own edges and would otherwise feather the frame. */
+          className={`halftone object-cover${blur ? " scale-105 blur-[3px]" : ""}`}
           priority={priority}
         />
       </div>
