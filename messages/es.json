@@ -282,7 +282,7 @@
     "mapFailedDetail": "Detalles"
   },
   "Browse": {
-    "title": "Encontrar una chavruta",
+    "title": "Explorar chavrutas",
     "filterLanguage": "Idioma",
     "filterTopic": "Tema",
     "filterPreference": "Preferencia",
@@ -721,7 +721,7 @@
     "newMembersFootnote": "Recibes este mensaje porque tu perfil indica temas que otras personas también estudian. Puedes desactivar estos correos en tu página de perfil."
   },
   "BrowseWall": {
-    "heading": "Explorar chavrutas",
+    "heading": "Encontrar una chavruta",
     "count": "{count, plural, =0 {Ahora mismo se están uniendo personas.} one {Hay # persona aquí.} other {Hay # personas aquí.}}",
     "body": "Inicia sesión para ver más información y ponerte en contacto con una posible chavruta. Podrás ver qué estudian, cuándo tienen tiempo y si pueden encajar contigo.",
     "reassurance": "Unirse es gratis. Tú eliges qué se muestra en tu perfil, y puedes salir del listado cuando quieras.",
