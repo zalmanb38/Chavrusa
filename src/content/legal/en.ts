@@ -63,7 +63,7 @@ export const en: LegalContent = {
       {
         type: "ul",
         items: [
-          "Your name, languages, topics, level, city, and availability are visible to other signed-in users while browsing, once your profile has a name and you are looking for a Chavrusa. Your phone number is not shown on your profile.",
+          "Your name, languages, topics, level, city, and availability are visible to other signed-in users while browsing, once your profile has a name and you are looking for a Chavrusa. Visitors who are not signed in may see a small sample of profiles with no name, photo or city on them \u2014 only subjects, level, country, and when and how you prefer to learn. Your phone number is not shown on your profile.",
           "Your contact information (WhatsApp, phone or email address) is shared **only** with a Chavrusa, **only after** a study session is mutually confirmed.",
           "Reports you submit are visible only to Chavrusa Link administrators, not to the person you reported.",
         ],

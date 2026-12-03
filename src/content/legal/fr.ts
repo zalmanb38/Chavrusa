@@ -66,7 +66,7 @@ export const fr: LegalContent = {
       {
         type: "ul",
         items: [
-          "Votre nom, vos langues, vos sujets, votre niveau, votre ville et votre disponibilité sont visibles par les autres utilisateurs connectés lorsqu'ils parcourent le site, dès lors que votre profil porte un nom et que vous cherchez un chavrusa. Votre numéro de téléphone n'apparaît pas sur votre profil.",
+          "Votre nom, vos langues, vos sujets, votre niveau, votre ville et votre disponibilité sont visibles par les autres utilisateurs connectés lorsqu'ils parcourent le site, dès lors que votre profil porte un nom et que vous cherchez un chavrusa. Les visiteurs non connectés peuvent voir un petit échantillon de profils sans nom, ni photo, ni ville — uniquement les sujets, le niveau, le pays, ainsi que le moment et le mode d'étude que vous préférez. Votre numéro de téléphone n'apparaît pas sur votre profil.",
           "Vos coordonnées (WhatsApp, téléphone ou adresse e-mail) sont partagées **uniquement** avec un chavrusa, et **seulement après** qu'une séance d'étude a été confirmée par vous deux.",
           "Les signalements que vous soumettez ne sont visibles que par les administrateurs de Chavrusa Link, et jamais par la personne signalée.",
         ],

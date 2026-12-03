@@ -40,7 +40,7 @@ import LocationFilter from "@/components/LocationFilter";
 import BrowseCard from "@/components/BrowseCard";
 import ImageSlot from "@/components/ImageSlot";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
-import BrowseWall from "@/components/BrowseWall";
+import BrowseWall, { type PreviewCard } from "@/components/BrowseWall";
 import MultiSelectFilter from "@/components/MultiSelectFilter";
 import FilterPopover from "@/components/FilterPopover";
 import BrowseMapView from "@/components/BrowseMapView";
@@ -145,15 +145,22 @@ export default async function BrowsePage({
     const [
       { data: count, error: countError },
       { data: counts, error: countsError },
+      { data: previewCards, error: cardsError },
     ] = await Promise.all([
       supabase.rpc("discoverable_learner_count"),
       // The preview's cards are real subjects with real numbers, read the
       // same way and for the same reason: it is the only anonymous slice
       // of Browse a signed-out visitor may see.
       supabase.rpc("subject_counts"),
+      // Four nameless rows, so the preview shows what a Browse card
+      // looks like rather than repeating the homepage's subject grid.
+      // The function decides what may leave the database (migration
+      // 0044); nothing is filtered down to safety here.
+      supabase.rpc("browse_preview_cards", { wanted: 4 }),
     ]);
     if (countError) console.error("Browse wall count failed", countError);
     if (countsError) console.error("Browse wall subjects failed", countsError);
+    if (cardsError) console.error("Browse wall cards failed", cardsError);
 
     // Four cards, the best-attended subjects first. Anything that is not
     // a subject we still offer is dropped rather than shown by its raw
@@ -168,7 +175,11 @@ export default async function BrowsePage({
       .slice(0, 4);
 
     return (
-      <BrowseWall learnerCount={Number(count ?? 0)} subjects={subjects} />
+      <BrowseWall
+        learnerCount={Number(count ?? 0)}
+        subjects={subjects}
+        cards={(previewCards ?? []) as PreviewCard[]}
+      />
     );
   }
 
