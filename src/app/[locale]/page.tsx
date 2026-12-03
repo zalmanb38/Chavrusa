@@ -80,6 +80,16 @@ export default async function HomePage({
       {/* On a phone the photograph is a band of its own above the words:
           a column 390px wide has no room beside the text for a picture to
           be seen in, and behind the text it washes out to nothing. */}
+      {/* The blur is not a style choice. This photograph is generated,
+          and the Hebrew on the page it shows is not text — the header
+          reads "מאימתי פרק ראשון ברכות" but the columns under it are
+          shapes, and there is no tzuras hadaf around them. Blurred this
+          far nothing resolves into letters, so the picture says "an open
+          sefer" and stops claiming to be a daf anyone could read. The
+          scale-105 is there because a blur samples past its own edges
+          and would otherwise leave the frame feathered.
+          Take the blur off only when a real photograph replaces this
+          file, not when someone decides the hero looks soft. */}
       <div className="relative h-[230px] w-full sm:hidden">
         <Image
           src="/photos/p1-gemara-shtender.jpg"
@@ -88,7 +98,7 @@ export default async function HomePage({
           sizes="100vw"
           priority
           aria-hidden
-          className="halftone object-cover object-[60%_45%]"
+          className="halftone scale-105 object-cover object-[60%_45%] blur-[2.5px]"
         />
       </div>
 
@@ -99,7 +109,7 @@ export default async function HomePage({
           fill
           sizes="100vw"
           aria-hidden
-          className="-z-10 hidden object-cover object-[70%_40%] sm:block"
+          className="-z-10 hidden scale-105 object-cover object-[70%_40%] blur-[3px] sm:block"
         />
         {/* Paper over the reading side, photograph over the far side.
             Mirrored for Hebrew, where the reading side is the right. */}
