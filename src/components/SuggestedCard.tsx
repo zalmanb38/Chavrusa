@@ -167,7 +167,6 @@ export default function SuggestedCard({
           name={profile.name}
           photoUrl={photoUrl}
           labelledById={headingId}
-          matchedNote={false}
           onClose={() => setDetailsOpen(false)}
         >
           {connect}

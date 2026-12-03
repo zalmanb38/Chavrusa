@@ -126,7 +126,6 @@ export default function BrowseMapView({
                 retryAfter={connectStatuses[profile.id]?.retryAfter ?? null}
                 photoUrl={photoUrls[profile.id] ?? null}
                 showName
-                showMatchedNote
               />
             ))}
           </ul>
