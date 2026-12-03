@@ -28,6 +28,7 @@ export interface AdminEditableProfile {
   fullName: string;
   topics: TopicKey[];
   topicOther: string;
+  topicDetail: string;
   country: string;
   region: string;
   city: string;
@@ -62,6 +63,7 @@ export default function AdminProfileEditForm({
   const [fullName, setFullName] = useState(profile.fullName);
   const [topics, setTopics] = useState<TopicKey[]>(profile.topics);
   const [topicOther, setTopicOther] = useState(profile.topicOther);
+  const [topicDetail, setTopicDetail] = useState(profile.topicDetail);
   const [location, setLocation] = useState<LocationValue>({
     country: profile.country,
     region: profile.region,
@@ -97,6 +99,7 @@ export default function AdminProfileEditForm({
         fullName,
         topics,
         topicOther: topics.includes(OTHER_TOPIC) ? topicOther : "",
+        topicDetail,
         country: location.country,
         region: location.region,
         city: location.city,
@@ -208,6 +211,17 @@ export default function AdminProfileEditForm({
             />
           </label>
         )}
+
+        <label className={`${fieldClass} sm:max-w-sm`}>
+          {tProfile("topicDetailLabel")}
+          <input
+            type="text"
+            maxLength={120}
+            value={topicDetail}
+            onChange={(e) => setTopicDetail(e.target.value)}
+            className={`${inputClass} text-foreground`}
+          />
+        </label>
       </fieldset>
 
       <div className="flex flex-col gap-3">

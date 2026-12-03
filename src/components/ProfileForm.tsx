@@ -89,6 +89,9 @@ export default function ProfileForm({
   const [topics, setTopics] = useState<TopicKey[]>(
     initialProfile?.topics ?? [],
   );
+  const [topicDetail, setTopicDetail] = useState(
+    initialProfile?.topic_detail ?? "",
+  );
   const [topicOther, setTopicOther] = useState(
     initialProfile?.topic_other ?? "",
   );
@@ -216,6 +219,7 @@ export default function ProfileForm({
         languages,
         topics,
         topic_other: topics.includes(OTHER_TOPIC) ? topicOther.trim() : "",
+        topic_detail: topicDetail.trim(),
         level: level || null,
         city: location.city.trim(),
         country: location.country,
@@ -447,6 +451,23 @@ export default function ProfileForm({
             />
           </label>
         )}
+
+        {/* One optional line carrying what a checkbox cannot: which
+            masechta, which chelek, which perek, bekius or iyun. It is
+            what keeps the list at twenty boxes rather than a hundred,
+            and the keyword box on Browse searches it. */}
+        <label className="flex flex-col gap-1.5 text-sm">
+          {t("topicDetailLabel")}
+          <input
+            type="text"
+            maxLength={120}
+            value={topicDetail}
+            placeholder={t("topicDetailPlaceholder")}
+            onChange={(e) => setTopicDetail(e.target.value)}
+            className={inputClass}
+          />
+          <span className="text-[13px] text-muted">{t("topicDetailHint")}</span>
+        </label>
       </fieldset>
 
       <div className="grid gap-5 sm:grid-cols-2">

@@ -7,16 +7,19 @@ export type LanguageCode = (typeof LANGUAGE_CODES)[number];
 export const TOPIC_KEYS = [
   "chumash",
   "gemara",
+  "dafYomi",
   "chassidus",
   "mishnah",
   "tanya",
   "halacha",
   "rambam",
+  "rambamYomi",
   "musar",
   "maamorim",
   "sichos",
   "novi",
   "shaarHabitachon",
+  "chovosHalevavos",
   "chitas",
   "mesillasYesharim",
   "parsha",
@@ -162,6 +165,14 @@ export interface Profile {
   languages: LanguageCode[];
   topics: TopicKey[];
   topic_other: string;
+  /**
+   * Free text naming exactly what the person wants to learn: a masechta,
+   * a sefer, a chelek, a perek, and how they like to learn it. Separate
+   * from `topic_other`, which names a subject that is not on the list —
+   * this one qualifies the subjects that are, so twenty checkboxes do
+   * not have to become a hundred.
+   */
+  topic_detail: string;
   level: Level | null;
   city: string;
   country: string;

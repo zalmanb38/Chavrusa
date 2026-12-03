@@ -33,6 +33,7 @@ export type ProfileDetailFields = Pick<
   | "study_languages"
   | "topics"
   | "topic_other"
+  | "topic_detail"
   | "level"
   | "city"
   | "country"
@@ -188,6 +189,12 @@ export default function ProfileDetails({
             <Tag key={fact}>{fact}</Tag>
           ))}
         </div>
+      )}
+
+      {!compact && profile.topic_detail?.trim() && (
+        <Row label={tProfile("topicDetailShort")}>
+          <UserText>{profile.topic_detail.trim()}</UserText>
+        </Row>
       )}
 
       {!compact && available.length > 0 && (
