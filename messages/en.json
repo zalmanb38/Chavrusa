@@ -691,7 +691,7 @@
     "emailPrefsError": "Couldn't save that. Please try again."
   },
   "Notice": {
-    "menOnly": "Chavrusa Link is currently for men only. If you're a woman looking for a study partner, please <link>reach out via our contact form</link> for more information."
+    "menOnly": "Chavrusa Link is currently for men only. If you're a woman looking for a Chavrusa, please <link>reach out via our contact form</link> for more information."
   },
   "Messages": {
     "title": "Messages",
@@ -768,7 +768,7 @@
   "Launch": {
     "eyebrow": "Help Us Grow",
     "heading": "Help Us Reach Our First 100 Members!",
-    "body1": "Chavrusa Link is a free platform helping people find the right Chavrusa. We're just getting started, and every new member makes it easier for others to find a suitable learning partner.",
+    "body1": "Chavrusa Link is a free platform helping people find the right Chavrusa. We're just getting started, and every new member makes it easier for the next person to find one.",
     "body2": "Our first goal is 100 members, and you can help us get there.",
     "body3": "Join today, invite your friends, and help us build a strong community of Torah learning.",
     "milestoneLabel": "Our First Milestone",
