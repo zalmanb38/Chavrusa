@@ -51,6 +51,32 @@ export default function PageMasthead({
     formWithRail: "max-w-[420px] px-6 lg:max-w-[880px]",
   }[width];
 
+  /*
+    Where the text sits decides how the paper wash is weighted.
+
+    On the wide pages the column starts near the left edge, so the wash
+    is heaviest there and thins towards the far side. The auth pages are
+    a 420px column centred in the viewport, and the same wash put the
+    photograph straight through the middle of the title with a hard edge
+    on each side of it — the band read as three pictures stitched
+    together. Those get a symmetrical wash instead, heaviest in the
+    middle where the form is, and no RTL mirror because it is the same
+    either way round. It stops at 88% rather than going to near-solid:
+    whiting the photograph out under the title is its own kind of ugly,
+    and a 28px bold serif does not need more than this.
+  */
+  const centred = width === "form" || width === "formWithRail";
+
+  /*
+    Written out in full rather than composed: Tailwind reads these class
+    names out of the source text, so a gradient built by string
+    interpolation produces no CSS at all.
+  */
+  const edgeWash =
+    "bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-bg)_92%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_78%,transparent)_45%,color-mix(in_srgb,var(--color-bg)_46%,transparent)_100%)] rtl:bg-[linear-gradient(to_left,color-mix(in_srgb,var(--color-bg)_92%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_78%,transparent)_45%,color-mix(in_srgb,var(--color-bg)_46%,transparent)_100%)]";
+  const centreWash =
+    "bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-bg)_38%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_84%,transparent)_24%,color-mix(in_srgb,var(--color-bg)_88%,transparent)_50%,color-mix(in_srgb,var(--color-bg)_84%,transparent)_76%,color-mix(in_srgb,var(--color-bg)_38%,transparent)_100%)]";
+
   return (
     <div className="relative isolate border-b border-brass/50 bg-surface">
       {/* aria-hidden and an empty alt: the photograph is atmosphere, and
@@ -68,11 +94,10 @@ export default function PageMasthead({
           priority={priority}
           className="object-cover object-center opacity-[0.55] saturate-[0.45] contrast-[0.95]"
         />
-        {/* Paper over the photograph: nearly solid where the text starts
-            and thinning towards the far edge, which is the half of a
-            wide screen that is empty on these pages anyway. Mirrored
-            under RTL so Hebrew gets the same clean side to start on. */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-bg)_92%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_78%,transparent)_45%,color-mix(in_srgb,var(--color-bg)_46%,transparent)_100%)] rtl:bg-[linear-gradient(to_left,color-mix(in_srgb,var(--color-bg)_92%,transparent)_0%,color-mix(in_srgb,var(--color-bg)_78%,transparent)_45%,color-mix(in_srgb,var(--color-bg)_46%,transparent)_100%)]" />
+        {/* Paper over the photograph, weighted to wherever the text is. */}
+        <div
+          className={`absolute inset-0 ${centred ? centreWash : edgeWash}`}
+        />
       </div>
 
       <div
@@ -97,12 +122,11 @@ export default function PageMasthead({
  */
 export const MASTHEAD_PHOTOS = {
   browse: "/photos/p6-beis-medrash.jpg",
-  suggested: "/photos/p2-seforim-shelf.jpg",
   requests: "/photos/p1-gemara-shtender.jpg",
   profile: "/photos/p1-gemara-shtender.jpg",
   /* The page for one accepted chavrusa. A tefillin bag beside an open
      gemara: the only unused frame left, and the one that still reads at
      band height. */
   match: "/photos/p7-tefillin-bag.jpg",
-  auth: "/photos/p5-chumash-ribbon.jpg",
+  auth: "/photos/p2-seforim-shelf.jpg",
 } as const;

@@ -378,7 +378,7 @@ export default async function BrowsePage({
     <>
       {/* ── Masthead ────────────────────────────────────── */}
       <PageMasthead
-        src={suggestedView ? MASTHEAD_PHOTOS.suggested : MASTHEAD_PHOTOS.browse}
+        src={MASTHEAD_PHOTOS.browse}
         priority
         className="flex flex-wrap items-end justify-between gap-4"
       >
@@ -386,15 +386,21 @@ export default async function BrowsePage({
           <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
             {t("title")}
           </h1>
-          <p className="max-w-[44em] text-[13.5px] text-muted">
+          {/* Not `text-muted`: this line sits on a photograph, where a
+              grey at 13.5px stops being quiet and starts being hard to
+              read. Full text colour, one step up in size. */}
+          <p className="max-w-[44em] text-[14.5px]">
             {suggestedView
               ? tSuggested("intro")
               : t("resultCount", { count: profiles.length })}
           </p>
         </div>
 
-        {/* Suggested / List / Map as a segmented control on a hairline. */}
-        <div className="flex border border-border">
+        {/* Suggested / List / Map as a segmented control on a hairline.
+            Opaque rather than transparent: over a photograph a control
+            with nothing behind it reads as part of the picture, and the
+            two views you are not on go nearly invisible. */}
+        <div className="flex border border-border bg-background shadow-[0_1px_0_color-mix(in_srgb,var(--color-text)_8%,transparent)]">
           {(["suggested", "list", "map"] as const).map((view) => {
             const active =
               view === "list" ? !mapView && !suggestedView : filters.view === view;
