@@ -252,6 +252,15 @@ export default function ProfileDialog({
           ) : (
             <span className="text-[15px] text-neutral-400">{unanswered}</span>
           )}
+          {/* Directly under the tags rather than in the labelled grid
+              below: it qualifies the subjects, and as its own row it
+              would read as a separate question that almost everyone had
+              left blank. */}
+          {profile.topic_detail?.trim() && (
+            <p className="text-[14.5px] text-muted">
+              <UserText>{profile.topic_detail.trim()}</UserText>
+            </p>
+          )}
         </div>
 
         {/*

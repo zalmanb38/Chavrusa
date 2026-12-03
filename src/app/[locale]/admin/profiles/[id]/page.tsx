@@ -24,6 +24,7 @@ interface FullProfile {
   languages: LanguageCode[];
   topics: TopicKey[];
   topic_other: string;
+  topic_detail: string;
   level: Level | null;
   age_range: string;
   hidden_fields: string[];
@@ -109,7 +110,7 @@ export default async function AdminProfileDetailPage({
     supabase
       .from("profiles")
       .select(
-        "id, name, languages, study_languages, topics, topic_other, level, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, city, country, region, neighborhood, meeting_spot, preference, availability, phone, phone_verified, is_active, suspended, is_admin, created_at",
+        "id, name, languages, study_languages, topics, topic_other, topic_detail, level, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, city, country, region, neighborhood, meeting_spot, preference, availability, phone, phone_verified, is_active, suspended, is_admin, created_at",
       )
       .eq("id", id)
       .maybeSingle(),

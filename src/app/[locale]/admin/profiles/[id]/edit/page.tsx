@@ -24,7 +24,7 @@ export default async function AdminProfileEditPage({
     supabase
       .from("profiles")
       .select(
-        "id, name, username, topics, topic_other, country, region, city, neighborhood, meeting_spot, blurb",
+        "id, name, username, topics, topic_other, topic_detail, country, region, city, neighborhood, meeting_spot, blurb",
       )
       .eq("id", id)
       .maybeSingle(),
@@ -45,6 +45,7 @@ export default async function AdminProfileEditPage({
     username: string | null;
     topics: TopicKey[] | null;
     topic_other: string | null;
+    topic_detail: string | null;
     country: string | null;
     region: string | null;
     city: string | null;
@@ -60,6 +61,7 @@ export default async function AdminProfileEditPage({
     fullName: (nameRow as { full_name: string } | null)?.full_name ?? "",
     topics: p.topics ?? [],
     topicOther: p.topic_other ?? "",
+    topicDetail: p.topic_detail ?? "",
     country: p.country ?? "",
     region: p.region ?? "",
     city: p.city ?? "",

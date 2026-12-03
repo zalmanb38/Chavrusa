@@ -117,8 +117,21 @@ export function proximityOptions(
   return { unit, options };
 }
 
+/**
+ * Wraps a value for use inside a PostgREST `or(...)` filter string.
+ *
+ * Unquoted, a comma ends the condition, a parenthesis ends the group and
+ * a leading `"` is already special — so a keyword like "Bava Metzia, daf
+ * 2" would be parsed as two broken conditions rather than searched for.
+ * Double quotes make it one literal; inside them only `"` and `\` need
+ * escaping.
+ */
+export function quoteFilterValue(value: string): string {
+  return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+}
+
 export const PROFILE_COLUMNS =
-  "id, name, username, languages, study_languages, topics, topic_other, level, city, " +
+  "id, name, username, languages, study_languages, topics, topic_other, topic_detail, level, city, " +
   "country, region, neighborhood, meeting_spot, preference, availability, " +
   "age_range, frequency, time_of_day, session_length, blurb, hidden_fields, " +
   "is_active, is_looking, match_count, photo_public";
@@ -135,7 +148,7 @@ export const PROFILE_COLUMNS =
 export const PROFILE_DETAIL_FIELDS =
   "id, name, username, city, country, region, neighborhood, languages, " +
   "study_languages, " +
-  "topics, topic_other, level, preference, availability, age_range, " +
+  "topics, topic_other, topic_detail, level, preference, availability, age_range, " +
   "frequency, time_of_day, session_length, blurb, hidden_fields";
 
 /**
@@ -150,6 +163,7 @@ interface FilterableQuery<Self> {
   contains(column: string, value: unknown): Self;
   overlaps(column: string, value: unknown): Self;
   not(column: string, operator: string, value: unknown): Self;
+  or(filters: string): Self;
 }
 
 /**
@@ -210,7 +224,21 @@ export function applyQueryFilters<T extends FilterableQuery<T>>(
   const sessionLengths = toValues(filters.sessionLength);
   if (sessionLengths.length > 0) q = q.in("session_length", sessionLengths);
 
-  if (filters.q) q = q.ilike("blurb", `%${filters.q}%`);
+  if (filters.q) {
+    // Two free-text columns, not one: the blurb is about the person, and
+    // topic_detail is about the sefer. Somebody typing "Bava Metzia" or
+    // "Chovos Halevavos" means the second, and searching only the blurb
+    // returned nobody with no sign that anything had been missed.
+    //
+    // An `or` filter is a single string that PostgREST parses, so the
+    // typed text has to be quoted or a comma in it reads as the end of
+    // one condition and a parenthesis as the end of the whole group.
+    q = q.or(
+      ["blurb", "topic_detail"]
+        .map((column) => `${column}.ilike.${quoteFilterValue(`%${filters.q}%`)}`)
+        .join(","),
+    );
+  }
 
   // Someone open to both ways of learning answers either filter, so
   // "both" rides along with whatever was asked for. It is not an option

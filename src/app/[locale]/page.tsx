@@ -24,9 +24,9 @@ import { localeAlternates } from "@/lib/seo";
 const SUBJECTS = [
   "gemara",
   "chumash",
-  "mishnah",
   "chassidus",
   "tanya",
+  "rambam",
   "halacha",
   "shaarHabitachon",
   "musar",

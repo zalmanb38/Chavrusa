@@ -68,6 +68,7 @@ export async function POST(request: Request) {
       username,
       topics,
       topic_other: text(body?.topicOther, 100),
+      topic_detail: text(body?.topicDetail, 120),
       country: text(body?.country, 60),
       region: text(body?.region, 80),
       city: text(body?.city, 80),
