@@ -282,7 +282,7 @@
     "mapFailedDetail": "Détails"
   },
   "Browse": {
-    "title": "Trouver une chavrouta",
+    "title": "Parcourir les chavroutas",
     "filterLanguage": "Langue",
     "filterTopic": "Sujet",
     "filterPreference": "Préférence",
@@ -721,7 +721,7 @@
     "newMembersFootnote": "Vous recevez ce message parce que votre profil indique des sujets que d’autres étudient aussi. Vous pouvez désactiver ces e-mails sur votre page de profil."
   },
   "BrowseWall": {
-    "heading": "Parcourir les chavroutas",
+    "heading": "Trouver une chavrouta",
     "count": "{count, plural, =0 {Des apprenants nous rejoignent en ce moment.} one {# apprenant est ici.} other {# apprenants sont ici.}}",
     "body": "Connectez-vous pour en voir plus et entrer en contact avec une chavrouta. Vous verrez ce qu’ils étudient, quand ils sont disponibles et s’ils peuvent vous convenir.",
     "reassurance": "L’inscription est gratuite. Vous choisissez ce qui figure sur votre profil, et vous pouvez vous retirer de la liste à tout moment.",

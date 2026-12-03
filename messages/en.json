@@ -282,7 +282,7 @@
     "mapFailedDetail": "Details"
   },
   "Browse": {
-    "title": "Find a Chavrusa",
+    "title": "Browse Chavrusas",
     "filterLanguage": "Language",
     "filterTopic": "Topic",
     "filterPreference": "Preference",
@@ -721,7 +721,7 @@
     "newMembersFootnote": "You are receiving this because your profile lists subjects other people are learning too. You can turn these off on your profile page."
   },
   "BrowseWall": {
-    "heading": "Browse Chavrusas",
+    "heading": "Find a Chavrusa",
     "count": "{count, plural, =0 {Learners are joining now.} =1 {# learner is here.} other {# learners are here.}}",
     "body": "Sign in to view more information and connect with a potential Chavrusa. You’ll be able to see what they learn, when they are available, and whether they may be a good fit for you.",
     "reassurance": "Free to join. You choose what to show on your profile, and you can take yourself off Browse at any time.",
