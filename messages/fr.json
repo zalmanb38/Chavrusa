@@ -90,7 +90,7 @@
     "requestNewLink": "Demander un nouveau lien",
     "verifyingLink": "Vérification de votre lien de réinitialisation…",
     "resetLinkInvalid": "Ce lien de réinitialisation du mot de passe est invalide ou a expiré.",
-    "googleDataNote": "Nous recevons votre nom et votre adresse e-mail. Rien n'est publié sur votre compte Google, et nous ne voyons jamais vos contacts.",
+    "googleDataNote": "En vous connectant avec Google, seuls votre nom, votre adresse e-mail et votre photo de profil sont transmis à Chavrusa Link.",
     "orUseEmail": "ou utiliser un e-mail",
     "accountLinked": "Vous pouvez désormais vous connecter avec Google ou avec votre mot de passe — les deux mènent à ce compte."
   },
@@ -787,7 +787,7 @@
     "channelSms": "SMS",
     "channelBoth": "E-mail et SMS",
     "needsVerified": "nécessite un numéro vérifié",
-    "verifyPrompt": "Vérifiez votre numéro de téléphone ci-dessus pour recevoir des SMS. Certains fournisseurs de messagerie classent nos e-mails dans les promotions, alors qu'un SMS n'est classé nulle part.",
+    "verifyPrompt": "Vérifiez votre numéro de téléphone ci-dessus pour recevoir des SMS. Certains fournisseurs placent nos e-mails dans les promotions.",
     "sentTo": "Les SMS sont envoyés au",
     "stopNote": "Répondez STOP à n'importe quel SMS pour les désactiver. Des frais de message et de données peuvent s'appliquer.",
     "optedOut": "Vous avez répondu STOP, les SMS sont donc désactivés. Choisissez à nouveau SMS pour les réactiver.",

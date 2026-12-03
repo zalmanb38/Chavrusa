@@ -90,7 +90,7 @@
     "requestNewLink": "Solicitar un nuevo enlace",
     "verifyingLink": "Verificando tu enlace de restablecimiento…",
     "resetLinkInvalid": "Este enlace para restablecer la contraseña no es válido o ha expirado.",
-    "googleDataNote": "Recibimos tu nombre y tu correo electrónico. No publicamos nada en tu cuenta de Google y nunca vemos tus contactos.",
+    "googleDataNote": "Al iniciar sesión con Google, solo se comparten con Chavrusa Link tu nombre, tu correo electrónico y tu foto de perfil.",
     "orUseEmail": "o usa un correo",
     "accountLinked": "Ya puedes entrar con Google o con tu contraseña: ambos llegan a esta cuenta."
   },
@@ -787,7 +787,7 @@
     "channelSms": "Mensaje de texto",
     "channelBoth": "Correo electrónico y mensaje de texto",
     "needsVerified": "requiere un número verificado",
-    "verifyPrompt": "Verifica tu número de teléfono arriba para recibir mensajes de texto. Algunos proveedores de correo archivan nuestros mensajes como promociones; un mensaje de texto no se archiva en ninguna parte.",
+    "verifyPrompt": "Verifica tu número de teléfono arriba para recibir mensajes de texto. Algunos proveedores colocan nuestros correos en promociones.",
     "sentTo": "Los mensajes de texto se envían al",
     "stopNote": "Responde STOP a cualquier mensaje para desactivarlos. Pueden aplicarse tarifas de mensajes y datos.",
     "optedOut": "Respondiste STOP, así que los mensajes de texto están desactivados. Elige mensaje de texto otra vez para reactivarlos.",
