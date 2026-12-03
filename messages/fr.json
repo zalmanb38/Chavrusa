@@ -90,7 +90,7 @@
     "requestNewLink": "Demander un nouveau lien",
     "verifyingLink": "Vérification de votre lien de réinitialisation…",
     "resetLinkInvalid": "Ce lien de réinitialisation du mot de passe est invalide ou a expiré.",
-    "googleDataNote": "Nous recevons votre nom et votre adresse e-mail. Rien n'est publié sur votre compte Google, et nous ne voyons jamais vos contacts.",
+    "googleDataNote": "En vous connectant avec Google, seuls votre nom, votre adresse e-mail et votre photo de profil sont transmis à Chavrusa Link.",
     "orUseEmail": "ou utiliser un e-mail",
     "accountLinked": "Vous pouvez désormais vous connecter avec Google ou avec votre mot de passe — les deux mènent à ce compte."
   },
