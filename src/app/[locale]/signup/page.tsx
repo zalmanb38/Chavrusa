@@ -18,6 +18,11 @@ export default function SignupPage() {
   // this they'd sign in and land somewhere they never asked for.
   const searchParams = useSearchParams();
   const next = searchParams.get("next") ?? "/profile";
+  // The home page's closing band is a plain GET form that hands the
+  // address it collected to this page. Without reading it back the
+  // visitor types the same address twice and the box they filled in
+  // looks like it did nothing.
+  const prefilledEmail = searchParams.get("email") ?? "";
 
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -162,6 +167,7 @@ export default function SignupPage() {
               name="email"
               required
               autoComplete="email"
+              defaultValue={prefilledEmail}
               className="rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
             />
           </label>
