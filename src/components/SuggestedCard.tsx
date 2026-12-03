@@ -33,6 +33,7 @@ export default function SuggestedCard({
   requestId,
   retryAfter,
   photoUrl = null,
+  className = "",
 }: {
   suggestion: Suggestion;
   /** Position inside its subject section, counted from 1. */
@@ -45,6 +46,8 @@ export default function SuggestedCard({
   retryAfter: string | null;
   /** Signed URL, only where this person made their photo public. */
   photoUrl?: string | null;
+  /** Width and snapping, set by the carousel the card sits in. */
+  className?: string;
 }) {
   const t = useTranslations("Browse");
   const tNav = useTranslations("Nav");
@@ -71,7 +74,9 @@ export default function SuggestedCard({
     // One column, so three of these sit side by side. The right rail
     // this used to carry cost 200px of every row to two buttons and left
     // the same person repeated down a single column of a wide screen.
-    <li className="flex flex-col border-t border-border py-4 transition-colors hover:bg-surface">
+    <li
+      className={`flex flex-col border-t border-border py-4 transition-colors hover:bg-surface ${className}`}
+    >
       <div className="flex items-start gap-3">
         {/* The gold numeral: "gold — rules, numerals, ornament". It gives
             each card a visible start, which is what keeps three of them
@@ -113,11 +118,13 @@ export default function SuggestedCard({
           <span className="text-[13px] text-muted">
             <ProfileLocation profile={profile} />
           </span>
-          {profile.match_count > 0 && (
-            <span className="text-[13px] text-muted">
-              {t("alreadyLearning")}
-            </span>
-          )}
+          {/* No "already has a chavrusa" line here. A suggestion is made
+              under one subject, and somebody who still lists that subject
+              is by definition looking for somebody to learn it with —
+              people are asked to uncheck the subjects they have covered.
+              Saying they are learning something else with somebody else
+              answers a question nobody asked and reads as "don't bother".
+              (Zalman, 1 Dec 2026.) */}
         </div>
 
         <FitStrip cells={suggestion.cells} leadTopic={topic} compact />
@@ -160,7 +167,7 @@ export default function SuggestedCard({
           name={profile.name}
           photoUrl={photoUrl}
           labelledById={headingId}
-          matchedNote={profile.match_count > 0}
+          matchedNote={false}
           onClose={() => setDetailsOpen(false)}
         >
           {connect}
