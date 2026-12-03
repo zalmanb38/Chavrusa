@@ -122,8 +122,19 @@ export default function PageMasthead({
  */
 export const MASTHEAD_PHOTOS = {
   browse: "/photos/p6-beis-medrash.jpg",
-  requests: "/photos/p1-gemara-shtender.jpg",
-  profile: "/photos/p1-gemara-shtender.jpg",
+  /*
+    Requests and the profile share a frame at Zalman's ask, so the two
+    pages a member lives on read as one place.
+
+    They had the open gemara, and it had to go: the photograph is
+    generated, and at band height its Hebrew is big enough to read and
+    does not say anything. The beis medrash is the one frame with no
+    legible text in it at all, and he suggested it himself. It means
+    three pages carry it, which is a fair trade for not printing
+    nonsense across the top of them.
+  */
+  requests: "/photos/p6-beis-medrash.jpg",
+  profile: "/photos/p6-beis-medrash.jpg",
   /* The page for one accepted chavrusa. A tefillin bag beside an open
      gemara: the only unused frame left, and the one that still reads at
      band height. */
