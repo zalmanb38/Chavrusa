@@ -787,7 +787,7 @@
     "channelSms": "SMS",
     "channelBoth": "E-mail et SMS",
     "needsVerified": "nécessite un numéro vérifié",
-    "verifyPrompt": "Vérifiez votre numéro de téléphone ci-dessus pour recevoir des SMS. Certains fournisseurs de messagerie classent nos e-mails dans les promotions, alors qu'un SMS n'est classé nulle part.",
+    "verifyPrompt": "Vérifiez votre numéro de téléphone ci-dessus pour recevoir des SMS. Certains fournisseurs placent nos e-mails dans les promotions.",
     "sentTo": "Les SMS sont envoyés au",
     "stopNote": "Répondez STOP à n'importe quel SMS pour les désactiver. Des frais de message et de données peuvent s'appliquer.",
     "optedOut": "Vous avez répondu STOP, les SMS sont donc désactivés. Choisissez à nouveau SMS pour les réactiver.",

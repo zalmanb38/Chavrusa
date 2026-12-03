@@ -787,7 +787,7 @@
     "channelSms": "Mensaje de texto",
     "channelBoth": "Correo electrónico y mensaje de texto",
     "needsVerified": "requiere un número verificado",
-    "verifyPrompt": "Verifica tu número de teléfono arriba para recibir mensajes de texto. Algunos proveedores de correo archivan nuestros mensajes como promociones; un mensaje de texto no se archiva en ninguna parte.",
+    "verifyPrompt": "Verifica tu número de teléfono arriba para recibir mensajes de texto. Algunos proveedores colocan nuestros correos en promociones.",
     "sentTo": "Los mensajes de texto se envían al",
     "stopNote": "Responde STOP a cualquier mensaje para desactivarlos. Pueden aplicarse tarifas de mensajes y datos.",
     "optedOut": "Respondiste STOP, así que los mensajes de texto están desactivados. Elige mensaje de texto otra vez para reactivarlos.",
