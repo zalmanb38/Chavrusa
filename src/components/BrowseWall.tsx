@@ -1,8 +1,31 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ImageSlot from "@/components/ImageSlot";
+import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
-import type { TopicKey } from "@/lib/profile-options";
+import {
+  frequencyMessageKey,
+  preferenceListKey,
+  timeOfDayMessageKey,
+  isTopicKey,
+  type Frequency,
+  type Preference,
+  type TimeOfDay,
+  type TopicKey,
+} from "@/lib/profile-options";
+
+/** One nameless row from `browse_preview_cards()`. */
+export type PreviewCard = {
+  topics: string[] | null;
+  level: string | null;
+  country: string | null;
+  preference: string | null;
+  frequency: string | null;
+  time_of_day: string | null;
+  session_length: number | null;
+  languages: string[] | null;
+  study_languages: string[] | null;
+};
 
 // "Label — the only chrome voice": 11px here, matching ProfileDetails'
 // own field labels rather than the page's section labels.
@@ -47,12 +70,22 @@ function LockIcon({ className }: { className?: string }) {
 export default async function BrowseWall({
   learnerCount,
   subjects,
+  cards,
 }: {
   learnerCount: number;
   /** Real subjects with at least one learner, most learners first. */
   subjects: { topic: TopicKey; learners: number }[];
+  /**
+   * Real members, nameless, in random order — see migration 0044 for
+   * what the database will and won't hand out here.
+   */
+  cards: PreviewCard[];
 }) {
   const t = await getTranslations("BrowseWall");
+  const tProfile = await getTranslations("Profile");
+  const tLocation = await getTranslations("Location");
+  const tSuggested = await getTranslations("Suggested");
+  const tLanguages = await getTranslations("Languages");
 
   // Both routes carry the destination, so signing in lands back on Browse
   // rather than on a profile page.
@@ -115,7 +148,7 @@ export default async function BrowseWall({
       {/* ── Gated preview of what is behind the wall ─────────────── */}
       {/* Hidden rather than shown empty: a preview of nothing argues
           against the count above it. */}
-      {subjects.length > 0 && (
+      {(cards.length > 0 || subjects.length > 0) && (
         <div className="lg:order-3 lg:col-span-2">
           <div className="border-t border-border pt-6">
             <h2 className="text-[24px] font-semibold">{t("previewTitle")}</h2>
@@ -125,54 +158,195 @@ export default async function BrowseWall({
           </div>
 
           {/*
-            The cards keep their tint, and lose what wasn't real.
+            Real people, with nothing on the card that names them.
 
-            What was wrong with this section was never that it used
-            cards. It was that about two thirds of each one was a
-            picture of absence: a grey circle standing for a photograph
-            nobody gets before a match, then four blurred bars standing
-            for availability, place and frequency, closing with a fifth
-            copy of "sign in". That cost 520px on a desktop and 680px on
-            a phone, and the two facts the section may honestly show —
-            the subject and how many people here learn it — were the
-            smallest things in it.
+            This section used to be a grid of subjects and their counts,
+            which is the grid the homepage already carries — a visitor
+            reaching Browse learned nothing new from it. These are rows
+            from the same table a signed-in visitor browses, in random
+            order, carrying what somebody learns, roughly where they are
+            and when they are free.
 
-            So the shapes go and the card stays. Each one is now the
-            label, the subject in both names, and the count, on the
-            surface tint that gives this page most of its texture. The
-            same four subjects, the same four numbers, about a third of
-            the height, and the section says "sign in" once, above,
-            rather than once above and four times inside.
+            Everything that would identify a row is left in the database
+            rather than hidden in the markup: no id, no name, no
+            username, no photograph, no city or neighbourhood, and no
+            free text, because people write their shul and their seder
+            into those. Migration 0044 is where that list lives, and it
+            is the function that enforces it — this component could not
+            show a name if it wanted to.
+
+            No blurred bars and no grey shapes. The card is short because
+            there are only so many things that can honestly be said
+            without a sign-in, not because something has been painted
+            over, and the last version of that read as a page still
+            loading.
           */}
-          <div className="mt-6 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
-            {subjects.map(({ topic, learners }) => (
-              <div
-                key={topic}
-                className="flex flex-col gap-1 bg-surface px-5 py-[18px]"
-              >
-                <span className={labelClass}>{t("previewFocus")}</span>
+          {cards.length === 0 ? (
+            /*
+              The subject grid this replaced, kept as the fallback.
 
-                {/* A pure-Hebrew run with no dir of its own, so bidi
-                    sets it right-to-left while the card keeps the
-                    page's direction — which is what aligns it to the
-                    card's start edge in both locales instead of the
-                    opposite corner from the name below it. */}
-                <span
-                  lang="he"
-                  className="text-start text-[21px] leading-tight text-brass-deep"
+              `browse_preview_cards` arrives in migration 0044, and on
+              this project the code deploys before Zalman runs the
+              migration by hand. Between those two moments the RPC does
+              not exist, the call errors and `cards` is empty — and
+              without this the whole preview would vanish from the live
+              page for that window. It is also what the section shows if
+              every member switches themselves off Browse.
+            */
+            <div className="mt-6 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-4">
+              {subjects.map(({ topic, learners }) => (
+                <div
+                  key={topic}
+                  className="flex flex-col gap-1 bg-surface px-5 py-[18px]"
                 >
-                  {topicNameHe(topic)}
-                </span>
-                <span className="text-[17px] leading-tight">
-                  {topicNameEn(topic)}
-                </span>
+                  <span className={labelClass}>{t("previewFocus")}</span>
+                  <span
+                    lang="he"
+                    className="text-start text-[21px] leading-tight text-brass-deep"
+                  >
+                    {topicNameHe(topic)}
+                  </span>
+                  <span className="text-[17px] leading-tight">
+                    {topicNameEn(topic)}
+                  </span>
+                  <span className="mt-1.5 text-[12.5px] text-muted">
+                    {t("previewLearners", { count: learners })}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+          <ul className="mt-6 grid gap-x-7 gap-y-0 sm:grid-cols-2">
+            {cards.map((card, i) => {
+              const topics = (card.topics ?? []).filter(isTopicKey);
 
-                <span className="mt-1.5 text-[12.5px] text-muted">
-                  {t("previewLearners", { count: learners })}
-                </span>
-              </div>
-            ))}
-          </div>
+              // Country alone, and only where the member gave one that
+              // we have a name for. "OTHER" says nothing worth a line.
+              const place =
+                card.country && card.country !== "OTHER"
+                  ? tLocation(`country_${card.country}`)
+                  : "";
+
+              const boxes: { label: string; value: string }[] = [
+                {
+                  label: tSuggested("dimSubject"),
+                  value: topics.map((topic) => topicNameHe(topic)).join(" · "),
+                },
+                {
+                  label: tSuggested("dimWhen"),
+                  value: [
+                    card.time_of_day &&
+                      tProfile(
+                        timeOfDayMessageKey[card.time_of_day as TimeOfDay],
+                      ),
+                    card.frequency &&
+                      tProfile(frequencyMessageKey[card.frequency as Frequency]),
+                    card.session_length &&
+                      tProfile("sessionLengthValue", {
+                        minutes: Number(card.session_length),
+                      }),
+                  ]
+                    .filter(Boolean)
+                    .join(" · "),
+                },
+                {
+                  label: tSuggested("dimLanguage"),
+                  value: [
+                    card.languages?.length
+                      ? tProfile("speaksValue", {
+                          languages: card.languages
+                            .map((code) => tLanguages(code))
+                            .join(", "),
+                        })
+                      : "",
+                    card.study_languages?.length
+                      ? tProfile("studiesInValue", {
+                          languages: card.study_languages
+                            .map((code) => tLanguages(code))
+                            .join(", "),
+                        })
+                      : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · "),
+                },
+                {
+                  label: tSuggested("dimPlace"),
+                  // The country rides here rather than on a line of its
+                  // own: with no name above it, a bare country sitting
+                  // alone at the top of the card read as a heading for
+                  // the whole card rather than as one fact about it.
+                  value: [
+                    place,
+                    card.preference &&
+                      tProfile(preferenceListKey[card.preference as Preference]),
+                  ]
+                    .filter(Boolean)
+                    .join(" · "),
+                },
+              ]
+                .filter((box) => box.value)
+                .map(({ label, value }) => ({ label, value }));
+
+              return (
+                // A hairline row, the same one BrowseCard draws: the
+                // point of this preview is that it is the real card, so
+                // it borrows the real card's shape rather than inventing
+                // a tile of its own.
+                <li
+                  key={i}
+                  className="flex items-start gap-3.5 border-t border-border py-4"
+                >
+                  {/* The slot everybody's row has. Most members keep
+                      their photo private, so this placeholder is the
+                      ordinary case on a signed-in row too — it is not
+                      standing in for something withheld here. */}
+                  <PhotoPlaceholder className="size-14 shrink-0" />
+
+                  <div className="flex min-w-0 flex-col gap-2">
+                    {/*
+                      No name line at all.
+
+                      The row this imitates opens with a name, and the
+                      obvious fill was Browse's own "A learner nearby" —
+                      the string the map uses where a row deliberately
+                      isn't named. But the map's rows really are nearby,
+                      and here the same words sit above "Israel" for a
+                      reader in Brooklyn. Zalman's call (3 Dec) was to
+                      drop the line rather than reword it: a stand-in for
+                      a name is still a picture of something missing, and
+                      the card says more without one.
+                    */}
+                    {/* Labelled boxes, as on a Suggested row. A label
+                        over each value so the card reads as a profile
+                        rather than as a run of loose phrases. */}
+                    <dl className="flex flex-wrap gap-x-2 gap-y-1.5">
+                      {boxes.map(({ label, value }) => (
+                        <div
+                          key={label}
+                          className="flex min-w-0 flex-col gap-0.5 border-t border-brass bg-surface px-2.5 py-1.5"
+                        >
+                          <dt className={labelClass}>{label}</dt>
+                          <dd className="text-[14px] leading-snug">{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    {/* Where Connect sits on the real row. It is a sign-in
+                        link, not a dead button: a control that looks live
+                        and does nothing is worse than no control. */}
+                    <Link
+                      href={loginHref}
+                      className="mt-1 w-fit rounded-sm bg-accent/15 px-3.5 py-1.5 text-sm font-medium text-accent hover:bg-accent/25"
+                    >
+                      {t("signIn")}
+                    </Link>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          )}
         </div>
       )}
       </section>
