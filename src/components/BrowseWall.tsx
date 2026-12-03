@@ -68,14 +68,8 @@ export default async function BrowseWall({
           photograph — and the identical two-column grid from lg up, where
           the photograph sits beside the text and the cards run full width
           underneath. */}
-      <section className="mx-auto flex w-full max-w-[1240px] flex-col gap-10 px-6 pt-8 pb-12 sm:px-14 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+      <section className="mx-auto flex w-full max-w-[1240px] flex-col gap-10 px-6 pt-14 pb-12 sm:px-14 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
         <div className="flex flex-col items-start gap-4 lg:order-1">
-          {/* A Hebrew run inside an otherwise-English page, so lang and dir
-              sit on the line itself rather than on the section. */}
-          <p lang="he" dir="rtl" className="text-[22px] text-brass-deep">
-            מי לומד כאן
-          </p>
-
           <h1 className="text-[30px] leading-[1.08] font-semibold sm:text-[34px]">
             {t("heading")}
           </h1>
