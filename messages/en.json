@@ -732,7 +732,6 @@
     "previewBody": "Sign in to unlock full profiles and contact potential Chavrusas.",
     "previewFocus": "Learning",
     "previewLearners": "{count, plural, =1 {# learner here} other {# learners here}}",
-    "previewLocked": "Sign in to view full profile",
     "howTitle": "How it works",
     "step1Title": "Create an account",
     "step1Body": "Join for free and set up your profile.",
