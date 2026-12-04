@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check:rsc": "node scripts/check-server-props.mjs",
+    "test": "node --test \"scripts/test-*.mjs\"",
     "verify": "tsc --noEmit && npm run lint && npm run check:rsc && npm run build"
   },
   "dependencies": {
