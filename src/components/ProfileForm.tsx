@@ -8,6 +8,7 @@ import { isValidOptionalPhone } from "@/lib/country-codes";
 import {
   LANGUAGE_CODES,
   TOPIC_KEYS,
+  isTopicKey,
   LEVELS,
   PREFERENCES,
   OTHER_TOPIC,
@@ -88,7 +89,9 @@ export default function ProfileForm({
     initialProfile?.languages ?? [],
   );
   const [topics, setTopics] = useState<TopicKey[]>(
-    initialProfile?.topics ?? [],
+    // Drop keys no longer offered (e.g. a retired subject), so the next save
+    // strips them from the stored array.
+    (initialProfile?.topics ?? []).filter(isTopicKey),
   );
   const [topicDetail, setTopicDetail] = useState(
     initialProfile?.topic_detail ?? "",

@@ -7,7 +7,7 @@ import AdminTabs from "@/components/AdminTabs";
 import AdminProfileEditForm, {
   type AdminEditableProfile,
 } from "@/components/AdminProfileEditForm";
-import type { TopicKey } from "@/lib/profile-options";
+import { isTopicKey, type TopicKey } from "@/lib/profile-options";
 
 export default async function AdminProfileEditPage({
   params,
@@ -59,7 +59,7 @@ export default async function AdminProfileEditPage({
     name: p.name ?? "",
     username: p.username ?? "",
     fullName: (nameRow as { full_name: string } | null)?.full_name ?? "",
-    topics: p.topics ?? [],
+    topics: (p.topics ?? []).filter(isTopicKey),
     topicOther: p.topic_other ?? "",
     topicDetail: p.topic_detail ?? "",
     country: p.country ?? "",

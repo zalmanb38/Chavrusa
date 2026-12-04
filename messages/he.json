@@ -236,7 +236,6 @@
     "halacha": "הלכה",
     "rambam": "רמב\"ם",
     "rambamYomi": "רמב\"ם יומי",
-    "musar": "מוסר",
     "maamorim": "מאמרים",
     "sichos": "שיחות",
     "novi": "נביא",
@@ -246,7 +245,7 @@
     "mesillasYesharim": "מסילת ישרים",
     "parsha": "פרשה",
     "smicha": "סמיכה",
-    "other": "אחר"
+    "other": "עוד"
   },
   "Languages": {
     "en": "אנגלית",
@@ -266,13 +265,13 @@
     "country_IL": "ישראל",
     "country_GB": "בריטניה",
     "country_FR": "צרפת",
-    "country_OTHER": "אחר",
+    "country_OTHER": "עוד",
     "region": "מחוז / סטייט",
     "city": "עיר",
     "selectCountry": "בחרו מדינה",
     "selectRegion": "בחרו מחוז או סטייט",
     "selectCity": "בחרו עיר",
-    "cityOther": "אחר — הקלידו את שם העיר",
+    "cityOther": "עוד — הקלידו את שם העיר",
     "cityPlaceholder": "הזינו את שם העיר",
     "cityFilterPlaceholder": "חיפוש לפי עיר",
     "backToCityList": "בחירה מתוך הרשימה",
