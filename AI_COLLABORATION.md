@@ -20,13 +20,15 @@
 - Use the least privilege needed for GitHub, Vercel, and Supabase. Prefer read-only access for investigations and separate non-production environments for testing. Access real user data only when necessary and specifically authorized by Zalman.
 - Obtain explicit approval before changing credentials, environment variables, integrations, permissions, or deployment configurations.
 - Before pushing or merging, determine whether Vercel will automatically deploy the change and what environment it will target. Confirm that the resulting deployment is covered by Zalman's approval before proceeding.
-- Identify an appropriate rollback or recovery procedure before higher-risk production changes. Production migrations are applied only through Zalman’s local Claude Code.
+- Identify an appropriate rollback or recovery procedure before higher-risk production changes.
+- Agents never write to the production database directly. Migrations are numbered files in `supabase/migrations`, handed to Zalman as a plain-text prompt for his local Claude Code to apply.
 
 ## Coordination and handoffs
 
 - GitHub and existing project documentation are the shared source of truth. Before starting, check the latest `main`, relevant issues, active branches, and open pull requests.
-- Active Claude threads and Codex tasks may contain unpublished work. An absent PR does not establish that the area is free. If overlap or ownership is uncertain, pause the affected work and confirm ownership with Zalman before proceeding.
-- Use a separate branch for each approved implementation task. Codex branch names start with `codex/`, and Codex pull requests carry the `codex` label. Choose the next free migration number only after checking `main` and open pull requests. Do not work concurrently on overlapping functionality. Explicit approval is required to modify another agent's active branch or to discard, overwrite, or revert its work.
+- Active Claude threads and Codex tasks may contain unpublished work. An absent PR does not establish that the area is free. Pause and confirm ownership with Zalman only when there is a real overlap in the same files or functionality, not for every doubt. If overlap or ownership is uncertain, pause the affected work and confirm ownership with Zalman before proceeding.
+- Use a separate branch for each approved implementation task. Codex branches start with `codex/` and Codex pull requests carry a `codex` label, so other agents can see what is in flight. Do not work concurrently on overlapping functionality. Explicit approval is required to modify another agent's active branch or to discard, overwrite, or revert its work.
+- Migration numbers: before creating a migration, check `main` and open pull requests for the next free number and put that number in the pull request title, so two agents never use the same one.
 - Unfinished work stays with its owner, including during an agent's absence, until Zalman explicitly reassigns it. Read-only review may continue within scope. After reassignment, review the existing branch, PR, decisions, and test results before resuming.
 - Within the approved GitHub permissions, use the existing issue or PR for handoffs. Record the owner, scope, branch or commit, material decisions, test results, and any remaining action or decision. Reuse relevant findings and test evidence.
 
