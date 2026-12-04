@@ -33,6 +33,8 @@ create policy "Anyone signed in can read the subject keys"
   using (true);
 
 -- No insert/update/delete policies: only a migration changes this list.
+-- (RLS does not cover TRUNCATE, so that is revoked outright.)
+revoke insert, update, delete, truncate on public.request_subject_keys from anon, authenticated;
 insert into public.request_subject_keys (key) values
   ('chumash'), ('gemara'), ('dafYomi'), ('chassidus'), ('mishnah'),
   ('tanya'), ('halacha'), ('rambam'), ('rambamYomi'), ('maamorim'),

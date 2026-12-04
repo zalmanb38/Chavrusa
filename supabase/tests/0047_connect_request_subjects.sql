@@ -61,7 +61,7 @@ begin; select pg_temp.as_member(:'A'); set local role authenticated;
 insert into connect_requests(requester_id,recipient_id,topics) values (:'A',:'B','{chumash}'); rollback;
 begin; select pg_temp.as_member(:'C'); set local role authenticated;
 insert into connect_requests(requester_id,recipient_id,topics) values (:'A',:'B','{chumash}'); rollback;
-\echo === 11 blocked, NO subjects: PRE-EXISTING gap, not changed by 0047 - the insert still succeeds (blocks policy hides the block from the blocked requester)
+\echo === 11 blocked, NO subjects: with 0048 applied expect an RLS error; WITHOUT 0048 the insert still succeeds (pre-existing blocking gap, fixed by 0048)
 begin; select pg_temp.as_member(:'A'); set local role authenticated;
 insert into connect_requests(requester_id,recipient_id) values (:'A',:'B'); rollback;
 delete from blocks;
