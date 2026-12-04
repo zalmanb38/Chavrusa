@@ -21,6 +21,7 @@ export const PUBLIC_PATHS = [
   "/signup",
   "/privacy",
   "/terms",
+  "/safety",
 ] as const;
 
 /**
