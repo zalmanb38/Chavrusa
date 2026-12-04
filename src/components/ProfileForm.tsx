@@ -477,7 +477,7 @@ export default function ProfileForm({
             person wants a chavrusa for", so the instruction has to be
             read before the boxes, not after a match. (Zalman,
             2 Dec 2026.) */}
-        <p className="rounded-[3px] border border-border border-s-4 border-s-primary bg-ivory px-[1.35rem] py-[1.15rem] text-[1.0625rem] leading-[1.55] text-foreground">
+        <p className="rounded-[3px] border border-border border-s-4 border-s-primary bg-ivory px-[1.35rem] py-[1.15rem] text-[15px] leading-[1.55] text-foreground">
           {t("topicsMatchedHint")}
           <strong className="mt-2 block font-semibold">{t("topicsUncheckHint")}</strong>
         </p>
