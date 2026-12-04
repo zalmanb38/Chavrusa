@@ -97,3 +97,14 @@ insert into connect_requests(requester_id,recipient_id,topics) values (:'C',:'A'
 reset role;
 \echo === 15 existing declined/cooldown rows unaffected
 select count(*) from connect_requests where topics = '{}';
+\echo === 16 a made-up key planted on the recipients own profile is still refused
+set role service_role;
+update public.profiles set topics = '{chumash,fakekey}' where name = 'Bob';
+reset role;
+begin; select pg_temp.as_member(:'A'); set local role authenticated;
+insert into connect_requests(requester_id,recipient_id,topics) values (:'A',:'B','{fakekey}'); rollback;
+begin; select pg_temp.as_member(:'A'); set local role authenticated;
+insert into connect_requests(requester_id,recipient_id,topics) values (:'A',:'B','{chumash,fakekey}'); rollback;
+\echo === 17 allowed table cannot be written by members
+begin; select pg_temp.as_member(:'A'); set local role authenticated;
+insert into public.request_subject_keys values ('fakekey'); rollback;

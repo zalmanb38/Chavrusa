@@ -10,12 +10,35 @@
 -- the app reads as "no specific subject", and a client that does not
 -- send the column keeps working exactly as before.
 --
--- Subject keys are the app's TOPIC_KEYS (text, not an enum), so the
--- database cannot hold the list itself. What it can check, and does, is
--- that every key is well formed and is one the recipient currently lists
--- on a profile the sender is allowed to see — which is the same set the
--- dialog offered, so a tampered client cannot invent a subject. Adding a
--- new subject to the site therefore needs no migration.
+-- Subject keys are the app's TOPIC_KEYS (text, not an enum). A request may
+-- name only a key that is BOTH on the allowed list below AND currently
+-- listed by the recipient on a profile the sender may see. The allowed
+-- list matters on its own: profiles.topics is free text a member can
+-- write directly, so "the recipient lists it" alone would let anyone
+-- plant a made-up key on their own profile and then have it accepted as
+-- a request subject. Adding a subject to the site now needs a one-line
+-- insert into request_subject_keys (scripts/test-connect-subjects.mjs
+-- fails until it is there); retired subjects can simply stay.
+
+create table if not exists public.request_subject_keys (
+  key text primary key check (key ~ '^[A-Za-z]{2,30}$' and key <> 'other')
+);
+
+alter table public.request_subject_keys enable row level security;
+
+drop policy if exists "Anyone signed in can read the subject keys" on public.request_subject_keys;
+create policy "Anyone signed in can read the subject keys"
+  on public.request_subject_keys for select
+  to authenticated
+  using (true);
+
+-- No insert/update/delete policies: only a migration changes this list.
+insert into public.request_subject_keys (key) values
+  ('chumash'), ('gemara'), ('dafYomi'), ('chassidus'), ('mishnah'),
+  ('tanya'), ('halacha'), ('rambam'), ('rambamYomi'), ('maamorim'),
+  ('sichos'), ('novi'), ('shaarHabitachon'), ('chovosHalevavos'),
+  ('chitas'), ('mesillasYesharim'), ('parsha'), ('smicha')
+on conflict do nothing;
 --
 -- Limits, kept in one place so the column, the trigger and the app agree:
 --   at most 8 subjects per request,
@@ -97,6 +120,14 @@ begin
   -- No duplicates.
   if (select count(distinct k) from unnest(new.topics) as k)
        <> cardinality(new.topics) then
+    raise exception 'invalid_connect_subjects' using errcode = '22023';
+  end if;
+
+  -- Only keys on the allowed list, however they got onto a profile.
+  if exists (
+    select 1 from unnest(new.topics) as k
+    where k not in (select key from public.request_subject_keys)
+  ) then
     raise exception 'invalid_connect_subjects' using errcode = '22023';
   end if;
 
