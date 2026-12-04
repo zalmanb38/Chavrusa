@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import SessionCard from "@/components/SessionCard";
 import ProposeSessionForm from "@/components/ProposeSessionForm";
 import ReportButton from "@/components/ReportButton";
+import RequestedSubjects from "@/components/RequestedSubjects";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import ProfileHandle from "@/components/ProfileHandle";
 import UnmatchButton from "@/components/UnmatchButton";
@@ -40,6 +41,8 @@ export interface MatchDetailViewProps {
   /** Null until a session is confirmed — the privacy rule, decided on the server. */
   contacts: MatchContacts | null;
   hasConfirmedSession: boolean;
+  /** The subjects the request named, as sent. Empty for a plain request. */
+  requestedTopics: string[];
 }
 
 /** One line of the contact block: label, then the thing you dial or write to. */
@@ -84,6 +87,7 @@ export default function MatchDetailView({
   sessions,
   contacts,
   hasConfirmedSession,
+  requestedTopics,
 }: MatchDetailViewProps) {
   const t = useTranslations("Schedule");
   const tRequests = useTranslations("Requests");
@@ -155,6 +159,7 @@ export default function MatchDetailView({
                   </span>
                 )}
               </div>
+              <RequestedSubjects variant="accepted" topics={requestedTopics} />
             </div>
 
             {/* Report, Block and End this match were three links at body
