@@ -137,9 +137,9 @@ async function notifyIfFirstUnread(requestId: string, senderId: string) {
     if (result.notes.length > 0) {
       console.error("New-message notification", result.notes.join("; "));
     }
-  } catch (error) {
+  } catch {
     // The message is already saved. A notification failure must not turn
     // a successful send into a failed one.
-    console.error("New-message notification failed", error);
+    console.error("New-message notification failed");
   }
 }
