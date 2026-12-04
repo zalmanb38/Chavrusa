@@ -487,7 +487,7 @@ export default function ProfileForm({
             phone, where the pair needs the full width; three where there
             is room, which takes seventeen subjects from nine rows to
             six. */}
-        <div className="grid grid-cols-1 gap-x-11 gap-y-3.5 px-1 sm:grid-cols-[repeat(2,max-content)] lg:grid-cols-[repeat(3,max-content)]">
+        <div className="grid grid-cols-1 gap-x-11 gap-y-3.5 px-1 sm:grid-cols-[repeat(2,max-content)]">
           {TOPIC_KEYS.map((key) => (
             <label key={key} className="flex items-center gap-2.5 text-[0.97rem]">
               <input
