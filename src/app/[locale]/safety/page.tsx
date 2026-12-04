@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import ProseDocument from "@/components/ProseDocument";
+import SafetyGuidelines from "@/components/SafetyGuidelines";
 import { getSafetyContent } from "@/content/safety";
 import { localeAlternates } from "@/lib/seo";
 
@@ -26,5 +26,5 @@ export default async function SafetyPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return <ProseDocument doc={getSafetyContent(locale)} />;
+  return <SafetyGuidelines doc={getSafetyContent(locale)} />;
 }
