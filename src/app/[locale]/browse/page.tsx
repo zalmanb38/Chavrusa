@@ -249,8 +249,9 @@ export default async function BrowsePage({
     query = query.eq("phone_verified", true);
   }
 
-  if (blockedIds.length > 0) {
-    query = query.not("id", "in", `(${blockedIds.join(",")})`);
+  const blockedIdFilter = blockedIds.length ? `(${blockedIds.join(",")})` : null;
+  if (blockedIdFilter) {
+    query = query.not("id", "in", blockedIdFilter);
   }
 
   // Every filter lives in one module so the list and the map cannot drift
@@ -266,6 +267,25 @@ export default async function BrowsePage({
     ascending: false,
   });
 
+  for (const [label, queryError] of [
+    ["blocks", blocksError],
+    ["viewer", viewerError],
+    ["profiles", rowsError],
+  ] as const) {
+    if (queryError) {
+      console.error(`Browse: ${label} query failed`, queryError);
+    }
+  }
+
+  if (rowsError) throw new Error("Browse profiles query failed");
+
+  const { data: connectRequests, error: connectError } = await supabase
+    .from("connect_requests")
+    .select("id, requester_id, recipient_id, status, updated_at")
+    .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`);
+
+  if (connectError) console.error("Browse: connect_requests query failed", connectError);
+
   // PROFILE_COLUMNS is a runtime constant, so PostgREST can't infer the
   // row shape from it the way it does for a literal select string.
   const { profiles, unplaceableExcluded } = applyLocalFilters(
@@ -273,25 +293,6 @@ export default async function BrowsePage({
     suggestedView ? {} : filters,
     viewerCoords,
   );
-
-  const { data: connectRequests, error: connectError } = await supabase
-    .from("connect_requests")
-    .select("id, requester_id, recipient_id, status, updated_at")
-    .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`);
-
-  // A failed query yields null data, which reads downstream as "nobody
-  // matched" — indistinguishable from an empty result. Log it so a broken
-  // query shows up as a broken query rather than an empty page.
-  for (const [label, queryError] of [
-    ["blocks", blocksError],
-    ["viewer", viewerError],
-    ["profiles", rowsError],
-    ["connect_requests", connectError],
-  ] as const) {
-    if (queryError) {
-      console.error(`Browse: ${label} query failed`, queryError);
-    }
-  }
 
   const connectStatusMap = buildConnectStatusMap(
     (connectRequests ?? []) as ConnectRequestRow[],
@@ -317,6 +318,9 @@ export default async function BrowsePage({
       .not("name", "eq", "");
     if (PHONE_VERIFICATION_REQUIRED) {
       totalQuery = totalQuery.eq("phone_verified", true);
+    }
+    if (blockedIdFilter) {
+      totalQuery = totalQuery.not("id", "in", blockedIdFilter);
     }
     const { count } = await totalQuery;
     totalDiscoverable = count ?? 0;
