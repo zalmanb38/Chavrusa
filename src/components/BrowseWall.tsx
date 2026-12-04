@@ -25,7 +25,8 @@ export type PreviewCard = {
   preference: string | null;
   frequency: string | null;
   time_of_day: string | null;
-  session_length: number | null;
+  /** Text in the database, not a number: blank is `''`, not null. */
+  session_length: string | null;
   languages: string[] | null;
   study_languages: string[] | null;
 };
@@ -259,7 +260,11 @@ export default async function BrowseWall({
                       ),
                     card.frequency &&
                       tProfile(frequencyMessageKey[card.frequency as Frequency]),
-                    card.session_length &&
+                    // The column is text and blank is an empty string,
+                    // so this is parsed rather than cast: anything that
+                    // isn't a positive number of minutes says nothing
+                    // and is left off the line.
+                    Number(card.session_length) > 0 &&
                       tProfile("sessionLengthValue", {
                         minutes: Number(card.session_length),
                       }),

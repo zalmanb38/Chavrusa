@@ -40,6 +40,15 @@
 --
 -- Safe to re-run.
 
+-- `session_length` is declared text because that is what the column is:
+-- `save_profile` writes it as `coalesce(p_profile->>'session_length',
+-- '')`, so a member who left it blank has an empty string rather than a
+-- null. Declaring it integer here is what the first version of this file
+-- did, and Postgres type-checks a SQL-bodied function at creation, so it
+-- could not be created at all (42P13). Casting in the body would be worse
+-- than wrong: `''::integer` raises, so the function would create and then
+-- fail on the first blank profile. The page reads the text and decides.
+--
 -- The returned columns changed on 3 Dec (city and region added), and
 -- Postgres will not replace a function whose OUT columns differ, so the
 -- old one is dropped first. Harmless where it does not exist.
@@ -55,7 +64,7 @@ returns table (
   preference text,
   frequency text,
   time_of_day text,
-  session_length integer,
+  session_length text,
   languages text[],
   study_languages text[]
 )
