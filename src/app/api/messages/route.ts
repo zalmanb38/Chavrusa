@@ -73,7 +73,7 @@ export async function POST(request: Request) {
       sender_id: user.id,
       body,
     })
-    .select("id");
+    .select("id, created_at");
 
   if (error) {
     console.error("Message send failed", error);
@@ -87,7 +87,12 @@ export async function POST(request: Request) {
   // same thing once.
   await notifyIfFirstUnread(requestId, user.id);
 
-  return NextResponse.json({ ok: true, id: data?.[0]?.id ?? null });
+  const inserted = data?.[0];
+  return NextResponse.json({
+    ok: true,
+    id: inserted?.id ?? null,
+    created_at: inserted?.created_at ?? null,
+  });
 }
 
 async function notifyIfFirstUnread(requestId: string, senderId: string) {
