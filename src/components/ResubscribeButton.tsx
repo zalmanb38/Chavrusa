@@ -45,12 +45,12 @@ export default function ResubscribeButton({ token }: { token: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col items-center gap-2">
       <button
         type="button"
         onClick={turnBackOn}
         disabled={state === "saving"}
-        className="self-start rounded-sm border border-border px-3.5 py-1.5 text-sm font-medium hover:bg-foreground/5 disabled:opacity-50"
+        className="rounded-sm border border-border px-3.5 py-1.5 text-sm font-medium hover:bg-foreground/5 disabled:opacity-50"
       >
         {t("resubscribeAction")}
       </button>
