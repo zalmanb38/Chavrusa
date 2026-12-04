@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { ProfileProgress, ProgressStep } from "@/lib/profile-progress";
+import type { ProfileProgress } from "@/lib/profile-progress";
 
 /**
  * The profile meter: how far this profile is from being listed.
@@ -13,8 +13,8 @@ import type { ProfileProgress, ProgressStep } from "@/lib/profile-progress";
  * a tinted panel here would read as a second notice stacked on the
  * phone card below.
  *
- * The full checklist folds away in a native <details>, so the closed
- * state costs no height and the open one costs no JavaScript.
+ * What is still open is shown beside each section in the section list
+ * (ProfileSectionNav), so the ring no longer carries a checklist.
  *
  * The ring counts essentials only, and at 100% it turns sage and says
  * the profile is listed rather than inventing more to ask for — a meter
@@ -30,10 +30,8 @@ export default function ProfileProgressStrip({
 }) {
   const t = useTranslations("ProfileProgress");
 
-  const { steps, essentialsDone, essentialsTotal, complete, next, extrasLeft } =
+  const { essentialsDone, essentialsTotal, complete, next, extrasLeft } =
     progress;
-  const essentials = steps.filter((step) => step.essential);
-  const extras = steps.filter((step) => !step.essential);
   const percent = Math.round((essentialsDone / essentialsTotal) * 100);
 
   const headline = complete
@@ -47,33 +45,19 @@ export default function ProfileProgressStrip({
       ? t("next", { step: t(`step_${next.id}`) })
       : "";
 
-  const checklist = (
-    <div className="mt-3 flex flex-col gap-3">
-      <StepList heading={t("requiredHeading")} steps={essentials} t={t} />
-      {extras.length > 0 && (
-        <StepList heading={t("suggestedHeading")} steps={extras} t={t} />
-      )}
-    </div>
-  );
-
   return (
     <section aria-label={t("label")}>
-      <details className="group border-b border-border pb-4">
-        <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
-          <Dial
-            percent={percent}
-            complete={complete}
-            label={`${headline}. ${sub}`}
-          />
-          <span className="flex min-w-0 flex-1 flex-col text-sm">
-            <span className="font-medium">{headline}</span>
-            <span className="text-[13px] text-muted">{sub}</span>
-          </span>
-          <Chevron />
-          <span className="sr-only">{t("toggle")}</span>
-        </summary>
-        {checklist}
-      </details>
+      <div className="flex items-center gap-3 border-b border-border pb-4 max-lg:border-b-0 max-lg:pb-3">
+        <Dial
+          percent={percent}
+          complete={complete}
+          label={`${headline}. ${sub}`}
+        />
+        <span className="flex min-w-0 flex-1 flex-col text-sm">
+          <span className="font-medium">{headline}</span>
+          <span className="text-[13px] text-muted">{sub}</span>
+        </span>
+      </div>
     </section>
   );
 }
@@ -141,28 +125,6 @@ function Dial({
   );
 }
 
-function Chevron() {
-  return (
-    <span className="flex shrink-0 text-muted" aria-hidden="true">
-      <svg
-        width="12"
-        height="12"
-        viewBox="0 0 12 12"
-        fill="none"
-        className="transition-transform group-open:rotate-180"
-      >
-        <path
-          d="M2.5 4.5 6 8l3.5-3.5"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </span>
-  );
-}
-
 function Check({ size = 13 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 13 13" fill="none">
@@ -174,64 +136,5 @@ function Check({ size = 13 }: { size?: number }) {
         strokeLinejoin="round"
       />
     </svg>
-  );
-}
-
-function StepList({
-  heading,
-  steps,
-  t,
-}: {
-  heading: string;
-  steps: ProgressStep[];
-  t: (key: string) => string;
-}) {
-  return (
-    <div className="flex flex-col gap-1">
-      <h2 className="text-[10.5px] tracking-[0.14em] text-muted uppercase">
-        {heading}
-      </h2>
-      <ul className="flex flex-col gap-1 text-sm">
-        {steps.map((step) => (
-          <li key={step.id} className="flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              className={`flex shrink-0 ${
-                step.done ? "text-sage" : "text-neutral-400"
-              }`}
-            >
-              {step.done ? (
-                <Check />
-              ) : (
-                <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                  <circle
-                    cx="6.5"
-                    cy="6.5"
-                    r="4.5"
-                    stroke="currentColor"
-                    strokeWidth="1.3"
-                  />
-                </svg>
-              )}
-            </span>
-            <span className="sr-only">
-              {step.done ? t("doneSr") : t("todoSr")}
-            </span>
-            {step.done ? (
-              <span className="text-muted">{t(`step_${step.id}`)}</span>
-            ) : (
-              /* Only what is still open is a link: a finished step has
-                 nowhere useful to send anybody. */
-              <a
-                href={`#${step.anchor}`}
-                className="underline decoration-border underline-offset-4 hover:decoration-current"
-              >
-                {t(`step_${step.id}`)}
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

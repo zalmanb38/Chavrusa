@@ -75,6 +75,7 @@ export default function ProfileForm({
 }) {
   const t = useTranslations("Profile");
   const tCommon = useTranslations("Common");
+  const tSec = useTranslations("ProfileSections");
   const tLocation = useTranslations("Location");
   const tLanguages = useTranslations("Languages");
   const locale = useLocale();
@@ -312,9 +313,11 @@ export default function ProfileForm({
         someone whose circumstances change should find it where they left
         it.
       */}
+      <section id="sec-about" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+        <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("about")}</h2>
       <div
         id={ANCHORS.looking}
-        className="flex scroll-mt-20 flex-col gap-1.5 border-t border-border pt-5"
+        className="flex scroll-mt-20 flex-col gap-1.5"
       >
         {/* One line: the box sits with its own wording, so the section
             needs no separate heading above it to repeat. */}
@@ -402,6 +405,51 @@ export default function ProfileForm({
         </div>
       </fieldset>
 
+
+      <label className="flex flex-col gap-1.5 text-sm">
+        {t("ageRange")}
+        <select
+          value={ageRange}
+          onChange={(e) => setAgeRange(e.target.value)}
+          className={inputClass}
+        >
+          <option value="">{t("ageRangeUnset")}</option>
+          {/* A value saved under an older set of ranges is kept as its own
+              option. Without it the select would show no match, quietly
+              reset to "unset", and save that over the person's answer the
+              next time they edited anything else on the page. */}
+          {ageRange && !isAgeRange(ageRange) && (
+            <option value={ageRange}>{ageRange}</option>
+          )}
+          {AGE_RANGES.map((range) => (
+            <option key={range} value={range}>
+              {ageRangeLabel(range, t)}
+            </option>
+          ))}
+        </select>
+        {ageRange && (
+          <span className="flex items-center gap-2 text-xs text-muted">
+            <input
+              type="checkbox"
+              checked={!hiddenFields.includes("age_range")}
+              onChange={() =>
+                setHiddenFields((prev) =>
+                  prev.includes("age_range")
+                    ? prev.filter((f) => f !== "age_range")
+                    : [...prev, "age_range"],
+                )
+              }
+              className="accent-primary"
+            />
+            {t("showOnProfile")}
+          </span>
+        )}
+        <span className="text-xs text-muted">{t("ageRangeVisibilityHint")}</span>
+      </label>
+      </section>
+
+      <section id="sec-subjects" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+        <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("subjects")}</h2>
       <fieldset
         id={ANCHORS.subjects}
         className="flex scroll-mt-20 flex-col gap-2.5 border-t border-border pt-4"
@@ -470,7 +518,6 @@ export default function ProfileForm({
         </label>
       </fieldset>
 
-      <div className="grid gap-5 sm:grid-cols-2">
       <label className="flex flex-col gap-1.5 text-sm">
         {t("learningLevel")}
         <select
@@ -486,49 +533,10 @@ export default function ProfileForm({
           ))}
         </select>
       </label>
+      </section>
 
-      <label className="flex flex-col gap-1.5 text-sm">
-        {t("ageRange")}
-        <select
-          value={ageRange}
-          onChange={(e) => setAgeRange(e.target.value)}
-          className={inputClass}
-        >
-          <option value="">{t("ageRangeUnset")}</option>
-          {/* A value saved under an older set of ranges is kept as its own
-              option. Without it the select would show no match, quietly
-              reset to "unset", and save that over the person's answer the
-              next time they edited anything else on the page. */}
-          {ageRange && !isAgeRange(ageRange) && (
-            <option value={ageRange}>{ageRange}</option>
-          )}
-          {AGE_RANGES.map((range) => (
-            <option key={range} value={range}>
-              {ageRangeLabel(range, t)}
-            </option>
-          ))}
-        </select>
-        {ageRange && (
-          <span className="flex items-center gap-2 text-xs text-muted">
-            <input
-              type="checkbox"
-              checked={!hiddenFields.includes("age_range")}
-              onChange={() =>
-                setHiddenFields((prev) =>
-                  prev.includes("age_range")
-                    ? prev.filter((f) => f !== "age_range")
-                    : [...prev, "age_range"],
-                )
-              }
-              className="accent-primary"
-            />
-            {t("showOnProfile")}
-          </span>
-        )}
-        <span className="text-xs text-muted">{t("ageRangeVisibilityHint")}</span>
-      </label>
-      </div>
-
+      <section id="sec-more" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+        <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("more")}</h2>
       <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
         <legend className="px-1 text-sm font-medium">
           {t("studyLanguages")}
@@ -654,6 +662,10 @@ export default function ProfileForm({
         />
       </label>
 
+      </section>
+
+      <section id="sec-contact" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+        <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("contact")}</h2>
       <fieldset
         id={ANCHORS.contact}
         className="flex scroll-mt-20 flex-col gap-4 border-t border-border pt-5"
@@ -714,6 +726,7 @@ export default function ProfileForm({
           </button>
         )}
       </fieldset>
+      </section>
 
       {error && <ErrorNote>{error}</ErrorNote>}
 

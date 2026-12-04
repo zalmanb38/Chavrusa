@@ -194,6 +194,16 @@
     "lookingMatchedNote": "Si ya estás estudiando con alguien, puedes dejar esto activado para encontrar un chavrusa para otro tema.",
     "topicsMatchedHint": "Marca solo los temas para los que todavía buscas un chavrusa. Si ya tienes uno para un tema, déjalo sin marcar."
   },
+  "ProfileSections": {
+    "label": "Secciones del perfil",
+    "about": "Sobre ti",
+    "subjects": "Temas",
+    "more": "Más sobre mí",
+    "contact": "Datos de contacto",
+    "email": "Correo y novedades",
+    "notifications": "Notificaciones",
+    "photo": "Foto y privacidad"
+  },
   "ProfileProgress": {
     "label": "Progreso del perfil",
     "counting": "{done} de {total} pasos completados",

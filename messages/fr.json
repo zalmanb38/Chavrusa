@@ -194,6 +194,16 @@
     "lookingMatchedNote": "Si vous étudiez déjà avec quelqu'un, vous pouvez laisser cette option activée pour trouver un chavrusa pour un autre sujet.",
     "topicsMatchedHint": "Cochez seulement les sujets pour lesquels vous cherchez encore un chavrusa. Si vous en avez déjà un pour un sujet, ne le cochez pas."
   },
+  "ProfileSections": {
+    "label": "Sections du profil",
+    "about": "À propos de vous",
+    "subjects": "Sujets",
+    "more": "Plus sur moi",
+    "contact": "Coordonnées",
+    "email": "E-mail et actualités",
+    "notifications": "Notifications",
+    "photo": "Photo et confidentialité"
+  },
   "ProfileProgress": {
     "label": "Progression du profil",
     "counting": "{done, plural, one {# étape sur {total} terminée} other {# étapes sur {total} terminées}}",
