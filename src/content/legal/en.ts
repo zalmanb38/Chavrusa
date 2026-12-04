@@ -3,7 +3,7 @@ import type { LegalContent } from "@/lib/legal";
 export const en: LegalContent = {
   privacy: {
     title: "Privacy Policy",
-    lastUpdated: "Last updated: August 22, 2026",
+    lastUpdated: "Last updated: December 4, 2026",
     blocks: [
       {
         type: "p",
@@ -18,6 +18,10 @@ export const en: LegalContent = {
       {
         type: "p",
         text: '**Account information.** When you sign up, we collect your email address and, if you use "Continue with Google," basic profile information from your Google account (name, email, profile photo).',
+      },
+      {
+        type: "p",
+        text: "**Age confirmation.** That you confirmed you are at least 18 years old, and the date and time you did so. We do not ask for your date of birth or for identity documents.",
       },
       {
         type: "p",
@@ -140,7 +144,7 @@ export const en: LegalContent = {
 
   terms: {
     title: "Terms of Service",
-    lastUpdated: "Last updated: August 22, 2026",
+    lastUpdated: "Last updated: December 4, 2026",
     blocks: [
       {
         type: "p",
@@ -156,7 +160,7 @@ export const en: LegalContent = {
       { type: "h2", text: "2. Eligibility" },
       {
         type: "p",
-        text: "You must be at least 18 years old to use the Service. By creating an account, you confirm that you meet this requirement.",
+        text: "You must be at least 18 years old to use the Service. You confirm this when you create an account. If your account was created earlier, you confirm it once the next time you use the Service, even if you are already signed in. We keep a record of that confirmation and its date.",
       },
 
       { type: "h2", text: "3. Your Account" },
