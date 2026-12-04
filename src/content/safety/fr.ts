@@ -1,20 +1,15 @@
-import type { ProseDoc } from "@/lib/prose";
+import type { SafetyDoc } from "./types";
 
-export const fr: ProseDoc = {
+export const fr: SafetyDoc = {
   title: "Conseils de sécurité",
-  blocks: [
-    { type: "h2", text: "Étudier ensemble en toute sécurité" },
-    { type: "p", text: "Trouver un chavrusa, c’est l’occasion d’étudier avec une nouvelle personne. Prenez votre temps et choisissez ce qui vous convient à tous les deux." },
-    {
-      type: "ul",
-      items: [
-        "**Faites d’abord connaissance.** Si possible, échangez brièvement par appel vidéo ou téléphonique avant votre première rencontre en personne.",
-        "**Rencontrez-vous dans un lieu public.** Pour votre première rencontre en personne, choisissez une synagogue, un beit midrash ou un autre lieu public où d’autres personnes sont présentes. Attendez de mieux vous connaître avant de vous retrouver chez l’un ou chez l’autre.",
-        "**Parlez de vos projets à un proche.** Dites à un ami ou à un membre de votre famille où vous allez et quand vous pensez rentrer.",
-        "**Protégez votre vie privée.** Ne partagez que les informations que vous êtes à l’aise de communiquer. Gardez pour vous votre adresse personnelle, vos informations financières et les autres renseignements sensibles.",
-        "**Si quelque chose vous met mal à l’aise, vous pouvez agir.** Vous pouvez mettre fin à la conversation ou partir à tout moment. Utilisez « Signaler » pour nous informer d’un comportement inapproprié, ou « Bloquer » si vous ne souhaitez plus être contacté par cette personne.",
-      ],
-    },
-    { type: "p", text: "En cas de danger immédiat, contactez directement les services d’urgence locaux plutôt que de compter sur la fonction de signalement du site." },
+  headline: "Étudier ensemble en toute sécurité",
+  intro: "Une belle chavrusa commence par un premier contact agréable et respectueux.",
+  items: [
+    { title: "Faites d’abord connaissance", body: "Avant de vous rencontrer, pensez à échanger brièvement par vidéo ou par téléphone." },
+    { title: "Choisissez un lieu public", body: "Retrouvez-vous dans une synagogue, un beit midrash ou un lieu public où d’autres personnes sont présentes." },
+    { title: "Évitez les domiciles privés au début", body: "Ne rencontrez pas quelqu’un pour la première fois dans un domicile privé." },
+    { title: "Prévenez un proche", body: "Parlez de vos projets à un ami ou à un membre de votre famille." },
+    { title: "Protégez votre vie privée", body: "Évitez de partager des informations personnelles ou financières qui ne sont pas nécessaires." },
+    { title: "Faites confiance à votre jugement", body: "Si vous vous sentez mal à l’aise, partez. Au besoin, utilisez « Signaler » ou « Bloquer »." },
   ],
 };
