@@ -194,6 +194,16 @@
     "lookingMatchedNote": "If you're already learning with someone, you can leave this on to find a Chavrusa for a different subject.",
     "topicsMatchedHint": "Check only the subjects you still want a Chavrusa for. If you already have someone for a subject, leave it unchecked."
   },
+  "ProfileSections": {
+    "label": "Sections of your profile",
+    "about": "About you",
+    "subjects": "Subjects",
+    "more": "More about me",
+    "contact": "Contact details",
+    "email": "Email & updates",
+    "notifications": "Notifications",
+    "photo": "Photo & privacy"
+  },
   "ProfileProgress": {
     "label": "Profile progress",
     "counting": "{done} of {total} steps done",

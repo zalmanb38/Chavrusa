@@ -4,6 +4,10 @@ import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ProfileForm from "@/components/ProfileForm";
 import ProfileProgressStrip from "@/components/ProfileProgress";
+import ProfileSectionNav, {
+  type NavSection,
+  type SectionStatus,
+} from "@/components/ProfileSectionNav";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 import PhoneVerification from "@/components/PhoneVerification";
 import NotificationChannel from "@/components/NotificationChannel";
@@ -28,6 +32,7 @@ export default async function ProfilePage({
   setRequestLocale(locale);
   const tAccount = await getTranslations("Account");
   const tProfile = await getTranslations("Profile");
+  const tSec = await getTranslations("ProfileSections");
 
   const supabase = await createClient();
   const {
@@ -122,6 +127,27 @@ export default async function ProfilePage({
     blurb: profileRow?.blurb ?? "",
   });
 
+  // One mark per section, taken from the same steps as the ring so the
+  // two can never disagree: a section is done when all of its steps are,
+  // red while a required one is open, hollow while only suggestions are.
+  const markFor = (...ids: string[]): SectionStatus => {
+    const own = progress.steps.filter((step) => ids.includes(step.id));
+    if (own.length === 0) return "none";
+    if (own.every((step) => step.done)) return "done";
+    return own.some((step) => !step.done && step.essential)
+      ? "required"
+      : "suggested";
+  };
+  const navSections: NavSection[] = [
+    { id: "sec-about", key: "about", status: markFor("name", "looking") },
+    { id: "sec-subjects", key: "subjects", status: markFor("subjects") },
+    { id: "sec-more", key: "more", status: markFor("location") },
+    { id: "sec-contact", key: "contact", status: markFor("contact") },
+    { id: "sec-email", key: "email", status: "none" },
+    { id: "sec-notifications", key: "notifications", status: markFor("phone") },
+    { id: "sec-photo", key: "photo", status: markFor("photo") },
+  ];
+
   return (
     <>
       <PageMasthead src={MASTHEAD_PHOTOS.profile} width="profile" priority>
@@ -141,12 +167,13 @@ export default async function ProfilePage({
         filled — rather than at the top, where they scroll away as soon
         as somebody starts answering.
       */}
-      <div className="grid gap-x-12 gap-y-6 lg:grid-cols-[230px_1fr]">
-        <aside className="lg:sticky lg:top-20 lg:self-start">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-6 lg:grid-cols-[230px_1fr]">
+        <aside className="max-lg:contents lg:sticky lg:top-20 lg:self-start">
           {/* First on the page: the one element that answers "is this
               working yet?", and the only one that can send somebody
               straight to the answer that is still missing. */}
           <ProfileProgressStrip progress={progress} />
+          <ProfileSectionNav sections={navSections} />
         </aside>
 
         <div className="flex min-w-0 flex-col gap-6">
@@ -164,41 +191,10 @@ export default async function ProfilePage({
             titleInMasthead
           />
 
-          <div className="flex flex-col gap-6 border-t-2 border-brass pt-6">
-            {/* The number and what we do with it, side by side on a
-                wide screen: the second box is about the first, and
-                stacking them put a question and its answer a screen
-                apart. */}
-            <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-            <div id={ANCHORS.phone} className="scroll-mt-20">
-              <PhoneVerification
-                initialPhone={phone}
-                initialVerified={
-                  (profile as { phone_verified: boolean } | null)
-                    ?.phone_verified ?? false
-                }
-              />
-            </div>
+          <div className="flex flex-col gap-6">
 
-            {/* Directly under the phone box, because the two text options
-                depend on the number in it — and because a reason to
-                verify is worth putting next to the thing it is a reason
-                for. */}
-            <NotificationChannel
-              initialChannel={preferenceRow?.channel ?? "email"}
-              phone={phone}
-              phoneVerified={
-                (profile as { phone_verified: boolean } | null)
-                  ?.phone_verified ?? false
-              }
-              /* With no number on file yet there is no country to rule
-                 out, so the card asks them to verify rather than telling
-                 them their country is unsupported. */
-              countryAllowed={!phone || smsAvailableFor(phone)}
-              optedOut={Boolean(preferenceRow?.sms_opted_out_at)}
-            />
-            </div>
-
+            <section id="sec-email" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+            <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("email")}</h2>
             {/* The next screen after an OAuth round-trip, so this is
                 where the one-time linking notice lands. */}
             <Suspense fallback={null}>
@@ -234,6 +230,47 @@ export default async function ProfilePage({
               initialActivityEnabled={preferenceRow?.activity_emails ?? true}
             />
 
+            </section>
+
+            {/* The number and what we do with it, side by side on a
+                wide screen: the second box is about the first, and
+                stacking them put a question and its answer a screen
+                apart. */}
+            <section id="sec-notifications" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+            <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("notifications")}</h2>
+            <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+            <div id={ANCHORS.phone} className="scroll-mt-20">
+              <PhoneVerification
+                initialPhone={phone}
+                initialVerified={
+                  (profile as { phone_verified: boolean } | null)
+                    ?.phone_verified ?? false
+                }
+              />
+            </div>
+
+            {/* Directly under the phone box, because the two text options
+                depend on the number in it — and because a reason to
+                verify is worth putting next to the thing it is a reason
+                for. */}
+            <NotificationChannel
+              initialChannel={preferenceRow?.channel ?? "email"}
+              phone={phone}
+              phoneVerified={
+                (profile as { phone_verified: boolean } | null)
+                  ?.phone_verified ?? false
+              }
+              /* With no number on file yet there is no country to rule
+                 out, so the card asks them to verify rather than telling
+                 them their country is unsupported. */
+              countryAllowed={!phone || smsAvailableFor(phone)}
+              optedOut={Boolean(preferenceRow?.sms_opted_out_at)}
+            />
+            </div>
+            </section>
+
+            <section id="sec-photo" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+            <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("photo")}</h2>
             <div id={ANCHORS.photo} className="scroll-mt-20">
               <PhotoUpload
                 initialStatus={photoRow?.status ?? null}
@@ -242,6 +279,7 @@ export default async function ProfilePage({
                 initialPublic={profile?.photo_public ?? false}
               />
             </div>
+            </section>
           </div>
         </div>
       </div>
