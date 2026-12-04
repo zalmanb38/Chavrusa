@@ -1,8 +1,10 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { getSafetyContent } from "@/content/safety";
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
+  const safety = getSafetyContent(await getLocale());
   const common = await getTranslations("Common");
 
   return (
@@ -24,6 +26,9 @@ export default async function Footer() {
           </Link>
           <Link href="/terms" className="hover:text-foreground">
             {t("terms")}
+          </Link>
+          <Link href="/safety" className="hover:text-foreground">
+            {safety.title}
           </Link>
           <Link href="/contact" className="hover:text-foreground">
             {t("contact")}
