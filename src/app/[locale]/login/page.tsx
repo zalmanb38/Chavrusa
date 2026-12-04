@@ -116,7 +116,7 @@ export default function LoginPage() {
         }} />
         {(error || callbackMessage) && <ErrorNote>{error ?? callbackMessage}</ErrorNote>}
 
-        {callbackFailed && flow !== "google" && (
+        {callbackFailed && flow === "confirmation" && (
           <form onSubmit={resendConfirmation} className="flex flex-col gap-3 border-b border-border pb-4">
             <label className="flex min-w-0 flex-col gap-1.5 text-sm">
               <span>{t("email")}</span>

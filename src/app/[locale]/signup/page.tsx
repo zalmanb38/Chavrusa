@@ -26,6 +26,7 @@ export default function SignupPage() {
   const prefilledEmail = searchParams.get("email") ?? "";
 
   const [error, setError] = useState<string | null>(null);
+  const [googleFailed, setGoogleFailed] = useState(false);
   const [info, setInfo] = useState<string | null>(null);
   // Kept so the confirmation screen can name the address the mail went to.
   // "Check your email" is only actionable if you know which inbox, and a
@@ -38,6 +39,7 @@ export default function SignupPage() {
     e.preventDefault();
     if (submitting.current) return;
     setError(null);
+    setGoogleFailed(false);
     setInfo(null);
 
     // Read the fields from the form itself, never from React state. On
@@ -161,7 +163,14 @@ export default function SignupPage() {
       <MenOnlyNotice className="text-[13px] leading-snug text-muted lg:hidden" />
 
       <div className="flex flex-col gap-5">
-        <GoogleSignInButton next={next} onError={() => setError(t("googleRecoveryError"))} />
+        <GoogleSignInButton
+          next={next}
+          onError={() => {
+            setError(null);
+            setGoogleFailed(true);
+          }}
+        />
+        {googleFailed && <ErrorNote>{t("googleRecoveryError")}</ErrorNote>}
 
         <div className="flex items-center gap-3 text-xs text-muted">
           <span className="h-px flex-1 bg-border" />
