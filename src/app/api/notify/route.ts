@@ -181,7 +181,7 @@ export async function POST(request: Request) {
   }
 
   if (result.skipped === "no_recipient") {
-    console.error(`notify: nothing to send to for ${target.userId}`);
+    console.error("notify: no recipient", result.notes.join("; "));
     return NextResponse.json({ error: "no_recipient" }, { status: 404 });
   }
 

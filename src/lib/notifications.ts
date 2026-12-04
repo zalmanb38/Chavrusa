@@ -88,6 +88,15 @@ interface Preference {
   activity_emails: boolean;
 }
 
+interface DeliverOptions {
+  admin: SupabaseClient;
+  recipientId: string;
+  kind: NotificationKind;
+  senderName: string;
+  /** Where the email should land the reader, relative to the locale. */
+  path: string;
+}
+
 /**
  * Sends one notification on whichever channels the recipient chose.
  *
@@ -101,52 +110,65 @@ interface Preference {
  * Never throws. Every caller is notifying somebody about an action that
  * has already succeeded.
  */
-export async function deliver({
+export async function deliver(options: DeliverOptions): Promise<DeliverResult> {
+  const result: DeliverResult = { emailSent: false, smsSent: false, notes: [] };
+  try {
+    await deliverNotification(options, result);
+  } catch {
+    result.notes.push("notification_delivery_failed");
+  }
+  return result;
+}
+
+async function deliverNotification({
   admin,
   recipientId,
   kind,
   senderName,
   path,
-}: {
-  admin: SupabaseClient;
-  recipientId: string;
-  kind: NotificationKind;
-  /** The other person's name, as the copy's {name}. */
-  senderName: string;
-  /** Where the email should land the reader, relative to the locale. */
-  path: string;
-}): Promise<DeliverResult> {
-  const notes: string[] = [];
+}: DeliverOptions, result: DeliverResult): Promise<void> {
+  const { notes } = result;
+  const [profileLookup, preferenceLookup] = await Promise.allSettled([
+    admin
+      .from("profiles")
+      .select("languages, suspended, phone, phone_verified")
+      .eq("id", recipientId)
+      .maybeSingle(),
+    admin
+      .from("notification_preferences")
+      .select("channel, sms_opted_out_at, activity_emails")
+      .eq("id", recipientId)
+      .maybeSingle(),
+  ]);
 
-  const [{ data: recipientRow }, { data: preferenceRow }, { data: authUser }] =
-    await Promise.all([
-      admin
-        .from("profiles")
-        .select("languages, suspended, phone, phone_verified")
-        .eq("id", recipientId)
-        .maybeSingle(),
-      admin
-        .from("notification_preferences")
-        .select("channel, sms_opted_out_at, activity_emails")
-        .eq("id", recipientId)
-        .maybeSingle(),
-      admin.auth.admin.getUserById(recipientId),
-    ]);
-
-  const recipient = recipientRow as Recipient | null;
+  if (profileLookup.status === "rejected" || profileLookup.value.error) {
+    notes.push("recipient_profile_lookup_failed");
+    return;
+  }
+  if (preferenceLookup.status === "rejected" || preferenceLookup.value.error) {
+    notes.push("recipient_preferences_lookup_failed");
+    return;
+  }
+  const recipient = profileLookup.value.data as Recipient | null;
+  if (!recipient) {
+    notes.push("recipient_profile_missing");
+    result.skipped = "no_recipient";
+    return;
+  }
+  if (typeof recipient.suspended !== "boolean") {
+    notes.push("recipient_suspension_unknown");
+    return;
+  }
+  const preferenceRow = preferenceLookup.value.data;
 
   // A suspended account shouldn't be pulled back in by notifications,
   // on either channel.
-  if (recipient?.suspended) {
-    return {
-      emailSent: false,
-      smsSent: false,
-      notes,
-      skipped: "recipient_suspended",
-    };
+  if (recipient.suspended) {
+    result.skipped = "recipient_suspended";
+    return;
   }
 
-  const locale = preferredLocale(recipient?.languages);
+  const locale = preferredLocale(recipient.languages);
   const copy = EMAIL_COPY[kind];
   const t = await getTranslations({ locale, namespace: copy.namespace });
   const tSms = await getTranslations({ locale, namespace: "Sms" });
@@ -175,22 +197,23 @@ export async function deliver({
   const wantsSms =
     preference.channel === "sms" || preference.channel === "both";
 
-  let smsSent = false;
-
   if (wantsSms) {
     const reason = smsBlockedBecause(recipient, preference);
-    const phone = recipient?.phone;
+    const phone = recipient.phone;
 
     if (reason || !phone) {
       notes.push(`sms_skipped_${reason ?? "no_number"}`);
     } else {
-      smsSent = await sendSmsWithinCap({
+      result.smsSent = await sendSmsWithinCap({
         admin,
         recipientId,
         kind,
         phone,
         body: tSms(kind, { name, link: smsLink(locale) }),
         notes,
+      }).catch(() => {
+        notes.push("sms_delivery_failed");
+        return false;
       });
     }
   }
@@ -202,20 +225,21 @@ export async function deliver({
   // Unless they asked for no email. Then the opt-out wins over the
   // fallback too — an unsubscribe that still sends mail whenever a text
   // fails is not an unsubscribe.
-  const sendTheEmail = activityEmails && (wantsEmail || !smsSent);
+  const sendTheEmail = activityEmails && (wantsEmail || !result.smsSent);
 
   if (!activityEmails) notes.push("email_skipped_unsubscribed");
 
-  let emailSent = false;
-
   if (sendTheEmail) {
-    const to = authUser?.user?.email;
+    const authLookup = await admin.auth.admin.getUserById(recipientId).catch(() => null);
+    if (!authLookup || authLookup.error) {
+      notes.push("recipient_auth_lookup_failed");
+      return;
+    }
+    const to = authLookup.data?.user?.email;
 
     if (!to) {
       notes.push("no_email_on_file");
-      if (!smsSent) {
-        return { emailSent: false, smsSent, notes, skipped: "no_recipient" };
-      }
+      if (!result.smsSent) result.skipped = "no_recipient";
     } else {
       if (!wantsEmail) notes.push("email_sent_as_fallback");
 
@@ -239,7 +263,7 @@ export async function deliver({
           : {}),
       };
 
-      const result = await sendEmail({
+      const email = await sendEmail({
         to,
         subject: t(`${copy.prefix}Subject`, { name }),
         text: renderEmailText(content, locale),
@@ -247,12 +271,11 @@ export async function deliver({
         ...(token ? { headers: unsubscribeHeaders(token) } : {}),
       });
 
-      emailSent = result.sent;
-      if (!result.sent) notes.push(`email_failed_${result.reason}`);
+      result.emailSent = email.sent;
+      if (!email.sent) notes.push("email_delivery_failed");
     }
   }
 
-  return { emailSent, smsSent, notes };
 }
 
 /**
@@ -305,21 +328,21 @@ async function sendSmsWithinCap({
     // Fail closed. Without a working cap every notification is a billed
     // message, so a broken gate must not become an open one — the email
     // fallback below still reaches them.
-    notes.push(`sms_cap_unavailable_${error.message}`);
+    notes.push("sms_cap_unavailable");
     return false;
   }
 
-  const decision = gate as { allowed?: boolean; reason?: string } | null;
+  const decision = gate as { allowed?: boolean } | null;
 
   if (!decision?.allowed) {
-    notes.push(`sms_capped_${decision?.reason ?? "unknown"}`);
+    notes.push("sms_capped");
     return false;
   }
 
   const result = await sendSms({ to: phone, body });
 
   if (!result.sent) {
-    notes.push(`sms_failed_${result.reason}`);
+    notes.push("sms_delivery_failed");
     return false;
   }
 
