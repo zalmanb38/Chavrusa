@@ -854,6 +854,7 @@
     "resubscribed": "These emails are back on.",
     "invalidTitle": "That link didn't work",
     "invalidBody": "You can change your email settings on your profile page.",
-    "profileLink": "Go to your profile"
+    "profileLink": "Go to your profile",
+    "homeLink": "Go to Chavrusa Link"
   }
 }
