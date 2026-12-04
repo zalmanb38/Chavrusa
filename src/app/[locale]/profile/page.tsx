@@ -19,7 +19,7 @@ import EmailPreferences from "@/components/EmailPreferences";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
 import { smsAvailableFor } from "@/lib/sms";
 import type { NotificationChannel as Channel } from "@/lib/notifications";
-import type { Profile } from "@/lib/profile-options";
+import { isTopicKey, type Profile } from "@/lib/profile-options";
 import type { ProfileContacts } from "@/lib/contacts";
 import { ANCHORS, profileProgress } from "@/lib/profile-progress";
 
@@ -109,7 +109,7 @@ export default async function ProfilePage({
   // still whatever the database holds.
   const progress = profileProgress({
     name: profileRow?.name ?? "",
-    topics: profileRow?.topics ?? [],
+    topics: (profileRow?.topics ?? []).filter(isTopicKey),
     preference: profileRow?.preference ?? "both",
     country: profileRow?.country ?? "",
     city: profileRow?.city ?? "",

@@ -14,7 +14,6 @@ export const TOPIC_KEYS = [
   "halacha",
   "rambam",
   "rambamYomi",
-  "musar",
   "maamorim",
   "sichos",
   "novi",

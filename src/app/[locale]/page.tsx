@@ -28,7 +28,7 @@ const SUBJECTS = [
   "rambam",
   "halacha",
   "shaarHabitachon",
-  "musar",
+  "mishnah",
 ] as const;
 
 const STEPS = ["1", "2", "3", "4"] as const;
