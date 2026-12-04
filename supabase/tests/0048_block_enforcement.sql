@@ -64,3 +64,24 @@ insert into connect_requests(requester_id,recipient_id,status) values (:'C',:'B'
 reset role;
 begin; select pg_temp.as_member(:'C'); set local role authenticated;
 insert into connect_requests(requester_id,recipient_id) values (:'C',:'B'); rollback;
+
+\echo === 12 an old pending request cannot be accepted across a block, but can be declined
+set role service_role;
+delete from connect_requests;
+insert into connect_requests(requester_id,recipient_id) values (:'B',:'A'), (:'C',:'A');
+reset role;
+insert into blocks(blocker_id,blocked_id) values (:'B',:'A');
+begin; select pg_temp.as_member(:'A'); set local role authenticated;
+update connect_requests set status='accepted' where requester_id=:'B' returning 'ACCEPTED-BAD'; rollback;
+begin; select pg_temp.as_member(:'A'); set local role authenticated;
+update connect_requests set status='declined' where requester_id=:'B' returning 'declined-ok'; rollback;
+\echo === 12b an unrelated pending request is still accepted normally: expect accepted-ok
+begin; select pg_temp.as_member(:'A'); set local role authenticated;
+update connect_requests set status='accepted' where requester_id=:'C' returning 'accepted-ok'; rollback;
+\echo === 13 blockers pending-request photo is not released to the blocked recipient; others still get it
+set role service_role;
+insert into profile_photos(id,storage_path,status) values (:'B','b/x.jpg','approved'), (:'C','c/x.jpg','approved') on conflict (id) do update set status='approved';
+reset role;
+begin; select pg_temp.as_member(:'A'); set local role authenticated;
+select 'photo_rows=' || count(*) from profile_photos where id in (:'B',:'C'); rollback;
+\echo (expect photo_rows=1: Carls, whose request A may still judge; Bob blocked A so Bobs stays hidden)

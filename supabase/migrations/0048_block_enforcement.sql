@@ -18,6 +18,17 @@
 -- the API (`private`): a member can use them only by way of the policies,
 -- never by calling "has X blocked me?" directly.
 --
+-- Two more places let something through a block, and are closed the same
+-- way, because "no connection across a block" is the point of it:
+--   * a pending request that existed BEFORE the block could still be
+--     accepted (the recipient's update policy never looked at blocks),
+--     and an accepted request unlocks messages, the full name, the photo,
+--     sessions and, after a confirmed session, contact details. Declining
+--     stays possible; accepting across a block does not.
+--   * the photo of a requester is released to the recipient of their
+--     pending request (0037); if the requester is the one who blocked
+--     the recipient, that release now stops.
+--
 -- Unchanged on purpose: a member who did the blocking can still read the
 -- blocked person's profile (0005: the Blocked list needs the name), the
 -- 7-day decline cooldown, admins, and everything else in both policies.
@@ -78,4 +89,30 @@ alter policy "Users can send requests as themselves" on public.connect_requests
     and status = 'pending'
     and public.connect_request_cooldown_clear(recipient_id)
     and not private.blocked_either_way(recipient_id)
+  );
+
+-- Only declining is possible across a block; accepting is not.
+alter policy "Recipients can respond to pending requests" on public.connect_requests
+  using ((select auth.uid()) = recipient_id and status = 'pending')
+  with check (
+    (select auth.uid()) = recipient_id
+    and (
+      status = 'declined'
+      or (status = 'accepted' and not private.blocked_either_way(requester_id))
+    )
+  );
+
+-- A requester's approved photo is released to the recipient of their
+-- pending request (0037) unless the requester has blocked the recipient.
+alter policy "Request recipients can see an approved photo" on public.profile_photos
+  using (
+    status = 'approved'
+    and not private.has_blocked_me(profile_photos.id)
+    and exists (
+      select 1
+      from public.connect_requests cr
+      where cr.status = 'pending'
+        and cr.requester_id = profile_photos.id
+        and cr.recipient_id = (select auth.uid())
+    )
   );
