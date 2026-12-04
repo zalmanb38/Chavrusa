@@ -21,3 +21,7 @@ that section's wording.
 
 This does not restrict layout, spacing, component structure, or any other
 non-text code — only visible copy.
+
+## AI collaboration
+
+Follow [AI_COLLABORATION.md](./AI_COLLABORATION.md) for task ownership, approval boundaries, GitHub handoffs, and review. All existing project instructions remain in force.
