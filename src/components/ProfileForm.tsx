@@ -477,8 +477,9 @@ export default function ProfileForm({
             person wants a chavrusa for", so the instruction has to be
             read before the boxes, not after a match. (Zalman,
             2 Dec 2026.) */}
-        <p className="-mt-1 text-[13.5px] text-muted">
+        <p className="-mt-1 text-[13.5px] text-foreground">
           {t("topicsMatchedHint")}
+          <strong className="block">{t("topicsUncheckHint")}</strong>
         </p>
         {/* Columns sized to the longest pair of names rather than to a
             share of the row: an even split left the two columns far
