@@ -6,7 +6,7 @@ export const fr: LegalContent = {
 
   privacy: {
     title: "Politique de confidentialité",
-    lastUpdated: "Dernière mise à jour : 22 août 2026",
+    lastUpdated: "Dernière mise à jour : 4 décembre 2026",
     blocks: [
       {
         type: "p",
@@ -21,6 +21,10 @@ export const fr: LegalContent = {
       {
         type: "p",
         text: '**Informations de compte.** Lors de votre inscription, nous recueillons votre adresse e-mail et, si vous utilisez « Continuer avec Google », les informations de base de votre compte Google (nom, e-mail, photo de profil).',
+      },
+      {
+        type: "p",
+        text: "**Confirmation d'âge.** Le fait que vous avez confirmé avoir au moins 18 ans, ainsi que la date et l'heure de cette confirmation. Nous ne demandons ni votre date de naissance ni de pièce d'identité.",
       },
       {
         type: "p",
@@ -143,7 +147,7 @@ export const fr: LegalContent = {
 
   terms: {
     title: "Conditions d'utilisation",
-    lastUpdated: "Dernière mise à jour : 22 août 2026",
+    lastUpdated: "Dernière mise à jour : 4 décembre 2026",
     blocks: [
       {
         type: "p",
@@ -159,7 +163,7 @@ export const fr: LegalContent = {
       { type: "h2", text: "2. Conditions d'admissibilité" },
       {
         type: "p",
-        text: "Vous devez avoir au moins 18 ans pour utiliser le Service. En créant un compte, vous confirmez remplir cette condition.",
+        text: "Vous devez avoir au moins 18 ans pour utiliser le Service. Vous le confirmez lors de la création de votre compte. Si votre compte a été créé auparavant, vous le confirmez une seule fois lors de votre prochaine utilisation du Service, même si vous êtes déjà connecté. Nous conservons une trace de cette confirmation et de sa date.",
       },
 
       { type: "h2", text: "3. Votre compte" },

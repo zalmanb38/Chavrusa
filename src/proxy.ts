@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
+import { AGE_GATE_PATH, AGE_OK_COOKIE, ageGateApplies } from "./lib/age-gate";
 
 const handleI18nRouting = createIntlMiddleware(routing);
 
@@ -34,7 +35,59 @@ export async function proxy(request: NextRequest) {
   );
 
   // Refresh the auth session so server components see an up-to-date user.
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  // The one-time 18+ confirmation. A signed-in member who has not
+  // confirmed is shown the screen in place of any member page; help,
+  // legal, sign-in and recovery pages stay open (see age-gate.ts). Only
+  // page loads are redirected: a form post or server action is left to
+  // the database rules (migration 0050), which are what actually enforce
+  // this, so nothing a member is in the middle of is cut off mid-request.
+  if (
+    user &&
+    request.method === "GET" &&
+    !isAuthCallback &&
+    !(response.status >= 300 && response.status < 400) &&
+    request.cookies.get(AGE_OK_COOKIE)?.value !== user.id &&
+    ageGateApplies(request.nextUrl.pathname, routing.locales)
+  ) {
+    const { data, error } = await supabase
+      .from("age_confirmations")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) {
+      // Never lock members out over a lookup failure: the database rules
+      // still refuse anything that needs the confirmation.
+      console.error("age gate: lookup failed", error.message);
+    } else if (data) {
+      response.cookies.set(AGE_OK_COOKIE, user.id, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: request.nextUrl.protocol === "https:",
+        path: "/",
+        maxAge: 60 * 60 * 24 * 365,
+      });
+    } else {
+      const locale = request.nextUrl.pathname.split("/")[1];
+      const gate = request.nextUrl.clone();
+      gate.pathname = `/${locale}${AGE_GATE_PATH}`;
+      gate.search = "";
+      gate.searchParams.set(
+        "next",
+        request.nextUrl.pathname + request.nextUrl.search,
+      );
+      const redirect = NextResponse.redirect(gate);
+      // Keep the refreshed session cookies the client above may have set.
+      response.cookies
+        .getAll()
+        .forEach((cookie) => redirect.cookies.set(cookie));
+      return redirect;
+    }
+  }
 
   return response;
 }
