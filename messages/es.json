@@ -14,7 +14,7 @@
     "step3Title": "Encuentra un chavrusa que te convenga",
     "step3Body": "Te mostramos posibles chavrusas. Puedes recorrer la lista según tus preferencias y ver quién te parece adecuado.",
     "step4Title": "Conecta y empieza a estudiar",
-    "step4Body": "Conecta y comunícate a través de Chavrusa Link y empieza a estudiar juntos.",
+    "step4Body": "Envía una solicitud. Si la acepta, pueden escribirse dentro de Chavrusa Link, y cada uno ve los datos de contacto del otro cuando ambos han confirmado un momento para estudiar.",
     "subjectsTitle": "Qué se estudia aquí",
     "seeAllSubjects": "Ver todos los temas",
     "ctaTitle": "¿Listo para empezar a estudiar?",
@@ -92,6 +92,7 @@
     "resetLinkInvalid": "Este enlace para restablecer la contraseña no es válido o ha expirado.",
     "googleDataNote": "Al iniciar sesión con Google, solo se comparten con Chavrusa Link tu nombre, tu correo electrónico y tu foto de perfil.",
     "orUseEmail": "o usa un correo",
+    "contactPrivacyNote": "Tu número de teléfono y tu correo electrónico nunca aparecen en tu perfil. Un chavrusa los ve solo cuando ambos han confirmado un momento para estudiar.",
     "accountLinked": "Ya puedes entrar con Google o con tu contraseña: ambos llegan a esta cuenta."
   },
   "Profile": {
@@ -725,7 +726,7 @@
   },
   "BrowseWall": {
     "heading": "Encontrar un chavrusa",
-    "count": "{count, plural, =0 {Ahora mismo se están uniendo personas.} one {Hay # persona aquí.} other {Hay # personas aquí.}}",
+    "count": "{count, plural, =0 {Ahora mismo se están uniendo personas.} one {Se ha unido # persona.} other {Se han unido # personas.}}",
     "body": "Inicia sesión para ver más información y ponerte en contacto con un posible chavrusa. Podrás ver qué estudian, cuándo tienen tiempo y si pueden encajar contigo.",
     "reassurance": "Unirse es gratis. Tú eliges qué se muestra en tu perfil, y puedes salir del listado cuando quieras.",
     "heroImageDirection": "Una pila de sefarim sobre una mesa, de lado. Solo objetos y textos, sin rostros.",
@@ -783,6 +784,7 @@
     "joinedCount": "{count, plural, =1 {# miembro se unió} other {# miembros se unieron}}",
     "toGo": "{remaining, plural, =1 {# por alcanzar} other {# por alcanzar}}",
     "goalLine": "Nuestra meta: 100 miembros",
+    "invite": "Sé de los primeros en unirte a Chavrusa Link.",
     "joinButton": "Unirme a Chavrusa Link",
     "shareButton": "Compartir con amigos",
     "dismiss": "Cerrar"

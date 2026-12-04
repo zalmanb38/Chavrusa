@@ -14,7 +14,7 @@
     "step3Title": "Trouvez un chavrusa qui vous convient",
     "step3Body": "Nous vous montrons des chavrusas possibles. Vous pouvez parcourir la liste selon vos préférences et voir qui vous semble convenir.",
     "step4Title": "Entrez en contact et commencez à étudier",
-    "step4Body": "Entrez en contact et échangez via Chavrusa Link, puis commencez à étudier ensemble.",
+    "step4Body": "Envoyez une demande. Si elle est acceptée, vous pouvez échanger des messages dans Chavrusa Link, et vous voyez chacun les coordonnées de l'autre une fois que vous avez tous les deux confirmé un moment pour étudier.",
     "subjectsTitle": "Ce que l'on étudie ici",
     "seeAllSubjects": "Voir tous les sujets",
     "ctaTitle": "Prêt à commencer à étudier ?",
@@ -92,6 +92,7 @@
     "resetLinkInvalid": "Ce lien de réinitialisation du mot de passe est invalide ou a expiré.",
     "googleDataNote": "En vous connectant avec Google, seuls votre nom, votre adresse e-mail et votre photo de profil sont transmis à Chavrusa Link.",
     "orUseEmail": "ou utiliser un e-mail",
+    "contactPrivacyNote": "Votre numéro de téléphone et votre adresse e-mail n'apparaissent jamais sur votre profil. Un chavrusa ne les voit qu'une fois que vous avez tous les deux confirmé un moment pour étudier.",
     "accountLinked": "Vous pouvez désormais vous connecter avec Google ou avec votre mot de passe — les deux mènent à ce compte."
   },
   "Profile": {
@@ -725,7 +726,7 @@
   },
   "BrowseWall": {
     "heading": "Trouver un chavrusa",
-    "count": "{count, plural, =0 {Des apprenants nous rejoignent en ce moment.} one {# apprenant est ici.} other {# apprenants sont ici.}}",
+    "count": "{count, plural, =0 {Des apprenants nous rejoignent en ce moment.} one {# apprenant nous a rejoints.} other {# apprenants nous ont rejoints.}}",
     "body": "Connectez-vous pour en voir plus et entrer en contact avec un chavrusa. Vous verrez ce qu'ils étudient, quand ils sont disponibles et s'ils peuvent vous convenir.",
     "reassurance": "L'inscription est gratuite. Vous choisissez ce qui figure sur votre profil, et vous pouvez vous retirer de la liste à tout moment.",
     "heroImageDirection": "Une pile de sefarim sur une table, vue de côté. Objets et textes uniquement, pas de visages.",
@@ -783,6 +784,7 @@
     "joinedCount": "{count, plural, =1 {# membre inscrit} other {# membres inscrits}}",
     "toGo": "{remaining, plural, =1 {encore #} other {encore #}}",
     "goalLine": "Notre objectif : 100 membres",
+    "invite": "Soyez parmi les premiers à rejoindre Chavrusa Link.",
     "joinButton": "Rejoindre Chavrusa Link",
     "shareButton": "Partager avec des amis",
     "dismiss": "Fermer"
