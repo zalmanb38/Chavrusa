@@ -193,7 +193,8 @@
     "lookingToggle": "Je cherche un chavrusa",
     "lookingHint": "Laissez cette case cochée tant que vous êtes ouvert à étudier avec quelqu'un de nouveau — c'est elle qui vous fait apparaître dans la recherche et sur la carte. Désactivez-la et votre profil n'est plus visible.",
     "lookingMatchedNote": "Si vous étudiez déjà avec quelqu'un, vous pouvez laisser cette option activée pour trouver un chavrusa pour un autre sujet.",
-    "topicsMatchedHint": "Cochez seulement les sujets pour lesquels vous cherchez encore un chavrusa. Si vous en avez déjà un pour un sujet, ne le cochez pas."
+    "topicsMatchedHint": "Cochez les sujets pour lesquels vous cherchez actuellement un chavrusa.",
+    "topicsUncheckHint": "Vous avez déjà trouvé un chavrusa pour un sujet ? Décochez ce sujet, sauf si vous cherchez un autre chavrusa pour le même sujet."
   },
   "ProfileSections": {
     "label": "Sections du profil",
