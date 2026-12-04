@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ImageSlot from "@/components/ImageSlot";
+import MenOnlyNotice from "@/components/MenOnlyNotice";
 import { getAboutContent } from "@/content/about";
 import { splitBold } from "@/lib/prose";
 import { localeAlternates } from "@/lib/seo";
@@ -108,9 +110,18 @@ export default async function AboutPage({
             // set a step up so the page has somewhere to start.
             if (block.emphasis === "lead") {
               return (
-                <p key={i} className="text-[19px] leading-[1.55]">
-                  <RichText text={block.text} />
-                </p>
+                <Fragment key={i}>
+                  <p className="text-[19px] leading-[1.55]">
+                    <RichText text={block.text} />
+                  </p>
+
+                  {/* Who the site is currently for, said on the page a
+                      cautious visitor reads before deciding — not only
+                      on the sign-up form, where a woman reached it after
+                      filling in her email and password. Same approved
+                      string, one page earlier. */}
+                  <MenOnlyNotice className="text-[14.5px] leading-snug text-muted" />
+                </Fragment>
               );
             }
 

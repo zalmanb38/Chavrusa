@@ -196,6 +196,15 @@ export default function SignupPage() {
           >
             {t("signupButton")}
           </button>
+
+          {/* The question a cautious visitor is actually asking at this
+              point, answered where they are asking it. It is also the
+              strongest thing the site can say for itself: contact
+              details are gated on a confirmed session in the database,
+              and a profile never carries them at all. */}
+          <p className="text-[13px] leading-snug text-muted">
+            {t("contactPrivacyNote")}
+          </p>
         </form>
       </div>
 
