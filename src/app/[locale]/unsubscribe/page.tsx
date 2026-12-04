@@ -157,6 +157,14 @@ export default async function UnsubscribePage({
         <hr className="w-10 border-0 border-t border-border" />
         <p className="text-sm text-muted">{t("accountNote")}</p>
         <ResubscribeButton token={token} />
+        {/* The way out for somebody who meant to unsubscribe and is now
+            at a dead end: they arrived from their inbox, possibly having
+            never seen the site, and the only other control here offers
+            to undo what they just came to do. Quiet on purpose — it is
+            an exit, not an invitation. */}
+        <Link href="/" className="text-sm text-muted underline">
+          {t("homeLink")}
+        </Link>
       </div>
     </Arrival>
   );

@@ -854,6 +854,7 @@
     "resubscribed": "ההודעות האלה חזרו לפעול.",
     "invalidTitle": "הקישור הזה לא עבד",
     "invalidBody": "אפשר לשנות את הגדרות האימייל בעמוד הפרופיל.",
-    "profileLink": "לעמוד הפרופיל"
+    "profileLink": "לעמוד הפרופיל",
+    "homeLink": "לאתר Chavrusa Link"
   }
 }

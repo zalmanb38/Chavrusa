@@ -854,6 +854,7 @@
     "resubscribed": "Ces e-mails sont réactivés.",
     "invalidTitle": "Ce lien n'a pas fonctionné",
     "invalidBody": "Vous pouvez modifier vos préférences d'e-mail sur votre page de profil.",
-    "profileLink": "Aller à votre profil"
+    "profileLink": "Aller à votre profil",
+    "homeLink": "Aller sur Chavrusa Link"
   }
 }
