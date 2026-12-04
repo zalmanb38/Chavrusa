@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { ConnectStatus } from "@/lib/connect";
 import type { Suggestion } from "@/lib/suggestions";
+import { isTopicKey } from "@/lib/profile-options";
 import { ProfileLocation } from "@/components/ProfileDetails";
 import ConnectButton from "@/components/ConnectButton";
 import ProfileHandle from "@/components/ProfileHandle";
@@ -34,6 +35,7 @@ export default function SuggestedCard({
   retryAfter,
   photoUrl = null,
   className = "",
+  viewerTopics,
 }: {
   suggestion: Suggestion;
   /** Position inside its subject section, counted from 1. */
@@ -48,6 +50,7 @@ export default function SuggestedCard({
   photoUrl?: string | null;
   /** Width and snapping, set by the carousel the card sits in. */
   className?: string;
+  viewerTopics: readonly string[];
 }) {
   const t = useTranslations("Browse");
   const tNav = useTranslations("Nav");
@@ -67,6 +70,10 @@ export default function SuggestedCard({
       requestId={requestId}
       retryAfter={retryAfter}
       onStatusChange={setStatus}
+      recipientName={profile.name}
+      recipientTopics={profile.topics}
+      viewerTopics={viewerTopics}
+      preselectTopic={isTopicKey(topic) ? topic : null}
     />
   );
 

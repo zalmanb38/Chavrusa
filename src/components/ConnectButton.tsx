@@ -6,6 +6,13 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { notify } from "@/lib/notify";
 import type { ConnectStatus } from "@/lib/connect";
+import type { TopicKey } from "@/lib/profile-options";
+import {
+  hasOfferedSubjects,
+  isInvalidSubjectsError,
+  offeredSubjects,
+} from "@/lib/connect-subjects";
+import ConnectDialog from "@/components/ConnectDialog";
 import ErrorNote from "@/components/ErrorNote";
 
 export default function ConnectButton({
@@ -15,6 +22,10 @@ export default function ConnectButton({
   requestId,
   retryAfter,
   onStatusChange,
+  recipientName,
+  recipientTopics,
+  viewerTopics,
+  preselectTopic = null,
 }: {
   currentUserId: string;
   recipientId: string;
@@ -27,6 +38,13 @@ export default function ConnectButton({
    * and must not end up offering to connect to somebody already asked.
    */
   onStatusChange?: (status: ConnectStatus) => void;
+  /** For the dialog's wording; the card's own display name. */
+  recipientName: string;
+  /** Both profiles' subjects: which are shared, and which are offered. */
+  recipientTopics: readonly string[] | null;
+  viewerTopics: readonly string[];
+  /** Ticked when the dialog opens: the subject of a Suggested section. */
+  preselectTopic?: TopicKey | null;
 }) {
   const t = useTranslations("Browse");
   const format = useFormatter();
@@ -35,24 +53,66 @@ export default function ConnectButton({
   const [status, setStatus] = useState(initialStatus);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [stale, setStale] = useState(false);
+  // Held in state so that, when the recipient's subjects turn out to have
+  // changed, the dialog can be offered the list as the server now has it.
+  const [offered, setOffered] = useState(() =>
+    offeredSubjects(recipientTopics, viewerTopics),
+  );
 
-  async function handleConnect() {
+  function handleConnect() {
+    setError(null);
+    setStale(false);
+    // Nothing to choose from: the plain request, as it always was.
+    if (!hasOfferedSubjects(offered)) {
+      void send([]);
+      return;
+    }
+    setDialogOpen(true);
+  }
+
+  async function send(topics: TopicKey[]) {
     setSending(true);
     setError(null);
+    setStale(false);
 
     const supabase = createClient();
     const { data: inserted, error: insertError } = await supabase
       .from("connect_requests")
-      .insert({ requester_id: currentUserId, recipient_id: recipientId })
+      .insert({
+        requester_id: currentUserId,
+        recipient_id: recipientId,
+        topics,
+      })
       .select("id")
       .single();
 
-    setSending(false);
-
     if (insertError) {
-      setError(insertError.message);
+      if (isInvalidSubjectsError(insertError) && topics.length > 0) {
+        // The subjects were refused: most often the recipient changed
+        // their profile while the dialog was open. Look again at what
+        // they list now and let the member choose again.
+        const { data: fresh } = await supabase
+          .from("profiles")
+          .select("topics")
+          .eq("id", recipientId)
+          .maybeSingle();
+        if (fresh) {
+          setOffered(
+            offeredSubjects((fresh.topics as string[] | null) ?? [], viewerTopics),
+          );
+        }
+        setStale(true);
+      } else {
+        setError(insertError.message);
+      }
+      setSending(false);
       return;
     }
+
+    setSending(false);
+    setDialogOpen(false);
 
     if (inserted?.id) notify("connect_request", inserted.id);
 
@@ -109,6 +169,18 @@ export default function ConnectButton({
 
   return (
     <div className="flex flex-col gap-1">
+      {dialogOpen && (
+        <ConnectDialog
+          recipientName={recipientName}
+          offered={offered}
+          preselect={preselectTopic}
+          sending={sending}
+          error={error}
+          stale={stale}
+          onSend={(topics) => void send(topics)}
+          onCancel={() => setDialogOpen(false)}
+        />
+      )}
       <button
         type="button"
         onClick={handleConnect}
@@ -117,7 +189,7 @@ export default function ConnectButton({
       >
         {t("connect")}
       </button>
-      {error && <ErrorNote size="xs">{error}</ErrorNote>}
+      {error && !dialogOpen && <ErrorNote size="xs">{error}</ErrorNote>}
     </div>
   );
 }
