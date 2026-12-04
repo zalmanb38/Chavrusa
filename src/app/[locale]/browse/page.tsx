@@ -267,16 +267,10 @@ export default async function BrowsePage({
     ascending: false,
   });
 
-  const { data: connectRequests, error: connectError } = await supabase
-    .from("connect_requests")
-    .select("id, requester_id, recipient_id, status, updated_at")
-    .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`);
-
   for (const [label, queryError] of [
     ["blocks", blocksError],
     ["viewer", viewerError],
     ["profiles", rowsError],
-    ["connect_requests", connectError],
   ] as const) {
     if (queryError) {
       console.error(`Browse: ${label} query failed`, queryError);
@@ -284,6 +278,13 @@ export default async function BrowsePage({
   }
 
   if (rowsError) throw new Error("Browse profiles query failed");
+
+  const { data: connectRequests, error: connectError } = await supabase
+    .from("connect_requests")
+    .select("id, requester_id, recipient_id, status, updated_at")
+    .or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`);
+
+  if (connectError) console.error("Browse: connect_requests query failed", connectError);
 
   // PROFILE_COLUMNS is a runtime constant, so PostgREST can't infer the
   // row shape from it the way it does for a literal select string.

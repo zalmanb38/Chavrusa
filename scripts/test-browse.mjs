@@ -30,12 +30,16 @@ const filters = loadSource("lib/browse-filters.ts", {
 
 function fixture({ fail = false, blocked = [] } = {}) {
   const requests = [];
+  const connectRequests = [];
   const db = createClient("https://synthetic.invalid", "synthetic", {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { fetch: async (input, init) => {
       const url = new URL(input);
       if (url.pathname.endsWith("/blocks")) return Response.json(blocked.map(blocked_id => ({ blocked_id })));
-      if (url.pathname.endsWith("/connect_requests")) return Response.json([]);
+      if (url.pathname.endsWith("/connect_requests")) {
+        connectRequests.push(url);
+        return Response.json([]);
+      }
       assert.ok(url.pathname.endsWith("/profiles"));
       if (url.searchParams.get("id") === "eq.viewer") return Response.json([]);
       requests.push({ method: init.method, params: url.searchParams });
@@ -62,12 +66,13 @@ function fixture({ fail = false, blocked = [] } = {}) {
     "@/lib/seo": {},
   };
   const page = loadSource("app/[locale]/browse/page.tsx", dependencies).default;
-  return { requests, render: () => page({ params: { locale: "en" }, searchParams: { city: "Nowhere" } }) };
+  return { requests, connectRequests, render: () => page({ params: { locale: "en" }, searchParams: { city: "Nowhere" } }) };
 }
 
 test("a failed Browse results query reaches the locale error boundary", async () => {
-  const { render, requests } = fixture({ fail: true });
+  const { render, requests, connectRequests } = fixture({ fail: true });
   await assert.rejects(render, /Browse profiles query failed/);
+  assert.equal(connectRequests.length, 0);
   assert.deepEqual(requests.map(r => r.method), ["GET"]);
 });
 
