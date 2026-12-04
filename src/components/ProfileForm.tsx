@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -156,6 +156,17 @@ export default function ProfileForm({
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
+
+  // The error is rendered at the foot of the form, but Save is a sticky
+  // bar, so on a phone the person is looking at the middle of the form
+  // when they press it and a refusal below the fold looks like nothing
+  // happened. Bring the message to them.
+  useEffect(() => {
+    if (error) {
+      errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [error]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -728,7 +739,11 @@ export default function ProfileForm({
       </fieldset>
       </section>
 
-      {error && <ErrorNote>{error}</ErrorNote>}
+      {error && (
+        <div ref={errorRef} className="scroll-mb-24">
+          <ErrorNote>{error}</ErrorNote>
+        </div>
+      )}
 
       {/*
         Save travels with you.
