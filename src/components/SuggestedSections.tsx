@@ -23,12 +23,14 @@ export default function SuggestedSections({
   groups,
   heldBack,
   currentUserId,
+  viewerTopics,
   connectStatuses,
   photoUrls,
 }: {
   groups: SuggestionGroup[];
   heldBack: number;
   currentUserId: string;
+  viewerTopics: readonly string[];
   connectStatuses: Record<string, ConnectInfo>;
   /** Signed photo URLs by owner id, for the people who made theirs public. */
   photoUrls: Record<string, string>;
@@ -40,6 +42,7 @@ export default function SuggestedSections({
           key={group.topic}
           group={group}
           currentUserId={currentUserId}
+          viewerTopics={viewerTopics}
           connectStatuses={connectStatuses}
           photoUrls={photoUrls}
         />
@@ -67,11 +70,13 @@ function HeldBackNote({ count }: { count: number }) {
 function SuggestedSection({
   group,
   currentUserId,
+  viewerTopics,
   connectStatuses,
   photoUrls,
 }: {
   group: SuggestionGroup;
   currentUserId: string;
+  viewerTopics: readonly string[];
   connectStatuses: Record<string, ConnectInfo>;
   photoUrls: Record<string, string>;
 }) {
@@ -175,6 +180,7 @@ function SuggestedSection({
             rank={index + 1}
             topic={group.topic}
             currentUserId={currentUserId}
+            viewerTopics={viewerTopics}
             connectStatus={
               connectStatuses[suggestion.profile.id]?.status ?? "none"
             }

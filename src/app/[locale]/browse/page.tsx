@@ -724,6 +724,7 @@ export default async function BrowsePage({
                   groups={suggestions.groups}
                   heldBack={suggestions.heldBack}
                   currentUserId={user.id}
+                  viewerTopics={viewerTopics}
                   connectStatuses={connectStatuses}
                   photoUrls={photoUrls}
                 />
@@ -798,6 +799,7 @@ export default async function BrowsePage({
             <BrowseMapView
               profiles={profiles}
               currentUserId={user.id}
+              viewerTopics={viewerTopics}
               connectStatuses={connectStatuses}
               photoUrls={photoUrls}
             />
@@ -813,6 +815,7 @@ export default async function BrowsePage({
                       key={profile.id}
                       profile={profile}
                       currentUserId={user.id}
+                      viewerTopics={viewerTopics}
                       connectStatus={connectStatuses[profile.id]?.status ?? "none"}
                       requestId={connectStatuses[profile.id]?.requestId ?? null}
                       retryAfter={connectStatuses[profile.id]?.retryAfter ?? null}

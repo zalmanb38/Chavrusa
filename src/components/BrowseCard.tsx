@@ -34,6 +34,7 @@ export default function BrowseCard({
   retryAfter,
   photoUrl = null,
   showName,
+  viewerTopics,
 }: {
   profile: Profile;
   currentUserId: string;
@@ -46,6 +47,8 @@ export default function BrowseCard({
    */
   photoUrl?: string | null;
   showName: boolean;
+  /** The viewer's own subjects, to tell the dialog which are shared. */
+  viewerTopics: readonly string[];
 }) {
   const t = useTranslations("Browse");
   const tNav = useTranslations("Nav");
@@ -67,6 +70,9 @@ export default function BrowseCard({
       requestId={requestId}
       retryAfter={retryAfter}
       onStatusChange={setStatus}
+      recipientName={displayName}
+      recipientTopics={profile.topics}
+      viewerTopics={viewerTopics}
     />
   );
 

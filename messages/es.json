@@ -348,6 +348,18 @@
     "moreInfo": "Más información",
     "closeDetails": "Cerrar"
   },
+  "ConnectDialog": {
+    "title": "Enviar una solicitud de conexión",
+    "question": "¿Qué te gustaría estudiar con {name}?",
+    "sharedHeading": "Los dos quieren estudiar",
+    "othersHeading": "{name} también quiere estudiar",
+    "onlyHeading": "{name} quiere estudiar",
+    "noSubject": "Sin un tema concreto",
+    "hint": "Elige uno o más temas, o «Sin un tema concreto». Tu perfil no cambiará.",
+    "limit": "Puedes elegir hasta 8 temas.",
+    "stale": "Los temas de {name} cambiaron. Elige de nuevo.",
+    "send": "Enviar solicitud"
+  },
   "Requests": {
     "title": "Tus chavrusas",
     "incomingTitle": "Esperando tu respuesta",

@@ -348,6 +348,18 @@
     "moreInfo": "Plus d'infos",
     "closeDetails": "Fermer"
   },
+  "ConnectDialog": {
+    "title": "Envoyer une demande de connexion",
+    "question": "Qu'aimeriez-vous étudier avec {name} ?",
+    "sharedHeading": "Vous voulez tous les deux étudier",
+    "othersHeading": "{name} souhaite aussi étudier",
+    "onlyHeading": "{name} souhaite étudier",
+    "noSubject": "Aucun sujet précis",
+    "hint": "Choisissez un ou plusieurs sujets, ou « Aucun sujet précis ». Votre profil ne changera pas.",
+    "limit": "Vous pouvez choisir jusqu'à 8 sujets.",
+    "stale": "Les sujets de {name} ont changé. Veuillez choisir à nouveau.",
+    "send": "Envoyer la demande"
+  },
   "Requests": {
     "title": "Vos chavrusas",
     "incomingTitle": "En attente de votre réponse",

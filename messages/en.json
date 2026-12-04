@@ -348,6 +348,18 @@
     "moreInfo": "More info",
     "closeDetails": "Close"
   },
+  "ConnectDialog": {
+    "title": "Send a Connect Request",
+    "question": "What would you like to learn with {name}?",
+    "sharedHeading": "You both want to learn",
+    "othersHeading": "{name} also wants to learn",
+    "onlyHeading": "{name} wants to learn",
+    "noSubject": "No specific subject",
+    "hint": "Choose one or more subjects, or No specific subject. Your profile won't change.",
+    "limit": "You can choose up to 8 subjects.",
+    "stale": "{name}'s subjects have changed. Please choose again.",
+    "send": "Send request"
+  },
   "Requests": {
     "title": "Your chavrusas",
     "incomingTitle": "Waiting for your answer",
