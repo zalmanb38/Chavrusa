@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { authCallbackUrl, authLocale, authReturnPath, localizedAuthPath } from "@/lib/auth-return";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
 import ErrorNote from "@/components/ErrorNote";
 import MenOnlyNotice from "@/components/MenOnlyNotice";
@@ -17,7 +18,7 @@ export default function SignupPage() {
   // The browse wall sends people here with where they were going; without
   // this they'd sign in and land somewhere they never asked for.
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") ?? "/profile";
+  const next = authReturnPath(searchParams.get("next"));
   // The home page's closing band is a plain GET form that hands the
   // address it collected to this page. Without reading it back the
   // visitor types the same address twice and the box they filled in
@@ -31,9 +32,11 @@ export default function SignupPage() {
   // typo in the address is the commonest reason the mail never lands.
   const [sentTo, setSentTo] = useState("");
   const [loading, setLoading] = useState(false);
+  const submitting = useRef(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting.current) return;
     setError(null);
     setInfo(null);
 
@@ -61,48 +64,55 @@ export default function SignupPage() {
       return;
     }
 
+    submitting.current = true;
     setLoading(true);
-    const supabase = createClient();
-    const { data, error: signUpError } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
-        // The only place a language preference gets recorded. It rides
-        // along on the user from here on, which is what lets the send-email
-        // hook write a password reset or an email change in the language
-        // someone signed up in — neither of those flows has a locale of
-        // its own to read.
-        data: { locale },
-      },
-    });
-    setLoading(false);
+    try {
+      const supabase = createClient();
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: authCallbackUrl(window.location.origin, next, locale, "confirmation"),
+          // The only place a language preference gets recorded. It rides
+          // along on the user from here on, which is what lets the send-email
+          // hook write a password reset or an email change in the language
+          // someone signed up in — neither of those flows has a locale of
+          // its own to read.
+          data: { locale },
+        },
+      });
 
-    if (signUpError) {
-      // A sign-up that went through leaves Supabase refusing a second
-      // confirmation mail to the same address for a minute, and it says so
-      // in raw English ("you can only request this after 57 seconds") on
-      // every locale. Pressing the button again is the natural thing to do
-      // when the mail hasn't landed yet, so answer it in the reader's own
-      // language, and say what actually happened: the mail is on its way.
-      const rateLimited =
-        signUpError.code === "over_email_send_rate_limit" ||
-        signUpError.status === 429;
+      if (signUpError) {
+        // A sign-up that went through leaves Supabase refusing a second
+        // confirmation mail to the same address for a minute, and it says so
+        // in raw English ("you can only request this after 57 seconds") on
+        // every locale. Pressing the button again is the natural thing to do
+        // when the mail hasn't landed yet, so answer it in the reader's own
+        // language, and say what actually happened: the mail is on its way.
+        const rateLimited =
+          signUpError.code === "over_email_send_rate_limit" ||
+          signUpError.status === 429;
 
-      setError(
-        rateLimited
-          ? t("signupEmailAlreadySent")
-          : signUpError.message || t("genericError"),
-      );
-      return;
-    }
+        setError(
+          rateLimited
+            ? t("signupEmailAlreadySent")
+            : signUpError.message || t("genericError"),
+        );
+        return;
+      }
 
-    if (data.session) {
-      router.push(next);
-      router.refresh();
-    } else {
-      setSentTo(email);
-      setInfo(t("checkEmail"));
+      if (data.session) {
+        router.push(localizedAuthPath(next, authLocale(locale)));
+        router.refresh();
+      } else {
+        setSentTo(email);
+        setInfo(t("checkEmail"));
+      }
+    } catch {
+      setError(t("genericError"));
+    } finally {
+      setLoading(false);
+      submitting.current = false;
     }
   }
 
@@ -132,7 +142,7 @@ export default function SignupPage() {
         )}
 
         <Link
-          href="/login"
+          href={`/login?next=${encodeURIComponent(next)}`}
           className="mt-1 text-sm font-medium text-primary underline"
         >
           {t("backToLogin")}
@@ -151,7 +161,7 @@ export default function SignupPage() {
       <MenOnlyNotice className="text-[13px] leading-snug text-muted lg:hidden" />
 
       <div className="flex flex-col gap-5">
-        <GoogleSignInButton next={next} />
+        <GoogleSignInButton next={next} onError={() => setError(t("googleRecoveryError"))} />
 
         <div className="flex items-center gap-3 text-xs text-muted">
           <span className="h-px flex-1 bg-border" />
@@ -210,7 +220,7 @@ export default function SignupPage() {
 
       <p className="text-center text-sm text-muted">
         {t("haveAccount")}{" "}
-        <Link href="/login" className="font-medium text-primary underline">
+        <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-medium text-primary underline">
           {t("loginLink")}
         </Link>
       </p>
