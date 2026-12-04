@@ -37,7 +37,7 @@ export default function PageMasthead({
    * The column the page itself uses, so the title inside the band lines
    * up with the content below it.
    */
-  width?: "wide" | "reading" | "profile" | "form" | "formWithRail";
+  width?: "wide" | "reading" | "profile" | "form" | "contact" | "formWithRail";
   priority?: boolean;
 }) {
   const column = {
@@ -45,6 +45,9 @@ export default function PageMasthead({
     reading: "max-w-[940px] px-6 sm:px-8",
     profile: "max-w-[1060px] px-6 sm:px-8",
     form: "max-w-[420px] px-6",
+    // Contact: a 672px column centred in the viewport, like the auth
+    // forms but wider.
+    contact: "max-w-[672px] px-4",
     // Sign-up: a 420px form with a rail beside it on wide screens. The
     // title lines up with the form, not with the pair, so this is the
     // grid's own width and the band's text starts at its left edge.
@@ -65,7 +68,8 @@ export default function PageMasthead({
     whiting the photograph out under the title is its own kind of ugly,
     and a 28px bold serif does not need more than this.
   */
-  const centred = width === "form" || width === "formWithRail";
+  const centred =
+    width === "form" || width === "contact" || width === "formWithRail";
 
   /*
     Written out in full rather than composed: Tailwind reads these class
@@ -140,4 +144,8 @@ export const MASTHEAD_PHOTOS = {
      band height. */
   match: "/photos/p7-tefillin-bag.jpg",
   auth: "/photos/p2-seforim-shelf.jpg",
+  /* Contact sits next to the auth pages in a member's path — someone
+     locked out reaches it from the login screen — so it carries the
+     same shelf, and the page reads as part of the same publication. */
+  contact: "/photos/p2-seforim-shelf.jpg",
 } as const;
