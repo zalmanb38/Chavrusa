@@ -30,8 +30,9 @@ function fixture({
   smsGate = { data: { allowed: true } },
 } = {}) {
   const calls = { email: [], sms: [], auth: 0, cap: 0 };
+  const contents = [];
   const dependencies = {
-    "next-intl/server": { getTranslations: async () => (key) => key },
+    "next-intl/server": { getTranslations: async () => (key, values) => (values?.subjects ? `${key}:${values.subjects}` : key) },
     "next-intl": { hasLocale: (locales, locale) => locales.includes(locale) },
     "@/i18n/routing": { routing: { locales: ["en"], defaultLocale: "en" } },
     "@/lib/email": {
@@ -50,9 +51,13 @@ function fixture({
     },
     "@/lib/email-template": {
       renderEmailHtml: () => "",
-      renderEmailText: () => "",
+      renderEmailText: (content) => {
+        contents.push(content);
+        return "";
+      },
     },
     "@/lib/site": { SITE_URL: "https://example.invalid" },
+    "@/lib/topic-names": { topicName: (key) => `name:${key}` },
     "@/lib/unsubscribe": {
       unsubscribeHeaders: () => ({ "List-Unsubscribe": "<https://example.invalid/unsubscribe>" }),
       unsubscribePageUrl: () => "https://example.invalid/unsubscribe",
@@ -92,12 +97,14 @@ function fixture({
 
   return {
     calls,
-    deliver: () => exports.deliver({
+    contents,
+    deliver: (extra = {}) => exports.deliver({
       admin,
       recipientId: "synthetic-member",
       kind: "connect_request",
       senderName: "Synthetic Sender",
       path: "/requests",
+      ...extra,
     }),
   };
 }
@@ -179,4 +186,23 @@ test("failed SMS cap prevents texting and preserves allowed email fallback", asy
   assert.equal(calls.sms.length, 0);
   assert.ok(result.notes.includes("sms_cap_unavailable"));
   assert.ok(!result.notes.join(";").includes(lookupError.error.message));
+});
+
+test("a request that named subjects says so in the one email it sends", async () => {
+  const { calls, contents, deliver } = fixture();
+  const result = await deliver({ subjects: ["chumash", "gemara"] });
+  assert.equal(result.emailSent, true);
+  assert.equal(calls.email.length, 1);
+  assert.equal(contents[0].paragraphs[0], "connect_requestBodySubjects:name:chumash, name:gemara");
+  // Texts are deliberately unchanged: same body, no subjects.
+  assert.ok(!JSON.stringify(calls.sms).includes("name:chumash"));
+});
+
+test("a request with no subjects sends the original email body", async () => {
+  const { contents, deliver } = fixture();
+  await deliver({ subjects: [] });
+  assert.equal(contents[0].paragraphs[0], "connect_requestBody");
+  const second = fixture();
+  await second.deliver();
+  assert.equal(second.contents[0].paragraphs[0], "connect_requestBody");
 });

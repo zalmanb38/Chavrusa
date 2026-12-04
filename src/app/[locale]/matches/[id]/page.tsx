@@ -29,7 +29,7 @@ export default async function MatchDetailPage({
 
   const { data: match } = await supabase
     .from("connect_requests")
-    .select("id, requester_id, recipient_id, status")
+    .select("id, requester_id, recipient_id, status, topics")
     .eq("id", id)
     .maybeSingle();
 
@@ -133,6 +133,7 @@ export default async function MatchDetailPage({
       sessions={sessionRows}
       contacts={contacts}
       hasConfirmedSession={hasConfirmedSession}
+      requestedTopics={match.topics ?? []}
     />
   );
 }
