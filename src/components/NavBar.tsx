@@ -48,7 +48,7 @@ export default async function NavBar({
    * sitting in the bar rather than as loose text under the wordmark.
    */
   const chipClass =
-    "bg-slate-100 px-3 py-1.5 text-[14.5px] text-slate-700 hover:bg-slate-200";
+    "bg-slate-100 px-3 py-1.5 text-[14.5px] text-slate-700 hover:bg-slate-200 focus-visible:bg-slate-200 active:bg-slate-200";
 
   const renderLinks = (variant: "bar" | "menu" = "bar") =>
     links.map((link) => (
