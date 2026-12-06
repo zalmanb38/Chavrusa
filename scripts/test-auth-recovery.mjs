@@ -158,13 +158,24 @@ test("secure email change keeps both verification links and the unclassified cal
     assert.equal(link.searchParams.get("redirect_to"), redirect.href);
   }
 
-  const failure = await callback().request(redirect.searchParams);
+  const failedParams = new URLSearchParams(redirect.searchParams);
+  failedParams.set("error_code", "otp_expired");
+  const failure = await callback().request(failedParams);
   assert.equal(failure.pathname, "/he/login");
   assert.equal(failure.searchParams.get("flow"), null);
+  // First of the two confirmations: no code, not a failure.
+  const first = new URLSearchParams(redirect.searchParams);
+  first.set("message", "Confirmation link accepted. Please proceed to confirm link sent to the other email");
+  const pending = await callback().request(first);
+  assert.equal(pending.pathname, "/he/email-change");
+  assert.equal(pending.searchParams.get("status"), "pending");
+  // Nothing in the query: the browser checks the fragment.
+  const unknown = await callback().request(redirect.searchParams);
+  assert.equal(unknown.searchParams.get("status"), "check");
   const success = await callback({
     exchange: async () => ({ data: { user: { identities: [{ provider: "email" }] } } }),
   }).request(new URLSearchParams({ next: "/he/profile?emailChanged=1", code: "synthetic-code" }));
-  assert.equal(success.href, "https://app.example/he/profile?emailChanged=1");
+  assert.equal(success.href, "https://app.example/he/email-change?status=done");
 });
 
 async function sendHookEmail(action, redirectTo) {
@@ -213,3 +224,18 @@ async function sendHookEmail(action, redirectTo) {
   assert.equal(result.sent, deliveries.length);
   return deliveries;
 }
+
+test("email change: first confirmation is pending, dead links are failures", () => {
+  const q = (s) => new URLSearchParams(s);
+  const accepted = "Confirmation link accepted. Please proceed to confirm link sent to the other email";
+  assert.equal(paths.classifyEmailChangeReturn(q({ message: accepted })), "pending");
+  assert.equal(paths.classifyEmailChangeReturn(q({ message: accepted, error: "x" })), "failed");
+  assert.equal(paths.classifyEmailChangeReturn(q({ error_code: "otp_expired" })), "failed");
+  assert.equal(paths.classifyEmailChangeReturn(q({ error_description: "Email link is invalid" })), "failed");
+  assert.equal(paths.classifyEmailChangeReturn(q({ message: "something else" })), "failed");
+  assert.equal(paths.classifyEmailChangeReturn(q({ message: accepted + "x".repeat(400) })), "failed");
+  assert.equal(paths.classifyEmailChangeReturn(q({})), "check");
+  assert.equal(paths.isEmailChangeNext("/en/profile?emailChanged=1"), true);
+  assert.equal(paths.isEmailChangeNext("/en/profile"), false);
+  assert.equal(paths.isEmailChangeNext(null), false);
+});

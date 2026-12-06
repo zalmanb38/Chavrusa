@@ -721,7 +721,6 @@
     "changeEmailButton": "Actualizar correo",
     "changeEmailCancel": "Cancelar",
     "changeEmailSent": "Revisa tanto {email} como tu dirección actual para confirmar el cambio.",
-    "emailUpdated": "El correo de tu cuenta se ha actualizado.",
     "activityEmailsLabel": "Enviarme correos sobre mis solicitudes y mensajes",
     "activityEmailsHint": "Cuando está desactivado, las novedades solo se ven en el sitio. Los SMS no se ven afectados.",
     "newMemberEmailsLabel": "Avísame por correo cuando nuevos miembros compartan mis temas de estudio",
@@ -867,6 +866,12 @@
     "emptyBody": "Nadie en el sitio estudia aún los temas de tu perfil. Mientras tanto, explorar a todos es la forma más rápida de encontrar a alguien.",
     "emptyCta": "Explorar a todos",
     "heldBack": "{count, plural, =1 {# persona más comparte tus temas} other {# personas más comparten tus temas}}: los títulos de arriba llevan a todas."
+  },
+  "EmailChange": {
+    "pendingTitle": "Confirmación de correo recibida",
+    "pendingBody": "Revisa tu otro correo electrónico y confirma allí el cambio también. Tu correo se actualizará cuando se completen ambas confirmaciones.",
+    "doneTitle": "Correo electrónico actualizado",
+    "doneBody": "Tu correo electrónico se ha actualizado correctamente."
   },
   "Unsubscribe": {
     "title": "Estos correos están desactivados",
