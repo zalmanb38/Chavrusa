@@ -96,7 +96,6 @@
     "resetLinkInvalid": "Ce lien de réinitialisation du mot de passe est invalide ou a expiré.",
     "googleDataNote": "En vous connectant avec Google, seuls votre nom, votre adresse e-mail et votre photo de profil sont transmis à Chavrusa Link.",
     "orUseEmail": "ou utiliser un e-mail",
-    "contactPrivacyNote": "Votre numéro de téléphone et votre adresse e-mail n'apparaissent jamais sur votre profil. Un chavrusa ne les voit qu'une fois que vous avez tous les deux confirmé un moment pour étudier.",
     "accountLinked": "Vous pouvez désormais vous connecter avec Google ou avec votre mot de passe — les deux mènent à ce compte."
   },
   "Profile": {
