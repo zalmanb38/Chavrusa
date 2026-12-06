@@ -5,7 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createHash } from "node:crypto";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
 import { digestCalendarGate } from "@/lib/scheduled-mail-calendar";
-import { SUPPORT_EMAIL } from "@/lib/site";
+import { SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
 import { sendEmail } from "@/lib/email";
 import { renderEmailHtml, renderEmailText } from "@/lib/email-template";
 import { topicName } from "@/lib/topic-names";
@@ -112,13 +112,13 @@ export async function GET(request: Request) {
       const locale = preferredLocale(row.languages);
       const t = await getTranslations({ locale, namespace: "Emails" });
 
-      const template = weeklyDigestTemplateData(row, locale);
+      const template = weeklyDigestTemplateData(row, locale, edition.week);
       const subjects = template?.subjects
         .map(({ id }) => topicName(id, locale))
         .join(", ");
 
       const token = unsubscribeToken(row.recipient_id, "community");
-      if (!token || !subjects) {
+      if (!template || !token || !subjects) {
         totals.failed++;
         continue;
       }
@@ -129,7 +129,7 @@ export async function GET(request: Request) {
         paragraphs: [
           t("newMembersBody", { count: row.new_member_count, subjects }),
         ],
-        action: { label: t("newMembersAction"), path: "/browse" },
+        action: { label: t("newMembersAction"), url: SITE_URL + template.primaryBrowsePath },
         footnote: t("newMembersFootnote"),
         unsubscribe: { label: tEmail("unsubscribeLink"), url: unsubscribePageUrl(token, locale) },
       };

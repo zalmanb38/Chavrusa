@@ -22,6 +22,8 @@ begin
     (md5('wrong-meeting')::uuid,'{b}','in_person','{en}',cutoff),
     (md5('wrong-spoken')::uuid,'{b}','both','{fr}',cutoff),
     (md5('retired')::uuid,'{retired}','both','{en}',cutoff);
+  insert into age_confirmations select id from profiles where id<>rid;
+  insert into profiles(id,topics,created_at) values(md5('no-age')::uuid,'{a}',cutoff);
   update profiles set preference='both',topics='{a,c}' where id=md5('visible')::uuid;
   insert into blocks values (rid,md5('blocked')::uuid),(md5('blocker')::uuid,rid);
   update profiles set phone_verified=false where id=md5('unverified')::uuid;
@@ -45,6 +47,7 @@ begin
   ed := weekly_digest_open(true,keys);
   w := (ed->>'week')::date;
   d := weekly_digest_read(w,rid,true);
+  assert not exists(select from weekly_digest_browse(w,rid,true,null));
   assert weekly_digest_claim(w,rid,true,d,'same')='claimed';
   assert weekly_digest_claim(w,rid,true,d,'same')='skipped';
   update digest_private.claims set lease_until=now()-interval '1 second';
@@ -62,6 +65,18 @@ begin
   delete from blocks where blocked_id=md5('visible')::uuid;
   assert weekly_digest_read(w,rid,true) is null;
   assert weekly_digest_accept(w,rid,'same');
+  assert (select count(*)=1 from weekly_digest_browse(w,rid,true,'c'));
+  assert not exists(select from weekly_digest_browse(w,rid,true,'d'));
+  assert not exists(select from weekly_digest_browse(w-7,rid,true,null));
+  assert not exists(select from weekly_digest_browse(w,md5('wrong viewer')::uuid,true,null));
+  assert not has_function_privilege('authenticated','weekly_digest_browse(date,uuid,boolean,text)','execute');
+  assert not has_function_privilege('anon','weekly_digest_browse(date,uuid,boolean,text)','execute');
+  delete from age_confirmations where user_id=md5('visible')::uuid;
+  assert not exists(select from weekly_digest_browse(w,rid,true,null));
+  insert into age_confirmations values(md5('visible')::uuid);
+  insert into blocks values(md5('visible')::uuid,rid);
+  assert not exists(select from weekly_digest_browse(w,rid,true,null));
+  delete from blocks where blocker_id=md5('visible')::uuid;
   assert (select activity_emails and last_new_member_email_at is not null from notification_preferences where id=rid);
   delete from digest_private.editions;
   insert into profiles(id,topics) select md5('reader'||i)::uuid,'{a}' from generate_series(1,200) i;
@@ -75,17 +90,22 @@ begin
   update digest_private.claims set accepted=true where recipient=(ed->'ids'->>0)::uuid;
   assert jsonb_array_length(weekly_digest_open(true,keys)->'ids')=200;
   assert (weekly_digest_open(true,keys)->>'cutoff')::timestamptz=cutoff;
-  -- A postponed edition stays at the head even across the next Sunday.
-  -- Its newcomer is now outside a rolling week but inside the frozen one.
+  -- A superseded edition cannot dispatch, even if a previous worker resumes.
   insert into digest_private.editions(week,cutoff,topics,candidates)
     values(w-7,cutoff-interval '7 days',keys,1);
-  insert into digest_private.claims(week,recipient) values(w-7,rid);
-  insert into profiles(id,topics,created_at)
-    values(md5('previous edition')::uuid,'{a}',cutoff-interval '8 days');
-  assert (weekly_digest_open(true,keys)->>'week')::date=w-7;
-  d := weekly_digest_read(w-7,rid,true);
-  assert (d->>'new_member_count')::int > 0;
-  assert weekly_digest_claim(w-7,rid,true,d,'prior')='claimed';
-  assert weekly_digest_accept(w-7,rid,'prior');
+  insert into digest_private.claims(week,recipient,lease_until)
+    values(w-7,rid,now()-interval '167 hours');
   assert (weekly_digest_open(true,keys)->>'week')::date=w;
+  assert weekly_digest_read(w-7,rid,true) is null;
+  assert weekly_digest_claim(w-7,rid,true,d,'prior')='skipped';
+  assert digest_private.cooling_down(w,rid);
+  update digest_private.claims set accepted=false where week=w and recipient=rid;
+  d:=weekly_digest_read(w,rid,true);
+  assert d is not null;
+  assert weekly_digest_claim(w,rid,true,d,'new-edition')='skipped';
+  update digest_private.claims set lease_until=now()-interval '169 hours',accepted_at=now()-interval '167 hours'
+    where week=w-7 and recipient=rid;
+  assert digest_private.cooling_down(w,rid);
+  update digest_private.claims set accepted_at=now()-interval '168 hours' where week=w-7 and recipient=rid;
+  assert not digest_private.cooling_down(w,rid);
 end $$;

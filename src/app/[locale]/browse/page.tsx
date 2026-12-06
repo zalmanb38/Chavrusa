@@ -1,3 +1,6 @@
+import { notFound, redirect } from "next/navigation";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { editionBrowsePath } from "@/lib/weekly-digest-template";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -94,6 +97,10 @@ export default async function BrowsePage({
   setRequestLocale(locale);
   const filters = await searchParams;
 
+  const editionRequested = filters.edition !== undefined || filters.editionTopic !== undefined;
+  const editionPath = editionRequested ? editionBrowsePath(locale, filters.edition, filters.editionTopic) : null;
+  if (editionRequested && !editionPath) notFound();
+
   const t = await getTranslations("Browse");
   const tProfile = await getTranslations("Profile");
   const tLanguages = await getTranslations("Languages");
@@ -108,7 +115,7 @@ export default async function BrowsePage({
   // The third view. Suggestions are not a filter of the list — they are
   // built from the viewer's own profile — so this one turns the filter
   // panel off rather than feeding it.
-  const suggestedView = filters.view === "suggested";
+  const suggestedView = !editionPath && filters.view === "suggested";
   // Everything except the view itself, so each toggle link carries the
   // current filters rather than resetting them.
   const { view: _view, ...filterQuery } = filters;
@@ -138,6 +145,7 @@ export default async function BrowsePage({
   // A signed-out visitor gets the wall rather than a redirect: being
   // bounced to a login form says nothing about what is behind it, and the
   // real count is the most honest argument the page has.
+  if (!user && editionPath) redirect(`/${locale}/login?next=${encodeURIComponent(editionPath)}`);
   if (!user) {
     // Through a function, not the table: a signed-out visitor cannot read
     // profiles under RLS, so a direct count here would always be zero —
@@ -263,7 +271,15 @@ export default async function BrowsePage({
     query = applyQueryFilters(query, filters);
   }
 
-  const { data: rows, error: rowsError } = await query.order("created_at", {
+  // The server obtains the viewer from verified Auth. Only this trusted path
+  // can supply the live phone gate to the service-only RPC.
+  const resultsQuery = editionPath
+    ? applyQueryFilters(createAdminClient().rpc("weekly_digest_browse", {
+        p_viewer: user.id, p_week: filters.edition, p_phone: PHONE_VERIFICATION_REQUIRED,
+        p_topic: filters.editionTopic ?? null,
+      }).select(PROFILE_COLUMNS) as unknown as typeof query, filters)
+    : query;
+  const { data: rows, error: rowsError } = await resultsQuery.order("created_at", {
     ascending: false,
   });
 
@@ -308,7 +324,7 @@ export default async function BrowsePage({
   // search finds N learners" — which needs the unfiltered total, not just
   // the knowledge that this query found nothing.
   let totalDiscoverable = profiles.length;
-  if (profiles.length === 0) {
+  if (profiles.length === 0 && !editionPath) {
     let totalQuery = supabase
       .from("profiles")
       .select("id", { count: "exact", head: true })
@@ -414,6 +430,7 @@ export default async function BrowsePage({
             const active =
               view === "list" ? !mapView && !suggestedView : filters.view === view;
             const query =
+              view === "suggested" && editionPath ? { view } :
               view === "list" ? filterQuery : { ...filterQuery, view };
             return (
               <Link
@@ -476,6 +493,8 @@ export default async function BrowsePage({
             wants the controls back. */}
         {!suggestedView && (
 <form className="flex flex-col gap-3 border-t border-border py-4">
+          {editionPath && <input type="hidden" name="edition" value={filters.edition} />}
+          {editionPath && filters.editionTopic && <input type="hidden" name="editionTopic" value={filters.editionTopic} />}
           {/*
             One row, not a panel.
 

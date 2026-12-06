@@ -74,7 +74,8 @@ function fixture() {
     return exports;
   }
   deps["@/lib/weekly-digest-template"] = load("lib/weekly-digest-template");
-  state.template = deps["@/lib/weekly-digest-template"].weeklyDigestTemplateData;
+  state.template = (row, locale) => deps["@/lib/weekly-digest-template"].weeklyDigestTemplateData(row, locale, edition.week);
+  state.path = deps["@/lib/weekly-digest-template"].editionBrowsePath;
   deps["@/lib/email"] = load("lib/email");
   deps["@/lib/unsubscribe"] = load("lib/unsubscribe");
   const { GET } = load("app/api/cron/new-member-digest/route");
@@ -146,8 +147,12 @@ test("template links expose only the locale and validated subject keys", () => {
   const f = fixture();
   const data = f.template({ ...f.row, profile_name: "   " }, "en");
   assert.equal(data.profileName, null);
-  assert.equal(data.primaryBrowsePath, "/en/browse?topic=a");
-  assert.equal(data.subjects[0].browsePath, data.primaryBrowsePath);
+  assert.equal(data.primaryBrowsePath, "/en/browse?edition=2026-11-29");
+  assert.equal(data.subjects[0].browsePath, data.primaryBrowsePath + "&editionTopic=a");
+  for (const unsafe of ["//outside.invalid", "2026-11-31", ["2026-11-29"], "2026-11-28"]) {
+    assert.equal(f.path("en", unsafe), null);
+  }
+  assert.equal(f.path("en","2026-11-29","../outside"), null);
   assert.equal(f.template({ ...f.row, shared_topics: ["../private"] }, "en"), null);
   assert.equal(f.template(f.row, "../"), null);
 });

@@ -69,3 +69,25 @@ export function scheduledMailGate(now: Date, locations: readonly MailCalendarLoc
 export function digestCalendarGate(now: Date): Gate {
   return scheduledMailGate(now, null);
 }
+
+// Investigational bound for contemporary civil time zones (UTC-12 to UTC+14).
+// Iterate every intervening civil date, including offsets between whole hours.
+// Neither a sunset time nor a recipient's location is needed. The observance
+// date relative to the civil date at polar locations/date line awaits review.
+export function globalMailCandidate(now: Date): Gate {
+  const ms = now.getTime();
+  if (!Number.isFinite(ms) || now.getUTCFullYear() < 2026 || now.getUTCFullYear() > 2035 ||
+      hebrew.resolvedOptions().calendar !== "hebrew") return "unknown";
+  const dayMs = 86400000;
+  const west = Math.floor((ms - 12 * 3600000) / dayMs);
+  const east = Math.floor((ms + 14 * 3600000) / dayMs);
+  for (let index = west; index <= east; index++) {
+    const date = new Date((index + 0.5) * dayMs);
+    const civil = dayStatus(date, true);
+    if (civil !== "allowed") return civil;
+    date.setUTCDate(date.getUTCDate()+1);
+    const incoming = dayStatus(date, true);
+    if (incoming !== "allowed") return incoming;
+  }
+  return "allowed";
+}

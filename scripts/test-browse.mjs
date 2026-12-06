@@ -14,7 +14,7 @@ function loadSource(path, dependencies) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
   });
   const exports = {};
-  runInNewContext(outputText, { exports, require(name) {
+  runInNewContext(outputText, { exports, URLSearchParams, require(name) {
     if (name.startsWith("@/components/")) return { default: name, MASTHEAD_PHOTOS: {} };
     assert.ok(Object.hasOwn(dependencies, name), name);
     return dependencies[name];
@@ -28,13 +28,17 @@ const filters = loadSource("lib/browse-filters.ts", {
   "@/lib/city-coords": {},
 });
 
-function fixture({ fail = false, blocked = [] } = {}) {
+function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
   const requests = [];
   const connectRequests = [];
   const db = createClient("https://synthetic.invalid", "synthetic", {
     auth: { persistSession: false, autoRefreshToken: false },
     global: { fetch: async (input, init) => {
       const url = new URL(input);
+      if (url.pathname.endsWith("/rpc/weekly_digest_browse")) {
+        requests.push({method:init.method, args:JSON.parse(init.body)});
+        return Response.json([]);
+      }
       if (url.pathname.endsWith("/blocks")) return Response.json(blocked.map(blocked_id => ({ blocked_id })));
       if (url.pathname.endsWith("/connect_requests")) {
         connectRequests.push(url);
@@ -50,10 +54,15 @@ function fixture({ fail = false, blocked = [] } = {}) {
   });
   const dependencies = {
     "react/jsx-runtime": jsx,
+    "next/navigation": { redirect(path) { throw Error(path); }, notFound() { throw Error("not found"); } },
+    "@/lib/supabase/admin": { createAdminClient: () => db },
+    "@/lib/weekly-digest-template": loadSource("lib/weekly-digest-template.ts", {
+      "@/lib/profile-options":profileOptions, "@/i18n/routing":{routing:{locales:["en","he","fr","es"]}},
+    }),
     "next-intl/server": { setRequestLocale() {}, getTranslations: () => (key, values) =>
       values?.count === undefined ? key : key + "=" + values.count },
     "@/lib/supabase/server": { createClient: () => ({
-      from: db.from.bind(db), auth: { getUser: () => ({ data: { user: { id: "viewer" } } }) },
+      from: db.from.bind(db), auth: { getUser: () => ({ data: { user: anonymous ? null : { id: "viewer" } } }) },
     }) },
     "@/i18n/navigation": { Link: "a" },
     "@/lib/profile-options": profileOptions,
@@ -66,7 +75,7 @@ function fixture({ fail = false, blocked = [] } = {}) {
     "@/lib/seo": {},
   };
   const page = loadSource("app/[locale]/browse/page.tsx", dependencies).default;
-  return { requests, connectRequests, render: () => page({ params: { locale: "en" }, searchParams: { city: "Nowhere" } }) };
+  return { requests, connectRequests, render: (searchParams = { city: "Nowhere" }, locale = "en") => page({ params: { locale }, searchParams }) };
 }
 
 test("a failed Browse results query reaches the locale error boundary", async () => {
@@ -91,3 +100,21 @@ for (const blocked of [[], ["blocked-one", "blocked-two"]]) {
     assert.ok(!requests[1].params.has("city"));
   });
 }
+
+test("edition Browse uses only the personalized RPC and never falls back to general profiles", async () => {
+  const {render,requests} = fixture();
+  await render({edition:"2026-12-06",editionTopic:"tanya"});
+  assert.deepEqual(requests,[{method:"POST",args:{
+    p_viewer:"viewer",p_week:"2026-12-06",p_phone:false,p_topic:"tanya",
+  }}]);
+});
+test("edition sign-in continuation is rebuilt from allowlisted fields only", async () => {
+  const {render,requests} = fixture({anonymous:true});
+  for (const locale of ["en","he","es","fr"]) {
+    const next = `/${locale}/browse?edition=2026-12-06&editionTopic=tanya`;
+    await assert.rejects(render({edition:"2026-12-06",editionTopic:"tanya",next:"//outside.invalid"},locale),
+      e => e.message === `/${locale}/login?next=${encodeURIComponent(next)}`);
+  }
+  await assert.rejects(render({edition:"invalid"}), /not found/);
+  assert.equal(requests.length,0);
+});
