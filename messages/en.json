@@ -721,7 +721,6 @@
     "changeEmailButton": "Update email",
     "changeEmailCancel": "Cancel",
     "changeEmailSent": "Check both {email} and your current address to confirm the change.",
-    "emailUpdated": "Your account email has been updated.",
     "activityEmailsLabel": "Email me about my requests and messages",
     "activityEmailsHint": "When off, updates are only visible on the site. Texts aren't affected.",
     "newMemberEmailsLabel": "Email me when new members share my learning interests",
@@ -867,6 +866,12 @@
     "emptyBody": "Nobody on the site learns the subjects on your profile yet. Browsing everyone is the quickest way to find somebody in the meantime.",
     "emptyCta": "Browse everyone",
     "heldBack": "{count, plural, =1 {# more person shares your subjects} other {# more people share your subjects}} — the subject headings link to all of them."
+  },
+  "EmailChange": {
+    "pendingTitle": "Email confirmation received",
+    "pendingBody": "Please check your other email address and confirm the change there as well. Your email address will be updated once both confirmations are complete.",
+    "doneTitle": "Email address updated",
+    "doneBody": "Your email address has been successfully updated."
   },
   "Unsubscribe": {
     "title": "These emails are off",

@@ -1,7 +1,13 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { authLocale, authReturnPath, localizedAuthPath } from "@/lib/auth-return";
+import {
+  authLocale,
+  authReturnPath,
+  classifyEmailChangeReturn,
+  isEmailChangeNext,
+  localizedAuthPath,
+} from "@/lib/auth-return";
 
 // Handles the redirect back from Supabase after email confirmation or an
 // OAuth (e.g. Google) sign-in, exchanging the auth code for a session.
@@ -22,6 +28,11 @@ export async function GET(request: Request) {
       );
 
       if (!error) {
+        if (isEmailChangeNext(next)) {
+          return NextResponse.redirect(
+            new URL(localizedAuthPath("/email-change?status=done", emailChangeLocale(locale, next)), origin),
+          );
+        }
         const destination = new URL(localizedAuthPath(authReturnPath(next ?? "/"), locale), origin);
         const linked = await noteAccountLinking(data?.user?.id, data?.user);
         if (linked) destination.searchParams.set("linked", "1");
@@ -29,6 +40,18 @@ export async function GET(request: Request) {
       }
     } catch {
       // Use the same recovery screen if the exchange cannot reach Auth.
+    }
+  }
+
+  // First click of a secure email change: no code, but not a failure.
+  // The other address still has to confirm.
+  if (!code && isEmailChangeNext(next)) {
+    const outcome = classifyEmailChangeReturn(searchParams);
+    if (outcome !== "failed") {
+      // No fragment override here: for "check" the browser must keep it.
+      return NextResponse.redirect(
+        new URL(localizedAuthPath(`/email-change?status=${outcome}`, emailChangeLocale(locale, next)), origin),
+      );
     }
   }
 
@@ -40,6 +63,10 @@ export async function GET(request: Request) {
   // An expired link may send its error in a fragment. Explicitly replace
   // that fragment so provider details do not carry over to the login page.
   return NextResponse.redirect(`${recovery}#`);
+}
+
+function emailChangeLocale(locale: ReturnType<typeof authLocale>, next: string | null) {
+  return locale ?? authLocale(authReturnPath(next).split(/[/?#]/)[1]);
 }
 
 /**

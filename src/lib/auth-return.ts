@@ -54,3 +54,36 @@ export function authCallbackUrl(origin: string, next: string, locale: string, fl
   url.searchParams.set("flow", flow);
   return url.toString();
 }
+
+/**
+ * What a callback URL without a usable code means for an email change.
+ *
+ * With secure email change on, the first confirmation click cannot sign
+ * anyone in: Supabase has only collected one of two confirmations, so it
+ * redirects back with a message and no code. That is a success, and the
+ * only thing telling it apart from a dead link is the absence of any
+ * error parameter plus Supabase's own message.
+ *
+ * "pending": confirmation accepted, waiting for the other address.
+ * "check":   no code and no error in the query. The message may be in the
+ *            URL fragment, which only the browser can read.
+ * "failed":  an error is present, or nothing recognisable.
+ */
+export type EmailChangeOutcome = "pending" | "check" | "failed";
+
+const CONFIRMATION_ACCEPTED = /confirmation link accepted/i;
+
+export function classifyEmailChangeReturn(params: URLSearchParams): EmailChangeOutcome {
+  if (params.has("error") || params.has("error_code") || params.has("error_description")) {
+    return "failed";
+  }
+  const message = params.get("message");
+  if (message !== null) {
+    return message.length < 300 && CONFIRMATION_ACCEPTED.test(message) ? "pending" : "failed";
+  }
+  return "check";
+}
+
+export function isEmailChangeNext(next: string | null): boolean {
+  return /[?&]emailChanged=1(?:$|[&#])/.test(next ?? "");
+}

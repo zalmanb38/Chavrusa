@@ -721,7 +721,6 @@
     "changeEmailButton": "Mettre à jour l'e-mail",
     "changeEmailCancel": "Annuler",
     "changeEmailSent": "Consultez à la fois {email} et votre adresse actuelle pour confirmer le changement.",
-    "emailUpdated": "L'adresse e-mail de votre compte a été mise à jour.",
     "activityEmailsLabel": "M'envoyer un e-mail pour mes demandes et mes messages",
     "activityEmailsHint": "Désactivé, les mises à jour ne sont visibles que sur le site. Les SMS ne sont pas concernés.",
     "newMemberEmailsLabel": "M'avertir par e-mail quand de nouveaux membres partagent mes sujets d'étude",
@@ -867,6 +866,12 @@
     "emptyBody": "Personne sur le site n'étudie encore les sujets de votre profil. En attendant, parcourir tout le monde est le plus rapide pour trouver quelqu'un.",
     "emptyCta": "Parcourir tout le monde",
     "heldBack": "{count, plural, =1 {# autre personne partage vos sujets} other {# autres personnes partagent vos sujets}} — les titres ci-dessus mènent à toutes."
+  },
+  "EmailChange": {
+    "pendingTitle": "Confirmation par e-mail reçue",
+    "pendingBody": "Veuillez consulter votre autre adresse e-mail et y confirmer également le changement. Votre adresse e-mail sera mise à jour une fois les deux confirmations effectuées.",
+    "doneTitle": "Adresse e-mail mise à jour",
+    "doneBody": "Votre adresse e-mail a bien été mise à jour."
   },
   "Unsubscribe": {
     "title": "Ces e-mails sont désactivés",
