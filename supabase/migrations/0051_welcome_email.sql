@@ -4,11 +4,13 @@
 -- is "true" in Vercel (default off) and only after claim_welcome_email()
 -- hands it a row; this file just gives that claim somewhere safe to live.
 --
--- Never retroactive: welcome_email_settings.eligible_after is stamped with
--- the moment this migration runs, and only accounts created after it can
--- ever be claimed. Everybody who already exists is out of scope for good.
--- Accounts older than 7 days are also never claimed, so activating the
--- feature much later does not welcome people who signed up long before.
+-- Never retroactive: eligible_after starts as 'infinity' (nothing can be
+-- claimed). The first time the app runs with WELCOME_EMAIL_ENABLED=true it
+-- calls arm_welcome_email(), which stamps eligible_after = now() ONCE. Only
+-- accounts created after that moment can ever be claimed, so everyone who
+-- exists before activation (including people who sign up between deploy and
+-- activation) is out of scope for good. Accounts older than 7 days are also
+-- never claimed.
 --
 -- claim_welcome_email(user) is the single place eligibility lives, and fails
 -- closed: it returns a row only when ALL of these hold --
@@ -25,11 +27,26 @@
 
 create table if not exists public.welcome_email_settings (
   singleton      boolean primary key default true check (singleton),
-  eligible_after timestamptz not null default now()
+  eligible_after timestamptz not null default 'infinity'
 );
 
 insert into public.welcome_email_settings (singleton) values (true)
 on conflict (singleton) do nothing;
+
+-- Stamps the activation moment, once. Later calls change nothing.
+create or replace function public.arm_welcome_email()
+returns timestamptz
+language sql
+volatile
+security definer
+set search_path = ''
+as $$
+  update public.welcome_email_settings
+  set eligible_after = now()
+  where singleton and eligible_after = 'infinity'
+  returning eligible_after;
+  select eligible_after from public.welcome_email_settings where singleton;
+$$;
 
 create table if not exists public.welcome_emails (
   user_id     uuid primary key references auth.users (id) on delete cascade,
@@ -106,8 +123,11 @@ $$;
 
 revoke all on function public.claim_welcome_email(uuid) from public, anon, authenticated;
 grant execute on function public.claim_welcome_email(uuid) to service_role;
+revoke all on function public.arm_welcome_email() from public, anon, authenticated;
+grant execute on function public.arm_welcome_email() to service_role;
 
 -- ─── rollback ───────────────────────────────────────────────────────────
 --   drop function if exists public.claim_welcome_email(uuid);
+--   drop function if exists public.arm_welcome_email();
 --   drop table if exists public.welcome_emails;
 --   drop table if exists public.welcome_email_settings;

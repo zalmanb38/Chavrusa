@@ -64,3 +64,9 @@ test("unsubscribe link omitted only when no token", () => {
   assert.ok(build("en").html.includes("Unsubscribe"));
   assert.ok(!build("en", false).html.includes(">Unsubscribe<"));
 });
+
+test("French punctuation uses non-breaking spaces", () => {
+  for (const [k, v] of Object.entries(msgs.fr)) assert.ok(!/ [!?:;]/.test(v), `fr.${k}`);
+  assert.ok(msgs.fr.heading.endsWith(" !"));
+  assert.ok(msgs.fr.questions.endsWith(" ?"));
+});

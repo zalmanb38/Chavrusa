@@ -24,6 +24,15 @@ insert into public.age_confirmations values ('00000000-0000-0000-0000-0000000000
 \i supabase/migrations/0051_welcome_email.sql
 \i supabase/migrations/0051_welcome_email.sql
 
+-- before activation nothing is claimable, even a perfect new account
+insert into auth.users (id,email,email_confirmed_at,created_at) values ('00000000-0000-0000-0000-0000000000b1','pre@x.test',now(),now());
+insert into public.profiles values ('00000000-0000-0000-0000-0000000000b1');
+insert into public.age_confirmations values ('00000000-0000-0000-0000-0000000000b1');
+select 'unarmed claim count: ' || count(*) from public.claim_welcome_email('00000000-0000-0000-0000-0000000000b1');
+select pg_sleep(0.1);
+select 'armed at ' || public.arm_welcome_email();
+select 'arm is once: ' || (public.arm_welcome_email() = (select eligible_after from public.welcome_email_settings));
+
 create temp table results (label text, ok boolean);
 create function pg_temp.chk(label text, ok boolean) returns void language sql as
 $$ insert into results values (label, coalesce(ok,false)); select null::void $$;
@@ -42,6 +51,7 @@ end $$;
 create function pg_temp.claims(u uuid) returns int language sql as
 $$ select count(*)::int from public.claim_welcome_email(u) $$;
 
+select pg_temp.chk('signed up before activation (even after deploy) never claimable', pg_temp.claims('00000000-0000-0000-0000-0000000000b1')=0);
 select pg_temp.chk('legacy member (old) never claimable', pg_temp.claims('00000000-0000-0000-0000-0000000000a1')=0);
 select pg_temp.chk('account created before migration never claimable', pg_temp.claims('00000000-0000-0000-0000-0000000000a2')=0);
 select pg_temp.chk('eligible new member claims once', pg_temp.claims(pg_temp.mk(1))=1);

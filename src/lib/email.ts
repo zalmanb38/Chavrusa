@@ -21,6 +21,7 @@ export async function sendEmail({
   replyTo,
   headers,
   idempotencyKey,
+  timeoutMs,
 }: {
   to: string;
   subject: string;
@@ -41,6 +42,8 @@ export async function sendEmail({
    * sets it today.
    */
   idempotencyKey?: string;
+  /** Abort the request after this long. Default: no limit (unchanged). */
+  timeoutMs?: number;
 }): Promise<SendEmailResult> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { sent: false, reason: "no_api_key" };
@@ -50,6 +53,7 @@ export async function sendEmail({
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",

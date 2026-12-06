@@ -51,14 +51,49 @@ function pickLocale(registered: string | null, hint?: string | null): string {
   return routing.defaultLocale;
 }
 
+/** Whole-operation ceiling, so sign-in never waits on mail for long. */
+const DEADLINE_MS = 8000;
+/** Ceiling on the provider call itself; leaves room to record the result. */
+const SEND_TIMEOUT_MS = 5000;
+
 export async function maybeSendWelcomeEmail(
   userId: string,
   localeHint?: string | null,
 ): Promise<WelcomeResult> {
   if (process.env.WELCOME_EMAIL_ENABLED !== "true") return "disabled";
 
+  // A hung database or provider call must not hold up registration or
+  // login. If the deadline wins, a claim already made stays "claimed",
+  // which is never resent: ambiguous means do not retry.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<WelcomeResult>((resolve) => {
+    timer = setTimeout(() => {
+      console.error(`welcome-email: deadline reached for ${userId}`);
+      resolve("unknown");
+    }, DEADLINE_MS);
+  });
+  try {
+    return await Promise.race([send(userId, localeHint), deadline]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function send(
+  userId: string,
+  localeHint?: string | null,
+): Promise<WelcomeResult> {
   try {
     const admin = createAdminClient();
+
+    // First run with the flag on stamps the activation moment, once;
+    // only accounts created after it can ever be welcomed. Before this
+    // the database refuses every claim.
+    const armed = await admin.rpc("arm_welcome_email");
+    if (armed.error) {
+      console.error("welcome-email: arm failed", armed.error.message);
+      return "not_eligible";
+    }
     const { data, error } = await admin.rpc("claim_welcome_email", {
       p_user: userId,
     });
@@ -101,6 +136,7 @@ export async function maybeSendWelcomeEmail(
       text: renderWelcomeText(copy, links),
       html: renderWelcomeHtml(copy, links, locale),
       idempotencyKey: `welcome-${userId}`,
+      timeoutMs: SEND_TIMEOUT_MS,
       ...(token ? { headers: unsubscribeHeaders(token) } : {}),
     });
 
