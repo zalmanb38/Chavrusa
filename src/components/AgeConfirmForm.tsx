@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
 import AgeConsentCheckbox from "@/components/AgeConsentCheckbox";
@@ -13,6 +13,7 @@ import AgeConsentCheckbox from "@/components/AgeConsentCheckbox";
  */
 export default function AgeConfirmForm({ next }: { next: string }) {
   const t = useTranslations("AgeGate");
+  const locale = useLocale();
   const auth = useTranslations("Auth");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -38,6 +39,13 @@ export default function AgeConfirmForm({ next }: { next: string }) {
       setError(auth("genericError"));
       return;
     }
+    // Google sign-ups reach their 18+ confirmation here, so this is where
+    // their welcome email is considered. Best effort: never blocks.
+    await fetch("/api/welcome", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ locale }),
+    }).catch(() => undefined);
     window.location.assign(next);
   }
 

@@ -893,5 +893,22 @@
     "continue": "Continue",
     "help": "Need help or want to report something?",
     "under18": "Under 18? Please log out, and contact us if you would like your account deleted."
+  },
+  "WelcomeEmail": {
+    "subject": "Welcome to Chavrusa Link!",
+    "heading": "Welcome to Chavrusa Link!",
+    "p1": "Congratulations on taking this important step toward finding a Chavrusa!",
+    "p2": "Whether you're looking to learn Gemara, Chassidus, Halacha or another subject, Chavrusa Link is here to help you find the right people to learn with.",
+    "p3": "Please complete your profile, if you haven't already, to help others find and connect with you.",
+    "action": "Complete your profile",
+    "safetyHeading": "Before meeting your Chavrusa",
+    "safetyBody": "We recommend getting acquainted with your new Chavrusa before meeting in person and choosing a public setting where you both feel comfortable.",
+    "safetyLink": "Read our Safety Guidelines",
+    "wish": "Wishing you much Hatzlacha in your learning!",
+    "team": "The Chavrusa Link Team",
+    "questions": "Questions or suggestions?",
+    "contact": "Contact us",
+    "manage": "Manage email preferences",
+    "unsubscribe": "Unsubscribe"
   }
 }

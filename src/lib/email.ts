@@ -20,6 +20,8 @@ export async function sendEmail({
   html,
   replyTo,
   headers,
+  idempotencyKey,
+  timeoutMs,
 }: {
   to: string;
   subject: string;
@@ -34,6 +36,14 @@ export async function sendEmail({
    * src/lib/unsubscribe.ts for why.
    */
   headers?: Record<string, string>;
+  /**
+   * Resend's Idempotency-Key: the same key within 24h returns the first
+   * result instead of sending again. Optional; only the welcome email
+   * sets it today.
+   */
+  idempotencyKey?: string;
+  /** Abort the request after this long. Default: no limit (unchanged). */
+  timeoutMs?: number;
 }): Promise<SendEmailResult> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { sent: false, reason: "no_api_key" };
@@ -43,9 +53,11 @@ export async function sendEmail({
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       },
       body: JSON.stringify({
         from: `Chavrusa Link <${from}>`,

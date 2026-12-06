@@ -893,5 +893,22 @@
     "continue": "Continuar",
     "help": "¿Necesitas ayuda o quieres reportar algo?",
     "under18": "¿Tienes menos de 18 años? Cierra sesión y contáctanos si quieres que eliminemos tu cuenta."
+  },
+  "WelcomeEmail": {
+    "subject": "¡Bienvenido a Chavrusa Link!",
+    "heading": "¡Bienvenido a Chavrusa Link!",
+    "p1": "¡Felicitaciones por dar este importante paso para encontrar una Chavrusa!",
+    "p2": "Ya sea que quieras estudiar Guemará, Jasidut, Halajá u otro tema, Chavrusa Link está aquí para ayudarte a encontrar a las personas adecuadas con quienes estudiar.",
+    "p3": "Por favor, completa tu perfil, si aún no lo has hecho, para que otras personas puedan encontrarte y ponerse en contacto contigo.",
+    "action": "Completar tu perfil",
+    "safetyHeading": "Antes de reunirte con tu Chavrusa",
+    "safetyBody": "Te recomendamos conocer a tu nueva Chavrusa antes de reunirte en persona y elegir un lugar público donde ambos se sientan cómodos.",
+    "safetyLink": "Consulta nuestras recomendaciones de seguridad",
+    "wish": "¡Te deseamos mucha Hatzlajá en tu estudio!",
+    "team": "El equipo de Chavrusa Link",
+    "questions": "¿Preguntas o sugerencias?",
+    "contact": "Contáctanos",
+    "manage": "Gestionar preferencias de correo",
+    "unsubscribe": "Cancelar suscripción"
   }
 }
