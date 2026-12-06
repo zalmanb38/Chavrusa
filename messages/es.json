@@ -96,7 +96,6 @@
     "resetLinkInvalid": "Este enlace para restablecer la contraseña no es válido o ha expirado.",
     "googleDataNote": "Al iniciar sesión con Google, solo se comparten con Chavrusa Link tu nombre, tu correo electrónico y tu foto de perfil.",
     "orUseEmail": "o usa un correo",
-    "contactPrivacyNote": "Tu número de teléfono y tu correo electrónico nunca aparecen en tu perfil. Un chavrusa los ve solo cuando ambos han confirmado un momento para estudiar.",
     "accountLinked": "Ya puedes entrar con Google o con tu contraseña: ambos llegan a esta cuenta."
   },
   "Profile": {

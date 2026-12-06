@@ -96,7 +96,6 @@
     "resetLinkInvalid": "This password reset link is invalid or has expired.",
     "googleDataNote": "By signing in with Google, only your name, email and profile photo are shared with Chavrusa Link.",
     "orUseEmail": "or use an email",
-    "contactPrivacyNote": "Your phone number and email are never shown on your profile. A Chavrusa sees them only after you have both confirmed a time to learn.",
     "accountLinked": "You can now sign in with Google or with your password — both reach this account."
   },
   "Profile": {
