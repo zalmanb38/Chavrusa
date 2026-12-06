@@ -886,7 +886,6 @@
     "checkbox": "Confirmo que tengo al menos 18 años y acepto los <terms>Términos del servicio</terms> y la <privacy>Política de privacidad</privacy>.",
     "required": "Confirma que tienes al menos 18 años.",
     "continue": "Continuar",
-    "recordNote": "Solo guardamos tu confirmación y su fecha. Nunca te pedimos tu fecha de nacimiento ni un documento de identidad.",
     "help": "¿Necesitas ayuda o quieres reportar algo?",
     "under18": "¿Tienes menos de 18 años? Cierra sesión y contáctanos si quieres que eliminemos tu cuenta."
   }

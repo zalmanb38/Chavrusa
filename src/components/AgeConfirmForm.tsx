@@ -54,8 +54,6 @@ export default function AgeConfirmForm({ next }: { next: string }) {
       >
         {t("continue")}
       </button>
-
-      <p className="text-[13px] leading-snug text-muted">{t("recordNote")}</p>
     </form>
   );
 }

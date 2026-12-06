@@ -886,7 +886,6 @@
     "checkbox": "I confirm that I am at least 18 years old and agree to the <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>.",
     "required": "Please confirm that you are at least 18 years old.",
     "continue": "Continue",
-    "recordNote": "We keep only your confirmation and its date. We never ask for your date of birth or ID.",
     "help": "Need help or want to report something?",
     "under18": "Under 18? Please log out, and contact us if you would like your account deleted."
   }
