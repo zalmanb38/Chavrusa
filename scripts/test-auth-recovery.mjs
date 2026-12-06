@@ -62,6 +62,7 @@ function callback({ exchange } = {}) {
   let linkUpdates = 0;
   const route = load("../src/app/auth/callback/route.ts", {
     "next/server": { NextResponse: { redirect: (destination) => new URL(destination) } },
+    "@/lib/welcome-email": { maybeSendWelcomeEmail: async () => "disabled" },
     "@/lib/auth-return": paths,
     "@/lib/supabase/server": { createClient: async () => ({
       auth: { exchangeCodeForSession: exchange ?? (async () => ({ error: true })) },
