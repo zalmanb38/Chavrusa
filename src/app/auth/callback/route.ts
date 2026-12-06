@@ -8,6 +8,7 @@ import {
   isEmailChangeNext,
   localizedAuthPath,
 } from "@/lib/auth-return";
+import { maybeSendWelcomeEmail } from "@/lib/welcome-email";
 
 // Handles the redirect back from Supabase after email confirmation or an
 // OAuth (e.g. Google) sign-in, exchanging the auth code for a session.
@@ -34,6 +35,10 @@ export async function GET(request: Request) {
           );
         }
         const destination = new URL(localizedAuthPath(authReturnPath(next ?? "/"), locale), origin);
+        // Email sign-ups are welcomed here, once the address is verified.
+        // Never blocks sign-in; a no-op unless the feature flag is on and
+        // the database says this member is eligible and not yet welcomed.
+        if (data?.user?.id) await maybeSendWelcomeEmail(data.user.id, locale);
         const linked = await noteAccountLinking(data?.user?.id, data?.user);
         if (linked) destination.searchParams.set("linked", "1");
         return NextResponse.redirect(destination);

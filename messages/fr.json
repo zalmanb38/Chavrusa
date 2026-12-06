@@ -893,5 +893,22 @@
     "continue": "Continuer",
     "help": "Besoin d'aide ou envie de signaler un problème ?",
     "under18": "Vous avez moins de 18 ans ? Déconnectez-vous, et contactez-nous si vous souhaitez que votre compte soit supprimé."
+  },
+  "WelcomeEmail": {
+    "subject": "Bienvenue sur Chavrusa Link !",
+    "heading": "Bienvenue sur Chavrusa Link !",
+    "p1": "Félicitations pour cette étape importante dans votre recherche d'une Chavrusa !",
+    "p2": "Que vous souhaitiez étudier la Guemara, la Hassidout, la Halakha ou un autre sujet, Chavrusa Link est là pour vous aider à trouver les bonnes personnes avec qui étudier.",
+    "p3": "Si ce n'est pas encore fait, veuillez compléter votre profil afin que d'autres personnes puissent vous trouver et vous contacter.",
+    "action": "Compléter votre profil",
+    "safetyHeading": "Avant de rencontrer votre Chavrusa",
+    "safetyBody": "Nous vous recommandons de faire connaissance avec votre nouvelle Chavrusa avant de vous rencontrer en personne et de choisir un lieu public où vous vous sentez tous les deux à l'aise.",
+    "safetyLink": "Consulter nos conseils de sécurité",
+    "wish": "Nous vous souhaitons beaucoup de Hatzlacha dans votre étude !",
+    "team": "L'équipe Chavrusa Link",
+    "questions": "Des questions ou des suggestions ?",
+    "contact": "Contactez-nous",
+    "manage": "Gérer les préférences d'e-mail",
+    "unsubscribe": "Se désabonner"
   }
 }
