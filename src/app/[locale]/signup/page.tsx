@@ -10,9 +10,11 @@ import GoogleSignInButton from "@/components/GoogleSignInButton";
 import ErrorNote from "@/components/ErrorNote";
 import MenOnlyNotice from "@/components/MenOnlyNotice";
 import PasswordField from "@/components/PasswordField";
+import AgeConsentCheckbox from "@/components/AgeConsentCheckbox";
 
 export default function SignupPage() {
   const t = useTranslations("Auth");
+  const ageGate = useTranslations("AgeGate");
   const locale = useLocale();
   const router = useRouter();
   // The browse wall sends people here with where they were going; without
@@ -51,6 +53,7 @@ export default function SignupPage() {
     const email = String(fields.get("email") ?? "");
     const password = String(fields.get("password") ?? "");
     const confirmPassword = String(fields.get("confirmPassword") ?? "");
+    const ageConfirmed = fields.get("ageConfirmed") === "on";
 
     if (password !== confirmPassword) {
       setError(t("passwordMismatch"));
@@ -63,6 +66,15 @@ export default function SignupPage() {
     // read in Hebrew and French, a letter is not only a-z.
     if (!/\p{L}/u.test(password) || !/[0-9]/.test(password)) {
       setError(t("passwordNeedsLetterAndDigit"));
+      return;
+    }
+
+    // The 18+ confirmation (approved 4 Dec 2026). Ticking the box here is
+    // what records it: the flag rides on the sign-up metadata, and a
+    // database trigger (migration 0049) writes the dated record as the
+    // account is created, so an email sign-up never sees the one-time screen.
+    if (!ageConfirmed) {
+      setError(ageGate("required"));
       return;
     }
 
@@ -80,7 +92,7 @@ export default function SignupPage() {
           // hook write a password reset or an email change in the language
           // someone signed up in — neither of those flows has a locale of
           // its own to read.
-          data: { locale },
+          data: { locale, age_confirmed: true },
         },
       });
 
@@ -205,6 +217,8 @@ export default function SignupPage() {
             autoComplete="new-password"
             minLength={8}
           />
+
+          <AgeConsentCheckbox />
 
           {error && <ErrorNote>{error}</ErrorNote>}
 

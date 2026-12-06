@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { requireMayInteract } from "@/lib/age-confirmation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   ALLOWED_PHOTO_TYPES,
@@ -28,6 +29,11 @@ export async function POST(request: Request) {
   if (!user) {
     return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
   }
+
+  // 18+ confirmation and suspension, held here because this route writes
+  // with the service role, which skips the database's own rules (0050).
+  const notPermitted = await requireMayInteract(supabase, user.id);
+  if (notPermitted) return notPermitted;
 
   const form = await request.formData();
   const file = form.get("photo");
@@ -168,6 +174,11 @@ export async function PATCH(request: Request) {
   if (!user) {
     return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
   }
+
+  // 18+ confirmation and suspension, held here because this route writes
+  // with the service role, which skips the database's own rules (0050).
+  const notPermitted = await requireMayInteract(supabase, user.id);
+  if (notPermitted) return notPermitted;
 
   const body = await request.json().catch(() => null);
   const isPublic = (body as { photo_public?: unknown } | null)?.photo_public;

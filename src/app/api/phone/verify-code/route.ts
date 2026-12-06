@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { requireMayInteract } from "@/lib/age-confirmation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getTwilioVerifyService } from "@/lib/twilio-server";
 
@@ -14,6 +15,11 @@ export async function POST(request: Request) {
   if (!user) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
+
+  // 18+ confirmation and suspension, held here because this route writes
+  // with the service role, which skips the database's own rules (0050).
+  const notPermitted = await requireMayInteract(supabase, user.id);
+  if (notPermitted) return notPermitted;
 
   const body = await request.json().catch(() => null);
   const phone = body?.phone;
