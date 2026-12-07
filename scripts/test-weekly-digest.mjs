@@ -86,6 +86,8 @@ function fixture() {
   state.path = deps["@/lib/weekly-digest-template"].editionBrowsePath;
   deps["@/lib/email"] = load("lib/email");
   deps["@/lib/unsubscribe"] = load("lib/unsubscribe");
+  deps["@/lib/weekly-digest-email-template"] = load("lib/weekly-digest-email-template");
+  deps["@/lib/weekly-digest-email"] = load("lib/weekly-digest-email");
   const { GET } = load("app/api/cron/new-member-digest/route");
   const { POST } = load("app/api/unsubscribe/route");
   state.run = async () => (await GET(new Request("https://example.invalid", {

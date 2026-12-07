@@ -1,22 +1,16 @@
 import { NextResponse } from "next/server";
-import { getTranslations } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createHash } from "node:crypto";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
 import { digestCalendarGate } from "@/lib/scheduled-mail-calendar";
-import { SITE_URL, SUPPORT_EMAIL } from "@/lib/site";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import { sendEmail } from "@/lib/email";
-import { renderEmailHtml, renderEmailText } from "@/lib/email-template";
-import { topicName } from "@/lib/topic-names";
 import { weeklyDigestTemplateData } from "@/lib/weekly-digest-template";
+import { buildWeeklyDigestEmail } from "@/lib/weekly-digest-email";
 import { TOPIC_KEYS } from "@/lib/profile-options";
 import { routing } from "@/i18n/routing";
-import {
-  unsubscribeHeaders,
-  unsubscribePageUrl,
-  unsubscribeToken,
-} from "@/lib/unsubscribe";
+import { unsubscribeToken } from "@/lib/unsubscribe";
 
 export const dynamic = "force-dynamic";
 
@@ -110,36 +104,15 @@ export async function GET(request: Request) {
         continue;
       }
       const locale = preferredLocale(row.languages);
-      const t = await getTranslations({ locale, namespace: "Emails" });
-
       const template = weeklyDigestTemplateData(row, locale, edition.week);
-      const subjects = template?.subjects
-        .map(({ id }) => topicName(id, locale))
-        .join(", ");
-
       const token = unsubscribeToken(row.recipient_id, "community");
-      if (!template || !token || !subjects) {
+      if (!template || !token) {
         totals.failed++;
         continue;
       }
-      const tEmail = await getTranslations({ locale, namespace: "Email" });
-
-      const content = {
-        heading: t("newMembersHeading", { count: row.new_member_count }),
-        paragraphs: [
-          t("newMembersBody", { count: row.new_member_count, subjects }),
-        ],
-        action: { label: t("newMembersAction"), url: SITE_URL + template.primaryBrowsePath },
-        footnote: t("newMembersFootnote"),
-        unsubscribe: { label: tEmail("unsubscribeLink"), url: unsubscribePageUrl(token, locale) },
-      };
-      const message = {
-        to: row.email,
-        subject: t("newMembersSubject", { count: row.new_member_count }),
-        text: renderEmailText(content, locale),
-        html: renderEmailHtml(content, locale),
-        headers: unsubscribeHeaders(token),
-      };
+      // Layout and wording live in weekly-digest-email.ts; this route only
+      // decides who is sent what, and when.
+      const message = { to: row.email, ...(await buildWeeklyDigestEmail({ template, token })) };
       const fingerprint = digestHash(JSON.stringify([locale, message, process.env.CONTACT_FROM_EMAIL ?? "noreply@chavrusalink.com", SUPPORT_EMAIL]));
       const key = digestHash(JSON.stringify(["weekly-new-member", id, edition.week]));
       const claimStarted = Date.now();
