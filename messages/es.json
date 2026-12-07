@@ -910,5 +910,25 @@
     "contact": "Contáctanos",
     "manage": "Gestionar preferencias de correo",
     "unsubscribe": "Cancelar suscripción"
+  },
+  "WeeklyDigestEmail": {
+    "subject": "Nuevas Chavrusas que comparten tus intereses de estudio",
+    "heading": "¡Tu próxima Chavrusa podría estar aquí!",
+    "greetingNamed": "Hola, {profileName}:",
+    "greetingAnonymous": "Hola:",
+    "intro": "¡Buenas noticias! Recientemente se han registrado nuevos miembros que comparten tus intereses y temas de estudio.",
+    "introOne": "¡Buenas noticias! Recientemente se ha registrado un nuevo miembro que comparte tus intereses y temas de estudio.",
+    "summaryOne": "{count} nueva Chavrusa potencial",
+    "summaryMany": "{count} nuevas Chavrusas potenciales",
+    "sharedLabel": "Temas de estudio en común:",
+    "closing": "Te invitamos a descubrir a alguien que podría ser un buen compañero de estudio para ti.",
+    "action": "Explorar nuevas Chavrusas",
+    "alreadyHeading": "¿Ya encontraste una Chavrusa?",
+    "alreadyBody": "Recuerda mantener actualizados los temas de estudio seleccionados en tu perfil.",
+    "profileLink": "Actualizar tu perfil",
+    "questions": "¿Preguntas o sugerencias?",
+    "contact": "Contáctanos",
+    "manage": "Gestionar preferencias de correo",
+    "unsubscribe": "Cancelar suscripción"
   }
 }

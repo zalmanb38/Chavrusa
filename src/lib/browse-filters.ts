@@ -26,6 +26,8 @@ import { isHidden, type Profile } from "@/lib/profile-options";
  * sets.
  */
 export interface BrowseFilters {
+  edition?: string;
+  editionTopic?: string;
   language?: string | string[];
   studyLanguage?: string | string[];
   topic?: string | string[];
