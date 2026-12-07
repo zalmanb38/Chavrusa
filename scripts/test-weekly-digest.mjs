@@ -56,7 +56,7 @@ function fixture() {
     "@/lib/verification": { PHONE_VERIFICATION_REQUIRED: false },
     "@/lib/site": { SUPPORT_EMAIL: "support@example.invalid", SITE_URL: "https://example.invalid" },
     "@/lib/email-template": { renderEmailText: JSON.stringify, renderEmailHtml: JSON.stringify },
-    "@/lib/topic-names": { topicName: (key) => key },
+    "@/lib/topic-names": { topicName: (key) => key, topicNameHe: (key) => key },
     "@/lib/profile-options": { TOPIC_KEYS: ["a"], OTHER_TOPIC: "other", isTopicKey: (key) => key === "a" },
     "@/i18n/routing": { routing: { locales: ["en","he"], defaultLocale: "en" } },
   };
