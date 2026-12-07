@@ -5,7 +5,7 @@ const image="sha256:"+"1".repeat(64);
 function fixture() {
   return {Image:image,Config:{User:"postgres",Entrypoint:["/usr/local/bin/node","scripts/digest-private/inside.mjs"],Env:["HOME=/tmp"]},
     HostConfig:{NetworkMode:"none",PublishAllPorts:false,Dns:["127.0.0.1"],Privileged:false,ReadonlyRootfs:true,CapDrop:["ALL"],
-      PidMode:"",IpcMode:"private",SecurityOpt:["no-new-privileges"],Tmpfs:{"/tmp":"rw","/app/.next":"rw"}},
+      PidMode:"",IpcMode:"private",SecurityOpt:["no-new-privileges"],Tmpfs:{"/tmp":"rw"}},
     NetworkSettings:{Networks:{none:{}}},State:{Status:"created"}};
 }
 test("pre-start and live fixture metadata",()=>{
@@ -14,7 +14,7 @@ test("pre-start and live fixture metadata",()=>{
 });
 test("reject routes, DNS, published ports, host access, or unexpected processes before and during tests",()=>{
   for(const bad of [
-    c=>c.HostConfig.NetworkMode="host", c=>c.NetworkSettings.Networks.bridge={},
+    c=>c.HostConfig.Tmpfs["/app/.next"]="rw", c=>c.HostConfig.NetworkMode="host", c=>c.NetworkSettings.Networks.bridge={},
     c=>c.NetworkSettings.Networks.none.Gateway="172.17.0.1",c=>c.HostConfig.ExtraHosts=["host:host-gateway"],
     c=>c.HostConfig.Dns=["127.0.0.11"],c=>c.HostConfig.Privileged=true,c=>c.HostConfig.CapAdd=["NET_ADMIN"],
     c=>c.HostConfig.Binds=["/var/run/docker.sock:/sock"],c=>c.HostConfig.PidMode="host",

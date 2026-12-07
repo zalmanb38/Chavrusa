@@ -7,6 +7,8 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
+# Public inputs only. Runtime signing material is generated after isolation.
+RUN --network=none NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:55321 NEXT_PUBLIC_SUPABASE_ANON_KEY=digest-fixture-anon NEXT_PUBLIC_REQUIRE_PHONE_VERIFICATION=false npm run build
 FROM ${AUTH_IMAGE} AS auth
 FROM ${REST_IMAGE} AS rest
 FROM ${DB_IMAGE} AS pg

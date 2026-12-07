@@ -21,7 +21,7 @@ export function verify(c, image, live) {
       ["private",""].includes(h.IpcMode) && exact(h.SecurityOpt,["no-new-privileges"]),
     mounts:empty(h.Binds) && empty(h.VolumesFrom) && empty(h.Mounts) && empty(c.Config.Volumes) &&
       (c.Mounts??[]).every(m=>m.Type==="tmpfs" && Object.hasOwn(h.Tmpfs,m.Destination)) &&
-      exact(Object.keys(h.Tmpfs).sort(),["/app/.next","/tmp"]),
+      exact(Object.keys(h.Tmpfs).sort(),["/tmp"]),
     environment: c.Config.Env.every(s=>["PATH","HOME","NEXT_TELEMETRY_DISABLED"].includes(s.split("=")[0]) || proxyKeys.some(k=>s===k+"=")),
     state:c.State.Status===(live?"running":"created")
   };
@@ -58,7 +58,7 @@ async function run(image) {
     docker(["create","--pull=never","--name",name,"--label","digest133.fixture="+label,
       ...proxyKeys.flatMap(k=>["--env",k+"="]),"--network","none","--dns","127.0.0.1","--cap-drop","ALL","--security-opt","no-new-privileges",
       "--read-only","--ipc","private","--tmpfs","/tmp:rw,nosuid,nodev,mode=1777",
-      "--tmpfs","/app/.next:rw,nosuid,nodev,mode=1777","--restart","no",image]);
+      "--restart","no",image]);
     verify(inspect(),image,false);
     docker(["start",name]);
     verify(inspect(),image,true);
