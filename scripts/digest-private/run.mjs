@@ -1,3 +1,4 @@
+import {failureDiagnostic} from "./readiness.mjs";
 import {spawnSync} from "node:child_process";
 import {randomUUID} from "node:crypto";
 import {setTimeout as delay} from "node:timers/promises";
@@ -66,8 +67,8 @@ async function run(image) {
     while(Date.now()<deadline) {
       const c=inspect();
       if(c.State.Status==="exited") {
-        const log=docker(["logs",name]);
-        if(c.State.ExitCode!==0) throw Error("Fixture failed; "+(log.match(/^Private fixture failed at (database bootstrap|Auth readiness|migration \d{4}|PostgREST readiness|Next readiness|signed-in functional checks|network verification)$/m)?.[0]??"no approved stage diagnostic"));
+        const log=docker(["logs","--tail","2",name]);
+        if(c.State.ExitCode!==0) throw Error("Fixture failed; "+failureDiagnostic(log));
         if(!log.includes("Signed-in edition order, ordinary Browse, Suggested, both block directions and community opt-out passed.")) throw Error("Missing functional confirmation");
         console.log("Signed-in edition order, ordinary Browse, Suggested, both block directions and community opt-out passed.");
         return;

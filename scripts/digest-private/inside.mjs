@@ -6,6 +6,8 @@ import {createServer, request} from "node:http";
 import {createHmac, randomBytes} from "node:crypto";
 import {setTimeout as delay} from "node:timers/promises";
 
+import {ReadinessError, waitReady} from "./readiness.mjs";
+
 function isolated() {
   if (readdirSync("/sys/class/net").join() !== "lo" ||
       Object.values(networkInterfaces()).flat().some(x => !x.internal) ||
@@ -21,16 +23,8 @@ function run(bin,args,input) {
 }
 function start(bin,args,env={}) {
   const child = spawn(bin,args,{env:{...process.env,...env},stdio:"ignore"});
-  child.on("error",()=>process.exit(1));
+  child.on("error",()=>{}); // waitReady classifies a missing PID without logging the error.
   return child;
-}
-async function ready(url,child) {
-  for (let i=0;i<120;i++) {
-    if (child.exitCode !== null) throw Error();
-    try { if ((await fetch(url,{signal:AbortSignal.timeout(3000)})).ok) return; } catch {}
-    await delay(500);
-  }
-  throw Error();
 }
 try {
   isolated();
@@ -53,14 +47,14 @@ try {
     API_EXTERNAL_URL:api,GOTRUE_SITE_URL:"http://127.0.0.1:35419",GOTRUE_JWT_SECRET:secret,GOTRUE_JWT_ADMIN_ROLES:"service_role",GOTRUE_JWT_AUD:"authenticated",
     GOTRUE_EXTERNAL_EMAIL_ENABLED:"true",GOTRUE_MAILER_AUTOCONFIRM:"true"});
   stage="Auth readiness";
-  await ready("http://127.0.0.1:9999/health",auth);
+  await waitReady("http://127.0.0.1:9999/health",auth);
   const files=readdirSync("supabase/migrations").filter(f=>/^\d{4}_.*\.sql$/.test(f) && +f.slice(0,4)<=52).sort();
   if(!files.at(-1)?.startsWith("0052_")) throw Error();
   for(const file of files) { stage="migration "+file.slice(0,4); sql(readFileSync("supabase/migrations/"+file)); }
   stage="PostgREST readiness";
   const rest=start("postgrest",[],{PGRST_DB_URI:"postgresql://authenticator@127.0.0.1/postgres",PGRST_DB_SCHEMAS:"public",
     PGRST_DB_ANON_ROLE:"anon",PGRST_SERVER_HOST:"127.0.0.1",PGRST_SERVER_PORT:"3001",PGRST_JWT_SECRET:secret});
-  await ready("http://127.0.0.1:3001/",rest);
+  await waitReady("http://127.0.0.1:3001/",rest);
   // Minimal local gateway. Only the two fixed upstream services are routable.
   createServer((req,res)=>{
     const prefix=["/auth/v1","/rest/v1"].find(p=>req.url.startsWith(p+"/"));
@@ -80,13 +74,14 @@ try {
   const app=start("node",["node_modules/next/dist/bin/next","dev","-H","127.0.0.1","-p","35419"],{
     NEXT_PUBLIC_SUPABASE_URL:api,NEXT_PUBLIC_SUPABASE_ANON_KEY:keys.ANON_KEY,SUPABASE_SERVICE_ROLE_KEY:keys.SERVICE_ROLE_KEY,
     WELCOME_EMAIL_ENABLED:"false",NEW_MEMBER_DIGEST_ENABLED:"false",NEXT_PUBLIC_REQUIRE_PHONE_VERIFICATION:"false"});
-  await ready("http://127.0.0.1:35419/en/login",app);
+  await waitReady("http://127.0.0.1:35419/en/login",app);
   stage="signed-in functional checks";
   run("node",["scripts/check-digest-local-stack.mjs"],JSON.stringify(keys));
   isolated();
   console.log("Signed-in edition order, ordinary Browse, Suggested, both block directions and community opt-out passed.");
   process.exit(0);
-} catch {
-  console.log("Private fixture failed at "+stage);
+} catch (error) {
+  const detail = error instanceof ReadinessError ? " ("+error.message+")" : "";
+  console.log("Private fixture failed at "+stage+detail);
   process.exit(1);
 }
