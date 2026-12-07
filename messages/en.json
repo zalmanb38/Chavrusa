@@ -731,6 +731,13 @@
   "Notice": {
     "menOnly": "Chavrusa Link is currently for men only. If you're a woman looking for a Chavrusa, please <link>reach out via our contact form</link> for more information."
   },
+  "SafetyReminder": {
+    "conversationTitle": "Starting a new conversation?",
+    "conversationBody": "As you get to know your potential Chavrusa, it's important to be mindful of your privacy and avoid sharing unnecessary personal information.",
+    "meetingTitle": "Meeting your Chavrusa in person?",
+    "meetingBody": "We recommend arranging your first meeting in a public setting, such as a shul or Beis Medrash.",
+    "link": "Safety Guidelines"
+  },
   "Messages": {
     "title": "Messages",
     "hint": "Only the two of you can read this. Phone and contact details stay hidden until you confirm a session together.",

@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { notify } from "@/lib/notify";
 import ErrorNote from "@/components/ErrorNote";
+import SafetyReminder from "@/components/SafetyReminder";
 
 /**
  * Suggesting a time.
@@ -20,10 +21,13 @@ export default function ProposeSessionForm({
   connectRequestId,
   currentUserId,
   defaultOpen = false,
+  inPersonPossible = false,
 }: {
   connectRequestId: string;
   currentUserId: string;
   defaultOpen?: boolean;
+  /** Both people's learning preference allows meeting in person. */
+  inPersonPossible?: boolean;
 }) {
   const t = useTranslations("Schedule");
   const router = useRouter();
@@ -87,6 +91,7 @@ export default function ProposeSessionForm({
       onSubmit={handleSubmit}
       className="flex flex-col gap-3 border-t border-border pt-4"
     >
+      {inPersonPossible && <SafetyReminder kind="meeting" />}
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-[13.5px]">
           {t("dateTimeLabel")}
