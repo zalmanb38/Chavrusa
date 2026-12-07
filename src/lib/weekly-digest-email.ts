@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { SITE_URL } from "@/lib/site";
-import { topicName } from "@/lib/topic-names";
+import { topicName, topicNameHe } from "@/lib/topic-names";
 import { unsubscribeHeaders, unsubscribePageUrl } from "@/lib/unsubscribe";
 import type { weeklyDigestTemplateData } from "@/lib/weekly-digest-template";
 import {
@@ -9,6 +9,7 @@ import {
   cleanName,
   renderWeeklyDigestHtml,
   renderWeeklyDigestText,
+  summaryMessageKey,
   type WeeklyDigestCopy,
 } from "@/lib/weekly-digest-email-template";
 
@@ -45,8 +46,10 @@ export async function buildWeeklyDigestEmail({
     greeting: name
       ? t("greetingNamed", { profileName: NAME_MARK })
       : t("greetingAnonymous"),
-    intro: t("intro"),
-    summary: t(template.matchingCount === 1 ? "summaryOne" : "summaryMany", {
+    // One member reads "a new member ... has joined", several "new members
+    // ... have joined"; both are approved wording.
+    intro: t(template.matchingCount === 1 ? "introOne" : "intro"),
+    summary: t(summaryMessageKey(locale, template.matchingCount), {
       count: COUNT_MARK,
     }),
     sharedLabel: t("sharedLabel"),
@@ -75,7 +78,9 @@ export async function buildWeeklyDigestEmail({
     profileName: name,
     count: template.matchingCount,
     subjects: template.subjects.map((s) => ({
-      label: topicName(s.id, locale),
+      // Hebrew readers get the Hebrew name alone; every other language
+      // keeps the pair, with the page's own direction first.
+      label: locale === "he" ? topicNameHe(s.id) : topicName(s.id, locale),
       url: SITE_URL + s.browsePath,
     })),
   };

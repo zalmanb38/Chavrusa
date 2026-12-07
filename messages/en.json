@@ -917,6 +917,7 @@
     "greetingNamed": "Dear {profileName},",
     "greetingAnonymous": "Hello,",
     "intro": "Good news! New members who share your learning interests and subjects have recently joined.",
+    "introOne": "Good news! A new member who shares your learning interests and subjects has recently joined.",
     "summaryOne": "{count} new potential Chavrusa",
     "summaryMany": "{count} new potential Chavrusas",
     "sharedLabel": "Sharing your interest in:",

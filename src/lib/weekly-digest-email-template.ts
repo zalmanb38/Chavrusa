@@ -49,7 +49,7 @@ export interface WeeklyDigestCopy {
   /** May contain NAME_MARK. */
   greeting: string;
   intro: string;
-  /** Already the singular or plural message. May contain COUNT_MARK. */
+  /** Already the message summaryMessageKey() chose. May contain COUNT_MARK. */
   summary: string;
   sharedLabel: string;
   closing: string;
@@ -117,6 +117,9 @@ export function cleanName(raw: string | null | undefined): string | null {
   return name.length > 0 ? name : null;
 }
 
+/** Counts up to here are written as Hebrew words; above it, as numerals. */
+const HEBREW_SPELLED_OUT_MAX = 10;
+
 const HEBREW_MASCULINE_WORDS: Record<number, string> = {
   3: "שלושה",
   4: "ארבעה",
@@ -133,7 +136,8 @@ const HEBREW_MASCULINE_WORDS: Record<number, string> = {
  * word where Hebrew would write one and the noun agreeing with it. Learner
  * (לומד) is masculine. One takes no number; two uses the construct שני;
  * three to ten use the masculine words; from eleven a numeral is what
- * people write, with the plural noun.
+ * people write, with the plural noun. A line that opens with a numeral is
+ * avoided by the sentence it sits in; see summaryMessageKey().
  */
 export function hebrewLearnersPhrase(count: number): string {
   assertCount(count);
@@ -156,6 +160,24 @@ export function countText(locale: string, count: number): string {
   return locale === "he"
     ? hebrewLearnersPhrase(count)
     : new Intl.NumberFormat(locale).format(count);
+}
+
+/**
+ * Which summary message a count calls for. One person is singular. In
+ * Hebrew, a count too large to spell out (eleven and up) is introduced by a
+ * verb — "נמצאו 12 לומדים חדשים שעשויים להתאים לכם" — so the panel's line
+ * never opens with a numeral, which is awkward at the start of a
+ * right-to-left line. Other languages keep the plural message.
+ */
+export function summaryMessageKey(
+  locale: string,
+  count: number,
+): "summaryOne" | "summaryMany" | "summaryLarge" {
+  assertCount(count);
+  if (count === 1) return "summaryOne";
+  return locale === "he" && count > HEBREW_SPELLED_OUT_MAX
+    ? "summaryLarge"
+    : "summaryMany";
 }
 
 function summaryHtml(copy: WeeklyDigestCopy, data: WeeklyDigestData, locale: string): string {

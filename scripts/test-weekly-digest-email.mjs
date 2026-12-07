@@ -65,25 +65,28 @@ const hrefs = (html) => [...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
 
 // ─── copy ───────────────────────────────────────────────────────────────
 
-// The wording Zalman approved for each language, character for character.
-// summaryOne and greetingAnonymous are not in that list: they are the
-// singular and no-name forms derived from it, and are held here as proposed.
+// The wording Zalman approved for each language, character for character,
+// including the singular summaries, the no-name greetings and the singular
+// introduction (approved 7 Dec).
 const APPROVED = {
   en: ["New Chavrusas who share your learning interests", "Your next Chavrusa might be here!", "Dear {profileName},", "Hello,",
     "Good news! New members who share your learning interests and subjects have recently joined.",
+    "Good news! A new member who shares your learning interests and subjects has recently joined.",
     "{count} new potential Chavrusa", "{count} new potential Chavrusas", "Sharing your interest in:",
     "Please take a look to discover someone who might be a good fit for you.", "Explore new Chavrusas",
     "Already found a Chavrusa?", "Remember to keep your selected learning subjects up to date in your profile.",
     "Update your profile", "Questions or suggestions?", "Contact us", "Manage email preferences", "Unsubscribe"],
   he: ["חברותות חדשות בנושאי הלימוד שלכם", "אולי החברותא הבאה שלכם כבר כאן!", "שלום {profileName},", "שלום,",
     "בשורות טובות! לאחרונה נרשמו לומדים חדשים המעוניינים ללמוד את אותם נושאים כמוכם.",
-    "{count} שעשוי להתאים לכם", "{count} שעשויים להתאים לכם", "נושאי לימוד משותפים:",
+    "בשורות טובות! לאחרונה נרשם לומד חדש המעוניין ללמוד נושאים המשותפים לכם.",
+    "{count} שעשוי להתאים לכם", "{count} שעשויים להתאים לכם", "נמצאו {count} שעשויים להתאים לכם", "נושאי לימוד משותפים:",
     "מוזמנים להתרשם ולמצוא חברותא שעשויה להתאים לכם.", "לחיפוש חברותות חדשות",
     "כבר מצאתם חברותא?", "זכרו לעדכן בפרופיל שלכם את נושאי הלימוד שבחרתם.",
     "עדכון הפרופיל", "שאלות או הצעות?", "צרו איתנו קשר", "ניהול העדפות דוא״ל", "הסרה מרשימת התפוצה"],
   fr: ["De nouvelles Chavrusas qui partagent vos intérêts d'étude", `Votre prochaine Chavrusa est peut-être ici${NB}!`,
     "Bonjour {profileName},", "Bonjour,",
     `Bonne nouvelle${NB}! De nouveaux membres qui souhaitent étudier les mêmes sujets que vous se sont récemment inscrits.`,
+    `Bonne nouvelle${NB}! Un nouveau membre qui souhaite étudier les mêmes sujets que vous s'est récemment inscrit.`,
     "{count} nouvelle Chavrusa potentielle", "{count} nouvelles Chavrusas potentielles", `Vos sujets d'étude en commun${NB}:`,
     "Découvrez les personnes qui pourraient vous convenir comme partenaires d'étude.", "Découvrir de nouvelles Chavrusas",
     `Vous avez déjà trouvé une Chavrusa${NB}?`, "Pensez à tenir à jour les sujets d'étude sélectionnés dans votre profil.",
@@ -91,26 +94,31 @@ const APPROVED = {
   es: ["Nuevas Chavrusas que comparten tus intereses de estudio", "¡Tu próxima Chavrusa podría estar aquí!",
     "Hola, {profileName}:", "Hola:",
     "¡Buenas noticias! Recientemente se han registrado nuevos miembros que comparten tus intereses y temas de estudio.",
+    "¡Buenas noticias! Recientemente se ha registrado un nuevo miembro que comparte tus intereses y temas de estudio.",
     "{count} nueva Chavrusa potencial", "{count} nuevas Chavrusas potenciales", "Temas de estudio en común:",
     "Te invitamos a descubrir a alguien que podría ser un buen compañero de estudio para ti.", "Explorar nuevas Chavrusas",
     "¿Ya encontraste una Chavrusa?", "Recuerda mantener actualizados los temas de estudio seleccionados en tu perfil.",
     "Actualizar tu perfil", "¿Preguntas o sugerencias?", "Contáctanos", "Gestionar preferencias de correo", "Cancelar suscripción"],
 };
-const KEYS = ["subject", "heading", "greetingNamed", "greetingAnonymous", "intro", "summaryOne", "summaryMany",
+const KEYS = ["subject", "heading", "greetingNamed", "greetingAnonymous", "intro", "introOne", "summaryOne", "summaryMany",
   "sharedLabel", "closing", "action", "alreadyHeading", "alreadyBody", "profileLink", "questions", "contact",
   "manage", "unsubscribe"];
 
+// Hebrew alone has a third summary: a count too large to spell out is
+// introduced by "נמצאו", so the line does not open with a numeral.
+const keysFor = (l) => (l === "he" ? KEYS.flatMap((k) => (k === "summaryMany" ? [k, "summaryLarge"] : [k])) : KEYS);
+
 test("every locale carries exactly the approved wording", () => {
   for (const l of LOCALES) {
-    assert.deepEqual(Object.keys(copyOf(l)), KEYS, `${l} keys`);
-    KEYS.forEach((k, i) => assert.equal(copyOf(l)[k], APPROVED[l][i], `${l}.${k}`));
+    assert.deepEqual(Object.keys(copyOf(l)), keysFor(l), `${l} keys`);
+    keysFor(l).forEach((k, i) => assert.equal(copyOf(l)[k], APPROVED[l][i], `${l}.${k}`));
   }
 });
 
 test("French punctuation always has a non-breaking space before it", () => {
   for (const [k, v] of Object.entries(copyOf("fr"))) assert.ok(!/(?<! ) [!?:;]/.test(v), `fr.${k}`);
   const withMarks = Object.values(copyOf("fr")).filter((v) => / [!?:;]/.test(v));
-  assert.equal(withMarks.length, 5);
+  assert.equal(withMarks.length, 6);
 });
 
 // ─── counts ─────────────────────────────────────────────────────────────
@@ -133,7 +141,9 @@ test("the summary line agrees in number in every language, in the HTML and the t
   const expected = {
     en: { 1: "1 new potential Chavrusa", 2: "2 new potential Chavrusas", 4: "4 new potential Chavrusas", 12: "12 new potential Chavrusas" },
     he: { 1: "לומד חדש שעשוי להתאים לכם", 2: "שני לומדים חדשים שעשויים להתאים לכם",
-      4: "ארבעה לומדים חדשים שעשויים להתאים לכם", 12: "12 לומדים חדשים שעשויים להתאים לכם" },
+      4: "ארבעה לומדים חדשים שעשויים להתאים לכם", 10: "עשרה לומדים חדשים שעשויים להתאים לכם",
+      11: "נמצאו 11 לומדים חדשים שעשויים להתאים לכם", 12: "נמצאו 12 לומדים חדשים שעשויים להתאים לכם",
+      1000: "נמצאו 1,000 לומדים חדשים שעשויים להתאים לכם" },
     fr: { 1: "1 nouvelle Chavrusa potentielle", 2: "2 nouvelles Chavrusas potentielles",
       4: "4 nouvelles Chavrusas potentielles", 12: "12 nouvelles Chavrusas potentielles" },
     es: { 1: "1 nueva Chavrusa potencial", 2: "2 nuevas Chavrusas potenciales",
@@ -212,12 +222,46 @@ test("subject chips and the button use the supplied destinations, in the member'
   }
 });
 
-test("chip labels are the existing bilingual names, in the page's direction first", async () => {
+test("chip labels are the existing bilingual names, except Hebrew, which gets Hebrew alone", async () => {
   const en = (await build("en")).html;
   assert.ok(en.includes(">Gemara · גמרא</a>"));
-  const he = (await build("he")).html;
-  assert.ok(he.includes(">גמרא · Gemara</a>"));
+  for (const l of ["fr", "es"]) assert.ok((await build(l)).html.includes(">Gemara · גמרא</a>"), l);
+  const { html: he, text } = await build("he");
+  const chips = [...he.matchAll(/<a href="[^"]*editionTopic=[^"]*"[^>]*>([^<]*)<\/a>/g)].map((m) => m[1]);
+  assert.deepEqual(chips, ["גמרא", "חומש", "רמב&quot;ם"]);
+  // Judged on the visible text: an entity such as &quot; is not a Latin label.
+  assert.ok(chips.every((c) => !/[A-Za-z]/.test(c.replace(/&[a-z]+;/g, ""))), "no Latin letters in a Hebrew chip");
+  assert.ok(text.includes("- גמרא\n") && !text.includes("Gemara"), "plain text is Hebrew-only too");
   assert.equal([...en.matchAll(/editionTopic=/g)].length, 3);
+});
+
+test("the singular introduction is used for one matching member and the plural for several", async () => {
+  for (const l of LOCALES) {
+    const one = (await build(l, { matchingCount: 1 })).html;
+    assert.ok(one.includes(`>${copyOf(l).introOne}</p>`) && !one.includes(copyOf(l).intro), `${l} one`);
+    for (const n of [2, 4, 12]) {
+      const many = (await build(l, { matchingCount: n })).html;
+      assert.ok(many.includes(`>${copyOf(l).intro}</p>`) && !many.includes(copyOf(l).introOne), `${l} ${n}`);
+    }
+  }
+});
+
+test("which summary message applies: singular, plural, or Hebrew's too-large-to-spell frame", () => {
+  const k = template.summaryMessageKey;
+  assert.equal(k("en", 1), "summaryOne");
+  for (const l of LOCALES) assert.equal(k(l, 1), "summaryOne");
+  for (const l of ["en", "fr", "es"]) for (const n of [2, 10, 11, 12, 1000]) assert.equal(k(l, n), "summaryMany", `${l} ${n}`);
+  for (const n of [2, 3, 9, 10]) assert.equal(k("he", n), "summaryMany", `he ${n}`);
+  for (const n of [11, 12, 100, 1000]) assert.equal(k("he", n), "summaryLarge", `he ${n}`);
+  assert.throws(() => k("he", 0), (e) => e.name === "RangeError");
+});
+
+test("a Hebrew summary never opens with a numeral, at any count", async () => {
+  for (let n = 1; n <= 200; n++) {
+    const { text } = await build("he", { matchingCount: n });
+    const line = text.split("\n").find((x) => x.includes("שעשוי") || x.includes("שעשויים"));
+    assert.ok(line && !/^[0-9]/.test(line), `he ${n}: ${line}`);
+  }
 });
 
 test("profile, contact and preferences stay localised, and every link is absolute https on the site", async () => {
@@ -268,7 +312,7 @@ test("the visual identity is the welcome email's, with a pale green panel and a 
     assert.ok(!/<[a-z][^>]*>/i.test(text), `${l} text has markup`);
     for (const k of ["heading", "intro", "sharedLabel", "closing", "action", "alreadyHeading", "alreadyBody", "profileLink", "questions", "contact", "manage", "unsubscribe"])
       assert.ok(text.includes(copyOf(l)[k]), `${l} text ${k}`);
-    assert.ok(text.includes("Gemara · ") || text.includes(" · Gemara"), `${l} text chips`);
+    assert.ok(l === "he" ? text.includes("- גמרא") : text.includes("Gemara · גמרא"), `${l} text chips`);
   }
 });
 

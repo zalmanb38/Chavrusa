@@ -917,6 +917,7 @@
     "greetingNamed": "Hola, {profileName}:",
     "greetingAnonymous": "Hola:",
     "intro": "¡Buenas noticias! Recientemente se han registrado nuevos miembros que comparten tus intereses y temas de estudio.",
+    "introOne": "¡Buenas noticias! Recientemente se ha registrado un nuevo miembro que comparte tus intereses y temas de estudio.",
     "summaryOne": "{count} nueva Chavrusa potencial",
     "summaryMany": "{count} nuevas Chavrusas potenciales",
     "sharedLabel": "Temas de estudio en común:",
