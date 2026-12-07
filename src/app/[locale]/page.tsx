@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ShareButton from "@/components/ShareButton";
+import HomeFaq from "@/components/HomeFaq";
 import LaunchStatsCard from "@/components/LaunchStatsCard";
 import { createClient } from "@/lib/supabase/server";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
@@ -268,6 +269,9 @@ export default async function HomePage({
           ))}
         </div>
       </section>
+
+      {/* ── Frequently asked questions ───────────────────────────────── */}
+      <HomeFaq />
 
       {/* ── Closing CTA: the one full-bleed colour band on the page ──── */}
       <section className="bg-primary text-ivory">
