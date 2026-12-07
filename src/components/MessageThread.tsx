@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import ErrorNote from "@/components/ErrorNote";
 import { MAX_MESSAGE_LENGTH, mergeThreadMessages, type Message } from "@/lib/messages";
 import UserText from "@/components/UserText";
+import SafetyReminder from "@/components/SafetyReminder";
 
 /**
  * The conversation on a match page.
@@ -159,6 +160,10 @@ export default function MessageThread({
           })}
         </ol>
       )}
+
+      {/* Only until the first message: once either person has written, the
+          conversation has begun and the reminder has done its job. */}
+      {messages.length === 0 && <SafetyReminder kind="conversation" />}
 
       <form onSubmit={send} className="flex flex-col gap-2">
         <label htmlFor="message-body" className="sr-only">

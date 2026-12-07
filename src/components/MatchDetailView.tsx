@@ -43,6 +43,8 @@ export interface MatchDetailViewProps {
   hasConfirmedSession: boolean;
   /** The subjects the request named, as sent. Empty for a plain request. */
   requestedTopics: string[];
+  /** Both people's learning preference allows meeting in person. */
+  inPersonPossible: boolean;
 }
 
 /** One line of the contact block: label, then the thing you dial or write to. */
@@ -88,6 +90,7 @@ export default function MatchDetailView({
   contacts,
   hasConfirmedSession,
   requestedTopics,
+  inPersonPossible,
 }: MatchDetailViewProps) {
   const t = useTranslations("Schedule");
   const tRequests = useTranslations("Requests");
@@ -282,6 +285,7 @@ export default function MatchDetailView({
               connectRequestId={requestId}
               currentUserId={viewerId}
               defaultOpen={sessions.length === 0}
+              inPersonPossible={inPersonPossible}
             />
           </section>
 

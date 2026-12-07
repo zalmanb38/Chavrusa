@@ -62,6 +62,18 @@ export default async function MatchDetailPage({
 
   const otherName = otherProfile?.name || "";
 
+  // The first-meeting reminder is for pairs who could meet in person, so
+  // it needs both preferences; a remote-only pair never sees it.
+  const { data: viewerPreferenceRow } = await supabase
+    .from("profiles")
+    .select("preference")
+    .eq("id", userId)
+    .maybeSingle();
+  const allowsInPerson = (value: unknown) => value === "in_person" || value === "both";
+  const inPersonPossible =
+    allowsInPerson(viewerPreferenceRow?.preference) &&
+    allowsInPerson(otherProfile?.preference);
+
   // The match itself is what unlocks the full name — RLS on profile_names
   // enforces that, so an empty result here means "not entitled" or "never
   // filled in", and either way there's nothing to show.
@@ -133,6 +145,7 @@ export default async function MatchDetailPage({
       sessions={sessionRows}
       contacts={contacts}
       hasConfirmedSession={hasConfirmedSession}
+      inPersonPossible={inPersonPossible}
       requestedTopics={match.topics ?? []}
     />
   );

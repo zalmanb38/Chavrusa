@@ -731,6 +731,13 @@
   "Notice": {
     "menOnly": "Chavrusa Link est actuellement réservé aux hommes. Si vous êtes une femme à la recherche d'un chavrusa, <link>écrivez-nous via notre formulaire de contact</link> pour en savoir plus."
   },
+  "SafetyReminder": {
+    "conversationTitle": "Vous entamez une nouvelle conversation ?",
+    "conversationBody": "En apprenant à connaître votre éventuel chavrusa, pensez à protéger votre vie privée et évitez de partager des informations personnelles inutiles.",
+    "meetingTitle": "Vous rencontrez votre chavrusa en personne ?",
+    "meetingBody": "Nous vous recommandons de fixer votre première rencontre dans un lieu public, comme une synagogue ou un beth hamidrach.",
+    "link": "Conseils de sécurité"
+  },
   "Messages": {
     "title": "Messages",
     "hint": "Vous seuls pouvez lire ceci. Les coordonnées restent masquées jusqu'à ce que vous confirmiez une séance ensemble.",
