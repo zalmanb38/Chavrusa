@@ -910,5 +910,24 @@
     "contact": "Contact us",
     "manage": "Manage email preferences",
     "unsubscribe": "Unsubscribe"
+  },
+  "WeeklyDigestEmail": {
+    "subject": "New Chavrusas who share your learning interests",
+    "heading": "Your next Chavrusa might be here!",
+    "greetingNamed": "Dear {profileName},",
+    "greetingAnonymous": "Hello,",
+    "intro": "Good news! New members who share your learning interests and subjects have recently joined.",
+    "summaryOne": "{count} new potential Chavrusa",
+    "summaryMany": "{count} new potential Chavrusas",
+    "sharedLabel": "Sharing your interest in:",
+    "closing": "Please take a look to discover someone who might be a good fit for you.",
+    "action": "Explore new Chavrusas",
+    "alreadyHeading": "Already found a Chavrusa?",
+    "alreadyBody": "Remember to keep your selected learning subjects up to date in your profile.",
+    "profileLink": "Update your profile",
+    "questions": "Questions or suggestions?",
+    "contact": "Contact us",
+    "manage": "Manage email preferences",
+    "unsubscribe": "Unsubscribe"
   }
 }
