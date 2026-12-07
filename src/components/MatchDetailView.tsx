@@ -286,6 +286,7 @@ export default function MatchDetailView({
           </section>
 
           <MessageThread
+            key={`${requestId}:${viewerId}`}
             requestId={requestId}
             initialMessages={messages}
             viewerId={viewerId}

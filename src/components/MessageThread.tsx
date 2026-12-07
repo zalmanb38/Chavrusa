@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import ErrorNote from "@/components/ErrorNote";
-import { MAX_MESSAGE_LENGTH, type Message } from "@/lib/messages";
+import { MAX_MESSAGE_LENGTH, mergeThreadMessages, type Message } from "@/lib/messages";
 import UserText from "@/components/UserText";
 
 /**
@@ -34,38 +34,47 @@ export default function MessageThread({
   const format = useFormatter();
   const router = useRouter();
 
-  const [messages, setMessages] = useState(initialMessages);
+  const [sent, setSent] = useState<Message[]>([]);
+  const messages = useMemo(
+    () => mergeThreadMessages(initialMessages, sent),
+    [initialMessages, sent],
+  );
   const [body, setBody] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const markedRef = useRef(false);
-
-  const hasUnread = initialMessages.some(
-    (m) => m.sender_id !== viewerId && m.read_at === null,
-  );
+  const sendInFlight = useRef(false);
+  const attempted = useRef(new Set<string>());
+  const readWrites = useRef(Promise.resolve());
 
   useEffect(() => {
-    // Once per mount, and only when there is something to mark — a POST on
-    // every visit to a fully-read thread is pure noise.
-    if (markedRef.current || !hasUnread) return;
-    markedRef.current = true;
+    const fresh = initialMessages.filter(
+      (m) => m.connect_request_id === requestId && m.sender_id !== viewerId &&
+        m.read_at === null && !attempted.current.has(m.id),
+    );
+    if (!fresh.length) return;
+    for (const message of fresh) attempted.current.add(message.id);
 
-    fetch("/api/messages/read", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ requestId }),
-    })
-      .then(() => router.refresh())
-      .catch(() => {
-        // A failed read-marker is not worth interrupting anyone over; the
-        // badge simply stays until the next visit.
-      });
-  }, [hasUnread, requestId, router]);
+    // A read already in flight may have updated the database before these
+    // rows arrived. Queue another write for the newly displayed rows.
+    readWrites.current = readWrites.current.then(async () => {
+      try {
+        const response = await fetch("/api/messages/read", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ requestId }),
+        });
+        if (response.ok) router.refresh();
+      } catch {
+        // Leave the badge for the next visit or newly arrived message.
+      }
+    });
+  }, [initialMessages, requestId, viewerId, router]);
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
     const trimmed = body.trim();
-    if (!trimmed) return;
+    if (!trimmed || sendInFlight.current) return;
+    sendInFlight.current = true;
 
     setSending(true);
     setError(null);
@@ -85,24 +94,24 @@ export default function MessageThread({
       }
 
       const json = await response.json().catch(() => ({}));
-      // Shown immediately rather than waiting on a refresh; the server
-      // copy replaces it on the next render.
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: json.id ?? `pending-${Date.now()}`,
+      // A refresh can arrive before the acknowledgement, or omit this
+      // send even after a newer snapshot included it.
+      if (typeof json.id === "string") {
+        setSent((prev) => [...prev, {
+          id: json.id,
           connect_request_id: requestId,
           sender_id: viewerId,
           body: trimmed,
-          created_at: new Date().toISOString(),
+          created_at: json.created_at ?? new Date().toISOString(),
           read_at: null,
-        },
-      ]);
+        }]);
+      }
       setBody("");
       router.refresh();
     } catch {
       setError(t("sendFailed"));
     } finally {
+      sendInFlight.current = false;
       setSending(false);
     }
   }

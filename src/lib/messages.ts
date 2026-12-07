@@ -21,3 +21,21 @@ export function unreadCount(messages: Message[], viewerId: string): number {
   return messages.filter((m) => m.sender_id !== viewerId && m.read_at === null)
     .length;
 }
+
+function fractionalSeconds(timestamp: string): string {
+  return (timestamp.match(/\.(\d+)/)?.[1] ?? "").padEnd(6, "0");
+}
+
+// Server rows win when an acknowledgement and a snapshot overlap. Both
+// timestamps come from the same database and use its UTC representation.
+export function mergeThreadMessages(snapshot: Message[], sent: Message[]): Message[] {
+  const rows = new Map(sent.map((row) => [row.id, row]));
+  for (const row of snapshot) rows.set(row.id, row);
+  return [...rows.values()].sort((a, b) => {
+    const millis = Date.parse(a.created_at) - Date.parse(b.created_at);
+    if (millis) return millis;
+    // Postgres retains fractional seconds beyond JavaScript's milliseconds.
+    return fractionalSeconds(a.created_at).localeCompare(fractionalSeconds(b.created_at))
+      || a.id.localeCompare(b.id);
+  });
+}
