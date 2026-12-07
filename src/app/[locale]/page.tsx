@@ -6,7 +6,8 @@ import ShareButton from "@/components/ShareButton";
 import LaunchStatsCard from "@/components/LaunchStatsCard";
 import { createClient } from "@/lib/supabase/server";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
-import { localeAlternates } from "@/lib/seo";
+import { metaFor } from "@/lib/page-metadata";
+import { homeStructuredData } from "@/lib/seo";
 
 /**
  * The homepage, rebuilt to the Broadsheet handoff.
@@ -33,15 +34,14 @@ const SUBJECTS = [
 
 const STEPS = ["1", "2", "3", "4"] as const;
 
-// The title stays the bare app name, inherited from the layout; this is
-// here only for the canonical and hreflang links.
+// Title, description, canonical, hreflang and share card for the home page.
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return { alternates: localeAlternates(locale, "") };
+  return metaFor(locale, "home", "");
 }
 
 export default async function HomePage({
@@ -53,6 +53,11 @@ export default async function HomePage({
   setRequestLocale(locale);
 
   const t = await getTranslations("Home");
+  const tMeta = await getTranslations("Meta");
+  // "<" is escaped so nothing in the data can close the script element.
+  const structuredData = JSON.stringify(
+    homeStructuredData(locale, tMeta("homeDescription")),
+  ).replace(/</g, "\\u003c");
 
   // Real counts, not the design's sample figures. Comes from a
   // security-definer function because this page is public and profiles
@@ -72,6 +77,10 @@ export default async function HomePage({
 
   return (
     <div className="flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: structuredData }}
+      />
       {/* ── Hero ─────────────────────────────────────────────────────── */}
       {/* Full-bleed masthead: the same single photograph, run to the
           edge of the window and faded into the paper rather than parked

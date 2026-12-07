@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import ProseDocument from "@/components/ProseDocument";
 import { getLegalContent } from "@/content/legal";
-import { localeAlternates } from "@/lib/seo";
+import { metaFor } from "@/lib/page-metadata";
 
 // Public by design: no auth check here, so it renders for signed-out
 // visitors and for crawlers such as Google's OAuth review.
@@ -12,10 +12,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title: `${getLegalContent(locale).privacy.title} · Chavrusa Link`,
-    alternates: localeAlternates(locale, "/privacy"),
-  };
+  return metaFor(locale, "privacy", "/privacy");
 }
 
 export default async function PrivacyPage({

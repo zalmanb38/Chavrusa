@@ -78,6 +78,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/lib/verification": { PHONE_VERIFICATION_REQUIRED: false },
     "@/lib/suggestions": {},
     "@/lib/seo": {},
+    "@/lib/page-metadata": {},
   };
   const page = loadSource("app/[locale]/browse/page.tsx", dependencies).default;
   return { requests, connectRequests, render: (searchParams = { city: "Nowhere" }, locale = "en") => page({ params: { locale }, searchParams }) };

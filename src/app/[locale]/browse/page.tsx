@@ -27,7 +27,7 @@ import {
 } from "@/lib/profile-options";
 import { topicName } from "@/lib/topic-names";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
-import { localeAlternates } from "@/lib/seo";
+import { metaFor } from "@/lib/page-metadata";
 import {
   PROFILE_COLUMNS,
   proximityOptions,
@@ -76,14 +76,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Nav" });
-  return {
-    title: `${t("browse")} · Chavrusa Link`,
-    // The filters live in the query string, so every filtered view points
-    // at the plain /browse address as its canonical one rather than
-    // asking to be indexed as a page of its own.
-    alternates: localeAlternates(locale, "/browse"),
-  };
+  // Out of the index, but still followed and fully open to visitors. The
+  // signed-out preview is a handful of anonymised cards; while the
+  // membership is small, a city, subjects and times could point at one
+  // person, so it is not offered to search engines. The filters live in
+  // the query string and point back at the plain /browse address.
+  return metaFor(locale, "browse", "/browse", { noindex: true });
 }
 
 export default async function BrowsePage({

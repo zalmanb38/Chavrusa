@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { localeAlternates } from "@/lib/seo";
+import { metaFor } from "@/lib/page-metadata";
 import SignupAside from "@/components/SignupAside";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
@@ -18,11 +18,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Nav" });
-  return {
-    title: `${t("signup")} · Chavrusa Link`,
-    alternates: localeAlternates(locale, "/signup"),
-  };
+  return metaFor(locale, "signup", "/signup");
 }
 
 /**

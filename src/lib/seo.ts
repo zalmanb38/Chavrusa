@@ -3,26 +3,31 @@ import { SITE_URL } from "@/lib/site";
 import { locales, defaultLocale, type Locale } from "@/i18n/routing";
 
 /**
- * The pages a signed-out visitor can actually reach, and so the pages
- * worth telling a search engine about. /admin, /profile, /requests and
- * /matches all require a session; /forgot-password and /reset-password
- * carry a token in the URL rather than being pages worth indexing, and
- * robots.ts disallows them.
- *
- * Both the sitemap and each page's own canonical link read this list, so
- * the two cannot drift apart.
+ * The pages worth listing in the sitemap: the public ones a search result
+ * should lead to. Log-in is a form with nothing to find, and Browse is a
+ * signed-in tool whose signed-out preview stays out of the index (it says
+ * `noindex`, see pageMetadata). Both are still public pages with their own
+ * canonical links; they are just not advertised.
  */
-export const PUBLIC_PATHS = [
+export const SITEMAP_PATHS = [
   "",
-  "/browse",
   "/about",
   "/contact",
-  "/login",
   "/signup",
   "/privacy",
   "/terms",
   "/safety",
 ] as const;
+
+/** Open Graph locale codes, which want a region as well as a language. */
+export const OG_LOCALES: Record<Locale, string> = {
+  en: "en_US",
+  he: "he_IL",
+  fr: "fr_FR",
+  es: "es_ES",
+};
+
+export const SITE_NAME = "Chavrusa Link";
 
 /**
  * Every locale carries its prefix, English included: routing.ts sets
@@ -60,5 +65,88 @@ export function localeAlternates(
       ),
       "x-default": localizedUrl(defaultLocale, path),
     },
+  };
+}
+
+/**
+ * Everything one page says about itself to a search engine and to a share
+ * card: title, description, canonical and hreflang, Open Graph and Twitter
+ * in the page's own language, and the indexing directive when there is one.
+ *
+ * Next replaces a layout's `openGraph` and `twitter` wholesale rather than
+ * merging them, so each page has to carry the image itself. The share image
+ * is the one shared card (/og-image.png) for every language.
+ */
+export function pageMetadata({
+  locale,
+  path,
+  title,
+  description,
+  fullTitle = false,
+  noindex = false,
+}: {
+  locale: string;
+  path: string;
+  title: string;
+  description: string;
+  /** The title already carries the brand, as the home page's does. */
+  fullTitle?: boolean;
+  noindex?: boolean;
+}): Metadata {
+  const heading = fullTitle ? title : `${title} | ${SITE_NAME}`;
+  const image = { url: "/og-image.png", width: 1200, height: 630 };
+  return {
+    title: fullTitle ? { absolute: title } : heading,
+    description,
+    alternates: localeAlternates(locale, path),
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      url: localizedUrl(locale as Locale, path),
+      locale: OG_LOCALES[locale as Locale],
+      alternateLocale: locales
+        .filter((other) => other !== locale)
+        .map((other) => OG_LOCALES[other]),
+      title: heading,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: heading,
+      description,
+      images: [image.url],
+    },
+  };
+}
+
+/**
+ * Organization and WebSite for the home page, as one JSON-LD graph. Only
+ * what is true and public: the name, the address, the logo, the page's
+ * language. No social profiles, no search action (there is no site search)
+ * and no invented alternative names.
+ */
+export function homeStructuredData(locale: string, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/icon.png`,
+        description,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        url: `${SITE_URL}/`,
+        inLanguage: locale,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
   };
 }

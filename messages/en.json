@@ -38,7 +38,23 @@
     "suspendedContact": "Contact us"
   },
   "Meta": {
-    "description": "Find the right Chavrusa — in person, by phone, or by video."
+    "description": "Find the right Chavrusa — in person, by phone, or by video.",
+    "homeTitle": "Find a Chavrusa Online or In Person | Chavrusa Link",
+    "homeDescription": "Find the right Chavrusa for Gemara, Chassidus, Tanya, Halacha and more. Connect with others who share your learning interests, in person, by phone or by video.",
+    "aboutTitle": "Our Mission — Finding the Right Chavrusa",
+    "aboutDescription": "Chavrusa Link makes it easier for Jewish learners to find the right Chavrusa (Chavruta) for Torah learning, in person, by phone or by video.",
+    "browseTitle": "Browse Learners Seeking a Chavrusa",
+    "browseDescription": "Browse learners by subject, language, availability and location. Create a free account to see profiles and connect with a potential Chavrusa.",
+    "contactTitle": "Contact Us",
+    "contactDescription": "Have a question or feedback about Chavrusa Link? Send a message to our team.",
+    "signupTitle": "Find a Chavrusa — Free Registration",
+    "signupDescription": "Create a free account, choose what you learn and when you're free, and connect with a Chavruta who fits your schedule.",
+    "privacyTitle": "Privacy Policy",
+    "privacyDescription": "How Chavrusa Link collects, uses and protects your information, and the choices you have over what you share.",
+    "termsTitle": "Terms of Service",
+    "termsDescription": "The terms that apply when you use Chavrusa Link.",
+    "safetyTitle": "Safety Guidelines for Chavrusa Learning",
+    "safetyDescription": "Practical guidance for learning together safely: get acquainted first, protect your privacy and arrange your first meeting in a public place."
   },
   "Nav": {
     "home": "Home",

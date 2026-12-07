@@ -6,7 +6,7 @@ import ImageSlot from "@/components/ImageSlot";
 import MenOnlyNotice from "@/components/MenOnlyNotice";
 import { getAboutContent } from "@/content/about";
 import { splitBold } from "@/lib/prose";
-import { localeAlternates } from "@/lib/seo";
+import { metaFor } from "@/lib/page-metadata";
 
 // Public by design: no auth check, so it renders for signed-out visitors
 // and for crawlers.
@@ -16,10 +16,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return {
-    title: `${getAboutContent(locale).title} · Chavrusa Link`,
-    alternates: localeAlternates(locale, "/about"),
-  };
+  return metaFor(locale, "about", "/about");
 }
 
 /** Renders `**bold**` runs as <strong> without dangerouslySetInnerHTML. */
