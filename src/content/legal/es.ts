@@ -6,7 +6,7 @@ export const es: LegalContent = {
 
   privacy: {
     title: "Política de privacidad",
-    lastUpdated: "Última actualización: 22 de agosto de 2026",
+    lastUpdated: "Última actualización: 4 de diciembre de 2026",
     blocks: [
       {
         type: "p",
@@ -21,6 +21,10 @@ export const es: LegalContent = {
       {
         type: "p",
         text: '**Información de la cuenta.** Al registrarte recopilamos tu dirección de correo electrónico y, si usas «Continuar con Google», información básica de tu cuenta de Google (nombre, correo, foto de perfil).',
+      },
+      {
+        type: "p",
+        text: "**Confirmación de edad.** Que confirmaste tener al menos 18 años, y la fecha y hora en que lo hiciste. No pedimos tu fecha de nacimiento ni documentos de identidad.",
       },
       {
         type: "p",
@@ -143,7 +147,7 @@ export const es: LegalContent = {
 
   terms: {
     title: "Términos del servicio",
-    lastUpdated: "Última actualización: 22 de agosto de 2026",
+    lastUpdated: "Última actualización: 4 de diciembre de 2026",
     blocks: [
       {
         type: "p",
@@ -159,7 +163,7 @@ export const es: LegalContent = {
       { type: "h2", text: "2. Requisitos" },
       {
         type: "p",
-        text: "Debes tener al menos 18 años para usar el Servicio. Al crear una cuenta, confirmas que cumples este requisito.",
+        text: "Debes tener al menos 18 años para usar el Servicio. Lo confirmas al crear tu cuenta. Si tu cuenta se creó antes, lo confirmas una sola vez la próxima vez que uses el Servicio, aunque ya hayas iniciado sesión. Guardamos un registro de esa confirmación y de su fecha.",
       },
 
       { type: "h2", text: "3. Tu cuenta" },

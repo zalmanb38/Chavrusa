@@ -23,11 +23,13 @@ const BrowseMap = dynamic(() => import("@/components/BrowseMap"), {
 export default function BrowseMapView({
   profiles,
   currentUserId,
+  viewerTopics,
   connectStatuses,
   photoUrls,
 }: {
   profiles: Profile[];
   currentUserId: string;
+  viewerTopics: readonly string[];
   connectStatuses: Record<string, ConnectInfo>;
   /** Signed photo URLs by owner id, for the people who made theirs public. */
   photoUrls: Record<string, string>;
@@ -121,6 +123,7 @@ export default function BrowseMapView({
                 key={profile.id}
                 profile={profile}
                 currentUserId={currentUserId}
+                viewerTopics={viewerTopics}
                 connectStatus={connectStatuses[profile.id]?.status ?? "none"}
                 requestId={connectStatuses[profile.id]?.requestId ?? null}
                 retryAfter={connectStatuses[profile.id]?.retryAfter ?? null}

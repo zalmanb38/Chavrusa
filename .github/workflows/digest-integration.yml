@@ -1,0 +1,126 @@
+name: Digest integration
+
+# The weekly digest's signed-in checks, run against the standard local Supabase
+# stack (Postgres, Auth and the REST API in Docker, built from this
+# repository's committed migrations) and a production build of the app.
+#
+# Everything stays on the runner: synthetic accounts, no repository secrets,
+# no mail provider, no SMS, and the digest itself stays off. It runs only when
+# something the digest depends on changes, and can be started by hand.
+
+on:
+  pull_request:
+    paths:
+      - 'supabase/migrations/**'
+      - 'src/app/**/browse/**'
+      - 'src/app/api/cron/new-member-digest/**'
+      - 'src/lib/weekly-digest*'
+      - 'src/lib/browse-*'
+      - 'src/lib/age-gate.ts'
+      - 'src/proxy.ts'
+      - 'scripts/check-digest-local-stack.mjs'
+      - 'scripts/digest-check-support.mjs'
+      - '.github/workflows/digest-integration.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: digest-integration-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      # Every outbound sender stays off, and so does the digest.
+      NEW_MEMBER_DIGEST_ENABLED: 'false'
+      WELCOME_EMAIL_ENABLED: 'false'
+      NEXT_PUBLIC_REQUIRE_PHONE_VERIFICATION: 'false'
+      # What the check script expects: the standard local stack's API port,
+      # and the port this job starts the app on. Both are loopback.
+      DIGEST_API_URL: 'http://127.0.0.1:54321'
+      DIGEST_APP_URL: 'http://127.0.0.1:35419'
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      # The CLI version the Windows fixture already uses, from npm, so there is
+      # no extra action to trust or pin.
+      - name: Install the Supabase CLI
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/supabase-cli" supabase@3.5.0
+          echo "$RUNNER_TEMP/supabase-cli/node_modules/.bin" >> "$GITHUB_PATH"
+
+      # Database, Auth, the REST API and the gateway; the committed migrations
+      # are applied as it starts. Studio, edge functions, mail capture, realtime
+      # and the rest are not needed.
+      - name: Start the local Supabase stack
+        run: |
+          supabase init
+          supabase start -x studio,edge-runtime,mailpit,postgres-meta,realtime,supavisor,logflare,vector
+
+      # The stack's own keys go to the app through the job environment. They are
+      # masked first, so they cannot appear in a log even by accident.
+      - name: Give the app the local stack's address and keys
+        run: |
+          supabase status -o json > "$RUNNER_TEMP/status.json"
+          jq -e '.API_URL and .ANON_KEY and .SERVICE_ROLE_KEY' "$RUNNER_TEMP/status.json" > /dev/null \
+            || { echo "supabase status did not report API_URL, ANON_KEY and SERVICE_ROLE_KEY"; exit 1; }
+          for key in ANON_KEY SERVICE_ROLE_KEY; do
+            echo "::add-mask::$(jq -r ".$key" "$RUNNER_TEMP/status.json")"
+          done
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$(jq -r .API_URL "$RUNNER_TEMP/status.json")"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$(jq -r .ANON_KEY "$RUNNER_TEMP/status.json")"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$(jq -r .SERVICE_ROLE_KEY "$RUNNER_TEMP/status.json")"
+          } >> "$GITHUB_ENV"
+
+      # NEXT_PUBLIC_* values are fixed at build time, so the build comes after
+      # the stack is up and the environment above is set.
+      - name: Build the app
+        run: npm run build
+
+      - name: Start the app
+        run: |
+          nohup npx next start -H 127.0.0.1 -p 35419 > "$RUNNER_TEMP/app.log" 2>&1 &
+          for _ in $(seq 1 60); do
+            curl -fsS -o /dev/null "$DIGEST_APP_URL/en/login" && exit 0
+            sleep 2
+          done
+          echo "The app did not answer at $DIGEST_APP_URL within two minutes. Its log:"
+          tail -n 40 "$RUNNER_TEMP/app.log" | sed -E 's/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/[jwt]/g'
+          exit 1
+
+      # Edition ordering, ordinary Browse, Suggested, blocking both ways and the
+      # community opt-out. Each reports its own result.
+      - name: Run the signed-in checks
+        run: node scripts/check-digest-local-stack.mjs < "$RUNNER_TEMP/status.json"
+
+      # Only on failure: the tail of what the app and the stack logged, with
+      # anything token-shaped removed.
+      - name: What the app and the stack logged
+        if: failure()
+        run: |
+          redact() { sed -E 's/eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/[jwt]/g'; }
+          echo "::group::app (last 60 lines)"
+          tail -n 60 "$RUNNER_TEMP/app.log" 2>/dev/null | redact || true
+          echo "::endgroup::"
+          for service in auth rest; do
+            echo "::group::supabase $service (last 40 lines)"
+            container="$(docker ps -a --format '{{.Names}}' | grep "^supabase_${service}_" | head -n 1)"
+            if [ -n "$container" ]; then docker logs --tail 40 "$container" 2>&1 | redact; else echo "no such container"; fi
+            echo "::endgroup::"
+          done

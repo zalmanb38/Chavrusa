@@ -72,6 +72,10 @@
     "loginLink": "Inicia sesión",
     "checkEmail": "Revisa tu correo para confirmar tu cuenta antes de iniciar sesión.",
     "signupEmailAlreadySent": "Ya hay un correo de confirmación en camino. Revisa tu bandeja de entrada y, si no llega, inténtalo de nuevo en un minuto.",
+    "googleRecoveryError": "No pudimos iniciar sesión con Google. Inténtalo de nuevo.",
+    "confirmationRecoveryError": "Es posible que este enlace de confirmación haya caducado, ya se haya usado o no sea válido. Puedes solicitar un nuevo correo de confirmación.",
+    "resendConfirmationButton": "Solicitar un nuevo correo de confirmación",
+    "resendConfirmationAcknowledgment": "Si hay una cuenta pendiente de confirmación con esa dirección, recibirás un nuevo correo. Revisa tu bandeja de entrada y la carpeta de correo no deseado.",
     "genericError": "Algo salió mal. Inténtalo de nuevo.",
     "passwordMismatch": "Las contraseñas no coinciden.",
     "passwordNeedsLetterAndDigit": "La contraseña debe contener al menos una letra y un número.",
@@ -92,7 +96,6 @@
     "resetLinkInvalid": "Este enlace para restablecer la contraseña no es válido o ha expirado.",
     "googleDataNote": "Al iniciar sesión con Google, solo se comparten con Chavrusa Link tu nombre, tu correo electrónico y tu foto de perfil.",
     "orUseEmail": "o usa un correo",
-    "contactPrivacyNote": "Tu número de teléfono y tu correo electrónico nunca aparecen en tu perfil. Un chavrusa los ve solo cuando ambos han confirmado un momento para estudiar.",
     "accountLinked": "Ya puedes entrar con Google o con tu contraseña: ambos llegan a esta cuenta."
   },
   "Profile": {
@@ -193,7 +196,8 @@
     "lookingToggle": "Estoy buscando un chavrusa",
     "lookingHint": "Deja esta casilla marcada mientras estés abierto a estudiar con alguien nuevo: es lo que te hace aparecer al explorar y en el mapa. Si lo desactivas, tu perfil deja de verse.",
     "lookingMatchedNote": "Si ya estás estudiando con alguien, puedes dejar esto activado para encontrar un chavrusa para otro tema.",
-    "topicsMatchedHint": "Marca solo los temas para los que todavía buscas un chavrusa. Si ya tienes uno para un tema, déjalo sin marcar."
+    "topicsMatchedHint": "Marca los temas para los que buscas un chavrusa en este momento.",
+    "topicsUncheckHint": "¿Ya encontraste un chavrusa para un tema? Desmarca ese tema, a menos que busques otro chavrusa para el mismo tema."
   },
   "ProfileSections": {
     "label": "Secciones del perfil",
@@ -347,6 +351,18 @@
     "moreInfo": "Más información",
     "closeDetails": "Cerrar"
   },
+  "ConnectDialog": {
+    "title": "Enviar una solicitud de conexión",
+    "question": "¿Qué te gustaría estudiar con {name}?",
+    "sharedHeading": "Los dos quieren estudiar",
+    "othersHeading": "{name} también quiere estudiar",
+    "onlyHeading": "{name} quiere estudiar",
+    "noSubject": "Sin un tema concreto",
+    "hint": "Elige uno o más temas, o «Sin un tema concreto». Tu perfil no cambiará.",
+    "limit": "Puedes elegir hasta 8 temas.",
+    "stale": "Los temas de {name} cambiaron. Elige de nuevo.",
+    "send": "Enviar solicitud"
+  },
   "Requests": {
     "title": "Tus chavrusas",
     "incomingTitle": "Esperando tu respuesta",
@@ -364,6 +380,11 @@
     "viewProfile": "Ver perfil",
     "unreadCount": "{count, plural, one {# mensaje nuevo} other {# mensajes nuevos}}",
     "waitingLede": "{count, plural, =1 {1 persona espera tu respuesta.} other {# personas esperan tu respuesta.}}",
+    "wouldLikeToLearn": "Quiere estudiar contigo",
+    "alsoInterestedIn": "También le interesa: {list}",
+    "noSpecificSubject": "Sin un tema concreto",
+    "youAskedToLearn": "Propusiste:",
+    "requestedSubjects": "Temas solicitados:",
     "askedToday": "enviada hoy",
     "askedDays": "{count, plural, =1 {enviada ayer} other {enviada hace # días}}",
     "askedWeeks": "{count, plural, =1 {enviada la semana pasada} other {enviada hace # semanas}}",
@@ -644,6 +665,7 @@
     "someone": "Alguien",
     "connect_requestSubject": "{name} quiere estudiar contigo",
     "connect_requestBody": "{name} te envió una solicitud de conexión en Chavrusa Link. Puedes aceptarla o rechazarla desde tu página de solicitudes.",
+    "connect_requestBodySubjects": "{name} te envió una solicitud de conexión en Chavrusa Link y quiere estudiar contigo: {subjects}. Puedes aceptarla o rechazarla desde tu página de solicitudes.",
     "request_acceptedSubject": "{name} aceptó tu solicitud",
     "request_acceptedBody": "{name} aceptó tu solicitud en Chavrusa Link. Ahora pueden acordar un horario para estudiar juntos.",
     "session_confirmedSubject": "Tu sesión con {name} está confirmada",
@@ -699,7 +721,6 @@
     "changeEmailButton": "Actualizar correo",
     "changeEmailCancel": "Cancelar",
     "changeEmailSent": "Revisa tanto {email} como tu dirección actual para confirmar el cambio.",
-    "emailUpdated": "El correo de tu cuenta se ha actualizado.",
     "activityEmailsLabel": "Enviarme correos sobre mis solicitudes y mensajes",
     "activityEmailsHint": "Cuando está desactivado, las novedades solo se ven en el sitio. Los SMS no se ven afectados.",
     "newMemberEmailsLabel": "Avísame por correo cuando nuevos miembros compartan mis temas de estudio",
@@ -846,6 +867,12 @@
     "emptyCta": "Explorar a todos",
     "heldBack": "{count, plural, =1 {# persona más comparte tus temas} other {# personas más comparten tus temas}}: los títulos de arriba llevan a todas."
   },
+  "EmailChange": {
+    "pendingTitle": "Confirmación de correo recibida",
+    "pendingBody": "Revisa tu otro correo electrónico y confirma allí el cambio también. Tu correo se actualizará cuando se completen ambas confirmaciones.",
+    "doneTitle": "Correo electrónico actualizado",
+    "doneBody": "Tu correo electrónico se ha actualizado correctamente."
+  },
   "Unsubscribe": {
     "title": "Estos correos están desactivados",
     "activityBody": "Ya no te escribiremos sobre tus solicitudes, tus chavrusas ni tus mensajes. Seguirás viéndolos en el sitio al iniciar sesión.",
@@ -857,5 +884,51 @@
     "invalidBody": "Puedes cambiar tus preferencias de correo en tu página de perfil.",
     "profileLink": "Ir a tu perfil",
     "homeLink": "Ir a Chavrusa Link"
+  },
+  "AgeGate": {
+    "title": "Antes de continuar",
+    "intro": "Chavrusa Link es para personas de 18 años o más. Confírmalo una sola vez para continuar.",
+    "checkbox": "Confirmo que tengo al menos 18 años y acepto los <terms>Términos del servicio</terms> y la <privacy>Política de privacidad</privacy>.",
+    "required": "Confirma que tienes al menos 18 años.",
+    "continue": "Continuar",
+    "help": "¿Necesitas ayuda o quieres reportar algo?",
+    "under18": "¿Tienes menos de 18 años? Cierra sesión y contáctanos si quieres que eliminemos tu cuenta."
+  },
+  "WelcomeEmail": {
+    "subject": "¡Bienvenido a Chavrusa Link!",
+    "heading": "¡Bienvenido a Chavrusa Link!",
+    "p1": "¡Felicitaciones por dar este importante paso para encontrar una Chavrusa!",
+    "p2": "Ya sea que quieras estudiar Guemará, Jasidut, Halajá u otro tema, Chavrusa Link está aquí para ayudarte a encontrar a las personas adecuadas con quienes estudiar.",
+    "p3": "Por favor, completa tu perfil, si aún no lo has hecho, para que otras personas puedan encontrarte y ponerse en contacto contigo.",
+    "action": "Completar tu perfil",
+    "safetyHeading": "Antes de reunirte con tu Chavrusa",
+    "safetyBody": "Te recomendamos conocer a tu nueva Chavrusa antes de reunirte en persona y elegir un lugar público donde ambos se sientan cómodos.",
+    "safetyLink": "Consulta nuestras recomendaciones de seguridad",
+    "wish": "¡Te deseamos mucha Hatzlajá en tu estudio!",
+    "team": "El equipo de Chavrusa Link",
+    "questions": "¿Preguntas o sugerencias?",
+    "contact": "Contáctanos",
+    "manage": "Gestionar preferencias de correo",
+    "unsubscribe": "Cancelar suscripción"
+  },
+  "WeeklyDigestEmail": {
+    "subject": "Nuevas Chavrusas que comparten tus intereses de estudio",
+    "heading": "¡Tu próxima Chavrusa podría estar aquí!",
+    "greetingNamed": "Hola, {profileName}:",
+    "greetingAnonymous": "Hola:",
+    "intro": "¡Buenas noticias! Recientemente se han registrado nuevos miembros que comparten tus intereses y temas de estudio.",
+    "introOne": "¡Buenas noticias! Recientemente se ha registrado un nuevo miembro que comparte tus intereses y temas de estudio.",
+    "summaryOne": "{count} nueva Chavrusa potencial",
+    "summaryMany": "{count} nuevas Chavrusas potenciales",
+    "sharedLabel": "Temas de estudio en común:",
+    "closing": "Te invitamos a descubrir a alguien que podría ser un buen compañero de estudio para ti.",
+    "action": "Explorar nuevas Chavrusas",
+    "alreadyHeading": "¿Ya encontraste una Chavrusa?",
+    "alreadyBody": "Recuerda mantener actualizados los temas de estudio seleccionados en tu perfil.",
+    "profileLink": "Actualizar tu perfil",
+    "questions": "¿Preguntas o sugerencias?",
+    "contact": "Contáctanos",
+    "manage": "Gestionar preferencias de correo",
+    "unsubscribe": "Cancelar suscripción"
   }
 }

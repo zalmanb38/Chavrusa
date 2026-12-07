@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { requireMayInteract } from "@/lib/age-confirmation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { deliver, type NotificationKind } from "@/lib/notifications";
+import { OTHER_TOPIC, isTopicKey, type TopicKey } from "@/lib/profile-options";
 
 const TYPES = [
   "connect_request",
@@ -22,6 +24,15 @@ interface Target {
    * are the same row in two states.
    */
   messageType?: NotificationKind;
+  /** What the request named; read from the row, never from the caller. */
+  subjects?: TopicKey[];
+}
+
+/** A stored subject list, reduced to keys the site still offers. */
+function subjectKeys(topics: string[] | null): TopicKey[] {
+  return [...new Set(topics ?? [])]
+    .filter((t): t is TopicKey => isTopicKey(t) && t !== OTHER_TOPIC)
+    .slice(0, 8);
 }
 
 export async function POST(request: Request) {
@@ -33,6 +44,11 @@ export async function POST(request: Request) {
   if (!user) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
+
+  // 18+ confirmation and suspension, held here because this route writes
+  // with the service role, which skips the database's own rules (0050).
+  const notPermitted = await requireMayInteract(supabase, user.id);
+  if (notPermitted) return notPermitted;
 
   const body = await request.json().catch(() => null);
   const type = body?.type as NotifyType;
@@ -52,13 +68,14 @@ export async function POST(request: Request) {
     const { data: row } = await supabase
       .from("connect_requests")
       .select(
-        "id, status, requester_id, recipient_id, requester:requester_id(name), recipient:recipient_id(name)",
+        "id, status, topics, requester_id, recipient_id, requester:requester_id(name), recipient:recipient_id(name)",
       )
       .eq("id", id)
       .maybeSingle();
 
     const req = row as unknown as {
       status: string;
+      topics: string[] | null;
       requester_id: string;
       recipient_id: string;
       requester: { name: string } | null;
@@ -78,6 +95,7 @@ export async function POST(request: Request) {
         userId: req.recipient_id,
         senderName: req.requester?.name ?? "",
         path: "/requests",
+        subjects: subjectKeys(req.topics),
       };
     } else {
       // Only the recipient, and only once they've actually accepted.
@@ -174,6 +192,7 @@ export async function POST(request: Request) {
     kind: target.messageType ?? type,
     senderName: target.senderName,
     path: target.path,
+    subjects: target.subjects,
   });
 
   if (result.skipped === "recipient_suspended") {

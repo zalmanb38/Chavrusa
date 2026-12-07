@@ -1,24 +1,47 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { authCallbackUrl } from "@/lib/auth-return";
 import { createClient } from "@/lib/supabase/client";
 
 export default function GoogleSignInButton({
   next = "/profile",
+  onError,
 }: {
   /** Where to land after the round-trip; the browse wall sends /browse. */
   next?: string;
+  onError: () => void;
 }) {
   const t = useTranslations("Auth");
 
+  const locale = useLocale();
+  const pending = useRef(false);
+  const [loading, setLoading] = useState(false);
+
   async function handleClick() {
-    const supabase = createClient();
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
-      },
-    });
+    if (pending.current) return;
+    pending.current = true;
+    setLoading(true);
+    try {
+      const supabase = createClient();
+      const { data, error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: authCallbackUrl(window.location.origin, next, locale, "google"),
+          skipBrowserRedirect: true,
+        },
+      });
+      if (!error && data.url) {
+        window.location.assign(data.url);
+        return;
+      }
+    } catch {
+      // A failed initiation uses the same recovery message as the callback.
+    }
+    pending.current = false;
+    setLoading(false);
+    onError();
   }
 
   return (
@@ -26,7 +49,8 @@ export default function GoogleSignInButton({
       <button
         type="button"
         onClick={handleClick}
-        className="flex w-full items-center justify-center gap-2 rounded-sm border border-border px-4 py-2.5 text-sm font-medium hover:bg-foreground/5"
+        disabled={loading}
+        className="flex w-full items-center justify-center gap-2 rounded-sm border border-border px-4 py-2.5 text-sm font-medium hover:bg-foreground/5 disabled:opacity-50"
       >
         <svg viewBox="0 0 18 18" className="h-4 w-4" aria-hidden="true">
           <path

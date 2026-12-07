@@ -1,23 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { authCallbackUrl, authLocale, authReturnPath, localizedAuthPath } from "@/lib/auth-return";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
 import ErrorNote from "@/components/ErrorNote";
 import MenOnlyNotice from "@/components/MenOnlyNotice";
 import PasswordField from "@/components/PasswordField";
+import AgeConsentCheckbox from "@/components/AgeConsentCheckbox";
 
 export default function SignupPage() {
   const t = useTranslations("Auth");
+  const ageGate = useTranslations("AgeGate");
   const locale = useLocale();
   const router = useRouter();
   // The browse wall sends people here with where they were going; without
   // this they'd sign in and land somewhere they never asked for.
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") ?? "/profile";
+  const next = authReturnPath(searchParams.get("next"));
   // The home page's closing band is a plain GET form that hands the
   // address it collected to this page. Without reading it back the
   // visitor types the same address twice and the box they filled in
@@ -25,16 +28,20 @@ export default function SignupPage() {
   const prefilledEmail = searchParams.get("email") ?? "";
 
   const [error, setError] = useState<string | null>(null);
+  const [googleFailed, setGoogleFailed] = useState(false);
   const [info, setInfo] = useState<string | null>(null);
   // Kept so the confirmation screen can name the address the mail went to.
   // "Check your email" is only actionable if you know which inbox, and a
   // typo in the address is the commonest reason the mail never lands.
   const [sentTo, setSentTo] = useState("");
   const [loading, setLoading] = useState(false);
+  const submitting = useRef(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting.current) return;
     setError(null);
+    setGoogleFailed(false);
     setInfo(null);
 
     // Read the fields from the form itself, never from React state. On
@@ -46,6 +53,7 @@ export default function SignupPage() {
     const email = String(fields.get("email") ?? "");
     const password = String(fields.get("password") ?? "");
     const confirmPassword = String(fields.get("confirmPassword") ?? "");
+    const ageConfirmed = fields.get("ageConfirmed") === "on";
 
     if (password !== confirmPassword) {
       setError(t("passwordMismatch"));
@@ -61,48 +69,64 @@ export default function SignupPage() {
       return;
     }
 
-    setLoading(true);
-    const supabase = createClient();
-    const { data, error: signUpError } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
-        // The only place a language preference gets recorded. It rides
-        // along on the user from here on, which is what lets the send-email
-        // hook write a password reset or an email change in the language
-        // someone signed up in — neither of those flows has a locale of
-        // its own to read.
-        data: { locale },
-      },
-    });
-    setLoading(false);
-
-    if (signUpError) {
-      // A sign-up that went through leaves Supabase refusing a second
-      // confirmation mail to the same address for a minute, and it says so
-      // in raw English ("you can only request this after 57 seconds") on
-      // every locale. Pressing the button again is the natural thing to do
-      // when the mail hasn't landed yet, so answer it in the reader's own
-      // language, and say what actually happened: the mail is on its way.
-      const rateLimited =
-        signUpError.code === "over_email_send_rate_limit" ||
-        signUpError.status === 429;
-
-      setError(
-        rateLimited
-          ? t("signupEmailAlreadySent")
-          : signUpError.message || t("genericError"),
-      );
+    // The 18+ confirmation (approved 4 Dec 2026). Ticking the box here is
+    // what records it: the flag rides on the sign-up metadata, and a
+    // database trigger (migration 0049) writes the dated record as the
+    // account is created, so an email sign-up never sees the one-time screen.
+    if (!ageConfirmed) {
+      setError(ageGate("required"));
       return;
     }
 
-    if (data.session) {
-      router.push(next);
-      router.refresh();
-    } else {
-      setSentTo(email);
-      setInfo(t("checkEmail"));
+    submitting.current = true;
+    setLoading(true);
+    try {
+      const supabase = createClient();
+      const { data, error: signUpError } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: authCallbackUrl(window.location.origin, next, locale, "confirmation"),
+          // The only place a language preference gets recorded. It rides
+          // along on the user from here on, which is what lets the send-email
+          // hook write a password reset or an email change in the language
+          // someone signed up in — neither of those flows has a locale of
+          // its own to read.
+          data: { locale, age_confirmed: true },
+        },
+      });
+
+      if (signUpError) {
+        // A sign-up that went through leaves Supabase refusing a second
+        // confirmation mail to the same address for a minute, and it says so
+        // in raw English ("you can only request this after 57 seconds") on
+        // every locale. Pressing the button again is the natural thing to do
+        // when the mail hasn't landed yet, so answer it in the reader's own
+        // language, and say what actually happened: the mail is on its way.
+        const rateLimited =
+          signUpError.code === "over_email_send_rate_limit" ||
+          signUpError.status === 429;
+
+        setError(
+          rateLimited
+            ? t("signupEmailAlreadySent")
+            : signUpError.message || t("genericError"),
+        );
+        return;
+      }
+
+      if (data.session) {
+        router.push(localizedAuthPath(next, authLocale(locale)));
+        router.refresh();
+      } else {
+        setSentTo(email);
+        setInfo(t("checkEmail"));
+      }
+    } catch {
+      setError(t("genericError"));
+    } finally {
+      setLoading(false);
+      submitting.current = false;
     }
   }
 
@@ -132,7 +156,7 @@ export default function SignupPage() {
         )}
 
         <Link
-          href="/login"
+          href={`/login?next=${encodeURIComponent(next)}`}
           className="mt-1 text-sm font-medium text-primary underline"
         >
           {t("backToLogin")}
@@ -151,7 +175,14 @@ export default function SignupPage() {
       <MenOnlyNotice className="text-[13px] leading-snug text-muted lg:hidden" />
 
       <div className="flex flex-col gap-5">
-        <GoogleSignInButton next={next} />
+        <GoogleSignInButton
+          next={next}
+          onError={() => {
+            setError(null);
+            setGoogleFailed(true);
+          }}
+        />
+        {googleFailed && <ErrorNote>{t("googleRecoveryError")}</ErrorNote>}
 
         <div className="flex items-center gap-3 text-xs text-muted">
           <span className="h-px flex-1 bg-border" />
@@ -187,6 +218,8 @@ export default function SignupPage() {
             minLength={8}
           />
 
+          <AgeConsentCheckbox />
+
           {error && <ErrorNote>{error}</ErrorNote>}
 
           <button
@@ -196,21 +229,12 @@ export default function SignupPage() {
           >
             {t("signupButton")}
           </button>
-
-          {/* The question a cautious visitor is actually asking at this
-              point, answered where they are asking it. It is also the
-              strongest thing the site can say for itself: contact
-              details are gated on a confirmed session in the database,
-              and a profile never carries them at all. */}
-          <p className="text-[13px] leading-snug text-muted">
-            {t("contactPrivacyNote")}
-          </p>
         </form>
       </div>
 
       <p className="text-center text-sm text-muted">
         {t("haveAccount")}{" "}
-        <Link href="/login" className="font-medium text-primary underline">
+        <Link href={`/login?next=${encodeURIComponent(next)}`} className="font-medium text-primary underline">
           {t("loginLink")}
         </Link>
       </p>

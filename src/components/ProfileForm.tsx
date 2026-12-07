@@ -466,7 +466,7 @@ export default function ProfileForm({
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("subjects")}</h2>
       <fieldset
         id={ANCHORS.subjects}
-        className="flex scroll-mt-20 flex-col gap-2.5 border-t border-border pt-4"
+        className="flex scroll-mt-20 flex-col gap-4 border-t border-border pt-4"
       >
         <legend className="px-1 text-sm font-medium">
           {t("topicsOfInterest")} <RequiredMark />
@@ -477,8 +477,9 @@ export default function ProfileForm({
             person wants a chavrusa for", so the instruction has to be
             read before the boxes, not after a match. (Zalman,
             2 Dec 2026.) */}
-        <p className="-mt-1 text-[13.5px] text-muted">
+        <p className="rounded-[3px] border border-border border-s-4 border-s-primary bg-ivory px-[1.35rem] py-[1.15rem] text-[15px] leading-[1.55] text-foreground">
           {t("topicsMatchedHint")}
+          <strong className="mt-2 block font-semibold">{t("topicsUncheckHint")}</strong>
         </p>
         {/* Columns sized to the longest pair of names rather than to a
             share of the row: an even split left the two columns far
@@ -486,14 +487,14 @@ export default function ProfileForm({
             phone, where the pair needs the full width; three where there
             is room, which takes seventeen subjects from nine rows to
             six. */}
-        <div className="grid grid-cols-1 gap-x-10 gap-y-2 sm:grid-cols-[repeat(2,max-content)] lg:grid-cols-[repeat(3,max-content)]">
+        <div className="grid grid-cols-1 gap-x-11 gap-y-3.5 px-1 sm:grid-cols-[repeat(2,max-content)]">
           {TOPIC_KEYS.map((key) => (
-            <label key={key} className="flex items-center gap-2 text-sm">
+            <label key={key} className="flex items-center gap-2.5 text-[0.97rem]">
               <input
                 type="checkbox"
                 checked={topics.includes(key)}
                 onChange={() => setTopics((prev) => toggle(prev, key))}
-                className="shrink-0 accent-primary"
+                className="size-[1.1rem] shrink-0 accent-primary"
               />
               {topicName(key, locale)}
             </label>

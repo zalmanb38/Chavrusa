@@ -18,6 +18,7 @@ import ProfileHandle from "@/components/ProfileHandle";
 import ProfileNameButton from "@/components/ProfileNameButton";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
+import RequestedSubjects from "@/components/RequestedSubjects";
 import UserText from "@/components/UserText";
 import { askedAgo } from "@/lib/asked-ago";
 
@@ -43,6 +44,7 @@ interface IncomingRow {
   id: string;
   created_at: string;
   status: string;
+  topics: string[] | null;
   requester: FullProfile;
 }
 
@@ -50,12 +52,14 @@ interface OutgoingRow {
   id: string;
   created_at: string;
   status: string;
+  topics: string[] | null;
   recipient: FullProfile;
 }
 
 interface MatchedRow {
   id: string;
   created_at: string;
+  topics: string[] | null;
   requester: ProfileSummary;
   recipient: ProfileSummary;
 }
@@ -170,9 +174,12 @@ function QuietHead({ title, count }: { title: string; count: number }) {
 function QuietRow({
   children,
   trailing,
+  below,
 }: {
   children: React.ReactNode;
   trailing?: React.ReactNode;
+  /** A full-width line under the row, for a second fact about it. */
+  below?: React.ReactNode;
 }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border py-2.5 text-[14.5px]">
@@ -184,6 +191,7 @@ function QuietRow({
           {trailing}
         </span>
       )}
+      {below && <div className="w-full">{below}</div>}
     </li>
   );
 }
@@ -218,7 +226,7 @@ export default async function RequestsPage({
       supabase
         .from("connect_requests")
         .select(
-          `id, created_at, status, requester:requester_id(${PROFILE_DETAIL_FIELDS})`,
+          `id, created_at, status, topics, requester:requester_id(${PROFILE_DETAIL_FIELDS})`,
         )
         .eq("recipient_id", userId)
         .in("status", ["pending", "admin_resolved"])
@@ -226,7 +234,7 @@ export default async function RequestsPage({
       supabase
         .from("connect_requests")
         .select(
-          `id, created_at, status, recipient:recipient_id(${PROFILE_DETAIL_FIELDS})`,
+          `id, created_at, status, topics, recipient:recipient_id(${PROFILE_DETAIL_FIELDS})`,
         )
         .eq("requester_id", userId)
         .in("status", ["pending", "admin_resolved"])
@@ -234,7 +242,7 @@ export default async function RequestsPage({
       supabase
         .from("connect_requests")
         .select(
-          `id, created_at, requester:requester_id(id, name, city), recipient:recipient_id(id, name, city)`,
+          `id, created_at, topics, requester:requester_id(id, name, city), recipient:recipient_id(id, name, city)`,
         )
         .or(`requester_id.eq.${userId},recipient_id.eq.${userId}`)
         .eq("status", "accepted")
@@ -415,6 +423,14 @@ export default async function RequestsPage({
                           answer on the profile: the decision here is whether
                           to say yes, and the name above carries the rest. */}
                       <ProfileDetails profile={row.requester} compact />
+
+                      {row.status === "pending" && (
+                        <RequestedSubjects
+                          variant="incoming"
+                          topics={row.topics}
+                          senderTopics={row.requester.topics}
+                        />
+                      )}
                     </div>
 
                     <div className="w-full shrink-0 sm:w-auto sm:pt-0.5">
@@ -502,6 +518,7 @@ export default async function RequestsPage({
                           month: monthName.format(new Date(row.created_at)),
                         })}
                       </p>
+                      <RequestedSubjects variant="accepted" topics={row.topics} />
                     </div>
 
                     {/* One action, and the rare one behind the dots —
@@ -545,6 +562,7 @@ export default async function RequestsPage({
                 {outgoingRows.map((row) => (
                   <QuietRow
                     key={row.id}
+                    below={<RequestedSubjects variant="outgoing" topics={row.topics} />}
                     trailing={
                       row.status === "admin_resolved" ? (
                         <>

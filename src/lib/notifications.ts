@@ -6,6 +6,8 @@ import { sendEmail } from "@/lib/email";
 import { countSegments, sendSms, smsAvailableFor } from "@/lib/sms";
 import { renderEmailHtml, renderEmailText } from "@/lib/email-template";
 import { SITE_URL } from "@/lib/site";
+import { topicName } from "@/lib/topic-names";
+import type { TopicKey } from "@/lib/profile-options";
 import {
   unsubscribeHeaders,
   unsubscribePageUrl,
@@ -95,6 +97,12 @@ interface DeliverOptions {
   senderName: string;
   /** Where the email should land the reader, relative to the locale. */
   path: string;
+  /**
+   * Subjects a connect request named, already checked against the site's
+   * list by the caller. Only the connect_request email uses them; the
+   * text message is deliberately unchanged.
+   */
+  subjects?: TopicKey[];
 }
 
 /**
@@ -126,6 +134,7 @@ async function deliverNotification({
   kind,
   senderName,
   path,
+  subjects = [],
 }: DeliverOptions, result: DeliverResult): Promise<void> {
   const { notes } = result;
   const [profileLookup, preferenceLookup] = await Promise.allSettled([
@@ -250,7 +259,16 @@ async function deliverNotification({
 
       const content = {
         heading: t(`${copy.prefix}Heading`, { name }),
-        paragraphs: [t(`${copy.prefix}Body`, { name })],
+        // A request that named subjects says so in the one email it
+        // already sends; one that did not reads exactly as before.
+        paragraphs: [
+          kind === "connect_request" && subjects.length > 0
+            ? t(`${copy.prefix}BodySubjects`, {
+                name,
+                subjects: subjects.map((s) => topicName(s, locale)).join(", "),
+              })
+            : t(`${copy.prefix}Body`, { name }),
+        ],
         action: { label: t(`${copy.prefix}Action`), path },
         footnote: t(`${copy.prefix}Footnote`),
         ...(token

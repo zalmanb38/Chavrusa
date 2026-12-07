@@ -13,7 +13,6 @@ import PhoneVerification from "@/components/PhoneVerification";
 import NotificationChannel from "@/components/NotificationChannel";
 import PhotoUpload from "@/components/PhotoUpload";
 import AccountLinkedBanner from "@/components/AccountLinkedBanner";
-import EmailUpdatedBanner from "@/components/EmailUpdatedBanner";
 import ChangeEmailForm from "@/components/ChangeEmailForm";
 import EmailPreferences from "@/components/EmailPreferences";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
@@ -199,11 +198,6 @@ export default async function ProfilePage({
                 where the one-time linking notice lands. */}
             <Suspense fallback={null}>
               <AccountLinkedBanner />
-            </Suspense>
-
-            {/* Where the confirmation link lands after an email change. */}
-            <Suspense fallback={null}>
-              <EmailUpdatedBanner />
             </Suspense>
 
             {/* The address is the account's identity, so changing it is
