@@ -1,5 +1,5 @@
 // Offline investigation; run with Node 22. No I/O except the summary.
-import {globalMailCandidate} from "../src/lib/scheduled-mail-calendar.ts";
+import {digestCalendarGate} from "../src/lib/scheduled-mail-calendar.ts";
 const dayMs = 86400000;
 const start = Date.UTC(2026,0,1), end = Date.UTC(2036,0,1);
 for (const hour of [0,6,10,11,12,15,18,23]) {
@@ -11,7 +11,7 @@ for (const hour of [0,6,10,11,12,15,18,23]) {
       if (!permittedThisWeek) missedWeeks++;
       permittedThisWeek=false;
     }
-    if (globalMailCandidate(date)==="allowed") {
+    if (digestCalendarGate(date)==="allowed") {
       allowed++;
       permittedThisWeek=true;
       gap=0;

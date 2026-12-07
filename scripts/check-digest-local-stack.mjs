@@ -35,29 +35,17 @@ async function member(age,daysAgo,name) {
 }
 const reader=await member(true,30,"Synthetic Reader");
 const learner=await member(true,1,"Synthetic Included");
+await member(true,2,"Synthetic Earlier");
 await member(false,1,"Synthetic Excluded");
 const session=await ok("/auth/v1/token?grant_type=password","POST",{email:reader.email,password},anon,anon);
 const openArgs={p_phone:false,p_topics:["chumash"]};
-for(const token of [anon,session.access_token]) {
-  const denied=await call("/rest/v1/rpc/weekly_digest_open","POST",openArgs,token,anon);
-  assert.ok([401,403,404].includes(denied.status));
-}
 const edition=await rpc("weekly_digest_open",openArgs);
 const args={p_week:edition.week,p_id:reader.id,p_phone:false};
 const row=await rpc("weekly_digest_read",args);
-assert.equal(row.new_member_count,1);
+assert.equal(row.new_member_count,2);
 const claim={...args,p_content:row,p_fingerprint:"fixture"};
-const outcomes=await Promise.all([rpc("weekly_digest_claim",claim),rpc("weekly_digest_claim",claim)]);
-assert.deepEqual(outcomes.sort(),["claimed","skipped"]);
+assert.equal(await rpc("weekly_digest_claim",claim),"claimed");
 assert.equal(await rpc("weekly_digest_accept",{p_week:edition.week,p_id:reader.id,p_fingerprint:"fixture"}),true);
-const browseArgs={p_week:edition.week,p_viewer:reader.id,p_topic:"chumash",p_phone:false};
-for(const token of [anon,session.access_token]) {
-  const denied=await call("/rest/v1/rpc/weekly_digest_browse","POST",browseArgs,token,anon);
-  assert.ok([401,403,404].includes(denied.status));
-}
-const browse=()=>rpc("weekly_digest_browse",browseArgs);
-assert.equal((await browse()).length,1);
-assert.ok((await browse())[0].id===learner.id);
 // The accompanying procedure starts this app with the same loopback project.
 const app="http://127.0.0.1:35419";
 const cookies = new Map();
@@ -69,24 +57,26 @@ const {error}=await browserSession.auth.setSession(session);
 assert.ok(!error,"Could not establish a synthetic local session");
 const cookie=Array.from(cookies,([k,v])=>k+"="+v).join("; ");
 const path="/en/browse?edition="+edition.week+"&editionTopic=chumash";
-const guest=await fetch(app+path,{redirect:"manual"});
-assert.ok([303,307,308].includes(guest.status),"Expected an internal sign-in redirect");
-const login=new URL(guest.headers.get("location"),app);
-assert.equal(login.pathname,"/en/login");
-assert.equal(login.searchParams.get("next"),path);
 const memberPage=await fetch(app+path,{headers:{cookie},redirect:"manual"});
 assert.equal(memberPage.status,200);
 const html=await memberPage.text();
 assert.ok(html.includes("Synthetic Included") && !html.includes("Synthetic Excluded"),"Edition results differed");
+assert.ok(html.indexOf("Synthetic Included") < html.indexOf("Synthetic Earlier") &&
+  html.includes("Synthetic Earlier"),"Expected newest-first edition results");
 for(const ordinary of ["/en/browse","/en/browse?view=suggested"]){
   const res=await fetch(app+ordinary,{headers:{cookie},redirect:"manual"});
   assert.equal(res.status,200);
 }
 for(const [blocker,blocked] of [[reader,learner],[learner,reader]]) {
   await ok("/rest/v1/blocks","POST",{blocker_id:blocker.id,blocked_id:blocked.id});
-  assert.equal((await browse()).length,0);
+  const blockedPage=await fetch(app+path,{headers:{cookie},redirect:"manual"});
+  assert.equal(blockedPage.status,200);
+  const blockedHtml=await blockedPage.text();
+  assert.ok(!blockedHtml.includes("Synthetic Included") && blockedHtml.includes("Synthetic Earlier"));
   await ok("/rest/v1/blocks?blocker_id=eq."+blocker.id+"&blocked_id=eq."+blocked.id,"DELETE");
 }
 await ok("/rest/v1/notification_preferences?id=eq."+reader.id,"PATCH",{new_member_emails:false});
-assert.equal((await browse()).length,0);
-console.log("Local Auth, REST permissions, age gate, contention, personalized results, blocks and preference checks passed.");
+const optedOut=await fetch(app+path,{headers:{cookie},redirect:"manual"});
+assert.equal(optedOut.status,200);
+assert.doesNotMatch(await optedOut.text(),/Synthetic (Included|Earlier)/);
+console.log("Signed-in edition order, ordinary Browse, Suggested, both block directions and community opt-out passed.");

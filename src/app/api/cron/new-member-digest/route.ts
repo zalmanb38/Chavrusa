@@ -159,7 +159,16 @@ export async function GET(request: Request) {
         totals.uncertain++;
         continue;
       }
-      if (digestCalendarGate(new Date()) !== "allowed") break;
+      const dispatch = new Date();
+      const gate = digestCalendarGate(dispatch);
+      const inEdition = +dispatch >= scheduled && +dispatch < scheduled + 7 * 86400000;
+      if (gate !== "allowed" || !inEdition) {
+        // A previous attempt may already have reached Resend. Preserve its
+        // fingerprint, lease and retry deadline even when this attempt stops here.
+        const deferred = gate === "allowed" ? "outside_edition" : gate;
+        console.info("new-member-digest", { ...totals, deferred });
+        return NextResponse.json({ ...totals, deferred });
+      }
       const result = await sendEmail({ ...message, idempotencyKey: key, timeoutMs: 30000 });
       if (!result.sent) {
         const rejected = result.reason === "no_api_key" ||

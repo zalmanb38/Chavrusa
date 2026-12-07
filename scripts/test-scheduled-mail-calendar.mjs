@@ -38,17 +38,17 @@ test("evening transitions, DST, opposite sides of the date line and unknown inpu
   assert.equal(scheduledMailGate(thursday,[west,east]),"restricted");
   for (const locations of [null,[],[location("Invalid/Zone",now)],[location("UTC","invalid")],
     [location("UTC","2026-03-07T18:00Z")]]) assert.equal(scheduledMailGate(now,locations),"unknown");
-  assert.equal(digestCalendarGate(now),"unknown");
+  assert.equal(digestCalendarGate(null),"unknown");
 });
 
-test("global civil-date candidate covers east/west extremes and remains investigational", () => {
-  const {globalMailCandidate} = exports;
+test("global dispatch gate covers extreme offsets and validates incoming dates", () => {
+
   for (const [instant,result] of [
     ["2026-12-06T09:59Z","restricted"], // Saturday in UTC-12
     ["2026-12-06T15:00Z","allowed"],    // Chanukah alone
     ["2026-12-10T10:00Z","restricted"], // Friday in UTC+14
     ["2029-09-20T15:00Z","restricted"],
-    ["2036-01-01T15:00Z","unknown"],["invalid","unknown"],
-  ]) assert.equal(globalMailCandidate(new Date(instant)),result);
-  assert.equal(digestCalendarGate(new Date("2026-12-06T15:00Z")),"unknown");
+    ["2026-01-01T11:59Z","unknown"],["2035-12-30T10:00Z","unknown"],["2036-01-01T15:00Z","unknown"],["invalid","unknown"],
+  ]) assert.equal(digestCalendarGate(new Date(instant)),result);
+  assert.equal(digestCalendarGate(new Date("2026-12-06T15:00Z")),"allowed");
 });

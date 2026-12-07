@@ -273,15 +273,15 @@ export default async function BrowsePage({
 
   // The server obtains the viewer from verified Auth. Only this trusted path
   // can supply the live phone gate to the service-only RPC.
+  // PostgREST orders RPC rows after projecting the selected columns.
   const resultsQuery = editionPath
     ? applyQueryFilters(createAdminClient().rpc("weekly_digest_browse", {
         p_viewer: user.id, p_week: filters.edition, p_phone: PHONE_VERIFICATION_REQUIRED,
         p_topic: filters.editionTopic ?? null,
-      }).select(PROFILE_COLUMNS) as unknown as typeof query, filters)
+      }).select(PROFILE_COLUMNS + ", created_at") as unknown as typeof query, filters)
     : query;
-  const { data: rows, error: rowsError } = await resultsQuery.order("created_at", {
-    ascending: false,
-  });
+  const newestFirst = resultsQuery.order("created_at", { ascending: false });
+  const { data: rows, error: rowsError } = await (editionPath ? newestFirst.order("id") : newestFirst);
 
   for (const [label, queryError] of [
     ["blocks", blocksError],

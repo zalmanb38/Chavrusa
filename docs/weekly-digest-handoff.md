@@ -10,9 +10,11 @@ The render-only interface is `weeklyDigestTemplateData(row, locale)`. Null means
 
 **Edition destinations.** The primary path contains only the locale and Sunday edition date. Subject links add one allowlisted subject. The email button uses the primary path. The signed-out edition route rebuilds an internal return path and goes through existing sign-in. The server obtains the viewer from Auth and alone supplies the current phone policy. It intersects the privately recorded recipient/edition/member/subject pairs with current matching eligibility. An accepted edition claim is required. Links return an empty list when unknown or 21 days past the cutoff, even if scheduling stops. If the provider accepts but the database acknowledgement fails, the link remains empty until that acknowledgement is safely recovered. Ordinary Browse and Suggested keep their existing selection logic. Claude owns any future subject-link rendering and copy.
 
-## Calendar investigation
+## Approved calendar and dispatch policy
 
-The disconnected global candidate needs no location data, coordinates, sunset lookup or network. For an actual instant it enumerates every civil date from UTC−12 to UTC+14, blocks Fridays and Saturdays on either candidate date, and checks **both** the Hebrew dates corresponding to each local civil day and the next. This treats the next Hebrew date as potentially active all day. It can reject a valid morning before a restricted evening. This is a conservative model of civil-date mapping, not a ruling on the halachic date line or how to determine a day where sunset is absent. Owner approval is needed for those assumptions. The production-facing digest adapter continues to return unknown.
+The digest checks the actual dispatch time for each recipient and retry, immediately before calling the provider. The approved civil model covers every local civil date from UTC−12 through UTC+14 and its incoming Hebrew date for the entire day. Friday and Saturday restrictions apply to both dates. The gate observes Diaspora second days globally, including in Israel. It requires no location, network, or sunset calculation. At polar locations it makes no assertion about local sunset. The civil international date line is the agreed operational boundary; different halachic views exist.
+
+A calendar veto following a claim records no provider acknowledgement. It retains the fingerprint, lease and original retry deadline because a prior attempt might already have reached the provider. A fresh dispatch also checks the edition has not expired. Unknown dates, conversion failures, and any local or incoming date outside 2026–2035 defer.
 
 Using Node 22, the system zoneinfo inventory had 599 names. Quarterly seasonal samples in 2026–2035 (including America/New_York, Asia/Jerusalem, Asia/Kathmandu, Pacific/Chatham and Pacific/Kiritimati) stayed within the envelope. Enumeration includes every intermediate local date regardless of DST or fractional offset. The study is bounded to 2026–2035; other years return unknown. The candidate's decision agreed at all 87,648 hourly instants with a separate calculation using offline Hebcal Core 6.17.1 Diaspora holidays, observed fasts, Chol Hamoed and the specified eves and Purim days. The eve marker for Tisha B'Av is represented by checking the incoming Hebrew date. Hebcal was used for verification only. [Hebcal holiday definitions](https://www.hebcal.com/holidays/)
 
@@ -24,7 +26,7 @@ Run `node scripts/digest-calendar-study.mjs` with Node 22. The simulation examin
 | 10, 11 | 859 | 33 | 74 |
 | 12, 15, 18, 23 | 1,335 | 32 | 46 |
 
-At 15:00 UTC the Chanukah week of December 6, 2026 permits Sunday through Tuesday. The Passover week starting March 29 permits Sunday only. September 5 through October 6, 2029 blocks every 15:00 probe. At 10:00 and 11:00 UTC, three civil dates may need to clear simultaneously. For comparison, applying Friday/Saturday only to the current civil date, while still vetting incoming holidays, shortened the maximum 15:00 blackout to 27 probes. That alternative also requires observance approval. A daily probe cannot promise weekly delivery or the earliest permitted instant. Re-evaluate at actual dispatch time. The local draft proposes 15:00 UTC daily on the existing endpoint. The published schedule is still weekly.
+At 15:00 UTC the Chanukah week of December 6, 2026 permits Sunday through Tuesday. The Passover week starting March 29 permits Sunday only. September 5 through October 6, 2029 blocks every 15:00 probe. At 10:00 and 11:00 UTC, three civil dates may need to clear simultaneously. The approved draft probe is daily at 15:00 UTC. With up to 60 minutes of scheduler lateness plus 30 minutes of processing, the 15:00–16:30 window stays away from the worldwide date transitions at 10:00 and 12:00 UTC. In the previous simulation it matched 12:00 and 18:00: 1,335 days with a clear full window and a worst streak of 32 blocked days. At 09:00, only 859 windows were guaranteed clear; 1,334 had some opportunity. Boundary dates now also require their entire incoming range to be verified. Later dispatches always use the actual instant. Weekly delivery and an earliest permitted send time cannot be guaranteed.
 
 **Expiry and cooldown choice for review.** Preserve the Sunday 15:00 UTC cutoff and its preceding seven days until the next Sunday cutoff. At that point only the newest due edition may dispatch. Older unsent recipients expire even if calendar restrictions or capacity prevented the entire edition from sending. This avoids stale catch-up and never broadens the seven-day matching window. A later probe in the same edition pages up to 200 outstanding recipients. A previous accepted or possibly accepted send imposes at least 168 elapsed hours across editions; an ambiguous request uses the end of its last lease as a conservative upper bound. A cooldown can therefore miss an edition. Same-edition retries remain subject to the independent provider window.
 
@@ -64,33 +66,6 @@ The fixture exercises PostgreSQL functions and role grants with synthetic tables
 
 ## Windows full-stack handoff
 
-Use a new disposable local worktree at the reported **local** commit, with Node 22, Supabase CLI and Docker Desktop. Start with no project dotenv files or production environment bindings. The fixture refuses any API URL except `http://127.0.0.1:55321`. Never link a hosted project. CLI initialization below is local to the disposable worktree.
+Use the final reviewed commit from the owner's handoff, supplied by Git bundle while publication is held. From its fresh detached worktree, run `powershell -NoProfile -File scripts/run-digest-local-stack.ps1`. Prerequisites are Windows Docker Desktop (Linux containers, local named-pipe engine), Supabase CLI 3.5.0, Node 22, npm, and an isolated local environment without production credentials or project dotenv files. The runner inspects the CLI-generated `supabase/config.jsonc`, sets a unique local project ID and remaps the fixture ports. It checks the loopback API, starts local Mailpit as part of the stack, and simulates provider acceptance. Its cleanup stops Next and discards the disposable database and network. Report only the SHA, pass/fail and first failing step.
 
-```powershell
-npm ci
-supabase init
-$f = "supabase/config.toml"
-$toml = Get-Content -Raw $f
-$toml = $toml -replace '(?m)^project_id = ".*"$','project_id = "digest-133-fixture"'
-$toml = $toml -replace '5432([0-9])','5532$1'
-[IO.File]::WriteAllText((Resolve-Path $f),$toml)
-supabase start
-if ($LASTEXITCODE -ne 0) { throw "Isolated stack startup failed" }
-$local = supabase status -o json | ConvertFrom-Json
-if ($local.API_URL -ne "http://127.0.0.1:55321") { throw "Wrong local stack" }
-$env:NEXT_PUBLIC_SUPABASE_URL = $local.API_URL
-$env:NEXT_PUBLIC_SUPABASE_ANON_KEY = $local.ANON_KEY
-$env:SUPABASE_SERVICE_ROLE_KEY = $local.SERVICE_ROLE_KEY
-$env:NEW_MEMBER_DIGEST_ENABLED = "false"
-$env:WELCOME_EMAIL_ENABLED = "false"
-$env:NEXT_PUBLIC_REQUIRE_PHONE_VERIFICATION = "false"
-node node_modules/next/dist/bin/next dev -H 127.0.0.1 -p 35419
-```
-
-Wait for Next to report ready. In a second PowerShell terminal in that worktree run:
-
-```powershell
-supabase status -o json | node scripts/check-digest-local-stack.mjs
-```
-
-The runner uses confirmed synthetic Auth accounts and a real password session, never requests email delivery, exercises the service and denied client RPCs through local PostgREST, simulates provider acceptance, verifies edition Browse before/after login, ordinary Browse, Suggested, blocking and opt-out. Mailpit is confined to the local test stack. The separate fake-provider route tests cover actual request construction and ambiguity. Stop Next with Ctrl+C and use `supabase stop --no-backup` in this disposable worktree to discard the synthetic instance. Do not rerun against populated fixtures. Cloud had no cached stack images; this full-stack procedure was prepared but not executed there.
+The first isolated run at dc931e7 passed real Auth, RPC permissions, age eligibility, concurrent claims, simulated acceptance, personalized RPC results and signed-out login continuation. It stopped at the signed-in edition page. PostgREST reported SQLSTATE 42703 because the RPC projection omitted its ordering column. The focused rerun recreates only necessary sessions, claims and fixtures, then checks the signed-in page with two learners of different profile creation dates, ordinary Browse, Suggested, both block directions and opt-out. A successful final line reads `Signed-in edition order, ordinary Browse, Suggested, both block directions and community opt-out passed.` No external email, production routes or cloud credentials are used.

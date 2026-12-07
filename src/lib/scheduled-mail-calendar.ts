@@ -64,30 +64,24 @@ export function scheduledMailGate(now: Date, locations: readonly MailCalendarLoc
   }
 }
 
-// No approved source for required locations and their sunset instants yet.
-// Never infer these from a language, server clock, or a country-wide centroid.
+// Approved worldwide civil-date model. Check the whole UTC offset envelope,
+// including tomorrow everywhere, without consulting any recipient location.
 export function digestCalendarGate(now: Date): Gate {
-  return scheduledMailGate(now, null);
-}
-
-// Investigational bound for contemporary civil time zones (UTC-12 to UTC+14).
-// Iterate every intervening civil date, including offsets between whole hours.
-// Neither a sunset time nor a recipient's location is needed. The observance
-// date relative to the civil date at polar locations/date line awaits review.
-export function globalMailCandidate(now: Date): Gate {
-  const ms = now.getTime();
-  if (!Number.isFinite(ms) || now.getUTCFullYear() < 2026 || now.getUTCFullYear() > 2035 ||
-      hebrew.resolvedOptions().calendar !== "hebrew") return "unknown";
-  const dayMs = 86400000;
-  const west = Math.floor((ms - 12 * 3600000) / dayMs);
-  const east = Math.floor((ms + 14 * 3600000) / dayMs);
-  for (let index = west; index <= east; index++) {
-    const date = new Date((index + 0.5) * dayMs);
-    const civil = dayStatus(date, true);
-    if (civil !== "allowed") return civil;
-    date.setUTCDate(date.getUTCDate()+1);
-    const incoming = dayStatus(date, true);
-    if (incoming !== "allowed") return incoming;
+  try {
+    const ms = Date.prototype.getTime.call(now);
+    if (!Number.isFinite(ms) || hebrew.resolvedOptions().calendar !== "hebrew") return "unknown";
+    const dayMs = 86400000;
+    const west = Math.floor((ms - 12 * 3600000) / dayMs);
+    const incomingEast = Math.floor((ms + 14 * 3600000) / dayMs) + 1;
+    if (west * dayMs < Date.UTC(2026, 0, 1) || incomingEast * dayMs >= Date.UTC(2036, 0, 1)) {
+      return "unknown";
+    }
+    for (let day = west; day <= incomingEast; day++) {
+      const status = dayStatus(new Date((day + 0.5) * dayMs), true);
+      if (status !== "allowed") return status;
+    }
+    return "allowed";
+  } catch {
+    return "unknown";
   }
-  return "allowed";
 }

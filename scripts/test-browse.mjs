@@ -36,7 +36,12 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     global: { fetch: async (input, init) => {
       const url = new URL(input);
       if (url.pathname.endsWith("/rpc/weekly_digest_browse")) {
-        requests.push({method:init.method, args:JSON.parse(init.body)});
+        const projected = url.searchParams.get("select").split(",");
+        const order = url.searchParams.get("order");
+        requests.push({method:init.method, args:JSON.parse(init.body), order});
+        if (order.split(",").some(term => !projected.includes(term.split(".")[0]))) {
+          return Response.json({code:"42703"}, {status:400});
+        }
         return Response.json([]);
       }
       if (url.pathname.endsWith("/blocks")) return Response.json(blocked.map(blocked_id => ({ blocked_id })));
@@ -104,7 +109,7 @@ for (const blocked of [[], ["blocked-one", "blocked-two"]]) {
 test("edition Browse uses only the personalized RPC and never falls back to general profiles", async () => {
   const {render,requests} = fixture();
   await render({edition:"2026-12-06",editionTopic:"tanya"});
-  assert.deepEqual(requests,[{method:"POST",args:{
+  assert.deepEqual(requests,[{method:"POST",order:"created_at.desc,id.asc",args:{
     p_viewer:"viewer",p_week:"2026-12-06",p_phone:false,p_topic:"tanya",
   }}]);
 });

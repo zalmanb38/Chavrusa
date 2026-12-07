@@ -15,19 +15,26 @@ function fixture() {
     candidates: 1, pending: 1, missedWeeks: null };
   const state = { edition, env, row, requests: [], accepted: new Map(), logs: [],
     prefs: { new_member_emails: true, activity_emails: true } };
+  state.now = Date.parse("2026-12-02T09:59:59Z");
+  class Clock extends Date {
+    constructor(value) { super(value === undefined ? state.now : value); }
+    static now() { return state.now; }
+  }
   const admin = {
     rpc: async (name, args) => {
       if (name === "weekly_digest_open") return { data: edition, error: state.missing };
-      if (name === "weekly_digest_read") return { data: row, error: state.readError };
+      if (name === "weekly_digest_read") return { data: { ...row, recipient_id: args.p_id }, error: state.readError };
       if (name === "weekly_digest_claim") {
-        if (state.optOut || state.saved) return { data: "skipped" };
-        if (state.fingerprint && state.fingerprint !== args.p_fingerprint) return { data: "uncertain" };
+        state.onClaim?.(args.p_id);
+        if (state.optOut || state.saved === args.p_id) return { data: "skipped" };
+        if (state.claimId === args.p_id && state.fingerprint !== args.p_fingerprint) return { data: "uncertain" };
+        state.claimId = args.p_id;
         state.fingerprint = args.p_fingerprint;
         return { data: "claimed" };
       }
       assert.equal(name, "weekly_digest_accept");
       if (state.stampError) return { error: true };
-      state.saved = true;
+      state.saved = args.p_id;
       return { data: true };
     },
     from: (table) => {
@@ -40,7 +47,7 @@ function fixture() {
     },
   };
   const deps = {
-    "@/lib/scheduled-mail-calendar": { digestCalendarGate: () => state.calendar ?? "allowed" },
+
     crypto, "node:crypto": crypto,
     "next/server": { NextResponse: Response },
     "next-intl/server": { getTranslations: async () => (key, args) => key + JSON.stringify(args ?? {}) },
@@ -68,11 +75,12 @@ function fixture() {
       module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022,
     } }).outputText;
     const exports = {};
-    runInNewContext(js, { exports, Buffer, URL, URLSearchParams, AbortSignal, process: { env }, fetch: fakeFetch,
+    runInNewContext(js, { exports, Date: Clock, Buffer, URL, URLSearchParams, AbortSignal, process: { env }, fetch: fakeFetch,
       console: { info: (...args) => state.logs.push(args) },
       require: (name) => { assert.ok(Object.hasOwn(deps, name), name); return deps[name]; } });
     return exports;
   }
+  deps["@/lib/scheduled-mail-calendar"] = load("lib/scheduled-mail-calendar");
   deps["@/lib/weekly-digest-template"] = load("lib/weekly-digest-template");
   state.template = (row, locale) => deps["@/lib/weekly-digest-template"].weeklyDigestTemplateData(row, locale, edition.week);
   state.path = deps["@/lib/weekly-digest-template"].editionBrowsePath;
@@ -91,7 +99,7 @@ test("disabled, empty, missing migration, lookup/signing failure and dispatch op
   for (const change of [
     f => { f.env.NEW_MEMBER_DIGEST_ENABLED = "false"; },
     f => { f.edition.ids = []; f.edition.candidates = 0; },
-    f => { f.calendar = "restricted"; }, f => { f.calendar = "unknown"; },
+    f => { f.now = Date.parse("2026-12-04T15:00Z"); }, f => { f.now = NaN; },
     f => { f.missing = true; }, f => { f.readError = true; },
     f => { delete f.env.UNSUBSCRIBE_SECRET; }, f => { f.optOut = true; },
   ]) {
@@ -155,4 +163,37 @@ test("template links expose only the locale and validated subject keys", () => {
   assert.equal(f.path("en","2026-11-29","../outside"), null);
   assert.equal(f.template({ ...f.row, shared_topics: ["../private"] }, "en"), null);
   assert.equal(f.template(f.row, "../"), null);
+});
+
+test("world date changes between recipients: a fresh post-claim check vetoes only the later send", async () => {
+  const f = fixture();
+  f.edition.ids.push("second");
+  f.edition.pending = f.edition.candidates = 2;
+  f.onClaim = id => { if (id === "second") f.now += 1000; };
+  const outcome = await f.run();
+  assert.equal(outcome.accepted, 1);
+  assert.equal(outcome.deferred, "restricted");
+  assert.equal(f.requests.length, 1);
+  assert.equal(f.saved, f.row.recipient_id);
+});
+
+test("a retry crossing into a restricted instant keeps the previous uncertainty", async () => {
+  const f = fixture();
+  f.ambiguous = true;
+  assert.equal((await f.run()).uncertain, 1);
+  const fingerprint = f.fingerprint;
+  f.ambiguous = false;
+  f.onClaim = () => { f.now += 1000; };
+  assert.equal((await f.run()).deferred, "restricted");
+  assert.equal(f.requests.length, 1);
+  assert.equal(f.saved, undefined);
+  assert.equal(f.fingerprint, fingerprint);
+});
+
+test("a claim straddling the next Sunday cutoff cannot send the expired edition", async () => {
+  const f = fixture();
+  f.now = Date.parse("2026-12-06T14:59:59Z");
+  f.onClaim = () => { f.now += 1000; };
+  assert.equal((await f.run()).deferred, "outside_edition");
+  assert.equal(f.requests.length, 0);
 });
