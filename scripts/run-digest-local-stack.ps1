@@ -1,4 +1,5 @@
 # Run once in a fresh detached worktree, in a clean Windows PowerShell process.
+param([string]$DiagnosticImageId)
 $ErrorActionPreference = "Stop"
 function CheckExit($step) { if ($LASTEXITCODE -ne 0) { throw "$step failed." } }
 if ((node -p "process.versions.node.split('.')[0]") -ne "22") { throw "Node 22 required." }
@@ -6,6 +7,13 @@ if ((supabase --version) -notmatch '^3\.5\.0$') { throw "Use the verified Supaba
 if ((Get-ChildItem Env: | Where-Object Name -match 'SUPABASE|RESEND|TWILIO|SMTP|DATABASE_URL|CRON_SECRET|DOCKER_HOST')) {
   throw "Start a clean shell without inherited service bindings."
 }
+if ($DiagnosticImageId) {
+  node scripts/digest-port-guard.mjs diagnose $DiagnosticImageId
+  exit $LASTEXITCODE
+}
+# No override: a separate execution method must enforce every binding at creation.
+node scripts/digest-port-guard.mjs stock-preflight
+CheckExit "Pre-start isolation"
 if ((Get-ChildItem -Force -File .env* | Where-Object Name -ne ".env.example") -or
     (Test-Path supabase/.temp/project-ref) -or (Test-Path supabase/config.*)) {
   throw "Use a fresh, unlinked worktree."
@@ -42,9 +50,8 @@ try {
   if ($local.API_URL -ne "http://127.0.0.1:55321" -or !$local.ANON_KEY -or !$local.SERVICE_ROLE_KEY) {
     throw "Unexpected local API or keys."
   }
-  $published = docker ps --filter "network=$id" --format '{{.Ports}}'
-  CheckExit "Published port inspection"
-  if (($published -join ',') -match '(?<!127\.0\.0\.1):\d+->') { throw "Non-loopback port binding." }
+  node scripts/digest-port-guard.mjs verify-stack $id
+  CheckExit "Structured fixture binding inspection"
   $env:NEXT_PUBLIC_SUPABASE_URL=$local.API_URL
   $env:NEXT_PUBLIC_SUPABASE_ANON_KEY=$local.ANON_KEY
   $env:SUPABASE_SERVICE_ROLE_KEY=$local.SERVICE_ROLE_KEY

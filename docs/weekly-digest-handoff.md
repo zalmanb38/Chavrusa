@@ -66,6 +66,20 @@ The fixture exercises PostgreSQL functions and role grants with synthetic tables
 
 ## Windows full-stack handoff
 
-Use the final reviewed commit from the owner's handoff, supplied by Git bundle while publication is held. From its fresh detached worktree, run `powershell -NoProfile -File scripts/run-digest-local-stack.ps1`. Prerequisites are Windows Docker Desktop (Linux containers, local named-pipe engine), Supabase CLI 3.5.0, Node 22, npm, and an isolated local environment without production credentials or project dotenv files. The runner inspects the CLI-generated `supabase/config.jsonc`, sets a unique local project ID and remaps the fixture ports. It checks the loopback API, starts local Mailpit as part of the stack, and simulates provider acceptance. Its cleanup stops Next and discards the disposable database and network. Report only the SHA, pass/fail and first failing step.
+The Windows run at eac9e5c started the stack and applied migrations through 0052. The port guard then stopped the run before functional checks. Cleanup was reported complete. The formatted port summary cannot establish which address Docker exported. The old regex could also reject IPv6 loopback. Docker Desktop handles published-port forwarding separately from the container listener.
+
+Stock CLI 3.5.0 emits numeric host and container ports without a host IP. The normal fixture runner now stops before initialization or service creation. A bridge default cannot establish an explicit per-port request. See the [pinned CLI formatter](https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/command-internal/db-bootstrap/docker-create-args.ts#L184), [Docker port publishing](https://docs.docker.com/engine/network/port-publishing/) and [Desktop networking](https://docs.docker.com/desktop/features/networking/).
+
+**Optional Windows diagnostic only.** Use a clean Windows PowerShell session in the reviewed detached worktree, Node 22, CLI 3.5.0, the local Docker Desktop Linux engine and an unused TCP port 55491. Select a trusted, already cached fixture image containing /bin/sleep. Replace the placeholder with its exact local tag.
+
+```powershell
+$img = docker image inspect --format '{{.Id}}' '<cached-fixture-image-tag>'
+if ($LASTEXITCODE -ne 0) { throw "Cached fixture image required" }
+powershell -NoProfile -File .\scripts\run-digest-local-stack.ps1 -DiagnosticImageId $img
+```
+
+The omitted-IP comparison container stays stopped. Only an explicitly IPv4-loopback-bound sleep process starts, after inspection of the requested mapping. Expect requested and actual probe addresses of 127.0.0.1. The script removes its two containers and private bridge. Return the SHA and sanitized diagnostic lines only. This probe cannot recover the previous stack's bindings or clear the fixture startup hold.
+
+**Functional rerun pending a reviewed launch method.** Prefer a private fixture network with zero host-published ports and a containerized test runner. An alternative is a pinned local CLI build imposing explicit loopback on every published port before container start. Either method needs a separate implementation and verification on Desktop. Keep the existing JSONC configuration workflow, local Mailpit, synthetic fixtures and fake provider. Run only the remaining checks below after isolation is verified.
 
 The first isolated run at dc931e7 passed real Auth, RPC permissions, age eligibility, concurrent claims, simulated acceptance, personalized RPC results and signed-out login continuation. It stopped at the signed-in edition page. PostgREST reported SQLSTATE 42703 because the RPC projection omitted its ordering column. The focused rerun recreates only necessary sessions, claims and fixtures, then checks the signed-in page with two learners of different profile creation dates, ordinary Browse, Suggested, both block directions and opt-out. A successful final line reads `Signed-in edition order, ordinary Browse, Suggested, both block directions and community opt-out passed.` No external email, production routes or cloud credentials are used.
