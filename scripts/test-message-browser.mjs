@@ -104,7 +104,9 @@ test("match page reconciles sends and incoming rows during read writes", {
   const session = { access_token: "synthetic", refresh_token: "synthetic",
     expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: viewer } };
   await context.addCookies([{ name: "sb-127-auth-token", url: base,
-    value: "base64-" + Buffer.from(JSON.stringify(session)).toString("base64url") }]);
+    value: "base64-" + Buffer.from(JSON.stringify(session)).toString("base64url") },
+    // The 18+ gate (proxy.ts) skips its lookup for a member with this cookie.
+    { name: "cl_age_ok", value: viewer, url: base }]);
   await context.route("**/*", route => new URL(route.request().url()).hostname === "127.0.0.1"
     ? route.continue() : route.abort());
   await page.goto(base + "/en/requests");
