@@ -11,6 +11,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { createClient } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/site";
+import { OG_LOCALES, SITE_NAME } from "@/lib/seo";
 
 // "One serif for everything, including UI chrome." Source Serif 4 carries
 // Latin; it has no Hebrew glyphs, so Frank Ruhl Libre sits behind it in
@@ -33,16 +34,15 @@ const PRELOADED_FONT = {
   hebrew: "/fonts/frank-ruhl-libre-hebrew.woff2",
 } as const;
 
-// Localised because this is the line a search engine prints under the
-// result, and until now every locale carried the same English sentence.
-// The wording is each locale's own hero line plus the three ways to learn
-// that the paragraph under it already lists, so nothing new is invented.
+// The fallback for pages that set no metadata of their own (the account and
+// recovery pages). Every public page builds its own title, description,
+// canonical and share card with pageMetadata() in lib/seo.ts; this one just
+// keeps the rest in the reader's language rather than English.
 //
-// The share card below is typographic rather than photographic, because
-// feeds crop and downscale it. It stays English only for now:
-// BRAND-ASSETS.md §3 asks for approval on each locale's wording before
-// localised cards exist, so every locale shares this one rather than
-// getting a machine translation of it.
+// The share card is typographic rather than photographic, because feeds
+// crop and downscale it. It stays English only: BRAND-ASSETS.md §3 asks for
+// approval on each locale's wording before localised cards exist, so every
+// locale shares this one.
 export async function generateMetadata({
   params,
 }: {
@@ -50,33 +50,28 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Meta" });
+  const description = t("description");
 
   return {
     metadataBase: new URL(SITE_URL),
     title: "Chavrusa Link",
-    description: t("description"),
-    openGraph: OPEN_GRAPH,
-    twitter: TWITTER,
+    description,
+    openGraph: {
+      type: "website",
+      siteName: SITE_NAME,
+      locale: OG_LOCALES[locale as Locale],
+      title: "Chavrusa Link",
+      description,
+      images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Chavrusa Link",
+      description,
+      images: ["/og-image.png"],
+    },
   };
 }
-
-const SHARE_TITLE = "Chavrusa Link — find someone to learn with";
-const SHARE_DESCRIPTION =
-  "Post what you learn and when you are free. See everyone doing the same nearby.";
-
-const OPEN_GRAPH: Metadata["openGraph"] = {
-  type: "website",
-  title: SHARE_TITLE,
-  description: SHARE_DESCRIPTION,
-  images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-};
-
-const TWITTER: Metadata["twitter"] = {
-  card: "summary_large_image",
-  title: SHARE_TITLE,
-  description: SHARE_DESCRIPTION,
-  images: ["/og-image.png"],
-};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

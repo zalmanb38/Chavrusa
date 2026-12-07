@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ContactForm from "@/components/ContactForm";
 import { SUPPORT_EMAIL } from "@/lib/site";
-import { localeAlternates } from "@/lib/seo";
+import { metaFor } from "@/lib/page-metadata";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
 // Public by design: no auth check, so anyone — including someone locked
@@ -13,11 +13,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Contact" });
-  return {
-    title: `${t("title")} · Chavrusa Link`,
-    alternates: localeAlternates(locale, "/contact"),
-  };
+  return metaFor(locale, "contact", "/contact");
 }
 
 export default async function ContactPage({

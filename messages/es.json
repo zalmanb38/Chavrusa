@@ -38,7 +38,23 @@
     "suspendedContact": "Contáctanos"
   },
   "Meta": {
-    "description": "Encuentra tu Chavrusa — en persona, por teléfono o por videollamada."
+    "description": "Encuentra tu Chavrusa — en persona, por teléfono o por videollamada.",
+    "homeTitle": "Encuentra un Chavrusa en línea o en persona | Chavrusa Link",
+    "homeDescription": "Encuentra el Chavrusa ideal para estudiar Guemará, Jasidut, Tania, Halajá y más. Conecta con personas que comparten tus intereses de estudio, en persona, por teléfono o por videollamada.",
+    "aboutTitle": "Nuestra misión — encontrar el Chavrusa adecuado",
+    "aboutDescription": "Chavrusa Link facilita que las personas de la comunidad judía encuentren el Chavrusa (javruta) adecuado para aprender Torá, en persona, por teléfono o por videollamada.",
+    "browseTitle": "Explorar personas que buscan un Chavrusa",
+    "browseDescription": "Explora perfiles por tema, idioma, disponibilidad y ubicación. Crea una cuenta gratuita para ver los perfiles y conectar con un posible Chavrusa.",
+    "contactTitle": "Contáctanos",
+    "contactDescription": "¿Tienes una pregunta o comentarios sobre Chavrusa Link? Escribe a nuestro equipo.",
+    "signupTitle": "Encuentra un Chavrusa — registro gratuito",
+    "signupDescription": "Crea una cuenta gratuita, elige qué estudias y cuándo estás disponible, y conecta con una javruta que se adapte a tu horario.",
+    "privacyTitle": "Política de privacidad",
+    "privacyDescription": "Cómo Chavrusa Link recopila, utiliza y protege tu información, y las opciones que tienes sobre lo que compartes.",
+    "termsTitle": "Términos del servicio",
+    "termsDescription": "Los términos que se aplican al usar Chavrusa Link.",
+    "safetyTitle": "Consejos de seguridad para el estudio en Chavrusa",
+    "safetyDescription": "Consejos prácticos para estudiar juntos con seguridad: conocerse primero, proteger tu privacidad y acordar el primer encuentro en un lugar público."
   },
   "Nav": {
     "home": "Inicio",

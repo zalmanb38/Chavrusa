@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
+import { permanentDefaultRedirect } from "./lib/locale-redirect";
 import { AGE_GATE_PATH, AGE_OK_COOKIE, ageGateApplies } from "./lib/age-gate";
 
 const handleI18nRouting = createIntlMiddleware(routing);
@@ -12,7 +13,7 @@ export async function proxy(request: NextRequest) {
   const isAuthCallback = request.nextUrl.pathname.startsWith("/auth/");
   const response = isAuthCallback
     ? NextResponse.next()
-    : handleI18nRouting(request);
+    : permanentDefaultRedirect(request, handleI18nRouting(request));
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

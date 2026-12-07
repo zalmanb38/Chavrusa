@@ -38,7 +38,23 @@
     "suspendedContact": "Nous contacter"
   },
   "Meta": {
-    "description": "Trouvez le bon Chavrusa — en personne, par téléphone ou en visio."
+    "description": "Trouvez le bon Chavrusa — en personne, par téléphone ou en visio.",
+    "homeTitle": "Trouver un Chavrusa en ligne ou en personne | Chavrusa Link",
+    "homeDescription": "Trouvez le bon Chavrusa pour la Guemara, la Hassidout, le Tanya, la Halakha et plus. Étudiez avec des personnes qui partagent vos intérêts, en personne, par téléphone ou en visio.",
+    "aboutTitle": "Notre mission — trouver le bon Chavrusa",
+    "aboutDescription": "Chavrusa Link aide les membres de la communauté juive à trouver plus facilement le bon Chavrusa (havrouta) pour étudier la Torah, en personne, par téléphone ou en visio.",
+    "browseTitle": "Parcourir les personnes en quête d’un Chavrusa",
+    "browseDescription": "Parcourez les profils par sujet, langue, disponibilité et lieu. Créez un compte gratuit pour consulter les profils et contacter un Chavrusa potentiel.",
+    "contactTitle": "Nous contacter",
+    "contactDescription": "Une question ou un commentaire sur Chavrusa Link ? Écrivez à notre équipe.",
+    "signupTitle": "Trouvez un Chavrusa — inscription gratuite",
+    "signupDescription": "Créez un compte gratuit, indiquez ce que vous étudiez et vos disponibilités, puis entrez en contact avec une havrouta qui vous convient.",
+    "privacyTitle": "Politique de confidentialité",
+    "privacyDescription": "Comment Chavrusa Link collecte, utilise et protège vos informations, et les choix dont vous disposez.",
+    "termsTitle": "Conditions d’utilisation",
+    "termsDescription": "Les conditions qui s’appliquent à l’utilisation de Chavrusa Link.",
+    "safetyTitle": "Conseils de sécurité pour l’étude en Chavrusa",
+    "safetyDescription": "Des conseils pratiques pour étudier ensemble en toute sécurité : faire connaissance d’abord, protéger sa vie privée et fixer une première rencontre dans un lieu public."
   },
   "Nav": {
     "home": "Accueil",
