@@ -36,7 +36,7 @@ export default function HomeFaq() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="mx-auto w-full max-w-[1240px] px-6 pb-14 sm:px-14"
+      className="scroll-mt-24 mx-auto w-full max-w-[1240px] px-6 pb-14 sm:px-14"
     >
       <div className="border-t border-border pt-5">
         <h2 id="faq-title" className="text-[24px] font-semibold">

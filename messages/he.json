@@ -66,6 +66,7 @@
     "requests": "בקשות",
     "admin": "ניהול",
     "howItWorks": "איך זה עובד",
+    "faq": "שאלות נפוצות",
     "about": "אודות",
     "unreadMessages": "{count, plural, one {הודעה אחת שלא נקראה} two {# הודעות שלא נקראו} other {# הודעות שלא נקראו}}",
     "menu": "תפריט"
@@ -656,7 +657,8 @@
     "privacy": "פרטיות",
     "terms": "תנאי שימוש",
     "contact": "יצירת קשר",
-    "browse": "עיון"
+    "browse": "עיון",
+    "faq": "שאלות נפוצות"
   },
   "Contact": {
     "title": "יצירת קשר",

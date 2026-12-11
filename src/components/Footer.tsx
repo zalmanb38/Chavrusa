@@ -21,6 +21,9 @@ export default async function Footer() {
           <Link href="/browse" className="hover:text-foreground">
             {t("browse")}
           </Link>
+          <Link href="/#faq" className="hover:text-foreground">
+            {t("faq")}
+          </Link>
           <Link href="/privacy" className="hover:text-foreground">
             {t("privacy")}
           </Link>
