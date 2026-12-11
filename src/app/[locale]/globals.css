@@ -353,3 +353,69 @@ header nav details::details-content {
 .leaflet-tooltip.cluster-label::before {
   display: none;
 }
+
+/* Torah Library: navy header treatment. Scoped to pages that render the
+   library wrapper, so the shared navigation keeps its markup, links and
+   account controls everywhere else exactly as they are. */
+body:has([data-library]) header {
+  background: #0a1a31;
+  border-bottom: 1px solid rgba(196, 143, 42, 0.55);
+}
+body:has([data-library]) header a:not([class*="bg-primary"]),
+body:has([data-library]) header label,
+body:has([data-library]) header summary,
+body:has([data-library]) header .text-foreground,
+body:has([data-library]) header .text-slate-700 {
+  color: #e9edf5;
+}
+body:has([data-library]) header a[aria-current="page"],
+body:has([data-library]) header a[href$="/library"] {
+  color: #e8cd8a;
+}
+body:has([data-library]) header select {
+  background: #12294d;
+  color: #e9edf5;
+  border-color: rgba(233, 237, 245, 0.35);
+}
+body:has([data-library]) header .bg-slate-100 {
+  background: #12294d;
+  color: #e9edf5;
+}
+body:has([data-library]) header svg {
+  color: #e8cd8a;
+}
+.library-pattern {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(232, 205, 138, 0.05) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-45deg, rgba(232, 205, 138, 0.05) 0 1px, transparent 1px 34px),
+    linear-gradient(135deg, #0a1a31 0%, #0e2445 45%, #1c4b8f 100%);
+}
+body:has([data-library]) header a[class*="bg-primary"] {
+  background: #d9b25f;
+  color: #0a1a31;
+}
+
+/* Library pages: touch-sized targets inside the shared header, without changing its markup or other pages. */
+body:has([data-library]) header a,
+body:has([data-library]) header select,
+body:has([data-library]) header summary,
+body:has([data-library]) header button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+body:has([data-library]) summary::-webkit-details-marker { display: none; }
+body:has([data-library]) header a:focus-visible,
+body:has([data-library]) header select:focus-visible,
+body:has([data-library]) header summary:focus-visible,
+body:has([data-library]) header button:focus-visible {
+  outline: 2px solid #e8cd8a;
+  outline-offset: 2px;
+}
+
+/* Inner Library pages: a warm parchment wash under the navy header, so they share the home page's royal feel. */
+.library-parchment {
+  background:
+    radial-gradient(ellipse 900px 340px at 50% 0, rgba(217, 178, 95, 0.16), transparent 70%),
+    linear-gradient(#f9f6ee 0, #f7f8fa 420px);
+}

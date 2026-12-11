@@ -1,0 +1,665 @@
+{
+ "schema": "chavrusa-library-projection-1",
+ "works": [
+  {
+   "id": "S-W1",
+   "title": "Talmud Bavli: Berachos",
+   "hebrewTitle": "תלמוד בבלי — ברכות",
+   "category": "Gemara",
+   "collection": "Zeraim",
+   "author": null,
+   "scheme": "bavli",
+   "aliases": [
+    "Berachos",
+    "Berakhot",
+    "Brachot"
+   ],
+   "order": 1,
+   "bounds": {
+    "lastDaf": 64,
+    "lastAmud": "a"
+   }
+  },
+  {
+   "id": "S-W2",
+   "title": "Rashi on Berachos",
+   "hebrewTitle": "רש״י על ברכות",
+   "category": "Gemara",
+   "collection": "Zeraim",
+   "author": "Rashi",
+   "scheme": "bavli",
+   "aliases": [],
+   "commentaryOn": {
+    "workId": "S-W1",
+    "scheme": "bavli"
+   },
+   "order": 2
+  },
+  {
+   "id": "S-W3",
+   "title": "Tanya",
+   "hebrewTitle": "תניא",
+   "category": "Chassidus",
+   "collection": null,
+   "author": "Alter Rebbe",
+   "scheme": "numeric",
+   "aliases": [],
+   "order": 3
+  },
+  {
+   "id": "S-W4",
+   "title": "Synthetic Sectioned Work",
+   "hebrewTitle": null,
+   "category": "Chassidus",
+   "collection": null,
+   "author": null,
+   "scheme": "numeric",
+   "aliases": [],
+   "sections": [
+    "Part One",
+    "Part Two"
+   ],
+   "bounds": {
+    "lastChapter": 5
+   },
+   "order": 4
+  },
+  {
+   "id": "S-W6",
+   "title": "Synthetic Edition Work",
+   "hebrewTitle": null,
+   "category": "Gemara",
+   "collection": "Zeraim",
+   "author": null,
+   "scheme": "bavli",
+   "aliases": [],
+   "order": 5
+  },
+  {
+   "id": "S-W7",
+   "title": "Synthetic Language Work",
+   "hebrewTitle": null,
+   "category": "Gemara",
+   "collection": "Zeraim",
+   "author": null,
+   "scheme": "bavli",
+   "aliases": [],
+   "order": 7
+  },
+  {
+   "id": "S-W8",
+   "title": "Synthetic Mishnah",
+   "hebrewTitle": null,
+   "category": "Mishnah",
+   "collection": null,
+   "author": null,
+   "scheme": "numeric",
+   "aliases": [],
+   "order": 8
+  },
+  {
+   "id": "S-W9",
+   "title": "Synthetic Pirush",
+   "hebrewTitle": null,
+   "category": "Mishnah",
+   "collection": null,
+   "author": null,
+   "scheme": null,
+   "aliases": [],
+   "order": 9
+  },
+  {
+   "id": "S-W10",
+   "title": "Synthetic Child Work",
+   "hebrewTitle": null,
+   "category": "Mishnah",
+   "collection": null,
+   "author": null,
+   "scheme": null,
+   "aliases": [],
+   "parentWorkId": "S-W8",
+   "order": 10
+  }
+ ],
+ "resources": [
+  {
+   "id": "S-R1",
+   "url": "https://example.org/synthetic/1",
+   "title": "Synthetic: Berachos 2a shiur",
+   "provider": "Example",
+   "format": "audio",
+   "language": null,
+   "order": 1,
+   "associations": [
+    {
+     "workId": "S-W1",
+     "relationship": "lesson_on_reference",
+     "referenceLabel": "Berachos 2a",
+     "scope": {
+      "scheme": "bavli",
+      "from": {
+       "daf": 2,
+       "amud": "a"
+      },
+      "to": {
+       "daf": 2,
+       "amud": "a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R2",
+   "url": "https://example.org/synthetic/2",
+   "title": "Synthetic: Berachos 2 (amud not fixed)",
+   "provider": "Example",
+   "format": "video",
+   "language": null,
+   "order": 2,
+   "associations": [
+    {
+     "workId": "S-W1",
+     "relationship": "lesson_on_reference",
+     "referenceLabel": "Berachos daf 2",
+     "scope": {
+      "scheme": "bavli",
+      "from": {
+       "daf": 2,
+       "amud": null
+      },
+      "to": {
+       "daf": 2,
+       "amud": null
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R3",
+   "url": "https://example.org/synthetic/3",
+   "title": "Synthetic: Berachos 2a–13a series",
+   "provider": "Example",
+   "format": "audio",
+   "language": null,
+   "order": 3,
+   "associations": [
+    {
+     "workId": "S-W1",
+     "relationship": "lesson_on_reference",
+     "referenceLabel": "Berachos 2a–13a",
+     "scope": {
+      "scheme": "bavli",
+      "from": {
+       "daf": 2,
+       "amud": "a"
+      },
+      "to": {
+       "daf": 13,
+       "amud": "a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R4",
+   "url": "https://example.org/synthetic/4",
+   "title": "Synthetic: Berachos text",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 4,
+   "associations": [
+    {
+     "workId": "S-W1",
+     "relationship": "work_landing"
+    }
+   ]
+  },
+  {
+   "id": "S-R5",
+   "url": "https://example.org/synthetic/5",
+   "title": "Synthetic: Rashi Berachos 2a",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 5,
+   "associations": [
+    {
+     "workId": "S-W2",
+     "relationship": "text_reference",
+     "referenceLabel": "Rashi on Berachos 2a",
+     "scope": {
+      "scheme": "bavli",
+      "from": {
+       "daf": 2,
+       "amud": "a"
+      },
+      "to": {
+       "daf": 2,
+       "amud": "a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R6",
+   "url": "https://example.org/synthetic/6",
+   "title": "Synthetic: Tanya chapter 1",
+   "provider": "Example",
+   "format": "video",
+   "language": null,
+   "order": 6,
+   "associations": [
+    {
+     "workId": "S-W3",
+     "relationship": "lesson_on_reference",
+     "referenceLabel": "Likutei Amarim 1",
+     "scope": {
+      "scheme": "numeric",
+      "from": [
+       1
+      ],
+      "to": [
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R9",
+   "url": "https://example.org/synthetic/9",
+   "title": "Synthetic: Part One 1:1",
+   "provider": "Example",
+   "format": "audio",
+   "language": null,
+   "order": 9,
+   "associations": [
+    {
+     "workId": "S-W4",
+     "relationship": "lesson_on_reference",
+     "referenceLabel": "Part One 1:1",
+     "scope": {
+      "scheme": "numeric",
+      "from": [
+       1,
+       1
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "section": "Part One"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R10",
+   "url": "https://example.org/synthetic/10",
+   "title": "Synthetic: Part Two 1:1",
+   "provider": "Example",
+   "format": "video",
+   "language": null,
+   "order": 10,
+   "associations": [
+    {
+     "workId": "S-W4",
+     "relationship": "lesson_on_reference",
+     "referenceLabel": "Part Two 1:1",
+     "scope": {
+      "scheme": "numeric",
+      "from": [
+       1,
+       1
+      ],
+      "to": [
+       1,
+       1
+      ],
+      "section": "Part Two"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R11",
+   "url": "https://example.org/synthetic/11",
+   "title": "Synthetic: edition text (Vilna)",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 11,
+   "associations": [
+    {
+     "workId": "S-W6",
+     "relationship": "text_reference",
+     "edition": "Vilna",
+     "referenceLabel": "Edition Work 2a",
+     "scope": {
+      "scheme": "bavli",
+      "from": {
+       "daf": 2,
+       "amud": "a"
+      },
+      "to": {
+       "daf": 2,
+       "amud": "a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R12",
+   "url": "https://example.org/synthetic/12",
+   "title": "Synthetic: edition text (Modern)",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 12,
+   "associations": [
+    {
+     "workId": "S-W6",
+     "relationship": "text_reference",
+     "edition": "Modern",
+     "referenceLabel": "Edition Work 2a",
+     "scope": {
+      "scheme": "bavli",
+      "from": {
+       "daf": 2,
+       "amud": "a"
+      },
+      "to": {
+       "daf": 2,
+       "amud": "a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R14",
+   "url": "https://example.org/synthetic/14",
+   "title": "Synthetic: language audio (en)",
+   "provider": "Example",
+   "format": "audio",
+   "language": "en",
+   "order": 14,
+   "associations": [
+    {
+     "workId": "S-W7",
+     "relationship": "text_reference",
+     "referenceLabel": "Language Work 2a",
+     "scope": {
+      "scheme": "bavli",
+      "from": {
+       "daf": 2,
+       "amud": "a"
+      },
+      "to": {
+       "daf": 2,
+       "amud": "a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R15",
+   "url": "https://example.org/synthetic/15",
+   "title": "Synthetic: language audio (he)",
+   "provider": "Example",
+   "format": "audio",
+   "language": "he",
+   "order": 15,
+   "associations": [
+    {
+     "workId": "S-W7",
+     "relationship": "text_reference",
+     "referenceLabel": "Language Work 2a",
+     "scope": {
+      "scheme": "bavli",
+      "from": {
+       "daf": 2,
+       "amud": "a"
+      },
+      "to": {
+       "daf": 2,
+       "amud": "a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R16",
+   "url": "https://example.org/synthetic/16",
+   "title": "Synthetic: base text 1:1",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 16,
+   "associations": [
+    {
+     "workId": "S-W8",
+     "relationship": "text_reference",
+     "referenceLabel": "Synthetic Mishnah 1:1",
+     "scope": {
+      "scheme": "numeric",
+      "from": [
+       1,
+       1
+      ],
+      "to": [
+       1,
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R17",
+   "url": "https://example.org/synthetic/17",
+   "title": "Synthetic: Commentator A on Synthetic Mishnah 1:1",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 17,
+   "associations": [
+    {
+     "workId": "S-W8",
+     "relationship": "text_reference",
+     "referenceLabel": "Commentator A on Synthetic Mishnah 1:1",
+     "scope": {
+      "scheme": "unparsed"
+     },
+     "commentary": {
+      "baseWorkId": "S-W8",
+      "commentator": "Commentator A",
+      "baseScope": {
+       "scheme": "numeric",
+       "from": [
+        1,
+        1
+       ],
+       "to": [
+        1,
+        1
+       ]
+      },
+      "evidenceUrl": "https://example.org/synthetic/evidence/17"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R18",
+   "url": "https://example.org/synthetic/18",
+   "title": "Synthetic: Pirush on Synthetic Mishnah 1:1",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 18,
+   "associations": [
+    {
+     "workId": "S-W9",
+     "relationship": "text_reference",
+     "referenceLabel": "Pirush on Synthetic Mishnah 1:1",
+     "scope": {
+      "scheme": "unparsed"
+     },
+     "commentary": {
+      "baseWorkId": "S-W8",
+      "commentator": "Commentator B",
+      "baseScope": {
+       "scheme": "numeric",
+       "from": [
+        1,
+        1
+       ],
+       "to": [
+        1,
+        1
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R19",
+   "url": "https://example.org/synthetic/19",
+   "title": "Synthetic: Commentator A on Synthetic Mishnah 2:1",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 19,
+   "associations": [
+    {
+     "workId": "S-W8",
+     "relationship": "text_reference",
+     "referenceLabel": "Commentator A on Synthetic Mishnah 2:1",
+     "scope": {
+      "scheme": "unparsed"
+     },
+     "commentary": {
+      "baseWorkId": "S-W8",
+      "commentator": "Commentator A",
+      "baseScope": {
+       "scheme": "numeric",
+       "from": [
+        2,
+        1
+       ],
+       "to": [
+        2,
+        1
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-R20",
+   "url": "https://example.org/synthetic/20",
+   "title": "Synthetic: child work landing",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 20,
+   "associations": [
+    {
+     "workId": "S-W10",
+     "relationship": "work_landing"
+    }
+   ]
+  },
+  {
+   "id": "S-R21",
+   "url": "https://example.org/synthetic/21",
+   "title": "Synthetic: Commentator C on all of Synthetic Mishnah chapter 2",
+   "provider": "Example",
+   "format": "text",
+   "language": null,
+   "order": 21,
+   "associations": [
+    {
+     "workId": "S-W8",
+     "relationship": "text_reference",
+     "referenceLabel": "Commentator C on Synthetic Mishnah chapter 2",
+     "scope": {
+      "scheme": "unparsed"
+     },
+     "commentary": {
+      "baseWorkId": "S-W8",
+      "commentator": "Commentator C",
+      "baseScope": {
+       "scheme": "numeric",
+       "from": [
+        2
+       ],
+       "to": [
+        2
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "pathways": [
+  {
+   "id": "S-P1",
+   "title": "Synthetic pathway: Berachos 2a",
+   "hebrewTitle": null,
+   "level": "beginner",
+   "minutes": [
+    15,
+    20
+   ],
+   "prerequisites": [
+    "No prior study required."
+   ],
+   "objective": "Synthetic objective.",
+   "coverageLimit": "Synthetic limit: one daf only.",
+   "steps": [
+    {
+     "required": [
+      "S-R4"
+     ],
+     "optional": []
+    },
+    {
+     "required": [
+      "S-R1"
+     ],
+     "optional": [
+      "S-R3"
+     ]
+    },
+    {
+     "kind": "reflect",
+     "activity": "Synthetic: explain it in your own words.",
+     "required": [],
+     "optional": []
+    },
+    {
+     "required": [
+      "S-R4"
+     ],
+     "optional": [
+      "S-R2"
+     ]
+    }
+   ],
+   "order": 1
+  }
+ ]
+}
