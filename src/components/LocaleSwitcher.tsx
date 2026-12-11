@@ -14,9 +14,19 @@ export default function LocaleSwitcher() {
 
   function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const nextLocale = e.target.value;
+    // Library views are shareable and keep their state (reference, format,
+    // language, edition, search) when the language changes. Other pages are
+    // unchanged.
+    const query: Record<string, string | string[]> = {};
+    if (pathname.startsWith("/library")) {
+      new URLSearchParams(window.location.search).forEach((value, key) => {
+        const old = query[key];
+        query[key] = old === undefined ? value : Array.isArray(old) ? [...old, value] : [old, value];
+      });
+    }
     router.replace(
       // @ts-expect-error -- dynamic route params from useParams
-      { pathname, params },
+      { pathname, params, query },
       { locale: nextLocale },
     );
   }

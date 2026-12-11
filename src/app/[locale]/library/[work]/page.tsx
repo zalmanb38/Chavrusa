@@ -1,0 +1,542 @@
+import type { Metadata } from "next";
+import { notFound, permanentRedirect } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+import ResultCard from "@/components/library/ResultCard";
+import { Link } from "@/i18n/navigation";
+import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
+import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
+import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, workTitles, type LibraryState } from "@/lib/library/view";
+import { resourceGridClass } from "@/lib/library/grid";
+import { unitCopyKey, unitOf } from "@/lib/library/units";
+import { FormatIcon } from "@/components/library/ResultCard";
+import { dafKey } from "@/lib/library/reference";
+import { buildWorkView } from "@/lib/library/workview";
+import type { Relevance } from "@/lib/library/types";
+import { dafDisplay, heroTitles, safeDecode, refLabel, scopeLabel } from "@/lib/library/view";
+import { pageMetadata } from "@/lib/seo";
+
+type Props = {
+  params: Promise<{ locale: string; work: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+const many = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : []);
+
+// Strategy for reference URLs: a reference view (?ref=2a) is shareable and
+// restored on reload, but it is noindex and canonical to the sefer page, so
+// no thin per-reference pages are created. Substantive reference pages can be
+// promoted to their own indexed route later, once enough resources exist.
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
+  const { locale, work: segment } = await params;
+  const lib = loadLibrary();
+  const work = lib && findWork(lib, segment);
+  if (!lib || !work) return {};
+  const sp = await searchParams;
+  const m = libraryMetaCopy(locale);
+  const name = work.hebrewTitle && locale === "he" ? work.hebrewTitle : work.title;
+  const rawRef = (first(sp.ref) ?? "").slice(0, 40).trim().replace(/\s+/g, " ");
+  const ref = refLabel(work.scheme === "bavli" ? rawRef.toLowerCase().replace(/\s+/g, "") : rawRef, locale, work.scheme);
+  const transient = Boolean(ref || first(sp.format) || many(sp.lang).length || first(sp.ed));
+  const base = { locale, path: `/library/${workSlug(work)}`, noindex: transient };
+  return ref
+    ? pageMetadata({
+        ...base,
+        title: m("referenceTitle", { reference: `${name} ${ref}` }),
+        description: m("referenceDescription", { reference: `${name} ${ref}` }),
+      })
+    : pageMetadata({
+        ...base,
+        title: m("seferTitle", { sefer: name }),
+        description: m("seferDescription", { sefer: name }),
+      });
+}
+
+const GROUPS: { relevance: Relevance; head: string; desc: string; badge: string }[] = [
+  { relevance: "exact", head: "exH", desc: "exD", badge: "bEx" },
+  { relevance: "partial", head: "paH", desc: "paD", badge: "bPa" },
+  { relevance: "related", head: "reH", desc: "reD", badge: "bRe" },
+  { relevance: "discovery", head: "diH", desc: "diD", badge: "bDi" },
+];
+
+export default async function WorkPage({ params, searchParams }: Props) {
+  const { locale, work: segment } = await params;
+  setRequestLocale(locale);
+  const lib = loadLibrary();
+  if (!lib) notFound();
+  const work = findWork(lib, segment);
+  if (!work) notFound();
+  const sp = await searchParams;
+  if (safeDecode(segment) !== workSlug(work)) {
+    // Canonical URL, keeping every query parameter (reference, format, language, edition, section) so bookmarks still work.
+    const keep = new URLSearchParams();
+    for (const [k, v] of Object.entries(sp)) for (const x of Array.isArray(v) ? v : v === undefined ? [] : [v]) keep.append(k, x);
+    const qs = keep.toString();
+    permanentRedirect(`/${locale}/library/${workSlug(work)}${qs ? `?${qs}` : ""}`);
+  }
+
+  const t = libraryCopy(locale);
+  const titles = workTitles(work);
+  const hero = heroTitles(work);
+  const parent = work.parentWorkId ? (lib.projection.works.find((w) => w.id === work.parentWorkId) ?? null) : null;
+  const base = `/library/${workSlug(work)}`;
+
+  const refRaw = (first(sp.ref) ?? "").slice(0, 40);
+  const format = parseFormatFilter(first(sp.format));
+  const lang = many(sp.lang).slice(0, 6);
+  const ed = (first(sp.ed) ?? "").slice(0, 80);
+  const sec = (first(sp.sec) ?? "").slice(0, 80);
+  const state: LibraryState = { ref: refRaw || undefined, format, lang, ed: ed || undefined, sec: sec || undefined };
+
+  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec });
+  const req = view.request;
+  const refLine =
+    req?.scheme === "bavli"
+      ? locale === "he"
+        ? { latin: `${t("dafL")} ${dafDisplay(req.daf, req.amud).hebrew}`, hebrew: null }
+        : { latin: `${t("dafL")} ${dafDisplay(req.daf, req.amud).latin}`, hebrew: dafDisplay(req.daf, req.amud).hebrew }
+      : req
+        ? (() => {
+            // A plain chapter/verse/siman request reads with its traditional unit words: Hebrew on Hebrew pages, transliterated elsewhere.
+            const plain = !req.section && req.portion === undefined ? numericRefLabel(work, req.parts) : null;
+            if (plain) return locale === "he" ? { latin: plain.hebrew, hebrew: null } : { latin: plain.latin, hebrew: plain.hebrew };
+            return { latin: [req.section ? sectionLabel(locale, req.section) : null, req.parts.join(":"), req.portion ? `${t("portionW")} ${req.portion}` : null].filter(Boolean).join(" "), hebrew: null };
+          })()
+        : null;
+
+  const chip = (active: boolean) =>
+    `inline-flex min-h-11 items-center rounded-full border px-4 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
+      active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"
+    }`;
+  const filterChips = (
+    <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label={t("filters")}>
+      {(
+        [
+          ["all", "fAll"],
+          ["text", "fRead"],
+          ["audio", "fListen"],
+          ["video", "fWatch"],
+        ] as const
+      ).map(([value, label]) => {
+        const count = view.formatCounts[value];
+        const inner = (
+          <>
+            {value !== "all" ? <FormatIcon format={value} className="me-2 h-4 w-4" /> : null}
+            {t(label)}
+            <span className="ms-2 text-[13px] opacity-75">{count}</span>
+          </>
+        );
+        // A format with nothing to show stays visible but cannot be chosen.
+        return value !== "all" && count === 0 ? (
+          <span
+            key={value}
+            aria-disabled="true"
+            className="inline-flex min-h-11 cursor-not-allowed items-center rounded-full border border-[#e6e9ee] bg-[#f1f3f6] px-4 text-[14.5px] text-slate-400"
+          >
+            {inner}
+          </span>
+        ) : (
+          <Link
+            key={value}
+            href={`${base}${stateQuery(state, { format: value })}`}
+            aria-current={format === value ? "true" : undefined}
+            className={chip(format === value)}
+          >
+            {inner}
+          </Link>
+        );
+      })}
+    </div>
+  );
+  const unit = t(unitCopyKey(unitOf(work, view.request)));
+  const exactCount = view.byRelevance.exact.length;
+  const showing = !["ambiguous-daf", "choose-section", "out-of-range"].includes(view.refStatus);
+
+  return (
+    <div className="bg-[#f7f8fa] pb-16">
+      <section className="library-pattern pb-14 pt-8 text-white">
+        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+          <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-x-2 text-[14px] text-slate-300">
+            <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+              {t("crumbLib")}
+            </Link>
+            <span aria-hidden="true">›</span>
+            <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+              {libraryCategory(locale, work.category)}
+            </Link>
+            {parent ? (
+              <>
+                <span aria-hidden="true">›</span>
+                <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+                  <bdi>{locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title}</bdi>
+                </Link>
+              </>
+            ) : null}
+          </nav>
+          {hero.kicker && locale !== "he" ? (
+            <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#e8cd8a]">
+              <bdi>{hero.kicker.en}</bdi>
+              {" · "}
+              <bdi dir="rtl">{hero.kicker.he}</bdi>
+            </p>
+          ) : null}
+          <div className="mt-2 flex flex-col items-start gap-y-1">
+            <h1 className="font-serif text-6xl leading-tight sm:text-8xl" dir={locale === "he" ? "rtl" : "ltr"}>
+              <bdi>{hero.primary}</bdi>
+            </h1>
+            {hero.secondary && locale !== "he" ? (
+              <p className="text-[26px] text-[#e8cd8a]">
+                <bdi>{hero.secondary}</bdi>
+              </p>
+            ) : null}
+          </div>
+          {refLine ? (
+            <p className="mt-3 text-[17px] text-[#e8cd8a]">
+              <bdi>{refLine.latin}</bdi>
+              {refLine.hebrew ? (
+                <>
+                  {" · "}
+                  <bdi dir="rtl">{refLine.hebrew}</bdi>
+                </>
+              ) : null}
+            </p>
+          ) : null}
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        {view.box ? (
+          <form
+            action={`/${locale}${base}`}
+            method="get"
+            className="-mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]"
+          >
+            {format !== "all" ? <input type="hidden" name="format" value={format} /> : null}
+            {view.section ? <input type="hidden" name="sec" value={view.section} /> : null}
+            {lang.map((l) => (
+              <input key={l} type="hidden" name="lang" value={l} />
+            ))}
+            <label htmlFor="ref" className="block text-[14px] font-semibold text-[#0e2445]">
+              {t("jumpT")}
+            </label>
+            <div className="mt-2 flex gap-2">
+              <input
+                id="ref"
+                name="ref"
+                type="text"
+                maxLength={40}
+                defaultValue={refRaw}
+                placeholder={view.box === "bavli" ? t("jumpPh") : work.subunits === "portion" ? t("jumpPhPortion") : t("jumpPhNum")}
+                autoComplete="off"
+                className="min-h-11 w-full rounded-full border border-[#d9dee6] px-4 text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+              />
+              <button
+                type="submit"
+                className="min-h-11 shrink-0 rounded-full bg-[#1c4b8f] px-6 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+              >
+                {t("jumpGo")}
+              </button>
+            </div>
+
+            {view.refStatus === "ambiguous-daf" && view.ambiguousDaf ? (
+              <div role="status" className="mt-4 rounded-xl border border-dashed border-[#7a5713] bg-[#fbf3df] p-4">
+                <p className="font-semibold text-[#6b4c10]">{t("ambT")}</p>
+                <p className="mt-1 text-[15px] text-[#6b4c10]">{t("ambB", { daf: view.ambiguousDaf })}</p>
+                <div className="mt-3 flex gap-2">
+                  {(["a", "b"] as const).map((amud) => (
+                    <Link
+                      key={amud}
+                      href={`${base}${stateQuery(state, { ref: dafKey(view.ambiguousDaf!, amud) })}`}
+                      className="inline-flex min-h-11 items-center rounded-full border border-[#7a5713] bg-white px-5 font-semibold text-[#6b4c10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                    >
+                      {locale === "he" ? null : (
+                        <>
+                          <bdi>{dafDisplay(view.ambiguousDaf!, amud).latin}</bdi>
+                          {" · "}
+                        </>
+                      )}
+                      <bdi dir="rtl">{dafDisplay(view.ambiguousDaf!, amud).hebrew}</bdi>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {view.refStatus === "perek-unavailable" ? (
+              <p role="status" className="mt-3 text-[15px] text-[#6b4c10]">{t("perekNA")}</p>
+            ) : null}
+            {view.sections ? (
+              <div className="mt-4" role="group" aria-label={t("secT")}>
+                {view.refStatus === "choose-section" ? (
+                  <div role="status" className="mb-3 rounded-xl border border-dashed border-[#7a5713] bg-[#fbf3df] p-4">
+                    <p className="font-semibold text-[#6b4c10]">{t("secT")}</p>
+                    <p className="mt-1 text-[15px] text-[#6b4c10]">{t("secB")}</p>
+                  </div>
+                ) : (
+                  <p className="text-[14px] font-semibold text-[#0e2445]">{t("secT")}</p>
+                )}
+                <div dir="rtl" className="mt-2 flex flex-wrap gap-2">
+                  {view.sections.map((s) => (
+                    <Link
+                      key={s}
+                      href={`${base}${stateQuery(state, { sec: view.section === s ? undefined : s })}`}
+                      aria-current={view.section === s ? "true" : undefined}
+                      className={chip(view.section === s)}
+                    >
+                      <bdi>{sectionLabel(locale, s)}</bdi>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {view.refStatus === "out-of-range" ? (
+              <p role="status" className="mt-3 text-[15px] text-[#6b4c10]">{t("outRange")}</p>
+            ) : null}
+            {view.refStatus === "unreadable" ? (
+              <p role="status" className="mt-3 text-[15px] text-[#6b4c10]">{t("badRef")}</p>
+            ) : null}
+
+            {req && view.box === "bavli" && refLine ? (
+              <nav aria-label={t("seqL")} className="mt-3 flex w-fit items-center gap-2 rounded-full bg-[#eef1f6] p-1">
+                {view.sequence.previous ? (
+                  <Link
+                    href={`${base}${stateQuery(state, { ref: view.sequence.previous })}`}
+                    rel="prev"
+                    aria-label={`${t("seqPrev")} ${refLabel(view.sequence.previous, locale, work.scheme)}`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d9dee6] bg-white text-[20px] text-[#1c4b8f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                  >
+                    <span aria-hidden="true" className="rtl:rotate-180">‹</span>
+                  </Link>
+                ) : (
+                  <span aria-hidden="true" className="h-11 w-11" />
+                )}
+                <span className="min-w-28 px-2 text-center">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-600">{t("dafL")}</span>
+                  <span className="block font-serif text-[17px] text-[#0e2445]">
+                    <bdi>{refLine.latin.replace(`${t("dafL")} `, "")}</bdi>
+                    {refLine.hebrew ? (
+                      <>
+                        {" "}
+                        <bdi dir="rtl">{refLine.hebrew}</bdi>
+                      </>
+                    ) : null}
+                  </span>
+                </span>
+                {view.sequence.next ? (
+                  <Link
+                    href={`${base}${stateQuery(state, { ref: view.sequence.next })}`}
+                    rel="next"
+                    aria-label={`${t("seqNext")} ${refLabel(view.sequence.next, locale, work.scheme)}`}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d9dee6] bg-white text-[20px] text-[#1c4b8f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                  >
+                    <span aria-hidden="true" className="rtl:rotate-180">›</span>
+                  </Link>
+                ) : (
+                  <span aria-hidden="true" className="h-11 w-11" />
+                )}
+              </nav>
+            ) : req ? (
+              <nav aria-label={t("seqL")} className="mt-3 flex flex-wrap items-center gap-2">
+                {view.sequence.previous ? (
+                  <Link href={`${base}${stateQuery(state, { ref: view.sequence.previous })}`} className={chip(false)} rel="prev">
+                    <span aria-hidden="true" className="rtl:rotate-180">‹</span>&nbsp;{t("seqPrev")}&nbsp;<bdi>{refLabel(view.sequence.previous, locale, work.scheme)}</bdi>
+                  </Link>
+                ) : null}
+                {view.sequence.next ? (
+                  <Link href={`${base}${stateQuery(state, { ref: view.sequence.next })}`} className={chip(false)} rel="next">
+                    {t("seqNext")}&nbsp;<bdi>{refLabel(view.sequence.next, locale, work.scheme)}</bdi>&nbsp;<span aria-hidden="true" className="rtl:rotate-180">›</span>
+                  </Link>
+                ) : null}
+              </nav>
+            ) : null}
+
+            {view.available.previous || view.available.next ? (
+              <p className="mt-3 flex flex-wrap items-center gap-2 text-[14.5px] text-slate-700">
+                {t("availT")}
+                {[view.available.previous, view.available.next].map((k) =>
+                  k ? (
+                    <Link key={k} href={`${base}${stateQuery(state, { ref: k })}`} className={chip(false)}>
+                      <bdi>{refLabel(k, locale, work.scheme)}</bdi>
+                    </Link>
+                  ) : null,
+                )}
+              </p>
+            ) : null}
+            {showing ? filterChips : null}
+          </form>
+        ) : null}
+
+        {showing ? (
+          <>
+            {!view.box ? filterChips : null}
+
+            {view.facets.length > 0 ? (
+              <details className="relative mt-3 w-fit" open={lang.length > 0}>
+                <summary className={`${chip(lang.length > 0)} cursor-pointer list-none`}>
+                  <bdi>{lang.length ? lang.map(languageName).join(" · ") : t("langAll")}</bdi>
+                  <span aria-hidden="true" className="ms-2 text-[12px]">▾</span>
+                </summary>
+                <div className="mt-2 flex max-w-xl flex-wrap items-center gap-2 rounded-2xl border border-[#d9dee6] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)]" role="group" aria-label={t("langAll")}>
+                  <Link href={`${base}${stateQuery(state, { lang: [] })}`} className={chip(lang.length === 0)}>
+                    {t("langAll")}
+                  </Link>
+                  {view.facets.map((f) => (
+                    <Link
+                      key={f.code}
+                      href={`${base}${stateQuery(state, {
+                        lang: lang.includes(f.code) ? lang.filter((l) => l !== f.code) : [...lang, f.code],
+                      })}`}
+                      aria-current={lang.includes(f.code) ? "true" : undefined}
+                      className={chip(lang.includes(f.code))}
+                    >
+                      <bdi>{languageName(f.code)}</bdi>
+                    </Link>
+                  ))}
+                  {view.unknownPresent ? <p className="basis-full text-[13.5px] text-slate-600">{t("langNote")}</p> : null}
+                </div>
+              </details>
+            ) : null}
+
+            {view.editionMatters ? (
+              <div className="mt-3" role="group" aria-label={t("edT")}>
+                <p className="text-[14px] font-semibold text-[#0e2445]">{t("edT")}</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {view.editions.map((e) => (
+                    <Link
+                      key={e}
+                      href={`${base}${stateQuery(state, { ed: ed === e ? undefined : e })}`}
+                      aria-current={ed === e ? "true" : undefined}
+                      className={chip(ed === e)}
+                    >
+                      <bdi>{e}</bdi>
+                    </Link>
+                  ))}
+                </div>
+                <p className="mt-2 text-[13.5px] text-slate-600">{t("edB")}</p>
+              </div>
+            ) : null}
+
+            {showing ? (
+              <nav aria-label="breadcrumb" className="mt-8 flex flex-wrap items-center gap-x-2 text-[14px] text-[#55657c]">
+                <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+                  {t("crumbLib")}
+                </Link>
+                <span aria-hidden="true">›</span>
+                <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+                  {libraryCategory(locale, work.category)}
+                </Link>
+                {parent ? (
+                  <>
+                    <span aria-hidden="true">›</span>
+                    <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+                      <bdi>{locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title}</bdi>
+                    </Link>
+                  </>
+                ) : null}
+                <span aria-hidden="true">›</span>
+                <span aria-current="page"><bdi>{locale === "he" ? hero.primary : (hero.secondary ?? hero.primary)}</bdi></span>
+              </nav>
+            ) : null}
+
+            {req && exactCount === 0 ? (
+              <div className="mt-8 rounded-2xl border border-dashed border-[#d9dee6] bg-white p-5">
+                <h2 className="font-serif text-xl text-[#0e2445]">{t("noneT")}</h2>
+                <p className="mt-1 text-slate-700">{t("noneB")}</p>
+              </div>
+            ) : null}
+
+            {req ? (
+              GROUPS.map((g) => {
+                const list = view.byRelevance[g.relevance];
+                if (list.length === 0) return null;
+                return (
+                  <section key={g.relevance} className="mt-9" aria-labelledby={`g-${g.relevance}`}>
+                    <h2 id={`g-${g.relevance}`} className="font-serif text-2xl text-[#0e2445]">
+                      <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
+                      {t(g.head)} <span className="text-[16px] text-slate-600">· {t("resCount", { count: list.length })}</span>
+                    </h2>
+                    <p className="mt-1 text-slate-700">{t(g.desc)}</p>
+                    <ul dir="rtl" className={`mt-4 grid gap-4 ${resourceGridClass(list.length)}`}>
+                      {list.map((item) => {
+                        const isFeatured = view.featured?.item.resource.id === item.resource.id;
+                        return (
+                          <ResultCard work={work} locale={locale}
+                            key={item.resource.id}
+                            item={item}
+                            t={t}
+                            featured={isFeatured}
+                            featuredCaption={
+                              isFeatured
+                                ? `${t("best")}${view.featured!.reasons.includes("language") ? ` ${t("bestLang")}` : ""}`
+                                : undefined
+                            }
+                            blockedUntilEdition={view.blocked.has(item.resource.id)}
+                          />
+                        );
+                      })}
+                    </ul>
+                  </section>
+                );
+              })
+            ) : (
+              <section className="mt-9" aria-labelledby="all-res">
+                <h2 id="all-res" className="font-serif text-2xl text-[#0e2445]">
+                  {t("resCount", { count: view.ranked.length })}
+                </h2>
+                <ul dir="rtl" className={`mt-4 grid gap-4 ${resourceGridClass(view.ranked.length)}`}>
+                  {view.ranked.map((item) => (
+                    <ResultCard work={work} locale={locale}
+                      key={item.resource.id}
+                      item={item}
+                      t={t}
+                      showBadge={false}
+                      blockedUntilEdition={view.blocked.has(item.resource.id)}
+                    />
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {view.commentaries.map((c) => (
+              <section key={c.work.id} className="mt-9" aria-labelledby={`c-${c.work.id}`}>
+                <h2 id={`c-${c.work.id}`} className="font-serif text-2xl text-[#0e2445]">
+                  {t("comH", { unit })}
+                </h2>
+                <p className="mt-1 text-slate-700">
+                  <bdi>{locale === "he" && c.work.hebrewTitle ? c.work.hebrewTitle : c.work.title}</bdi> · {t("comOn", { work: locale === "he" ? titles.primary : (titles.secondary ?? titles.primary) })}
+                </p>
+                <ul dir="rtl" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {c.items.map((item) => (
+                    <ResultCard work={work} locale={locale} key={item.resource.id} item={item} t={t} />
+                  ))}
+                </ul>
+              </section>
+            ))}
+
+            {view.mefarshim.length > 0 ? (
+              <section className="mt-9" aria-labelledby="mefarshim-h">
+                <h2 id="mefarshim-h" className="font-serif text-2xl text-[#0e2445]">
+                  {t("comH", { unit })}
+                </h2>
+                <ul dir="rtl" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {view.mefarshim.map((m) => (
+                    <ResultCard work={work} locale={locale}
+                      key={m.resource.id}
+                      item={{ resource: m.resource, association: m.association, relevance: "related" }}
+                      t={t}
+                      showBadge={false}
+                      kicker={m.commentator}
+                      covers={scopeLabel(m.association.commentary!.baseScope, locale)}
+                      relation={t(`rel.${m.covers}`, { unit })}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </>
+        ) : null}
+
+        <p className="mt-12 border-t border-[rgba(196,143,42,.42)] pt-5 text-[14px] text-slate-600">{t("disc")}</p>
+      </div>
+    </div>
+  );
+}

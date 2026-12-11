@@ -29,7 +29,8 @@ function load(path, requires) {
 
 const routing = { locales: LOCALES, defaultLocale: "en" };
 const seo = load("lib/seo", { "@/lib/site": { SITE_URL: SITE }, "@/i18n/routing": routing });
-const sitemap = load("app/sitemap", { "@/i18n/routing": routing, "@/lib/seo": seo }).default;
+// The library adds sitemap paths only once it is public; until then none.
+const sitemap = load("app/sitemap", { "@/i18n/routing": routing, "@/lib/seo": seo, "@/lib/library/sitemap": { libraryPaths: () => [] } }).default;
 
 test("the sitemap lists 28 localized pages, none of them Browse or Log in", () => {
   const entries = sitemap();

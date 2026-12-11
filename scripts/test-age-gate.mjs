@@ -31,6 +31,18 @@ test("help, legal, sign-in and recovery pages stay open", () => {
   }
 });
 
+test("the Torah Library is public in every locale and needs no confirmation", () => {
+  for (const l of LOCALES) {
+    for (const p of ["/library", "/library/", "/library/W0041-talmud-bavli-berachos", "/library/S-W1-talmud-bavli-berachos", "/library/resources", "/library/pathway/S-P1", "/library/subject/gemara"]) {
+      assert.equal(ageGateApplies(`/${l}${p}`, LOCALES), false, `/${l}${p}`);
+    }
+  }
+  // Look-alikes are not covered, and member pages stay gated.
+  for (const p of ["/libraryx", "/library-admin", "/admin/library", "/profile/library"]) {
+    assert.equal(ageGateApplies(`/en${p}`, LOCALES), true, p);
+  }
+});
+
 test("paths without a locale prefix are left alone", () => {
   for (const p of ["/", "/auth/callback", "/browse", "/api/notify", "/xx/browse"]) {
     assert.equal(ageGateApplies(p, LOCALES), false, p);
@@ -48,4 +60,21 @@ test("next refuses anything that could leave the site or loop", () => {
     "/en/ browse", "/en/\u0000x"]) {
     assert.equal(ageGateNext(bad, "fr"), "/fr/profile", String(bad));
   }
+});
+
+test("library exemption is exact: routes, locale boundaries, look-alikes, encoded and malformed paths", () => {
+  const open = ["/library", "/library/", "/library/resources", "/library/pathway/P001", "/library/subject/gemara", "/library/S-W1-talmud-bavli-berachos", "/library/W0041-talmud-bavli-berachos"];
+  for (const l of LOCALES) for (const p of open) assert.equal(ageGateApplies(`/${l}${p}`, LOCALES), false, `/${l}${p}`);
+  const gated = [
+    "/libraryx", "/library-admin", "/library.json", "/Library", "/LIBRARY", "/library%20x", "/libraries",
+    "/library/a/b/c", "/library/pathway/a/b", "/library/resources/x/y", "/library//x", "/library/./x", "/library/../profile",
+    "/library/%2e%2e/profile", "/library/%2E%2E%2Fprofile", "/library/a%2Fb", "/library/a%5Cb", "/library/x%00", "/library/..", "/library/.",
+    "/profile/library", "/admin/library", "/browse/library", "/matches/library", "/messages/library", "/profile", "/browse",
+  ];
+  for (const p of gated) assert.equal(ageGateApplies(`/en${p}`, LOCALES), true, p);
+  // Locale boundaries: no locale or an unknown one is left alone (never reaches the screen), and the library under a fake locale is not special.
+  assert.equal(ageGateApplies("/library", LOCALES), false);
+  assert.equal(ageGateApplies("/xx/library", LOCALES), false);
+  assert.equal(ageGateApplies("/enlibrary", LOCALES), false);
+  assert.equal(ageGateApplies("/en/en/library", LOCALES), true, "a doubled locale is just an unknown page, still gated");
 });
