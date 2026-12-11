@@ -46,7 +46,7 @@ export default async function PathwayPage({ params }: Props) {
   const mins = minutesValue(pathway.minutes, locale);
 
   return (
-    <div className="bg-[#f7f8fa] pb-16">
+    <div className="library-parchment pb-16">
       <section className="library-pattern px-5 pb-12 pt-8 text-white">
         <div className="mx-auto max-w-4xl">
           <Link href="/library" className="inline-flex min-h-11 items-center text-[14px] text-slate-300 underline-offset-2 hover:underline">

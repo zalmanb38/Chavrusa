@@ -70,7 +70,7 @@ export default function ResultCard({
 
   const base = featured
     ? "border-[#0e2445] bg-[#0e2445] text-white"
-    : "border-[#c48f2a] bg-white text-[#1b2430]";
+    : "border-[#c48f2a] border-t-[4px] bg-gradient-to-b from-white to-[#fdf8ec] text-[#1b2430]";
   const muted = featured ? "text-slate-200" : "text-[#55657c]";
 
   const body = (
@@ -190,7 +190,7 @@ export default function ResultCard({
         href={resource.url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${frame} w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] hover:shadow-[0_8px_22px_rgba(14,36,69,.16)]`}
+        className={`${frame} w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(14,36,69,.18)] transition`}
       >
         {body}
       </a>

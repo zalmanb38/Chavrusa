@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
 import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, workTitles, type LibraryState } from "@/lib/library/view";
+import { Ornament } from "@/components/library/Ornament";
 import { resourceGridClass } from "@/lib/library/grid";
 import { unitCopyKey, unitOf } from "@/lib/library/units";
 import { FormatIcon } from "@/components/library/ResultCard";
@@ -153,7 +154,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const showing = !["ambiguous-daf", "choose-section", "out-of-range"].includes(view.refStatus);
 
   return (
-    <div className="bg-[#f7f8fa] pb-16">
+    <div className="library-parchment pb-16">
       <section className="library-pattern pb-14 pt-8 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
           <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-x-2 text-[14px] text-slate-300">
@@ -174,13 +175,13 @@ export default async function WorkPage({ params, searchParams }: Props) {
             ) : null}
           </nav>
           {hero.kicker && locale !== "he" ? (
-            <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#e8cd8a]">
+            <p className="mt-4 text-center text-[13px] font-semibold uppercase tracking-[0.2em] text-[#e8cd8a]">
               <bdi>{hero.kicker.en}</bdi>
               {" · "}
               <bdi dir="rtl">{hero.kicker.he}</bdi>
             </p>
           ) : null}
-          <div className="mt-2 flex flex-col items-start gap-y-1">
+          <div className="mt-2 flex flex-col items-center gap-y-1 text-center">
             <h1 className="font-serif text-6xl leading-tight sm:text-8xl" dir={locale === "he" ? "rtl" : "ltr"}>
               <bdi>{hero.primary}</bdi>
             </h1>
@@ -191,7 +192,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             ) : null}
           </div>
           {refLine ? (
-            <p className="mt-3 text-[17px] text-[#e8cd8a]">
+            <p className="mt-3 text-center text-[17px] text-[#e8cd8a]">
               <bdi>{refLine.latin}</bdi>
               {refLine.hebrew ? (
                 <>
@@ -201,6 +202,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               ) : null}
             </p>
           ) : null}
+          <Ornament className="mt-5" />
         </div>
       </section>
 
@@ -454,6 +456,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
                       {t(g.head)} <span className="text-[16px] text-slate-600">· {t("resCount", { count: list.length })}</span>
                     </h2>
+                    <Ornament variant="rule" className="mt-2" />
                     <p className="mt-1 text-slate-700">{t(g.desc)}</p>
                     <ul dir="rtl" className={`mt-4 grid gap-4 ${resourceGridClass(list.length)}`}>
                       {list.map((item) => {
@@ -482,6 +485,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 <h2 id="all-res" className="font-serif text-2xl text-[#0e2445]">
                   {t("resCount", { count: view.ranked.length })}
                 </h2>
+                <Ornament variant="rule" className="mt-2" />
                 <ul dir="rtl" className={`mt-4 grid gap-4 ${resourceGridClass(view.ranked.length)}`}>
                   {view.ranked.map((item) => (
                     <ResultCard work={work} locale={locale}

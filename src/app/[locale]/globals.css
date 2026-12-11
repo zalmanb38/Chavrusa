@@ -412,3 +412,10 @@ body:has([data-library]) header button:focus-visible {
   outline: 2px solid #e8cd8a;
   outline-offset: 2px;
 }
+
+/* Inner Library pages: a warm parchment wash under the navy header, so they share the home page's royal feel. */
+.library-parchment {
+  background:
+    radial-gradient(ellipse 900px 340px at 50% 0, rgba(217, 178, 95, 0.16), transparent 70%),
+    linear-gradient(#f9f6ee 0, #f7f8fa 420px);
+}

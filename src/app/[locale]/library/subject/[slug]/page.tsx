@@ -1,3 +1,4 @@
+import { Ornament } from "@/components/library/Ornament";
 import { seferGridClass } from "@/lib/library/grid";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -61,17 +62,18 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const groups = q ? [{ collection: null as string | null, works: list }] : groupByCollection(list);
 
   return (
-    <div className="bg-[#f7f8fa] pb-16">
-      <section className="bg-[#0e2445] py-10 text-white">
+    <div className="library-parchment pb-16">
+      <section className="library-pattern pb-12 pt-8 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
           <nav aria-label="breadcrumb" className="text-[14px] text-slate-300">
             <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
               {t("crumbLib")}
             </Link>
           </nav>
-          <h1 className="mt-2 font-serif text-4xl sm:text-5xl">{subject}</h1>
-          <p className="mt-2 text-slate-200">{t("sefCount", { count: inSubject.length })}</p>
-          <form action={`/${locale}/library/subject/${slug}`} method="get" role="search" className="mt-5 flex max-w-xl gap-2">
+          <h1 className="mt-2 text-center font-serif text-5xl sm:text-6xl">{subject}</h1>
+          <Ornament className="mt-4" />
+          <p className="mt-3 text-center text-[#e8cd8a]">{t("sefCount", { count: inSubject.length })}</p>
+          <form action={`/${locale}/library/subject/${slug}`} method="get" role="search" className="mx-auto mt-6 flex max-w-xl gap-2">
             <label htmlFor="subject-q" className="sr-only">
               {t("subjSearch", { subject })}
             </label>
@@ -102,9 +104,12 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             {groups.map((g, gi) => (
               <section key={g.collection ?? gi} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={gi === 0 ? "" : "mt-10"}>
                 {g.collection ? (
-                  <h2 id={`coll-${gi}`} className="mb-4 border-b border-[rgba(196,143,42,.42)] pb-2 font-serif text-2xl text-[#0e2445]">
-                    {libraryCollection(locale, g.collection)}
-                  </h2>
+                  <div className="mb-5">
+                    <h2 id={`coll-${gi}`} className="font-serif text-3xl text-[#0e2445]">
+                      {libraryCollection(locale, g.collection)}
+                    </h2>
+                    <Ornament variant="rule" className="mt-2" />
+                  </div>
                 ) : null}
                 <ul dir="rtl" className={`grid gap-4 ${seferGridClass(g.works.length)}`}>
             {g.works.map((w) => {
@@ -114,9 +119,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                   <Link
                     href={`/library/${workSlug(w)}`}
                     dir={locale === "he" ? "rtl" : "ltr"}
-                    className="block h-full rounded-2xl border-[1.5px] border-[#c48f2a] bg-white px-4 py-5 text-center shadow-[0_6px_18px_rgba(14,36,69,.10)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                    className="flex h-full min-h-40 flex-col items-center justify-center rounded-t-[64px] rounded-b-2xl border-[1.5px] border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] px-4 pb-6 pt-9 text-center shadow-[0_8px_22px_rgba(14,36,69,.18)] transition hover:border-[#e8cd8a] hover:shadow-[0_10px_26px_rgba(14,36,69,.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                   >
-                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="font-serif text-[28px] font-bold leading-tight text-[#0e2445]" secondaryClass="text-[15px] text-[#55657c]" />
+                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="font-serif text-[28px] font-bold leading-tight text-white" secondaryClass="text-[15px] text-[#e8cd8a]" />
                   </Link>
                 </li>
               );

@@ -1,3 +1,4 @@
+import { Ornament } from "@/components/library/Ornament";
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { notFound } from "next/navigation";
@@ -73,16 +74,17 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
     }`;
 
   return (
-    <div className="bg-[#f7f8fa] pb-16">
-      <section className="bg-gradient-to-br from-[#0a1a31] to-[#12305c] py-12 text-white">
+    <div className="library-parchment pb-16">
+      <section className="library-pattern pb-12 pt-8 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
           <nav aria-label="breadcrumb" className="text-[14.5px] text-[#9fc2ee]">
             <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]">
               {t("crumbLib")}
             </Link>
           </nav>
-          <h1 className="mt-4 font-serif text-4xl sm:text-5xl">{t("browseH")}</h1>
-          {t.has("browseLede") ? <p className="mt-3 max-w-2xl text-[17px] text-slate-200">{t("browseLede")}</p> : null}
+          <h1 className="mt-4 text-center font-serif text-5xl sm:text-6xl">{t("browseH")}</h1>
+          <Ornament className="mt-4" />
+          {t.has("browseLede") ? <p className="mx-auto mt-3 max-w-2xl text-center text-[17px] text-slate-200">{t("browseLede")}</p> : null}
         </div>
       </section>
 
@@ -152,9 +154,10 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             <Fragment key={r.id}>
               {i === 0 || rows[i - 1].subject !== subject ? (
                 <li role="presentation" className="mt-4 first:mt-0 sm:col-span-2 lg:col-span-3">
-                  <h3 className="border-b border-[rgba(196,143,42,.42)] pb-2 font-serif text-2xl text-[#0e2445]">
+                  <h3 className="font-serif text-3xl text-[#0e2445]">
                     {subject === null ? t("browseStandalone") : libraryCategory(locale, subject)}
                   </h3>
+                  <Ornament variant="rule" className="mt-2" />
                 </li>
               ) : null}
               <ResultCard item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
