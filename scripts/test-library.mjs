@@ -496,7 +496,14 @@ const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "
 test("exposure: committed library content is synthetic or draft copy only", () => {
   const dir = join(root, "src/content/library");
   const files = readdirSync(dir).filter((f) => statSync(join(dir, f)).isFile());
-  assert.deepEqual(files.sort(), ["draft-copy.json", "synthetic.json", "withdrawals.json"]);
+  // The only real content allowed here is the release catalogue, and only with a release manifest that names its authorization.
+  assert.deepEqual(files.filter((f) => f !== "catalogue.json").sort(), ["draft-copy.json", "synthetic.json", "withdrawals.json"]);
+  if (files.includes("catalogue.json")) {
+    const cat = JSON.parse(readFileSync(join(dir, "catalogue.json"), "utf8"));
+    assert.ok(cat.release && cat.release.manifestId && cat.release.authorizedBy && /^\d{4}-\d{2}-\d{2}$/.test(cat.release.authorizedOn), "catalogue carries its release authorization");
+    assert.equal(Object.keys(cat.release.bindings).length, cat.resources.length, "every resource is bound by the manifest");
+    assert.ok(cat.resources.every((r) => !("languages" in r)), "unverified language hints are not published");
+  }
   assert.deepEqual(JSON.parse(readFileSync(join(dir, "withdrawals.json"), "utf8")), { withdrawn: [] }, "committed withdrawal list holds IDs only");
   const hosts = new Set([...readFileSync(join(dir, "synthetic.json"), "utf8").matchAll(/https?:\/\/([^/"]+)/g)].map((m) => m[1]));
   assert.deepEqual([...hosts], ["example.org"]);
