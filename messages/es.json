@@ -66,6 +66,7 @@
     "requests": "Solicitudes",
     "admin": "Admin",
     "howItWorks": "Cómo funciona",
+    "faq": "Preguntas frecuentes",
     "about": "Acerca de",
     "unreadMessages": "{count, plural, one {# mensaje sin leer} other {# mensajes sin leer}}",
     "menu": "Menú"
@@ -656,7 +657,8 @@
     "privacy": "Privacidad",
     "terms": "Términos",
     "contact": "Contacto",
-    "browse": "Explorar"
+    "browse": "Explorar",
+    "faq": "Preguntas frecuentes"
   },
   "Contact": {
     "title": "Contáctanos",

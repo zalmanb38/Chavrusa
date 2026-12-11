@@ -66,6 +66,7 @@
     "requests": "Requests",
     "admin": "Admin",
     "howItWorks": "How it works",
+    "faq": "FAQ",
     "about": "About",
     "unreadMessages": "{count, plural, =1 {# unread message} other {# unread messages}}",
     "menu": "Menu"
@@ -656,7 +657,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "contact": "Contact",
-    "browse": "Browse"
+    "browse": "Browse",
+    "faq": "FAQ"
   },
   "Contact": {
     "title": "Contact us",

@@ -32,12 +32,15 @@ export default async function NavBar({
         { href: "/browse", label: t("browse") },
         { href: "/requests", label: t("requests"), badge: unreadMessages },
         { href: "/profile", label: t("profile") },
+        { href: "/#faq", label: t("faq") },
         ...(isAdmin ? [{ href: "/admin", label: t("admin") }] : []),
       ]
     : [
         { href: "/browse", label: t("browse") },
         // "How it works" is a homepage section, not a route.
         { href: "/#how", label: t("howItWorks") },
+        // The FAQ is the last section of the homepage, reached by anchor.
+        { href: "/#faq", label: t("faq") },
         { href: "/about", label: t("about") },
         { href: "/login", label: t("login") },
       ];
