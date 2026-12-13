@@ -18,14 +18,35 @@ if (!existsSync(".next/BUILD_ID")) {
 }
 const p = JSON.parse(readFileSync(priv, "utf8"));
 const needles = new Set();
+// Once the Library is released its public catalogue is MEANT to be in the build, so the scan switches to what must never
+// be there: held and replaced-original records (their IDs from the private held-ids file, their destinations from the
+// register when LIBRARY_REGISTER_FILE points at it) and anything in the private projection that the public catalogue lacks.
+const released = /LIBRARY_PUBLIC_RELEASED\s*=\s*true/.test(readFileSync("src/lib/library/release.ts", "utf8"));
+const publicFile = "src/content/library/catalogue.json";
 // URLs are distinctive. IDs are scanned only in their full form (R0004,
 // W0041), as whole words, so short minified identifiers cannot false-match.
 const idPattern = /^[RW]\d{4}$/;
+let pubIds = new Set(), pubUrls = new Set();
+if (released) {
+  if (!existsSync(publicFile)) { console.error("Released, but no public catalogue file to compare against."); process.exit(2); }
+  const pub = JSON.parse(readFileSync(publicFile, "utf8"));
+  pubIds = new Set([...pub.works.map((w) => w.id), ...pub.resources.map((r) => r.id)]);
+  pubUrls = new Set(pub.resources.map((r) => r.url));
+  const heldFile = "src/content/library/private/held-ids.json";
+  if (existsSync(heldFile)) for (const id of JSON.parse(readFileSync(heldFile, "utf8"))) needles.add(id);
+  const regFile = process.env.LIBRARY_REGISTER_FILE;
+  if (regFile && existsSync(regFile)) {
+    const reg = JSON.parse(readFileSync(regFile, "utf8"));
+    for (const h of reg.remaining_held_resources ?? []) if (h.destination_url) needles.add(h.destination_url);
+    for (const d of reg.replacement_and_original_destination_dispositions ?? []) if (d.original_destination && !pubUrls.has(d.original_destination)) needles.add(d.original_destination);
+  }
+}
 for (const r of p.resources) {
+  if (released && pubUrls.has(r.url) && pubIds.has(r.id)) continue; // published on purpose
   needles.add(r.url);
   if (idPattern.test(r.id)) needles.add(r.id);
 }
-for (const w of p.works) if (idPattern.test(w.id)) needles.add(w.id);
+for (const w of p.works) if (idPattern.test(w.id) && !(released && pubIds.has(w.id))) needles.add(w.id);
 const whole = (text, n) => (idPattern.test(n) ? new RegExp(`(?<![A-Za-z0-9])${n}(?![A-Za-z0-9])`).test(text) : text.includes(n));
 const hits = [];
 function walk(dir) {
@@ -45,4 +66,4 @@ if (hits.length) {
   console.error(`EXPOSED: ${hits.length} build file(s) contain private catalogue data:\n` + hits.slice(0, 20).join("\n"));
   process.exit(1);
 }
-console.log(`OK: scanned ${needles.size} catalogue identifiers/URLs; none appear in the production build output.`);
+console.log(`OK: scanned ${needles.size} ${released ? "held/private-only" : "catalogue"} identifiers/URLs; none appear in the production build output.`);

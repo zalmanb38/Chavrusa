@@ -252,13 +252,13 @@ test("validation fails closed", () => {
 
 // ---------- release switch ----------
 
-test("the library is off unless privately testing a non-production build", () => {
-  assert.equal(rel.LIBRARY_PUBLIC_RELEASED, false);
-  assert.equal(rel.libraryMode({}), "off");
-  assert.equal(rel.libraryMode({ LIBRARY_MODE: "public" }), "off", "public cannot be set from the environment");
-  assert.equal(rel.libraryMode({ LIBRARY_MODE: "private", NODE_ENV: "production" }), "off");
-  assert.equal(rel.libraryMode({ LIBRARY_MODE: "private", NODE_ENV: "development" }), "private");
-  assert.equal(rel.libraryEnabled({ LIBRARY_MODE: "private", NODE_ENV: "production" }), false);
+test("the released library is always public mode; no environment can reach private data or turn it off", () => {
+  assert.equal(rel.LIBRARY_PUBLIC_RELEASED, true);
+  for (const env of [{}, { LIBRARY_MODE: "public" }, { LIBRARY_MODE: "private", NODE_ENV: "production" }, { LIBRARY_MODE: "private", NODE_ENV: "development" }, { LIBRARY_MODE: "off", NODE_ENV: "production" }]) {
+    assert.equal(rel.libraryMode(env), "public", JSON.stringify(env));
+    assert.notEqual(rel.libraryMode(env), "private", "released builds never read the private projection");
+    assert.equal(rel.libraryEnabled(env), true);
+  }
 });
 
 // ---------- projection builder ----------
@@ -532,16 +532,17 @@ test("exposure: only the server data module may touch the private projection, ne
 test("exposure: environment can never make the library public or enable private mode in production", () => {
   const saved = { m: process.env.LIBRARY_MODE, n: process.env.NODE_ENV };
   try {
+    // Released: the mode is public whatever the environment says, so private mode (and the private projection) is unreachable.
     process.env.LIBRARY_MODE = "public";
     process.env.NODE_ENV = "production";
-    assert.equal(rel.libraryMode(), "off");
+    assert.equal(rel.libraryMode(), "public");
     process.env.LIBRARY_MODE = "private";
-    assert.equal(rel.libraryMode(), "off");
-    assert.equal(rel.libraryEnabled(), false);
+    assert.equal(rel.libraryMode(), "public");
+    assert.equal(rel.libraryEnabled(), true);
     process.env.NODE_ENV = "development";
-    assert.equal(rel.libraryMode(), "private");
+    assert.equal(rel.libraryMode(), "public");
     process.env.LIBRARY_MODE = "true";
-    assert.equal(rel.libraryMode(), "off");
+    assert.equal(rel.libraryMode(), "public");
   } finally {
     if (saved.m === undefined) delete process.env.LIBRARY_MODE;
     else process.env.LIBRARY_MODE = saved.m;

@@ -415,6 +415,17 @@ body:has([data-library]) header button:focus-visible {
 
 /* Inner Library pages: a warm parchment wash under the navy header, so they share the home page's royal feel. */
 .library-parchment {
+  position: relative;
+  isolation: isolate;
+  background-color: #f7f8fa;
+}
+.library-parchment::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 420px;
+  z-index: -1;
+  pointer-events: none;
   background:
     radial-gradient(ellipse 900px 340px at 50% 0, rgba(217, 178, 95, 0.16), transparent 70%),
     linear-gradient(#f9f6ee 0, #f7f8fa 420px);

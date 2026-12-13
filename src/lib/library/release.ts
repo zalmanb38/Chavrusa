@@ -7,7 +7,7 @@
 // Private testing needs an environment variable AND a non-production build,
 // so a production deployment can never serve unreleased catalogue data.
 
-export const LIBRARY_PUBLIC_RELEASED = false;
+export const LIBRARY_PUBLIC_RELEASED = true;
 
 export type LibraryMode = "off" | "private" | "public";
 
