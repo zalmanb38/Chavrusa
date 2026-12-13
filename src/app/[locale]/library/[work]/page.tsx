@@ -7,7 +7,7 @@ import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/cop
 import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
 import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, workTitles, type LibraryState } from "@/lib/library/view";
 import { Ornament } from "@/components/library/Ornament";
-import { resourceGridClass } from "@/lib/library/grid";
+import { resourceRowClass } from "@/lib/library/grid";
 import { unitCopyKey, unitOf } from "@/lib/library/units";
 import { FormatIcon } from "@/components/library/ResultCard";
 import { dafKey } from "@/lib/library/reference";
@@ -458,7 +458,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     </h2>
                     <Ornament variant="rule" className="mt-2" />
                     <p className="mt-1 text-slate-700">{t(g.desc)}</p>
-                    <ul dir="rtl" className={`mt-4 grid gap-4 ${resourceGridClass(list.length)}`}>
+                    <ul dir="rtl" className={`mt-4 ${resourceRowClass(list.length)}`}>
                       {list.map((item) => {
                         const isFeatured = view.featured?.item.resource.id === item.resource.id;
                         return (
@@ -486,7 +486,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   {t("resCount", { count: view.ranked.length })}
                 </h2>
                 <Ornament variant="rule" className="mt-2" />
-                <ul dir="rtl" className={`mt-4 grid gap-4 ${resourceGridClass(view.ranked.length)}`}>
+                <ul dir="rtl" className={`mt-4 ${resourceRowClass(view.ranked.length)}`}>
                   {view.ranked.map((item) => (
                     <ResultCard work={work} locale={locale}
                       key={item.resource.id}
