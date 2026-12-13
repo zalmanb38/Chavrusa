@@ -1,5 +1,5 @@
 import { Ornament } from "@/components/library/Ornament";
-import { seferGridClass } from "@/lib/library/grid";
+import { seferRowClass } from "@/lib/library/grid";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -111,7 +111,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                     <Ornament variant="rule" className="mt-2" />
                   </div>
                 ) : null}
-                <ul dir="rtl" className={`grid gap-4 ${seferGridClass(g.works.length)}`}>
+                <ul dir="rtl" className={seferRowClass(g.works.length)}>
             {g.works.map((w) => {
               const titles = shortWorkTitles(w);
               return (

@@ -1,11 +1,11 @@
 import { Ornament } from "@/components/library/Ornament";
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ResultCard, { FormatIcon } from "@/components/library/ResultCard";
 import { browseAssociation, browseCounts, browseResources, parseBrowseScope, sortBySubject, subjectOrder } from "@/lib/library/browse";
+import { resourceRowClass } from "@/lib/library/grid";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary } from "@/lib/library/data";
 import { parseFormatFilter, subjectSlug } from "@/lib/library/view";
@@ -68,6 +68,12 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
     const q = p.toString();
     return q ? `?${q}` : "";
   };
+  const groups: { subject: string | null; rows: typeof rows }[] = [];
+  for (const row of rows) {
+    const last = groups[groups.length - 1];
+    if (last && last.subject === row.subject) last.rows.push(row);
+    else groups.push({ subject: row.subject, rows: [row] });
+  }
   const chip = (active: boolean) =>
     `inline-flex min-h-11 items-center rounded-full border px-4 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
       active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"
@@ -149,21 +155,19 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
           ) : null}
         </nav>
         <h2 className="font-serif text-2xl text-[#0e2445]">{t("resCount", { count: matched.length })}</h2>
-        <ul dir="rtl" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {rows.map(({ subject, resource: r }, i) => (
-            <Fragment key={r.id}>
-              {i === 0 || rows[i - 1].subject !== subject ? (
-                <li role="presentation" className="mt-4 first:mt-0 sm:col-span-2 lg:col-span-3">
-                  <h3 className="font-serif text-3xl text-[#0e2445]">
-                    {subject === null ? t("browseStandalone") : libraryCategory(locale, subject)}
-                  </h3>
-                  <Ornament variant="rule" className="mt-2" />
-                </li>
-              ) : null}
-              <ResultCard item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
-            </Fragment>
-          ))}
-        </ul>
+        {groups.map((g, gi) => (
+          <section key={g.subject ?? "general"} className={gi === 0 ? "mt-4" : "mt-10"}>
+            <h3 className="font-serif text-3xl text-[#0e2445]">
+              {g.subject === null ? t("browseStandalone") : libraryCategory(locale, g.subject)}
+            </h3>
+            <Ornament variant="rule" className="mt-2" />
+            <ul dir="rtl" className={`mt-4 ${resourceRowClass(g.rows.length)}`}>
+              {g.rows.map(({ resource: r }) => (
+                <ResultCard key={r.id} item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
+              ))}
+            </ul>
+          </section>
+        ))}
         <p className="mt-6 text-[14.5px] text-slate-600">{t("showing", { shown: list.length, total: matched.length })}</p>
         {matched.length > list.length ? (
           <Link

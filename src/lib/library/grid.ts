@@ -1,5 +1,8 @@
-// Balanced card grids: when a list needs more than one row, use the fewest columns that still fit it in that many rows,
-// so five cards read 3 + 2 (not 4 + 1) and four read 2 + 2. Static class names so Tailwind can see them.
+// Balanced card rows. Cards sit in a wrapping row that centres a short last row, so no empty corner is left:
+//   - a list that needs more than one row uses the fewest columns that still fit it in that many rows
+//     (five cards read 3 + 2, not 4 + 1; four read 2 + 2),
+//   - a list that fits one row keeps the full column width and is centred (a lone card is one column wide, never a full-width bar).
+// Static class names so Tailwind can see them. The list keeps its own `dir`, so rows still start on the correct side.
 
 /** Columns for n cards when at most `max` fit in a row. */
 export function balancedCols(n: number, max: number): number {
@@ -8,16 +11,26 @@ export function balancedCols(n: number, max: number): number {
   return Math.min(max, Math.ceil(n / rows));
 }
 
-const LG = ["", "lg:grid-cols-1", "lg:grid-cols-2", "lg:grid-cols-3", "lg:grid-cols-4"];
-const XL = ["", "xl:grid-cols-1", "xl:grid-cols-2", "xl:grid-cols-3", "xl:grid-cols-4"];
-const SM = ["", "sm:grid-cols-1", "sm:grid-cols-2"];
-
-/** Sefer grids: 1 column on phones, 2 on small screens, balanced up to 3 (large) and 4 (extra large). */
-export function seferGridClass(n: number): string {
-  return `grid-cols-1 min-[420px]:grid-cols-2 ${LG[balancedCols(n, 3)]} ${XL[balancedCols(n, 4)]}`;
+/** The column count a breakpoint should use for n cards: balanced when wrapping, otherwise the full count (so one row is centred). */
+export function rowCols(n: number, max: number): number {
+  return n > max ? balancedCols(n, max) : max;
 }
 
-/** Resource grids: balanced up to 2 (small) and 3 (large). */
-export function resourceGridClass(n: number): string {
-  return `${SM[balancedCols(n, 2)]} ${LG[balancedCols(n, 3)]}`;
+const W1 = "[&>li]:w-full";
+const BASE = ["", W1];
+const M420 = ["", "[&>li]:min-[420px]:w-full", "[&>li]:min-[420px]:w-[calc((100%-1rem)/2)]"];
+const SM = ["", "[&>li]:sm:w-full", "[&>li]:sm:w-[calc((100%-1rem)/2)]"];
+const LG = ["", "[&>li]:lg:w-full", "[&>li]:lg:w-[calc((100%-1rem)/2)]", "[&>li]:lg:w-[calc((100%-2rem)/3)]"];
+const XL = ["", "[&>li]:xl:w-full", "[&>li]:xl:w-[calc((100%-1rem)/2)]", "[&>li]:xl:w-[calc((100%-2rem)/3)]", "[&>li]:xl:w-[calc((100%-3rem)/4)]"];
+
+export const ROW = "flex flex-wrap justify-center gap-4";
+
+/** Sefer rows: 1 column on phones, 2 on small screens, up to 3 (large) and 4 (extra large). */
+export function seferRowClass(n: number): string {
+  return `${ROW} ${BASE[1]} ${M420[2]} ${LG[rowCols(n, 3)]} ${XL[rowCols(n, 4)]}`;
+}
+
+/** Resource rows: 1 column on phones, up to 2 (small) and 3 (large). */
+export function resourceRowClass(n: number): string {
+  return `${ROW} ${BASE[1]} ${SM[rowCols(n, 2)]} ${LG[rowCols(n, 3)]}`;
 }
