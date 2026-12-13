@@ -7,7 +7,7 @@ import { loadLib } from "./library-ts.mjs";
 const g = loadLib("grid");
 const nav = loadLib("subjectnav");
 const catalogue = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
-const src = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
+const src = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
 test("Nevi'im and Kesuvim: four per row from lg, phones one or two, a short row stays centred", () => {
   const c = g.fourUpRowClass();
@@ -55,8 +55,17 @@ test("Bavli and Yerushalmi are told apart; the switch appears only when both exi
   assert.equal(nav.talmudKindOf(yer), "yerushalmi");
   assert.deepEqual(nav.talmudKindsIn([bavli, bavli]), ["bavli"]);
   assert.deepEqual(nav.talmudKindsIn([yer, bavli]), ["bavli", "yerushalmi"]);
+  // The live catalogue may be Bavli only (as today) or gain Yerushalmi later: either way the result must be a valid, Bavli-first
+  // list, and a switch (two kinds) is offered exactly when a Yerushalmi Sefer is catalogued.
   const gemara = catalogue.works.filter((w) => w.category === "Gemara");
-  assert.deepEqual(nav.talmudKindsIn(gemara), ["bavli"], "today's catalogue is Bavli only, so no switch is shown");
+  const kinds = nav.talmudKindsIn(gemara);
+  assert.ok(kinds.length >= 1 && kinds[0] === "bavli", "Bavli always leads");
+  assert.deepEqual(kinds, gemara.some((w) => nav.talmudKindOf(w) === "yerushalmi") ? ["bavli", "yerushalmi"] : ["bavli"]);
+  assert.equal(kinds.length > 1, gemara.some((w) => nav.talmudKindOf(w) === "yerushalmi"), "the switch appears only with a Yerushalmi Sefer");
+  // Both scenarios, on synthetic expansions of the catalogue.
+  assert.deepEqual(nav.talmudKindsIn([bavli, bavli, { title: "Rashi on Brachos", hebrewTitle: "רש״י על ברכות" }]), ["bavli"], "Bavli-only scenario, no switch");
+  const withYer = [...gemara, { title: "Talmud Yerushalmi: Brachos", hebrewTitle: "תלמוד ירושלמי — ברכות" }];
+  assert.deepEqual(nav.talmudKindsIn(withYer), ["bavli", "yerushalmi"], "combined Bavli and Yerushalmi scenario");
 });
 
 test("bilingual collection labels split Hebrew first", () => {
@@ -95,8 +104,10 @@ test("the Sefer page: Perek / Possuk fields use the approved wording; Parsha cou
 test("the reference box is followed directly by Library and subject navigation", () => {
   const p = src("src/app/[locale]/library/[work]/page.tsx");
   const form = p.indexOf("</form>\n        ) : null}\n");
-  const crumb = p.indexOf('<nav aria-label="breadcrumb" className={`${view.box');
-  assert.ok(form > 0 && crumb > form && crumb - form < 120, "breadcrumb immediately after the reference box");
+  const crumb = p.indexOf("<BackLinks");
+  assert.ok(form > 0 && crumb > form && crumb - form < 200, "back links immediately after the reference box");
+  assert.equal((p.match(/<BackLinks/g) ?? []).length, 1, "one set of back links, no duplicate breadcrumb in the hero");
+  assert.ok(!p.includes('<nav aria-label="breadcrumb"'), "no small text breadcrumb left");
 });
 
 test("signed-in navigation order: Browse, Requests, Torah Library, My Profile, FAQ, then admin", () => {

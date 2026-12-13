@@ -35,3 +35,43 @@ export function compactGroup(subject: string, count: number): boolean {
 
 /** Subjects whose collection navigation is shown prominently (boxed, larger): the seven Rebbeim. */
 export const PROMINENT_NAV_SUBJECTS: readonly string[] = ["Chabad Chassidus"];
+
+// ── Same-page section navigation ─────────────────────────────────────────────────────────────────────────────────────────
+// On a subject page every collection is its own section with a stable, shareable anchor (/library/subject/tanach#neviim).
+// The collection chips are plain in-page links to those anchors, so choosing one scrolls (smoothly, unless the visitor prefers
+// reduced motion) without reloading or hiding the other collections. An anchor is only ever offered for a section that is
+// rendered: every collection with at least one Sefer always renders its section, capped so a very large subject stays light, and
+// a capped section links to its own scoped, paged view (?c=) for the rest.
+
+/** Sefarim shown per collection section before "show more". */
+export const SECTION_PAGE = 60;
+/** Above this many collections in one subject, each section shows fewer Sefarim so the page stays light. */
+export const MANY_COLLECTIONS = 12;
+export const SECTION_PAGE_WHEN_MANY = 12;
+
+export function sectionCap(collectionCount: number): number {
+  return collectionCount > MANY_COLLECTIONS ? SECTION_PAGE_WHEN_MANY : SECTION_PAGE;
+}
+
+/** ids already used on the subject page, so an anchor can never shadow them. */
+export const RESERVED_IDS: readonly string[] = ["subject-q", "main", "content", "top"];
+
+export type SectionPlan = { collection: string; anchor: string; total: number; shown: number; truncated: boolean };
+
+/**
+ * One section per collection, in the order given, each with a unique anchor derived from the collection's slug.
+ * `slugOf` is the site's subject-slug function. Anchors are made unique and never collide with ids the page itself uses.
+ */
+export function planSections(groups: readonly { collection: string; count: number }[], slugOf: (c: string) => string, reserved: readonly string[] = RESERVED_IDS): SectionPlan[] {
+  const kept = groups.filter((g) => g.count > 0);
+  const cap = sectionCap(kept.length);
+  const used = new Set(reserved);
+  return kept.map((g) => {
+    const base = slugOf(g.collection) || "section";
+    let anchor = base;
+    for (let n = 2; used.has(anchor); n++) anchor = `${base}-${n}`;
+    used.add(anchor);
+    const shown = Math.min(g.count, cap);
+    return { collection: g.collection, anchor, total: g.count, shown, truncated: g.count > shown };
+  });
+}
