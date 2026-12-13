@@ -262,6 +262,9 @@ begin
   if p_status is not null and p_status not in ('saved', 'learning', 'done') then raise exception 'bad_status' using errcode = 'P0001'; end if;
   if p_note is not null and not private.learning_note_ok(p_note) then raise exception 'bad_note' using errcode = 'P0001'; end if;
 
+  -- Same per-member lock as add and delete-all: every write by one member happens one after another, so a
+  -- delete-all is a clean barrier (nothing it overlaps with can leave a half-deleted or half-updated state).
+  perform pg_advisory_xact_lock(hashtextextended(v_uid::text, 54));
   update public.shelf_items s
      set status = coalesce(p_status, s.status), note = coalesce(p_note, s.note)
    where s.id = p_id and s.user_id = v_uid;
@@ -290,6 +293,9 @@ begin
   if p_location is null or p_location not in ('diaspora', 'israel') then raise exception 'bad_location' using errcode = 'P0001'; end if;
   if p_week_starts_on is null or p_week_starts_on not in ('sunday', 'monday') then raise exception 'bad_week' using errcode = 'P0001'; end if;
 
+  -- One member's writes are serialized (see learning_shelf_update); two saves race to a single, whole, valid row,
+  -- and a save can never reappear half-way through a delete-all.
+  perform pg_advisory_xact_lock(hashtextextended(v_uid::text, 54));
   insert into public.learning_settings (id, timezone, location, week_starts_on)
     values (v_uid, p_timezone, p_location, p_week_starts_on)
   on conflict (id) do update

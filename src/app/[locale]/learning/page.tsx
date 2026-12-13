@@ -6,7 +6,7 @@ import { Ornament } from "@/components/library/Ornament";
 import { describeRow } from "@/lib/learning-center/display";
 import { browseHrefForTopic, topicForWork } from "@/lib/learning-center/matching";
 import { requireMember } from "@/lib/learning-center/page";
-import { libraryProjection, loadShelf } from "@/lib/learning-center/server";
+import { libraryProjection, loadSettings, loadShelf } from "@/lib/learning-center/server";
 import { continueLearning, recentFirst, type ShelfRow } from "@/lib/learning-center/shelf";
 import { resolveKey } from "@/lib/learning-center/item-key";
 import { pageMetadata } from "@/lib/seo";
@@ -21,6 +21,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ locale, path: "/learning", title: t("metaTitle"), description: t("metaDescription"), noindex: true });
 }
 
+/** A session time in the member's saved time zone (server time would be wrong for almost everyone). */
+function formatSession(locale: string, timeZone: string, iso: string): string {
+  const when = new Date(iso);
+  try {
+    return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone }).format(when);
+  } catch {
+    return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(when);
+  }
+}
+
 interface UpcomingSession { id: string; scheduled_at: string; connect_request_id: string }
 
 export default async function LearningOverview({ params }: Props) {
@@ -31,8 +41,9 @@ export default async function LearningOverview({ params }: Props) {
   const projection = libraryProjection();
 
   const nowIso = new Date().toISOString();
-  const [shelf, sessionsRes, pendingRes, unreadRes] = await Promise.all([
+  const [shelf, settings, sessionsRes, pendingRes, unreadRes] = await Promise.all([
     loadShelf(supabase, user.id),
+    loadSettings(supabase, user.id),
     supabase.from("study_sessions").select("id, scheduled_at, connect_request_id").eq("status", "confirmed").gte("scheduled_at", nowIso).order("scheduled_at", { ascending: true }).limit(3),
     supabase.from("connect_requests").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).eq("status", "pending"),
     supabase.from("messages").select("id", { count: "exact", head: true }).neq("sender_id", user.id).is("read_at", null),
@@ -139,7 +150,7 @@ export default async function LearningOverview({ params }: Props) {
                   <li key={s.id}>
                     <Link href={`/matches/${s.connect_request_id}`} className="block min-h-11 rounded-lg border border-[#e1e5ec] px-3 py-2 hover:border-[#c48f2a]">
                       <span className="block text-[15.5px] font-semibold text-[#0e2445]">
-                        <time dateTime={s.scheduled_at}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(s.scheduled_at))}</time>
+                        <time dateTime={s.scheduled_at}>{formatSession(locale, settings.timezone, s.scheduled_at)}</time>
                       </span>
                       {partnerName.get(s.connect_request_id) ? <span className="block text-[14px] text-[#55657c]">{t("withPartner", { name: partnerName.get(s.connect_request_id) as string })}</span> : null}
                     </Link>

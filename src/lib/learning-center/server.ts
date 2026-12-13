@@ -15,6 +15,9 @@ export const SHELF_COLUMNS = "id, item_key, kind, status, note, created_at, upda
 
 export { isUuid, readJson, sameOrigin } from "./request-guard";
 
+/** Every Learning API answer, success or error, is private to the caller and never stored by a browser or shared cache. */
+export const noStore = { "Cache-Control": "private, no-store" } as const;
+
 export type ApiContext =
   | { ok: true; supabase: SupabaseClient; user: User }
   | { ok: false; response: NextResponse };
@@ -29,17 +32,15 @@ export async function learningApi(request: Request, mutating: boolean, opts: { o
     return { ok: false, response: NextResponse.json({ error: "not_found" }, { status: 404, headers: noStore }) };
   }
   if (mutating && !sameOrigin(request)) {
-    return { ok: false, response: NextResponse.json({ error: "forbidden" }, { status: 403 }) };
+    return { ok: false, response: NextResponse.json({ error: "forbidden" }, { status: 403, headers: noStore }) };
   }
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) {
-    return { ok: false, response: NextResponse.json({ error: "unauthenticated" }, { status: 401 }) };
+    return { ok: false, response: NextResponse.json({ error: "unauthenticated" }, { status: 401, headers: noStore }) };
   }
   return { ok: true, supabase, user };
 }
-
-export const noStore = { "Cache-Control": "private, no-store" } as const;
 
 /** A database read or write failed. Carries only a fixed code (never message text, which could echo a member's own content). */
 export class LearningDataError extends Error {
@@ -117,11 +118,23 @@ export async function learningLibraryContext(): Promise<{ signedIn: boolean; sav
   if (!learningCenterEnabled()) return null;
   try {
     const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return { signedIn: false, saved: new Set() };
-    const { data } = await supabase.from("shelf_items").select("item_key").eq("user_id", user.id).limit(500);
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (!user) {
+      // No session at all is a visitor who is not signed in. Any other failure means we cannot tell, so show nothing.
+      if (!authError || authError.name === "AuthSessionMissingError") return { signedIn: false, saved: new Set() };
+      logFailure("library auth check", { code: authError.name });
+      return null;
+    }
+    const { data, error } = await supabase.from("shelf_items").select("item_key").eq("user_id", user.id).limit(500);
+    if (error) {
+      // Never pretend the shelf is empty (that would offer "Save" on items already saved) or that the member is signed out.
+      // The Library page simply shows no Save controls this time; nothing else about it changes.
+      logFailure("library saved-state read", error);
+      return null;
+    }
     return { signedIn: true, saved: new Set((data ?? []).map((r: { item_key: string }) => r.item_key)) };
   } catch {
-    return { signedIn: false, saved: new Set() };
+    logFailure("library saved-state read", { code: "exception" });
+    return null;
   }
 }

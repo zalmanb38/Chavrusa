@@ -5,7 +5,7 @@ import { Ornament } from "@/components/library/Ornament";
 export type LearningTab = "overview" | "shelf" | "settings";
 
 /** Navy hero and tab bar shared by the three Learning Center pages. */
-export default async function LearningHeader({ active, title, intro }: { active: LearningTab; title: string; intro?: string }) {
+export default async function LearningHeader({ active, title, intro, bare = false }: { active: LearningTab; title: string; intro?: string; bare?: boolean }) {
   const t = await getTranslations("Learning");
   const tabs: { id: LearningTab; href: string; label: string }[] = [
     { id: "overview", href: "/learning", label: t("tabOverview") },
@@ -19,7 +19,7 @@ export default async function LearningHeader({ active, title, intro }: { active:
         <h1 className="mt-2 font-serif text-5xl leading-tight sm:text-7xl">{title}</h1>
         <Ornament className="mt-4" />
         {intro ? <p className="mx-auto mt-4 max-w-2xl text-[17px] leading-relaxed text-slate-200">{intro}</p> : null}
-        <nav aria-label={t("tabsLabel")} className="mt-6 flex flex-wrap justify-center gap-2">
+        {bare ? null : <nav aria-label={t("tabsLabel")} className="mt-6 flex flex-wrap justify-center gap-2">
           {tabs.map((tab) => (
             <Link
               key={tab.id}
@@ -32,7 +32,7 @@ export default async function LearningHeader({ active, title, intro }: { active:
               {tab.label}
             </Link>
           ))}
-        </nav>
+        </nav>}
       </div>
     </section>
   );

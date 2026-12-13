@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import DataControls from "@/components/learning/DataControls";
 import LearningHeader from "@/components/learning/LearningHeader";
 import SettingsForm from "@/components/learning/SettingsForm";
-import { Ornament } from "@/components/library/Ornament";
+import YourDataCard from "@/components/learning/YourDataCard";
 import { requireMember } from "@/lib/learning-center/page";
 import { loadSettings } from "@/lib/learning-center/server";
 import { timeZoneChoices } from "@/lib/learning-center/settings";
@@ -41,12 +40,7 @@ export default async function SettingsPage({ params }: Props) {
             }}
           />
         </section>
-        <section className={card} aria-labelledby="data-h">
-          <h2 id="data-h" className="font-serif text-3xl text-[#0e2445]">{t("yourDataH")}</h2>
-          <Ornament variant="rule" className="mt-2" />
-          <p className="mt-4 mb-5 text-[16px] leading-relaxed text-[#1b2430]">{t("yourDataBody")}</p>
-          <DataControls labels={{ exportBtn: t("exportBtn"), deleteBtn: t("deleteBtn"), confirm: t("deleteConfirm"), yes: t("deleteYes"), cancel: t("cancel"), done: t("deleteDone"), failed: t("failed") }} />
-        </section>
+        <YourDataCard />
       </div>
     </div>
   );

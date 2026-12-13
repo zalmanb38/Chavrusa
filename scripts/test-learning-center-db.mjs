@@ -170,7 +170,7 @@ test("simultaneous adds: duplicates make one row; the cap holds under a burst", 
   await assert.rejects(add("work:W0001"), /shelf_full/);
   assert.equal((await db.query("delete from public.shelf_items where item_key = 'resource:R1000'")).affectedRows, 1);
   assert.equal((await add("work:W0001")).created, true);
-  assert.ok((MIGRATION.match(/pg_advisory_xact_lock\(hashtextextended\(v_uid::text, 54\)\)/g) ?? []).length >= 2, "the functions take the per-member lock");
+  assert.equal((MIGRATION.match(/pg_advisory_xact_lock\(hashtextextended\(v_uid::text, 54\)\)/g) ?? []).length, 4, "add, update, settings save and delete-all all take the same per-member lock");
 });
 
 test("validation lives in the database: shapes, status, notes, time zones, enumerations", { skip }, async () => {

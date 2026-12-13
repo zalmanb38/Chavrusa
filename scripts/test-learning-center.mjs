@@ -112,34 +112,61 @@ test("unknown, withdrawn or mismatched keys resolve to nothing", () => {
 
 // ---------- Library ID stability (the one hard dependency) ----------
 
-test("permanent identity: released Library IDs keep their meaning, and new IDs are never reused", () => {
-  const baseline = JSON.parse(read("scripts/fixtures/library-id-baseline.json"));
+test("permanent identity: a released Library ID keeps its meaning in every release, and withdrawn IDs are never reused", async () => {
+  const { workFingerprint, resourceFingerprint } = await import("./library-identity.mjs");
+  const ledger = JSON.parse(read("scripts/fixtures/library-id-baseline.json"));
+  const amendments = JSON.parse(read("scripts/fixtures/library-id-amendments.json")).amendments;
   const withdrawn = new Set(JSON.parse(read("src/content/library/withdrawals.json")).withdrawn);
   const works = new Map(catalogue.works.map((w) => [w.id, w]));
   const resources = new Map(catalogue.resources.map((r) => [r.id, r]));
   // No fixed catalogue size: the ledger only grows (the original release held 208 works and 350 resources).
-  assert.ok(Object.keys(baseline.works).length >= 208);
-  assert.ok(Object.keys(baseline.resources).length >= 350);
+  assert.ok(Object.keys(ledger.works).length >= 208);
+  assert.ok(Object.keys(ledger.resources).length >= 350);
   for (const id of withdrawn) {
     assert.ok(!works.has(id) && !resources.has(id), `withdrawn ID ${id} is back in the catalogue: withdrawn IDs are never reused`);
   }
-  for (const [id, title] of Object.entries(baseline.works)) {
+  const same = (id, kind, was, now) =>
+    was.fp === now || amendments.some((a) => a.id === id && a.from === was.fp && a.to === now);
+  for (const [id, was] of Object.entries(ledger.works)) {
     const w = works.get(id);
-    if (!w) { assert.ok(withdrawn.has(id), `work ${id} vanished without a withdrawal record`); continue; }
-    assert.equal(w.title, title, `work ${id} now names a different Sefer`);
+    if (!w) { assert.ok(withdrawn.has(id), `work ${id} (${was.label}) vanished without a withdrawal record`); continue; }
+    assert.ok(same(id, "work", was, workFingerprint(w)), `work ${id} (${was.label}) now names a different Sefer or bookmark scheme: ${w.title}`);
   }
-  for (const [id, provider] of Object.entries(baseline.resources)) {
+  for (const [id, was] of Object.entries(ledger.resources)) {
     const r = resources.get(id);
-    if (!r) { assert.ok(withdrawn.has(id), `resource ${id} vanished without a withdrawal record`); continue; }
-    assert.equal(r.provider, provider, `resource ${id} now belongs to a different provider`);
+    if (!r) { assert.ok(withdrawn.has(id), `resource ${id} (${was.label}) vanished without a withdrawal record`); continue; }
+    assert.ok(same(id, "resource", was, resourceFingerprint(r)), `resource ${id} (${was.label}) now has a different provider, title, address or Sefer: ${r.provider}: ${r.title}`);
   }
   // Every ID in the catalogue is bookmarkable: it fits the key shape the database enforces.
   for (const id of works.keys()) assert.match(`work:${id}`, key.KEY_PATTERN, `work ${id} cannot be saved`);
   for (const id of resources.keys()) assert.match(`resource:${id}`, key.KEY_PATTERN, `resource ${id} cannot be saved`);
-  // Records published after the ledger snapshot are deliberately NOT required to be in it, so ongoing Library publication
-  // is never blocked by this test; the ledger is refreshed periodically (append-only) to widen protection.
   assert.equal(new Set(works.keys()).size, catalogue.works.length, "work IDs are unique");
   assert.equal(new Set(resources.keys()).size, catalogue.resources.length, "resource IDs are unique");
+  // Records published after the last ledger refresh are deliberately NOT required to be in it, so Library publication is
+  // never blocked by this test; they are protected from the next refresh (scripts/refresh-library-id-ledger.mjs).
+});
+
+test("the identity fingerprint notices a changed address, provider, title, Sefer or scheme, and ignores harmless edits", async () => {
+  const { workFingerprint, resourceFingerprint } = await import("./library-identity.mjs");
+  const r = { id: "R9", provider: "P", title: "T", url: "https://a.example/x", associations: [{ workId: "W2" }, { workId: "W1" }], order: 1 };
+  const base = resourceFingerprint(r);
+  assert.equal(resourceFingerprint({ ...r, order: 99, language: "he", format: "audio" }), base, "ordering and descriptive fields do not matter");
+  assert.equal(resourceFingerprint({ ...r, associations: [{ workId: "W1" }, { workId: "W2" }, { workId: "W1" }] }), base, "association order and duplicates do not matter");
+  assert.notEqual(resourceFingerprint({ ...r, url: "https://b.example/x" }), base, "same provider, different address");
+  assert.notEqual(resourceFingerprint({ ...r, associations: [{ workId: "W3" }] }), base, "moved to another Sefer");
+  assert.notEqual(resourceFingerprint({ ...r, associations: [] }), base, "association removed");
+  assert.notEqual(resourceFingerprint({ ...r, provider: "Q" }), base);
+  assert.notEqual(resourceFingerprint({ ...r, title: "U" }), base);
+  const w = { id: "W9", title: "Tanya", scheme: "numeric", category: "A" };
+  assert.equal(workFingerprint({ ...w, category: "B", order: 5 }), workFingerprint(w), "reclassifying a Sefer is allowed");
+  assert.notEqual(workFingerprint({ ...w, scheme: "bavli" }), workFingerprint(w), "a changed bookmark scheme changes what a saved place means");
+  assert.notEqual(workFingerprint({ ...w, title: "Other" }), workFingerprint(w));
+});
+
+test("the ledger refresh is append-only, refuses a changed meaning and a revived withdrawn ID, and leaves new IDs alone otherwise", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const out = execFileSync(process.execPath, ["scripts/refresh-library-id-ledger.mjs", "--check"], { cwd: root, encoding: "utf8" });
+  assert.match(out, /would add \d+ new IDs/);
 });
 
 test("a withdrawn Sefer or resource shows as unavailable instead of vanishing or resolving", () => {
@@ -359,6 +386,11 @@ test("every Learning API route goes through the guard and never uses the service
       assert.equal(m[2], "true", `${r} ${m[1]} must check the origin`);
     }
   }
+  // Every answer from every route (errors included) is private and uncacheable.
+  for (const r of [...routes, "src/lib/learning-center/server.ts"]) {
+    for (const m of read(r).matchAll(/NextResponse\.json\([^;]*;/g)) assert.match(m[0], /noStore/, `${r}: ${m[0].slice(0, 80)} lacks Cache-Control: private, no-store`);
+  }
+  assert.match(read("src/app/api/learning/export/route.ts"), /\.\.\.noStore/);
   const server = read("src/lib/learning-center/server.ts").replace(/\r\n/g, "\n");
   assert.match(server, /learningCenterEnabled\(\)/);
   assert.doesNotMatch(server, /console\.error\([^)]*\.message/, "no private-content-bearing error logs");
@@ -370,32 +402,90 @@ test("every Learning API route goes through the guard and never uses the service
   assert.match(read("src/app/api/learning/export/route.ts"), /status: 500/);
 });
 
+test("a member's own data page works while the feature is off; Library saved-state failures are never shown as empty", () => {
+  const page = read("src/app/[locale]/learning/your-data/page.tsx");
+  assert.match(page, /requireOwner\(/);
+  assert.doesNotMatch(page, /requireMember|learningCenterEnabled/);
+  const pageLib = read("src/lib/learning-center/page.ts");
+  assert.match(pageLib, /export async function requireOwner/);
+  assert.match(pageLib, /requireMember[\s\S]*?learningCenterEnabled\(\)\) notFound\(\)/);
+  const server = read("src/lib/learning-center/server.ts");
+  const ctx = server.slice(server.indexOf("export async function learningLibraryContext"));
+  assert.match(ctx, /if \(error\) \{[\s\S]*?return null;/, "a failed saved-state read hides Save controls instead of showing an empty shelf");
+  assert.doesNotMatch(ctx, /catch \{\s*return \{ signedIn: false/, "a failure is not reported as signed-out");
+  const controls = read("src/components/learning/DataControls.tsx");
+  assert.match(controls, /<button[^>]*onClick=\{download\}/, "download is a button that reports failure");
+  assert.doesNotMatch(controls, /<a href="\/api\/learning\/export"/, "no bare download link that would save an error response");
+  assert.match(controls, /Escape/);
+  assert.match(controls, /\.focus\(\)/);
+});
+
+test("the staging check is guarded: explicit confirmation, never production, never a service-role key, no schema changes", () => {
+  const s = read("scripts/staging/learning-center-staging-check.mjs");
+  assert.match(s, /LC_STAGING_I_CONFIRM_THIS_IS_NOT_PRODUCTION/);
+  assert.match(s, /chavrusalink/);
+  assert.doesNotMatch(s.replace(/^\/\/.*$/gm, ""), /service_role|SERVICE_ROLE|apply_migration|create table|alter table/i);
+  assert.ok(!/test-.*\.mjs$/.test("learning-center-staging-check.mjs"), "named so `node --test scripts/test-*.mjs` never runs it");
+});
+
 const guard = loadLearning("request-guard");
 const mkReq = (h, body) => new Request("https://chavrusalink.com/api/learning/shelf", { method: "POST", headers: h, body });
 
-test("the origin check refuses another site and anything that does not say it is ours", () => {
-  const mk = (h) => ({ headers: new Headers(h) });
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com", origin: "https://chavrusalink.com" })), true);
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com", origin: "https://evil.example" })), false);
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com", origin: "https://chavrusalink.com.evil.example" })), false);
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com", origin: "null" })), false);
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com", origin: "not a url" })), false);
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com", "sec-fetch-site": "same-origin" })), true);
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com", "sec-fetch-site": "cross-site" })), false);
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com", "sec-fetch-site": "same-site" })), false);
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com", "sec-fetch-site": "none" })), false);
-  assert.equal(guard.sameOrigin(mk({ host: "chavrusalink.com" })), false, "no Origin and no Fetch Metadata");
+test("the origin check refuses another site, another scheme and anything that does not say it is ours", () => {
+  const mk = (h, url = "https://chavrusalink.com/api/learning/shelf") => ({ url, headers: new Headers(h) });
+  const H = "chavrusalink.com";
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "https://chavrusalink.com" })), true);
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "https://CHAVRUSALINK.com" })), true, "host case is not significant");
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "http://chavrusalink.com" })), false, "same host on the other scheme");
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "https://chavrusalink.com:8443" })), false, "same host on another port");
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "https://user:pw@chavrusalink.com" })), false);
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "https://chavrusalink.com/path" })), false, "an Origin never has a path");
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "ftp://chavrusalink.com" })), false);
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "https://evil.example" })), false);
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "https://chavrusalink.com.evil.example" })), false);
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "null" })), false);
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "not a url" })), false);
+  assert.equal(guard.sameOrigin(mk({ origin: "https://chavrusalink.com" })), false, "no Host header");
+  // Behind a proxy the public scheme is the forwarded one; a local http server accepts only its own http origin.
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "https://chavrusalink.com", "x-forwarded-proto": "https" }, "http://chavrusalink.com/x")), true);
+  assert.equal(guard.sameOrigin(mk({ host: H, origin: "http://chavrusalink.com", "x-forwarded-proto": "https" }, "http://chavrusalink.com/x")), false);
+  assert.equal(guard.sameOrigin(mk({ host: "localhost:3131", origin: "http://localhost:3131" }, "http://localhost:3131/x")), true);
+  assert.equal(guard.sameOrigin(mk({ host: "localhost:3131", origin: "https://localhost:3131" }, "http://localhost:3131/x")), false);
+  assert.equal(guard.sameOrigin(mk({ host: H, "sec-fetch-site": "same-origin" })), true);
+  assert.equal(guard.sameOrigin(mk({ host: H, "sec-fetch-site": "cross-site" })), false);
+  assert.equal(guard.sameOrigin(mk({ host: H, "sec-fetch-site": "same-site" })), false);
+  assert.equal(guard.sameOrigin(mk({ host: H, "sec-fetch-site": "none" })), false);
+  assert.equal(guard.sameOrigin(mk({ host: H })), false, "no Origin and no Fetch Metadata");
 });
 
-test("write bodies must be small JSON objects", async () => {
+test("JSON media type: exactly application/json, optionally with a UTF-8 charset", () => {
+  for (const ok of ["application/json", "Application/JSON", "application/json; charset=utf-8", "application/json;charset=UTF-8", 'application/json; charset="utf-8"']) assert.equal(guard.isJsonContentType(ok), true, ok);
+  for (const bad of [null, "", "application/jsonp", "application/json-patch+json", "application/vnd.api+json", "application/jsonx", "text/json", "application/json; charset=latin1", "application/json; boundary=x", "application/json,text/plain", "xapplication/json"]) assert.equal(guard.isJsonContentType(bad), false, String(bad));
+});
+
+test("write bodies must be small JSON objects, measured in real UTF-8 bytes", async () => {
   const j = { "content-type": "application/json" };
   assert.deepEqual(plain(await guard.readJson(mkReq(j, '{"a":1}'))), { a: 1 });
   assert.equal(await guard.readJson(mkReq({ "content-type": "text/plain" }, '{"a":1}')), null, "form/plain posts are refused");
+  assert.equal(await guard.readJson(mkReq({ "content-type": "application/jsonp" }, '{"a":1}')), null, "not a prefix match");
   assert.equal(await guard.readJson(mkReq({ "content-type": "application/x-www-form-urlencoded" }, "a=1")), null);
   assert.equal(await guard.readJson(mkReq(j, "[1]")), null);
   assert.equal(await guard.readJson(mkReq(j, "null")), null);
   assert.equal(await guard.readJson(mkReq(j, "{bad")), null);
   assert.equal(await guard.readJson(mkReq(j, JSON.stringify({ n: "x".repeat(guard.MAX_BODY_BYTES) }))), null);
+  // Characters are not bytes: 3,000 Hebrew letters are 6,000 bytes (inside the limit), 5,000 are 10,000 bytes (outside it),
+  // although 5,000 characters is under 8,192.
+  assert.ok(await guard.readJson(mkReq(j, JSON.stringify({ n: "א".repeat(3000) }))));
+  assert.equal(await guard.readJson(mkReq(j, JSON.stringify({ n: "א".repeat(5000) }))), null, "5,000 two-byte characters = 10,000 bytes");
+  assert.equal(await guard.readJson(mkReq(j, JSON.stringify({ n: "😀".repeat(2500) }))), null, "four-byte characters");
+  // A body with no declared length is still capped while it is read, and a false length does not help.
+  const stream = new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('{"n":"' + "x".repeat(guard.MAX_BODY_BYTES))); c.enqueue(new TextEncoder().encode('"}')); c.close(); } });
+  assert.equal(await guard.readJson(new Request("https://chavrusalink.com/x", { method: "POST", headers: j, body: stream, duplex: "half" })), null);
+  assert.equal(await guard.readJson(mkReq({ ...j, "content-length": "5" }, JSON.stringify({ n: "x".repeat(guard.MAX_BODY_BYTES) }))), null);
+  assert.equal(await guard.readJson(mkReq({ ...j, "content-length": "abc" }, '{"a":1}')), null, "a malformed length is refused");
+  // Invalid UTF-8 is refused instead of being silently repaired.
+  const bad = new Request("https://chavrusalink.com/x", { method: "POST", headers: j, body: new Uint8Array([0x7b, 0x22, 0x61, 0x22, 0x3a, 0x22, 0xff, 0x22, 0x7d]) });
+  assert.equal(await guard.readJson(bad), null);
 });
 
 test("ids from the browser must be UUIDs", () => {
