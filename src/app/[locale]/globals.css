@@ -430,3 +430,19 @@ body:has([data-library]) header button:focus-visible {
     radial-gradient(ellipse 900px 340px at 50% 0, rgba(217, 178, 95, 0.16), transparent 70%),
     linear-gradient(#f9f6ee 0, #f7f8fa 420px);
 }
+
+/* Library header: the Log Out control is a button, not a link, so it did not pick up the light header text and showed
+   as dark text on navy. Give it the same light colour as the links, plus a thin gold outline so it reads as a control
+   (same height and focus ring as the other header controls). Wide header only; the menu chip keeps its own styling. */
+body:has([data-library]) header .library-logout {
+  color: #e9edf5;
+  background: transparent;
+  border: 1px solid rgba(232, 205, 138, 0.7);
+  border-radius: 9999px;
+  padding: 0 1rem;
+}
+body:has([data-library]) header .library-logout:hover {
+  color: #e8cd8a;
+  border-color: #e8cd8a;
+  text-decoration: none;
+}

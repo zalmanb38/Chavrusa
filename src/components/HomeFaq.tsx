@@ -47,7 +47,7 @@ export default function HomeFaq() {
       <div className="mt-4 max-w-[46rem]">
         {QUESTIONS.map((n) => (
           <details key={n} className="group border-b border-border">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-3.5 text-[17px] leading-snug font-semibold marker:content-none hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-3.5 text-[16px] leading-snug font-medium marker:content-none hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
               <span className="text-balance">{t(`q${n}`)}</span>
               <svg
                 aria-hidden="true"
