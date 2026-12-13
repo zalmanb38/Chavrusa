@@ -1,0 +1,152 @@
+// Local, deterministic title search over the approved projection.
+//
+// Ranking: exact title or alias (every tie kept), prefix, all tokens present,
+// then author / collection. Within a tier, editorial order then work ID. No
+// fuzzy matching, no popularity. A trailing reference ("Berachos 2a") is
+// split off and parsed separately; normalization is applied to titles only,
+// never to the reference.
+
+import { parseNumericInput, parseReferenceInput, type ParsedInput } from "./reference";
+import type { Work } from "./types";
+
+export const MAX_QUERY = 80;
+
+/** NFKC, case-fold, drop Hebrew points/cantillation, unify quotes, trim. */
+export function normalizeTitle(input: string): string {
+  return input
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, "")
+    .replace(/[\u05f3\u05f4\u2018\u2019\u201c\u201d'"`]/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+interface Entry {
+  work: Work;
+  /** Normalized title, Hebrew title and aliases. */
+  names: string[];
+  other: string;
+}
+
+export interface Index {
+  entries: Entry[];
+}
+
+/** "Talmud Bavli: Berachos" is also known by its last segment, "Berachos". */
+function withSegments(title: string): string[] {
+  const parts = title.split(/\s[—–-]\s|:\s/).map((p) => p.trim()).filter(Boolean);
+  return parts.length > 1 ? [title, parts[parts.length - 1]] : [title];
+}
+
+export function buildIndex(works: readonly Work[]): Index {
+  return {
+    entries: works.map((work) => ({
+      work,
+      names: [...new Set([work.title, work.hebrewTitle ?? "", ...work.aliases].flatMap(withSegments))]
+        .map(normalizeTitle)
+        .filter(Boolean),
+      other: normalizeTitle([work.author ?? "", work.collection ?? "", work.category].join(" ")),
+    })),
+  };
+}
+
+type Tier = 0 | 1 | 2 | 3;
+
+function tierOf(entry: Entry, q: string, tokens: string[]): Tier | null {
+  if (entry.names.includes(q)) return 0;
+  if (entry.names.some((n) => n.startsWith(q))) return 1;
+  if (entry.names.some((n) => tokens.every((t) => n.split(" ").some((w) => w.startsWith(t))))) {
+    return 2;
+  }
+  if (entry.other && tokens.every((t) => entry.other.includes(t))) return 3;
+  return null;
+}
+
+export function searchWorks(index: Index, query: string): Work[] {
+  const q = normalizeTitle(query.slice(0, MAX_QUERY));
+  if (!q) return [];
+  const tokens = q.split(" ");
+  const hits: { entry: Entry; tier: Tier }[] = [];
+  for (const entry of index.entries) {
+    const tier = tierOf(entry, q, tokens);
+    if (tier !== null) hits.push({ entry, tier });
+  }
+  hits.sort(
+    (a, b) =>
+      a.tier - b.tier ||
+      a.entry.work.order - b.entry.work.order ||
+      a.entry.work.id.localeCompare(b.entry.work.id),
+  );
+  return hits.map((h) => h.entry.work);
+}
+
+function referenceFits(work: Work, parsed: ParsedInput): boolean {
+  if (parsed.kind === "daf") return work.scheme === "bavli";
+  if (parsed.kind === "ambiguous-daf") return work.scheme === "bavli" || work.scheme === "numeric";
+  if (parsed.kind === "numeric") return work.scheme === "numeric";
+  return work.scheme !== null;
+}
+
+export interface QueryResult {
+  works: Work[];
+  /** A reference found at the end of the query, with the work it belongs to. */
+  reference: { work: Work; parsed: ParsedInput; raw: string } | null;
+  /**
+   * The same name is two kinds of work (Mishnah and Bavli Berachos) and the
+   * reference alone does not say which. Never guessed: the learner chooses.
+   */
+  ambiguous?: { raw: string; options: { work: Work; ref: string }[] };
+}
+
+/**
+ * Split "Berachos 2a" into a work and a reference. Tries every split point,
+ * longest title first; the reference is kept only if it parses.
+ */
+export function searchWithReference(index: Index, query: string): QueryResult {
+  const text = query.slice(0, MAX_QUERY).trim();
+  const words = text.split(/\s+/);
+  for (let cut = words.length - 1; cut >= 1; cut--) {
+    const titlePart = words.slice(0, cut).join(" ");
+    const refPart = words.slice(cut).join(" ");
+    let parsed: ParsedInput = parseReferenceInput(refPart);
+    if (parsed.kind === "unsupported") {
+      const n = parseNumericInput(refPart);
+      if (n.kind !== "numeric") continue;
+      parsed = n;
+    }
+    const works = searchWorks(index, titlePart).filter((w) => {
+      const q = normalizeTitle(titlePart);
+      return index.entries.find((e) => e.work.id === w.id)!.names.includes(q);
+    });
+    if (works.length >= 1) {
+      // A daf only means something in a Bavli tractate; "Berachos 2a" must not
+      // land on the Mishnah. If no work fits the reference, there is no
+      // reference, and the learner gets the works alone.
+      const fits = works.filter((w) => referenceFits(w, parsed));
+      if (fits.length > 1 && (parsed.kind === "ambiguous-daf" || parsed.kind === "perek")) {
+        // A bare number or a perek means a daf-in-a-tractate or a chapter,
+        // depending on the work. Offer each, with the reference as typed.
+        const n = parsed.kind === "perek" ? parsed.perek : parsed.daf;
+        return {
+          works,
+          reference: null,
+          ambiguous: {
+            raw: refPart,
+            options: fits.map((w) => ({ work: w, ref: w.scheme === "numeric" ? String(n) : refPart })),
+          },
+        };
+      }
+      if (fits.length > 0) return { works, reference: { work: fits[0], parsed, raw: refPart } };
+      // A chapter or chapter:number belongs to works with a numeric scheme
+      // ("Tanya 1", "Mishnah Berachos 1:1"). Never guessed for a daf work.
+      const num = parseNumericInput(refPart);
+      const numFits = works.filter((w) => w.scheme === "numeric");
+      if (num.kind === "numeric" && numFits.length > 0) {
+        return { works, reference: { work: numFits[0], parsed: num, raw: refPart } };
+      }
+      continue;
+    }
+  }
+  return { works: searchWorks(index, text), reference: null };
+}

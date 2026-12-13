@@ -1,0 +1,87 @@
+// Server-side loading of the library projection, behind the release switch.
+//
+// off      nothing is read; callers treat the library as not existing
+// private  the real local projection if it has been generated, else the
+//          synthetic fixture. Never available in a production build.
+// public   (after a separate release approval) the committed approved
+//          projection, src/content/library/catalogue.json.
+//
+// The real catalogue is read from disk at request time and is never imported,
+// so it cannot be bundled into a build by accident.
+
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import synthetic from "@/content/library/synthetic.json";
+import withdrawalsFile from "@/content/library/withdrawals.json";
+import { libraryMode, type LibraryMode } from "./release";
+import { buildIndex, type Index } from "./search";
+import { findWorkBySegment, workSlug } from "./view";
+import type { Projection } from "./types";
+import { validateProjection } from "./validate";
+import { applyWithdrawals, parseWithdrawals } from "./withdraw";
+
+export interface LoadedLibrary {
+  mode: Exclude<LibraryMode, "off">;
+  source: "synthetic" | "private" | "catalogue";
+  projection: Projection;
+  index: Index;
+}
+
+let cached: LoadedLibrary | null = null;
+
+function readJson(file: string): Projection {
+  return JSON.parse(readFileSync(file, "utf8")) as Projection;
+}
+
+/** The loaded library, or null when the library is switched off. */
+export function loadLibrary(): LoadedLibrary | null {
+  const mode = libraryMode();
+  if (mode === "off") return null;
+  if (cached && cached.mode === mode) return cached;
+
+  const root = process.cwd();
+  const publicFile = path.join(root, "src/content/library/catalogue.json");
+  const privateFile = path.join(root, "src/content/library/private/projection.json");
+
+  let source: LoadedLibrary["source"];
+  let projection: Projection;
+  if (mode === "public" && existsSync(publicFile)) {
+    source = "catalogue";
+    projection = readJson(publicFile);
+  } else if (mode === "private" && existsSync(privateFile)) {
+    source = "private";
+    projection = readJson(privateFile);
+  } else if (mode === "public") {
+    // Public never falls back to anything: no committed, authorized
+    // projection means an empty library, not sample or private data.
+    source = "catalogue";
+    projection = { schema: "chavrusa-library-projection-1", works: [], resources: [] };
+  } else {
+    source = "synthetic";
+    projection = synthetic as unknown as Projection;
+  }
+
+  // Withdrawals come off first, so no later stage can see them. The list is
+  // committed (IDs only) and read in every mode.
+  const withdrawn = parseWithdrawals(withdrawalsFile);
+  projection = applyWithdrawals(projection, withdrawn);
+
+  // Fail closed: a projection that does not validate is never served.
+  const errors = validateProjection(projection, {
+    withdrawnIds: withdrawn,
+    // Any public content (works or resources) needs a valid release manifest; only a truly empty library passes without one.
+    requireRelease: mode === "public" && (projection.resources.length > 0 || projection.works.length > 0),
+  });
+  if (errors.length > 0) {
+    throw new Error(`Torah Library projection refused: ${errors.slice(0, 3).join("; ")}`);
+  }
+  cached = { mode, source, projection, index: buildIndex(projection.works) };
+  return cached;
+}
+
+export { workSlug };
+
+/** Resolve a URL segment to a work by its ID prefix. */
+export function findWork(lib: LoadedLibrary, segment: string) {
+  return findWorkBySegment(lib.projection.works, segment);
+}

@@ -20,8 +20,10 @@ test("approved wording: Nav.faq and Footer.faq are exactly the approved labels i
 });
 
 test("the header FAQ link is in BOTH the signed-in and the signed-out lists, which feed both the bar and the narrow menu", () => {
-  const signedIn = nav.slice(nav.indexOf("signedIn\n    ? ["), nav.indexOf("    : ["));
-  const signedOut = nav.slice(nav.indexOf("    : ["), nav.indexOf("renderLinks"));
+  const start = nav.indexOf("signedIn\n    ? [");
+  const split = nav.indexOf("    : [", start);
+  const signedIn = nav.slice(start, split);
+  const signedOut = nav.slice(split, nav.indexOf("renderLinks"));
   for (const [name, part] of [["signed in", signedIn], ["signed out", signedOut]]) {
     assert.equal((part.match(/href: "\/#faq", label: t\("faq"\)/g) ?? []).length, 1, name);
   }

@@ -1,4 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { libraryNavLabel } from "@/lib/library/copy";
+import { libraryEnabled } from "@/lib/library/release";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "./LocaleSwitcher";
 import LogoutButton from "./LogoutButton";
@@ -27,9 +29,16 @@ export default async function NavBar({
    * inside the menu on a narrow one. Only one copy is ever displayed, so
    * only one is ever in the accessibility tree.
    */
-  const links = signedIn
+  // The Torah Library link exists only while the library is switched on
+  // (private testing, or after a separate release approval).
+  const libraryLink = libraryEnabled()
+    ? [{ href: "/library", label: libraryNavLabel(await getLocale()) }]
+    : [];
+
+  const links: { href: string; label: string; badge?: number }[] = signedIn
     ? [
         { href: "/browse", label: t("browse") },
+        ...libraryLink,
         { href: "/requests", label: t("requests"), badge: unreadMessages },
         { href: "/profile", label: t("profile") },
         { href: "/#faq", label: t("faq") },
@@ -37,6 +46,7 @@ export default async function NavBar({
       ]
     : [
         { href: "/browse", label: t("browse") },
+        ...libraryLink,
         // "How it works" is a homepage section, not a route.
         { href: "/#how", label: t("howItWorks") },
         // The FAQ is the last section of the homepage, reached by anchor.

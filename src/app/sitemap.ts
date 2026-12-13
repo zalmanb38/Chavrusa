@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { locales, defaultLocale } from "@/i18n/routing";
 import { SITEMAP_PATHS, localizedUrl } from "@/lib/seo";
+import { libraryPaths } from "@/lib/library/sitemap";
 
 // One entry for every localized page, each carrying the full set of
 // alternates (itself included) and x-default, which is what Google asks of
@@ -11,7 +12,7 @@ import { SITEMAP_PATHS, localizedUrl } from "@/lib/seo";
 // There is no lastmod on purpose: the pages have no real modification
 // date to report, and a date that changes on every request is ignored.
 export default function sitemap(): MetadataRoute.Sitemap {
-  return SITEMAP_PATHS.flatMap((path) =>
+  return [...SITEMAP_PATHS, ...libraryPaths()].flatMap((path) =>
     locales.map((locale) => ({
       url: localizedUrl(locale, path),
       alternates: {

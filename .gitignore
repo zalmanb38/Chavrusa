@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Torah Library: real catalogue projection stays local until a separate release approval
+/src/content/library/private/
