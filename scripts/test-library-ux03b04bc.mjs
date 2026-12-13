@@ -129,9 +129,17 @@ test("approved wording for the new views exists in all four locales, in the norm
   assert.equal(d.he.Library.fOther, "פורמטים אחרים");
 });
 
-test("catalogue is unchanged by the learning entries: still 208 works and 350 resources", () => {
+test("the original catalogue is preserved byte for byte, and the learning entries are not catalogue records", async () => {
+  const { createHash } = await import("node:crypto");
   const cat = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
-  assert.equal(cat.works.length, 208);
-  assert.equal(cat.resources.length, 350);
+  // Baseline identity: the 208 works W0001-W0210 and the 350 resources R0001-R0349 / I01-I15 that were live at 69d8bcc.
+  // Integrated batches only ever ADD records with higher ids; this fails if any original record changes, moves or disappears.
+  const works = cat.works.filter((w) => w.id <= "W0210");
+  const resources = cat.resources.filter((r) => r.id <= "R0349" || r.id.startsWith("I"));
+  assert.equal(works.length, 208);
+  assert.equal(resources.length, 350);
+  const digest = createHash("sha256").update(JSON.stringify({ w: works, r: resources })).digest("hex");
+  assert.equal(digest, "d864e34eaeabf5b7852c003d445a3ab1bac5fd9a936b8480b99f89fec6963ce6", "original works and resources are unchanged");
+  assert.ok(new Set(cat.works.map((w) => w.id)).size === cat.works.length, "work ids stay unique");
   assert.ok(!cat.resources.some((r) => /aid\/(9175|7339651|1022120|1771208)\//.test(r.url)), "learning entries are not catalogue records");
 });
