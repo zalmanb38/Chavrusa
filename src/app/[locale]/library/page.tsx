@@ -4,7 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import BilingualTitle from "@/components/library/BilingualTitle";
 import { FormatIcon } from "@/components/library/ResultCard";
-import SubjectIcon from "@/components/library/SubjectIcon";
+import { Ornament } from "@/components/library/Ornament";
 import { browseCounts } from "@/lib/library/browse";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary, workSlug } from "@/lib/library/data";
@@ -94,6 +94,9 @@ export default async function LibraryHome({ params, searchParams }: Props) {
             <label htmlFor="library-q" className="sr-only">
               {t("searchLabel")}
             </label>
+            <p id="library-q-hint" className="text-[15px] leading-snug text-slate-200 sm:hidden">
+              {t("searchPh")}
+            </p>
             <input
               id="library-q"
               name="q"
@@ -101,7 +104,8 @@ export default async function LibraryHome({ params, searchParams }: Props) {
               maxLength={MAX_QUERY}
               defaultValue={q}
               placeholder={t("searchPh")}
-              className="min-h-12 w-full rounded-full border border-[#d9b25f] bg-white px-5 text-[16px] text-[#1b2430] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]"
+              aria-describedby="library-q-hint"
+              className="min-h-12 w-full rounded-full border border-[#d9b25f] bg-white px-5 text-[16px] text-[#1b2430] max-sm:placeholder:text-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]"
             />
             <button
               type="submit"
@@ -195,9 +199,10 @@ export default async function LibraryHome({ params, searchParams }: Props) {
         ) : null}
 
         <section className="mt-12" aria-labelledby="subjects-h">
-          <h2 id="subjects-h" className="font-serif text-2xl text-[#0e2445]">
+          <h2 id="subjects-h" className="text-center font-serif text-2xl text-[#0e2445]">
             {t("subjectsH")}
           </h2>
+<Ornament className="mt-2" />
           <ul dir="rtl" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {categories.map((c) => (
               <li key={c}>
@@ -206,7 +211,7 @@ export default async function LibraryHome({ params, searchParams }: Props) {
                   dir={locale === "he" ? "rtl" : "ltr"}
                   className="flex h-full min-h-44 flex-col items-center justify-center rounded-t-[80px] rounded-b-2xl border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] px-3 pb-5 pt-8 text-center shadow-[0_8px_22px_rgba(14,36,69,.18)] transition hover:border-[#e8cd8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                 >
-                  <SubjectIcon category={c} className="mb-2 h-7 w-7 text-[#e8cd8a]" />
+                  <FormatIcon format="text" className="mb-2 h-7 w-7 text-[#e8cd8a]" />
                   {locale === "he" ? null : (
                     <span lang="he" dir="rtl" className="font-serif text-[26px] font-semibold leading-tight text-white">
                       {libraryCategory("he", c)}
@@ -222,9 +227,10 @@ export default async function LibraryHome({ params, searchParams }: Props) {
 
         {shelf.length > 0 ? (
           <section className="mt-12 rounded-2xl border-b-4 border-[#c48f2a] bg-gradient-to-br from-[#0a1a31] to-[#12305c] p-6 text-white" aria-labelledby="shelf-h">
-            <h2 id="shelf-h" className="font-serif text-2xl">
+            <h2 id="shelf-h" className="text-center font-serif text-2xl">
               {t("shelfH")}
             </h2>
+<Ornament className="mt-2" />
             <ul dir="rtl" className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-4">
               {shelf.map((w) => {
                 const titles = workTitles(w);
@@ -245,9 +251,10 @@ export default async function LibraryHome({ params, searchParams }: Props) {
         ) : null}
 
         <section className="mt-12" aria-labelledby="ways-h">
-          <h2 id="ways-h" className="font-serif text-2xl text-[#0e2445]">
+          <h2 id="ways-h" className="text-center font-serif text-2xl text-[#0e2445]">
             {t("waysH")}
           </h2>
+<Ornament className="mt-2" />
           <ul className="mt-5 grid gap-3 sm:grid-cols-3">
             {(
               [
@@ -277,9 +284,10 @@ export default async function LibraryHome({ params, searchParams }: Props) {
 
         {lib.projection.pathways && lib.projection.pathways.length > 0 ? (
           <section className="mt-12" aria-labelledby="pathways-h">
-            <h2 id="pathways-h" className="font-serif text-2xl text-[#0e2445]">
+            <h2 id="pathways-h" className="text-center font-serif text-2xl text-[#0e2445]">
               {t("pathwaysH")}
             </h2>
+<Ornament className="mt-2" />
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {lib.projection.pathways.map((pw) => (
                 <li key={pw.id}>
