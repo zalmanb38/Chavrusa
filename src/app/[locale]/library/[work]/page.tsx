@@ -107,11 +107,16 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const parent = work.parentWorkId ? (lib.projection.works.find((w) => w.id === work.parentWorkId) ?? null) : null;
   const base = `/library/${workSlug(work)}`;
 
-  const refRaw = (first(sp.ref) ?? "").slice(0, 40);
+  // Tanach works can offer separate Perek / Possuk fields (once their labels are approved); they compose the same reference as the single box.
+  const perekRaw = (first(sp.perek) ?? "").trim();
+  const possukRaw = (first(sp.possuk) ?? "").trim();
+  const composed = /^[0-9]{1,3}$/.test(perekRaw) ? (/^[0-9]{1,3}$/.test(possukRaw) ? `${perekRaw}:${possukRaw}` : perekRaw) : "";
+  const refRaw = ((first(sp.ref) ?? "") || composed).slice(0, 40);
   const format = parseFormatFilter(first(sp.format));
   const lang = many(sp.lang).slice(0, 6);
   const ed = (first(sp.ed) ?? "").slice(0, 80);
   const sec = (first(sp.sec) ?? "").slice(0, 80);
+  const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const state: LibraryState = { ref: refRaw || undefined, format, lang, ed: ed || undefined, sec: sec || undefined };
 
   const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec });
@@ -187,6 +192,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
           .map((a): Classified => ({ resource: r, association: a, relevance: "related" })),
       )
     : [];
+  const parshaCount = new Set([...parshaItems.map((i) => i.resource.id), ...parshaMefarshim.map((i) => i.resource.id)]).size;
   const unit = t(unitCopyKey(unitOf(work, view.request)));
   const exactCount = view.byRelevance.exact.length;
   const showing = !["ambiguous-daf", "choose-section", "out-of-range"].includes(view.refStatus);
@@ -256,10 +262,26 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {lang.map((l) => (
               <input key={l} type="hidden" name="lang" value={l} />
             ))}
-            <label htmlFor="ref" className="block text-[14px] font-semibold text-[#0e2445]">
-              {t("jumpT")}
-            </label>
-            <div className="mt-2 flex gap-2">
+            {perekFields ? (
+              <p id="ref-h" className="block text-[14px] font-semibold text-[#0e2445]">{t.has("jumpTitleTanach") ? t("jumpTitleTanach") : t("jumpT")}</p>
+            ) : (
+              <label htmlFor="ref" className="block text-[14px] font-semibold text-[#0e2445]">
+                {t("jumpT")}
+              </label>
+            )}
+            <div className={`mt-2 flex gap-2 ${perekFields ? "items-end" : ""}`} {...(perekFields ? { role: "group", "aria-labelledby": "ref-h" } : {})}>
+              {perekFields ? (
+                <>
+                  <div className="flex-1">
+                    <label htmlFor="perek" className="mb-1 block text-[13.5px] text-slate-700">{t("jumpPerek")}</label>
+                    <input id="perek" name="perek" type="number" inputMode="numeric" min={1} max={150} defaultValue={req && req.scheme === "numeric" ? req.parts[0] : undefined} autoComplete="off" className="min-h-11 w-full rounded-full border border-[#d9dee6] px-4 text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]" />
+                  </div>
+                  <div className="flex-1">
+                    <label htmlFor="possuk" className="mb-1 block text-[13.5px] text-slate-700">{t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}</label>
+                    <input id="possuk" name="possuk" type="number" inputMode="numeric" min={1} max={176} defaultValue={req && req.scheme === "numeric" ? req.parts[1] : undefined} autoComplete="off" className="min-h-11 w-full rounded-full border border-[#d9dee6] px-4 text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]" />
+                  </div>
+                </>
+              ) : (
               <input
                 id="ref"
                 name="ref"
@@ -270,6 +292,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 autoComplete="off"
                 className="min-h-11 w-full rounded-full border border-[#d9dee6] px-4 text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
               />
+              )}
               <button
                 type="submit"
                 className="min-h-11 shrink-0 rounded-full bg-[#1c4b8f] px-6 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
@@ -401,18 +424,39 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 )}
               </p>
             ) : null}
-            {showing ? filterChips : null}
+            {showing && !(parshaSel && parshiyos.length > 0) ? filterChips : null}
           </form>
         ) : null}
+
+        <nav aria-label="breadcrumb" className={`${view.box ? "mt-4" : "mt-6"} flex flex-wrap items-center gap-x-2 text-[14px] text-[#55657c]`}>
+          <Link href="/library" className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
+            {t("crumbLib")}
+          </Link>
+          <span aria-hidden="true">›</span>
+          <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
+            {libraryCategory(locale, work.category)}
+          </Link>
+          {parent ? (
+            <>
+              <span aria-hidden="true">›</span>
+              <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
+                <bdi>{locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title}</bdi>
+              </Link>
+            </>
+          ) : null}
+          <span aria-hidden="true">›</span>
+          <span aria-current="page"><bdi>{locale === "he" ? hero.primary : (hero.secondary ?? hero.primary)}</bdi></span>
+        </nav>
 
         {parshiyos.length > 0 ? <ParshiyosIndex parshiyos={parshiyos} base={base} locale={locale} heading={t("parshiyotH")} selected={parshaSel?.slug ?? null} /> : null}
 
         {parshaSel && parshiyos.length > 0 ? (
           <section className="mt-8" aria-labelledby="parsha-view-h">
-            <h2 id="parsha-view-h" className="font-serif text-2xl text-[#0e2445]">
+            <h2 id="parsha-view-h" dir={locale === "he" ? "rtl" : "ltr"} className="font-serif text-2xl text-[#0e2445]">
               <span lang="he">{parshaSel.hebrew}</span>
               {locale === "he" ? null : <> · <bdi>{parshaSel.latin}</bdi></>}
               <span className="ms-3 text-[16px] text-slate-600"><bdi dir="ltr">{parshaRange(parshaSel)}</bdi></span>
+              <span className="ms-3 text-[16px] text-slate-600">· <bdi>{t("resCount", { count: parshaCount })}</bdi></span>
             </h2>
             <Ornament variant="rule" className="mt-2" />
             <Link href={base} className="mt-3 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
@@ -484,27 +528,6 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </div>
             ) : null}
 
-            {showing ? (
-              <nav aria-label="breadcrumb" className="mt-8 flex flex-wrap items-center gap-x-2 text-[14px] text-[#55657c]">
-                <Link href="/library" className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
-                  {t("crumbLib")}
-                </Link>
-                <span aria-hidden="true">›</span>
-                <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
-                  {libraryCategory(locale, work.category)}
-                </Link>
-                {parent ? (
-                  <>
-                    <span aria-hidden="true">›</span>
-                    <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
-                      <bdi>{locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title}</bdi>
-                    </Link>
-                  </>
-                ) : null}
-                <span aria-hidden="true">›</span>
-                <span aria-current="page"><bdi>{locale === "he" ? hero.primary : (hero.secondary ?? hero.primary)}</bdi></span>
-              </nav>
-            ) : null}
 
             {req && exactCount === 0 ? (
               <div className="mt-8 rounded-2xl border border-dashed border-[#d9dee6] bg-white p-5">
@@ -513,12 +536,23 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </div>
             ) : null}
 
+            {req && GROUPS.filter((g) => view.byRelevance[g.relevance].length > 0).length > 1 ? (
+              <nav aria-label={t("resCount", { count: view.ranked.length })} className="mt-6 flex flex-wrap gap-2">
+                {GROUPS.filter((g) => view.byRelevance[g.relevance].length > 0).map((g) => (
+                  <a key={g.relevance} href={`#g-${g.relevance}`} className={chip(false)}>
+                    {t(g.head)}
+                    <span className="ms-2 text-[13px] opacity-75">{view.byRelevance[g.relevance].length}</span>
+                  </a>
+                ))}
+              </nav>
+            ) : null}
+
             {req ? (
               GROUPS.map((g) => {
                 const list = view.byRelevance[g.relevance];
                 if (list.length === 0) return null;
                 return (
-                  <section key={g.relevance} className="mt-9" aria-labelledby={`g-${g.relevance}`}>
+                  <section key={g.relevance} className="mt-9 scroll-mt-6" aria-labelledby={`g-${g.relevance}`}>
                     <h2 id={`g-${g.relevance}`} className="font-serif text-2xl text-[#0e2445]">
                       <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
                       {t(g.head)} <span className="text-[16px] text-slate-600">· {t("resCount", { count: list.length })}</span>

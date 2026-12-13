@@ -30,6 +30,19 @@ export function seferRowClass(n: number): string {
   return `${ROW} ${BASE[1]} ${M420[2]} ${LG[rowCols(n, 3)]} ${XL[rowCols(n, 4)]}`;
 }
 
+/** Four cards per row from large screens up (Nevi'im, Kesuvim), a short last row centred. */
+export function fourUpRowClass(): string {
+  return `${ROW} ${BASE[1]} ${M420[2]} [&>li]:lg:w-[calc((100%-3rem)/4)]`;
+}
+
+/**
+ * Compact cards (Sedarim, long collections): two columns from the smallest phone, 3 from sm, 4 from lg and five per row on wide
+ * desktops (xl), a short last row centred.
+ */
+export function fiveUpRowClass(): string {
+  return `${ROW} [&>li]:w-[calc((100%-1rem)/2)] [&>li]:sm:w-[calc((100%-2rem)/3)] [&>li]:lg:w-[calc((100%-3rem)/4)] [&>li]:xl:w-[calc((100%-4rem)/5)]`;
+}
+
 /** Resource rows: 1 column on phones, up to 2 (small) and 3 (large). */
 export function resourceRowClass(n: number): string {
   return `${ROW} ${BASE[1]} ${SM[rowCols(n, 2)]} ${LG[rowCols(n, 3)]}`;

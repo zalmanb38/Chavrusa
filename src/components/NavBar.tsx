@@ -38,8 +38,8 @@ export default async function NavBar({
   const links: { href: string; label: string; badge?: number }[] = signedIn
     ? [
         { href: "/browse", label: t("browse") },
-        ...libraryLink,
         { href: "/requests", label: t("requests"), badge: unreadMessages },
+        ...libraryLink,
         { href: "/profile", label: t("profile") },
         { href: "/#faq", label: t("faq") },
         ...(isAdmin ? [{ href: "/admin", label: t("admin") }] : []),

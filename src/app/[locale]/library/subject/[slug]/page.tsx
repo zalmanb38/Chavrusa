@@ -1,5 +1,6 @@
 import { Ornament } from "@/components/library/Ornament";
-import { seferRowClass } from "@/lib/library/grid";
+import { fiveUpRowClass, fourUpRowClass, seferRowClass } from "@/lib/library/grid";
+import { PROMINENT_NAV_SUBJECTS, compactGroup, splitLabel, talmudKindOf, talmudKindsIn, type TalmudKind } from "@/lib/library/subjectnav";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -17,7 +18,7 @@ import learning from "@/content/library/learning.json";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
-  searchParams: Promise<{ q?: string | string[]; limit?: string | string[] }>;
+  searchParams: Promise<{ q?: string | string[]; limit?: string | string[]; c?: string | string[]; talmud?: string | string[] }>;
 };
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const PAGE = 60;
@@ -41,7 +42,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     path: `/library/subject/${slug}`,
     title: m("subjectTitle", { subject }),
     description: m("subjectDescription", { subject }),
-    noindex: Boolean(first(sp.q) || first(sp.limit)),
+    noindex: Boolean(first(sp.q) || first(sp.limit) || first(sp.c) || first(sp.talmud)),
   });
 }
 
@@ -58,12 +59,25 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const subject = libraryCategory(locale, category);
 
   const inSubject = lib.projection.works.filter((w) => w.category === category);
+  // Bavli / Yerushalmi are offered only once verified Yerushalmi Sefarim are catalogued; until then Gemara is one Bavli list.
+  const talmudKinds = category === "Gemara" && !q ? talmudKindsIn(inSubject) : [];
+  const talmud: TalmudKind | null = talmudKinds.length > 1 ? (first(sp.talmud) === "yerushalmi" ? "yerushalmi" : "bavli") : null;
+  const pool = talmud ? inSubject.filter((w) => talmudKindOf(w) === talmud) : inSubject;
   const matched = q
     ? searchWorks(lib.index, q).filter((w) => w.category === category)
-    : [...inSubject].sort((a, b) => a.order - b.order);
-  const list = matched.slice(0, limit);
+    : [...pool].sort((a, b) => a.order - b.order);
+  // One collection at a time when a collection is chosen (?c=): the Sefarim of a Seder or a Rebbe, without scrolling past the rest.
+  const collectionOf = (w: { collection: string | null }) => w.collection;
+  const hasCollections = !q && new Set(matched.map(collectionOf)).size > 1 && matched.every((w) => w.collection);
+  const colSel = hasCollections ? ([...new Set(matched.map(collectionOf))].find((c) => subjectSlug(c as string) === first(sp.c)) ?? null) : null;
+  const scoped = colSel ? matched.filter((w) => w.collection === colSel) : matched;
+  const list = scoped.slice(0, limit);
   // Searching shows a flat list; browsing groups by Seder, Chumash/Neviim/Kesuvim or Rebbe in canonical order.
   const groups = q ? [{ collection: null as string | null, works: list }] : groupByCollection(list);
+  const navGroups = hasCollections ? groupByCollection(matched) : [];
+  const prominent = PROMINENT_NAV_SUBJECTS.includes(category);
+  const compactOf = (works: unknown[]) => !q && compactGroup(category, works.length);
+  const chipBase = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
 
   const learnEntries = visibleLearning(learning.entries as LearningEntry[], draftEnabled(process.env.LIBRARY_DRAFT_LEARNING));
 
@@ -76,7 +90,16 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               {t("crumbLib")}
             </Link>
           </nav>
-          <h1 className="mt-2 text-center font-serif text-5xl sm:text-6xl">{subject}</h1>
+          <h1 className="mt-2 text-center font-serif">
+            {locale === "he" ? (
+              <span className="block text-5xl sm:text-6xl">{subject}</span>
+            ) : (
+              <>
+                <span lang="he" dir="rtl" className="block text-5xl sm:text-6xl">{libraryCategory("he", category)}</span>
+                <span className="mt-1 block text-[26px] text-[#e8cd8a]">{subject}</span>
+              </>
+            )}
+          </h1>
           <Ornament className="mt-4" />
           <p className="mt-3 text-center text-[#e8cd8a]">{t("sefCount", { count: inSubject.length })}</p>
           <form action={`/${locale}/library/subject/${slug}`} method="get" role="search" className="mx-auto mt-6 flex max-w-xl gap-2">
@@ -103,6 +126,45 @@ export default async function SubjectPage({ params, searchParams }: Props) {
       </section>
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        {category === "Gemara" && !q && !talmud ? (
+          <p className="mt-6 text-center font-serif text-[#0e2445]">
+            <span lang="he" className="text-[24px] font-bold">תלמוד בבלי</span>
+            {locale === "he" ? null : <bdi className="ms-3 text-[18px] text-[#55657c]">Talmud Bavli</bdi>}
+          </p>
+        ) : null}
+        {talmud ? (
+          <nav aria-label={subject} className="mt-6 flex flex-wrap justify-center gap-2">
+            {talmudKinds.map((k) => (
+              <Link key={k} href={`/library/subject/${slug}${k === "bavli" ? "" : "?talmud=yerushalmi"}`} aria-current={talmud === k ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-5 font-serif text-[18px] ${chipBase} ${talmud === k ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445]"}`}>
+                <span lang="he">{k === "bavli" ? "תלמוד בבלי" : "תלמוד ירושלמי"}</span>
+                {locale === "he" ? null : <bdi className="ms-2 text-[14px] opacity-80">{k === "bavli" ? "Talmud Bavli" : "Talmud Yerushalmi"}</bdi>}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
+        {hasCollections ? (
+          <nav aria-label={subject} className={prominent ? "mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]" : "mt-6"}>
+            <ul dir="rtl" className="flex flex-wrap justify-center gap-2">
+              {navGroups.map((g) => {
+                const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
+                const on = colSel === g.collection;
+                return (
+                  <li key={g.collection}>
+                    <Link href={`/library/subject/${slug}?c=${subjectSlug(g.collection ?? "")}${talmud === "yerushalmi" ? "&talmud=yerushalmi" : ""}`} aria-current={on ? "true" : undefined} className={`flex flex-col items-center justify-center border text-center ${chipBase} ${prominent ? "min-h-14 rounded-xl px-4 py-1.5" : "min-h-11 rounded-full px-4 py-1"} ${on ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445] hover:bg-[#fdf8ec]"}`}>
+                      <span lang="he" className={`font-serif font-bold leading-tight ${prominent ? "text-[19px]" : "text-[17px]"}`}>{l.hebrew}</span>
+                      {l.latin ? <bdi className={`text-[13px] ${on ? "text-[#e8cd8a]" : "text-[#55657c]"}`}>{l.latin}</bdi> : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-3 text-center">
+              <Link href={`/library/subject/${slug}${talmud === "yerushalmi" ? "?talmud=yerushalmi" : ""}`} aria-current={colSel ? undefined : "true"} className={`inline-flex min-h-11 items-center rounded-full border border-[#0e2445] px-5 font-semibold ${chipBase} ${colSel ? "bg-white text-[#0e2445]" : "bg-[#0e2445] text-white"}`}>
+                {t("fAll")} · {t("sefCount", { count: matched.length })}
+              </Link>
+            </p>
+          </nav>
+        ) : null}
         {list.length === 0 ? (
           <p className="mt-10 text-slate-700">{t("noWorks")}</p>
         ) : (
@@ -112,7 +174,8 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                 {g.collection ? (
                   <div className="mb-5">
                     <h2 id={`coll-${gi}`} className="font-serif text-3xl text-[#0e2445]">
-                      {libraryCollection(locale, g.collection)}
+                      <span lang="he">{splitLabel(libraryCollection(locale, g.collection)).hebrew}</span>
+                      {splitLabel(libraryCollection(locale, g.collection)).latin ? <bdi className="ms-3 text-[20px] text-[#55657c]">{splitLabel(libraryCollection(locale, g.collection)).latin}</bdi> : null}
                     </h2>
                     <Ornament variant="rule" className="mt-2" />
                   </div>
@@ -120,7 +183,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (
                   <ChumashEntries works={g.works} entries={learnEntries} locale={locale} opens={t("opens")} sr={t("sr")} />
                 ) : (
-                <ul dir="rtl" className={seferRowClass(g.works.length)}>
+                <ul dir="rtl" className={g.collection === "Neviim" || g.collection === "Kesuvim" ? fourUpRowClass() : compactOf(g.works) ? fiveUpRowClass() : seferRowClass(g.works.length)}>
             {g.works.map((w) => {
               const titles = shortWorkTitles(w);
               return (
@@ -128,9 +191,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                   <Link
                     href={`/library/${workSlug(w)}`}
                     dir={locale === "he" ? "rtl" : "ltr"}
-                    className="flex h-full min-h-40 flex-col items-center justify-center rounded-t-[64px] rounded-b-2xl border-[1.5px] border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] px-4 pb-6 pt-9 text-center shadow-[0_8px_22px_rgba(14,36,69,.18)] transition hover:border-[#e8cd8a] hover:shadow-[0_10px_26px_rgba(14,36,69,.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                    className={`flex h-full flex-col items-center justify-center border-[1.5px] border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] text-center shadow-[0_8px_22px_rgba(14,36,69,.18)] transition hover:border-[#e8cd8a] hover:shadow-[0_10px_26px_rgba(14,36,69,.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${compactOf(g.works) && g.collection !== "Neviim" && g.collection !== "Kesuvim" ? "min-h-28 rounded-t-[44px] rounded-b-xl px-2 pb-4 pt-6 sm:px-2.5" : "min-h-40 rounded-t-[64px] rounded-b-2xl px-4 pb-6 pt-9"}`}
                   >
-                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="font-serif text-[28px] font-bold leading-tight text-white" secondaryClass="text-[15px] text-[#e8cd8a]" />
+                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass={compactOf(g.works) && g.collection !== "Neviim" && g.collection !== "Kesuvim" ? "break-words font-serif text-[19px] font-bold leading-tight text-white sm:text-[22px]" : "font-serif text-[28px] font-bold leading-tight text-white"} secondaryClass={compactOf(g.works) && g.collection !== "Neviim" && g.collection !== "Kesuvim" ? "break-words text-[13px] text-[#e8cd8a] sm:text-[13.5px]" : "text-[15px] text-[#e8cd8a]"} />
                   </Link>
                 </li>
               );
@@ -141,10 +204,10 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             ))}
           </div>
         )}
-        <p className="mt-6 text-[14.5px] text-slate-600">{t("showing", { shown: list.length, total: matched.length })}</p>
-        {matched.length > list.length ? (
+        <p className="mt-6 text-[14.5px] text-slate-600">{t("showing", { shown: list.length, total: scoped.length })}</p>
+        {scoped.length > list.length ? (
           <Link
-            href={`/library/subject/${slug}?${new URLSearchParams({ ...(q ? { q } : {}), limit: String(limit + PAGE) })}`}
+            href={`/library/subject/${slug}?${new URLSearchParams({ ...(q ? { q } : {}), ...(colSel ? { c: first(sp.c) as string } : {}), ...(talmud === "yerushalmi" ? { talmud: "yerushalmi" } : {}), limit: String(limit + PAGE) })}`}
             className="mt-3 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
           >
             {t("more")}
