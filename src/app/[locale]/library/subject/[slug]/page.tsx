@@ -1,6 +1,8 @@
 import { Ornament } from "@/components/library/Ornament";
 import { fiveUpRowClass, fourUpRowClass, seferRowClass } from "@/lib/library/grid";
-import { PROMINENT_NAV_SUBJECTS, compactGroup, splitLabel, talmudKindOf, talmudKindsIn, type TalmudKind } from "@/lib/library/subjectnav";
+import BackLinks from "@/components/library/BackLinks";
+import { paginate } from "@/lib/library/browse";
+import { PROMINENT_NAV_SUBJECTS, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, type TalmudKind } from "@/lib/library/subjectnav";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -18,7 +20,7 @@ import learning from "@/content/library/learning.json";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
-  searchParams: Promise<{ q?: string | string[]; limit?: string | string[]; c?: string | string[]; talmud?: string | string[] }>;
+  searchParams: Promise<{ q?: string | string[]; limit?: string | string[]; page?: string | string[]; c?: string | string[]; talmud?: string | string[] }>;
 };
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const PAGE = 60;
@@ -42,7 +44,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
     path: `/library/subject/${slug}`,
     title: m("subjectTitle", { subject }),
     description: m("subjectDescription", { subject }),
-    noindex: Boolean(first(sp.q) || first(sp.limit) || first(sp.c) || first(sp.talmud)),
+    noindex: Boolean(first(sp.q) || first(sp.limit) || first(sp.page) || first(sp.c) || first(sp.talmud)),
   });
 }
 
@@ -54,7 +56,6 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const { lib, category } = found;
   const sp = await searchParams;
   const q = (first(sp.q) ?? "").slice(0, MAX_QUERY).trim();
-  const limit = Math.min(Math.max(Number(first(sp.limit)) || PAGE, PAGE), 500);
   const t = libraryCopy(locale);
   const subject = libraryCategory(locale, category);
 
@@ -71,10 +72,30 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const hasCollections = !q && new Set(matched.map(collectionOf)).size > 1 && matched.every((w) => w.collection);
   const colSel = hasCollections ? ([...new Set(matched.map(collectionOf))].find((c) => subjectSlug(c as string) === first(sp.c)) ?? null) : null;
   const scoped = colSel ? matched.filter((w) => w.collection === colSel) : matched;
-  const list = scoped.slice(0, limit);
+  // Real pagination (?page=): one page of cards at a time, so every Sefer is reachable however large a collection grows.
+  const pg = paginate(scoped, Number(first(sp.page)) || 1, PAGE);
+  const list = pg.items;
+  const pageHref = (n: number) =>
+    `/library/subject/${slug}${(() => {
+      const u = new URLSearchParams({ ...(q ? { q } : {}), ...(colSel ? { c: first(sp.c) as string } : {}), ...(talmud === "yerushalmi" ? { talmud: "yerushalmi" } : {}), ...(n > 1 ? { page: String(n) } : {}) }).toString();
+      return u ? `?${u}` : "";
+    })()}`;
+  const pageChip = (active: boolean) =>
+    `inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"}`;
   // Searching shows a flat list; browsing groups by Seder, Chumash/Neviim/Kesuvim or Rebbe in canonical order.
-  const groups = q ? [{ collection: null as string | null, works: list }] : groupByCollection(list);
   const navGroups = hasCollections ? groupByCollection(matched) : [];
+  // Same-page navigation: each collection is a section with a stable anchor (#neviim, #moed, #rebbe-rashab). Every collection
+  // renders its section (capped for very large ones, with a link to its own paged view), so an anchor never points at nothing.
+  const plan = planSections(navGroups.map((g) => ({ collection: g.collection as string, count: g.works.length })), subjectSlug);
+  const planOf = new Map(plan.map((p) => [p.collection, p]));
+  const anchorMode = hasCollections && !colSel;
+  const groups = q
+    ? [{ collection: null as string | null, works: list }]
+    : anchorMode
+      ? navGroups.map((g) => ({ collection: g.collection, works: g.works.slice(0, planOf.get(g.collection as string)?.shown ?? g.works.length) }))
+      : groupByCollection(list);
+  const shownCount = anchorMode ? groups.reduce((n, g) => n + g.works.length, 0) : list.length;
+  const talmudQuery = talmud === "yerushalmi" ? "?talmud=yerushalmi" : "";
   const prominent = PROMINENT_NAV_SUBJECTS.includes(category);
   const compactOf = (works: unknown[]) => !q && compactGroup(category, works.length);
   const chipBase = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
@@ -82,15 +103,10 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const learnEntries = visibleLearning(learning.entries as LearningEntry[], draftEnabled(process.env.LIBRARY_DRAFT_LEARNING));
 
   return (
-    <div className="library-parchment pb-16">
-      <section className="library-pattern pb-12 pt-8 text-white">
+    <div className="library-parchment pb-16" data-anchor-nav>
+      <section className="library-pattern pb-8 pt-10 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-          <nav aria-label="breadcrumb" className="text-[14px] text-slate-300">
-            <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
-              {t("crumbLib")}
-            </Link>
-          </nav>
-          <h1 className="mt-2 text-center font-serif">
+          <h1 className="text-center font-serif">
             {locale === "he" ? (
               <span className="block text-5xl sm:text-6xl">{subject}</span>
             ) : (
@@ -122,6 +138,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               {t("searchGo")}
             </button>
           </form>
+          <BackLinks tone="dark" align="center" label="breadcrumb" className="mt-5" items={[{ href: "/library", label: t("crumbLib") }]} />
         </div>
       </section>
 
@@ -148,21 +165,33 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               {navGroups.map((g) => {
                 const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
                 const on = colSel === g.collection;
+                const anchor = planOf.get(g.collection as string)?.anchor ?? subjectSlug(g.collection ?? "");
+                const chipClass = `flex flex-col items-center justify-center border text-center ${chipBase} ${prominent ? "min-h-14 rounded-xl px-4 py-1.5" : "min-h-11 rounded-full px-4 py-1"} ${on ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445] hover:bg-[#fdf8ec]"}`;
+                const inner = (
+                  <>
+                    <span lang="he" className={`font-serif font-bold leading-tight ${prominent ? "text-[19px]" : "text-[17px]"}`}>{l.hebrew}</span>
+                    {l.latin ? <bdi className={`text-[13px] ${on ? "text-[#e8cd8a]" : "text-[#55657c]"}`}>{l.latin}</bdi> : null}
+                  </>
+                );
                 return (
                   <li key={g.collection}>
-                    <Link href={`/library/subject/${slug}?c=${subjectSlug(g.collection ?? "")}${talmud === "yerushalmi" ? "&talmud=yerushalmi" : ""}`} aria-current={on ? "true" : undefined} className={`flex flex-col items-center justify-center border text-center ${chipBase} ${prominent ? "min-h-14 rounded-xl px-4 py-1.5" : "min-h-11 rounded-full px-4 py-1"} ${on ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445] hover:bg-[#fdf8ec]"}`}>
-                      <span lang="he" className={`font-serif font-bold leading-tight ${prominent ? "text-[19px]" : "text-[17px]"}`}>{l.hebrew}</span>
-                      {l.latin ? <bdi className={`text-[13px] ${on ? "text-[#e8cd8a]" : "text-[#55657c]"}`}>{l.latin}</bdi> : null}
-                    </Link>
+                    {anchorMode ? (
+                      // A plain in-page anchor: no reload, the other collections stay, back/forward move between sections.
+                      <a href={`#${anchor}`} className={chipClass}>{inner}</a>
+                    ) : (
+                      <Link href={`/library/subject/${slug}${talmudQuery}#${anchor}`} aria-current={on ? "true" : undefined} className={chipClass}>{inner}</Link>
+                    )}
                   </li>
                 );
               })}
             </ul>
-            <p className="mt-3 text-center">
-              <Link href={`/library/subject/${slug}${talmud === "yerushalmi" ? "?talmud=yerushalmi" : ""}`} aria-current={colSel ? undefined : "true"} className={`inline-flex min-h-11 items-center rounded-full border border-[#0e2445] px-5 font-semibold ${chipBase} ${colSel ? "bg-white text-[#0e2445]" : "bg-[#0e2445] text-white"}`}>
-                {t("fAll")} · {t("sefCount", { count: matched.length })}
-              </Link>
-            </p>
+            {colSel ? (
+              <p className="mt-3 text-center">
+                <Link href={`/library/subject/${slug}${talmudQuery}`} className={`inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-5 font-semibold text-[#0e2445] ${chipBase}`}>
+                  {t("fAll")} · {t("sefCount", { count: matched.length })}
+                </Link>
+              </p>
+            ) : null}
           </nav>
         ) : null}
         {list.length === 0 ? (
@@ -170,7 +199,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
         ) : (
           <div className="mt-6">
             {groups.map((g, gi) => (
-              <section key={g.collection ?? gi} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={gi === 0 ? "" : "mt-10"}>
+              <section key={g.collection ?? gi} id={g.collection ? planOf.get(g.collection)?.anchor : undefined} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={`scroll-mt-24 ${gi === 0 ? "" : "mt-10"}`}>
                 {g.collection ? (
                   <div className="mb-5">
                     <h2 id={`coll-${gi}`} className="font-serif text-3xl text-[#0e2445]">
@@ -200,18 +229,43 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             })}
                 </ul>
                 )}
+                {anchorMode && g.collection && planOf.get(g.collection)?.truncated ? (
+                  <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14.5px] text-slate-600">
+                    {t("showing", { shown: planOf.get(g.collection)!.shown, total: planOf.get(g.collection)!.total })}
+                    <Link href={`/library/subject/${slug}?c=${subjectSlug(g.collection)}${talmud === "yerushalmi" ? "&talmud=yerushalmi" : ""}`} className="inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                      {t("more")}
+                    </Link>
+                  </p>
+                ) : null}
               </section>
             ))}
           </div>
         )}
-        <p className="mt-6 text-[14.5px] text-slate-600">{t("showing", { shown: list.length, total: scoped.length })}</p>
-        {scoped.length > list.length ? (
-          <Link
-            href={`/library/subject/${slug}?${new URLSearchParams({ ...(q ? { q } : {}), ...(colSel ? { c: first(sp.c) as string } : {}), ...(talmud === "yerushalmi" ? { talmud: "yerushalmi" } : {}), limit: String(limit + PAGE) })}`}
-            className="mt-3 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
-          >
-            {t("more")}
-          </Link>
+        <p className="mt-6 text-[14.5px] text-slate-600">{t("showing", { shown: shownCount, total: anchorMode ? matched.length : scoped.length })}</p>
+        {!anchorMode && pg.pages > 1 ? (
+          // Real pages: every Sefer stays reachable however large the collection, and only one page of cards is ever rendered.
+          <nav aria-label={t("pagesNav")} className="mt-4 flex flex-wrap items-center gap-2">
+            {pg.page > 1 ? (
+              <Link href={pageHref(pg.page - 1)} rel="prev" aria-label={t("pagePrev")} className={pageChip(false)}>
+                <span aria-hidden="true" className="rtl:rotate-180">‹</span>
+              </Link>
+            ) : null}
+            {Array.from({ length: pg.pages }, (_, i) => i + 1)
+              .filter((n) => n === 1 || n === pg.pages || Math.abs(n - pg.page) <= 2)
+              .map((n, i, arr) => (
+                <span key={n} className="inline-flex items-center gap-2">
+                  {i > 0 && n - arr[i - 1] > 1 ? <span aria-hidden="true">…</span> : null}
+                  <Link href={pageHref(n)} aria-current={n === pg.page ? "page" : undefined} aria-label={t("pageN", { n })} className={pageChip(n === pg.page)}>
+                    {n}
+                  </Link>
+                </span>
+              ))}
+            {pg.page < pg.pages ? (
+              <Link href={pageHref(pg.page + 1)} rel="next" aria-label={t("pageNext")} className={pageChip(false)}>
+                <span aria-hidden="true" className="rtl:rotate-180">›</span>
+              </Link>
+            ) : null}
+          </nav>
         ) : null}
 
         <p className="mt-12 border-t border-[rgba(196,143,42,.42)] pt-5 text-[14px] text-slate-600">{t("disc")}</p>

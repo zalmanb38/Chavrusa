@@ -446,3 +446,11 @@ body:has([data-library]) header .library-logout:hover {
   border-color: #e8cd8a;
   text-decoration: none;
 }
+
+/* Same-page section links on a Library subject page scroll smoothly, unless the visitor asks for reduced motion.
+   Sections carry scroll-mt so they stop below the sticky header. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-anchor-nav]) {
+    scroll-behavior: smooth;
+  }
+}

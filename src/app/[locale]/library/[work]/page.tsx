@@ -7,6 +7,7 @@ import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/cop
 import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
 import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, workTitles, type LibraryState } from "@/lib/library/view";
 import { Ornament } from "@/components/library/Ornament";
+import BackLinks from "@/components/library/BackLinks";
 import { ROWS } from "@/lib/library/grid";
 import { orderChoices } from "@/lib/library/providers";
 import type { Classified } from "@/lib/library/classify";
@@ -199,27 +200,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
 
   return (
     <div className="library-parchment pb-16">
-      <section className="library-pattern pb-14 pt-8 text-white">
+      <section className="library-pattern pb-14 pt-10 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-          <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-x-2 text-[14px] text-slate-300">
-            <Link href="/library" className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
-              {t("crumbLib")}
-            </Link>
-            <span aria-hidden="true">›</span>
-            <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
-              {libraryCategory(locale, work.category)}
-            </Link>
-            {parent ? (
-              <>
-                <span aria-hidden="true">›</span>
-                <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
-                  <bdi>{locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title}</bdi>
-                </Link>
-              </>
-            ) : null}
-          </nav>
           {hero.kicker && locale !== "he" ? (
-            <p className="mt-4 text-center text-[13px] font-semibold uppercase tracking-[0.2em] text-[#e8cd8a]">
+            <p className="text-center text-[13px] font-semibold uppercase tracking-[0.2em] text-[#e8cd8a]">
               <bdi>{hero.kicker.en}</bdi>
               {" · "}
               <bdi dir="rtl">{hero.kicker.he}</bdi>
@@ -428,25 +412,17 @@ export default async function WorkPage({ params, searchParams }: Props) {
           </form>
         ) : null}
 
-        <nav aria-label="breadcrumb" className={`${view.box ? "mt-4" : "mt-6"} flex flex-wrap items-center gap-x-2 text-[14px] text-[#55657c]`}>
-          <Link href="/library" className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
-            {t("crumbLib")}
-          </Link>
-          <span aria-hidden="true">›</span>
-          <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
-            {libraryCategory(locale, work.category)}
-          </Link>
-          {parent ? (
-            <>
-              <span aria-hidden="true">›</span>
-              <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
-                <bdi>{locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title}</bdi>
-              </Link>
-            </>
-          ) : null}
-          <span aria-hidden="true">›</span>
-          <span aria-current="page"><bdi>{locale === "he" ? hero.primary : (hero.secondary ?? hero.primary)}</bdi></span>
-        </nav>
+        <BackLinks
+          label="breadcrumb"
+          className={view.box ? "mt-4" : "mt-6"}
+          items={[
+            { href: "/library", label: t("crumbLib") },
+            locale === "he"
+              ? { href: `/library/subject/${subjectSlug(work.category)}`, label: libraryCategory("he", work.category) }
+              : { href: `/library/subject/${subjectSlug(work.category)}`, hebrew: libraryCategory("he", work.category), label: libraryCategory(locale, work.category) },
+            ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
+          ]}
+        />
 
         {parshiyos.length > 0 ? <ParshiyosIndex parshiyos={parshiyos} base={base} locale={locale} heading={t("parshiyotH")} selected={parshaSel?.slug ?? null} /> : null}
 
