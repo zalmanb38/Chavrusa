@@ -40,6 +40,7 @@ export default function ResultCard({
   hebrew,
   work,
   locale,
+  compact = false,
 }: {
   item: Classified;
   t: T;
@@ -60,6 +61,8 @@ export default function ResultCard({
   work?: Work;
   /** On Hebrew pages the canonical title is Hebrew only: reference words read naturally in Hebrew with no transliteration line. */
   locale?: string;
+  /** One slim row instead of a card: for long lists (Sefer pages, the resource browser, search results). */
+  compact?: boolean;
 }) {
   const { resource, relevance, association } = item;
   const badge = BADGE[relevance];
@@ -67,6 +70,61 @@ export default function ResultCard({
   const host = hostOf(resource.url);
   const codes = languagesOf(resource);
   const languagePrefix = codes.length === 0 ? null : t(resource.format === "text" ? "textLang" : resource.format === "mixed" ? "avail" : "taught");
+
+  if (compact) {
+    const he = canonical?.hebrew ?? hebrew;
+    const latin = canonical ? canonical.latin : hebrew ? resource.title : null;
+    const original = (canonical && (locale === "he" || resource.title.trim().toLowerCase() !== canonical.latin.toLowerCase())) || (hebrew && locale === "he") ? resource.title : null;
+    const frameC = "block rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-4 py-2.5 shadow-[0_2px_8px_rgba(14,36,69,.06)]";
+    const rowBody = (
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0e2445] text-white">
+          <FormatIcon format={resource.format} className="h-4 w-4" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="leading-snug">
+            {he ? (
+              <>
+                <span lang="he" className="me-2 font-serif text-[19px] font-bold text-[#0e2445]">{he}</span>
+                {locale === "he" || !latin ? null : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{latin}</bdi>}
+              </>
+            ) : (
+              <bdi className="text-[16px] font-semibold text-[#1b2430]">{resource.title}</bdi>
+            )}
+          </h3>
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13px] text-[#55657c]">
+            <span className="font-semibold">{resource.provider}</span>
+            {original ? <bdi>{original}</bdi> : null}
+            {association.edition && (canonical || !association.referenceLabel) ? <bdi>{association.edition}</bdi> : null}
+            {association.referenceLabel && !canonical ? <bdi>{association.referenceLabel}</bdi> : null}
+            {kicker ? <bdi className="font-semibold text-[#0e2445]">{kicker}</bdi> : null}
+            {languagePrefix !== null ? (
+              <span>
+                {languagePrefix}: {codes.map((c, i) => (<span key={c}>{i > 0 ? " · " : ""}<bdi>{languageName(c)}</bdi></span>))}
+              </span>
+            ) : null}
+          </p>
+          {covers ? <p className="mt-1 text-[13.5px] font-semibold text-[#0e2445]"><span aria-hidden="true">▤ </span><bdi>{covers}</bdi></p> : null}
+          {relation ? <p className="text-[13px] text-[#55657c]">{relation}</p> : null}
+          <span className="sr-only">{t("opens")} {host} ({t("sr")})</span>
+          {blockedUntilEdition ? <p className="mt-1 inline-block rounded border border-dashed border-[#7a5713] px-2 py-0.5 text-[13px] text-[#6b4c10]">{t("edFirst")}</p> : null}
+        </div>
+        {blockedUntilEdition ? null : (
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-slate-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+          </svg>
+        )}
+      </div>
+    );
+    if (blockedUntilEdition) return <li dir={locale === "he" ? "rtl" : "ltr"} className={frameC}>{rowBody}</li>;
+    return (
+      <li dir={locale === "he" ? "rtl" : "ltr"}>
+        <a href={resource.url} target="_blank" rel="noopener noreferrer" className={`${frameC} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] hover:border-[#c48f2a] hover:shadow-[0_4px_12px_rgba(14,36,69,.14)] transition`}>
+          {rowBody}
+        </a>
+      </li>
+    );
+  }
 
   const base = featured
     ? "border-[#0e2445] bg-[#0e2445] text-white"

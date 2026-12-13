@@ -1,0 +1,41 @@
+{
+  "_note": "Approved by the owner on Dec 13, 2026: exactly these four entries and destinations (Chabad.org IDs 9175, 7339651, 1022120, 1771208). Publisher index and landing pages, not catalogue records and not Sefarim. Shnayim Mikra is a partial audio index; Haftaros an audio index; Learn Trop a trainer landing page (playback not independently verified).",
+  "entries": [
+    {
+      "id": "L-weekly-parsha",
+      "kind": "weeklyParsha",
+      "provider": "Chabad.org",
+      "url": "https://www.chabad.org/parshah/otherparshas_cdo/aid/9175/jewish/All-Parshahs.htm",
+      "approved": true,
+      "hebrew": "פרשת השבוע",
+      "title": { "en": "Weekly Parsha", "fr": "Parasha de la semaine", "es": "Parashá semanal" }
+    },
+    {
+      "id": "L-shnayim-mikra",
+      "kind": "shnayimMikra",
+      "provider": "Chabad.org",
+      "url": "https://www.chabad.org/multimedia/music_cdo/aid/7339651/jewish/Shnayim-Mikra-vEchad-Targum.htm",
+      "approved": true,
+      "hebrew": "שנים מקרא ואחד תרגום",
+      "title": { "en": "Shnayim Mikra v’Echad Targum", "fr": "Shnayim Mikra ve’Echad Targum", "es": "Shnayim Mikrá ve’Ejad Targum" }
+    },
+    {
+      "id": "L-haftaros",
+      "kind": "haftaros",
+      "provider": "Chabad.org",
+      "url": "https://www.chabad.org/multimedia/music_cdo/aid/1022120/jewish/Haftorahs.htm",
+      "approved": true,
+      "hebrew": "הפטרות",
+      "title": { "en": "Haftaros", "fr": "Haftarot", "es": "Haftarot" }
+    },
+    {
+      "id": "L-learn-trop",
+      "kind": "learnTrop",
+      "provider": "Chabad.org",
+      "url": "https://www.chabad.org/library/howto/trainer_cdo/aid/1771208/jewish/Learn-to-Read-Torah-and-Haftarah-With-Trop-Audio.htm",
+      "approved": true,
+      "hebrew": "לימוד טעמי המקרא",
+      "title": { "en": "Learn Trop", "fr": "Apprendre le Trop", "es": "Aprender Trop" }
+    }
+  ]
+}

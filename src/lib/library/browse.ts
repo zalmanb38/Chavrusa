@@ -5,6 +5,27 @@
 import { matchesFormat, sortSubjects, type FormatFilter } from "./view";
 import type { Association, Projection, Resource } from "./types";
 
+/** Read / Listen / Watch, plus "other": catalogue, mixed and media records, which no single format describes truthfully. */
+export type BrowseFormat = FormatFilter | "other";
+
+export function parseBrowseFormat(v: string | undefined): BrowseFormat {
+  return v === "other" ? "other" : v === "text" || v === "audio" || v === "video" ? v : "all";
+}
+
+function matchesBrowseFormat(format: Resource["format"], filter: BrowseFormat): boolean {
+  if (filter === "other") return format !== "text" && format !== "audio" && format !== "video";
+  return matchesFormat(format, filter);
+}
+
+/** One page of a list: 1-based page number, clamped into range; null page values mean the first page. */
+export function paginate<T>(items: readonly T[], page: number, size: number): { items: T[]; page: number; pages: number; from: number; to: number } {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  const p = Math.min(Math.max(1, Math.floor(page) || 1), pages);
+  const start = (p - 1) * size;
+  const slice = items.slice(start, start + size);
+  return { items: slice, page: p, pages, from: items.length === 0 ? 0 : start + 1, to: start + slice.length };
+}
+
 export type BrowseScope = "all" | "standalone";
 
 export function parseBrowseScope(v: string | undefined): BrowseScope {
@@ -12,21 +33,22 @@ export function parseBrowseScope(v: string | undefined): BrowseScope {
 }
 
 /** Every resource in the approved projection, each once, in editorial order, narrowed by scope and format. */
-export function browseResources(p: Projection, format: FormatFilter, scope: BrowseScope): Resource[] {
+export function browseResources(p: Projection, format: BrowseFormat, scope: BrowseScope): Resource[] {
   const seen = new Set<string>();
   const out: Resource[] = [];
   for (const r of [...p.resources].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))) {
     if (seen.has(r.id)) continue;
     seen.add(r.id);
     if (scope === "standalone" && r.associations.length > 0) continue;
-    if (!matchesFormat(r.format, format)) continue;
+    if (!matchesBrowseFormat(r.format, format)) continue;
     out.push(r);
   }
   return out;
 }
 
-export function browseCounts(p: Projection, scope: BrowseScope): Record<FormatFilter, number> {
+export function browseCounts(p: Projection, scope: BrowseScope): Record<BrowseFormat, number> {
   return {
+    other: browseResources(p, "other", scope).length,
     all: browseResources(p, "all", scope).length,
     text: browseResources(p, "text", scope).length,
     audio: browseResources(p, "audio", scope).length,

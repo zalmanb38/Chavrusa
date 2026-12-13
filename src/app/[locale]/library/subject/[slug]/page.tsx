@@ -10,6 +10,10 @@ import { loadLibrary, workSlug } from "@/lib/library/data";
 import { searchWorks, MAX_QUERY } from "@/lib/library/search";
 import { groupByCollection, shortWorkTitles, subjectSlug } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
+import ChumashEntries from "@/components/library/ChumashEntries";
+import { draftEnabled } from "@/lib/library/draftgate";
+import { visibleLearning, type LearningEntry } from "@/lib/library/learning";
+import learning from "@/content/library/learning.json";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -61,6 +65,8 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   // Searching shows a flat list; browsing groups by Seder, Chumash/Neviim/Kesuvim or Rebbe in canonical order.
   const groups = q ? [{ collection: null as string | null, works: list }] : groupByCollection(list);
 
+  const learnEntries = visibleLearning(learning.entries as LearningEntry[], draftEnabled(process.env.LIBRARY_DRAFT_LEARNING));
+
   return (
     <div className="library-parchment pb-16">
       <section className="library-pattern pb-12 pt-8 text-white">
@@ -111,6 +117,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                     <Ornament variant="rule" className="mt-2" />
                   </div>
                 ) : null}
+                {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (
+                  <ChumashEntries works={g.works} entries={learnEntries} locale={locale} opens={t("opens")} sr={t("sr")} />
+                ) : (
                 <ul dir="rtl" className={seferRowClass(g.works.length)}>
             {g.works.map((w) => {
               const titles = shortWorkTitles(w);
@@ -127,6 +136,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               );
             })}
                 </ul>
+                )}
               </section>
             ))}
           </div>

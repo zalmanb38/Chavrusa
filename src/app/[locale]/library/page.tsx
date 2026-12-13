@@ -77,6 +77,13 @@ export default async function LibraryHome({ params, searchParams }: Props) {
         .slice(0, 12)
     : [];
 
+  // Matching Sefarim grouped by subject. Groups and rows keep the search ranking (exact title and reference first): a group sits where its best match sits.
+  const hitGroups: { category: string; works: typeof shown }[] = [];
+  for (const w of shown) {
+    const g = hitGroups.find((x) => x.category === w.category);
+    if (g) g.works.push(w);
+    else hitGroups.push({ category: w.category, works: [w] });
+  }
   const workById = new Map(lib.projection.works.map((w) => [w.id, w]));
   const hebrewOf = (r: (typeof resourceHits)[number]) => (r.associations.length === 1 ? workById.get(r.associations[0].workId)?.hebrewTitle : undefined);
   const catLabel = (c: string) => libraryCategory(locale, c);
@@ -145,8 +152,16 @@ export default async function LibraryHome({ params, searchParams }: Props) {
             {shown.length === 0 ? (
               <p className="mt-4 text-slate-700">{t("noWorks")}</p>
             ) : (
-              <ul dir="rtl" className="mt-5 grid gap-3 sm:grid-cols-2">
-                {shown.map((w) => {
+              <div className="mt-5">
+                {hitGroups.map((g, gi) => (
+                  <section key={g.category} aria-labelledby={`hit-${gi}`} className={gi === 0 ? "" : "mt-7"}>
+                    {hitGroups.length > 1 ? (
+                      <h3 id={`hit-${gi}`} className="font-serif text-xl text-[#0e2445]">
+                        {catLabel(g.category)} <span className="text-[15px] text-slate-600">· {t("sefCount", { count: g.works.length })}</span>
+                      </h3>
+                    ) : null}
+              <ul dir="rtl" className="mt-3 flex flex-wrap justify-center gap-3 [&>li]:w-full sm:[&>li]:w-[calc((100%-0.75rem)/2)]">
+                {g.works.map((w) => {
                   const titles = workTitles(w);
                   return (
                     <li key={w.id}>
@@ -161,6 +176,10 @@ export default async function LibraryHome({ params, searchParams }: Props) {
                   );
                 })}
               </ul>
+
+                  </section>
+                ))}
+              </div>
             )}
             {resourceHits.length > 0 ? (
               <>

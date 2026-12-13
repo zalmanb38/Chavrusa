@@ -4,19 +4,19 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ResultCard, { FormatIcon } from "@/components/library/ResultCard";
-import { browseAssociation, browseCounts, browseResources, parseBrowseScope, sortBySubject, subjectOrder } from "@/lib/library/browse";
-import { resourceRowClass } from "@/lib/library/grid";
+import { browseAssociation, browseCounts, browseResources, paginate, parseBrowseFormat, parseBrowseScope, sortBySubject, subjectOrder } from "@/lib/library/browse";
+import { ROWS } from "@/lib/library/grid";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary } from "@/lib/library/data";
-import { parseFormatFilter, subjectSlug } from "@/lib/library/view";
+import { subjectSlug } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ format?: string | string[]; scope?: string | string[]; subject?: string | string[]; limit?: string | string[] }>;
+  searchParams: Promise<{ format?: string | string[]; scope?: string | string[]; subject?: string | string[]; page?: string | string[] }>;
 };
 
-const PAGE = 24;
+const PAGE = 25;
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -34,11 +34,13 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
   if (!lib) notFound();
   const sp = await searchParams;
   const t = libraryCopy(locale);
-  const format = parseFormatFilter(first(sp.format));
+  const hasOther = t.has("fOther");
+  const parsed = parseBrowseFormat(first(sp.format));
+  // The Other facet needs its own approved label; until it exists it is neither shown nor applied.
+  const format = parsed === "other" && !hasOther ? "all" : parsed;
   // The standalone filter needs its own approved label; until that wording exists it is neither shown nor applied.
   const hasStandaloneLabel = t.has("browseStandalone");
   const scope = hasStandaloneLabel ? parseBrowseScope(first(sp.scope)) : "all";
-  const limit = Math.min(Math.max(Number(first(sp.limit)) || PAGE, PAGE), 500);
   const counts = browseCounts(lib.projection, scope);
   const all = sortBySubject(lib.projection, browseResources(lib.projection, format, scope));
   // Subject filter: a subject slug, or "general" for resources tied to no single Sefer. Unknown values mean no filter.
@@ -47,7 +49,8 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
   const subjectFilter = wanted === "general" ? "general" : (subjects.find((c) => c !== null && subjectSlug(c) === wanted) ?? null);
   const matchedRows = subjectFilter === null ? all : all.filter((x) => (subjectFilter === "general" ? x.subject === null : x.subject === subjectFilter));
   const matched = matchedRows.map((x) => x.resource);
-  const rows = matchedRows.slice(0, limit);
+  const pg = paginate(matchedRows, Number(first(sp.page)) || 1, PAGE);
+  const rows = pg.items;
   const list = rows.map((x) => x.resource);
   // Hebrew-first name of the one Sefer a resource belongs to; none for resources tied to several or to no single Sefer.
   const workById = new Map(lib.projection.works.map((w) => [w.id, w]));
@@ -56,7 +59,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
     return w?.hebrewTitle ? w.hebrewTitle : undefined;
   };
   const subjectKey = (c: string | null) => (c === null ? "general" : subjectSlug(c));
-  const qs = (o: { format?: string; scope?: string; subject?: string; limit?: number }) => {
+  const qs = (o: { format?: string; scope?: string; subject?: string; page?: number }) => {
     const p = new URLSearchParams();
     const f = o.format ?? (format === "all" ? "" : format);
     const s = o.scope ?? scope;
@@ -64,7 +67,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
     if (s === "standalone") p.set("scope", s);
     const sub = o.subject ?? (subjectFilter === null ? "" : subjectFilter === "general" ? "general" : subjectSlug(subjectFilter));
     if (sub) p.set("subject", sub);
-    if (o.limit) p.set("limit", String(o.limit));
+    if (o.page && o.page > 1) p.set("page", String(o.page));
     const q = p.toString();
     return q ? `?${q}` : "";
   };
@@ -78,6 +81,59 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
     `inline-flex min-h-11 items-center rounded-full border px-4 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
       active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"
     }`;
+
+  const filtersBlock = (
+    <>
+          <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label={t("filters")}>
+            {(
+              [
+                ["all", "fAll"],
+                ["text", "fRead"],
+                ["audio", "fListen"],
+                ["video", "fWatch"],
+                ...(hasOther ? ([["other", "fOther"]] as const) : []),
+              ] as const
+            ).map(([value, label]) => {
+              const inner = (
+                <>
+                  {value !== "all" && value !== "other" ? <FormatIcon format={value} className="me-2 h-4 w-4" /> : null}
+                  {t(label)}
+                  <span className="ms-2 text-[13px] opacity-75">{counts[value]}</span>
+                </>
+              );
+              return value !== "all" && counts[value] === 0 ? (
+                <span key={value} aria-disabled="true" className="inline-flex min-h-11 cursor-not-allowed items-center rounded-full border border-[#e6e9ee] bg-[#f1f3f6] px-4 text-[14.5px] text-slate-400">
+                  {inner}
+                </span>
+              ) : (
+                <Link key={value} href={`/library/resources${qs({ format: value })}`} aria-current={format === value ? "true" : undefined} className={chip(format === value)}>
+                  {inner}
+                </Link>
+              );
+            })}
+          </div>
+  
+          {t.has("filtersReset") && (format !== "all" || subjectFilter !== null) ? (
+            <Link href="/library/resources" className="mt-3 inline-flex min-h-11 items-center text-[14.5px] font-semibold text-[#0e2445] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+              {t("filtersReset")}
+            </Link>
+          ) : null}
+  
+          {subjects.length > 1 ? (
+            <div dir="rtl" className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t("subjectsH")}>
+              <Link href={`/library/resources${qs({ subject: "" })}`} aria-current={subjectFilter === null ? "true" : undefined} className={chip(subjectFilter === null)}>
+                {t("fAll")}
+              </Link>
+              {subjects.map((c) => (
+                <Link key={subjectKey(c)} href={`/library/resources${qs({ subject: subjectKey(c) })}`} aria-current={subjectFilter !== null && subjectKey(subjectFilter === "general" ? null : subjectFilter) === subjectKey(c) ? "true" : undefined} className={chip(subjectFilter !== null && subjectKey(subjectFilter === "general" ? null : subjectFilter) === subjectKey(c))}>
+                  {c === null ? t("browseStandalone") : libraryCategory(locale, c)}
+                </Link>
+              ))}
+            </div>
+          ) : null}
+  
+      </>
+  );
 
   return (
     <div className="library-parchment pb-16">
@@ -102,46 +158,11 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
           <span aria-hidden="true" className="rtl:rotate-180">‹</span>
           {t("crumbLib")}
         </Link>
-        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label={t("filters")}>
-          {(
-            [
-              ["all", "fAll"],
-              ["text", "fRead"],
-              ["audio", "fListen"],
-              ["video", "fWatch"],
-            ] as const
-          ).map(([value, label]) => {
-            const inner = (
-              <>
-                {value !== "all" ? <FormatIcon format={value} className="me-2 h-4 w-4" /> : null}
-                {t(label)}
-                <span className="ms-2 text-[13px] opacity-75">{counts[value]}</span>
-              </>
-            );
-            return value !== "all" && counts[value] === 0 ? (
-              <span key={value} aria-disabled="true" className="inline-flex min-h-11 cursor-not-allowed items-center rounded-full border border-[#e6e9ee] bg-[#f1f3f6] px-4 text-[14.5px] text-slate-400">
-                {inner}
-              </span>
-            ) : (
-              <Link key={value} href={`/library/resources${qs({ format: value })}`} aria-current={format === value ? "true" : undefined} className={chip(format === value)}>
-                {inner}
-              </Link>
-            );
-          })}
-        </div>
-
-        {subjects.length > 1 ? (
-          <div dir="rtl" className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t("subjectsH")}>
-            <Link href={`/library/resources${qs({ subject: "" })}`} aria-current={subjectFilter === null ? "true" : undefined} className={chip(subjectFilter === null)}>
-              {t("fAll")}
-            </Link>
-            {subjects.map((c) => (
-              <Link key={subjectKey(c)} href={`/library/resources${qs({ subject: subjectKey(c) })}`} aria-current={subjectFilter === c ? "true" : undefined} className={chip(subjectFilter === c)}>
-                {c === null ? t("browseStandalone") : libraryCategory(locale, c)}
-              </Link>
-            ))}
-          </div>
-        ) : null}
+        <details className="mt-4 rounded-xl border border-[#d9dee6] bg-white p-3 md:hidden">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{t("filters")}</summary>
+          {filtersBlock}
+        </details>
+        <div className="hidden md:block">{filtersBlock}</div>
 
         <nav aria-label="breadcrumb" className="mt-6 flex flex-wrap items-center gap-x-2 text-[14px] text-[#55657c]">
           <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
@@ -161,21 +182,37 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
               {g.subject === null ? t("browseStandalone") : libraryCategory(locale, g.subject)}
             </h3>
             <Ornament variant="rule" className="mt-2" />
-            <ul dir="rtl" className={`mt-4 ${resourceRowClass(g.rows.length)}`}>
+            <ul dir="rtl" className={`mt-4 ${ROWS}`}>
               {g.rows.map(({ resource: r }) => (
-                <ResultCard key={r.id} item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
+                <ResultCard key={r.id} compact item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
               ))}
             </ul>
           </section>
         ))}
-        <p className="mt-6 text-[14.5px] text-slate-600">{t("showing", { shown: list.length, total: matched.length })}</p>
-        {matched.length > list.length ? (
-          <Link
-            href={`/library/resources${qs({ limit: limit + PAGE })}`}
-            className="mt-3 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
-          >
-            {t("more")}
-          </Link>
+        <p className="mt-6 text-[14.5px] text-slate-600">{t.has("pageRange") ? t("pageRange", { from: pg.from, to: pg.to, total: matched.length }) : t("showing", { shown: list.length, total: matched.length })}</p>
+        {pg.pages > 1 ? (
+          <nav aria-label={t.has("pagesNav") ? t("pagesNav") : "pagination"} className="mt-4 flex flex-wrap items-center gap-2">
+            {pg.page > 1 ? (
+              <Link href={`/library/resources${qs({ page: pg.page - 1 })}`} rel="prev" aria-label={t.has("pagePrev") ? t("pagePrev") : undefined} className={chip(false)}>
+                <span aria-hidden="true" className="rtl:rotate-180">‹</span>
+              </Link>
+            ) : null}
+            {Array.from({ length: pg.pages }, (_, i) => i + 1)
+              .filter((n) => n === 1 || n === pg.pages || Math.abs(n - pg.page) <= 2)
+              .map((n, i, arr) => (
+                <span key={n} className="inline-flex items-center gap-2">
+                  {i > 0 && n - arr[i - 1] > 1 ? <span aria-hidden="true">…</span> : null}
+                  <Link href={`/library/resources${qs({ page: n })}`} aria-current={n === pg.page ? "page" : undefined} aria-label={t.has("pageN") ? t("pageN", { n }) : undefined} className={chip(n === pg.page)}>
+                    {n}
+                  </Link>
+                </span>
+              ))}
+            {pg.page < pg.pages ? (
+              <Link href={`/library/resources${qs({ page: pg.page + 1 })}`} rel="next" aria-label={t.has("pageNext") ? t("pageNext") : undefined} className={chip(false)}>
+                <span aria-hidden="true" className="rtl:rotate-180">›</span>
+              </Link>
+            ) : null}
+          </nav>
         ) : null}
 
         <p className="mt-12 border-t border-[rgba(196,143,42,.42)] pt-5 text-[14px] text-slate-600">{t("disc")}</p>

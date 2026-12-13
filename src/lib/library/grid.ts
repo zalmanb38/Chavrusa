@@ -34,3 +34,6 @@ export function seferRowClass(n: number): string {
 export function resourceRowClass(n: number): string {
   return `${ROW} ${BASE[1]} ${SM[rowCols(n, 2)]} ${LG[rowCols(n, 3)]}`;
 }
+
+/** Compact resource rows: one column on phones and tablets, two on wide screens. The list keeps its own `dir`, so rows start on the correct side. */
+export const ROWS = "grid gap-2 lg:grid-cols-2";

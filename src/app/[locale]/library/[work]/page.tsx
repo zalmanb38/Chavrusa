@@ -7,7 +7,11 @@ import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/cop
 import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
 import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, workTitles, type LibraryState } from "@/lib/library/view";
 import { Ornament } from "@/components/library/Ornament";
-import { resourceRowClass } from "@/lib/library/grid";
+import { ROWS } from "@/lib/library/grid";
+import { orderChoices } from "@/lib/library/providers";
+import type { Classified } from "@/lib/library/classify";
+import ParshiyosIndex from "@/components/library/ParshiyosIndex";
+import { findParsha, parshaRange, parshiyosOf, scopeWithinParsha } from "@/lib/library/parshiyos";
 import { unitCopyKey, unitOf } from "@/lib/library/units";
 import { FormatIcon } from "@/components/library/ResultCard";
 import { dafKey } from "@/lib/library/reference";
@@ -59,6 +63,27 @@ const GROUPS: { relevance: Relevance; head: string; desc: string; badge: string 
   { relevance: "related", head: "reH", desc: "reD", badge: "bRe" },
   { relevance: "discovery", head: "diH", desc: "diD", badge: "bDi" },
 ];
+
+/** Same relationship, section, range and format: put Chabad.org first, then Sefaria, then other providers alphabetically. Nothing is merged or hidden. */
+function orderRows(items: readonly Classified[]): Classified[] {
+  return orderChoices(
+    items,
+    (i) => [i.association.relationship, JSON.stringify(i.association.scope ?? null), i.resource.format].join("|"),
+    (i) => i.resource.provider,
+  );
+}
+
+/** With sections and none chosen, the unfiltered list is grouped under each section (a resource tied to no section stays in the first, unlabelled group). Order within a group is unchanged. */
+function sectionGroups(items: readonly Classified[], sections: string[] | null, chosen: string | null): { section: string | null; items: Classified[] }[] {
+  if (!sections || chosen) return [{ section: null, items: [...items] }];
+  const whole = items.filter((i) => !sections.includes((i.association.scope as { section?: string } | undefined)?.section ?? ""));
+  const out: { section: string | null; items: Classified[] }[] = whole.length ? [{ section: null, items: whole }] : [];
+  for (const s of sections) {
+    const hit = items.filter((i) => (i.association.scope as { section?: string } | undefined)?.section === s);
+    if (hit.length) out.push({ section: s, items: hit });
+  }
+  return out;
+}
 
 export default async function WorkPage({ params, searchParams }: Props) {
   const { locale, work: segment } = await params;
@@ -149,6 +174,19 @@ export default async function WorkPage({ params, searchParams }: Props) {
       })}
     </div>
   );
+  // Parshiyos index of a Chumash (shown only once its heading wording is approved; until then the page is as before).
+  const parshiyos = t.has("parshiyotH") ? parshiyosOf(work.id) : [];
+  const parshaSel = findParsha(work.id, first(sp.parsha));
+  const parshaItems: Classified[] = parshaSel
+    ? view.ranked.filter((i) => i.association.relationship !== "work_landing" && !i.association.commentary && scopeWithinParsha(i.association.scope, parshaSel))
+    : [];
+  const parshaMefarshim = parshaSel
+    ? lib.projection.resources.flatMap((r) =>
+        r.associations
+          .filter((a) => a.commentary?.baseWorkId === work.id && scopeWithinParsha(a.commentary.baseScope, parshaSel))
+          .map((a): Classified => ({ resource: r, association: a, relevance: "related" })),
+      )
+    : [];
   const unit = t(unitCopyKey(unitOf(work, view.request)));
   const exactCount = view.byRelevance.exact.length;
   const showing = !["ambiguous-daf", "choose-section", "out-of-range"].includes(view.refStatus);
@@ -158,17 +196,17 @@ export default async function WorkPage({ params, searchParams }: Props) {
       <section className="library-pattern pb-14 pt-8 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
           <nav aria-label="breadcrumb" className="flex flex-wrap items-center gap-x-2 text-[14px] text-slate-300">
-            <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+            <Link href="/library" className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
               {t("crumbLib")}
             </Link>
             <span aria-hidden="true">›</span>
-            <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+            <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
               {libraryCategory(locale, work.category)}
             </Link>
             {parent ? (
               <>
                 <span aria-hidden="true">›</span>
-                <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+                <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
                   <bdi>{locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title}</bdi>
                 </Link>
               </>
@@ -367,7 +405,36 @@ export default async function WorkPage({ params, searchParams }: Props) {
           </form>
         ) : null}
 
-        {showing ? (
+        {parshiyos.length > 0 ? <ParshiyosIndex parshiyos={parshiyos} base={base} locale={locale} heading={t("parshiyotH")} selected={parshaSel?.slug ?? null} /> : null}
+
+        {parshaSel && parshiyos.length > 0 ? (
+          <section className="mt-8" aria-labelledby="parsha-view-h">
+            <h2 id="parsha-view-h" className="font-serif text-2xl text-[#0e2445]">
+              <span lang="he">{parshaSel.hebrew}</span>
+              {locale === "he" ? null : <> · <bdi>{parshaSel.latin}</bdi></>}
+              <span className="ms-3 text-[16px] text-slate-600"><bdi dir="ltr">{parshaRange(parshaSel)}</bdi></span>
+            </h2>
+            <Ornament variant="rule" className="mt-2" />
+            <Link href={base} className="mt-3 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+              <span aria-hidden="true" className="me-2 rtl:rotate-180">‹</span>
+              {t("parshaBack")}
+            </Link>
+            {parshaItems.length + parshaMefarshim.length === 0 ? (
+              <p className="mt-4 text-slate-700">{t("parshaNone")}</p>
+            ) : (
+              <ul dir="rtl" className={`mt-4 ${ROWS}`}>
+                {orderRows(parshaItems).map((item) => (
+                  <ResultCard work={work} locale={locale} compact key={item.resource.id} item={item} t={t} showBadge={false} blockedUntilEdition={view.blocked.has(item.resource.id)} />
+                ))}
+                {parshaMefarshim.map((item) => (
+                  <ResultCard work={work} locale={locale} compact key={item.resource.id + item.association.workId} item={item} t={t} showBadge={false} kicker={item.association.commentary?.commentator} />
+                ))}
+              </ul>
+            )}
+          </section>
+        ) : null}
+
+        {showing && !(parshaSel && parshiyos.length > 0) ? (
           <>
             {!view.box ? filterChips : null}
 
@@ -419,17 +486,17 @@ export default async function WorkPage({ params, searchParams }: Props) {
 
             {showing ? (
               <nav aria-label="breadcrumb" className="mt-8 flex flex-wrap items-center gap-x-2 text-[14px] text-[#55657c]">
-                <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+                <Link href="/library" className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
                   {t("crumbLib")}
                 </Link>
                 <span aria-hidden="true">›</span>
-                <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+                <Link href={`/library/subject/${subjectSlug(work.category)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
                   {libraryCategory(locale, work.category)}
                 </Link>
                 {parent ? (
                   <>
                     <span aria-hidden="true">›</span>
-                    <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
+                    <Link href={`/library/${workSlug(parent)}`} className="inline-flex min-h-11 min-w-11 items-center justify-center underline-offset-2 hover:underline">
                       <bdi>{locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title}</bdi>
                     </Link>
                   </>
@@ -458,11 +525,11 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     </h2>
                     <Ornament variant="rule" className="mt-2" />
                     <p className="mt-1 text-slate-700">{t(g.desc)}</p>
-                    <ul dir="rtl" className={`mt-4 ${resourceRowClass(list.length)}`}>
-                      {list.map((item) => {
+                    <ul dir="rtl" className={`mt-4 ${ROWS}`}>
+                      {orderRows(list).map((item) => {
                         const isFeatured = view.featured?.item.resource.id === item.resource.id;
                         return (
-                          <ResultCard work={work} locale={locale}
+                          <ResultCard work={work} locale={locale} compact
                             key={item.resource.id}
                             item={item}
                             t={t}
@@ -486,17 +553,22 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   {t("resCount", { count: view.ranked.length })}
                 </h2>
                 <Ornament variant="rule" className="mt-2" />
-                <ul dir="rtl" className={`mt-4 ${resourceRowClass(view.ranked.length)}`}>
-                  {view.ranked.map((item) => (
-                    <ResultCard work={work} locale={locale}
-                      key={item.resource.id}
-                      item={item}
-                      t={t}
-                      showBadge={false}
-                      blockedUntilEdition={view.blocked.has(item.resource.id)}
-                    />
-                  ))}
-                </ul>
+                {sectionGroups(view.ranked, view.sections, view.section).map((g, gi) => (
+                  <div key={g.section ?? "whole"} className={gi === 0 ? "" : "mt-6"}>
+                    {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section)}</bdi></h3> : null}
+                    <ul dir="rtl" className={`mt-4 ${ROWS}`}>
+                      {orderRows(g.items).map((item) => (
+                        <ResultCard work={work} locale={locale} compact
+                          key={item.resource.id}
+                          item={item}
+                          t={t}
+                          showBadge={false}
+                          blockedUntilEdition={view.blocked.has(item.resource.id)}
+                        />
+                      ))}
+                    </ul>
+                  </div>
+                ))}
               </section>
             )}
 
@@ -508,9 +580,9 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 <p className="mt-1 text-slate-700">
                   <bdi>{locale === "he" && c.work.hebrewTitle ? c.work.hebrewTitle : c.work.title}</bdi> · {t("comOn", { work: locale === "he" ? titles.primary : (titles.secondary ?? titles.primary) })}
                 </p>
-                <ul dir="rtl" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {c.items.map((item) => (
-                    <ResultCard work={work} locale={locale} key={item.resource.id} item={item} t={t} />
+                <ul dir="rtl" className={`mt-4 ${ROWS}`}>
+                  {orderRows(c.items).map((item) => (
+                    <ResultCard work={work} locale={locale} compact key={item.resource.id} item={item} t={t} />
                   ))}
                 </ul>
               </section>
@@ -521,9 +593,9 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 <h2 id="mefarshim-h" className="font-serif text-2xl text-[#0e2445]">
                   {t("comH", { unit })}
                 </h2>
-                <ul dir="rtl" className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul dir="rtl" className={`mt-4 ${ROWS}`}>
                   {view.mefarshim.map((m) => (
-                    <ResultCard work={work} locale={locale}
+                    <ResultCard work={work} locale={locale} compact
                       key={m.resource.id}
                       item={{ resource: m.resource, association: m.association, relevance: "related" }}
                       t={t}
