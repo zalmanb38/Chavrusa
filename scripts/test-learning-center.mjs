@@ -424,6 +424,9 @@ test("the staging check is guarded: explicit confirmation, never production, nev
   const s = read("scripts/staging/learning-center-staging-check.mjs");
   assert.match(s, /LC_STAGING_I_CONFIRM_THIS_IS_NOT_PRODUCTION/);
   assert.match(s, /chavrusalink/);
+  assert.match(s, /LC_STAGING_PROJECT_REF/, "the URL must match an explicitly named staging project");
+  assert.match(s, /lc-staging-/, "only dedicated, named test accounts");
+  assert.doesNotMatch(s.replace(/^\/\/.*$/gm, ""), /await rpc\(a, "learning_delete_all"\); await rpc\(b, "learning_delete_all"\);\s*\n\s*\/\/ ---- identity/, "no destructive pre-cleanup");
   assert.doesNotMatch(s.replace(/^\/\/.*$/gm, ""), /service_role|SERVICE_ROLE|apply_migration|create table|alter table/i);
   assert.ok(!/test-.*\.mjs$/.test("learning-center-staging-check.mjs"), "named so `node --test scripts/test-*.mjs` never runs it");
 });

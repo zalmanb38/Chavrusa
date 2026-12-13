@@ -17,6 +17,8 @@
 // Run (PowerShell), once per gate state:
 //   $env:LC_STAGING_URL="https://<staging-ref>.supabase.co"; $env:LC_STAGING_ANON_KEY="<staging anon key>"
 //   $env:LC_STAGING_A_EMAIL=...; $env:LC_STAGING_A_PASSWORD=...; $env:LC_STAGING_B_EMAIL=...; $env:LC_STAGING_B_PASSWORD=...
+//   $env:LC_STAGING_PROJECT_REF="<staging-ref>"   (the URL must be exactly <ref>.supabase.co or a local stack)
+//   Test account emails must look like lc-staging-a@... and the accounts must hold no learning data when the run starts.
 //   $env:LC_STAGING_GATE="closed"; $env:LC_STAGING_I_CONFIRM_THIS_IS_NOT_PRODUCTION="yes"
 //   node scripts/staging/learning-center-staging-check.mjs
 //
@@ -32,6 +34,13 @@ const env = (k, required = true) => {
 if (env("LC_STAGING_I_CONFIRM_THIS_IS_NOT_PRODUCTION") !== "yes") throw new Error("refusing: confirmation not given");
 const URL_ = env("LC_STAGING_URL").replace(/\/$/, "");
 if (/chavrusalink/i.test(URL_)) throw new Error("refusing: this looks like production");
+// The operator must name the staging project explicitly, and the URL must be exactly that project (or a local stack).
+// A production project's address can never pass unless someone types it here as "staging" on purpose.
+const REF = env("LC_STAGING_PROJECT_REF");
+const host = new URL(URL_).host;
+if (!(host === `${REF}.supabase.co` || /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host))) throw new Error("refusing: URL does not match LC_STAGING_PROJECT_REF");
+// The two accounts must be dedicated test accounts, by name, so a real member's data can never be touched.
+for (const k of ["LC_STAGING_A_EMAIL", "LC_STAGING_B_EMAIL"]) if (!/^lc-staging-[^@]+@/i.test(env(k))) throw new Error(`refusing: ${k} must be a dedicated test account named lc-staging-...@...`);
 const ANON = env("LC_STAGING_ANON_KEY");
 const GATE = env("LC_STAGING_GATE");
 if (!["open", "closed"].includes(GATE)) throw new Error("LC_STAGING_GATE must be open or closed");
@@ -59,7 +68,11 @@ const msg = (r) => String(r.json?.message ?? r.text);
 const A = await signIn(env("LC_STAGING_A_EMAIL"), env("LC_STAGING_A_PASSWORD"));
 const B = await signIn(env("LC_STAGING_B_EMAIL"), env("LC_STAGING_B_PASSWORD"));
 const a = api(A.jwt), b = api(B.jwt), anon = api(null);
-await rpc(a, "learning_delete_all"); await rpc(b, "learning_delete_all");
+// Start only from empty dedicated accounts: no destructive pre-cleanup, so nothing pre-existing can be erased.
+for (const [who, c] of [["A", a], ["B", b]]) {
+  const e = await rpc(c, "learning_export");
+  if (e.status === 200 && (e.json.items.length || e.json.settings)) throw new Error(`refusing: test account ${who} already holds learning data; use an empty dedicated account`);
+}
 
 // ---- identity of callers: real JWTs ----
 await check("no token: RPCs and tables refused (anon cannot execute, cannot read)", async () => {
