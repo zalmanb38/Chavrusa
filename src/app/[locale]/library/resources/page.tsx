@@ -1,7 +1,10 @@
 import { Ornament } from "@/components/library/Ornament";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import SaveControl from "@/components/learning/SaveControl";
+import { resourceKey } from "@/lib/learning-center/item-key";
+import { learningLibraryContext } from "@/lib/learning-center/server";
 import { Link } from "@/i18n/navigation";
 import ResultCard, { FormatIcon } from "@/components/library/ResultCard";
 import { browseAssociation, browseCounts, browseResources, paginate, parseBrowseFormat, parseBrowseScope, sortBySubject, subjectOrder } from "@/lib/library/browse";
@@ -34,6 +37,18 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
   if (!lib) notFound();
   const sp = await searchParams;
   const t = libraryCopy(locale);
+  // My Learning Center: Save controls exist only while the feature is on.
+  const lc = await learningLibraryContext();
+  const lt = lc ? await getTranslations({ locale, namespace: "Learning" }) : null;
+  const saveLabels = lt
+    ? { save: lt("save"), saved: lt("saved"), saveAria: lt("saveAria", { title: "{title}" }), savedAria: lt("savedAria", { title: "{title}" }), bookmark: lt("bookmark"), bookmarked: lt("bookmarked"), signIn: lt("signInToSave"), failed: lt("failed"), shelfFull: lt("shelfFull") }
+    : null;
+  const query = new URLSearchParams(Object.entries(sp).flatMap(([k, v]) => (Array.isArray(v) ? v : v === undefined ? [] : [v]).map((x) => [k, x] as [string, string]))).toString();
+  const here = `/${locale}/library/resources${query ? `?${query}` : ""}`;
+  const saveSlot = (resource: { id: string; title: string }) =>
+    lc && saveLabels ? (
+      <SaveControl variant="row" itemKey={resourceKey(resource.id)} initialSaved={lc.saved.has(resourceKey(resource.id))} signedIn={lc.signedIn} signInHref={`/${locale}/login?next=${encodeURIComponent(here)}`} title={resource.title} labels={saveLabels} />
+    ) : undefined;
   const hasOther = t.has("fOther");
   const parsed = parseBrowseFormat(first(sp.format));
   // The Other facet needs its own approved label; until it exists it is neither shown nor applied.
@@ -184,7 +199,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             <Ornament variant="rule" className="mt-2" />
             <ul dir="rtl" className={`mt-4 ${ROWS}`}>
               {g.rows.map(({ resource: r }) => (
-                <ResultCard key={r.id} compact item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
+                <ResultCard saveSlot={saveSlot(r)} key={r.id} compact item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
               ))}
             </ul>
           </section>

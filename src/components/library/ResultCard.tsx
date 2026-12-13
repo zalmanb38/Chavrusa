@@ -41,6 +41,7 @@ export default function ResultCard({
   work,
   locale,
   compact = false,
+  saveSlot,
 }: {
   item: Classified;
   t: T;
@@ -63,6 +64,8 @@ export default function ResultCard({
   locale?: string;
   /** One slim row instead of a card: for long lists (Sefer pages, the resource browser, search results). */
   compact?: boolean;
+  /** A My Shelf control for this row; sits beside the link, never inside it. */
+  saveSlot?: React.ReactNode;
 }) {
   const { resource, relevance, association } = item;
   const badge = BADGE[relevance];
@@ -118,10 +121,11 @@ export default function ResultCard({
     );
     if (blockedUntilEdition) return <li dir={locale === "he" ? "rtl" : "ltr"} className={frameC}>{rowBody}</li>;
     return (
-      <li dir={locale === "he" ? "rtl" : "ltr"}>
-        <a href={resource.url} target="_blank" rel="noopener noreferrer" className={`${frameC} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] hover:border-[#c48f2a] hover:shadow-[0_4px_12px_rgba(14,36,69,.14)] transition`}>
+      <li dir={locale === "he" ? "rtl" : "ltr"} className={saveSlot ? "relative" : undefined}>
+        <a href={resource.url} target="_blank" rel="noopener noreferrer" className={`${frameC} ${saveSlot ? "pe-24" : ""} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] hover:border-[#c48f2a] hover:shadow-[0_4px_12px_rgba(14,36,69,.14)] transition`}>
           {rowBody}
         </a>
+        {saveSlot ? <div className="absolute end-10 top-1/2 -translate-y-1/2">{saveSlot}</div> : null}
       </li>
     );
   }

@@ -1,0 +1,167 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import LearningHeader from "@/components/learning/LearningHeader";
+import { Ornament } from "@/components/library/Ornament";
+import { describeRow } from "@/lib/learning-center/display";
+import { browseHrefForTopic, topicForWork } from "@/lib/learning-center/matching";
+import { requireMember } from "@/lib/learning-center/page";
+import { libraryProjection, loadShelf } from "@/lib/learning-center/server";
+import { continueLearning, recentFirst, type ShelfRow } from "@/lib/learning-center/shelf";
+import { resolveKey } from "@/lib/learning-center/item-key";
+import { pageMetadata } from "@/lib/seo";
+import { topicName } from "@/lib/topic-names";
+import { isTopicKey } from "@/lib/profile-options";
+
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Learning" });
+  return pageMetadata({ locale, path: "/learning", title: t("metaTitle"), description: t("metaDescription"), noindex: true });
+}
+
+interface UpcomingSession { id: string; scheduled_at: string; connect_request_id: string }
+
+export default async function LearningOverview({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { supabase, user } = await requireMember(locale, "/learning");
+  const t = await getTranslations("Learning");
+  const projection = libraryProjection();
+
+  const nowIso = new Date().toISOString();
+  const [shelf, sessionsRes, pendingRes, unreadRes] = await Promise.all([
+    loadShelf(supabase, user.id),
+    supabase.from("study_sessions").select("id, scheduled_at, connect_request_id").eq("status", "confirmed").gte("scheduled_at", nowIso).order("scheduled_at", { ascending: true }).limit(3),
+    supabase.from("connect_requests").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).eq("status", "pending"),
+    supabase.from("messages").select("id", { count: "exact", head: true }).neq("sender_id", user.id).is("read_at", null),
+  ]);
+
+  // Partner names: two small reads instead of a join, so each is plain RLS.
+  const sessions = (sessionsRes.data ?? []) as UpcomingSession[];
+  const partnerName = new Map<string, string>();
+  if (sessions.length) {
+    const { data: reqs } = await supabase.from("connect_requests").select("id, requester_id, recipient_id").in("id", sessions.map((s) => s.connect_request_id));
+    const otherIds = new Map<string, string>();
+    for (const r of (reqs ?? []) as { id: string; requester_id: string; recipient_id: string }[]) {
+      otherIds.set(r.id, r.requester_id === user.id ? r.recipient_id : r.requester_id);
+    }
+    const { data: people } = await supabase.from("profiles").select("id, name").in("id", [...new Set(otherIds.values())]);
+    const names = new Map(((people ?? []) as { id: string; name: string }[]).map((p) => [p.id, p.name]));
+    for (const [reqId, otherId] of otherIds) partnerName.set(reqId, names.get(otherId) ?? "");
+  }
+
+  const statuses = { saved: t("statusSaved"), learning: t("statusLearning"), done: t("statusDone") };
+  const entry = (row: ShelfRow) => describeRow(row, projection, locale, t);
+  const resuming = continueLearning(shelf).map((r) => ({ row: r, e: entry(r) }));
+  const latest = recentFirst(shelf).slice(0, 5).map((r) => ({ row: r, e: entry(r) }));
+
+  // A subject to offer a chavrusa search for: the first shelf item that maps to one.
+  let suggestedTopic: string | null = null;
+  if (projection) {
+    for (const r of recentFirst(shelf)) {
+      const item = resolveKey(r.item_key, projection);
+      const topic = item?.work ? topicForWork(item.work) : null;
+      if (topic && isTopicKey(topic)) { suggestedTopic = topic; break; }
+    }
+  }
+
+  const pending = pendingRes.count ?? 0;
+  const unread = unreadRes.count ?? 0;
+  const he = locale === "he";
+  const card = "rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-5 shadow-[0_6px_18px_rgba(14,36,69,.07)]";
+  const pill = "inline-flex min-h-11 items-center rounded-full px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
+
+  const miniRow = ({ row, e }: { row: ShelfRow; e: ReturnType<typeof entry> }) => (
+    <li key={row.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-4 py-2.5">
+      <div className="min-w-0">
+        <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{e.kindLabel}</p>
+        <p className="leading-snug">
+          {e.hebrew ? <span lang="he" className="me-2 font-serif text-[18px] font-bold text-[#0e2445]">{e.hebrew}</span> : null}
+          {he && e.hebrew ? null : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{e.latin}</bdi>}
+        </p>
+        {e.detail ? <p className="text-[13.5px] text-[#55657c]"><bdi>{e.detail}</bdi></p> : null}
+      </div>
+      <div className="flex items-center gap-2">
+        <span className="rounded-full border border-[#d9dee6] bg-[#f4f6fa] px-3 py-1 text-[13px] font-semibold text-[#0e2445]">{statuses[row.status]}</span>
+        {e.available && e.href ? (
+          e.external ? (
+            <a href={e.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center px-2 text-[14.5px] font-semibold text-[#1c4b8f] underline underline-offset-2">{t("open")}<span className="sr-only"> ↗</span></a>
+          ) : (
+            <Link href={e.href} className="inline-flex min-h-11 items-center px-2 text-[14.5px] font-semibold text-[#1c4b8f] underline underline-offset-2">{t("open")}</Link>
+          )
+        ) : <span className="text-[13.5px] text-[#6b4c10]">{t("unavailable")}</span>}
+      </div>
+    </li>
+  );
+
+  return (
+    <div className="library-parchment pb-16">
+      <LearningHeader active="overview" title={t("title")} intro={t("intro")} />
+      <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <p className="-mt-5 rounded-xl border border-[rgba(196,143,42,.42)] bg-[#fbf3df] px-4 py-3 text-center text-[14.5px] text-[#6b4c10] shadow-[0_6px_18px_rgba(14,36,69,.09)]">
+          <span aria-hidden="true">🔒 </span>{t("privateNote")}
+        </p>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.45fr_1fr]">
+          <div className="grid content-start gap-8">
+            <section aria-labelledby="continue-h">
+              <h2 id="continue-h" className="font-serif text-3xl text-[#0e2445]">{t("continueH")}</h2>
+              <Ornament variant="rule" className="mt-2" />
+              {resuming.length ? <ul className="mt-4 grid gap-2">{resuming.map(miniRow)}</ul> : <p className="mt-4 text-[16px] text-[#55657c]">{t("continueEmpty")}</p>}
+            </section>
+
+            <section aria-labelledby="shelf-h">
+              <h2 id="shelf-h" className="font-serif text-3xl text-[#0e2445]">{t("shelfH")}</h2>
+              <Ornament variant="rule" className="mt-2" />
+              {latest.length ? (
+                <>
+                  <ul className="mt-4 grid gap-2">{latest.map(miniRow)}</ul>
+                  <p className="mt-4"><Link href="/learning/shelf" className={`${pill} bg-[#0e2445] text-white hover:bg-[#143765]`}>{t("shelfViewAll")}</Link></p>
+                </>
+              ) : (
+                <div className="mt-4">
+                  <p className="text-[16px] text-[#55657c]">{t("shelfEmpty")}</p>
+                  <p className="mt-3"><Link href="/library" className={`${pill} bg-[#0e2445] text-white hover:bg-[#143765]`}>{t("browseLibrary")}</Link></p>
+                </div>
+              )}
+            </section>
+          </div>
+
+          <aside aria-labelledby="chav-h" className={`${card} content-start self-start`}>
+            <h2 id="chav-h" className="font-serif text-3xl text-[#0e2445]">{t("chavrusaH")}</h2>
+            <Ornament variant="rule" className="mt-2" />
+            <h3 className="mt-4 text-[14px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{t("upcomingH")}</h3>
+            {sessions.length ? (
+              <ul className="mt-2 grid gap-2">
+                {sessions.map((s) => (
+                  <li key={s.id}>
+                    <Link href={`/matches/${s.connect_request_id}`} className="block min-h-11 rounded-lg border border-[#e1e5ec] px-3 py-2 hover:border-[#c48f2a]">
+                      <span className="block text-[15.5px] font-semibold text-[#0e2445]">
+                        <time dateTime={s.scheduled_at}>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(s.scheduled_at))}</time>
+                      </span>
+                      {partnerName.get(s.connect_request_id) ? <span className="block text-[14px] text-[#55657c]">{t("withPartner", { name: partnerName.get(s.connect_request_id) as string })}</span> : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2 text-[15.5px] text-[#55657c]">{t("noUpcoming")}</p>
+            )}
+            <ul className="mt-5 grid gap-1 text-[15.5px] text-[#1b2430]">
+              <li>{t("pendingRequests", { count: pending })}</li>
+              <li>{t("unreadMessages", { count: unread })}</li>
+            </ul>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link href="/requests" className={`${pill} border border-[#0e2445] text-[#0e2445] hover:bg-[#eef1f6]`}>{t("openRequests")}</Link>
+              <Link href={browseHrefForTopic(suggestedTopic)} className={`${pill} bg-[#0e2445] text-white hover:bg-[#143765]`}>
+                {suggestedTopic && isTopicKey(suggestedTopic) ? t("findChavrusaFor", { subject: topicName(suggestedTopic, locale) }) : t("findChavrusa")}
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}

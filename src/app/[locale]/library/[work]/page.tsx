@@ -20,6 +20,10 @@ import { buildWorkView } from "@/lib/library/workview";
 import type { Relevance } from "@/lib/library/types";
 import { dafDisplay, heroTitles, safeDecode, refLabel, scopeLabel } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
+import { getTranslations } from "next-intl/server";
+import SaveControl from "@/components/learning/SaveControl";
+import { refScopeFor, refKey, resourceKey, workKey } from "@/lib/learning-center/item-key";
+import { learningLibraryContext } from "@/lib/learning-center/server";
 
 type Props = {
   params: Promise<{ locale: string; work: string }>;
@@ -103,6 +107,12 @@ export default async function WorkPage({ params, searchParams }: Props) {
   }
 
   const t = libraryCopy(locale);
+  // My Learning Center: Save controls exist only while the feature is on.
+  const lc = await learningLibraryContext();
+  const lt = lc ? await getTranslations({ locale, namespace: "Learning" }) : null;
+  const saveLabels = lt
+    ? { save: lt("save"), saved: lt("saved"), saveAria: lt("saveAria", { title: "{title}" }), savedAria: lt("savedAria", { title: "{title}" }), bookmark: lt("bookmark"), bookmarked: lt("bookmarked"), signIn: lt("signInToSave"), failed: lt("failed"), shelfFull: lt("shelfFull") }
+    : null;
   const titles = workTitles(work);
   const hero = heroTitles(work);
   const parent = work.parentWorkId ? (lib.projection.works.find((w) => w.id === work.parentWorkId) ?? null) : null;
@@ -198,6 +208,14 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const exactCount = view.byRelevance.exact.length;
   const showing = !["ambiguous-daf", "choose-section", "out-of-range"].includes(view.refStatus);
 
+  const here = `/${locale}${base}${refRaw ? `?ref=${encodeURIComponent(refRaw)}` : ""}`;
+  const signInHref = `/${locale}/login?next=${encodeURIComponent(here)}`;
+  const bookmarkScope = showing ? refScopeFor(view.request) : null;
+  const saveSlot = (resource: { id: string; title: string }) =>
+    lc && saveLabels ? (
+      <SaveControl variant="row" itemKey={resourceKey(resource.id)} initialSaved={lc.saved.has(resourceKey(resource.id))} signedIn={lc.signedIn} signInHref={signInHref} title={resource.title} labels={saveLabels} />
+    ) : undefined;
+
   return (
     <div className="library-parchment pb-16">
       <section className="library-pattern pb-14 pt-10 text-white">
@@ -231,6 +249,14 @@ export default async function WorkPage({ params, searchParams }: Props) {
             </p>
           ) : null}
           <Ornament className="mt-5" />
+          {lc && saveLabels ? (
+            <div className="mt-5 flex flex-wrap items-start justify-center gap-3">
+              <SaveControl variant="hero" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
+              {bookmarkScope ? (
+                <SaveControl variant="hero" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
+              ) : null}
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -444,10 +470,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
             ) : (
               <ul dir="rtl" className={`mt-4 ${ROWS}`}>
                 {orderRows(parshaItems).map((item) => (
-                  <ResultCard work={work} locale={locale} compact key={item.resource.id} item={item} t={t} showBadge={false} blockedUntilEdition={view.blocked.has(item.resource.id)} />
+                  <ResultCard saveSlot={saveSlot(item.resource)} work={work} locale={locale} compact key={item.resource.id} item={item} t={t} showBadge={false} blockedUntilEdition={view.blocked.has(item.resource.id)} />
                 ))}
                 {parshaMefarshim.map((item) => (
-                  <ResultCard work={work} locale={locale} compact key={item.resource.id + item.association.workId} item={item} t={t} showBadge={false} kicker={item.association.commentary?.commentator} />
+                  <ResultCard saveSlot={saveSlot(item.resource)} work={work} locale={locale} compact key={item.resource.id + item.association.workId} item={item} t={t} showBadge={false} kicker={item.association.commentary?.commentator} />
                 ))}
               </ul>
             )}
@@ -539,7 +565,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       {orderRows(list).map((item) => {
                         const isFeatured = view.featured?.item.resource.id === item.resource.id;
                         return (
-                          <ResultCard work={work} locale={locale} compact
+                          <ResultCard saveSlot={saveSlot(item.resource)} work={work} locale={locale} compact
                             key={item.resource.id}
                             item={item}
                             t={t}
@@ -568,7 +594,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section)}</bdi></h3> : null}
                     <ul dir="rtl" className={`mt-4 ${ROWS}`}>
                       {orderRows(g.items).map((item) => (
-                        <ResultCard work={work} locale={locale} compact
+                        <ResultCard saveSlot={saveSlot(item.resource)} work={work} locale={locale} compact
                           key={item.resource.id}
                           item={item}
                           t={t}
@@ -592,7 +618,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 </p>
                 <ul dir="rtl" className={`mt-4 ${ROWS}`}>
                   {orderRows(c.items).map((item) => (
-                    <ResultCard work={work} locale={locale} compact key={item.resource.id} item={item} t={t} />
+                    <ResultCard saveSlot={saveSlot(item.resource)} work={work} locale={locale} compact key={item.resource.id} item={item} t={t} />
                   ))}
                 </ul>
               </section>
@@ -605,7 +631,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 </h2>
                 <ul dir="rtl" className={`mt-4 ${ROWS}`}>
                   {view.mefarshim.map((m) => (
-                    <ResultCard work={work} locale={locale} compact
+                    <ResultCard saveSlot={saveSlot(m.resource)} work={work} locale={locale} compact
                       key={m.resource.id}
                       item={{ resource: m.resource, association: m.association, relevance: "related" }}
                       t={t}
