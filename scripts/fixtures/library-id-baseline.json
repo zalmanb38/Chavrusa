@@ -7104,6 +7104,1102 @@
    "fp": "061c436e06602d5c",
    "label": "Sefaria: Targum of Divrei Hayamim II"
   },
+  "R1526": {
+   "fp": "3afba97fa15c471b",
+   "label": "Sefaria: Shulchan Arukh, Introduction"
+  },
+  "R1527": {
+   "fp": "013c29e61a860b72",
+   "label": "Sefaria: Shulchan Arukh, Orach Chayim"
+  },
+  "R1528": {
+   "fp": "8e5bc91b06a130a7",
+   "label": "Sefaria: Shulchan Arukh, Even HaEzer"
+  },
+  "R1529": {
+   "fp": "9d18e7da8e9a9b00",
+   "label": "Sefaria: Shulchan Arukh, Choshen Mishpat"
+  },
+  "R1530": {
+   "fp": "aef14e126748d351",
+   "label": "Sefaria: Mishneh Torah, Transmission of the Oral Law"
+  },
+  "R1531": {
+   "fp": "b183aa81b293ee64",
+   "label": "Sefaria: Mishneh Torah, Positive Mitzvot"
+  },
+  "R1532": {
+   "fp": "cbc902d282a14bf0",
+   "label": "Sefaria: Mishneh Torah, Negative Mitzvot"
+  },
+  "R1533": {
+   "fp": "94077286029ed841",
+   "label": "Sefaria: Mishneh Torah, Overview of Mishneh Torah Contents"
+  },
+  "R1534": {
+   "fp": "f2fc878d83145c03",
+   "label": "Sefaria: Mishneh Torah, Reading the Shema"
+  },
+  "R1535": {
+   "fp": "75b6c84ed35bc5d9",
+   "label": "Sefaria: Mishneh Torah, Prayer and the Priestly Blessing"
+  },
+  "R1536": {
+   "fp": "c9323dbd923f25bc",
+   "label": "Sefaria: Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll"
+  },
+  "R1537": {
+   "fp": "f035d435fe4ba66e",
+   "label": "Sefaria: Mishneh Torah, Fringes"
+  },
+  "R1538": {
+   "fp": "19de67d34411b9e5",
+   "label": "Sefaria: Mishneh Torah, Blessings"
+  },
+  "R1539": {
+   "fp": "23474f37f87ae104",
+   "label": "Sefaria: Mishneh Torah, Circumcision"
+  },
+  "R1540": {
+   "fp": "af6137f61ee8d936",
+   "label": "Sefaria: Mishneh Torah, The Order of Prayer"
+  },
+  "R1541": {
+   "fp": "5fbf3268a25e226e",
+   "label": "Sefaria: Mishneh Torah, The Chosen Temple"
+  },
+  "R1542": {
+   "fp": "5981fb05409bd30b",
+   "label": "Sefaria: Mishneh Torah, Vessels of the Sanctuary and Those Who Serve Therein"
+  },
+  "R1543": {
+   "fp": "c48427332d28e826",
+   "label": "Sefaria: Mishneh Torah, Admission into the Sanctuary"
+  },
+  "R1544": {
+   "fp": "4254e8486efadf5b",
+   "label": "Sefaria: Mishneh Torah, Things Forbidden on the Altar"
+  },
+  "R1545": {
+   "fp": "cb8afffaf593aed5",
+   "label": "Sefaria: Mishneh Torah, Sacrificial Procedure"
+  },
+  "R1546": {
+   "fp": "793f744896e343b6",
+   "label": "Sefaria: Mishneh Torah, Daily Offerings and Additional Offerings"
+  },
+  "R1547": {
+   "fp": "4687445dfcde737e",
+   "label": "Sefaria: Mishneh Torah, Sacrifices Rendered Unfit"
+  },
+  "R1548": {
+   "fp": "2b9a075d356cfe4d",
+   "label": "Sefaria: Mishneh Torah, Service on the Day of Atonement"
+  },
+  "R1549": {
+   "fp": "25229ebc984ca7b1",
+   "label": "Sefaria: Mishneh Torah, Trespass"
+  },
+  "R1550": {
+   "fp": "656741d739615dd4",
+   "label": "Sefaria: Mishneh Torah, Oaths"
+  },
+  "R1551": {
+   "fp": "8296bd5f0cebae37",
+   "label": "Sefaria: Mishneh Torah, Vows"
+  },
+  "R1552": {
+   "fp": "8cc43eb51c4a14f4",
+   "label": "Sefaria: Mishneh Torah, Nazariteship"
+  },
+  "R1553": {
+   "fp": "d4c3ca72ccdc1e98",
+   "label": "Sefaria: Mishneh Torah, Appraisals and Devoted Property"
+  },
+  "R1554": {
+   "fp": "ce356aeccd9a0b9d",
+   "label": "Sefaria: Mishneh Torah, Forbidden Intercourse"
+  },
+  "R1555": {
+   "fp": "e7ccbb3cfe9a7d1f",
+   "label": "Sefaria: Mishneh Torah, Forbidden Foods"
+  },
+  "R1556": {
+   "fp": "1fbf69d57bb63e1b",
+   "label": "Sefaria: Mishneh Torah, Ritual Slaughter"
+  },
+  "R1557": {
+   "fp": "48980fc084c64060",
+   "label": "Sefaria: Mishneh Torah, Sales"
+  },
+  "R1558": {
+   "fp": "329aabbe968c7897",
+   "label": "Sefaria: Mishneh Torah, Ownerless Property and Gifts"
+  },
+  "R1559": {
+   "fp": "8873ae349613c029",
+   "label": "Sefaria: Mishneh Torah, Neighbors"
+  },
+  "R1560": {
+   "fp": "e5cbb0bfd807ed56",
+   "label": "Sefaria: Mishneh Torah, Agents and Partners"
+  },
+  "R1561": {
+   "fp": "3ea16f28b2230dc4",
+   "label": "Sefaria: Mishneh Torah, Slaves"
+  },
+  "R1562": {
+   "fp": "704135ea09b6bd3e",
+   "label": "Sefaria: Mishneh Torah, Paschal Offering"
+  },
+  "R1563": {
+   "fp": "dfab0e45436b8ba5",
+   "label": "Sefaria: Mishneh Torah, Festival Offering"
+  },
+  "R1564": {
+   "fp": "61e1ad531a21c514",
+   "label": "Sefaria: Mishneh Torah, Firstlings"
+  },
+  "R1565": {
+   "fp": "29dd8359e1ba25c7",
+   "label": "Sefaria: Mishneh Torah, Offerings for Unintentional Transgressions"
+  },
+  "R1566": {
+   "fp": "c200ff7ab96c657b",
+   "label": "Sefaria: Mishneh Torah, Offerings for Those with Incomplete Atonement"
+  },
+  "R1567": {
+   "fp": "148115b48463ac37",
+   "label": "Sefaria: Mishneh Torah, Substitution"
+  },
+  "R1568": {
+   "fp": "e294f898011cc415",
+   "label": "Sefaria: Mishneh Torah, Foundations of the Torah"
+  },
+  "R1569": {
+   "fp": "be509e98405be526",
+   "label": "Sefaria: Mishneh Torah, Human Dispositions"
+  },
+  "R1570": {
+   "fp": "65b5a29c98538222",
+   "label": "Sefaria: Mishneh Torah, Torah Study"
+  },
+  "R1571": {
+   "fp": "f9d6fe279bffabc5",
+   "label": "Sefaria: Mishneh Torah, Foreign Worship and Customs of the Nations"
+  },
+  "R1572": {
+   "fp": "59c04b55265e30dd",
+   "label": "Sefaria: Mishneh Torah, Repentance"
+  },
+  "R1573": {
+   "fp": "d8aa3fedf038e61d",
+   "label": "Sefaria: Mishneh Torah, Hiring"
+  },
+  "R1574": {
+   "fp": "f5f825c84a14de93",
+   "label": "Sefaria: Mishneh Torah, Borrowing and Deposit"
+  },
+  "R1575": {
+   "fp": "2a784533e20d74b1",
+   "label": "Sefaria: Mishneh Torah, Creditor and Debtor"
+  },
+  "R1576": {
+   "fp": "3d756101bbe67ff5",
+   "label": "Sefaria: Mishneh Torah, Plaintiff and Defendant"
+  },
+  "R1577": {
+   "fp": "a43df4c063a1ec1a",
+   "label": "Sefaria: Mishneh Torah, Inheritances"
+  },
+  "R1578": {
+   "fp": "d0074199f2d0754f",
+   "label": "Sefaria: Mishneh Torah, Marriage"
+  },
+  "R1579": {
+   "fp": "84f7b834c1621b2d",
+   "label": "Sefaria: Mishneh Torah, Divorce"
+  },
+  "R1580": {
+   "fp": "198cf05d653b5f72",
+   "label": "Sefaria: Mishneh Torah, Levirate Marriage and Release"
+  },
+  "R1581": {
+   "fp": "17861dd0a93e5a31",
+   "label": "Sefaria: Mishneh Torah, Virgin Maiden"
+  },
+  "R1582": {
+   "fp": "20f0b4877996ed3e",
+   "label": "Sefaria: Mishneh Torah, Woman Suspected of Infidelity"
+  },
+  "R1583": {
+   "fp": "793dc919562166be",
+   "label": "Sefaria: Mishneh Torah, Damages to Property"
+  },
+  "R1584": {
+   "fp": "e0bbc262713667b6",
+   "label": "Sefaria: Mishneh Torah, Theft"
+  },
+  "R1585": {
+   "fp": "bafa2ac8a6af35b8",
+   "label": "Sefaria: Mishneh Torah, Robbery and Lost Property"
+  },
+  "R1586": {
+   "fp": "0bbe58f7c6defb46",
+   "label": "Sefaria: Mishneh Torah, One Who Injures a Person or Property"
+  },
+  "R1587": {
+   "fp": "432a0f0e66d516a0",
+   "label": "Sefaria: Mishneh Torah, Murderer and the Preservation of Life"
+  },
+  "R1588": {
+   "fp": "704b5b3744472f5e",
+   "label": "Sefaria: Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction"
+  },
+  "R1589": {
+   "fp": "a2af4732bdd10bac",
+   "label": "Sefaria: Mishneh Torah, Testimony"
+  },
+  "R1590": {
+   "fp": "6c54c7f00a7f2ae4",
+   "label": "Sefaria: Mishneh Torah, Rebels"
+  },
+  "R1591": {
+   "fp": "95913e0c01164a69",
+   "label": "Sefaria: Mishneh Torah, Mourning"
+  },
+  "R1592": {
+   "fp": "6ac2f74e138ffce9",
+   "label": "Sefaria: Mishneh Torah, Kings and Wars"
+  },
+  "R1593": {
+   "fp": "4de57d9dbb334248",
+   "label": "Sefaria: Mishneh Torah, Defilement by a Corpse"
+  },
+  "R1594": {
+   "fp": "869bd36cad5e7283",
+   "label": "Sefaria: Mishneh Torah, Red Heifer"
+  },
+  "R1595": {
+   "fp": "91852476f072f18e",
+   "label": "Sefaria: Mishneh Torah, Defilement by Leprosy"
+  },
+  "R1596": {
+   "fp": "660b99b48a381264",
+   "label": "Sefaria: Mishneh Torah, Those Who Defile Bed or Seat"
+  },
+  "R1597": {
+   "fp": "da09c104eed742fd",
+   "label": "Sefaria: Mishneh Torah, Other Sources of Defilement"
+  },
+  "R1598": {
+   "fp": "d4330aa01315e853",
+   "label": "Sefaria: Mishneh Torah, Defilement of Foods"
+  },
+  "R1599": {
+   "fp": "da104063f78cb4ee",
+   "label": "Sefaria: Mishneh Torah, Vessels"
+  },
+  "R1600": {
+   "fp": "a029ee85ecf02f59",
+   "label": "Sefaria: Mishneh Torah, Immersion Pools"
+  },
+  "R1601": {
+   "fp": "899dbcfd39fe2074",
+   "label": "Sefaria: Mishneh Torah, Sabbath"
+  },
+  "R1602": {
+   "fp": "2995088f0bce6eec",
+   "label": "Sefaria: Mishneh Torah, Eruvin"
+  },
+  "R1603": {
+   "fp": "74b441edd90c16f2",
+   "label": "Sefaria: Mishneh Torah, Rest on the Tenth of Tishrei"
+  },
+  "R1604": {
+   "fp": "e165e5a4572707ea",
+   "label": "Sefaria: Mishneh Torah, Rest on a Holiday"
+  },
+  "R1605": {
+   "fp": "dae32c290ae26f6b",
+   "label": "Sefaria: Mishneh Torah, Leavened and Unleavened Bread"
+  },
+  "R1606": {
+   "fp": "d4f788d35f08e8d7",
+   "label": "Sefaria: Mishneh Torah, Shofar, Sukkah and Lulav"
+  },
+  "R1607": {
+   "fp": "d903b5cc5489143e",
+   "label": "Sefaria: Mishneh Torah, Sheqel Dues"
+  },
+  "R1608": {
+   "fp": "50faebcc08d8345b",
+   "label": "Sefaria: Mishneh Torah, Sanctification of the New Month"
+  },
+  "R1609": {
+   "fp": "d2dc0ead4878a831",
+   "label": "Sefaria: Mishneh Torah, Fasts"
+  },
+  "R1610": {
+   "fp": "8bba630725bf6ca8",
+   "label": "Sefaria: Mishneh Torah, Scroll of Esther and Hanukkah"
+  },
+  "R1611": {
+   "fp": "2e2d005758877b5c",
+   "label": "Sefaria: Mishneh Torah, Diverse Species"
+  },
+  "R1612": {
+   "fp": "0a3da9a7b43e684c",
+   "label": "Sefaria: Mishneh Torah, Gifts to the Poor"
+  },
+  "R1613": {
+   "fp": "de3c66f0970c3810",
+   "label": "Sefaria: Mishneh Torah, Heave Offerings"
+  },
+  "R1614": {
+   "fp": "b38381b3aebb2dd5",
+   "label": "Sefaria: Mishneh Torah, Tithes"
+  },
+  "R1615": {
+   "fp": "5dd2bf131feb2b4c",
+   "label": "Sefaria: Mishneh Torah, Second Tithes and Fourth Year's Fruit"
+  },
+  "R1616": {
+   "fp": "4bbf2426f7955f66",
+   "label": "Sefaria: Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary"
+  },
+  "R1617": {
+   "fp": "5e59ae21ff517c4b",
+   "label": "Sefaria: Mishneh Torah, Sabbatical Year and the Jubilee"
+  },
+  "R1618": {
+   "fp": "7048412ebf2be90d",
+   "label": "Sefaria: Shemot Rabbah"
+  },
+  "R1619": {
+   "fp": "7c7c1b1be113c58b",
+   "label": "Sefaria: Vayikra Rabbah"
+  },
+  "R1620": {
+   "fp": "4ca8995a1fec74bc",
+   "label": "Sefaria: Bamidbar Rabbah"
+  },
+  "R1621": {
+   "fp": "36dd5ac5eb2a52f4",
+   "label": "Sefaria: Devarim Rabbah"
+  },
+  "R1622": {
+   "fp": "df3419a693b57311",
+   "label": "Sefaria: Shir HaShirim Rabbah"
+  },
+  "R1623": {
+   "fp": "c42efb180b88f101",
+   "label": "Sefaria: Ruth Rabbah"
+  },
+  "R1624": {
+   "fp": "75224d88688f3d82",
+   "label": "Sefaria: Esther Rabbah"
+  },
+  "R1625": {
+   "fp": "c6e1a490facd0ba9",
+   "label": "Sefaria: Kohelet Rabbah"
+  },
+  "R1626": {
+   "fp": "9a5662f41f58b7be",
+   "label": "Sefaria: Eikhah Rabbah"
+  },
+  "R1627": {
+   "fp": "50ad8c21849f3f94",
+   "label": "Sefaria: Ruth Rabbah (Lerner)"
+  },
+  "R1628": {
+   "fp": "7be84222376261e1",
+   "label": "Sefaria: Malbim on Vayikra"
+  },
+  "R1629": {
+   "fp": "0d059de6a73af5b8",
+   "label": "Sefaria: Sifrei Aggadah on Esther"
+  },
+  "R1630": {
+   "fp": "2d1174308d85095f",
+   "label": "Sefaria: Chafetz Chaim on Sifra"
+  },
+  "R2054": {
+   "fp": "3877ef3bd4e169cf",
+   "label": "Sefaria: Ba'er Hetev on Shulchan Arukh, Orach Chayim"
+  },
+  "R2055": {
+   "fp": "fbfe605b4f4109ba",
+   "label": "Sefaria: Ba'er Hetev on Shulchan Arukh, Yoreh De'ah"
+  },
+  "R2056": {
+   "fp": "e96e4a7ddceb3f50",
+   "label": "Sefaria: Ba'er Hetev on Shulchan Arukh, Even HaEzer"
+  },
+  "R2057": {
+   "fp": "94a8a073534c4983",
+   "label": "Sefaria: Ba'er Hetev on Shulchan Arukh, Choshen Mishpat"
+  },
+  "R2058": {
+   "fp": "3d72aae78dec1d09",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Foundations of the Torah"
+  },
+  "R2059": {
+   "fp": "9e9102051f593209",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Human Dispositions"
+  },
+  "R2060": {
+   "fp": "99e317a16bf527f3",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Torah Study"
+  },
+  "R2061": {
+   "fp": "2b64208c0a672853",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Foreign Worship and Customs of the Nations"
+  },
+  "R2062": {
+   "fp": "23b53f1293f3f5d6",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Repentance"
+  },
+  "R2063": {
+   "fp": "d7e89f3d9fd27040",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Reading the Shema"
+  },
+  "R2064": {
+   "fp": "1bc1211cb64c2a7b",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Prayer and the Priestly Blessing"
+  },
+  "R2065": {
+   "fp": "aead9928b949f80a",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Blessings"
+  },
+  "R2066": {
+   "fp": "c45a85f21cf1cb4b",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Sabbath"
+  },
+  "R2067": {
+   "fp": "5b2c5a73dd38694d",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Eruvin"
+  },
+  "R2068": {
+   "fp": "4c63696e4093597e",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Rest on the Tenth of Tishrei"
+  },
+  "R2069": {
+   "fp": "307db0dfc97e3863",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Rest on a Holiday"
+  },
+  "R2070": {
+   "fp": "aef5e8639d910a72",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Leavened and Unleavened Bread"
+  },
+  "R2071": {
+   "fp": "834673d7f8d9f392",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Shofar, Sukkah and Lulav"
+  },
+  "R2072": {
+   "fp": "9395f286c8b31b77",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Sanctification of the New Month"
+  },
+  "R2073": {
+   "fp": "8fb4a84585df76fc",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Fasts"
+  },
+  "R2074": {
+   "fp": "89ba96ad5e25c56d",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Scroll of Esther and Hanukkah"
+  },
+  "R2075": {
+   "fp": "055880765e1f2289",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Marriage"
+  },
+  "R2076": {
+   "fp": "73fd20eba408bd2d",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Divorce"
+  },
+  "R2077": {
+   "fp": "3f3a091f0f43474c",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Levirate Marriage and Release"
+  },
+  "R2078": {
+   "fp": "4e8be2b59c65cc85",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Forbidden Foods"
+  },
+  "R2079": {
+   "fp": "741bb18463ca35fc",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Ritual Slaughter"
+  },
+  "R2080": {
+   "fp": "28ab77043849f2c3",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Oaths"
+  },
+  "R2081": {
+   "fp": "02e3ac67e8070b98",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Vows"
+  },
+  "R2082": {
+   "fp": "59c5e1267a39ae4a",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Nazariteship"
+  },
+  "R2083": {
+   "fp": "b855bad9da885d15",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Appraisals and Devoted Property"
+  },
+  "R2084": {
+   "fp": "0227e9ed42bc5467",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Things Forbidden on the Altar"
+  },
+  "R2085": {
+   "fp": "c21fb63b9690968f",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Sacrificial Procedure"
+  },
+  "R2086": {
+   "fp": "24fa616c5a67ab7d",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Daily Offerings and Additional Offerings"
+  },
+  "R2087": {
+   "fp": "a7fa8e96ec852342",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Sacrifices Rendered Unfit"
+  },
+  "R2088": {
+   "fp": "787bd7e00cf1cfc1",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Service on the Day of Atonement"
+  },
+  "R2089": {
+   "fp": "5a14f1660053426d",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Paschal Offering"
+  },
+  "R2090": {
+   "fp": "2ec75dce9ad068df",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Festival Offering"
+  },
+  "R2091": {
+   "fp": "ea9c4e53cbdab8c7",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Firstlings"
+  },
+  "R2092": {
+   "fp": "88c29bb55da6548a",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Offerings for Unintentional Transgressions"
+  },
+  "R2093": {
+   "fp": "055b92d085ef32e2",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Offerings for Those with Incomplete Atonement"
+  },
+  "R2094": {
+   "fp": "ce1faf32c917b66f",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Substitution"
+  },
+  "R2095": {
+   "fp": "de48f231377299d1",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Damages to Property"
+  },
+  "R2096": {
+   "fp": "db67015693378dcc",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Theft"
+  },
+  "R2097": {
+   "fp": "0c3465dbba5cdd6e",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Robbery and Lost Property"
+  },
+  "R2098": {
+   "fp": "79455acaba52243b",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, One Who Injures a Person or Property"
+  },
+  "R2099": {
+   "fp": "7071e2db1e90c9ff",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Sales"
+  },
+  "R2100": {
+   "fp": "9419120842155b90",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Ownerless Property and Gifts"
+  },
+  "R2101": {
+   "fp": "5652c201f48d2de1",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Neighbors"
+  },
+  "R2102": {
+   "fp": "fe46e847974d3506",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Agents and Partners"
+  },
+  "R2103": {
+   "fp": "764d75ac53ef5c91",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Slaves"
+  },
+  "R2104": {
+   "fp": "76a63556ba3edbaf",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Hiring"
+  },
+  "R2105": {
+   "fp": "0b6b31e8f55e1499",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Borrowing and Deposit"
+  },
+  "R2106": {
+   "fp": "555a6b4526ad5ec1",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Creditor and Debtor"
+  },
+  "R2107": {
+   "fp": "a4d8ad4b4dc55dc4",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Plaintiff and Defendant"
+  },
+  "R2108": {
+   "fp": "b9642eaa721814cd",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Inheritances"
+  },
+  "R2109": {
+   "fp": "a0fb79f1114a6917",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, The Sanhedrin and the Penalties within their Jurisdiction"
+  },
+  "R2110": {
+   "fp": "f848f3a0cafafb59",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Testimony"
+  },
+  "R2111": {
+   "fp": "eabe0e64dfcca61d",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Rebels"
+  },
+  "R2112": {
+   "fp": "853109142e340fc5",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Mourning"
+  },
+  "R2113": {
+   "fp": "4e31fa3320d44a53",
+   "label": "Sefaria: Lechem Mishneh on Mishneh Torah, Kings and Wars"
+  },
+  "R2114": {
+   "fp": "c6a4c7c0b97460bd",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Sabbath"
+  },
+  "R2115": {
+   "fp": "d51b730909eac5f3",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Eruvin"
+  },
+  "R2116": {
+   "fp": "e7e406b5a3ab4573",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Rest on the Tenth of Tishrei"
+  },
+  "R2117": {
+   "fp": "2dffd862f40e1cb8",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Rest on a Holiday"
+  },
+  "R2118": {
+   "fp": "36a71bf4241fcc60",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Leavened and Unleavened Bread"
+  },
+  "R2119": {
+   "fp": "9a818796944b21d9",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Shofar, Sukkah and Lulav"
+  },
+  "R2120": {
+   "fp": "8aa19871691b2b68",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Fasts"
+  },
+  "R2121": {
+   "fp": "8d832967abfaefa3",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Scroll of Esther and Hanukkah"
+  },
+  "R2122": {
+   "fp": "9974b808362af106",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Marriage"
+  },
+  "R2123": {
+   "fp": "dd74eff906d0aafa",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Divorce"
+  },
+  "R2124": {
+   "fp": "2ab83a117e99b298",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Levirate Marriage and Release"
+  },
+  "R2125": {
+   "fp": "43dd06f98f7190d4",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Forbidden Intercourse"
+  },
+  "R2126": {
+   "fp": "dc0c96dd6f2ff8d4",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Forbidden Foods"
+  },
+  "R2127": {
+   "fp": "bba3cd8afd4aafc0",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Ritual Slaughter"
+  },
+  "R2128": {
+   "fp": "88616c9182e9b717",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Damages to Property"
+  },
+  "R2129": {
+   "fp": "b272a6489a083030",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Theft"
+  },
+  "R2130": {
+   "fp": "05a27a4adc566f5c",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Robbery and Lost Property"
+  },
+  "R2131": {
+   "fp": "151ed553a8f3e2a8",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, One Who Injures a Person or Property"
+  },
+  "R2132": {
+   "fp": "325ee5a1e5ca319f",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Sales"
+  },
+  "R2133": {
+   "fp": "3700026904723a03",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Ownerless Property and Gifts"
+  },
+  "R2134": {
+   "fp": "a05e596e05984dfa",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Neighbors"
+  },
+  "R2135": {
+   "fp": "02c297e134d92bf7",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Hiring"
+  },
+  "R2136": {
+   "fp": "595b8303e68fb861",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Borrowing and Deposit"
+  },
+  "R2137": {
+   "fp": "b8a5d928eca48d5d",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Creditor and Debtor"
+  },
+  "R2138": {
+   "fp": "1097520fd90317b5",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Plaintiff and Defendant"
+  },
+  "R2139": {
+   "fp": "025b24df8ea3acff",
+   "label": "Sefaria: Maggid Mishneh on Mishneh Torah, Inheritances"
+  },
+  "R2140": {
+   "fp": "050c645a54a62250",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Torah Study"
+  },
+  "R2141": {
+   "fp": "68a5323f1d0eef2e",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Foreign Worship and Customs of the Nations"
+  },
+  "R2142": {
+   "fp": "0486dc5e2be36676",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Repentance"
+  },
+  "R2143": {
+   "fp": "5240b620b939b5ff",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Fringes"
+  },
+  "R2144": {
+   "fp": "92edcc6e1c92917a",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Blessings"
+  },
+  "R2145": {
+   "fp": "6a9ffb0793b0220c",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Sabbath"
+  },
+  "R2146": {
+   "fp": "c51d4830f4d0cbbf",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Rest on a Holiday"
+  },
+  "R2147": {
+   "fp": "b13714f2c9e1ff6f",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Leavened and Unleavened Bread"
+  },
+  "R2148": {
+   "fp": "72319567546b9a71",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Marriage"
+  },
+  "R2149": {
+   "fp": "4904d9097984f129",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Divorce"
+  },
+  "R2150": {
+   "fp": "738daee30f02ff0a",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Levirate Marriage and Release"
+  },
+  "R2151": {
+   "fp": "bba1c5543ee180c4",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Virgin Maiden"
+  },
+  "R2152": {
+   "fp": "70c16555bac8f503",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Woman Suspected of Infidelity"
+  },
+  "R2153": {
+   "fp": "734aa90fc69bc3f5",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Forbidden Intercourse"
+  },
+  "R2154": {
+   "fp": "82d706603f80294c",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Forbidden Foods"
+  },
+  "R2155": {
+   "fp": "ec6cd0558a3aea94",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Ritual Slaughter"
+  },
+  "R2156": {
+   "fp": "b30db6914c3008f0",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Oaths"
+  },
+  "R2157": {
+   "fp": "fe99d9c9d49f0daa",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Vows"
+  },
+  "R2158": {
+   "fp": "ab22d025918308bc",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Nazariteship"
+  },
+  "R2159": {
+   "fp": "da32fd6159b79701",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Appraisals and Devoted Property"
+  },
+  "R2160": {
+   "fp": "ceed0386d4a9fe43",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Diverse Species"
+  },
+  "R2161": {
+   "fp": "c5bc5e4ddf11385c",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Gifts to the Poor"
+  },
+  "R2162": {
+   "fp": "fa94fa42865223cf",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Heave Offerings"
+  },
+  "R2163": {
+   "fp": "455387b14f274de2",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Tithes"
+  },
+  "R2164": {
+   "fp": "c25ef53ac502c54c",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Second Tithes and Fourth Year's Fruit"
+  },
+  "R2165": {
+   "fp": "eb984765cf15907d",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary"
+  },
+  "R2166": {
+   "fp": "c52cedd86198ac3a",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Sabbatical Year and the Jubilee"
+  },
+  "R2167": {
+   "fp": "0f9dc0b416332532",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, The Chosen Temple"
+  },
+  "R2168": {
+   "fp": "3351bd649bb7379d",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein"
+  },
+  "R2169": {
+   "fp": "ac659390aa4fc3c4",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Admission into the Sanctuary"
+  },
+  "R2170": {
+   "fp": "3b5197c78ce40a92",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Things Forbidden on the Altar"
+  },
+  "R2171": {
+   "fp": "e14c1fa3debb99ff",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Sacrificial Procedure"
+  },
+  "R2172": {
+   "fp": "f870508ca73752d6",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Daily Offerings and Additional Offerings"
+  },
+  "R2173": {
+   "fp": "f7996ac12b032adf",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Sacrifices Rendered Unfit"
+  },
+  "R2174": {
+   "fp": "d5bc2554531c1057",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Service on the Day of Atonement"
+  },
+  "R2175": {
+   "fp": "59aaa09afa739b93",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Trespass"
+  },
+  "R2176": {
+   "fp": "28a24b2175fe7af1",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Paschal Offering"
+  },
+  "R2177": {
+   "fp": "2c5f5a8f052b6488",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Festival Offering"
+  },
+  "R2178": {
+   "fp": "03af45391da00d00",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Firstlings"
+  },
+  "R2179": {
+   "fp": "1f582db8d2df7457",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Offerings for Unintentional Transgressions"
+  },
+  "R2180": {
+   "fp": "b96c9f5c1f913b25",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Offerings for Those with Incomplete Atonement"
+  },
+  "R2181": {
+   "fp": "1a7b38b40775d47b",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Substitution"
+  },
+  "R2182": {
+   "fp": "cbcdd68e72d3e9cf",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Defilement by a Corpse"
+  },
+  "R2183": {
+   "fp": "3a1516f4c28eb3a8",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Red Heifer"
+  },
+  "R2184": {
+   "fp": "c5eba6176a664907",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Defilement by Leprosy"
+  },
+  "R2185": {
+   "fp": "d417cdc5fdfd4569",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Those Who Defile Bed or Seat"
+  },
+  "R2186": {
+   "fp": "82a770c2b4e77204",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Other Sources of Defilement"
+  },
+  "R2187": {
+   "fp": "90722fb1f095df03",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Defilement of Foods"
+  },
+  "R2188": {
+   "fp": "5af3714e139107a4",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Vessels"
+  },
+  "R2189": {
+   "fp": "19d57987f9bd3a86",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Immersion Pools"
+  },
+  "R2190": {
+   "fp": "2ebbe8a53a1900c4",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Theft"
+  },
+  "R2191": {
+   "fp": "fcc6116732bbbd21",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Robbery and Lost Property"
+  },
+  "R2192": {
+   "fp": "ce99ad57437a5873",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, One Who Injures a Person or Property"
+  },
+  "R2193": {
+   "fp": "144c4d68d17921bb",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Murderer and the Preservation of Life"
+  },
+  "R2194": {
+   "fp": "05ed93edc305e79a",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Sales"
+  },
+  "R2195": {
+   "fp": "eaa01f405059b7fe",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Ownerless Property and Gifts"
+  },
+  "R2196": {
+   "fp": "5310dff2b7e321d6",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Neighbors"
+  },
+  "R2197": {
+   "fp": "b8cbd52e22255139",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Agents and Partners"
+  },
+  "R2198": {
+   "fp": "15c7f0bac30794ad",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Slaves"
+  },
+  "R2199": {
+   "fp": "944600277e07ef06",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Hiring"
+  },
+  "R2200": {
+   "fp": "57b07f29d797b253",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Borrowing and Deposit"
+  },
+  "R2201": {
+   "fp": "9999811b757e5625",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Creditor and Debtor"
+  },
+  "R2202": {
+   "fp": "b844ddb3ffdd7c4f",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Plaintiff and Defendant"
+  },
+  "R2203": {
+   "fp": "21de32ec5f3dfee5",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Inheritances"
+  },
+  "R2204": {
+   "fp": "fadd531a6690094f",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, The Sanhedrin and the Penalties within their Jurisdiction"
+  },
+  "R2205": {
+   "fp": "485b5afc79887307",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Testimony"
+  },
+  "R2206": {
+   "fp": "36c4e3ce2349d0d4",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Rebels"
+  },
+  "R2207": {
+   "fp": "da154443b438edb2",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Mourning"
+  },
+  "R2208": {
+   "fp": "a6aefdac894ac51e",
+   "label": "Sefaria: Mishneh LaMelech on Mishneh Torah, Kings and Wars"
+  },
+  "R2284": {
+   "fp": "435970f362ca08ba",
+   "label": "Sefaria: Ran on Shabbat"
+  },
+  "R2285": {
+   "fp": "b63054ce2ad1f2f8",
+   "label": "Sefaria: Ran on Pesachim"
+  },
+  "R2286": {
+   "fp": "9eaf616566dfe939",
+   "label": "Sefaria: Ran on Yoma"
+  },
+  "R2287": {
+   "fp": "b72622daf069414b",
+   "label": "Sefaria: Ran on Sukkah"
+  },
+  "R2288": {
+   "fp": "8a3a890a8a7125b5",
+   "label": "Sefaria: Ran on Beitzah"
+  },
+  "R2289": {
+   "fp": "1834e95804a7cd2b",
+   "label": "Sefaria: Ran on Rosh Hashanah"
+  },
+  "R2290": {
+   "fp": "87b3c1088445c691",
+   "label": "Sefaria: Ran on Taanit"
+  },
+  "R2291": {
+   "fp": "cc7a1a70f3feb649",
+   "label": "Sefaria: Ran on Megillah"
+  },
+  "R2292": {
+   "fp": "c6082ae25485ce4b",
+   "label": "Sefaria: Ran on Ketubot"
+  },
+  "R2293": {
+   "fp": "f90b91acac887059",
+   "label": "Sefaria: Ran on Gittin"
+  },
+  "R2294": {
+   "fp": "9507124b887184c2",
+   "label": "Sefaria: Ran on Kiddushin"
+  },
+  "R2295": {
+   "fp": "7a00099d7bba8c55",
+   "label": "Sefaria: Ran on Shevuot"
+  },
+  "R2296": {
+   "fp": "61bb6b6e8df6c128",
+   "label": "Sefaria: Ran on Avodah Zarah"
+  },
+  "R2297": {
+   "fp": "4f4432698620257b",
+   "label": "Sefaria: Ran on Chullin"
+  },
   "R2378": {
    "fp": "5fbe697d419f8a0d",
    "label": "Lubavitch Library: Lubavitch Library: Responsa of the Alter Rebbe"
@@ -7111,6 +8207,1562 @@
   "R2379": {
    "fp": "2e068c9be71bfc4e",
    "label": "Lubavitch Library: Lubavitch Library: Toras Shalom (Responsa of the Rebbe Rashab)"
+  },
+  "R2380": {
+   "fp": "f11749d98d317af9",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Torah Study"
+  },
+  "R2381": {
+   "fp": "24cb557fcd4dd92c",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Foreign Worship and Customs of the Nations"
+  },
+  "R2382": {
+   "fp": "33756ec99c69e60f",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Repentance"
+  },
+  "R2383": {
+   "fp": "c4013674fb805b0d",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Reading the Shema"
+  },
+  "R2384": {
+   "fp": "2540f6c1700a13cc",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Prayer and the Priestly Blessing"
+  },
+  "R2385": {
+   "fp": "66413d0246f4f6b8",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll"
+  },
+  "R2386": {
+   "fp": "c692eb1e2c5e1517",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Fringes"
+  },
+  "R2387": {
+   "fp": "5649fdb29a685185",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Blessings"
+  },
+  "R2388": {
+   "fp": "ee3da7405366c8ff",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Circumcision"
+  },
+  "R2389": {
+   "fp": "aeeaa2c2a6630b2d",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Sabbath"
+  },
+  "R2390": {
+   "fp": "eca0d760df7c7fcf",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Eruvin"
+  },
+  "R2391": {
+   "fp": "5cdd69ef65ab30b1",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Rest on a Holiday"
+  },
+  "R2392": {
+   "fp": "7e345ead11be7ee9",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Leavened and Unleavened Bread"
+  },
+  "R2393": {
+   "fp": "8590e2971a28930a",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Shofar, Sukkah and Lulav"
+  },
+  "R2394": {
+   "fp": "a9ada3968206e44a",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Sheqel Dues"
+  },
+  "R2395": {
+   "fp": "06e454aae02b21d2",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Fasts"
+  },
+  "R2396": {
+   "fp": "aafaec0ed304a52f",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Scroll of Esther and Hanukkah"
+  },
+  "R2397": {
+   "fp": "6f1891c54eb3f569",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Marriage"
+  },
+  "R2398": {
+   "fp": "bf017d9e53d5884b",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Divorce"
+  },
+  "R2399": {
+   "fp": "f867440db775f4c7",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Levirate Marriage and Release"
+  },
+  "R2400": {
+   "fp": "1609492a3b235315",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Virgin Maiden"
+  },
+  "R2401": {
+   "fp": "535c51c4dc92baea",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Woman Suspected of Infidelity"
+  },
+  "R2402": {
+   "fp": "199318480c521940",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Forbidden Intercourse"
+  },
+  "R2403": {
+   "fp": "d2713617c954cc23",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Forbidden Foods"
+  },
+  "R2404": {
+   "fp": "1388d671a430b0a3",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Ritual Slaughter"
+  },
+  "R2405": {
+   "fp": "02bcdeaf5c3557e4",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Oaths"
+  },
+  "R2406": {
+   "fp": "b884de07d1c7ed82",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Vows"
+  },
+  "R2407": {
+   "fp": "6d4dd82510651423",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Nazariteship"
+  },
+  "R2408": {
+   "fp": "c64aadccb90e2863",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Appraisals and Devoted Property"
+  },
+  "R2409": {
+   "fp": "91674120a3da29ca",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Diverse Species"
+  },
+  "R2410": {
+   "fp": "49247fb0268c173f",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Gifts to the Poor"
+  },
+  "R2411": {
+   "fp": "3b223f9ccd03dc62",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Heave Offerings"
+  },
+  "R2412": {
+   "fp": "3999ecfd32212429",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Tithes"
+  },
+  "R2413": {
+   "fp": "566496657a8fb107",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Second Tithes and Fourth Year's Fruit"
+  },
+  "R2414": {
+   "fp": "f25fee4d22e24faa",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary"
+  },
+  "R2415": {
+   "fp": "4daf8ca3204584f3",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Sabbatical Year and the Jubilee"
+  },
+  "R2416": {
+   "fp": "a35762e0de67a20a",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, The Chosen Temple"
+  },
+  "R2417": {
+   "fp": "c6050ee4069f5891",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein"
+  },
+  "R2418": {
+   "fp": "0825d7099ea97c76",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Admission into the Sanctuary"
+  },
+  "R2419": {
+   "fp": "1d616950e0ae5e7a",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Things Forbidden on the Altar"
+  },
+  "R2420": {
+   "fp": "0979735121f74b33",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Sacrificial Procedure"
+  },
+  "R2421": {
+   "fp": "9e17256f2c8d1bb4",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Daily Offerings and Additional Offerings"
+  },
+  "R2422": {
+   "fp": "dfdd71991ffef100",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Sacrifices Rendered Unfit"
+  },
+  "R2423": {
+   "fp": "d6e42428a3f7c337",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Trespass"
+  },
+  "R2424": {
+   "fp": "b1f8c3224edf024a",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Paschal Offering"
+  },
+  "R2425": {
+   "fp": "c466f457e1ce407b",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Festival Offering"
+  },
+  "R2426": {
+   "fp": "8e58f4ee2b58c2e5",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Firstlings"
+  },
+  "R2427": {
+   "fp": "a13b4d3952a7d016",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Offerings for Unintentional Transgressions"
+  },
+  "R2428": {
+   "fp": "33a507ac33d51c95",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Offerings for Those with Incomplete Atonement"
+  },
+  "R2429": {
+   "fp": "4e505258cdd7d334",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Substitution"
+  },
+  "R2430": {
+   "fp": "58419e46d237b325",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Defilement by a Corpse"
+  },
+  "R2431": {
+   "fp": "3e71cb63dbfd4ea7",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Red Heifer"
+  },
+  "R2432": {
+   "fp": "2194979fa4442a5e",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Defilement by Leprosy"
+  },
+  "R2433": {
+   "fp": "ac6b1634945382f4",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Those Who Defile Bed or Seat"
+  },
+  "R2434": {
+   "fp": "02e7fd6cc4316148",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Other Sources of Defilement"
+  },
+  "R2435": {
+   "fp": "ca7ab3b0cfc31430",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Defilement of Foods"
+  },
+  "R2436": {
+   "fp": "7e9d5757d31f2152",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Vessels"
+  },
+  "R2437": {
+   "fp": "69ce7e053170ef48",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Immersion Pools"
+  },
+  "R2438": {
+   "fp": "3739bbc6e501bde7",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Damages to Property"
+  },
+  "R2439": {
+   "fp": "be13a1323a3166da",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Theft"
+  },
+  "R2440": {
+   "fp": "d02ecf32bb0e460a",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Robbery and Lost Property"
+  },
+  "R2441": {
+   "fp": "77b9da952ffdc6ed",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, One Who Injures a Person or Property"
+  },
+  "R2442": {
+   "fp": "e1eed4081e09f9ca",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Murderer and the Preservation of Life"
+  },
+  "R2443": {
+   "fp": "a5c659e186ad5440",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Sales"
+  },
+  "R2444": {
+   "fp": "2d4f67c4bee03b2d",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Ownerless Property and Gifts"
+  },
+  "R2445": {
+   "fp": "c9e8eabb46fcd6af",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Neighbors"
+  },
+  "R2446": {
+   "fp": "4b498ad42ef6c810",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Agents and Partners"
+  },
+  "R2447": {
+   "fp": "fc17bb119b63ca0e",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Slaves"
+  },
+  "R2448": {
+   "fp": "b3b9c6994a4f4154",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Hiring"
+  },
+  "R2449": {
+   "fp": "e58a692f38355454",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Borrowing and Deposit"
+  },
+  "R2450": {
+   "fp": "b0d7353d9b654cf9",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Creditor and Debtor"
+  },
+  "R2451": {
+   "fp": "5ba89ce82ad5c771",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Plaintiff and Defendant"
+  },
+  "R2452": {
+   "fp": "9eaaa9ad6b21c6fe",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Inheritances"
+  },
+  "R2453": {
+   "fp": "14aebe8ca582a26c",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, The Sanhedrin and the Penalties within their Jurisdiction"
+  },
+  "R2454": {
+   "fp": "0a4c783c922a98d7",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Testimony"
+  },
+  "R2455": {
+   "fp": "a9af37a4653cb330",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Rebels"
+  },
+  "R2456": {
+   "fp": "998c2fcdef38d076",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Mourning"
+  },
+  "R2457": {
+   "fp": "eb6dbf80f39df668",
+   "label": "Sefaria: Hasagot HaRa'avad on Mishneh Torah, Kings and Wars"
+  },
+  "R2458": {
+   "fp": "264f448cd3c0a4cd",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Foundations of the Torah"
+  },
+  "R2459": {
+   "fp": "d93801f127f54eb8",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Human Dispositions"
+  },
+  "R2460": {
+   "fp": "e5c603d663ca10ff",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Torah Study"
+  },
+  "R2461": {
+   "fp": "66f43e4698b8e90a",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Foreign Worship and Customs of the Nations"
+  },
+  "R2462": {
+   "fp": "e2e9e1247dbd69c1",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Repentance"
+  },
+  "R2463": {
+   "fp": "a9a29e3c1cca9b46",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Reading the Shema"
+  },
+  "R2464": {
+   "fp": "2079a3f28166db0e",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Prayer and the Priestly Blessing"
+  },
+  "R2465": {
+   "fp": "b04e3f5ac325d473",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll"
+  },
+  "R2466": {
+   "fp": "d209e349a3c59c93",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Fringes"
+  },
+  "R2467": {
+   "fp": "c49d42f065a81c8c",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Blessings"
+  },
+  "R2468": {
+   "fp": "f038a7e8f5c35da7",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Circumcision"
+  },
+  "R2469": {
+   "fp": "5398b11c62c80f43",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Sabbath"
+  },
+  "R2470": {
+   "fp": "bb33451023383948",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Eruvin"
+  },
+  "R2471": {
+   "fp": "6894af52a622a50d",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Rest on a Holiday"
+  },
+  "R2472": {
+   "fp": "9487c0fcb4e522a2",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Leavened and Unleavened Bread"
+  },
+  "R2473": {
+   "fp": "c5a1ac3016f727db",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Shofar, Sukkah and Lulav"
+  },
+  "R2474": {
+   "fp": "933cbd7419705d73",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Sheqel Dues"
+  },
+  "R2475": {
+   "fp": "6545e214da353393",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Fasts"
+  },
+  "R2476": {
+   "fp": "1f330bc4dc44168c",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Scroll of Esther and Hanukkah"
+  },
+  "R2477": {
+   "fp": "8185c65388436075",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Marriage"
+  },
+  "R2478": {
+   "fp": "e7476a71ac60fc8a",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Divorce"
+  },
+  "R2479": {
+   "fp": "f21f3c43222e09e2",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Levirate Marriage and Release"
+  },
+  "R2480": {
+   "fp": "abcc0278f9368d13",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Virgin Maiden"
+  },
+  "R2481": {
+   "fp": "a5115cc26397aef7",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Woman Suspected of Infidelity"
+  },
+  "R2482": {
+   "fp": "f3ff8529848d7369",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Forbidden Intercourse"
+  },
+  "R2483": {
+   "fp": "f225b0b24c64e71a",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Forbidden Foods"
+  },
+  "R2484": {
+   "fp": "dca3e7c9d0c0f119",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Ritual Slaughter"
+  },
+  "R2485": {
+   "fp": "02e5ee5eedc1f4d8",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Oaths"
+  },
+  "R2486": {
+   "fp": "63b711ccad231d3d",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Vows"
+  },
+  "R2487": {
+   "fp": "5781cccd5131ab17",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Nazariteship"
+  },
+  "R2488": {
+   "fp": "5b9e5775fa674153",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Appraisals and Devoted Property"
+  },
+  "R2489": {
+   "fp": "ebd12de18507c7df",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Diverse Species"
+  },
+  "R2490": {
+   "fp": "c29d90c20602ca1e",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Gifts to the Poor"
+  },
+  "R2491": {
+   "fp": "325555bba1ef23cb",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Heave Offerings"
+  },
+  "R2492": {
+   "fp": "e73fe59b1e64beeb",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Tithes"
+  },
+  "R2493": {
+   "fp": "ab1bbedc5cc1888a",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Second Tithes and Fourth Year's Fruit"
+  },
+  "R2494": {
+   "fp": "315a687c9898cae8",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary"
+  },
+  "R2495": {
+   "fp": "c5f006bdb0779039",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Sabbatical Year and the Jubilee"
+  },
+  "R2496": {
+   "fp": "fc20c48fb11b7377",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, The Chosen Temple"
+  },
+  "R2497": {
+   "fp": "b0efff2cdb35d4d7",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein"
+  },
+  "R2498": {
+   "fp": "a4dc1fd313deed79",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Admission into the Sanctuary"
+  },
+  "R2499": {
+   "fp": "ded382d2098a3b58",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Things Forbidden on the Altar"
+  },
+  "R2500": {
+   "fp": "9ad23013a4f4cab5",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Sacrificial Procedure"
+  },
+  "R2501": {
+   "fp": "75d5c755957d9534",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Daily Offerings and Additional Offerings"
+  },
+  "R2502": {
+   "fp": "a3ffeb6ab21f209f",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Sacrifices Rendered Unfit"
+  },
+  "R2503": {
+   "fp": "bcbb03ebda4a709f",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Service on the Day of Atonement"
+  },
+  "R2504": {
+   "fp": "7eea22c7a5501695",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Trespass"
+  },
+  "R2505": {
+   "fp": "61fbceac91c10b42",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Paschal Offering"
+  },
+  "R2506": {
+   "fp": "7953eac23ab3188c",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Festival Offering"
+  },
+  "R2507": {
+   "fp": "9a99fc8dbfccb4e3",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Firstlings"
+  },
+  "R2508": {
+   "fp": "234a8e238234dbde",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Offerings for Unintentional Transgressions"
+  },
+  "R2509": {
+   "fp": "62e90232280cb950",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Offerings for Those with Incomplete Atonement"
+  },
+  "R2510": {
+   "fp": "5efa5c62c3474f32",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Substitution"
+  },
+  "R2511": {
+   "fp": "c82e1ebce86be176",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Defilement by a Corpse"
+  },
+  "R2512": {
+   "fp": "55514dcb175d2da1",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Red Heifer"
+  },
+  "R2513": {
+   "fp": "4d1b0ea057f6ceda",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Defilement by Leprosy"
+  },
+  "R2514": {
+   "fp": "2e2605b5cc079f0c",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Those Who Defile Bed or Seat"
+  },
+  "R2515": {
+   "fp": "af0f795823ea273e",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Other Sources of Defilement"
+  },
+  "R2516": {
+   "fp": "baabae25d9504020",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Defilement of Foods"
+  },
+  "R2517": {
+   "fp": "13dfd861821bf7cf",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Vessels"
+  },
+  "R2518": {
+   "fp": "d8b2974e1043bfa1",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Immersion Pools"
+  },
+  "R2519": {
+   "fp": "0bfc86782762172d",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Damages to Property"
+  },
+  "R2520": {
+   "fp": "9cdc411a578eaef0",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Theft"
+  },
+  "R2521": {
+   "fp": "3792459e8b3a945a",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Robbery and Lost Property"
+  },
+  "R2522": {
+   "fp": "4d840c95ed0f3048",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, One Who Injures a Person or Property"
+  },
+  "R2523": {
+   "fp": "3b54af79b80655ac",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Murderer and the Preservation of Life"
+  },
+  "R2524": {
+   "fp": "13136b22e687bfef",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Sales"
+  },
+  "R2525": {
+   "fp": "adab5d9379e25759",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Ownerless Property and Gifts"
+  },
+  "R2526": {
+   "fp": "9e2f1fcd11e9ca54",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Neighbors"
+  },
+  "R2527": {
+   "fp": "0b85d344a171ab8c",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Agents and Partners"
+  },
+  "R2528": {
+   "fp": "f12b5462b0aff7ba",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Slaves"
+  },
+  "R2529": {
+   "fp": "6d8e28e87658a590",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Hiring"
+  },
+  "R2530": {
+   "fp": "cde89c928a3a4170",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Borrowing and Deposit"
+  },
+  "R2531": {
+   "fp": "4621236511d35ae9",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Creditor and Debtor"
+  },
+  "R2532": {
+   "fp": "40703b27a1839651",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Plaintiff and Defendant"
+  },
+  "R2533": {
+   "fp": "997e2287f59fcfac",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Inheritances"
+  },
+  "R2534": {
+   "fp": "6ebc10b0b4bc0b38",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, The Sanhedrin and the Penalties within their Jurisdiction"
+  },
+  "R2535": {
+   "fp": "4336b748b4121fc4",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Testimony"
+  },
+  "R2536": {
+   "fp": "a056d4f9e7bd10fc",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Rebels"
+  },
+  "R2537": {
+   "fp": "adf33f960269fbfa",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Mourning"
+  },
+  "R2538": {
+   "fp": "cdf39fd11cecc48d",
+   "label": "Sefaria: Kessef Mishneh on Mishneh Torah, Kings and Wars"
+  },
+  "R2539": {
+   "fp": "3de2304d712d8dc6",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Foundations of the Torah"
+  },
+  "R2540": {
+   "fp": "71981c1361b4fe1c",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Human Dispositions"
+  },
+  "R2541": {
+   "fp": "ed3a4fb61bd87a56",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Torah Study"
+  },
+  "R2542": {
+   "fp": "84fa37a55d6230f1",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Foreign Worship and Customs of the Nations"
+  },
+  "R2543": {
+   "fp": "f5b83dcb6de3d045",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Repentance"
+  },
+  "R2544": {
+   "fp": "efad84a829515c55",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Reading the Shema"
+  },
+  "R2545": {
+   "fp": "f53f9ad649afc788",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Prayer and the Priestly Blessing"
+  },
+  "R2546": {
+   "fp": "85b9099cb4d19871",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll"
+  },
+  "R2547": {
+   "fp": "83da24469a51cba2",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Fringes"
+  },
+  "R2548": {
+   "fp": "e91db0067f72b907",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Blessings"
+  },
+  "R2549": {
+   "fp": "91b5fc15cee82dfb",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Circumcision"
+  },
+  "R2550": {
+   "fp": "e060a250a1d8b1b7",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Sabbath"
+  },
+  "R2551": {
+   "fp": "0e5477b7d473b904",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Rest on the Tenth of Tishrei"
+  },
+  "R2552": {
+   "fp": "f6e8cd48e32c54b8",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Rest on a Holiday"
+  },
+  "R2553": {
+   "fp": "619584e58d660556",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Leavened and Unleavened Bread"
+  },
+  "R2554": {
+   "fp": "a3cedb996d167e8f",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Shofar, Sukkah and Lulav"
+  },
+  "R2555": {
+   "fp": "893d9ce255cc9ffc",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Sheqel Dues"
+  },
+  "R2556": {
+   "fp": "fcf7f5899c9aab6a",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Sanctification of the New Month"
+  },
+  "R2557": {
+   "fp": "691b0130bd5ea242",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Marriage"
+  },
+  "R2558": {
+   "fp": "5eb46565df3e102b",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Divorce"
+  },
+  "R2559": {
+   "fp": "0f7dee5edaae8229",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Levirate Marriage and Release"
+  },
+  "R2560": {
+   "fp": "2f8fcb985bfed5e7",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Virgin Maiden"
+  },
+  "R2561": {
+   "fp": "2b107db93dd21ee9",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Woman Suspected of Infidelity"
+  },
+  "R2562": {
+   "fp": "6d3980b821490236",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Forbidden Intercourse"
+  },
+  "R2563": {
+   "fp": "540cccb99d58ebf4",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Forbidden Foods"
+  },
+  "R2564": {
+   "fp": "28af366d7c8b305b",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Ritual Slaughter"
+  },
+  "R2565": {
+   "fp": "0ab9f9af2f9bd425",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Oaths"
+  },
+  "R2566": {
+   "fp": "881476cadf62aefd",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Vows"
+  },
+  "R2567": {
+   "fp": "676e95adfcc36448",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Nazariteship"
+  },
+  "R2568": {
+   "fp": "20bc528b5972723a",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Appraisals and Devoted Property"
+  },
+  "R2569": {
+   "fp": "74fed04bdc00d76f",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Diverse Species"
+  },
+  "R2570": {
+   "fp": "ece3354c8c247d22",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Gifts to the Poor"
+  },
+  "R2571": {
+   "fp": "9652f96ed6449053",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Heave Offerings"
+  },
+  "R2572": {
+   "fp": "d8c80a515d90e694",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Tithes"
+  },
+  "R2573": {
+   "fp": "d314a9f584aeeb1d",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Second Tithes and Fourth Year's Fruit"
+  },
+  "R2574": {
+   "fp": "bf13519c988ac17c",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary"
+  },
+  "R2575": {
+   "fp": "739bb1eaf4a0e76b",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Sabbatical Year and the Jubilee"
+  },
+  "R2576": {
+   "fp": "de8c18eb3262924d",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, The Chosen Temple"
+  },
+  "R2577": {
+   "fp": "974363a045b94b1e",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein"
+  },
+  "R2578": {
+   "fp": "8dba3b4513547737",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Admission into the Sanctuary"
+  },
+  "R2579": {
+   "fp": "01aa7aeb70f07996",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Things Forbidden on the Altar"
+  },
+  "R2580": {
+   "fp": "cc060fc2b235e109",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Sacrificial Procedure"
+  },
+  "R2581": {
+   "fp": "7234e806c0f203c9",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Daily Offerings and Additional Offerings"
+  },
+  "R2582": {
+   "fp": "7675cab4f8332174",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Sacrifices Rendered Unfit"
+  },
+  "R2583": {
+   "fp": "39bff42152d0a0ab",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Service on the Day of Atonement"
+  },
+  "R2584": {
+   "fp": "4479046121e791fa",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Trespass"
+  },
+  "R2585": {
+   "fp": "3608cf09c1536a38",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Paschal Offering"
+  },
+  "R2586": {
+   "fp": "8c811d8fbb0bf5fb",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Festival Offering"
+  },
+  "R2587": {
+   "fp": "ea4a5dc51c1646c0",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Firstlings"
+  },
+  "R2588": {
+   "fp": "2f62fb3fa77a0ff9",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Offerings for Unintentional Transgressions"
+  },
+  "R2589": {
+   "fp": "0c9285fd5f29c9a7",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Offerings for Those with Incomplete Atonement"
+  },
+  "R2590": {
+   "fp": "906ef5277d3960b1",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Substitution"
+  },
+  "R2591": {
+   "fp": "485e768678856a1b",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Defilement by a Corpse"
+  },
+  "R2592": {
+   "fp": "8a9f931d1bb24636",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Red Heifer"
+  },
+  "R2593": {
+   "fp": "583d4fbd59f276ee",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Defilement by Leprosy"
+  },
+  "R2594": {
+   "fp": "b3fbcf3945f5b950",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Those Who Defile Bed or Seat"
+  },
+  "R2595": {
+   "fp": "43fc7c94f9029d06",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Other Sources of Defilement"
+  },
+  "R2596": {
+   "fp": "691533dc72d2e098",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Defilement of Foods"
+  },
+  "R2597": {
+   "fp": "1f4e6f2856de3626",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Vessels"
+  },
+  "R2598": {
+   "fp": "289f80978fdc1094",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Immersion Pools"
+  },
+  "R2599": {
+   "fp": "80317ab1dd7e9057",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Damages to Property"
+  },
+  "R2600": {
+   "fp": "dac51bcabb9dd277",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Theft"
+  },
+  "R2601": {
+   "fp": "ceef2fd973a7ed56",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Robbery and Lost Property"
+  },
+  "R2602": {
+   "fp": "b567f8a568e2e94b",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, One Who Injures a Person or Property"
+  },
+  "R2603": {
+   "fp": "cd9610746dfa367e",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Murderer and the Preservation of Life"
+  },
+  "R2604": {
+   "fp": "ce0ffd21c6b45fff",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Sales"
+  },
+  "R2605": {
+   "fp": "5b1a49aafa8cb95a",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Ownerless Property and Gifts"
+  },
+  "R2606": {
+   "fp": "4e45327cacf1c897",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Neighbors"
+  },
+  "R2607": {
+   "fp": "c4aeca8af241093c",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Agents and Partners"
+  },
+  "R2608": {
+   "fp": "86e026144c4f4f75",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Slaves"
+  },
+  "R2609": {
+   "fp": "3f2a25978fce1e53",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Hiring"
+  },
+  "R2610": {
+   "fp": "785fae269abe892b",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Borrowing and Deposit"
+  },
+  "R2611": {
+   "fp": "740c2d3fd4b9da49",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Creditor and Debtor"
+  },
+  "R2612": {
+   "fp": "1d0110945b5a2e52",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Plaintiff and Defendant"
+  },
+  "R2613": {
+   "fp": "4b03b137839c0a73",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Inheritances"
+  },
+  "R2614": {
+   "fp": "3da8176981942ac1",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, The Sanhedrin and the Penalties within their Jurisdiction"
+  },
+  "R2615": {
+   "fp": "3f360ccedc7c5387",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Testimony"
+  },
+  "R2616": {
+   "fp": "e5412abfdd1fcd0b",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Rebels"
+  },
+  "R2617": {
+   "fp": "cb6788d66dd16717",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Mourning"
+  },
+  "R2618": {
+   "fp": "51ddbbb522896f88",
+   "label": "Sefaria: Kiryat Sefer on Mishneh Torah, Kings and Wars"
+  },
+  "R2619": {
+   "fp": "f7b42c89a019e5b3",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Foundations of the Torah"
+  },
+  "R2620": {
+   "fp": "77d63416e75321a8",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Human Dispositions"
+  },
+  "R2621": {
+   "fp": "805f720444f101d8",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Torah Study"
+  },
+  "R2622": {
+   "fp": "b474a9d81bd30d20",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Foreign Worship and Customs of the Nations"
+  },
+  "R2623": {
+   "fp": "da1b91edb4f97e1f",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Repentance"
+  },
+  "R2624": {
+   "fp": "a46976a0b2c0bd15",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Reading the Shema"
+  },
+  "R2625": {
+   "fp": "7d24f57cebc121a7",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Prayer and the Priestly Blessing"
+  },
+  "R2626": {
+   "fp": "73afdeda5e630cef",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll"
+  },
+  "R2627": {
+   "fp": "2ff7eec0cf440292",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Fringes"
+  },
+  "R2628": {
+   "fp": "bb2559bac1b9c9c6",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Blessings"
+  },
+  "R2629": {
+   "fp": "9cf704b87e283456",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Circumcision"
+  },
+  "R2630": {
+   "fp": "806a84320f35c3fd",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Sabbath"
+  },
+  "R2631": {
+   "fp": "72fceef9451a0496",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Eruvin"
+  },
+  "R2632": {
+   "fp": "ea1392a8e60591fd",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Rest on the Tenth of Tishrei"
+  },
+  "R2633": {
+   "fp": "ab6a048a9f1f8fd9",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Rest on a Holiday"
+  },
+  "R2634": {
+   "fp": "4184014ac2c3fc55",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Leavened and Unleavened Bread"
+  },
+  "R2635": {
+   "fp": "3aa00b7cde005fd3",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Shofar, Sukkah and Lulav"
+  },
+  "R2636": {
+   "fp": "351dfa34d14430af",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Sheqel Dues"
+  },
+  "R2637": {
+   "fp": "c85f2eb08cd0671e",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Sanctification of the New Month"
+  },
+  "R2638": {
+   "fp": "4986ca9c4d16f74c",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Fasts"
+  },
+  "R2639": {
+   "fp": "e1f0883d9139c87f",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Marriage"
+  },
+  "R2640": {
+   "fp": "145ee11b658b0564",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Divorce"
+  },
+  "R2641": {
+   "fp": "969f643eb0418efc",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Levirate Marriage and Release"
+  },
+  "R2642": {
+   "fp": "ffd2882cdca94f2a",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Virgin Maiden"
+  },
+  "R2643": {
+   "fp": "49eaa807e4dff18d",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Woman Suspected of Infidelity"
+  },
+  "R2644": {
+   "fp": "56eaeab9b9ebabdf",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Forbidden Intercourse"
+  },
+  "R2645": {
+   "fp": "84a175705ecf5c18",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Forbidden Foods"
+  },
+  "R2646": {
+   "fp": "feb978429395e12a",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Ritual Slaughter"
+  },
+  "R2647": {
+   "fp": "6ff2a97da7f902bb",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Oaths"
+  },
+  "R2648": {
+   "fp": "c0faa8e05adeeee0",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Vows"
+  },
+  "R2649": {
+   "fp": "4ec03671f353c1e9",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Nazariteship"
+  },
+  "R2650": {
+   "fp": "2fb7124d4a12042e",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Appraisals and Devoted Property"
+  },
+  "R2651": {
+   "fp": "a77fbdf4f4b0b60b",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Damages to Property"
+  },
+  "R2652": {
+   "fp": "0a591c4754ad2b7e",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Theft"
+  },
+  "R2653": {
+   "fp": "b1061eb821d0c4c1",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Robbery and Lost Property"
+  },
+  "R2654": {
+   "fp": "3f96221650e7f23a",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, One Who Injures a Person or Property"
+  },
+  "R2655": {
+   "fp": "045fc46a2412a7c7",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Murderer and the Preservation of Life"
+  },
+  "R2656": {
+   "fp": "1feed257cba1f2e2",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Sales"
+  },
+  "R2657": {
+   "fp": "fa07854ffd53d447",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Ownerless Property and Gifts"
+  },
+  "R2658": {
+   "fp": "df891456c94d3833",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Neighbors"
+  },
+  "R2659": {
+   "fp": "5e378e8b1aeadc3e",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Agents and Partners"
+  },
+  "R2660": {
+   "fp": "9bc02b8b51d9df9d",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Slaves"
+  },
+  "R2661": {
+   "fp": "5e7cd456f2a31b15",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Hiring"
+  },
+  "R2662": {
+   "fp": "581750361927d896",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Borrowing and Deposit"
+  },
+  "R2663": {
+   "fp": "8673e1539d049444",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Creditor and Debtor"
+  },
+  "R2664": {
+   "fp": "9039048d9067df38",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Plaintiff and Defendant"
+  },
+  "R2665": {
+   "fp": "9146fc0e8a70e483",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Inheritances"
+  },
+  "R2666": {
+   "fp": "18abb12aa54f122d",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, The Sanhedrin and the Penalties within their Jurisdiction"
+  },
+  "R2667": {
+   "fp": "8f030782772a6e31",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Testimony"
+  },
+  "R2668": {
+   "fp": "605bfdbfbc43980d",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Rebels"
+  },
+  "R2669": {
+   "fp": "295e90842b73a247",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Mourning"
+  },
+  "R2670": {
+   "fp": "37b2cd4f6e8ad12f",
+   "label": "Sefaria: Migdal Oz on Mishneh Torah, Kings and Wars"
+  },
+  "R2671": {
+   "fp": "f0527e0013b7fe93",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Foundations of the Torah"
+  },
+  "R2672": {
+   "fp": "c92baa886a3d0800",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Human Dispositions"
+  },
+  "R2673": {
+   "fp": "980bb344177127c4",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Torah Study"
+  },
+  "R2674": {
+   "fp": "a109fbafdf85db39",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Foreign Worship and Customs of the Nations"
+  },
+  "R2675": {
+   "fp": "d30808d8bde0c152",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Repentance"
+  },
+  "R2676": {
+   "fp": "bfa5d360277f62df",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Reading the Shema"
+  },
+  "R2677": {
+   "fp": "fe77b3e4898250cc",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Prayer and the Priestly Blessing"
+  },
+  "R2678": {
+   "fp": "b0603d20a4dfdde3",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll"
+  },
+  "R2679": {
+   "fp": "39426316a71c25cb",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Fringes"
+  },
+  "R2680": {
+   "fp": "fbd31258c67da2c3",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Blessings"
+  },
+  "R2681": {
+   "fp": "8e0898fc3b6ff019",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Circumcision"
+  },
+  "R2682": {
+   "fp": "5665f5fde08bc32e",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Sabbath"
+  },
+  "R2683": {
+   "fp": "ae7f616fa65cb873",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Eruvin"
+  },
+  "R2684": {
+   "fp": "aab06b2615069476",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Rest on the Tenth of Tishrei"
+  },
+  "R2685": {
+   "fp": "ad59f74b3ac134f1",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Rest on a Holiday"
+  },
+  "R2686": {
+   "fp": "2424c4882f45f549",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Leavened and Unleavened Bread"
+  },
+  "R2687": {
+   "fp": "5b8378ab601b6e4e",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Shofar, Sukkah and Lulav"
+  },
+  "R2688": {
+   "fp": "232fbdebce63664d",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Sheqel Dues"
+  },
+  "R2689": {
+   "fp": "766b38db0d3b8c56",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Sanctification of the New Month"
+  },
+  "R2690": {
+   "fp": "9f8f116aba20ffab",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Fasts"
+  },
+  "R2691": {
+   "fp": "17b68bd5ee8d165e",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Scroll of Esther and Hanukkah"
+  },
+  "R2692": {
+   "fp": "15806906145e1583",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Divorce"
+  },
+  "R2693": {
+   "fp": "ab740dae3438af3d",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Levirate Marriage and Release"
+  },
+  "R2694": {
+   "fp": "0a2569e52bed5021",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Marriage"
+  },
+  "R2695": {
+   "fp": "f4e4bbb9742e2f4f",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Virgin Maiden"
+  },
+  "R2696": {
+   "fp": "0e86df543c3641c9",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Woman Suspected of Infidelity"
+  },
+  "R2697": {
+   "fp": "9a3ab51b93fb0462",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Forbidden Intercourse"
+  },
+  "R2698": {
+   "fp": "4ad408d9fbf432a4",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Forbidden Foods"
+  },
+  "R2699": {
+   "fp": "b8fd8dc3520a401e",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Ritual Slaughter"
+  },
+  "R2700": {
+   "fp": "51fd6e759357ca4f",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Oaths"
+  },
+  "R2701": {
+   "fp": "0274b97e4136208d",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Vows"
+  },
+  "R2702": {
+   "fp": "dc77bef5bccc7ad3",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Nazariteship"
+  },
+  "R2703": {
+   "fp": "3d4fd4c4d95e3cf8",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Appraisals and Devoted Property"
+  },
+  "R2704": {
+   "fp": "11b6d0c465748c3e",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Diverse Species"
+  },
+  "R2705": {
+   "fp": "133cb345648df068",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Gifts to the Poor"
+  },
+  "R2706": {
+   "fp": "ccb9c02827af2952",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Heave Offerings"
+  },
+  "R2707": {
+   "fp": "19d113f997b06b01",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Tithes"
+  },
+  "R2708": {
+   "fp": "5fdad08631fa8df7",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Second Tithes and Fourth Year's Fruit"
+  },
+  "R2709": {
+   "fp": "5a397bcabd0f6c38",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, First Fruits and other Gifts to Priests Outside the Sanctuary"
+  },
+  "R2710": {
+   "fp": "1cb937cc3952e578",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Sabbatical Year and the Jubilee"
+  },
+  "R2711": {
+   "fp": "e24eda9d4bdc2462",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, The Chosen Temple"
+  },
+  "R2712": {
+   "fp": "86c80aa171bbf1bc",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Vessels of the Sanctuary and Those who Serve Therein"
+  },
+  "R2713": {
+   "fp": "e10086d18df33e41",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Admission into the Sanctuary"
+  },
+  "R2714": {
+   "fp": "21926bf378d64888",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Things Forbidden on the Altar"
+  },
+  "R2715": {
+   "fp": "d676c975099471b9",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Sacrificial Procedure"
+  },
+  "R2716": {
+   "fp": "23ec831b8820bd7a",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Daily Offerings and Additional Offerings"
+  },
+  "R2717": {
+   "fp": "cddde24acdbdef92",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Sacrifices Rendered Unfit"
+  },
+  "R2718": {
+   "fp": "9191d25145940af1",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Service on the Day of Atonement"
+  },
+  "R2719": {
+   "fp": "df0aab63f8439387",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Trespass"
+  },
+  "R2720": {
+   "fp": "8e31c0fb170b7554",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Paschal Offering"
+  },
+  "R2721": {
+   "fp": "3d5a0f0a3621bbb8",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Festival Offering"
+  },
+  "R2722": {
+   "fp": "6645ae2057ef16ac",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Firstlings"
+  },
+  "R2723": {
+   "fp": "cb12af2177d82568",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Offerings for Unintentional Transgressions"
+  },
+  "R2724": {
+   "fp": "5a4335a664ad367b",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Offerings for Those with Incomplete Atonement"
+  },
+  "R2725": {
+   "fp": "f538009b8b429937",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Substitution"
+  },
+  "R2726": {
+   "fp": "d1b744379b5c1ecf",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Defilement by a Corpse"
+  },
+  "R2727": {
+   "fp": "85f6afdd4448f691",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Red Heifer"
+  },
+  "R2728": {
+   "fp": "d4fc5b17415b4dd8",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Defilement by Leprosy"
+  },
+  "R2729": {
+   "fp": "0e7cc07d7370c7ab",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Those Who Defile Bed or Seat"
+  },
+  "R2730": {
+   "fp": "d61224147cd1bdd3",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Other Sources of Defilement"
+  },
+  "R2731": {
+   "fp": "4015e2a7a2e48151",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Defilement of Foods"
+  },
+  "R2732": {
+   "fp": "18042e39ad2f541e",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Vessels"
+  },
+  "R2733": {
+   "fp": "3fd6175eebf5eaea",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Immersion Pools"
+  },
+  "R2734": {
+   "fp": "8ff2420177c466cf",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Damages to Property"
+  },
+  "R2735": {
+   "fp": "174b2a586d74cf0b",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Theft"
+  },
+  "R2736": {
+   "fp": "575d094095932b24",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Robbery and Lost Property"
+  },
+  "R2737": {
+   "fp": "5841fa14f8ce7094",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, One Who Injures a Person or Property"
+  },
+  "R2738": {
+   "fp": "2609f17e87926f59",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Murderer and the Preservation of Life"
+  },
+  "R2739": {
+   "fp": "f4bc6889afdd011c",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Sales"
+  },
+  "R2740": {
+   "fp": "ee82d4a46ea66b1e",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Ownerless Property and Gifts"
+  },
+  "R2741": {
+   "fp": "ec143d232d2aacce",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Neighbors"
+  },
+  "R2742": {
+   "fp": "d2abed42add5ea4c",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Agents and Partners"
+  },
+  "R2743": {
+   "fp": "31279f72d69a1939",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Slaves"
+  },
+  "R2744": {
+   "fp": "92804ffbc791e848",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Hiring"
+  },
+  "R2745": {
+   "fp": "5d47f32f6fa43ee8",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Borrowing and Deposit"
+  },
+  "R2746": {
+   "fp": "fa8cceb59ae8a230",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Creditor and Debtor"
+  },
+  "R2747": {
+   "fp": "4ffe5b74309051a2",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Plaintiff and Defendant"
+  },
+  "R2748": {
+   "fp": "7a80ff33811f72ac",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Inheritances"
+  },
+  "R2749": {
+   "fp": "2e7acd64e95f2d2c",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, The Sanhedrin and the Penalties within their Jurisdiction"
+  },
+  "R2750": {
+   "fp": "99acf10c565a7e0e",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Testimony"
+  },
+  "R2751": {
+   "fp": "b31fd208b213a28f",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Rebels"
+  },
+  "R2752": {
+   "fp": "64c9f026e73cdc5b",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Mourning"
+  },
+  "R2753": {
+   "fp": "113410c50ab72350",
+   "label": "Sefaria: Ohr Sameach on Mishneh Torah, Kings and Wars"
+  },
+  "R2759": {
+   "fp": "6316725a7347ba40",
+   "label": "Sefaria: Beur HaGra on Sifra DeTzniuta"
+  },
+  "R2760": {
+   "fp": "101187d8bcd8fcc8",
+   "label": "Sefaria: Ketem Paz on Zohar"
+  },
+  "R2761": {
+   "fp": "21f72b48cefa3b08",
+   "label": "Sefaria: Mikdash Melekh on Zohar"
+  },
+  "R2762": {
+   "fp": "5c9de7c6360371ed",
+   "label": "Sefaria: Mikdash Melekh, RaMaZ Commentary on Zohar"
+  },
+  "R2763": {
+   "fp": "c9f879611f2cd3f7",
+   "label": "Sefaria: Nefesh David on Zohar"
+  },
+  "R2764": {
+   "fp": "40271aa885fc4cc0",
+   "label": "Sefaria: Ohr HaChammah on Zohar"
+  },
+  "R2765": {
+   "fp": "3651f5a17b532e59",
+   "label": "Sefaria: Sulam on Zohar"
+  },
+  "R2766": {
+   "fp": "9c0e5914d7f22f56",
+   "label": "Sefaria: Yahel Ohr on Zohar"
+  },
+  "R2768": {
+   "fp": "f902cee9047b49b5",
+   "label": "Sefaria: Pat Lechem"
+  },
+  "R2769": {
+   "fp": "4a2253fa0a4c23f1",
+   "label": "Sefaria: Marpeh la'Nefesh"
+  },
+  "R2770": {
+   "fp": "a6762aa6493a3f8a",
+   "label": "Sefaria: Tov haLevanon"
+  },
+  "R2779": {
+   "fp": "74a2205bec3d1aa3",
+   "label": "Sefaria: Efodi on Guide for the Perplexed"
+  },
+  "R2780": {
+   "fp": "c1acdf3a3d873cf1",
+   "label": "Sefaria: Shem Tov on Guide for the Perplexed"
+  },
+  "R2782": {
+   "fp": "11dc87a52fa30c9a",
+   "label": "Sefaria: Sources and References on Likkutei Torah"
+  },
+  "R2783": {
+   "fp": "cea90e09553e59ba",
+   "label": "Sefaria: Sources and References on Torah Ohr"
   }
  }
 }
