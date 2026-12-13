@@ -989,6 +989,14 @@
   "W0249": {
    "fp": "64facb57a4f73d40",
    "label": "Talmud Yerushalmi: Niddah"
+  },
+  "W0733": {
+   "fp": "f1c66dd9c097043c",
+   "label": "Responsa of the Alter Rebbe"
+  },
+  "W0734": {
+   "fp": "51388f6ad50519d2",
+   "label": "Toras Shalom — Responsa"
   }
  },
  "resources": {
@@ -7095,6 +7103,14 @@
   "R1525": {
    "fp": "061c436e06602d5c",
    "label": "Sefaria: Targum of Divrei Hayamim II"
+  },
+  "R2378": {
+   "fp": "5fbe697d419f8a0d",
+   "label": "Lubavitch Library: Lubavitch Library: Responsa of the Alter Rebbe"
+  },
+  "R2379": {
+   "fp": "2e068c9be71bfc4e",
+   "label": "Lubavitch Library: Lubavitch Library: Toras Shalom (Responsa of the Rebbe Rashab)"
   }
  }
 }
