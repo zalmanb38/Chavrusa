@@ -43,7 +43,7 @@ test("keys format and parse back", () => {
 });
 
 test("malformed keys are refused", () => {
-  for (const bad of ["", "work:", "work:W1", "work:w0001", "work:W00011", "resource:R12", "ref:W0001", "ref:W0001@", "ref:W0001@2a/../x", "ref:W0001@02a", "ref:W0001@2c", "ref:W0001@3::2", "pathway:", "pathway:a b", "pathway:" + "x".repeat(41), "other:W0001", "work:W0001\n", null, 7, {}]) {
+  for (const bad of ["", "work:", "work:W1", "work:W123456789", "work:w0001", "resource:R12", "ref:W0001", "ref:W0001@", "ref:W0001@2a/../x", "ref:W0001@02a", "ref:W0001@2c", "ref:W0001@3::2", "pathway:", "pathway:a b", "pathway:" + "x".repeat(41), "other:W0001", "work:W0001\n", null, 7, {}]) {
     assert.equal(key.parseKey(bad), null, JSON.stringify(bad));
   }
 });
@@ -117,8 +117,12 @@ test("permanent identity: released Library IDs keep their meaning, and new IDs a
   const withdrawn = new Set(JSON.parse(read("src/content/library/withdrawals.json")).withdrawn);
   const works = new Map(catalogue.works.map((w) => [w.id, w]));
   const resources = new Map(catalogue.resources.map((r) => [r.id, r]));
-  assert.equal(Object.keys(baseline.works).length, 208);
-  assert.equal(Object.keys(baseline.resources).length, 350);
+  // No fixed catalogue size: the ledger only grows (the original release held 208 works and 350 resources).
+  assert.ok(Object.keys(baseline.works).length >= 208);
+  assert.ok(Object.keys(baseline.resources).length >= 350);
+  for (const id of withdrawn) {
+    assert.ok(!works.has(id) && !resources.has(id), `withdrawn ID ${id} is back in the catalogue: withdrawn IDs are never reused`);
+  }
   for (const [id, title] of Object.entries(baseline.works)) {
     const w = works.get(id);
     if (!w) { assert.ok(withdrawn.has(id), `work ${id} vanished without a withdrawal record`); continue; }
@@ -129,9 +133,11 @@ test("permanent identity: released Library IDs keep their meaning, and new IDs a
     if (!r) { assert.ok(withdrawn.has(id), `resource ${id} vanished without a withdrawal record`); continue; }
     assert.equal(r.provider, provider, `resource ${id} now belongs to a different provider`);
   }
-  const max = (ids) => Math.max(...ids.map((i) => Number(i.slice(1))));
-  for (const id of works.keys()) if (!(id in baseline.works)) assert.ok(Number(id.slice(1)) > max(Object.keys(baseline.works)), `new work ID ${id} must be higher than every released ID`);
-  for (const id of resources.keys()) if (!(id in baseline.resources)) assert.ok(Number(id.slice(1)) > max(Object.keys(baseline.resources)), `new resource ID ${id} must be higher than every released ID`);
+  // Every ID in the catalogue is bookmarkable: it fits the key shape the database enforces.
+  for (const id of works.keys()) assert.match(`work:${id}`, key.KEY_PATTERN, `work ${id} cannot be saved`);
+  for (const id of resources.keys()) assert.match(`resource:${id}`, key.KEY_PATTERN, `resource ${id} cannot be saved`);
+  // Records published after the ledger snapshot are deliberately NOT required to be in it, so ongoing Library publication
+  // is never blocked by this test; the ledger is refreshed periodically (append-only) to widen protection.
   assert.equal(new Set(works.keys()).size, catalogue.works.length, "work IDs are unique");
   assert.equal(new Set(resources.keys()).size, catalogue.resources.length, "resource IDs are unique");
 });
@@ -196,7 +202,7 @@ test("statuses, kinds and notes are validated, never coerced", () => {
 test("the shelf and the database agree on the limits", () => {
   const sql = read("supabase/migrations/0054_learning_center_foundations.sql");
   assert.match(sql, /char_length\(note\) <= 500/);
-  assert.match(sql, />= 500 then/);
+  assert.match(sql, />= 500/);
   assert.match(sql, /status in \('saved', 'learning', 'done'\)/);
 });
 
@@ -315,10 +321,17 @@ test("migration 0054 keeps learning data owner-only", () => {
   }
   assert.match(sql, /references public\.profiles\(id\) on delete cascade/g);
   assert.equal((sql.match(/references public\.profiles\(id\) on delete cascade/g) || []).length, 2, "both tables cascade on account deletion");
-  assert.match(sql, /grant update \(status, note\) on public\.shelf_items/, "only status and note can change");
-  assert.doesNotMatch(sql, /grant[^;]*update[^;]*item_key/);
+  // Members get read and delete only; every write goes through a validated function behind the database gate.
+  assert.doesNotMatch(sql, /grant[^;]*\b(insert|update|truncate)\b[^;]*to authenticated/i, "no direct insert/update/truncate grant");
+  assert.doesNotMatch(sql, /create policy[^;]*for (insert|update|all)/i, "no direct write policy");
+  assert.match(sql, /learning_center_enabled\(\)/);
+  assert.match(sql, /insert into private\.feature_flags[\s\S]*?false[\s\S]*?on conflict[\s\S]*?do nothing/i, "ships closed; a re-run never changes the gate");
+  assert.doesNotMatch(sql.replace(/^\s*--.*$/gm, ""), /update private\.feature_flags/i, "the migration itself never opens the gate");
   assert.doesNotMatch(sql, /profiles\s+add column/i, "nothing private is added to profiles");
   assert.match(sql, /private\.may_interact\(\)/);
+  // The key shape is the same rule in the database and the application (also asserted byte-for-byte above).
+  assert.equal((sql.match(/security definer/gi) || []).length >= 4, true);
+  assert.equal((sql.match(/set search_path\s*=\s*''/g) || []).length >= 6, true, "every function pins an empty search_path");
 });
 
 // ---------- API routes, static checks ----------
@@ -337,16 +350,24 @@ test("every Learning API route goes through the guard and never uses the service
   assert.equal(routes.length, 4);
   for (const r of routes) {
     const src = read(r);
-    assert.match(src, /learningApi\(request, (true|false)\)/, r);
+    assert.match(src, /learningApi\(request, (true|false)(, \{ ownerRights: true \})?\)/, r);
+    assert.doesNotMatch(src, /console\.error\([^)]*\.message/, `${r} never logs database messages (they can echo a member's text)`);
+    assert.doesNotMatch(src, /\.from\("(shelf_items|learning_settings)"\)\s*\.(insert|upsert|update)/, `${r} writes only through the database functions`);
+    if (!r.endsWith("shelf/route.ts")) assert.match(src, /\.rpc\("learning_/, `${r} uses a database function`);
     assert.doesNotMatch(src, /supabase\/admin|createAdminClient/, `${r} runs as the member`);
-    for (const m of src.matchAll(/export async function (POST|PUT|PATCH|DELETE)[\s\S]*?learningApi\(request, (true|false)\)/g)) {
+    for (const m of src.matchAll(/export async function (POST|PUT|PATCH|DELETE)[\s\S]*?learningApi\(request, (true|false)/g)) {
       assert.equal(m[2], "true", `${r} ${m[1]} must check the origin`);
     }
-    for (const m of src.matchAll(/export async function GET[\s\S]*?learningApi\(request, (true|false)\)/g)) {
-      assert.equal(m[1] === undefined, false);
-    }
   }
-  assert.match(read("src/lib/learning-center/server.ts"), /learningCenterEnabled\(\)/);
+  const server = read("src/lib/learning-center/server.ts").replace(/\r\n/g, "\n");
+  assert.match(server, /learningCenterEnabled\(\)/);
+  assert.doesNotMatch(server, /console\.error\([^)]*\.message/, "no private-content-bearing error logs");
+  // Only the member's own download and delete-all stay reachable while the feature is off.
+  const open = routes.filter((r) => read(r).includes("ownerRights: true")).sort();
+  assert.deepEqual(open, ["src/app/api/learning/data/route.ts", "src/app/api/learning/export/route.ts"]);
+  // A failed read is an error, never an empty shelf or an empty export.
+  assert.match(server, /throw new LearningDataError/);
+  assert.match(read("src/app/api/learning/export/route.ts"), /status: 500/);
 });
 
 const guard = loadLearning("request-guard");

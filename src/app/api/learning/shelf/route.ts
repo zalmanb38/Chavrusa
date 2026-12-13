@@ -2,11 +2,11 @@ import { NextResponse } from "next/server";
 import { resolveKey } from "@/lib/learning-center/item-key";
 import { cleanNote, parseStatus } from "@/lib/learning-center/shelf";
 import { KEY_PATTERN } from "@/lib/learning-center/item-key";
-import { isUuid, learningApi, libraryProjection, noStore, readJson } from "@/lib/learning-center/server";
+import { isUuid, learningApi, libraryProjection, noStore, readJson, rpcFailure } from "@/lib/learning-center/server";
 
 /**
- * My Shelf writes. They run as the member, so row-level security (0054) is the
- * statement of who may do what; this route adds what the database cannot
+ * My Shelf writes. They run as the member and go through the database functions of migration 0054 (the gate, the
+ * member's standing, validation and the cap are enforced there); this route adds what the database cannot
  * know: that a key points at something in the Library catalogue today.
  */
 
@@ -20,14 +20,10 @@ export async function POST(request: Request) {
   if (!projection || !resolveKey(key, projection)) {
     return NextResponse.json({ error: "unavailable" }, { status: 404, headers: noStore });
   }
-  const { error } = await ctx.supabase
-    .from("shelf_items")
-    .upsert({ user_id: ctx.user.id, item_key: key }, { onConflict: "user_id,item_key", ignoreDuplicates: true });
-  if (error) {
-    if (error.message.includes("shelf_full")) return NextResponse.json({ error: "shelf_full" }, { status: 409, headers: noStore });
-    console.error("shelf insert failed", error.message);
-    return NextResponse.json({ error: "failed" }, { status: 500, headers: noStore });
-  }
+  // The only write path: a database function that re-checks the gate, the member's standing, the key shape and the cap.
+  // Saving the same item again is a no-op (idempotent).
+  const { error } = await ctx.supabase.rpc("learning_shelf_add", { p_key: key });
+  if (error) return rpcFailure("shelf add", error);
   return NextResponse.json({ ok: true, saved: true }, { headers: noStore });
 }
 
@@ -51,18 +47,9 @@ export async function PATCH(request: Request) {
   if (!id || Object.keys(patch).length === 0) {
     return NextResponse.json({ error: "bad_request" }, { status: 400, headers: noStore });
   }
-  const { data, error } = await ctx.supabase
-    .from("shelf_items")
-    .update(patch)
-    .eq("id", id)
-    .eq("user_id", ctx.user.id)
-    .select("id")
-    .maybeSingle();
-  if (error) {
-    console.error("shelf update failed", error.message);
-    return NextResponse.json({ error: "failed" }, { status: 500, headers: noStore });
-  }
-  if (!data) return NextResponse.json({ error: "not_found" }, { status: 404, headers: noStore });
+  const { data, error } = await ctx.supabase.rpc("learning_shelf_update", { p_id: id, p_status: patch.status ?? null, p_note: patch.note ?? null });
+  if (error) return rpcFailure("shelf update", error);
+  if (data !== true) return NextResponse.json({ error: "not_found" }, { status: 404, headers: noStore });
   return NextResponse.json({ ok: true }, { headers: noStore });
 }
 
@@ -76,9 +63,6 @@ export async function DELETE(request: Request) {
   let q = ctx.supabase.from("shelf_items").delete().eq("user_id", ctx.user.id);
   q = id ? q.eq("id", id) : q.eq("item_key", key as string);
   const { error } = await q;
-  if (error) {
-    console.error("shelf delete failed", error.message);
-    return NextResponse.json({ error: "failed" }, { status: 500, headers: noStore });
-  }
+  if (error) return rpcFailure("shelf delete", error);
   return NextResponse.json({ ok: true, saved: false }, { headers: noStore });
 }

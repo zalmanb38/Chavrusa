@@ -1,21 +1,32 @@
 import { NextResponse } from "next/server";
 import { resolveKey } from "@/lib/learning-center/item-key";
-import { learningApi, libraryProjection, loadSettings, loadShelf } from "@/lib/learning-center/server";
+import { DEFAULT_SETTINGS } from "@/lib/learning-center/settings";
+import { learningApi, libraryProjection, noStore, rpcFailure } from "@/lib/learning-center/server";
 
-/** The member's own learning data, as one downloadable file. */
+type ExportItem = { item_key: string; kind: string; status: string; note: string; created_at: string; updated_at: string };
+type ExportSnapshot = { settings: { timezone: string; location: string; week_starts_on: string } | null; items: ExportItem[] };
+
+/**
+ * The member's own learning data, as one downloadable file, from one consistent database snapshot.
+ * A failed read is an error response, never an empty file. A member's right to download their data does not
+ * depend on the feature being switched on.
+ */
 export async function GET(request: Request) {
-  const ctx = await learningApi(request, false);
+  const ctx = await learningApi(request, false, { ownerRights: true });
   if (!ctx.ok) return ctx.response;
-  const [settings, shelf] = await Promise.all([
-    loadSettings(ctx.supabase, ctx.user.id),
-    loadShelf(ctx.supabase, ctx.user.id),
-  ]);
+  const { data, error } = await ctx.supabase.rpc("learning_export");
+  if (error) return rpcFailure("export", error);
+  const snap = data as ExportSnapshot | null;
+  if (!snap || !Array.isArray(snap.items)) {
+    // The function always returns an object with an items array; anything else is a failure, not "no data".
+    return NextResponse.json({ error: "failed" }, { status: 500, headers: noStore });
+  }
   const projection = libraryProjection();
   const payload = {
     format: "chavrusa-learning-export-1",
     exportedAt: new Date().toISOString(),
-    settings,
-    shelf: shelf.map((r) => {
+    settings: { ...DEFAULT_SETTINGS, ...(snap.settings ?? {}) },
+    shelf: snap.items.map((r) => {
       const item = projection ? resolveKey(r.item_key, projection) : null;
       return {
         key: r.item_key,
@@ -35,7 +46,7 @@ export async function GET(request: Request) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Content-Disposition": 'attachment; filename="my-learning-data.json"',
-      "Cache-Control": "private, no-store",
+      ...noStore,
       "X-Content-Type-Options": "nosniff",
     },
   });

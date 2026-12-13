@@ -1,9 +1,11 @@
 // Run with: PGLITE_DIR=<folder containing node_modules/@electric-sql/pglite> node --test scripts/test-learning-center-db.mjs
 //
-// Runs migration 0054 for real, in an in-memory Postgres, against minimal stand-ins for the
-// Supabase pieces it depends on (auth.uid(), the roles, profiles, private.may_interact()), and
-// checks what row-level security, the grants, the constraints, the shelf cap and the cascade
-// actually do. PGlite is NOT a project dependency: without PGLITE_DIR these tests skip.
+// Runs migration 0054 for real, in an in-memory Postgres, against minimal stand-ins for the Supabase pieces it depends on
+// (auth.uid(), the roles, profiles, private.may_interact()), and checks what the gate, the write functions, row-level
+// security, the grants, the constraints, the shelf cap, atomic deletion and the cascade actually do.
+// PGlite is NOT a project dependency: without PGLITE_DIR these tests skip.
+// Limit: PGlite is a single connection, so true multi-session races cannot be exercised here; concurrency is covered by
+// issuing simultaneous calls (which serialise) and by asserting the per-member advisory lock is taken in the functions.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -63,7 +65,9 @@ const as = async (role, uid) => {
   if (role) await db.exec(`set role ${role}`);
 };
 const q = async (sql, params) => (await db.query(sql, params)).rows;
-const insertShelf = (uid, key, extra = "") => q(`insert into public.shelf_items (user_id, item_key${extra ? ", " + extra.split("=")[0] : ""}) values ($1, $2${extra ? ", " + extra.split("=")[1] : ""})`, [uid, key]);
+const add = (key, status, note) => q("select public.learning_shelf_add($1, coalesce($2, 'saved'), coalesce($3, '')) as r", [key, status ?? null, note ?? null]).then((r) => r[0].r);
+const gate = async (open) => { await as(null); await q("update private.feature_flags set enabled = $1 where name = 'learning_center'", [open]); };
+const count = async (sql, p) => (await q(sql, p))[0].n;
 
 before(async () => {
   if (!PGlite) return;
@@ -73,117 +77,248 @@ before(async () => {
 });
 after(async () => { if (db) await db.close(); });
 
-test("the migration re-runs cleanly", { skip }, async () => {
+test("the migration re-runs cleanly and a re-run never changes the chosen gate state", { skip }, async () => {
   await as(null);
   await db.exec(MIGRATION);
+  assert.equal(await count("select count(*)::int as n from private.feature_flags where name = 'learning_center' and enabled = false"), 1, "ships closed");
+  await gate(true);
+  await db.exec(MIGRATION);
+  assert.equal(await count("select count(*)::int as n from private.feature_flags where name = 'learning_center' and enabled = true"), 1, "re-run keeps it open");
+  await gate(false);
 });
 
-test("a member adds to and reads their own shelf; the generated kind is right", { skip }, async () => {
+test("fail closed: the gate is closed by default, and a missing row also means closed", { skip }, async () => {
+  await as(null);
+  assert.equal((await q("select private.learning_center_enabled() as e"))[0].e, false);
+  await q("delete from private.feature_flags where name = 'learning_center'");
+  assert.equal((await q("select private.learning_center_enabled() as e"))[0].e, false, "no row = closed");
+  await q("insert into private.feature_flags (name, enabled) values ('learning_center', false)");
+});
+
+test("gate closed: a member cannot write by any route, even calling Supabase directly", { skip }, async () => {
   await as("authenticated", A);
-  await insertShelf(A, "work:W0001");
-  await insertShelf(A, "resource:R0084");
-  await insertShelf(A, "ref:W0040@2a");
-  await insertShelf(A, "pathway:first-steps");
+  await assert.rejects(add("work:W0001"), /learning_disabled/);
+  await assert.rejects(q("select public.learning_settings_save('UTC','diaspora','sunday')"), /learning_disabled/);
+  await assert.rejects(q("select public.learning_shelf_update($1, 'done', null)", ["00000000-0000-0000-0000-0000000000f1"]), /learning_disabled/);
+  await assert.rejects(q("insert into public.shelf_items (user_id, item_key) values ($1, 'work:W0001')", [A]), /permission denied/i);
+  await assert.rejects(q("insert into public.learning_settings (id) values ($1)", [A]), /permission denied/i);
+  await assert.rejects(q("update public.shelf_items set status = 'done'"), /permission denied/i);
+  assert.equal(await count("select count(*)::int as n from public.shelf_items"), 0);
+});
+
+test("the gate and the validators are not reachable by members", { skip }, async () => {
+  await as("authenticated", A);
+  await assert.rejects(q("select private.learning_center_enabled()"), /permission denied/i);
+  await assert.rejects(q("select * from private.feature_flags"), /permission denied/i);
+  await assert.rejects(q("update private.feature_flags set enabled = true"), /permission denied/i);
+  await assert.rejects(q("select private.learning_key_ok('work:W0001')"), /permission denied/i);
+  await as("anon");
+  for (const f of ["public.learning_shelf_add('work:W0001')", "public.learning_export()", "public.learning_delete_all()", "public.learning_settings_save('UTC','diaspora','sunday')"]) {
+    await assert.rejects(q(`select ${f}`), /permission denied/i, `anon: ${f}`);
+  }
+});
+
+test("every function is hardened: empty search_path, executable only by signed-in members", { skip }, async () => {
+  await as(null);
+  const rows = await q(`select p.proname, p.prosecdef, p.proconfig::text as cfg, has_function_privilege('anon', p.oid, 'execute') as anon_exec,
+      has_function_privilege('authenticated', p.oid, 'execute') as auth_exec
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where p.proname in ('learning_shelf_add','learning_shelf_update','learning_settings_save','learning_export','learning_delete_all','learning_center_enabled','learning_key_ok','learning_note_ok')`);
+  assert.equal(rows.length, 8);
+  const internal = ["learning_center_enabled", "learning_key_ok", "learning_note_ok"];
+  for (const r of rows) {
+    assert.match(r.cfg ?? "", /search_path=\\?"\\?"/, `${r.proname} has an empty search_path`);
+    assert.equal(r.anon_exec, false, `${r.proname} not executable by anon`);
+    assert.equal(r.auth_exec, !internal.includes(r.proname), `${r.proname}: members may call it only if it is part of the API`);
+  }
+  assert.equal(rows.find((r) => r.proname === "learning_export").prosecdef, false, "export uses the caller's own rights");
+  for (const n of ["learning_shelf_add", "learning_shelf_update", "learning_settings_save", "learning_delete_all", "learning_center_enabled"]) assert.equal(rows.find((r) => r.proname === n).prosecdef, true, n);
+});
+
+test("gate open: add, read, idempotent re-add that never overwrites", { skip }, async () => {
+  await gate(true);
+  await as("authenticated", A);
+  assert.equal((await add("work:W0001")).created, true);
+  await add("resource:R0084");
+  await add("ref:W0040@2a", "learning", "מה שלומך");
+  await add("pathway:first-steps");
+  await add("resource:R0285-S1");
+  await add("resource:I01");
+  await add("work:W12345");
+  const again = await add("ref:W0040@2a", "done", "different");
+  assert.equal(again.created, false, "second add is a no-op");
   const rows = await q("select item_key, kind, status, note from public.shelf_items order by item_key");
-  assert.deepEqual(rows.map((r) => r.kind).sort(), ["pathway", "ref", "resource", "work"]);
-  assert.ok(rows.every((r) => r.status === "saved" && r.note === ""));
+  assert.equal(rows.length, 7);
+  assert.deepEqual(rows.find((r) => r.item_key === "ref:W0040@2a"), { item_key: "ref:W0040@2a", kind: "ref", status: "learning", note: "מה שלומך" });
+  assert.deepEqual([...new Set(rows.map((r) => r.kind))].sort(), ["pathway", "ref", "resource", "work"]);
 });
 
-test("nobody else can read, change, delete or write into that shelf", { skip }, async () => {
+test("simultaneous adds: duplicates make one row; the cap holds under a burst", { skip }, async () => {
   await as("authenticated", B);
-  assert.equal((await q("select * from public.shelf_items")).length, 0, "B sees nothing of A's");
-  assert.equal((await db.query("update public.shelf_items set status = 'done' where user_id = $1", [A])).affectedRows, 0);
-  assert.equal((await db.query("delete from public.shelf_items where user_id = $1", [A])).affectedRows, 0);
-  await assert.rejects(insertShelf(A, "work:W0002"), /row-level security/i, "B cannot write a row as A");
+  const results = await Promise.all(Array.from({ length: 6 }, () => add("work:W0002")));
+  assert.equal(results.filter((r) => r.created).length, 1);
+  assert.equal(await count("select count(*)::int as n from public.shelf_items where item_key = 'work:W0002'"), 1);
+  await as(null);
+  await q("delete from public.shelf_items where user_id = $1", [B]);
+  await as("authenticated", B);
+  const burst = await Promise.allSettled(Array.from({ length: 520 }, (_, i) => add(`resource:R${String(1000 + i).padStart(4, "0")}`)));
+  assert.equal(burst.filter((r) => r.status === "fulfilled").length, 500);
+  assert.ok(burst.filter((r) => r.status === "rejected").every((r) => /shelf_full/.test(String(r.reason))));
+  assert.equal(await count("select count(*)::int as n from public.shelf_items"), 500);
+  // a full shelf still answers a repeat save (idempotent), refuses new items, and frees up on removal
+  assert.equal((await add("resource:R1000")).created, false);
+  await assert.rejects(add("work:W0001"), /shelf_full/);
+  assert.equal((await db.query("delete from public.shelf_items where item_key = 'resource:R1000'")).affectedRows, 1);
+  assert.equal((await add("work:W0001")).created, true);
+  assert.ok((MIGRATION.match(/pg_advisory_xact_lock\(hashtextextended\(v_uid::text, 54\)\)/g) ?? []).length >= 2, "the functions take the per-member lock");
+});
+
+test("validation lives in the database: shapes, status, notes, time zones, enumerations", { skip }, async () => {
   await as("authenticated", A);
-  assert.equal((await q("select * from public.shelf_items")).length, 4, "A's shelf is untouched");
+  for (const bad of ["work:w0001", "work:W1", "ref:W0001", "x:y", "pathway:", "work:W0001 ", "resource:R00841234567", "resource:r0084", "ref:W0001@02a", "ref:W0001@0a", "ref:W0001@2c", "ref:W0001@2A", "ref:W0001@3::2", "ref:W0001@1:2:3:4", "work:W000123456", "", "resource:R0001-", "resource:R0001-toolongsuffix", "work:W0001\n"]) {
+    await assert.rejects(add(bad), /bad_key/, JSON.stringify(bad));
+  }
+  await assert.rejects(add("work:W0003", "archived"), /bad_status/);
+  await assert.rejects(add("work:W0003", "saved", "x".repeat(501)), /bad_note/);
+  await assert.rejects(add("work:W0003", "saved", "bell\u0007"), /bad_note/);
+  await assert.rejects(add("work:W0003", "saved", "nul\u0001"), /bad_note/);
+  assert.equal((await add("work:W0003", "saved", "x".repeat(500))).created, true);
+  assert.equal((await add("work:W0004", "saved", "line one\nline two\tindented")).created, true);
+  await assert.rejects(q("select public.learning_settings_save('Mars/Phobos','diaspora','sunday')"), /bad_timezone/);
+  await assert.rejects(q("select public.learning_settings_save('','diaspora','sunday')"), /bad_timezone/);
+  await assert.rejects(q("select public.learning_settings_save('UTC','moon','sunday')"), /bad_location/);
+  await assert.rejects(q("select public.learning_settings_save('UTC','israel','friday')"), /bad_week/);
+  await q("select public.learning_settings_save('Asia/Jerusalem','israel','monday')");
+  await q("select public.learning_settings_save('America/New_York','diaspora','sunday')");
+  assert.deepEqual((await q("select timezone, location, week_starts_on from public.learning_settings"))[0], { timezone: "America/New_York", location: "diaspora", week_starts_on: "sunday" });
+  // table constraints repeat the rules, so any other writer is held to them too
+  await as(null);
+  await assert.rejects(q("insert into public.shelf_items (user_id, item_key, note) values ($1, 'work:W0090', $2)", [A, "x\u0007"]), /check constraint/i);
+  await assert.rejects(q("insert into public.shelf_items (user_id, item_key) values ($1, 'work:W0090 ')", [A]), /check constraint/i);
+});
+
+test("updates: only status and note change, only on the caller's own item, and the result tells whether it applied", { skip }, async () => {
+  await as("authenticated", A);
+  const id = (await q("select id from public.shelf_items where item_key = 'work:W0001'"))[0].id;
+  assert.equal((await q("select public.learning_shelf_update($1, 'learning', 'שלום') as ok", [id]))[0].ok, true);
+  assert.equal((await q("select public.learning_shelf_update($1, null, 'only a note') as ok", [id]))[0].ok, true);
+  assert.deepEqual((await q("select status, note from public.shelf_items where id = $1", [id]))[0], { status: "learning", note: "only a note" });
+  await assert.rejects(q("select public.learning_shelf_update($1, null, null)", [id]), /bad_request/);
+  await assert.rejects(q("select public.learning_shelf_update($1, 'archived', null)", [id]), /bad_status/);
+  await assert.rejects(q("select public.learning_shelf_update($1, null, $2)", [id, "x".repeat(501)]), /bad_note/);
+  assert.equal((await q("select public.learning_shelf_update('00000000-0000-0000-0000-0000000000f1', 'done', null) as ok"))[0].ok, false, "unknown id");
+  await as("authenticated", B);
+  assert.equal((await q("select public.learning_shelf_update($1, 'done', 'mine now') as ok", [id]))[0].ok, false, "B cannot change A's item");
+  await as("authenticated", A);
+  assert.equal((await q("select note from public.shelf_items where id = $1", [id]))[0].note, "only a note");
+});
+
+test("isolation: nobody reads, changes, deletes or exports another member's learning data", { skip }, async () => {
+  await as("authenticated", B);
+  assert.equal(await count("select count(*)::int as n from public.shelf_items where user_id = $1", [A]), 0, "B sees none of A's rows");
+  assert.equal((await db.query("delete from public.shelf_items where user_id = $1", [A])).affectedRows, 0);
+  assert.equal((await db.query("delete from public.learning_settings where id = $1", [A])).affectedRows, 0);
+  const ex = (await q("select public.learning_export() as e"))[0].e;
+  assert.ok(ex.items.every((i) => i.item_key !== "ref:W0040@2a"), "B's export has none of A's items");
+  assert.equal(ex.settings, null);
+  await assert.rejects(q("insert into public.shelf_items (user_id, item_key) values ($1, 'work:W0002')", [A]), /permission denied/i);
+  await as("authenticated", A);
+  assert.equal(await count("select count(*)::int as n from public.shelf_items"), 9, "A's shelf is untouched");
 });
 
 test("signed-out visitors have no access at all", { skip }, async () => {
   await as("anon");
   await assert.rejects(q("select * from public.shelf_items"), /permission denied/i);
   await assert.rejects(q("select * from public.learning_settings"), /permission denied/i);
-  await assert.rejects(q("insert into public.shelf_items (user_id, item_key) values ($1, 'work:W0003')", [A]), /permission denied/i);
+  await as("authenticated", ""); // a role without a user
+  await assert.rejects(add("work:W0003"), /unauthenticated/);
+  await assert.rejects(q("select public.learning_export()"), /unauthenticated/);
+  await assert.rejects(q("select public.learning_delete_all()"), /unauthenticated/);
 });
 
-test("only status and note can change; the key and owner are fixed", { skip }, async () => {
-  await as("authenticated", A);
-  assert.equal((await db.query("update public.shelf_items set status = 'learning', note = 'שלום' where item_key = 'work:W0001'")).affectedRows, 1);
-  await assert.rejects(q("update public.shelf_items set item_key = 'work:W0002' where item_key = 'work:W0001'"), /permission denied/i);
-  await assert.rejects(q("update public.shelf_items set user_id = $1 where item_key = 'work:W0001'", [B]), /permission denied/i);
-  await assert.rejects(q("update public.shelf_items set status = 'archived' where item_key = 'work:W0001'"), /check constraint/i);
-  await assert.rejects(q("update public.shelf_items set note = $1 where item_key = 'work:W0001'", ["x".repeat(501)]), /check constraint/i);
-  assert.equal((await db.query("update public.shelf_items set note = $1 where item_key = 'work:W0001'", ["x".repeat(500)])).affectedRows, 1);
-});
-
-test("malformed keys are refused by the database", { skip }, async () => {
-  await as("authenticated", A);
-  for (const bad of ["work:w0001", "work:W1", "ref:W0001", "x:y", "pathway:", "work:W0001 ", "resource:R00841", "ref:W0001@02a", "ref:W0001@0a", "ref:W0001@2c", "ref:W0001@3::2", "ref:W0001@1:2:3:4"]) {
-    await assert.rejects(insertShelf(A, bad), /check constraint/i, bad);
-  }
-});
-
-test("saving the same item twice keeps one row (the API's upsert)", { skip }, async () => {
-  await as("authenticated", A);
-  await q("insert into public.shelf_items (user_id, item_key) values ($1, 'work:W0001') on conflict (user_id, item_key) do nothing", [A]);
-  assert.equal((await q("select * from public.shelf_items where item_key = 'work:W0001'")).length, 1);
-  await assert.rejects(insertShelf(A, "work:W0001"), /unique|duplicate/i);
-});
-
-test("writes need a confirmed 18+ member who is not suspended; their own data stays theirs to read and delete", { skip }, async () => {
+test("age and suspension: writes are refused; reading, exporting and erasing one's own data are not", { skip }, async () => {
   await as("authenticated", U);
-  await assert.rejects(insertShelf(U, "work:W0001"), /row-level security/i, "unconfirmed");
-  await as("authenticated", S);
-  await assert.rejects(insertShelf(S, "work:W0001"), /row-level security/i, "suspended");
-  // data written before suspension stays readable and deletable by its owner
+  await assert.rejects(add("work:W0001"), /not_allowed/, "unconfirmed 18+");
+  await assert.rejects(q("select public.learning_settings_save('UTC','diaspora','sunday')"), /not_allowed/);
   await as(null);
   await q("insert into public.shelf_items (user_id, item_key) values ($1, 'work:W0009')", [S]);
   await as("authenticated", S);
-  assert.equal((await q("select * from public.shelf_items")).length, 1);
-  await assert.rejects(q("update public.shelf_items set status = 'done'"), /row-level security/i);
-  assert.equal((await db.query("delete from public.shelf_items")).affectedRows, 1);
+  await assert.rejects(add("work:W0001"), /not_allowed/, "suspended");
+  await assert.rejects(q("select public.learning_shelf_update(id, 'done', null) from public.shelf_items"), /not_allowed/);
+  assert.equal(await count("select count(*)::int as n from public.shelf_items"), 1, "still readable");
+  assert.equal((await q("select public.learning_export() as e"))[0].e.items.length, 1, "still exportable");
+  assert.equal((await q("select public.learning_delete_all() as r"))[0].r.items, 1, "still erasable");
+  assert.equal(await count("select count(*)::int as n from public.shelf_items"), 0);
 });
 
-test("a shelf holds at most 500 items", { skip }, async () => {
-  await as(null);
-  await q("delete from public.shelf_items where user_id = $1", [B]);
-  await q("insert into public.shelf_items (user_id, item_key) select $1, 'resource:R' || lpad(n::text, 4, '0') from generate_series(1, 500) n", [B]);
-  await as("authenticated", B);
-  await assert.rejects(insertShelf(B, "work:W0001"), /shelf_full/);
-  assert.equal((await db.query("delete from public.shelf_items where item_key = 'resource:R0001'")).affectedRows, 1);
-  await insertShelf(B, "work:W0001");
-  assert.equal((await q("select count(*)::int as n from public.shelf_items"))[0].n, 500);
-});
-
-test("learning settings: defaults, validation, owner-only, upsert", { skip }, async () => {
+test("gate closed after use: members keep read, export and delete (owner rights), and still cannot write", { skip }, async () => {
+  await gate(false);
   await as("authenticated", A);
-  await q("insert into public.learning_settings (id) values ($1)", [A]);
-  assert.deepEqual((await q("select timezone, location, week_starts_on from public.learning_settings"))[0], { timezone: "UTC", location: "diaspora", week_starts_on: "sunday" });
-  await q("insert into public.learning_settings (id, timezone, location, week_starts_on) values ($1, 'Asia/Jerusalem', 'israel', 'monday') on conflict (id) do update set timezone = excluded.timezone, location = excluded.location, week_starts_on = excluded.week_starts_on", [A]);
-  assert.equal((await q("select timezone from public.learning_settings"))[0].timezone, "Asia/Jerusalem");
-  await assert.rejects(q("update public.learning_settings set location = 'moon'"), /check constraint/i);
-  await assert.rejects(q("update public.learning_settings set week_starts_on = 'friday'"), /check constraint/i);
-  await assert.rejects(q("update public.learning_settings set timezone = $1", ["x".repeat(65)]), /check constraint/i);
-  await assert.rejects(q("update public.learning_settings set id = $1", [B]), /permission denied/i);
-  await assert.rejects(q("insert into public.learning_settings (id) values ($1)", [B]), /row-level security/i);
+  assert.equal(await count("select count(*)::int as n from public.shelf_items"), 9);
+  const ex = (await q("select public.learning_export() as e"))[0].e;
+  assert.equal(ex.items.length, 9);
+  assert.equal(ex.settings.timezone, "America/New_York");
+  assert.deepEqual(Object.keys(ex.items[0]).sort(), ["created_at", "item_key", "kind", "note", "status", "updated_at"]);
+  await assert.rejects(add("work:W0050"), /learning_disabled/);
+  assert.equal((await db.query("delete from public.shelf_items where item_key = 'work:W0004'")).affectedRows, 1, "direct owner delete still works");
+  await gate(true);
+});
+
+test("delete-all is atomic: if the second delete fails nothing is deleted; otherwise both go, and it is repeatable", { skip }, async () => {
+  await as(null);
+  await db.exec(`create function public.__boom() returns trigger language plpgsql as $$ begin raise exception 'injected failure'; end $$;
+    create trigger __boom before delete on public.learning_settings for each row execute function public.__boom();`);
+  await as("authenticated", A);
+  const items = await count("select count(*)::int as n from public.shelf_items");
+  assert.ok(items > 0);
+  await assert.rejects(q("select public.learning_delete_all()"), /injected failure/);
+  assert.equal(await count("select count(*)::int as n from public.shelf_items"), items, "the shelf deletion was rolled back");
+  assert.equal(await count("select count(*)::int as n from public.learning_settings"), 1, "settings untouched");
+  await as(null);
+  await db.exec("drop trigger __boom on public.learning_settings; drop function public.__boom();");
+  await as("authenticated", A);
+  assert.deepEqual((await q("select public.learning_delete_all() as r"))[0].r, { items, settings: 1 });
+  assert.equal(await count("select count(*)::int as n from public.shelf_items"), 0);
+  assert.equal(await count("select count(*)::int as n from public.learning_settings"), 0);
+  assert.deepEqual((await q("select public.learning_delete_all() as r"))[0].r, { items: 0, settings: 0 }, "repeating is harmless");
   await as("authenticated", B);
-  assert.equal((await q("select * from public.learning_settings")).length, 0);
-  assert.equal((await db.query("update public.learning_settings set timezone = 'UTC'")).affectedRows, 0);
+  assert.equal(await count("select count(*)::int as n from public.shelf_items"), 500, "B's data is untouched");
+});
+
+test("export is one consistent snapshot of the caller's data and fails loudly rather than returning empty", { skip }, async () => {
+  await as("authenticated", A);
+  const empty = (await q("select public.learning_export() as e"))[0].e;
+  assert.deepEqual(empty, { settings: null, items: [] }, "a member with no data gets an explicit empty snapshot");
+  await add("work:W0001", "done", "n");
+  await q("select public.learning_settings_save('UTC','israel','monday')");
+  const e = (await q("select public.learning_export() as e"))[0].e;
+  assert.deepEqual(e.settings, { timezone: "UTC", location: "israel", week_starts_on: "monday" });
+  assert.equal(e.items.length, 1);
+  await as(null);
+  await assert.rejects(q("select public.learning_export()"), /unauthenticated/, "no user = an error, not an empty file");
 });
 
 test("deleting a member deletes their learning data and nobody else's", { skip }, async () => {
   await as(null);
-  assert.ok((await q("select count(*)::int as n from public.shelf_items where user_id = $1", [A]))[0].n > 0);
-  assert.equal((await q("select count(*)::int as n from public.learning_settings where id = $1", [A]))[0].n, 1);
+  assert.ok((await count("select count(*)::int as n from public.shelf_items where user_id = $1", [A])) > 0);
+  assert.equal(await count("select count(*)::int as n from public.learning_settings where id = $1", [A]), 1);
   await q("delete from public.profiles where id = $1", [A]);
-  assert.equal((await q("select count(*)::int as n from public.shelf_items where user_id = $1", [A]))[0].n, 0);
-  assert.equal((await q("select count(*)::int as n from public.learning_settings where id = $1", [A]))[0].n, 0);
-  assert.equal((await q("select count(*)::int as n from public.shelf_items where user_id = $1", [B]))[0].n, 500, "B's shelf is untouched");
+  assert.equal(await count("select count(*)::int as n from public.shelf_items where user_id = $1", [A]), 0);
+  assert.equal(await count("select count(*)::int as n from public.learning_settings where id = $1", [A]), 0);
+  assert.equal(await count("select count(*)::int as n from public.shelf_items where user_id = $1", [B]), 500, "B's shelf is untouched");
+});
+
+test("no catalogue size is assumed: large and unusual identifiers are accepted by shape; only the gate and cap limit volume", { skip }, async () => {
+  await as(null);
+  await q("delete from public.shelf_items where user_id = $1", [B]);
+  await as("authenticated", B);
+  for (const k of ["work:W99999999", "resource:R12345678", "resource:R0001-A", "resource:I99", "ref:W12345@176b", "ref:W0001@150:176:60"]) assert.equal((await add(k)).created, true, k);
 });
 
 test("service role keeps full access for support and deletion jobs; authenticated cannot truncate or alter", { skip }, async () => {
   await as("authenticated", B);
   await assert.rejects(q("truncate public.shelf_items"), /permission denied/i);
+  await assert.rejects(q("alter table public.shelf_items disable row level security"), /must be owner/i);
   await as("service_role");
-  assert.ok((await q("select count(*)::int as n from public.shelf_items"))[0].n >= 0);
+  assert.ok((await count("select count(*)::int as n from public.shelf_items")) >= 0);
 });

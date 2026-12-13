@@ -20,7 +20,7 @@ export type ItemKind = "work" | "resource" | "pathway" | "ref";
 
 /** Kept equal to the check constraint in migration 0054. */
 export const KEY_PATTERN =
-  /^(?:work:W[0-9]{4}|resource:R[0-9]{4}|pathway:[A-Za-z0-9-]{1,40}|ref:W[0-9]{4}@(?:[1-9][0-9]{0,2}[ab]|[1-9][0-9]{0,2}(?::[1-9][0-9]{0,2}){0,2}))$/;
+  /^(?:work:W[0-9]{4,8}|resource:(?:R[0-9]{4,8}(?:-[A-Z0-9]{1,8})?|I[0-9]{2,6})|pathway:[A-Za-z0-9-]{1,40}|ref:W[0-9]{4,8}@(?:[1-9][0-9]{0,2}[ab]|[1-9][0-9]{0,2}(?::[1-9][0-9]{0,2}){0,2}))$/;
 
 export interface ParsedKey {
   kind: ItemKind;
@@ -63,6 +63,7 @@ export function refScopeFor(req: ReferenceRequest | null | undefined): string | 
 const BAVLI_SCOPE = /^([1-9][0-9]{0,2})([ab])$/;
 const NUMERIC_SCOPE = /^[1-9][0-9]{0,2}(?::[1-9][0-9]{0,2}){0,2}$/;
 
+const MAX_BAVLI_DAF = 176;
 const MAX_CHAPTER = 150;
 const MAX_SUBUNIT = 176;
 const MAX_THIRD = 60;
@@ -72,8 +73,9 @@ function bavliWithinBounds(work: Work, daf: number, amud: "a" | "b"): boolean {
   const b = work.bounds;
   const pos = (d: number, a: "a" | "b") => d * 2 + (a === "b" ? 1 : 0);
   if (pos(daf, amud) < pos(b?.firstDaf ?? 2, b?.firstAmud ?? "a")) return false;
-  if (b?.lastDaf !== undefined && pos(daf, amud) > pos(b.lastDaf, b.lastAmud ?? "b")) return false;
-  return true;
+  if (b?.lastDaf !== undefined) return pos(daf, amud) <= pos(b.lastDaf, b.lastAmud ?? "b");
+  // No stated extent: no masechta runs past daf 176 (Bava Basra 176b), so that is the sanity ceiling until verified bounds exist.
+  return daf <= MAX_BAVLI_DAF;
 }
 
 export type ResolvedScope =
@@ -97,13 +99,29 @@ export interface ResolvedItem {
   category: string | null;
 }
 
+// Lookup tables per loaded catalogue, built once, so resolving a key costs the same with 250 or 25,000 Sefarim and resources.
+const indexes = new WeakMap<Projection, { works: Map<string, Work>; resources: Map<string, Projection["resources"][number]>; pathways: Map<string, NonNullable<Projection["pathways"]>[number]> }>();
+function indexOf(p: Projection) {
+  let ix = indexes.get(p);
+  if (!ix) {
+    ix = {
+      works: new Map(p.works.map((w) => [w.id, w])),
+      resources: new Map(p.resources.map((r) => [r.id, r])),
+      pathways: new Map((p.pathways ?? []).map((x) => [x.id, x])),
+    };
+    indexes.set(p, ix);
+  }
+  return ix;
+}
+
 /** Resolve a key against the loaded catalogue; null = unknown or withdrawn. */
 export function resolveKey(key: string, projection: Projection): ResolvedItem | null {
   const parsed = parseKey(key);
   if (!parsed) return null;
+  const ix = indexOf(projection);
 
   if (parsed.kind === "work") {
-    const work = projection.works.find((w) => w.id === parsed.id);
+    const work = ix.works.get(parsed.id);
     if (!work) return null;
     return {
       key, kind: "work", work,
@@ -114,7 +132,7 @@ export function resolveKey(key: string, projection: Projection): ResolvedItem | 
   }
 
   if (parsed.kind === "ref") {
-    const work = projection.works.find((w) => w.id === parsed.id);
+    const work = ix.works.get(parsed.id);
     if (!work || !parsed.scope) return null;
     let scope: ResolvedScope;
     let scopeLabel: ResolvedItem["scopeLabel"];
@@ -150,10 +168,10 @@ export function resolveKey(key: string, projection: Projection): ResolvedItem | 
   }
 
   if (parsed.kind === "resource") {
-    const resource = projection.resources.find((r) => r.id === parsed.id);
+    const resource = ix.resources.get(parsed.id);
     if (!resource) return null;
     const workId = resource.associations[0]?.workId;
-    const work = workId ? (projection.works.find((w) => w.id === workId) ?? null) : null;
+    const work = workId ? (ix.works.get(workId) ?? null) : null;
     return {
       key, kind: "resource", work,
       title: { hebrew: null, latin: resource.title },
@@ -162,7 +180,7 @@ export function resolveKey(key: string, projection: Projection): ResolvedItem | 
     };
   }
 
-  const pathway = (projection.pathways ?? []).find((p) => p.id === parsed.id);
+  const pathway = ix.pathways.get(parsed.id);
   if (!pathway) return null;
   return {
     key, kind: "pathway", work: null,

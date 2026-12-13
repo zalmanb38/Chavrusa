@@ -19,9 +19,14 @@ export type ApiContext =
   | { ok: true; supabase: SupabaseClient; user: User }
   | { ok: false; response: NextResponse };
 
-export async function learningApi(request: Request, mutating: boolean): Promise<ApiContext> {
-  if (!learningCenterEnabled()) {
-    return { ok: false, response: NextResponse.json({ error: "not_found" }, { status: 404 }) };
+/**
+ * The guard every Learning API route goes through. `ownerRights` marks the two routes that are a member's own data rights
+ * (download and delete-all): they stay available while the feature is switched off, so a member can always take or erase
+ * what they saved. Everything that creates or changes data requires the feature flag (and, in the database, the gate).
+ */
+export async function learningApi(request: Request, mutating: boolean, opts: { ownerRights?: boolean } = {}): Promise<ApiContext> {
+  if (!learningCenterEnabled() && !opts.ownerRights) {
+    return { ok: false, response: NextResponse.json({ error: "not_found" }, { status: 404, headers: noStore }) };
   }
   if (mutating && !sameOrigin(request)) {
     return { ok: false, response: NextResponse.json({ error: "forbidden" }, { status: 403 }) };
@@ -36,6 +41,42 @@ export async function learningApi(request: Request, mutating: boolean): Promise<
 
 export const noStore = { "Cache-Control": "private, no-store" } as const;
 
+/** A database read or write failed. Carries only a fixed code (never message text, which could echo a member's own content). */
+export class LearningDataError extends Error {
+  constructor(public readonly code: string) {
+    super("learning_data_error");
+  }
+}
+
+/** Log a failure without anything the member wrote: the operation name and the database error code only. */
+export function logFailure(operation: string, error: { code?: string } | null | undefined): void {
+  console.error(`learning: ${operation} failed`, error?.code ?? "unknown");
+}
+
+/** Map a database function error to a safe HTTP answer. The codes are the fixed ones raised by migration 0054. */
+export function rpcFailure(operation: string, error: { code?: string; message?: string }): NextResponse {
+  const m = error.message ?? "";
+  const known: Record<string, [string, number]> = {
+    learning_disabled: ["not_found", 404],
+    not_allowed: ["forbidden", 403],
+    unauthenticated: ["unauthenticated", 401],
+    shelf_full: ["shelf_full", 409],
+    bad_key: ["bad_request", 400],
+    bad_status: ["bad_status", 400],
+    bad_note: ["bad_note", 400],
+    bad_request: ["bad_request", 400],
+    bad_timezone: ["bad_timezone", 400],
+    bad_location: ["bad_location", 400],
+    bad_week: ["bad_week", 400],
+  };
+  for (const [code, [name, status]] of Object.entries(known)) {
+    if (m === code) return NextResponse.json({ error: name }, { status, headers: noStore });
+  }
+  logFailure(operation, error);
+  return NextResponse.json({ error: "failed" }, { status: 500, headers: noStore });
+}
+
+/** The member's shelf. A failed read throws: it is never shown as an empty shelf. */
 export async function loadShelf(supabase: SupabaseClient, userId: string): Promise<ShelfRow[]> {
   const { data, error } = await supabase
     .from("shelf_items")
@@ -43,7 +84,10 @@ export async function loadShelf(supabase: SupabaseClient, userId: string): Promi
     .eq("user_id", userId)
     .order("updated_at", { ascending: false })
     .limit(500);
-  if (error) console.error("learning shelf query failed", error.message);
+  if (error) {
+    logFailure("shelf read", error);
+    throw new LearningDataError(error.code ?? "unknown");
+  }
   return (data ?? []) as ShelfRow[];
 }
 
@@ -53,7 +97,10 @@ export async function loadSettings(supabase: SupabaseClient, userId: string): Pr
     .select("timezone, location, week_starts_on")
     .eq("id", userId)
     .maybeSingle();
-  if (error) console.error("learning settings query failed", error.message);
+  if (error) {
+    logFailure("settings read", error);
+    throw new LearningDataError(error.code ?? "unknown");
+  }
   return { ...DEFAULT_SETTINGS, ...(data ?? {}) } as LearningSettings;
 }
 
