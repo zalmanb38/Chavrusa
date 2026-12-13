@@ -245,12 +245,13 @@ export default async function LibraryHome({ params, searchParams }: Props) {
         </section>
 
         {shelf.length > 0 ? (
-          <section className="mt-12 rounded-2xl border-b-4 border-[#c48f2a] bg-gradient-to-br from-[#0a1a31] to-[#12305c] p-6 text-white" aria-labelledby="shelf-h">
-            <h2 id="shelf-h" className="text-center font-serif text-2xl">
+          <section className="mt-12" aria-labelledby="shelf-h">
+            <h2 id="shelf-h" className="text-center font-serif text-2xl text-[#0e2445]">
               {t("shelfH")}
             </h2>
-<Ornament className="mt-2" />
-            <ul dir="rtl" className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-4">
+            <Ornament className="mt-2" />
+            <div className="mt-5 rounded-2xl border-b-4 border-[#c48f2a] bg-gradient-to-br from-[#0a1a31] to-[#12305c] p-5 text-white sm:p-6">
+            <ul dir="rtl" className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-4">
               {shelf.map((w) => {
                 const titles = workTitles(w);
                 return (
@@ -266,6 +267,7 @@ export default async function LibraryHome({ params, searchParams }: Props) {
                 );
               })}
             </ul>
+            </div>
           </section>
         ) : null}
 
