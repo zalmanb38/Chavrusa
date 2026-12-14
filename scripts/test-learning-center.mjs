@@ -557,7 +557,9 @@ test("the staging check is guarded: explicit confirmation, never production, nev
   const code = s.replace(/^\s*\/\/.*$/gm, "");
   assert.match(s, /LC_STAGING_I_CONFIRM_THIS_IS_NOT_PRODUCTION/);
   assert.match(s, /LC_STAGING_PROJECT_REF/, "the URL must match an explicitly named staging project");
-  assert.match(s, /lc-staging-\[\^@\\s\]\+@example\\\.com/, "only synthetic accounts on a reserved domain");
+  assert.match(s, /lc-staging-\$\{who\.toLowerCase\(\)\}-\$\{runId\}@example\.com/, "only one-shot synthetic accounts on a reserved domain");
+  assert.match(s, /LC_STAGING_RUN_ID/, "a new run id for every run");
+  assert.match(s, /freshAccount\(j\.user\?\.created_at\)/, "accounts must be freshly created");
   assert.match(s, /staging-projects\.json/, "project must be in the committed allowlist");
   assert.match(s, /redirect: "error"/, "no request may follow a redirect");
   assert.match(s, /must have distinct ids/, "distinct account ids");
@@ -606,6 +608,16 @@ test("staging target validation: a local stack is only the exact CLI origin and 
   assert.throws(() => stagingMod.validateTarget("http://127.0.0.1:54321", "x", { ...local, localStack: false }), /LC_STAGING_LOCAL_STACK/);
   for (const bad of ["http://127.0.0.1:9999", "http://localhost:54321/api", "http://127.0.0.1", "https://127.0.0.1:54321", "http://localhost.evil.example:54321", "http://127.0.0.1:54321/?x=1"])
     assert.throws(() => stagingMod.validateTarget(bad, "x", local), /refusing/, bad);
+});
+
+test("staging accounts are one-shot: the address carries the run id and the account is under 24 hours old", () => {
+  assert.equal(stagingMod.oneShotEmail("A", "run12345abc"), "lc-staging-a-run12345abc@example.com");
+  const now = Date.parse("2026-12-14T12:00:00Z");
+  assert.equal(stagingMod.freshAccount("2026-12-14T09:00:00Z", now), true);
+  assert.equal(stagingMod.freshAccount("2026-12-13T11:59:00Z", now), false, "older than 24 hours");
+  assert.equal(stagingMod.freshAccount("2026-12-14T13:00:00Z", now), false, "created in the future");
+  assert.equal(stagingMod.freshAccount(undefined, now), false);
+  assert.equal(stagingMod.freshAccount("not a date", now), false);
 });
 
 test("staging empty-account proof is strict: HTTP 200, empty items and settings exactly null", () => {

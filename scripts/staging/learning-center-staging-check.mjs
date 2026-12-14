@@ -12,8 +12,11 @@
 //   * A local Supabase CLI stack is the only other target: it needs LC_STAGING_LOCAL_STACK=yes and the exact origin
 //     http://127.0.0.1:54321 or http://localhost:54321. It does not use the remote allowlist, so never forward that port to a
 //     remote project.
-//   * It uses only the public anon key and two (optionally three) throw-away synthetic accounts lc-staging-...@example.com
-//     (a reserved domain no real member can own) with DISTINCT ids. Each must sign in as exactly the address given and return a
+//   * It uses only the public anon key and two (optionally three) ONE-SHOT synthetic accounts, made for this run only:
+//     lc-staging-a-<runid>@example.com, lc-staging-b-<runid>@example.com (and -s-) on a reserved domain no real member can own,
+//     each created in the last 24 hours, with DISTINCT ids. The run id (LC_STAGING_RUN_ID) is new for every run, so no other
+//     run or person shares the account and nothing can write to it between this script's check and its delete. The operator
+//     deletes the three accounts in the staging dashboard afterwards. Each must sign in as exactly the address given and return a
 //     well-formed EMPTY export (HTTP 200, items [], settings null) before anything is written.
 //   * It never uses a service-role key. It records every key and settings row it creates; cleanup deletes only those, after
 //     checking that the account holds nothing else, and the run is reported as passed only when cleanup is verified (a fresh
@@ -25,6 +28,8 @@
 // Run (PowerShell), once per gate state:
 //   $env:LC_STAGING_URL="https://<staging-ref>.supabase.co"; $env:LC_STAGING_PROJECT_REF="<staging-ref>"
 //   $env:LC_STAGING_ANON_KEY="<staging anon key>"
+//   $env:LC_STAGING_RUN_ID="<8-24 lowercase letters/digits, new each run>"
+//   $env:LC_STAGING_A_EMAIL="lc-staging-a-<runid>@example.com"; (same pattern for B, and S if used)
 //   $env:LC_STAGING_A_EMAIL=...; $env:LC_STAGING_A_PASSWORD=...; $env:LC_STAGING_B_EMAIL=...; $env:LC_STAGING_B_PASSWORD=...
 //   $env:LC_STAGING_GATE="closed"; $env:LC_STAGING_I_CONFIRM_THIS_IS_NOT_PRODUCTION="yes"
 //   node scripts/staging/learning-center-staging-check.mjs
@@ -41,7 +46,15 @@ const env = (k, required = true) => {
   if (!v && required) throw new Error(`missing ${k}`);
   return v;
 };
-const SYNTHETIC = /^lc-staging-[^@\s]+@example\.com$/i;
+// One-shot accounts: the address carries a unique run id and the account must have been created in the last 24 hours, so
+// no other run, person or tool shares it and nothing can write to it while this run checks and then deletes.
+const RUN_ID = /^[a-z0-9]{8,24}$/;
+const MAX_ACCOUNT_AGE_MS = 24 * 60 * 60 * 1000;
+export const oneShotEmail = (who, runId) => `lc-staging-${who.toLowerCase()}-${runId}@example.com`;
+export const freshAccount = (createdAt, now = Date.now()) => {
+  const t = Date.parse(createdAt ?? "");
+  return Number.isFinite(t) && t <= now + 60_000 && now - t <= MAX_ACCOUNT_AGE_MS;
+};
 
 // ---- target validation -----------------------------------------------------------------------------------------------
 export function validateTarget(rawUrl, ref, { allow, productionRefs, localStack }) {
@@ -78,7 +91,9 @@ async function main() {
   });
   const emails = { A: env("LC_STAGING_A_EMAIL"), B: env("LC_STAGING_B_EMAIL") };
   if (process.env.LC_STAGING_S_EMAIL) emails.S = process.env.LC_STAGING_S_EMAIL;
-  for (const [who, e] of Object.entries(emails)) if (!SYNTHETIC.test(e)) throw new Error(`refusing: account ${who} must be a synthetic account lc-staging-...@example.com`);
+  const runId = env("LC_STAGING_RUN_ID");
+  if (!RUN_ID.test(runId)) throw new Error("refusing: LC_STAGING_RUN_ID must be 8-24 lowercase letters or digits, new for every run");
+  for (const [who, e] of Object.entries(emails)) if (e.toLowerCase() !== oneShotEmail(who, runId)) throw new Error(`refusing: account ${who} must be exactly ${oneShotEmail(who, runId)} (a one-shot synthetic account made for this run)`);
   if (new Set(Object.values(emails).map((e) => e.toLowerCase())).size !== Object.keys(emails).length) throw new Error("refusing: the test accounts must be distinct");
   const ANON = env("LC_STAGING_ANON_KEY");
   const GATE = env("LC_STAGING_GATE");
@@ -94,6 +109,7 @@ async function main() {
     if (!r.ok) throw new Error("sign-in failed for a test account");
     const j = await r.json();
     if (String(j.user?.email ?? "").toLowerCase() !== email.toLowerCase()) throw new Error("refusing: signed in as a different address than the one given");
+    if (!freshAccount(j.user?.created_at)) throw new Error("refusing: the test account was not created in the last 24 hours; make new one-shot accounts for this run");
     return { jwt: j.access_token, id: j.user.id };
   }
 
@@ -112,6 +128,7 @@ async function main() {
   };
   const rpc = async (c, fn, args = {}) => {
     // Record before the call: a write that reaches the database but whose response is lost must still be cleaned up.
+    // The accounts are one-shot (see above), so anything found in them is this run's.
     if (c.acct && fn === "learning_shelf_add" && typeof args.p_key === "string") ledger(c.acct).keys.add(args.p_key);
     if (c.acct && fn === "learning_settings_save") ledger(c.acct).settings = true;
     return c(`rpc/${fn}`, { method: "POST", body: args });
