@@ -57,6 +57,8 @@ export function logFailure(operation: string, error: { code?: string } | null | 
 /** Map a database function error to a safe HTTP answer. The codes are the fixed ones raised by migration 0054. */
 export function rpcFailure(operation: string, error: { code?: string; message?: string }): NextResponse {
   const m = error.message ?? "";
+  // Before the migration the functions do not exist: say "not found" instead of a server error.
+  if (isMissingStorage(error)) return NextResponse.json({ error: "not_found" }, { status: 404, headers: noStore });
   const known: Record<string, [string, number]> = {
     learning_disabled: ["not_found", 404],
     not_allowed: ["forbidden", 403],
@@ -75,6 +77,30 @@ export function rpcFailure(operation: string, error: { code?: string; message?: 
   }
   logFailure(operation, error);
   return NextResponse.json({ error: "failed" }, { status: 500, headers: noStore });
+}
+
+/** Database codes that mean "the learning table or function does not exist": PostgREST schema-cache misses and Postgres undefined table/function. */
+const MISSING_OBJECT_CODES = new Set(["PGRST205", "PGRST202", "42P01", "42883"]);
+export const isMissingStorage = (error: { code?: string } | null | undefined): boolean => !!error?.code && MISSING_OBJECT_CODES.has(error.code);
+
+/**
+ * Whether the learning tables exist for the signed-in member: "present" (the read worked), "absent" (they do not exist,
+ * e.g. before the migration) or "unknown" (the read failed for another reason, or nobody is signed in). Reads at most one
+ * of the member's own rows; never touches the feature flag, so data rights stay reachable after a rollback.
+ */
+export async function learningStorageState(): Promise<"present" | "absent" | "unknown"> {
+  try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return "unknown";
+    const { error } = await supabase.from("shelf_items").select("id").eq("user_id", user.id).limit(1);
+    if (!error) return "present";
+    if (isMissingStorage(error)) return "absent";
+    logFailure("storage probe", error);
+    return "unknown";
+  } catch {
+    return "unknown";
+  }
 }
 
 /** The member's shelf. A failed read throws: it is never shown as an empty shelf. */

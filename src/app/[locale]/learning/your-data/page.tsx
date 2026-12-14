@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import LearningHeader from "@/components/learning/LearningHeader";
 import YourDataCard from "@/components/learning/YourDataCard";
+import { notFound } from "next/navigation";
 import { requireOwner } from "@/lib/learning-center/page";
+import { learningStorageState } from "@/lib/learning-center/server";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -21,6 +23,8 @@ export default async function YourDataPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   await requireOwner(locale, "/learning/your-data");
+  // Before the migration the learning tables do not exist, so there is nothing to download or delete: no such page.
+  if ((await learningStorageState()) === "absent") notFound();
   const t = await getTranslations("Learning");
   return (
     <div className="library-parchment pb-16">
