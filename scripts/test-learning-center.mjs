@@ -562,6 +562,11 @@ test("the staging check is guarded: explicit confirmation, never production, nev
   assert.match(s, /redirect: "error"/, "no request may follow a redirect");
   assert.match(s, /must have distinct ids/, "distinct account ids");
   assert.match(s, /cleanup verified/, "a pass requires verified cleanup");
+  // Cleanup and resets delete only the recorded keys and settings row, scoped to the account id: no check-then-delete race.
+  assert.match(code, /async function deleteOwn/);
+  assert.match(code, /shelf_items\?user_id=eq\.\$\{c\.uid\}&item_key=in\./);
+  assert.match(code, /await deleteOwn\(c\);\s*const after = await rpc\(c, "learning_export"\)/, "the final cleanup is the targeted one");
+  assert.equal((code.match(/await guardedDeleteAll\(/g) ?? []).length, 2, "account-wide delete-all runs only in the two tests whose subject is delete-all");
   assert.doesNotMatch(code, /service_role|SERVICE_ROLE|apply_migration|create table|alter table/i);
   assert.doesNotMatch(code, /await rpc\([a-z]+, "learning_delete_all"\); await rpc/, "no destructive pre-cleanup");
   // Every delete-all in the tests goes through the guard, except the one racing call whose rows are this run's own.
