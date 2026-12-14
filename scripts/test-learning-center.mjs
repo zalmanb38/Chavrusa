@@ -437,6 +437,15 @@ test("the staging check is guarded: explicit confirmation, never production, nev
   assert.ok(!/test-.*\.mjs$/.test("learning-center-staging-check.mjs"), "named so `node --test scripts/test-*.mjs` never runs it");
 });
 
+test("the Your Data link is flag-gated, reuses existing text, and sits on My Profile and the privacy policy", () => {
+  const link = read("src/components/learning/YourDataLink.tsx");
+  assert.match(link, /if \(!learningCenterEnabled\(\)\) return null/);
+  assert.match(link, /t\("yourDataH"\)/);
+  assert.match(link, /href="\/learning\/your-data"/);
+  assert.doesNotMatch(link.replace(/\/\/.*$/gm, ""), />\s*[A-Za-z][^<{]*</, "no hardcoded visible text");
+  for (const p of ["src/app/[locale]/profile/page.tsx", "src/app/[locale]/privacy/page.tsx"]) assert.match(read(p), /<YourDataLink/, p);
+});
+
 const guard = loadLearning("request-guard");
 const mkReq = (h, body) => new Request("https://chavrusalink.com/api/learning/shelf", { method: "POST", headers: h, body });
 

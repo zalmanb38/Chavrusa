@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import ProseDocument from "@/components/ProseDocument";
+import YourDataLink from "@/components/learning/YourDataLink";
 import { getLegalContent } from "@/content/legal";
 import { metaFor } from "@/lib/page-metadata";
 
@@ -26,9 +27,13 @@ export default async function PrivacyPage({
   const content = getLegalContent(locale);
 
   return (
-    <ProseDocument
-      doc={content.privacy}
-      translationNote={content.translationNote}
-    />
+    <>
+      <ProseDocument
+        doc={content.privacy}
+        translationNote={content.translationNote}
+      />
+      {/* Shown only while the Learning Center is on (renders nothing otherwise). */}
+      <YourDataLink className="mx-auto w-full max-w-[720px] px-6 pb-10 sm:px-8" />
+    </>
   );
 }

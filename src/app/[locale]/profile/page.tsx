@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ProfileForm from "@/components/ProfileForm";
+import YourDataLink from "@/components/learning/YourDataLink";
 import ProfileProgressStrip from "@/components/ProfileProgress";
 import ProfileSectionNav, {
   type NavSection,
@@ -274,6 +275,10 @@ export default async function ProfilePage({
               />
             </div>
             </section>
+
+            {/* Account-level link to the member's learning data (download / delete). Renders nothing while the
+                Learning Center is off. */}
+            <YourDataLink />
           </div>
         </div>
       </div>
