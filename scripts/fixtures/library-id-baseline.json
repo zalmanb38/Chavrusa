@@ -990,6 +990,42 @@
    "fp": "64facb57a4f73d40",
    "label": "Talmud Yerushalmi: Niddah"
   },
+  "W0325": {
+   "fp": "f3e430eb53a18ae7",
+   "label": "Sefer Yetzirah"
+  },
+  "W0367": {
+   "fp": "fb8a5c24c3fa48be",
+   "label": "Derashat Shabbat HaGadol"
+  },
+  "W0368": {
+   "fp": "edcfed3f02a9ff0c",
+   "label": "Derush al HaTorah"
+  },
+  "W0369": {
+   "fp": "16d109e7e0447144",
+   "label": "Gevurot Hashem"
+  },
+  "W0370": {
+   "fp": "f16a990e7659df5c",
+   "label": "Netzach Yisrael"
+  },
+  "W0371": {
+   "fp": "5715124079898e66",
+   "label": "Tiferet Yisrael"
+  },
+  "W0546": {
+   "fp": "c758eb73eb3ece8b",
+   "label": "Talmud Eser HaSefirot"
+  },
+  "W0556": {
+   "fp": "e69c044ece59aaf0",
+   "label": "Be'er HaGolah"
+  },
+  "W0557": {
+   "fp": "48cbd36edf4ce2f1",
+   "label": "Ner Mitzvah"
+  },
   "W0733": {
    "fp": "f1c66dd9c097043c",
    "label": "Responsa of the Alter Rebbe"
@@ -7524,6 +7560,42 @@
    "fp": "2d1174308d85095f",
    "label": "Sefaria: Chafetz Chaim on Sifra"
   },
+  "R1815": {
+   "fp": "75109b5996c7f1c2",
+   "label": "Sefaria: Derashat Shabbat HaGadol"
+  },
+  "R1816": {
+   "fp": "4369e8fc90f9ebb0",
+   "label": "Sefaria: Derush al HaTorah"
+  },
+  "R1817": {
+   "fp": "384b13ed84ce0029",
+   "label": "Sefaria: Gevurot Hashem"
+  },
+  "R1818": {
+   "fp": "a6175abff3879850",
+   "label": "Sefaria: Netzach Yisrael"
+  },
+  "R1819": {
+   "fp": "bfad1d32f76d9de3",
+   "label": "Sefaria: Tiferet Yisrael"
+  },
+  "R1873": {
+   "fp": "b94e94846f056ac6",
+   "label": "Sefaria: Be'er HaGolah"
+  },
+  "R1874": {
+   "fp": "1b66398f5ecefa9d",
+   "label": "Sefaria: Ner Mitzvah"
+  },
+  "R1930": {
+   "fp": "6100d17bb53909a9",
+   "label": "Sefaria: Sefer Yetzirah"
+  },
+  "R1989": {
+   "fp": "f2f2e26e3269cccb",
+   "label": "Sefaria: Talmud Eser HaSefirot"
+  },
   "R2054": {
    "fp": "3877ef3bd4e169cf",
    "label": "Sefaria: Ba'er Hetev on Shulchan Arukh, Orach Chayim"
@@ -9704,6 +9776,26 @@
    "fp": "113410c50ab72350",
    "label": "Sefaria: Ohr Sameach on Mishneh Torah, Kings and Wars"
   },
+  "R2754": {
+   "fp": "b6f451d0fbf0e433",
+   "label": "Sefaria: Ra'avad on Sefer Yetzirah"
+  },
+  "R2755": {
+   "fp": "5b7dfdba60962b32",
+   "label": "Sefaria: Rasag on Sefer Yetzirah"
+  },
+  "R2756": {
+   "fp": "50b33d593ed9e530",
+   "label": "Sefaria: Ramban on Sefer Yetzirah"
+  },
+  "R2757": {
+   "fp": "4fd8c9272642d4fd",
+   "label": "Sefaria: HaGra on Sefer Yetzirah Gra Version"
+  },
+  "R2758": {
+   "fp": "4f2492f6cbf6f595",
+   "label": "Sefaria: Pri Yitzhak on Sefer Yetzirah Gra Version"
+  },
   "R2759": {
    "fp": "6316725a7347ba40",
    "label": "Sefaria: Beur HaGra on Sifra DeTzniuta"
@@ -9736,6 +9828,10 @@
    "fp": "9c0e5914d7f22f56",
    "label": "Sefaria: Yahel Ohr on Zohar"
   },
+  "R2767": {
+   "fp": "da937917eaed1d17",
+   "label": "Sefaria: Ohr Penimi on Talmud Eser HaSefirot"
+  },
   "R2768": {
    "fp": "f902cee9047b49b5",
    "label": "Sefaria: Pat Lechem"
@@ -9747,6 +9843,34 @@
   "R2770": {
    "fp": "a6762aa6493a3f8a",
    "label": "Sefaria: Tov haLevanon"
+  },
+  "R2771": {
+   "fp": "87b3f4def995d9af",
+   "label": "Sefaria: Notes by Rabbi Yehoshua Hartman on Be'er HaGolah"
+  },
+  "R2772": {
+   "fp": "3e99ec1bcaba10e3",
+   "label": "Sefaria: Notes by Rabbi Yehoshua Hartman on Derashat Shabbat HaGadol"
+  },
+  "R2773": {
+   "fp": "33d82acfa8c90efb",
+   "label": "Sefaria: Notes by Rabbi Yehoshua Hartman on Derush al HaTorah"
+  },
+  "R2774": {
+   "fp": "e1ba8a49da98042a",
+   "label": "Sefaria: Notes by Rabbi Yehoshua Hartman on Gevurot Hashem"
+  },
+  "R2775": {
+   "fp": "febdfcbfafccc0fa",
+   "label": "Sefaria: Notes by Rabbi Yehoshua Hartman on Ner Mitzvah"
+  },
+  "R2776": {
+   "fp": "bcbc0c6011725895",
+   "label": "Sefaria: Notes by Rabbi Yehoshua Hartman on Netzach Yisrael"
+  },
+  "R2777": {
+   "fp": "0b94588bf658f7ec",
+   "label": "Sefaria: Notes by Rabbi Yehoshua Hartman on Tiferet Yisrael"
   },
   "R2779": {
    "fp": "74a2205bec3d1aa3",
@@ -9763,6 +9887,866 @@
   "R2783": {
    "fp": "cea90e09553e59ba",
    "label": "Sefaria: Sources and References on Torah Ohr"
+  },
+  "R2856": {
+   "fp": "9099d9677d302954",
+   "label": "Sefaria: Crescas on Guide for the Perplexed"
+  },
+  "R2857": {
+   "fp": "8702a5ce02ca351f",
+   "label": "Sefaria: Abarbanel on Guide for the Perplexed"
+  },
+  "R2858": {
+   "fp": "3ea85e10b1770348",
+   "label": "Sefaria: Narboni on Guide for the Perplexed"
+  },
+  "R2860": {
+   "fp": "edd4bb48bb99ea31",
+   "label": "Sefaria: Ibn Ezra HaKatzar on Exodus"
+  },
+  "R2861": {
+   "fp": "c53751abdd366a64",
+   "label": "Sefaria: Second Version of Ibn Ezra on Esther"
+  },
+  "R2862": {
+   "fp": "3caaca63825d0801",
+   "label": "Sefaria: Ba'al HaTurim on Genesis"
+  },
+  "R2863": {
+   "fp": "5e05ad5395cb88e8",
+   "label": "Sefaria: Bartenura on Torah"
+  },
+  "R2864": {
+   "fp": "1cc24195a843a11f",
+   "label": "Sefaria: Bekhor Shor"
+  },
+  "R2865": {
+   "fp": "e982df549d121417",
+   "label": "Sefaria: Da'at Zekenim on Genesis"
+  },
+  "R2866": {
+   "fp": "eea9d0375baf09c9",
+   "label": "Sefaria: Da'at Zekenim on Exodus"
+  },
+  "R2867": {
+   "fp": "2fc7032e8da6c437",
+   "label": "Sefaria: Da'at Zekenim on Leviticus"
+  },
+  "R2868": {
+   "fp": "bc42aa72446beb19",
+   "label": "Sefaria: Da'at Zekenim on Numbers"
+  },
+  "R2869": {
+   "fp": "4f8786e697525cf9",
+   "label": "Sefaria: Da'at Zekenim on Deuteronomy"
+  },
+  "R2870": {
+   "fp": "4f5a3484fc323004",
+   "label": "Sefaria: Eshkol HaKofer on Ruth"
+  },
+  "R2871": {
+   "fp": "191ba729809f2e5f",
+   "label": "Sefaria: Ezra ben Solomon on Song of Songs"
+  },
+  "R2872": {
+   "fp": "b9f3e28a166d2590",
+   "label": "Sefaria: Hadar Zekenim on Torah"
+  },
+  "R2873": {
+   "fp": "a5497e89a387e456",
+   "label": "Sefaria: Immanuel of Rome on Proverbs"
+  },
+  "R2874": {
+   "fp": "4bed04f61881a484",
+   "label": "Sefaria: Immanuel of Rome on Esther"
+  },
+  "R2875": {
+   "fp": "c352a6ce931179b3",
+   "label": "Sefaria: Imrei Da'at on Proverbs"
+  },
+  "R2876": {
+   "fp": "64127f39223dd65e",
+   "label": "Sefaria: Joseph ibn Yahya on Esther"
+  },
+  "R2877": {
+   "fp": "af540f3e7e3a8e54",
+   "label": "Sefaria: Joseph ibn Yahya on Daniel"
+  },
+  "R2878": {
+   "fp": "a15df135d65ded14",
+   "label": "Sefaria: Kitzur Ba'al HaTurim on Genesis"
+  },
+  "R2879": {
+   "fp": "88a5cf63b3f884a1",
+   "label": "Sefaria: Kitzur Ba'al HaTurim on Exodus"
+  },
+  "R2880": {
+   "fp": "ef142c692875e2ad",
+   "label": "Sefaria: Kitzur Ba'al HaTurim on Leviticus"
+  },
+  "R2881": {
+   "fp": "053d15aec2a0028e",
+   "label": "Sefaria: Kitzur Ba'al HaTurim on Numbers"
+  },
+  "R2882": {
+   "fp": "82de8749695531aa",
+   "label": "Sefaria: Kitzur Ba'al HaTurim on Deuteronomy"
+  },
+  "R2883": {
+   "fp": "caca72ed23402d28",
+   "label": "Sefaria: Meiri on Psalms"
+  },
+  "R2884": {
+   "fp": "98866d4e0b090da6",
+   "label": "Sefaria: Minchat Shai on Torah"
+  },
+  "R2885": {
+   "fp": "ec546dedd267e61f",
+   "label": "Sefaria: Minchat Shai on Joshua"
+  },
+  "R2886": {
+   "fp": "dc3472bbeef6235e",
+   "label": "Sefaria: Minchat Shai on Judges"
+  },
+  "R2887": {
+   "fp": "48440dbe77265e9d",
+   "label": "Sefaria: Minchat Shai on I Samuel"
+  },
+  "R2888": {
+   "fp": "803dcd2e28295db2",
+   "label": "Sefaria: Minchat Shai on II Samuel"
+  },
+  "R2889": {
+   "fp": "432dc34e5d73bb9b",
+   "label": "Sefaria: Minchat Shai on I Kings"
+  },
+  "R2890": {
+   "fp": "105fc731cd07b536",
+   "label": "Sefaria: Minchat Shai on II Kings"
+  },
+  "R2891": {
+   "fp": "56cc7f043a96c487",
+   "label": "Sefaria: Minchat Shai on Isaiah"
+  },
+  "R2892": {
+   "fp": "40340f9e1c1be891",
+   "label": "Sefaria: Minchat Shai on Jeremiah"
+  },
+  "R2893": {
+   "fp": "d124477360797d86",
+   "label": "Sefaria: Minchat Shai on Ezekiel"
+  },
+  "R2894": {
+   "fp": "6aae9d5d3741f29f",
+   "label": "Sefaria: Minchat Shai on Hosea"
+  },
+  "R2895": {
+   "fp": "6bb40fc385a63b87",
+   "label": "Sefaria: Minchat Shai on Joel"
+  },
+  "R2896": {
+   "fp": "628897187c5fadb3",
+   "label": "Sefaria: Minchat Shai on Amos"
+  },
+  "R2897": {
+   "fp": "2c9f2dd89d336bae",
+   "label": "Sefaria: Minchat Shai on Obadiah"
+  },
+  "R2898": {
+   "fp": "7644152cb88e4376",
+   "label": "Sefaria: Minchat Shai on Jonah"
+  },
+  "R2899": {
+   "fp": "5a3b4a4e2c7717d3",
+   "label": "Sefaria: Minchat Shai on Micah"
+  },
+  "R2900": {
+   "fp": "fb1583a2d8005da2",
+   "label": "Sefaria: Minchat Shai on Nahum"
+  },
+  "R2901": {
+   "fp": "d971a28751223714",
+   "label": "Sefaria: Minchat Shai on Habakkuk"
+  },
+  "R2902": {
+   "fp": "2496ad37547d0319",
+   "label": "Sefaria: Minchat Shai on Zephaniah"
+  },
+  "R2903": {
+   "fp": "6881cd49957d0641",
+   "label": "Sefaria: Minchat Shai on Haggai"
+  },
+  "R2904": {
+   "fp": "4844cf64d6219338",
+   "label": "Sefaria: Minchat Shai on Zechariah"
+  },
+  "R2905": {
+   "fp": "d0286c4f333f51df",
+   "label": "Sefaria: Minchat Shai on Malachi"
+  },
+  "R2906": {
+   "fp": "df0e47c632c561db",
+   "label": "Sefaria: Minchat Shai on Psalms"
+  },
+  "R2907": {
+   "fp": "2b8d676bd3838259",
+   "label": "Sefaria: Minchat Shai on Proverbs"
+  },
+  "R2908": {
+   "fp": "aa2a9498a01c9ad2",
+   "label": "Sefaria: Minchat Shai on Job"
+  },
+  "R2909": {
+   "fp": "3aeaeb037586ba6f",
+   "label": "Sefaria: Minchat Shai on Song of Songs"
+  },
+  "R2910": {
+   "fp": "f1e25ebdea9e9c8b",
+   "label": "Sefaria: Minchat Shai on Ruth"
+  },
+  "R2911": {
+   "fp": "2883973717171d27",
+   "label": "Sefaria: Minchat Shai on Lamentations"
+  },
+  "R2912": {
+   "fp": "97c8afe838e51f19",
+   "label": "Sefaria: Minchat Shai on Ecclesiastes"
+  },
+  "R2913": {
+   "fp": "9f33dcddbf865a59",
+   "label": "Sefaria: Minchat Shai on Esther"
+  },
+  "R2914": {
+   "fp": "5ea5ee1bc7947551",
+   "label": "Sefaria: Minchat Shai on Daniel"
+  },
+  "R2915": {
+   "fp": "5250534c660ce7a3",
+   "label": "Sefaria: Minchat Shai on Ezra"
+  },
+  "R2916": {
+   "fp": "4a80d05f2a96ceba",
+   "label": "Sefaria: Minchat Shai on Nehemiah"
+  },
+  "R2917": {
+   "fp": "60e5f546d396af77",
+   "label": "Sefaria: Minchat Shai on I Chronicles"
+  },
+  "R2918": {
+   "fp": "e5f8b4c044167728",
+   "label": "Sefaria: Minchat Shai on II Chronicles"
+  },
+  "R2919": {
+   "fp": "6a34447d1a2b9d5c",
+   "label": "Sefaria: Rabbeinu Chananel on Genesis"
+  },
+  "R2920": {
+   "fp": "56a3e06b7ce3b78c",
+   "label": "Sefaria: Rabbeinu Chananel on Exodus"
+  },
+  "R2921": {
+   "fp": "17351d8b7f705f81",
+   "label": "Sefaria: Ralbag on Torah"
+  },
+  "R2922": {
+   "fp": "cf3339a8e6552933",
+   "label": "Sefaria: Ralbag Beur HaMilot on Torah"
+  },
+  "R2923": {
+   "fp": "ece4c57dc4b15272",
+   "label": "Sefaria: Riva on Torah"
+  },
+  "R2924": {
+   "fp": "1166da101eb92d4a",
+   "label": "Sefaria: Rokeach on Song of Songs"
+  },
+  "R2925": {
+   "fp": "7ad9e9c16e47bf2c",
+   "label": "Sefaria: Rosh on Torah"
+  },
+  "R2926": {
+   "fp": "73692639f57ad238",
+   "label": "Sefaria: Saadia Gaon on Genesis"
+  },
+  "R2927": {
+   "fp": "aa8f328d0f338175",
+   "label": "Sefaria: Saadia Gaon on Ezra"
+  },
+  "R2928": {
+   "fp": "36774589c07e134c",
+   "label": "Sefaria: Saadia Gaon on Nehemiah"
+  },
+  "R2929": {
+   "fp": "bf73a4c90776222e",
+   "label": "Sefaria: Shelom Esther"
+  },
+  "R2930": {
+   "fp": "d4bd6d83c80c93b2",
+   "label": "Sefaria: Tikvat Enosh on Job"
+  },
+  "R2931": {
+   "fp": "14000d30fff8bd75",
+   "label": "Sefaria: Toledot Yitzchak on Torah"
+  },
+  "R2932": {
+   "fp": "5e72067921fc64fc",
+   "label": "Sefaria: Tzror HaMor on Torah"
+  },
+  "R2933": {
+   "fp": "c7a20e9c1056572d",
+   "label": "Sefaria: Aderet Eliyahu"
+  },
+  "R2934": {
+   "fp": "7c5bbd824d49d829",
+   "label": "Sefaria: Alon Bakhut on Lamentations"
+  },
+  "R2935": {
+   "fp": "3fa2fd5aea00805d",
+   "label": "Sefaria: Alshekh on Torah"
+  },
+  "R2936": {
+   "fp": "5149e95de302cb30",
+   "label": "Sefaria: Marot HaTzoveot on Joshua"
+  },
+  "R2937": {
+   "fp": "4dac2deb2c906e93",
+   "label": "Sefaria: Marot HaTzoveot on Judges"
+  },
+  "R2938": {
+   "fp": "b2dc674e4518109b",
+   "label": "Sefaria: Marot HaTzoveot on I Samuel"
+  },
+  "R2939": {
+   "fp": "1109d4240f2ec306",
+   "label": "Sefaria: Marot HaTzoveot on II Samuel"
+  },
+  "R2940": {
+   "fp": "833878cc4f94ef6d",
+   "label": "Sefaria: Marot HaTzoveot on I Kings"
+  },
+  "R2941": {
+   "fp": "b01ca8bf6db1b0e9",
+   "label": "Sefaria: Marot HaTzoveot on II Kings"
+  },
+  "R2942": {
+   "fp": "f6f9ee432ea78374",
+   "label": "Sefaria: Romemot El on Psalms"
+  },
+  "R2943": {
+   "fp": "83950bf81136a443",
+   "label": "Sefaria: Rav Peninim on Proverbs"
+  },
+  "R2944": {
+   "fp": "7e8a31c512dd52d5",
+   "label": "Sefaria: Chelkat Mechokek on Job"
+  },
+  "R2945": {
+   "fp": "e4bd037f9690b361",
+   "label": "Sefaria: Shoshanat HaAmakim on Song of Songs"
+  },
+  "R2946": {
+   "fp": "89036cc0b414b987",
+   "label": "Sefaria: Einei Moshe on Ruth"
+  },
+  "R2947": {
+   "fp": "02d0544e87f881f8",
+   "label": "Sefaria: Devarim Nichumim on Lamentations"
+  },
+  "R2948": {
+   "fp": "780babe5fe30ce91",
+   "label": "Sefaria: Devarim Tovim on Ecclesiastes"
+  },
+  "R2949": {
+   "fp": "ee72b0ba29b1b258",
+   "label": "Sefaria: Masat Moshe on Esther"
+  },
+  "R2950": {
+   "fp": "76aff90be177ff61",
+   "label": "Sefaria: Chavatzelet HaSharon on Daniel"
+  },
+  "R2951": {
+   "fp": "98b158338e38c5a8",
+   "label": "Sefaria: Avi Ezer"
+  },
+  "R2952": {
+   "fp": "e3d4cf77821a3818",
+   "label": "Sefaria: Beit HaLevi on Torah"
+  },
+  "R2953": {
+   "fp": "d99905e0683a1812",
+   "label": "Sefaria: Chatam Sofer on Torah"
+  },
+  "R2954": {
+   "fp": "4a3dca6790e0bc60",
+   "label": "Sefaria: Chemdat Yamim on Torah"
+  },
+  "R2955": {
+   "fp": "077c747ef6a7c4af",
+   "label": "Sefaria: Chomat Anakh on Joshua"
+  },
+  "R2956": {
+   "fp": "7e47860a48ac6357",
+   "label": "Sefaria: Chomat Anakh on Judges"
+  },
+  "R2957": {
+   "fp": "cc7ab26d8019bbc5",
+   "label": "Sefaria: Chomat Anakh on I Samuel"
+  },
+  "R2958": {
+   "fp": "ffd3eeb06a728834",
+   "label": "Sefaria: Chomat Anakh on II Samuel"
+  },
+  "R2959": {
+   "fp": "690e8573c666d0ec",
+   "label": "Sefaria: Chomat Anakh on I Kings"
+  },
+  "R2960": {
+   "fp": "cd5ab618519aa026",
+   "label": "Sefaria: Chomat Anakh on II Kings"
+  },
+  "R2961": {
+   "fp": "ebdedcf029ac2e31",
+   "label": "Sefaria: Chomat Anakh on Isaiah"
+  },
+  "R2962": {
+   "fp": "e96697ab998e7de6",
+   "label": "Sefaria: Chomat Anakh on Jeremiah"
+  },
+  "R2963": {
+   "fp": "c3090fb591d8eb5c",
+   "label": "Sefaria: Chomat Anakh on Ezekiel"
+  },
+  "R2964": {
+   "fp": "221425d66af256ce",
+   "label": "Sefaria: Chomat Anakh on Hosea"
+  },
+  "R2965": {
+   "fp": "c41182fb1f8afed2",
+   "label": "Sefaria: Chomat Anakh on Joel"
+  },
+  "R2966": {
+   "fp": "df6eef5aaa040d6e",
+   "label": "Sefaria: Chomat Anakh on Amos"
+  },
+  "R2967": {
+   "fp": "8a87e5db106e6833",
+   "label": "Sefaria: Chomat Anakh on Obadiah"
+  },
+  "R2968": {
+   "fp": "9e590c392527f3aa",
+   "label": "Sefaria: Chomat Anakh on Jonah"
+  },
+  "R2969": {
+   "fp": "6dbf31bd965452fe",
+   "label": "Sefaria: Chomat Anakh on Micah"
+  },
+  "R2970": {
+   "fp": "278a83d3eae6f2b2",
+   "label": "Sefaria: Chomat Anakh on Nahum"
+  },
+  "R2971": {
+   "fp": "89b8b7e2d943a1df",
+   "label": "Sefaria: Chomat Anakh on Habakkuk"
+  },
+  "R2972": {
+   "fp": "c41872dd65f33601",
+   "label": "Sefaria: Chomat Anakh on Zephaniah"
+  },
+  "R2973": {
+   "fp": "efff27504a192fdc",
+   "label": "Sefaria: Chomat Anakh on Haggai"
+  },
+  "R2974": {
+   "fp": "c946c5caf35037d7",
+   "label": "Sefaria: Chomat Anakh on Zechariah"
+  },
+  "R2975": {
+   "fp": "e5b43e5aa5072eea",
+   "label": "Sefaria: Chomat Anakh on Malachi"
+  },
+  "R2976": {
+   "fp": "153005a47ec971e0",
+   "label": "Sefaria: Chomat Anakh on Psalms"
+  },
+  "R2977": {
+   "fp": "05894955d68b5312",
+   "label": "Sefaria: Chomat Anakh on Proverbs"
+  },
+  "R2978": {
+   "fp": "b5727415ce5bc627",
+   "label": "Sefaria: Chomat Anakh on Job"
+  },
+  "R2979": {
+   "fp": "a1ff6f8a5ad5b5d1",
+   "label": "Sefaria: Chomat Anakh on Song of Songs"
+  },
+  "R2980": {
+   "fp": "66370a2398957e30",
+   "label": "Sefaria: Chomat Anakh on Ruth"
+  },
+  "R2981": {
+   "fp": "1089623d6a115402",
+   "label": "Sefaria: Chomat Anakh on Lamentations"
+  },
+  "R2982": {
+   "fp": "e15b702bf0a053d3",
+   "label": "Sefaria: Chomat Anakh on Ecclesiastes"
+  },
+  "R2983": {
+   "fp": "4303d790865a73d7",
+   "label": "Sefaria: Chomat Anakh on Esther"
+  },
+  "R2984": {
+   "fp": "2689181f57471049",
+   "label": "Sefaria: Chomat Anakh on Daniel"
+  },
+  "R2985": {
+   "fp": "bfb5c2619ac1d16e",
+   "label": "Sefaria: Chomat Anakh on Ezra"
+  },
+  "R2986": {
+   "fp": "ac2fcf7646508b6a",
+   "label": "Sefaria: Chomat Anakh on Nehemiah"
+  },
+  "R2987": {
+   "fp": "56af93ebadd46b92",
+   "label": "Sefaria: Chomat Anakh on I Chronicles"
+  },
+  "R2988": {
+   "fp": "11aa0db99111c061",
+   "label": "Sefaria: Chomat Anakh on II Chronicles"
+  },
+  "R2989": {
+   "fp": "72021b4695242c6e",
+   "label": "Sefaria: Chomat Anakh on Torah"
+  },
+  "R2990": {
+   "fp": "24eb87b00c2caebe",
+   "label": "Sefaria: Nachal Eshkol on Song of Songs"
+  },
+  "R2991": {
+   "fp": "d997895782848e48",
+   "label": "Sefaria: Nachal Eshkol on Ruth"
+  },
+  "R2992": {
+   "fp": "cceb5af29b71cad6",
+   "label": "Sefaria: Nachal Eshkol on Lamentations"
+  },
+  "R2993": {
+   "fp": "8ed06cfcb54cc2d4",
+   "label": "Sefaria: Nachal Eshkol on Ecclesiastes"
+  },
+  "R2994": {
+   "fp": "b56e7e3f79ba2faa",
+   "label": "Sefaria: Nachal Eshkol on Esther"
+  },
+  "R2995": {
+   "fp": "a859fe74e766780e",
+   "label": "Sefaria: Nachal Kedumim on Torah"
+  },
+  "R2996": {
+   "fp": "8de4cf41fce066ef",
+   "label": "Sefaria: Penei David"
+  },
+  "R2997": {
+   "fp": "39726729cf93677f",
+   "label": "Sefaria: Divrei David on Rashi"
+  },
+  "R2998": {
+   "fp": "0fdc5020d8f0b028",
+   "label": "Sefaria: Gur Aryeh on Bereishit"
+  },
+  "R2999": {
+   "fp": "44c28ba426446ec5",
+   "label": "Sefaria: Gur Aryeh on Shemot"
+  },
+  "R3000": {
+   "fp": "eec451870e494b2b",
+   "label": "Sefaria: Gur Aryeh on Vayikra"
+  },
+  "R3001": {
+   "fp": "532ad1835e566386",
+   "label": "Sefaria: Gur Aryeh on Bamidbar"
+  },
+  "R3002": {
+   "fp": "addce4f3f60b12e8",
+   "label": "Sefaria: Gur Aryeh on Devarim"
+  },
+  "R3003": {
+   "fp": "51372ec56905a546",
+   "label": "Sefaria: HaKtav VeHaKabalah"
+  },
+  "R3004": {
+   "fp": "d72be156b1a93f44",
+   "label": "Sefaria: Harchev Davar on Genesis"
+  },
+  "R3005": {
+   "fp": "fb8d2dccf86c4c15",
+   "label": "Sefaria: Harchev Davar on Exodus"
+  },
+  "R3006": {
+   "fp": "43a6fae9fde7b46d",
+   "label": "Sefaria: Harchev Davar on Leviticus"
+  },
+  "R3007": {
+   "fp": "09e8ac3c7e62296f",
+   "label": "Sefaria: Harchev Davar on Numbers"
+  },
+  "R3008": {
+   "fp": "132b7db76f0a69fb",
+   "label": "Sefaria: Harchev Davar on Deuteronomy"
+  },
+  "R3009": {
+   "fp": "a6610c88d0b8137f",
+   "label": "Sefaria: Iggeret Shmuel on Ruth"
+  },
+  "R3010": {
+   "fp": "74bf53e9732ee9ea",
+   "label": "Sefaria: Tzror HaMor on Song of Songs"
+  },
+  "R3011": {
+   "fp": "855d10e088e0078e",
+   "label": "Sefaria: Imrei Yosher on Ruth"
+  },
+  "R3012": {
+   "fp": "446ac16673a021be",
+   "label": "Sefaria: Palgei Mayim on Lamentations"
+  },
+  "R3013": {
+   "fp": "a2e30d7ec495a565",
+   "label": "Sefaria: Ta'alumot Chokhmah on Ecclesiastes"
+  },
+  "R3014": {
+   "fp": "53e197a1ac7ad5ff",
+   "label": "Sefaria: Megillat Setarim on Esther"
+  },
+  "R3015": {
+   "fp": "341e3b3271bf5dd0",
+   "label": "Sefaria: Keli Chemdah on Torah"
+  },
+  "R3016": {
+   "fp": "943feb1f1e47f76c",
+   "label": "Sefaria: Lechem Dim'ah on Eikhah"
+  },
+  "R3017": {
+   "fp": "47550b6dffd6e13e",
+   "label": "Sefaria: Levush HaOrah"
+  },
+  "R3018": {
+   "fp": "ad6c18940e078f9b",
+   "label": "Sefaria: Malbim Beur Hamilot on Isaiah"
+  },
+  "R3019": {
+   "fp": "298b4c558b62fe9b",
+   "label": "Sefaria: Malbim Beur Hamilot on Jeremiah"
+  },
+  "R3020": {
+   "fp": "c480102fb9626c70",
+   "label": "Sefaria: Malbim Beur Hamilot on Ezekiel"
+  },
+  "R3021": {
+   "fp": "a5cf8bff525afb82",
+   "label": "Sefaria: Malbim Beur Hamilot on Hosea"
+  },
+  "R3022": {
+   "fp": "672a189e27814e14",
+   "label": "Sefaria: Malbim Beur Hamilot on Joel"
+  },
+  "R3023": {
+   "fp": "9a358ad17e3e762c",
+   "label": "Sefaria: Malbim Beur Hamilot on Amos"
+  },
+  "R3024": {
+   "fp": "c411abfebe1981b6",
+   "label": "Sefaria: Malbim Beur Hamilot on Obadiah"
+  },
+  "R3025": {
+   "fp": "a8020960c07efbd2",
+   "label": "Sefaria: Malbim Beur Hamilot on Micah"
+  },
+  "R3026": {
+   "fp": "81dd6dcad7a7e2f1",
+   "label": "Sefaria: Malbim Beur Hamilot on Nahum"
+  },
+  "R3027": {
+   "fp": "d5e4cac3e529b9b4",
+   "label": "Sefaria: Malbim Beur Hamilot on Habakkuk"
+  },
+  "R3028": {
+   "fp": "6499521af64c23cd",
+   "label": "Sefaria: Malbim Beur Hamilot on Zephaniah"
+  },
+  "R3029": {
+   "fp": "83a98f43d3096f3b",
+   "label": "Sefaria: Malbim Beur Hamilot on Haggai"
+  },
+  "R3030": {
+   "fp": "7872705fb1191e9b",
+   "label": "Sefaria: Malbim Beur Hamilot on Malachi"
+  },
+  "R3031": {
+   "fp": "40e4909909fcb047",
+   "label": "Sefaria: Malbim Beur Hamilot on Psalms"
+  },
+  "R3032": {
+   "fp": "15d6c2d667b6372d",
+   "label": "Sefaria: Malbim Beur Hamilot on Proverbs"
+  },
+  "R3033": {
+   "fp": "beeb5ca7125276ae",
+   "label": "Sefaria: Malbim Beur Hamilot on Job"
+  },
+  "R3034": {
+   "fp": "54f0bba7fe859e36",
+   "label": "Sefaria: Maskil LeDavid"
+  },
+  "R3035": {
+   "fp": "d317ff5c44b82d29",
+   "label": "Sefaria: Megalleh Amukkot on Torah"
+  },
+  "R3036": {
+   "fp": "f7a9d60f38a55975",
+   "label": "Sefaria: Mekhir Yayin on Esther"
+  },
+  "R3037": {
+   "fp": "317be13a24907cf5",
+   "label": "Sefaria: Menot HaLevi on Esther"
+  },
+  "R3038": {
+   "fp": "60065938f0ba1174",
+   "label": "Sefaria: Minchat Ani on Torah"
+  },
+  "R3039": {
+   "fp": "50efead2c0aae9c4",
+   "label": "Sefaria: Minei Targuma on Torah"
+  },
+  "R3040": {
+   "fp": "967b142042671bae",
+   "label": "Sefaria: Mizrachi"
+  },
+  "R3041": {
+   "fp": "67574838132247e9",
+   "label": "Sefaria: Nachalat Ya'akov"
+  },
+  "R3042": {
+   "fp": "c934e0c72f6c5c4e",
+   "label": "Sefaria: Netinah LaGer"
+  },
+  "R3043": {
+   "fp": "12022afc24a8c847",
+   "label": "Sefaria: Od Yosef Chai; Derashot"
+  },
+  "R3044": {
+   "fp": "93be456de1345c5b",
+   "label": "Sefaria: Ohel Ya'akov on Torah"
+  },
+  "R3045": {
+   "fp": "ad7831279d6c3836",
+   "label": "Sefaria: Ohr Chadash"
+  },
+  "R3046": {
+   "fp": "3e17c750e07308b5",
+   "label": "Sefaria: Rishon LeTzion on Joshua"
+  },
+  "R3047": {
+   "fp": "905b0a0b8eae8d53",
+   "label": "Sefaria: Rishon LeTzion on II Samuel"
+  },
+  "R3048": {
+   "fp": "bfacd76086774e19",
+   "label": "Sefaria: Rishon LeTzion on Song of Songs"
+  },
+  "R3049": {
+   "fp": "a3c9f0954178cadd",
+   "label": "Sefaria: Rishon LeTzion on Lamentations"
+  },
+  "R3050": {
+   "fp": "76dd0376b24b566d",
+   "label": "Sefaria: Rishon LeTzion on Esther"
+  },
+  "R3051": {
+   "fp": "9ae06b31139dabb5",
+   "label": "Sefaria: Pardes Yosef"
+  },
+  "R3052": {
+   "fp": "1c129ce0e09faa62",
+   "label": "Sefaria: Rav Hirsch on Torah"
+  },
+  "R3053": {
+   "fp": "7330d38a8af8bf66",
+   "label": "Sefaria: Reggio on Torah"
+  },
+  "R3054": {
+   "fp": "da08a6c6bde715fe",
+   "label": "Sefaria: Shadal on Genesis"
+  },
+  "R3055": {
+   "fp": "90e2948912caf11c",
+   "label": "Sefaria: Shadal on Exodus"
+  },
+  "R3056": {
+   "fp": "aeb7dc2b0697c240",
+   "label": "Sefaria: Shadal on Leviticus"
+  },
+  "R3057": {
+   "fp": "05e748a1add6f19a",
+   "label": "Sefaria: Shadal on Numbers"
+  },
+  "R3058": {
+   "fp": "fe0f3b9715ee3d7d",
+   "label": "Sefaria: Shadal on Deuteronomy"
+  },
+  "R3059": {
+   "fp": "6a960d5377d31c8c",
+   "label": "Sefaria: Shadal on Isaiah"
+  },
+  "R3060": {
+   "fp": "32e462ce38ffe98c",
+   "label": "Sefaria: Siftei Chakhamim"
+  },
+  "R3061": {
+   "fp": "cc568647963a8cf0",
+   "label": "Sefaria: Siftei Chakhamim on Song of Songs"
+  },
+  "R3062": {
+   "fp": "0f3bf9296418c3f4",
+   "label": "Sefaria: Siftei Kohen on Torah"
+  },
+  "R3063": {
+   "fp": "e3f371beaca8cd35",
+   "label": "Sefaria: Tiferet Yehonatan on Torah"
+  },
+  "R3064": {
+   "fp": "23282c8ce8e34d52",
+   "label": "Sefaria: Torah Temimah on Torah"
+  },
+  "R3065": {
+   "fp": "92b935b3591ace7c",
+   "label": "Sefaria: Torah Temimah on Psalms"
+  },
+  "R3066": {
+   "fp": "70abbb7e267ae121",
+   "label": "Sefaria: Torah Temimah on Song of Songs"
+  },
+  "R3067": {
+   "fp": "9f532fa56a2baabc",
+   "label": "Sefaria: Torah Temimah on Ruth"
+  },
+  "R3068": {
+   "fp": "e9ac6601511ecd54",
+   "label": "Sefaria: Torah Temimah on Lamentations"
+  },
+  "R3069": {
+   "fp": "dbec13f7a89cf2aa",
+   "label": "Sefaria: Torah Temimah on Ecclesiastes"
+  },
+  "R3070": {
+   "fp": "659690262e1d909c",
+   "label": "Sefaria: Torah Temimah on Esther"
+  },
+  "R3071": {
+   "fp": "ef762ab5954704ff",
+   "label": "Sefaria: Yesha Elohim on Esther"
   }
  }
 }
