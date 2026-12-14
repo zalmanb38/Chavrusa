@@ -190,8 +190,12 @@ if (GATE === "closed") {
   });
   if (process.env.LC_STAGING_S_EMAIL) {
     await check("gate OPEN: a suspended member cannot write but can export and delete", async () => {
+      // Same safety as A and B: synthetic reserved-domain account, and provably empty before anything is called.
+      if (!/^lc-staging-[^@\s]+@example\.com$/i.test(env("LC_STAGING_S_EMAIL"))) throw new Error("refusing: LC_STAGING_S_EMAIL must be a synthetic account lc-staging-...@example.com");
       const S = await signIn(env("LC_STAGING_S_EMAIL"), env("LC_STAGING_S_PASSWORD"));
       const s = api(S.jwt);
+      const e0 = await rpc(s, "learning_export");
+      if (!(e0.status === 200 && e0.json && Array.isArray(e0.json.items) && e0.json.items.length === 0 && (e0.json.settings === null || e0.json.settings === undefined))) throw new Error("refusing: suspended test account is not provably empty");
       assert.match(msg(await rpc(s, "learning_shelf_add", { p_key: "work:W0001" })), /not_allowed/);
       assert.equal((await rpc(s, "learning_export")).status, 200);
       assert.equal((await rpc(s, "learning_delete_all")).status, 200);
