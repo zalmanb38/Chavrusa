@@ -1255,7 +1255,7 @@ test("scopeLabel shows exactly the verified base reference, as digits only, with
 
 test("every Mefarshim card receives its covered reference from the structured commentary scope", () => {
   const page = readFileSync("src/app/[locale]/library/[work]/page.tsx", "utf8");
-  assert.match(page, /covers=\{scopeLabel\(m\.association\.commentary!\.baseScope, locale\)\}/);
+  assert.match(page, /covers: scopeLabel\(m\.association\.commentary!\.baseScope, locale\)/);
   assert.match(readFileSync("src/components/library/ResultCard.tsx", "utf8"), /\{covers \? \(/);
 });
 

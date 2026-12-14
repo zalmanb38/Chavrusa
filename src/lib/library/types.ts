@@ -67,8 +67,18 @@ export interface CommentaryLink {
   evidenceUrl?: string;
 }
 
+/**
+ * What a resource is on a Sefer's page, decided per association so the same
+ * resource can be commentary on one work and primary text on another (Rambam's
+ * Pirush Hamishnayos). Stored only where verified: commentary and targum.
+ * Absent means "derive from relationship and format" (see roles.ts).
+ */
+export type AssociationRole = "main" | "commentary" | "targum" | "additional";
+
 export interface Association {
   workId: string;
+  /** Verified role of this resource on this work's page. Never inferred from a title. */
+  role?: AssociationRole;
   relationship: Relationship;
   /** Reviewed scope; absent when the association is work-level only. */
   scope?: ResourceScope;

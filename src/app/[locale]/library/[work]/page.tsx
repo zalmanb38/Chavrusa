@@ -5,7 +5,7 @@ import ResultCard from "@/components/library/ResultCard";
 import { Link } from "@/i18n/navigation";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
-import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, workTitles, type LibraryState } from "@/lib/library/view";
+import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, type LibraryState } from "@/lib/library/view";
 import { Ornament } from "@/components/library/Ornament";
 import BackLinks from "@/components/library/BackLinks";
 import { ROWS } from "@/lib/library/grid";
@@ -17,7 +17,8 @@ import { unitCopyKey, unitOf } from "@/lib/library/units";
 import { FormatIcon } from "@/components/library/ResultCard";
 import { dafKey } from "@/lib/library/reference";
 import { buildWorkView } from "@/lib/library/workview";
-import type { Relevance } from "@/lib/library/types";
+import type { AssociationRole, Relevance } from "@/lib/library/types";
+import { ROLE_HEADING, roleOf, splitByRole } from "@/lib/library/roles";
 import { dafDisplay, heroTitles, safeDecode, refLabel, scopeLabel } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
 
@@ -103,7 +104,6 @@ export default async function WorkPage({ params, searchParams }: Props) {
   }
 
   const t = libraryCopy(locale);
-  const titles = workTitles(work);
   const hero = heroTitles(work);
   const parent = work.parentWorkId ? (lib.projection.works.find((w) => w.id === work.parentWorkId) ?? null) : null;
   const base = `/library/${workSlug(work)}`;
@@ -197,6 +197,122 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const unit = t(unitCopyKey(unitOf(work, view.request)));
   const exactCount = view.byRelevance.exact.length;
   const showing = !["ambiguous-daf", "choose-section", "out-of-range"].includes(view.refStatus);
+
+  // ---- Sections: Main Text, Meforshim, Targumim, Additional Learning (empty ones omitted) ----
+  type Entry = { item: Classified; kicker?: string; covers?: string; relation?: string };
+  const ROLE_ORDER_VIEW: AssociationRole[] = ["main", "commentary", "targum", "additional"];
+  const isFeatured = (e: Entry) => Boolean(req && !parshaSel && view.featured?.item.resource.id === e.item.resource.id);
+  const card = (e: Entry) => (
+    <ResultCard
+      work={work}
+      locale={locale}
+      compact
+      key={e.item.resource.id + e.item.association.workId}
+      item={e.item}
+      t={t}
+      showBadge={false}
+      kicker={e.kicker}
+      covers={e.covers}
+      relation={e.relation}
+      featured={isFeatured(e)}
+      featuredCaption={
+        isFeatured(e)
+          ? `${t("best")}${view.featured!.reasons.includes("language") ? ` ${t("bestLang")}` : ""}`
+          : undefined
+      }
+      blockedUntilEdition={view.blocked.has(e.item.resource.id)}
+    />
+  );
+  const list = (entries: Entry[], cap = Infinity) => (
+    <>
+      <ul dir="rtl" className={`mt-4 ${ROWS}`}>{entries.slice(0, cap).map(card)}</ul>
+      {entries.length > cap ? (
+        <details className="mt-3">
+          <summary className={`${chip(false)} w-fit cursor-pointer list-none`}>
+            {t("more")}
+            <span className="ms-2 text-[13px] opacity-75">{entries.length - cap}</span>
+          </summary>
+          <ul dir="rtl" className={`mt-4 ${ROWS}`}>{entries.slice(cap).map(card)}</ul>
+        </details>
+      ) : null}
+    </>
+  );
+  /** Main Text and Additional Learning keep the existing organization: relevance groups for a reference, the Sefer's own parts (e.g. Tanya's) otherwise. */
+  const organised = (role: AssociationRole, entries: Entry[], level: 2 | 3) => {
+    const H = (level === 2 ? "h3" : "h4") as "h3" | "h4";
+    if (req && !parshaSel) {
+      return GROUPS.map((g) => {
+        const part = orderRows(entries.map((e) => e.item).filter((i) => i.relevance === g.relevance)).map((item) => ({ item }));
+        if (part.length === 0) return null;
+        return (
+          <div key={g.relevance} className="mt-6">
+            <H className="font-serif text-xl text-[#0e2445]">
+              <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
+              {t(g.head)} <span className="text-[16px] text-slate-600">· {t("resCount", { count: part.length })}</span>
+            </H>
+            <p className="mt-1 text-slate-700">{t(g.desc)}</p>
+            {list(part)}
+          </div>
+        );
+      });
+    }
+    if (view.sections && !view.section && !parshaSel) {
+      return sectionGroups(entries.map((e) => e.item), view.sections, view.section).map((g, gi) => (
+        <div key={g.section ?? "whole"} className={gi === 0 ? "" : "mt-6"}>
+          {g.section ? <H className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section)}</bdi></H> : null}
+          {list(g.items.map((item) => ({ item })))}
+        </div>
+      ));
+    }
+    return list(entries);
+  };
+  function renderSections(groups: { role: AssociationRole; entries: Entry[] }[], level: 2 | 3) {
+    const live = groups.filter((g) => g.entries.length > 0);
+    const H = (level === 2 ? "h2" : "h3") as "h2" | "h3";
+    const idp = parshaSel ? "p-" : "";
+    return (
+      <>
+        {live.length > 1 ? (
+          <nav aria-label={t("resCount", { count: live.reduce((n, g) => n + g.entries.length, 0) })} className="mt-6 flex flex-wrap gap-2">
+            {live.map((g) => (
+              <a key={g.role} href={`#${idp}sec-${g.role}`} className={chip(false)}>
+                {t(ROLE_HEADING[g.role])}
+                <span className="ms-2 text-[13px] opacity-75">{g.entries.length}</span>
+              </a>
+            ))}
+          </nav>
+        ) : null}
+        {live.map((g) => (
+          <section key={g.role} id={`${idp}sec-${g.role}`} className="mt-9 scroll-mt-6" aria-labelledby={`${idp}sec-${g.role}-h`}>
+            <H id={`${idp}sec-${g.role}-h`} className="font-serif text-2xl text-[#0e2445]">
+              {t(ROLE_HEADING[g.role])} <span className="text-[16px] text-slate-600">· {t("resCount", { count: g.entries.length })}</span>
+            </H>
+            <Ornament variant="rule" className="mt-2" />
+            {g.role === "commentary" ? list(g.entries, 8) : g.role === "targum" ? list(g.entries) : organised(g.role, g.entries, level)}
+          </section>
+        ))}
+      </>
+    );
+  }
+  function generalSections(): { role: AssociationRole; entries: Entry[] }[] {
+    const structured: Entry[] = view.mefarshim.map((m) => ({
+      item: { resource: m.resource, association: m.association, relevance: "related" as Relevance },
+      kicker: m.commentator,
+      covers: scopeLabel(m.association.commentary!.baseScope, locale),
+      relation: t(`rel.${m.covers}`, { unit }),
+    }));
+    const seen = new Set(structured.map((e) => e.item.resource.id));
+    const independent: Entry[] = view.commentaries.flatMap((c) => c.items.map((item) => ({ item })));
+    independent.forEach((e) => seen.add(e.item.resource.id));
+    const byRole = new Map(splitByRole(view.ranked).map((s) => [s.role, s.items]));
+    return ROLE_ORDER_VIEW.map((role) => {
+      const items = byRole.get(role) ?? [];
+      if (role === "commentary") {
+        return { role, entries: [...structured, ...independent, ...orderRows(items.filter((i) => !seen.has(i.resource.id))).map((item) => ({ item }))] };
+      }
+      return { role, entries: role === "targum" ? orderRows(items).map((item) => ({ item })) : (req ? items : orderRows(items)).map((item) => ({ item })) };
+    });
+  }
 
   return (
     <div className="library-parchment pb-16">
@@ -442,14 +558,16 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {parshaItems.length + parshaMefarshim.length === 0 ? (
               <p className="mt-4 text-slate-700">{t("parshaNone")}</p>
             ) : (
-              <ul dir="rtl" className={`mt-4 ${ROWS}`}>
-                {orderRows(parshaItems).map((item) => (
-                  <ResultCard work={work} locale={locale} compact key={item.resource.id} item={item} t={t} showBadge={false} blockedUntilEdition={view.blocked.has(item.resource.id)} />
-                ))}
-                {parshaMefarshim.map((item) => (
-                  <ResultCard work={work} locale={locale} compact key={item.resource.id + item.association.workId} item={item} t={t} showBadge={false} kicker={item.association.commentary?.commentator} />
-                ))}
-              </ul>
+              renderSections(
+                ROLE_ORDER_VIEW.map((role) => ({
+                  role,
+                  entries:
+                    role === "commentary"
+                      ? parshaMefarshim.map((item) => ({ item, kicker: item.association.commentary?.commentator }))
+                      : orderRows(parshaItems.filter((i) => roleOf(i.resource, i.association) === role)).map((item) => ({ item })),
+                })),
+                3,
+              )
             )}
           </section>
         ) : null}
@@ -512,112 +630,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </div>
             ) : null}
 
-            {req && GROUPS.filter((g) => view.byRelevance[g.relevance].length > 0).length > 1 ? (
-              <nav aria-label={t("resCount", { count: view.ranked.length })} className="mt-6 flex flex-wrap gap-2">
-                {GROUPS.filter((g) => view.byRelevance[g.relevance].length > 0).map((g) => (
-                  <a key={g.relevance} href={`#g-${g.relevance}`} className={chip(false)}>
-                    {t(g.head)}
-                    <span className="ms-2 text-[13px] opacity-75">{view.byRelevance[g.relevance].length}</span>
-                  </a>
-                ))}
-              </nav>
-            ) : null}
-
-            {req ? (
-              GROUPS.map((g) => {
-                const list = view.byRelevance[g.relevance];
-                if (list.length === 0) return null;
-                return (
-                  <section key={g.relevance} className="mt-9 scroll-mt-6" aria-labelledby={`g-${g.relevance}`}>
-                    <h2 id={`g-${g.relevance}`} className="font-serif text-2xl text-[#0e2445]">
-                      <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
-                      {t(g.head)} <span className="text-[16px] text-slate-600">· {t("resCount", { count: list.length })}</span>
-                    </h2>
-                    <Ornament variant="rule" className="mt-2" />
-                    <p className="mt-1 text-slate-700">{t(g.desc)}</p>
-                    <ul dir="rtl" className={`mt-4 ${ROWS}`}>
-                      {orderRows(list).map((item) => {
-                        const isFeatured = view.featured?.item.resource.id === item.resource.id;
-                        return (
-                          <ResultCard work={work} locale={locale} compact
-                            key={item.resource.id}
-                            item={item}
-                            t={t}
-                            featured={isFeatured}
-                            featuredCaption={
-                              isFeatured
-                                ? `${t("best")}${view.featured!.reasons.includes("language") ? ` ${t("bestLang")}` : ""}`
-                                : undefined
-                            }
-                            blockedUntilEdition={view.blocked.has(item.resource.id)}
-                          />
-                        );
-                      })}
-                    </ul>
-                  </section>
-                );
-              })
-            ) : (
-              <section className="mt-9" aria-labelledby="all-res">
-                <h2 id="all-res" className="font-serif text-2xl text-[#0e2445]">
-                  {t("resCount", { count: view.ranked.length })}
-                </h2>
-                <Ornament variant="rule" className="mt-2" />
-                {sectionGroups(view.ranked, view.sections, view.section).map((g, gi) => (
-                  <div key={g.section ?? "whole"} className={gi === 0 ? "" : "mt-6"}>
-                    {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section)}</bdi></h3> : null}
-                    <ul dir="rtl" className={`mt-4 ${ROWS}`}>
-                      {orderRows(g.items).map((item) => (
-                        <ResultCard work={work} locale={locale} compact
-                          key={item.resource.id}
-                          item={item}
-                          t={t}
-                          showBadge={false}
-                          blockedUntilEdition={view.blocked.has(item.resource.id)}
-                        />
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </section>
-            )}
-
-            {view.commentaries.map((c) => (
-              <section key={c.work.id} className="mt-9" aria-labelledby={`c-${c.work.id}`}>
-                <h2 id={`c-${c.work.id}`} className="font-serif text-2xl text-[#0e2445]">
-                  {t("comH", { unit })}
-                </h2>
-                <p className="mt-1 text-slate-700">
-                  <bdi>{locale === "he" && c.work.hebrewTitle ? c.work.hebrewTitle : c.work.title}</bdi> · {t("comOn", { work: locale === "he" ? titles.primary : (titles.secondary ?? titles.primary) })}
-                </p>
-                <ul dir="rtl" className={`mt-4 ${ROWS}`}>
-                  {orderRows(c.items).map((item) => (
-                    <ResultCard work={work} locale={locale} compact key={item.resource.id} item={item} t={t} />
-                  ))}
-                </ul>
-              </section>
-            ))}
-
-            {view.mefarshim.length > 0 ? (
-              <section className="mt-9" aria-labelledby="mefarshim-h">
-                <h2 id="mefarshim-h" className="font-serif text-2xl text-[#0e2445]">
-                  {t("comH", { unit })}
-                </h2>
-                <ul dir="rtl" className={`mt-4 ${ROWS}`}>
-                  {view.mefarshim.map((m) => (
-                    <ResultCard work={work} locale={locale} compact
-                      key={m.resource.id}
-                      item={{ resource: m.resource, association: m.association, relevance: "related" }}
-                      t={t}
-                      showBadge={false}
-                      kicker={m.commentator}
-                      covers={scopeLabel(m.association.commentary!.baseScope, locale)}
-                      relation={t(`rel.${m.covers}`, { unit })}
-                    />
-                  ))}
-                </ul>
-              </section>
-            ) : null}
+            {renderSections(generalSections(), 2)}
           </>
         ) : null}
 
