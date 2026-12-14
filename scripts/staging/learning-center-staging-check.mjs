@@ -18,13 +18,16 @@
 //   $env:LC_STAGING_URL="https://<staging-ref>.supabase.co"; $env:LC_STAGING_ANON_KEY="<staging anon key>"
 //   $env:LC_STAGING_A_EMAIL=...; $env:LC_STAGING_A_PASSWORD=...; $env:LC_STAGING_B_EMAIL=...; $env:LC_STAGING_B_PASSWORD=...
 //   $env:LC_STAGING_PROJECT_REF="<staging-ref>"   (the URL must be exactly <ref>.supabase.co or a local stack)
-//   Test account emails must look like lc-staging-a@... and the accounts must hold no learning data when the run starts.
+//   The ref must be listed in scripts/staging/staging-projects.json (a reviewed commit) and is never a production project.
+//   Test account emails must be lc-staging-a@example.com / lc-staging-b@example.com style (a reserved domain, so they can
+//   never be real members) and the accounts must return a well-formed, EMPTY export when the run starts.
 //   $env:LC_STAGING_GATE="closed"; $env:LC_STAGING_I_CONFIRM_THIS_IS_NOT_PRODUCTION="yes"
 //   node scripts/staging/learning-center-staging-check.mjs
 //
 // Test accounts A and B must both have confirmed 18+ and not be suspended (the usual onboarding). For the optional
 // suspended-member check set LC_STAGING_S_EMAIL / LC_STAGING_S_PASSWORD to a suspended test account.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 const env = (k, required = true) => {
   const v = process.env[k];
@@ -38,9 +41,19 @@ if (/chavrusalink/i.test(URL_)) throw new Error("refusing: this looks like produ
 // A production project's address can never pass unless someone types it here as "staging" on purpose.
 const REF = env("LC_STAGING_PROJECT_REF");
 const host = new URL(URL_).host;
-if (!(host === `${REF}.supabase.co` || /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host))) throw new Error("refusing: URL does not match LC_STAGING_PROJECT_REF");
-// The two accounts must be dedicated test accounts, by name, so a real member's data can never be touched.
-for (const k of ["LC_STAGING_A_EMAIL", "LC_STAGING_B_EMAIL"]) if (!/^lc-staging-[^@]+@/i.test(env(k))) throw new Error(`refusing: ${k} must be a dedicated test account named lc-staging-...@...`);
+const LOCAL = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+if (!(host === `${REF}.supabase.co` || LOCAL)) throw new Error("refusing: URL does not match LC_STAGING_PROJECT_REF");
+// The operator's own typing is not trusted on its own: the project must ALSO be listed in the committed allowlist
+// (scripts/staging/staging-projects.json, changed only by a reviewed commit) and must not be a known production project.
+const PRODUCTION_REFS = ["pjlzngbaroswqgcvynro"];
+if (PRODUCTION_REFS.includes(REF.toLowerCase()) || PRODUCTION_REFS.some((p) => host.toLowerCase().includes(p))) throw new Error("refusing: this is a production project");
+if (!LOCAL) {
+  const allow = JSON.parse(readFileSync(new URL("./staging-projects.json", import.meta.url), "utf8")).refs;
+  if (!Array.isArray(allow) || !allow.includes(REF)) throw new Error("refusing: project is not in scripts/staging/staging-projects.json");
+}
+// The two accounts must be synthetic by construction: example.com is a reserved domain no real member can own,
+// so a real member's data can never be touched (a name prefix alone could be registered by anyone).
+for (const k of ["LC_STAGING_A_EMAIL", "LC_STAGING_B_EMAIL"]) if (!/^lc-staging-[^@\s]+@example\.com$/i.test(env(k))) throw new Error(`refusing: ${k} must be a synthetic account lc-staging-...@example.com`);
 const ANON = env("LC_STAGING_ANON_KEY");
 const GATE = env("LC_STAGING_GATE");
 if (!["open", "closed"].includes(GATE)) throw new Error("LC_STAGING_GATE must be open or closed");
@@ -71,7 +84,9 @@ const a = api(A.jwt), b = api(B.jwt), anon = api(null);
 // Start only from empty dedicated accounts: no destructive pre-cleanup, so nothing pre-existing can be erased.
 for (const [who, c] of [["A", a], ["B", b]]) {
   const e = await rpc(c, "learning_export");
-  if (e.status === 200 && (e.json.items.length || e.json.settings)) throw new Error(`refusing: test account ${who} already holds learning data; use an empty dedicated account`);
+  // Fail closed: anything other than a well-formed, provably empty export stops the run before any write or delete.
+  const ok = e.status === 200 && e.json && Array.isArray(e.json.items) && e.json.items.length === 0 && (e.json.settings === null || e.json.settings === undefined);
+  if (!ok) throw new Error(`refusing: test account ${who} is not provably empty (export status ${e.status}); use an empty dedicated account`);
 }
 
 // ---- identity of callers: real JWTs ----
