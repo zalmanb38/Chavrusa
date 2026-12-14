@@ -126,11 +126,28 @@ async function main() {
     for (const it of e.json.items) if (!mine.keys.has(it.item_key)) throw new Error("refusing to delete: the account holds data this run did not create");
     if (e.json.settings !== null && !mine.settings) throw new Error("refusing to delete: the account holds settings this run did not create");
   }
+  // Used ONLY by the tests whose subject is delete-all itself (they need the real function to run). The accounts are
+  // reserved synthetic accounts that start empty, so the only data in them is this run's.
   async function guardedDeleteAll(c) {
     await ownDataOnly(c);
     const r = await rpc(c, "learning_delete_all");
     if (r.status !== 200) throw new Error(`delete-all failed (${r.status})`);
     return r;
+  }
+  // Resets and the final cleanup: delete ONLY the exact keys and the settings row this run recorded, each scoped to the
+  // account's own id. Nothing here can remove a row this run did not create, even if someone else writes meanwhile.
+  async function deleteOwn(c) {
+    const mine = ledger(c.acct);
+    const keys = [...mine.keys];
+    for (let i = 0; i < keys.length; i += 50) {
+      const list = keys.slice(i, i + 50).map((k) => `"${k}"`).join(",");
+      const r = await c(`shelf_items?user_id=eq.${c.uid}&item_key=in.(${encodeURIComponent(list)})`, { method: "DELETE", headers: { prefer: "return=minimal" } });
+      if (r.status < 200 || r.status >= 300) throw new Error(`cleanup of saved items failed (${r.status})`);
+    }
+    if (mine.settings) {
+      const r = await c(`learning_settings?id=eq.${c.uid}`, { method: "DELETE", headers: { prefer: "return=minimal" } });
+      if (r.status < 200 || r.status >= 300) throw new Error(`cleanup of settings failed (${r.status})`);
+    }
   }
 
   const A = await signIn(emails.A, env("LC_STAGING_A_PASSWORD"));
@@ -140,6 +157,7 @@ async function main() {
   const ids = [A.id, B.id, ...(S ? [S.id] : [])];
   if (new Set(ids).size !== ids.length) throw new Error("refusing: the test accounts must have distinct ids");
   const a = api(A.jwt, "A"), b = api(B.jwt, "B"), s = S ? api(S.jwt, "S") : null, anon = api(null, null);
+  a.uid = A.id; b.uid = B.id; if (s) s.uid = S.id;
   // Start only from provably empty dedicated accounts: no destructive pre-cleanup, so nothing pre-existing can be erased.
   for (const [who, c] of [["A", a], ["B", b], ...(s ? [["S", s]] : [])]) {
     const e = await rpc(c, "learning_export");
@@ -213,14 +231,14 @@ async function main() {
       assert.equal((await a("shelf_items?select=note&item_key=eq.work:W0001")).json[0].note, "שלום");
     });
     await check("gate OPEN: 40 parallel adds of one key create exactly one row", async () => {
-      await guardedDeleteAll(b);
+      await deleteOwn(b);
       const rs = await Promise.all(Array.from({ length: 40 }, () => rpc(b, "learning_shelf_add", { p_key: "resource:R0084" })));
       assert.ok(rs.every((r) => r.status === 200));
       assert.equal(rs.filter((r) => r.json.created).length, 1);
       assert.equal((await b("shelf_items?select=id")).json.length, 1);
     });
     await check("gate OPEN: the 500 cap holds under parallel adds from separate connections", async () => {
-      await guardedDeleteAll(b);
+      await deleteOwn(b);
       const keys = Array.from({ length: 540 }, (_, i) => `resource:R${String(2000 + i).padStart(4, "0")}`);
       const rs = [];
       for (let i = 0; i < keys.length; i += 60) rs.push(...await Promise.all(keys.slice(i, i + 60).map((k) => rpc(b, "learning_shelf_add", { p_key: k }))));
@@ -230,15 +248,15 @@ async function main() {
       assert.equal(all, 500, "stored rows");
     });
     await check("gate OPEN: delete-all racing with adds leaves a clean state (all or nothing per call)", async () => {
-      await guardedDeleteAll(b);
+      await deleteOwn(b);
       // The racing adds are this run's own keys (recorded by rpc), so the racing delete-all cannot touch anything else.
       const adds = Array.from({ length: 30 }, (_, i) => rpc(b, "learning_shelf_add", { p_key: `resource:R${String(3000 + i).padStart(4, "0")}` }));
       const del = rpc(b, "learning_delete_all");
       await Promise.all([...adds, del]);
       const left = (await b("shelf_items?select=item_key")).json.length;
       assert.ok(left >= 0 && left <= 30);
-      await guardedDeleteAll(b);
-      assert.equal((await b("shelf_items?select=id")).json.length, 0, "a final delete-all always empties it");
+      await deleteOwn(b);
+      assert.equal((await b("shelf_items?select=id")).json.length, 0, "targeted cleanup empties it");
     });
     await check("gate OPEN: 20 parallel settings saves end as one whole, valid row", async () => {
       const zones = ["UTC", "Asia/Jerusalem", "America/New_York", "Europe/London"];
@@ -261,7 +279,7 @@ async function main() {
   let cleanupVerified = true;
   for (const [who, c] of [["A", a], ["B", b], ...(s ? [["S", s]] : [])]) {
     try {
-      await guardedDeleteAll(c);
+      await deleteOwn(c);
       const after = await rpc(c, "learning_export");
       if (!emptyExport(after)) throw new Error("account is not empty after cleanup");
     } catch (e) {
