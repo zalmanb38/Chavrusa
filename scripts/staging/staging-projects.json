@@ -1,4 +1,5 @@
 {
-  "_note": "Supabase project refs approved as ISOLATED STAGING for scripts/staging/learning-center-staging-check.mjs. Empty until the owner names a staging project; change only through a reviewed commit. Never list a production project.",
-  "refs": []
+  "_note": "Supabase project refs for scripts/staging/learning-center-staging-check.mjs. 'refs' lists ISOLATED STAGING projects the owner has approved; it stays empty until a project has been independently confirmed non-production with no real member data, and changes only through a reviewed commit. 'productionRefs' is a denylist: a ref listed there can never be approved (the script and its test both enforce this).",
+  "refs": [],
+  "productionRefs": ["pjlzngbaroswqgcvynro"]
 }
