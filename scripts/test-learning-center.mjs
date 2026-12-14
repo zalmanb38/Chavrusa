@@ -169,6 +169,134 @@ test("the ledger refresh is append-only, refuses a changed meaning and a revived
   assert.match(out, /would add \d+ new IDs/);
 });
 
+test("identity v5: the ledger is at the current fingerprint version and the release gate (strict) holds when asked for", async () => {
+  const { FP_VERSION } = await import("./library-identity.mjs");
+  const ledger = JSON.parse(read("scripts/fixtures/library-id-baseline.json"));
+  assert.equal(ledger.version, FP_VERSION);
+  if (process.env.LC_RELEASE_GATE === "1") {
+    // Before the Learning Center is switched on, and in every release that carries Library records: every released ID is recorded.
+    const { execFileSync } = await import("node:child_process");
+    execFileSync(process.execPath, ["scripts/refresh-library-id-ledger.mjs", "--check", "--strict"], { cwd: root, encoding: "utf8" });
+  }
+});
+
+test("identity v5 fingerprints: association scope, edition and commentary, and work bounds, sections, subunits and parent all matter", async () => {
+  const { workFingerprint, resourceFingerprint } = await import("./library-identity.mjs");
+  const mk = (a) => ({ id: "R9", provider: "P", title: "T", url: "https://a.example/x", associations: [{ workId: "W1", relationship: "commentary", ...a }] });
+  const base = resourceFingerprint(mk({ scope: { scheme: "numeric", from: [1], to: [1] }, edition: "Vilna" }));
+  // Same Sefer, different scope / edition / commentary: previously these kept the old fingerprint.
+  assert.notEqual(resourceFingerprint(mk({ scope: { scheme: "numeric", from: [1], to: [2] }, edition: "Vilna" })), base, "scope end");
+  assert.notEqual(resourceFingerprint(mk({ scope: { scheme: "numeric", from: [2], to: [1] }, edition: "Vilna" })), base, "scope start");
+  assert.notEqual(resourceFingerprint(mk({ scope: { scheme: "numeric", from: [1], to: [1], section: "X" }, edition: "Vilna" })), base, "scope section");
+  assert.notEqual(resourceFingerprint(mk({ scope: null, edition: "Vilna" })), base, "scope removed");
+  assert.notEqual(resourceFingerprint(mk({ scope: { scheme: "numeric", from: [1], to: [1] }, edition: "Warsaw" })), base, "edition");
+  assert.notEqual(resourceFingerprint(mk({ scope: { scheme: "numeric", from: [1], to: [1] }, edition: null })), base, "edition removed");
+  assert.notEqual(resourceFingerprint(mk({ scope: { scheme: "numeric", from: [1], to: [1] }, edition: "Vilna", commentary: "Rashi" })), base, "commentary");
+  // Harmless: key order inside a scope, the relationship name and the reference label.
+  assert.equal(resourceFingerprint(mk({ scope: { to: [1], from: [1], scheme: "numeric" }, edition: "Vilna", relationship: "other", referenceLabel: "x" })), base);
+  // Two associations to the same Sefer with different scopes are two facts, not one.
+  const two = { ...mk({}), associations: [{ workId: "W1", scope: { from: [1] } }, { workId: "W1", scope: { from: [2] } }] };
+  const one = { ...mk({}), associations: [{ workId: "W1", scope: { from: [1] } }] };
+  assert.notEqual(resourceFingerprint(two), resourceFingerprint(one));
+  assert.equal(resourceFingerprint({ ...two, associations: [...two.associations].reverse() }), resourceFingerprint(two), "order is irrelevant");
+
+  const w = { id: "W9", title: "Tanya", scheme: "numeric", bounds: { lastDaf: 10 }, sections: [{ name: "A" }], subunits: [{ n: 1 }], parentWorkId: "W1", category: "C" };
+  const wf = workFingerprint(w);
+  assert.notEqual(workFingerprint({ ...w, bounds: { lastDaf: 11 } }), wf, "reference bounds");
+  assert.notEqual(workFingerprint({ ...w, bounds: undefined }), wf, "bounds removed");
+  assert.notEqual(workFingerprint({ ...w, sections: [{ name: "B" }] }), wf, "sections");
+  assert.notEqual(workFingerprint({ ...w, sections: [{ name: "A" }, { name: "B" }] }), wf, "section added");
+  assert.notEqual(workFingerprint({ ...w, subunits: [{ n: 2 }] }), wf, "subunits");
+  assert.notEqual(workFingerprint({ ...w, parentWorkId: "W2" }), wf, "parent Sefer");
+  assert.equal(workFingerprint({ ...w, category: "Z", order: 7, aliases: ["q"], hebrewTitle: "ט", collection: "K" }), wf, "descriptive fields stay free");
+  assert.equal(workFingerprint({ ...w, bounds: { lastDaf: 10 }, sections: [{ name: "A" }] }), wf, "key order is irrelevant");
+});
+
+test("ledger tool on a temp tree: unrecorded IDs, changed scope/edition/bounds/sections, vanished IDs and revived withdrawals", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { mkdtempSync, mkdirSync, writeFileSync, readFileSync: rf, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { FP_VERSION, workFingerprint, resourceFingerprint } = await import("./library-identity.mjs");
+  const tool = join(root, "scripts/refresh-library-id-ledger.mjs");
+  const work = { id: "W0001", title: "Tanya", scheme: "numeric", bounds: { parts: 5 }, sections: [{ n: "A" }] };
+  const res = { id: "R0001", provider: "P", title: "T", url: "https://a.example/x", associations: [{ workId: "W0001", scope: { from: [1], to: [1] }, edition: "E1" }] };
+  const build = ({ works = [work], resources = [res], withdrawn = [], ledger } = {}) => {
+    const dir = mkdtempSync(join(tmpdir(), "lc-id-"));
+    for (const d of ["src/content/library", "scripts/fixtures"]) mkdirSync(join(dir, d), { recursive: true });
+    writeFileSync(join(dir, "src/content/library/catalogue.json"), JSON.stringify({ works, resources }));
+    writeFileSync(join(dir, "src/content/library/withdrawals.json"), JSON.stringify({ withdrawn }));
+    writeFileSync(join(dir, "scripts/fixtures/library-id-amendments.json"), JSON.stringify({ amendments: [] }));
+    writeFileSync(join(dir, "scripts/fixtures/library-id-baseline.json"), JSON.stringify(ledger ?? { version: FP_VERSION, works: {}, resources: {} }));
+    return dir;
+  };
+  const run = (dir, ...a) => { try { return { code: 0, out: execFileSync(process.execPath, [tool, "--root", dir, ...a], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) }; } catch (e) { return { code: e.status, out: String(e.stderr) + String(e.stdout) }; } };
+  const full = (works, resources) => ({
+    version: FP_VERSION,
+    works: Object.fromEntries(works.map((w) => [w.id, { fp: workFingerprint(w), label: w.title }])),
+    resources: Object.fromEntries(resources.map((r) => [r.id, { fp: resourceFingerprint(r), label: `${r.provider}: ${r.title}` }])),
+  });
+  const dirs = [];
+  const T = (o) => { const d = build(o); dirs.push(d); return d; };
+  try {
+    // 1. Newly released IDs: plain --check passes (publication is never blocked) but says so; --strict refuses; a refresh records them.
+    const d1 = T({});
+    assert.equal(run(d1, "--check").code, 0);
+    assert.match(run(d1, "--check").out, /would add 2 new IDs/);
+    const strict = run(d1, "--check", "--strict");
+    assert.equal(strict.code, 1);
+    assert.match(strict.out, /not recorded in the ledger/);
+    assert.equal(run(d1).code, 0, "refresh records them");
+    assert.equal(run(d1, "--check", "--strict").code, 0, "now strict passes");
+    assert.ok(JSON.parse(rf(join(d1, "scripts/fixtures/library-id-baseline.json"), "utf8")).resources.R0001, "recorded");
+    // 2. Each specific change that used to keep the old fingerprint is now refused.
+    const ledger = full([work], [res]);
+    const changes = {
+      "association scope": { resources: [{ ...res, associations: [{ ...res.associations[0], scope: { from: [1], to: [2] } }] }] },
+      "association edition": { resources: [{ ...res, associations: [{ ...res.associations[0], edition: "E2" }] }] },
+      "association commentary": { resources: [{ ...res, associations: [{ ...res.associations[0], commentary: "Rashi" }] }] },
+      "work bounds": { works: [{ ...work, bounds: { parts: 6 } }] },
+      "work sections": { works: [{ ...work, sections: [{ n: "B" }] }] },
+      "same-provider URL": { resources: [{ ...res, url: "https://a.example/y" }] },
+    };
+    for (const [name, change] of Object.entries(changes)) {
+      const d = T({ ...change, ledger });
+      const r = run(d, "--check");
+      assert.equal(r.code, 1, `${name} must be refused`);
+      assert.match(r.out, /now means something different/, name);
+      assert.equal(run(d).code, 1, `${name}: refresh must refuse too and leave the ledger alone`);
+      assert.deepEqual(JSON.parse(rf(join(d, "scripts/fixtures/library-id-baseline.json"), "utf8")), ledger, `${name}: ledger untouched`);
+    }
+    // 3. Unchanged catalogue growth is fine.
+    const grown = T({ works: [work, { id: "W0002", title: "Other", scheme: "numeric" }], ledger });
+    assert.equal(run(grown, "--check").code, 0);
+    // 4. A ledgered ID may not just disappear; withdrawing it is the only way out, and it can never come back.
+    const gone = T({ resources: [], ledger });
+    assert.equal(run(gone, "--check").code, 1);
+    assert.match(run(gone, "--check").out, /vanished without a withdrawal/);
+    assert.equal(run(T({ resources: [], withdrawn: ["R0001"], ledger }), "--check").code, 0, "withdrawn: fine");
+    const revived = run(T({ withdrawn: ["R0001"], ledger }), "--check");
+    assert.equal(revived.code, 1);
+    assert.match(revived.out, /withdrawn but is in the catalogue/);
+    // 5. A ledger from another fingerprint version needs the deliberate rebaseline, and it first proves nothing changed.
+    const v4 = { version: 4, works: { W0001: { fp: "", label: "Tanya" } }, resources: { R0001: { fp: "", label: "P: T" } } };
+    const { legacy } = await import("./library-identity.mjs");
+    v4.works.W0001.fp = legacy[4].work(work); v4.resources.R0001.fp = legacy[4].resource(res);
+    const dv = T({ ledger: v4 });
+    assert.equal(run(dv, "--check").code, 1, "refuses without --rebaseline");
+    assert.match(run(dv, "--check").out, /--rebaseline/);
+    assert.equal(run(dv, "--rebaseline").code, 0);
+    assert.deepEqual(JSON.parse(rf(join(dv, "scripts/fixtures/library-id-baseline.json"), "utf8")), full([work], [res]));
+    assert.equal(run(dv, "--rebaseline").code, 1, "cannot rebaseline twice");
+    const moved = T({ resources: [{ ...res, url: "https://a.example/moved" }], ledger: v4 });
+    const bad = run(moved, "--rebaseline");
+    assert.equal(bad.code, 1, "a change under the old rules blocks the rebaseline");
+    assert.match(bad.out, /changed meaning under the previous definition/);
+  } finally {
+    for (const d of dirs) rmSync(d, { recursive: true, force: true });
+  }
+});
+
 test("a withdrawn Sefer or resource shows as unavailable instead of vanishing or resolving", () => {
   const r = catalogue.resources[0];
   const without = { ...catalogue, resources: catalogue.resources.filter((x) => x.id !== r.id) };
@@ -420,30 +548,86 @@ test("a member's own data page works while the feature is off; Library saved-sta
   assert.match(controls, /\.focus\(\)/);
 });
 
+const stagingMod = await import(new URL("./staging/learning-center-staging-check.mjs", import.meta.url));
+const REF_OK = "abcdefghijklmnopqrst";
+const stagingCfg = { allow: [REF_OK], productionRefs: ["pjlzngbaroswqgcvynro"], localStack: false };
+
 test("the staging check is guarded: explicit confirmation, never production, never a service-role key, no schema changes", () => {
   const s = read("scripts/staging/learning-center-staging-check.mjs");
+  const code = s.replace(/^\s*\/\/.*$/gm, "");
   assert.match(s, /LC_STAGING_I_CONFIRM_THIS_IS_NOT_PRODUCTION/);
-  assert.match(s, /chavrusalink/);
   assert.match(s, /LC_STAGING_PROJECT_REF/, "the URL must match an explicitly named staging project");
   assert.match(s, /lc-staging-\[\^@\\s\]\+@example\\\.com/, "only synthetic accounts on a reserved domain");
   assert.match(s, /staging-projects\.json/, "project must be in the committed allowlist");
-  assert.match(s, /PRODUCTION_REFS/, "known production projects are rejected");
-  assert.match(s, /Array\.isArray\(e\.json\.items\) && e\.json\.items\.length === 0/, "empty-account check fails closed");
-  assert.match(s, /LC_STAGING_S_EMAIL must be a synthetic account/, "the optional suspended account is guarded too");
-  const allow = JSON.parse(read("scripts/staging/staging-projects.json"));
-  assert.deepEqual(allow.refs, [], "no staging project is approved until the owner names one");
-  assert.doesNotMatch(s.replace(/^\/\/.*$/gm, ""), /await rpc\(a, "learning_delete_all"\); await rpc\(b, "learning_delete_all"\);\s*\n\s*\/\/ ---- identity/, "no destructive pre-cleanup");
-  assert.doesNotMatch(s.replace(/^\/\/.*$/gm, ""), /service_role|SERVICE_ROLE|apply_migration|create table|alter table/i);
+  assert.match(s, /redirect: "error"/, "no request may follow a redirect");
+  assert.match(s, /must have distinct ids/, "distinct account ids");
+  assert.match(s, /cleanup verified/, "a pass requires verified cleanup");
+  assert.doesNotMatch(code, /service_role|SERVICE_ROLE|apply_migration|create table|alter table/i);
+  assert.doesNotMatch(code, /await rpc\([a-z]+, "learning_delete_all"\); await rpc/, "no destructive pre-cleanup");
+  // Every delete-all in the tests goes through the guard, except the one racing call whose rows are this run's own.
+  assert.equal((code.match(/"learning_delete_all"/g) ?? []).length, 3, "raw delete-all calls: the guard itself, the racing test, and the helper list");
   assert.ok(!/test-.*\.mjs$/.test("learning-center-staging-check.mjs"), "named so `node --test scripts/test-*.mjs` never runs it");
 });
 
-test("the Your Data link is flag-gated, reuses existing text, and sits on My Profile and the privacy policy", () => {
+test("staging allowlist: every approved ref is well-formed, unique and never a production project", () => {
+  const cfg = JSON.parse(read("scripts/staging/staging-projects.json"));
+  assert.ok(Array.isArray(cfg.refs) && Array.isArray(cfg.productionRefs) && cfg.productionRefs.length >= 1);
+  assert.equal(new Set(cfg.refs).size, cfg.refs.length, "no duplicates");
+  for (const ref of cfg.refs) {
+    assert.match(ref, /^[a-z0-9]{20}$/, "ref format");
+    assert.ok(!cfg.productionRefs.map((p) => p.toLowerCase()).includes(ref.toLowerCase()), `${ref} is a production project`);
+  }
+});
+
+test("staging target validation: only the exact approved https origin passes", () => {
+  const v = (url, ref = REF_OK, cfg = stagingCfg) => stagingMod.validateTarget(url, ref, cfg);
+  assert.equal(v(`https://${REF_OK}.supabase.co`), `https://${REF_OK}.supabase.co`);
+  assert.equal(v(`https://${REF_OK}.supabase.co/`), `https://${REF_OK}.supabase.co`);
+  for (const bad of [
+    `https://${REF_OK}.supabase.co/rest/v1`, `https://${REF_OK}.supabase.co/?a=1`, `https://${REF_OK}.supabase.co/#x`,
+    `https://user:pw@${REF_OK}.supabase.co/`, `http://${REF_OK}.supabase.co/`, `https://${REF_OK}.supabase.co:8443/`,
+    `https://${REF_OK}.supabase.co.evil.example/`, `https://evil.example/${REF_OK}`, "not a url",
+    "https://pjlzngbaroswqgcvynro.supabase.co/", "https://chavrusalink.com/",
+  ]) assert.throws(() => v(bad), /refusing/, bad);
+  assert.throws(() => v("https://aaaaaaaaaaaaaaaaaaaa.supabase.co/", "aaaaaaaaaaaaaaaaaaaa"), /not in scripts\/staging/, "unlisted project");
+  assert.throws(() => v(`https://${REF_OK}.supabase.co/`, "pjlzngbaroswqgcvynro"), /refusing/, "production ref even when typed as the ref");
+  assert.throws(() => v(`https://${REF_OK}.supabase.co/`, REF_OK, { ...stagingCfg, allow: [] }), /not in scripts\/staging/, "empty allowlist approves nothing");
+});
+
+test("staging target validation: a local stack is only the exact CLI origin and needs explicit consent", () => {
+  const local = { ...stagingCfg, allow: [], localStack: true };
+  assert.equal(stagingMod.validateTarget("http://127.0.0.1:54321", "x", local), "http://127.0.0.1:54321");
+  assert.equal(stagingMod.validateTarget("http://localhost:54321/", "x", local), "http://localhost:54321");
+  assert.throws(() => stagingMod.validateTarget("http://127.0.0.1:54321", "x", { ...local, localStack: false }), /LC_STAGING_LOCAL_STACK/);
+  for (const bad of ["http://127.0.0.1:9999", "http://localhost:54321/api", "http://127.0.0.1", "https://127.0.0.1:54321", "http://localhost.evil.example:54321", "http://127.0.0.1:54321/?x=1"])
+    assert.throws(() => stagingMod.validateTarget(bad, "x", local), /refusing/, bad);
+});
+
+test("staging empty-account proof is strict: HTTP 200, empty items and settings exactly null", () => {
+  const ok = { status: 200, json: { items: [], settings: null } };
+  assert.equal(stagingMod.emptyExport(ok), true);
+  for (const bad of [
+    { status: 500, json: { items: [], settings: null } }, { status: 404, json: null }, { status: 200, json: null },
+    { status: 200, json: { items: [] } }, { status: 200, json: { items: [], settings: undefined } },
+    { status: 200, json: { items: [{ item_key: "work:W0001" }], settings: null } },
+    { status: 200, json: { items: [], settings: { timezone: "UTC" } } }, { status: 200, json: { items: "x", settings: null } },
+  ]) assert.equal(stagingMod.emptyExport(bad), false, JSON.stringify(bad));
+});
+
+test("the Your Data link is independent of the feature flag, reuses existing text, and sits on My Profile and the privacy policy", () => {
   const link = read("src/components/learning/YourDataLink.tsx");
-  assert.match(link, /if \(!learningCenterEnabled\(\)\) return null/);
-  assert.match(link, /t\("yourDataH"\)/);
-  assert.match(link, /href="\/learning\/your-data"/);
-  assert.doesNotMatch(link.replace(/\/\/.*$/gm, ""), />\s*[A-Za-z][^<{]*</, "no hardcoded visible text");
+  const code = link.replace(/^\s*\/\/.*$/gm, "");
+  assert.match(code, /learningStorageState/, "availability comes from the storage, not the flag");
+  assert.match(code, /=== "absent"\) return null/, "hidden only when the tables do not exist");
+  assert.doesNotMatch(code, /if \(!learningCenterEnabled\(\)\) return null/, "a disabled feature must not hide the member's data rights");
+  assert.match(code, /t\("yourDataH"\)/);
+  assert.match(code, /href="\/learning\/your-data"/);
+  assert.doesNotMatch(code, /<[a-zA-Z][^>]*>\s*[A-Za-z][^<{]*</, "no hardcoded visible text");
   for (const p of ["src/app/[locale]/profile/page.tsx", "src/app/[locale]/privacy/page.tsx"]) assert.match(read(p), /<YourDataLink/, p);
+  const server = read("src/lib/learning-center/server.ts");
+  assert.match(server, /PGRST205/);
+  assert.match(server, /isMissingStorage\(error\)\) return NextResponse\.json\(\{ error: "not_found" \}/, "functions missing before the migration answer 404, not 500");
+  assert.match(read("src/app/[locale]/learning/your-data/page.tsx"), /learningStorageState\(\)\) === "absent"\) notFound\(\)/);
 });
 
 const guard = loadLearning("request-guard");
