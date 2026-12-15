@@ -39,13 +39,15 @@ test("roles belong to the association: one resource has different roles for diff
 });
 
 test("validateRoles refuses anything that is not a real association with a compatible role", () => {
-  const p = { resources: [res("R1", "text", { workId: "W1", relationship: "related_material" }), res("R2", "text", { workId: "W1", relationship: "text_reference" }), res("R3", "text", { workId: "W1", relationship: "related_material", commentary: { baseWorkId: "W9" } })] };
+  const p = { resources: [res("R1", "text", { workId: "W1", relationship: "related_material" }), res("R2", "text", { workId: "W1", relationship: "text_reference" }), res("R3", "text", { workId: "W1", relationship: "related_material", commentary: { baseWorkId: "W9" } }), res("R4", "text", { workId: "W1", relationship: "text_reference", commentary: { baseWorkId: "W1" } })] };
   assert.deepEqual(rl.validateRoles(p, { roles: { "R1|W1": "commentary", "R1|W1x": "additional" } }).length, 1);
   for (const bad of [null, [], "x", {}, { roles: null }, { roles: [] }, { roles: { "R9|W1": "additional" } }, { roles: { "R1|W2": "additional" } }, { roles: { "R1|W1": "bogus" } }, { roles: { "R1|W1": 5 } },
-    { roles: { "R2|W1": "commentary" } }, { roles: { "R2|W1": "targum" } }, { roles: { "R3|W1": "main" } }, { roles: { "bad key": "additional" } }, { roles: { "../R1|W1": "additional" } }, JSON.parse('{"roles":{"__proto__":"additional"}}')]) {
+    { roles: { "R2|W1": "commentary" } }, { roles: { "R2|W1": "targum" } }, { roles: { "R4|W1": "main" } }, { roles: { "bad key": "additional" } }, { roles: { "../R1|W1": "additional" } }, JSON.parse('{"roles":{"__proto__":"additional"}}')]) {
     assert.ok(rl.validateRoles(p, bad).length > 0, JSON.stringify(bad));
   }
   assert.deepEqual(rl.validateRoles(p, { roles: { "R1|W1": "targum", "R2|W1": "additional", "R3|W1": "commentary" } }), []);
+  // Main Text on a structured link is allowed only where the commentary is shown on its own work's page (base differs); never when it explains its own work.
+  assert.deepEqual(rl.validateRoles(p, { roles: { "R3|W1": "main" } }), []);
 });
 
 test("applyRoles is pure and never changes a destination, mapping or count", () => {
@@ -70,7 +72,7 @@ test("the real roles table: valid against the catalogue, association-level, cove
   assert.equal(keys.length, 2087);
   const count = {};
   for (const v of Object.values(file.roles)) count[v] = (count[v] ?? 0) + 1;
-  assert.deepEqual(count, { additional: 17, commentary: 2030, targum: 40 });
+  assert.deepEqual(count, { additional: 17, commentary: 2029, main: 1, targum: 40 });
   for (const r of cat.resources) for (const a of r.associations) {
     if (a.relationship === "related_material" || a.commentary) assert.ok(file.roles[rl.roleKey(r.id, a.workId)], `${r.id}|${a.workId} needs an explicit role`);
   }
