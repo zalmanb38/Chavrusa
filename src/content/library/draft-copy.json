@@ -155,8 +155,7 @@
    "waysListenD": "Shiurim and audio",
    "waysWatchD": "Video lessons",
    "shelfH": "Featured Sefarim",
-   "browseH": "Browse all learning resources",
-   "browseLede": "Every learning resource in the library, whether or not it belongs to a single Sefer.",
+   "browseH": "All Resources",
    "browseStandalone": "General Torah Resources",
    "coll": {
       "Chumash": "חומש — Chumash",
@@ -334,8 +333,7 @@
    "waysListenD": "שיעורים והקלטות",
    "waysWatchD": "שיעורי וידאו",
    "shelfH": "ספרים נבחרים",
-   "browseH": "עיון בכל מקורות הלימוד",
-   "browseLede": "כל מקורות הלימוד שבספרייה, בין אם הם שייכים לספר אחד ובין אם לא.",
+   "browseH": "כל המקורות",
    "browseStandalone": "מקורות תורניים כלליים",
    "coll": {
       "Chumash": "חומש",
@@ -513,8 +511,7 @@
    "waysListenD": "Cours et enregistrements audio",
    "waysWatchD": "Cours en vidéo",
    "shelfH": "Sefarim sélectionnés",
-   "browseH": "Parcourir toutes les ressources d’étude",
-   "browseLede": "Toutes les ressources d’étude de la bibliothèque, qu’elles se rattachent ou non à un seul Sefer.",
+   "browseH": "Toutes les ressources",
    "browseStandalone": "Ressources générales de Torah",
    "coll": {
       "Chumash": "חומש — Chumash",
@@ -692,8 +689,7 @@
    "waysListenD": "Shiurim y audio",
    "waysWatchD": "Clases en video",
    "shelfH": "Sefarim destacados",
-   "browseH": "Explorar todos los recursos de estudio",
-   "browseLede": "Todos los recursos de estudio de la biblioteca, estén o no ligados a un solo Sefer.",
+   "browseH": "Todos los recursos",
    "browseStandalone": "Recursos generales de Torá",
    "coll": {
       "Chumash": "חומש — Chumash",
