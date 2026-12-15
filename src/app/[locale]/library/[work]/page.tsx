@@ -21,6 +21,8 @@ import type { Relevance } from "@/lib/library/types";
 import { dafDisplay, heroTitles, safeDecode, refLabel, scopeLabel } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
 import { ROLE_HEADING, splitByRole, type Role } from "@/lib/library/roles";
+import STRUCTURES from "@/content/library/structures.json";
+import type { Structures } from "@/lib/library/referencelinks";
 
 type Props = {
   params: Promise<{ locale: string; work: string }>;
@@ -120,7 +122,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const state: LibraryState = { ref: refRaw || undefined, format, lang, ed: ed || undefined, sec: sec || undefined };
 
-  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec });
+  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec }, STRUCTURES as unknown as Structures, lib.withdrawn);
   const req = view.request;
   const refLine =
     req?.scheme === "bavli"
@@ -195,7 +197,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
     : [];
   const parshaCount = new Set([...parshaItems.map((i) => i.resource.id), ...parshaMefarshim.map((i) => i.resource.id)]).size;
   const unit = t(unitCopyKey(unitOf(work, view.request)));
-  const exactCount = view.byRelevance.exact.length;
+  // A Direct link is an exact answer but never a counted catalogue resource: counts and chips use stored resources only.
+  const exactCount = view.byRelevance.exact.length + (view.derived ? 1 : 0);
   const showing = !["ambiguous-daf", "choose-section", "out-of-range"].includes(view.refStatus);
 
   // ---- TL-UX-10: Main Text, Meforshim, Targumim, Additional Learning (empty sections omitted) ----
@@ -220,7 +223,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
         const rest = orderRows(items.filter((i) => !taken.has(i.resource.id))).map((item) => ({ item }));
         return { role, items, entries: [...structured, ...independent, ...rest] };
       })
-      .filter((x) => x.entries.length > 0);
+      // A Direct link (TL-UX-11) is an exact Main Text answer even when no stored Main Text card exists.
+      .filter((x) => x.entries.length > 0 || (x.role === "main" && view.derived !== null));
   })();
   const roleCount = (x: { items: Classified[] }) => x.items.length;
 
@@ -578,15 +582,20 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   {byRelevance ? (
                     GROUPS.map((g) => {
                       const list = orderRows(x.items.filter((i) => i.relevance === g.relevance));
-                      if (list.length === 0) return null;
+                      const direct = x.role === "main" && g.relevance === "exact" ? view.derived : null;
+                      if (list.length === 0 && !direct) return null;
                       return (
                         <div key={g.relevance} className="mt-6" id={`g-${x.role}-${g.relevance}`}>
                           <h3 className="font-serif text-xl text-[#0e2445]">
                             <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
-                            {t(g.head)} <span className="text-[16px] text-slate-600">· {t("resCount", { count: list.length })}</span>
+                            {t(g.head)} {list.length > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: list.length })}</span> : null}
                           </h3>
                           <p className="mt-1 text-slate-700">{t(g.desc)}</p>
-                          <ul dir="rtl" className={`mt-4 ${ROWS}`}>{list.map((item) => card({ item }))}</ul>
+                          <ul dir="rtl" className={`mt-4 ${ROWS}`}>
+                            {list.map((item) => card({ item }))}
+                            {/* Verified stored exact cards come first (Chabad.org before Sefaria, as everywhere); the derived Sefaria Direct link follows them. */}
+                            {direct ? <ResultCard work={work} locale={locale} compact key={direct.resource.id} item={direct} t={t} showBadge={false} note={t("directLink")} /> : null}
+                          </ul>
                         </div>
                       );
                     })

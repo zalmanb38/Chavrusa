@@ -14,6 +14,7 @@ import {
 } from "./reference";
 import type { Format, Projection, ReferenceRequest, Relevance, Resource, Work } from "./types";
 import { matchesFormat, type FormatFilter } from "./view";
+import { chapterUnits, checkRequest, deriveReferenceLink, derivedId, type Structures } from "./referencelinks";
 
 export interface WorkQuery {
   ref?: string;
@@ -68,6 +69,12 @@ export interface WorkView {
   mefarshim: Mefarshim[];
   /** Key of the requested place as used in URLs: "2a", "3:2". */
   refKey: string | null;
+  /**
+   * A "Direct link" for exactly the requested place, built from the verified structure table. Never stored, never
+   * counted (it is in no count above), and null whenever a visible stored primary-text resource of the same provider
+   * already satisfies the request, or the format / language filters would hide it.
+   */
+  derived: Classified | null;
   /** Resources per format before the format filter narrows the list. */
   formatCounts: Record<"all" | Format, number>;
 }
@@ -114,7 +121,10 @@ function cmp(a: number[], b: number[]): number {
   return 0;
 }
 
-export function buildWorkView(p: Projection, work: Work, q: WorkQuery): WorkView {
+/** Stored primary text, as opposed to commentary, audio or a landing page: only these can make a Direct link redundant. */
+const PRIMARY_TEXT = new Set(["text_reference", "text_selection"]);
+
+export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structures?: Structures | null, withdrawn: readonly Resource[] = []): WorkView {
   const box = work.scheme === "bavli" ? "bavli" : work.scheme === "numeric" ? "numeric" : null;
   // Commentary on this work (Mefarshim) is never base-text coverage: it is listed in its own section.
   const explainsThis = (a: Resource["associations"][number]) => a.commentary?.baseWorkId === work.id;
@@ -171,6 +181,15 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery): WorkView
     refStatus = "unreadable";
   }
 
+  // A place outside the verified structure is out of range, whatever the work's other bounds say.
+  if (request && structures && Object.hasOwn(structures.works ?? {}, work.id)) {
+    const c = checkRequest(work.id, request, structures);
+    if (!c.ok && c.reason === "out-of-range") {
+      request = null;
+      refStatus = "out-of-range";
+    }
+  }
+
   // 2. Classified items, or the plain list.
   let items: Classified[];
   if (request) {
@@ -181,6 +200,26 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery): WorkView
       relevance: "related" as Relevance,
       association: resource.associations.find((a) => a.workId === work.id)!,
     }));
+  }
+
+  // A stored primary-text resource whose scope is exactly one whole chapter (first verse to the last verified verse) IS the
+  // chapter: for a chapter request the generic classifier calls a verse-range scope Partial, so promote it, but only against a
+  // verified chapter length and only for plain text_reference / text_selection of this work. Nothing else changes relevance.
+  if (request && request.scheme === "numeric" && structures && request.parts.length === 1 && !request.section && request.portion === undefined) {
+    const c = request.parts[0];
+    const last = chapterUnits(structures, work.id, c);
+    if (last !== null) {
+      items = items.map((i) => {
+        const sc = i.association.scope;
+        const whole =
+          i.relevance === "partial" &&
+          PRIMARY_TEXT.has(i.association.relationship) &&
+          !i.association.commentary &&
+          sc?.scheme === "numeric" && !sc.section && sc.portion === undefined &&
+          sc.from.length === 2 && sc.to.length === 2 && sc.from[0] === c && sc.to[0] === c && sc.from[1] === 1 && sc.to[1] === last;
+        return whole ? { ...i, relevance: "exact" as Relevance } : i;
+      });
+    }
   }
 
   // 3. Facets come from everything that could be shown, before narrowing.
@@ -297,6 +336,31 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery): WorkView
     mefarshim.sort((a, b) => rank[a.covers] - rank[b.covers] || a.commentator.localeCompare(b.commentator) || a.resource.order - b.resource.order);
   }
 
+  // 8. Direct link: only for a valid request, never counted, never replacing stored primary text from the same provider.
+  let derived: Classified | null = null;
+  if (request && structures) {
+    const link = deriveReferenceLink(work.id, request, structures, p.resources, withdrawn);
+    if (link) {
+      const item: Classified = {
+        relevance: "exact",
+        association: { workId: work.id, relationship: "text_reference", scope: link.scope, referenceLabel: link.key },
+        resource: { id: derivedId(work.id, link.key), url: link.url, title: `${work.title} ${link.key}`, provider: link.provider, format: "text", language: null, associations: [], order: -1 },
+      };
+      const visible = matchesFormat("text", q.format ?? "all") && filterByLanguage([item], q.lang ?? []).length > 0;
+      const satisfied = ranked.some(
+        (i) =>
+          i.relevance === "exact" &&
+          i.resource.format === "text" &&
+          i.resource.provider === link.provider &&
+          PRIMARY_TEXT.has(i.association.relationship) &&
+          !i.association.commentary &&
+          !blocked.has(i.resource.id),
+      ) || ranked.some((i) => i.resource.url === link.url && !blocked.has(i.resource.id));
+      // A chosen edition is a promise about which edition is shown; a Direct link makes no edition claim, so it steps aside.
+      if (visible && !satisfied && !edValid) derived = item;
+    }
+  }
+
   return {
     refStatus,
     box,
@@ -316,6 +380,7 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery): WorkView
     available,
     commentaries,
     mefarshim,
+    derived,
     refKey: request ? placeKey(request) : null,
     formatCounts,
   };
