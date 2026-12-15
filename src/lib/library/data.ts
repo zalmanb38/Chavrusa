@@ -14,7 +14,7 @@ import path from "node:path";
 import synthetic from "@/content/library/synthetic.json";
 import withdrawalsFile from "@/content/library/withdrawals.json";
 import rolesFile from "@/content/library/roles.json";
-import { applyRoles, validateRoles, type RolesFile } from "./roles";
+import { applyRoles, usableRoles } from "./roles";
 import { libraryMode, type LibraryMode } from "./release";
 import { buildIndex, type Index } from "./search";
 import { findWorkBySegment, workSlug } from "./view";
@@ -69,6 +69,7 @@ export function loadLibrary(): LoadedLibrary | null {
   // committed (IDs only) and read in every mode.
   const withdrawn = parseWithdrawals(withdrawalsFile);
   const withdrawnResources = projection.resources.filter((r) => withdrawn.has(r.id));
+  const fullProjection = projection;
   projection = applyWithdrawals(projection, withdrawn);
 
   // Fail closed: a projection that does not validate is never served.
@@ -83,9 +84,11 @@ export function loadLibrary(): LoadedLibrary | null {
   // Roles (TL-UX-10) are a sidecar keyed by resource and work. They are checked against the validated projection, fail closed, and
   // merged in memory afterwards, so they can never alter a destination, a mapping, a binding or a count.
   if (source === "catalogue") {
-    const roleErrors = validateRoles(projection, rolesFile);
-    if (roleErrors.length > 0) throw new Error(`Torah Library roles refused: ${roleErrors.slice(0, 3).join("; ")}`);
-    projection = applyRoles(projection, rolesFile as unknown as RolesFile);
+    // Judged against the projection BEFORE individual withdrawals, and never fatal: withdrawing one resource, or a faulty sidecar,
+    // can never take the Library down (a bad key is dropped and reported; the release tests refuse a shipped table with any problem).
+    const { roles, problems } = usableRoles(fullProjection, withdrawn, rolesFile);
+    if (problems.length > 0) console.warn(`Torah Library roles: ${problems.length} entries ignored: ${problems.slice(0, 3).join("; ")}`);
+    projection = applyRoles(projection, { roles });
   }
   cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works) };
   return cached;

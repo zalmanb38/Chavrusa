@@ -14,6 +14,7 @@ import {
 } from "./reference";
 import type { Format, Projection, ReferenceRequest, Relevance, Resource, Work } from "./types";
 import { matchesFormat, type FormatFilter } from "./view";
+import { roleOf } from "./roles";
 import { chapterUnits, checkRequest, deriveReferenceLink, derivedId, type Structures } from "./referencelinks";
 
 export interface WorkQuery {
@@ -215,6 +216,7 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
           i.relevance === "partial" &&
           PRIMARY_TEXT.has(i.association.relationship) &&
           !i.association.commentary &&
+          roleOf(i.resource, i.association, work.id) === "main" &&
           sc?.scheme === "numeric" && !sc.section && sc.portion === undefined &&
           sc.from.length === 2 && sc.to.length === 2 && sc.from[0] === c && sc.to[0] === c && sc.from[1] === 1 && sc.to[1] === last;
         return whole ? { ...i, relevance: "exact" as Relevance } : i;
@@ -347,15 +349,16 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
         resource: { id: derivedId(work.id, link.key), url: link.url, title: `${work.title} ${link.key}`, provider: link.provider, format: "text", language: null, associations: [], order: -1 },
       };
       const visible = matchesFormat("text", q.format ?? "all") && filterByLanguage([item], q.lang ?? []).length > 0;
-      const satisfied = ranked.some(
-        (i) =>
-          i.relevance === "exact" &&
-          i.resource.format === "text" &&
-          i.resource.provider === link.provider &&
-          PRIMARY_TEXT.has(i.association.relationship) &&
-          !i.association.commentary &&
-          !blocked.has(i.resource.id),
-      ) || ranked.some((i) => i.resource.url === link.url && !blocked.has(i.resource.id));
+      // Only an ELIGIBLE card can make the Direct link redundant: visible, not edition-blocked, plain primary text of this work (never a
+      // commentary, Targum or lesson, whether by structured link or by role), from the same provider. Same-URL stored text counts only if eligible too.
+      const eligible = (i: Classified) =>
+        i.resource.format === "text" &&
+        i.resource.provider === link.provider &&
+        PRIMARY_TEXT.has(i.association.relationship) &&
+        !i.association.commentary &&
+        roleOf(i.resource, i.association, work.id) === "main" &&
+        !blocked.has(i.resource.id);
+      const satisfied = ranked.some((i) => eligible(i) && (i.relevance === "exact" || i.resource.url === link.url));
       // A chosen edition is a promise about which edition is shown; a Direct link makes no edition claim, so it steps aside.
       if (visible && !satisfied && !edValid) derived = item;
     }

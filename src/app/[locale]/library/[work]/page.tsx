@@ -20,7 +20,8 @@ import { buildWorkView } from "@/lib/library/workview";
 import type { Relevance } from "@/lib/library/types";
 import { dafDisplay, heroTitles, safeDecode, refLabel, scopeLabel } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
-import { ROLE_HEADING, splitByRole, type Role } from "@/lib/library/roles";
+import { ROLE_HEADING } from "@/lib/library/roles";
+import { buildSections, type SectionEntry } from "@/lib/library/sections";
 import STRUCTURES from "@/content/library/structures.json";
 import type { Structures } from "@/lib/library/referencelinks";
 
@@ -203,29 +204,18 @@ export default async function WorkPage({ params, searchParams }: Props) {
 
   // ---- TL-UX-10: Main Text, Meforshim, Targumim, Additional Learning (empty sections omitted) ----
   // Every card appears exactly once. The role is the association's own, so a resource can be Meforshim here and Additional Learning elsewhere.
-  type Entry = { item: Classified; kicker?: string; covers?: string; relation?: string };
+  type Entry = SectionEntry;
   const ranked = view.ranked;
-  const sectionsOnPage: { role: Role; entries: Entry[]; items: Classified[] }[] = (() => {
-    const byRole = new Map<Role, Classified[]>(splitByRole(ranked).map((x) => [x.role, x.items]));
-    const structured: Entry[] = view.mefarshim.map((m) => ({
-      item: { resource: m.resource, association: m.association, relevance: "related" as Relevance },
-      kicker: m.commentator,
-      covers: scopeLabel(m.association.commentary!.baseScope, locale),
-      relation: t(`rel.${m.covers}`, { unit }),
-    }));
-    const taken = new Set(structured.map((e) => e.item.resource.id));
-    const independent: Entry[] = view.commentaries.flatMap((c) => orderRows(c.items)).filter((i) => !taken.has(i.resource.id)).map((item) => ({ item }));
-    independent.forEach((e) => taken.add(e.item.resource.id));
-    return (["main", "commentary", "targum", "additional"] as Role[])
-      .map((role) => {
-        const items = byRole.get(role) ?? [];
-        if (role !== "commentary") return { role, items, entries: (role === "targum" ? orderRows(items) : items).map((item) => ({ item })) };
-        const rest = orderRows(items.filter((i) => !taken.has(i.resource.id))).map((item) => ({ item }));
-        return { role, items, entries: [...structured, ...independent, ...rest] };
-      })
-      // A Direct link (TL-UX-11) is an exact Main Text answer even when no stored Main Text card exists.
-      .filter((x) => x.entries.length > 0 || (x.role === "main" && view.derived !== null));
-  })();
+  const sectionsOnPage = buildSections({
+    ranked,
+    mefarshim: view.mefarshim,
+    commentaries: view.commentaries,
+    viewedWorkId: work.id,
+    order: orderRows,
+    covers: (m) => scopeLabel(m.association.commentary!.baseScope, locale),
+    relation: (m) => t(`rel.${m.covers}`, { unit }),
+    directLink: view.derived !== null,
+  });
   const roleCount = (x: { items: Classified[] }) => x.items.length;
 
   return (

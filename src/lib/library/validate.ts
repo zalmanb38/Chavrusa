@@ -104,7 +104,9 @@ export function validateProjection(
       else if (b[r.id] !== bindingOf(r)) errors.push(`resource ${r.id}: changed since release approval (URL, title or mapping)`);
     }
     const ids = new Set(p.resources.map((r) => r.id));
-    for (const id of Object.keys(b)) if (!ids.has(id)) errors.push(`release manifest lists ${id}, which is not in the projection`);
+    // A deliberately withdrawn resource stays in the manifest (it was approved) and is simply absent from the projection: that is the
+    // point of a withdrawal and must never take the whole Library down. Any other manifest entry without a resource still refuses.
+    for (const id of Object.keys(b)) if (!ids.has(id) && !options.withdrawnIds?.has(id)) errors.push(`release manifest lists ${id}, which is not in the projection`);
   } else if (options.requireRelease) {
     errors.push("public release: manifest carries no resource bindings");
   }
