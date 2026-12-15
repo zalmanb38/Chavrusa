@@ -13,6 +13,8 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import synthetic from "@/content/library/synthetic.json";
 import withdrawalsFile from "@/content/library/withdrawals.json";
+import rolesFile from "@/content/library/roles.json";
+import { applyRoles, validateRoles, type RolesFile } from "./roles";
 import { libraryMode, type LibraryMode } from "./release";
 import { buildIndex, type Index } from "./search";
 import { findWorkBySegment, workSlug } from "./view";
@@ -74,6 +76,13 @@ export function loadLibrary(): LoadedLibrary | null {
   });
   if (errors.length > 0) {
     throw new Error(`Torah Library projection refused: ${errors.slice(0, 3).join("; ")}`);
+  }
+  // Roles (TL-UX-10) are a sidecar keyed by resource and work. They are checked against the validated projection, fail closed, and
+  // merged in memory afterwards, so they can never alter a destination, a mapping, a binding or a count.
+  if (source === "catalogue") {
+    const roleErrors = validateRoles(projection, rolesFile);
+    if (roleErrors.length > 0) throw new Error(`Torah Library roles refused: ${roleErrors.slice(0, 3).join("; ")}`);
+    projection = applyRoles(projection, rolesFile as unknown as RolesFile);
   }
   cached = { mode, source, projection, index: buildIndex(projection.works) };
   return cached;
