@@ -1361,8 +1361,12 @@ test("approved unit and relation wording: every locale has every unit (singular 
   assert.equal(d.he.Library.browseStandalone, "מקורות תורניים כלליים");
   assert.equal(d.fr.Library.browseStandalone, "Ressources générales de Torah");
   assert.equal(d.es.Library.browseStandalone, "Recursos generales de Torá");
-  assert.equal(d.en.Library.browseLede, "Every learning resource in the library, whether or not it belongs to a single Sefer.");
-  for (const l of ["en", "he", "fr", "es"]) assert.ok(d[l].Library.browseLede && d[l].Library.browseStandalone, l);
+  const headings = { en: "All Resources", he: "כל המקורות", fr: "Toutes les ressources", es: "Todos los recursos" };
+  for (const l of ["en", "he", "fr", "es"]) {
+    assert.equal(d[l].Library.browseH, headings[l], `${l} All Resources heading`);
+    assert.ok(!Object.hasOwn(d[l].Library, "browseLede"), `${l} obsolete description removed`);
+    assert.ok(d[l].Library.browseStandalone, l);
+  }
 });
 
 test("browse: every approved resource once (350), standalone included, formats partition the catalogue, no association invented", { skip: !real }, () => {
