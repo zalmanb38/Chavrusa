@@ -32,28 +32,64 @@ export function parseBrowseScope(v: string | undefined): BrowseScope {
   return v === "standalone" ? "standalone" : "all";
 }
 
-/** Every resource in the approved projection, each once, in editorial order, narrowed by scope and format. */
-export function browseResources(p: Projection, format: BrowseFormat, scope: BrowseScope): Resource[] {
+// Per-projection index, built once and reused. Keyed by the projection object itself (a WeakMap, so it is released with
+// it). The loaded library is a singleton that is not mutated; as a guard, an index is rebuilt if the works or resources
+// array is replaced or changes length (adding or removing entries). Editing a field of an entry in place is unsupported.
+type BrowseIndex = {
+  /** Resources deduplicated by id (first in editorial order wins) and in editorial order; never handed out directly. */
+  works: Projection["works"];
+  resources: Projection["resources"];
+  workCount: number;
+  resourceCount: number;
+  ordered: readonly Resource[];
+  byWorkId: Map<string, Projection["works"][number]>;
+  subjects: readonly (string | null)[];
+  rank: Map<string | null, number>;
+};
+const indexes = new WeakMap<Projection, BrowseIndex>();
+
+function indexOf(p: Projection): BrowseIndex {
+  const hit = indexes.get(p);
+  if (hit && hit.works === p.works && hit.resources === p.resources && hit.workCount === p.works.length && hit.resourceCount === p.resources.length) return hit;
   const seen = new Set<string>();
-  const out: Resource[] = [];
+  const ordered: Resource[] = [];
   for (const r of [...p.resources].sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))) {
     if (seen.has(r.id)) continue;
     seen.add(r.id);
-    if (scope === "standalone" && r.associations.length > 0) continue;
-    if (!matchesBrowseFormat(r.format, format)) continue;
-    out.push(r);
+    ordered.push(r);
   }
-  return out;
+  const cats = sortSubjects([...new Set([...p.works].sort((a, b) => a.order - b.order).map((w) => w.category))]);
+  const subjects = [...cats, null];
+  const built: BrowseIndex = {
+    works: p.works,
+    resources: p.resources,
+    workCount: p.works.length,
+    resourceCount: p.resources.length,
+    ordered,
+    byWorkId: new Map(p.works.map((w) => [w.id, w])),
+    subjects,
+    rank: new Map(subjects.map((s, i) => [s, i])),
+  };
+  indexes.set(p, built);
+  return built;
+}
+
+/** Every resource in the approved projection, each once, in editorial order, narrowed by scope and format. */
+export function browseResources(p: Projection, format: BrowseFormat, scope: BrowseScope): Resource[] {
+  return indexOf(p).ordered.filter((r) => !(scope === "standalone" && r.associations.length > 0) && matchesBrowseFormat(r.format, format));
 }
 
 export function browseCounts(p: Projection, scope: BrowseScope): Record<BrowseFormat, number> {
-  return {
-    other: browseResources(p, "other", scope).length,
-    all: browseResources(p, "all", scope).length,
-    text: browseResources(p, "text", scope).length,
-    audio: browseResources(p, "audio", scope).length,
-    video: browseResources(p, "video", scope).length,
-  };
+  const counts: Record<BrowseFormat, number> = { other: 0, all: 0, text: 0, audio: 0, video: 0 };
+  for (const r of indexOf(p).ordered) {
+    if (scope === "standalone" && r.associations.length > 0) continue;
+    counts.all++;
+    if (matchesBrowseFormat(r.format, "other")) counts.other++;
+    if (matchesBrowseFormat(r.format, "text")) counts.text++;
+    if (matchesBrowseFormat(r.format, "audio")) counts.audio++;
+    if (matchesBrowseFormat(r.format, "video")) counts.video++;
+  }
+  return counts;
 }
 
 /** The reference label to show on a browse card: only when exactly one association gives it, never a guess among several. */
@@ -64,7 +100,7 @@ export function browseAssociation(r: Resource): Association {
 
 /** Subject of a resource: the category of its earliest associated work in catalogue order; null for general (standalone) resources. */
 export function resourceSubject(p: Projection, r: Resource): string | null {
-  const byId = new Map(p.works.map((w) => [w.id, w]));
+  const byId = indexOf(p).byWorkId;
   const works = r.associations.map((a) => byId.get(a.workId)).filter((w): w is NonNullable<typeof w> => Boolean(w));
   if (works.length === 0) return null;
   return works.reduce((a, b) => (b.order < a.order ? b : a)).category;
@@ -72,19 +108,22 @@ export function resourceSubject(p: Projection, r: Resource): string | null {
 
 /** Subjects in catalogue order, then General (null) last. */
 export function subjectOrder(p: Projection): (string | null)[] {
-  const cats = sortSubjects([...new Set([...p.works].sort((a, b) => a.order - b.order).map((w) => w.category))]);
-  return [...cats, null];
+  return [...indexOf(p).subjects];
 }
 
 /** Resources ordered subject by subject, then by canonical work order, then editorial order. Each resource appears once. */
 export function sortBySubject(p: Projection, list: Resource[]): { subject: string | null; resource: Resource }[] {
-  const byId = new Map(p.works.map((w) => [w.id, w]));
-  const rank = new Map(subjectOrder(p).map((s, i) => [s, i]));
+  const { byWorkId: byId, rank } = indexOf(p);
   const key = (r: Resource) => {
     const ords = r.associations.map((a) => byId.get(a.workId)?.order).filter((o): o is number => o !== undefined);
     return ords.length ? Math.min(...ords) : Infinity;
   };
+  // Subject rank and work-order key are computed once per resource, not once per comparison.
   return list
-    .map((resource) => ({ subject: resourceSubject(p, resource), resource }))
-    .sort((a, b) => (rank.get(a.subject) ?? 99) - (rank.get(b.subject) ?? 99) || key(a.resource) - key(b.resource) || a.resource.order - b.resource.order || a.resource.id.localeCompare(b.resource.id));
+    .map((resource) => {
+      const subject = resourceSubject(p, resource);
+      return { subject, resource, r: rank.get(subject) ?? 99, k: key(resource) };
+    })
+    .sort((a, b) => a.r - b.r || a.k - b.k || a.resource.order - b.resource.order || a.resource.id.localeCompare(b.resource.id))
+    .map(({ subject, resource }) => ({ subject, resource }));
 }
