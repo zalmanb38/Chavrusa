@@ -16,7 +16,7 @@ import withdrawalsFile from "@/content/library/withdrawals.json";
 import { libraryMode, type LibraryMode } from "./release";
 import { buildIndex, type Index } from "./search";
 import { findWorkBySegment, workSlug } from "./view";
-import type { Projection } from "./types";
+import type { Projection, Resource } from "./types";
 import { validateProjection } from "./validate";
 import { applyWithdrawals, parseWithdrawals } from "./withdraw";
 
@@ -24,6 +24,8 @@ export interface LoadedLibrary {
   mode: Exclude<LibraryMode, "off">;
   source: "synthetic" | "private" | "catalogue";
   projection: Projection;
+  /** Resources individually withdrawn (removed from `projection`): kept only so a derived link can never rebuild their destination. */
+  withdrawn: Resource[];
   index: Index;
 }
 
@@ -64,6 +66,7 @@ export function loadLibrary(): LoadedLibrary | null {
   // Withdrawals come off first, so no later stage can see them. The list is
   // committed (IDs only) and read in every mode.
   const withdrawn = parseWithdrawals(withdrawalsFile);
+  const withdrawnResources = projection.resources.filter((r) => withdrawn.has(r.id));
   projection = applyWithdrawals(projection, withdrawn);
 
   // Fail closed: a projection that does not validate is never served.
@@ -75,7 +78,7 @@ export function loadLibrary(): LoadedLibrary | null {
   if (errors.length > 0) {
     throw new Error(`Torah Library projection refused: ${errors.slice(0, 3).join("; ")}`);
   }
-  cached = { mode, source, projection, index: buildIndex(projection.works) };
+  cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works) };
   return cached;
 }
 

@@ -20,6 +20,8 @@ import { buildWorkView } from "@/lib/library/workview";
 import type { Relevance } from "@/lib/library/types";
 import { dafDisplay, heroTitles, safeDecode, refLabel, scopeLabel } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
+import STRUCTURES from "@/content/library/structures.json";
+import type { Structures } from "@/lib/library/referencelinks";
 
 type Props = {
   params: Promise<{ locale: string; work: string }>;
@@ -120,7 +122,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const state: LibraryState = { ref: refRaw || undefined, format, lang, ed: ed || undefined, sec: sec || undefined };
 
-  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec });
+  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec }, STRUCTURES as unknown as Structures, lib.withdrawn);
   const req = view.request;
   const refLine =
     req?.scheme === "bavli"
@@ -195,7 +197,9 @@ export default async function WorkPage({ params, searchParams }: Props) {
     : [];
   const parshaCount = new Set([...parshaItems.map((i) => i.resource.id), ...parshaMefarshim.map((i) => i.resource.id)]).size;
   const unit = t(unitCopyKey(unitOf(work, view.request)));
-  const exactCount = view.byRelevance.exact.length;
+  // A Direct link is an exact answer but never a counted catalogue resource: counts and chips use stored resources only.
+  const exactCount = view.byRelevance.exact.length + (view.derived ? 1 : 0);
+  const hasGroup = (r: Relevance) => view.byRelevance[r].length > 0 || (r === "exact" && view.derived !== null);
   const showing = !["ambiguous-daf", "choose-section", "out-of-range"].includes(view.refStatus);
 
   return (
@@ -512,12 +516,12 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </div>
             ) : null}
 
-            {req && GROUPS.filter((g) => view.byRelevance[g.relevance].length > 0).length > 1 ? (
+            {req && GROUPS.filter((g) => hasGroup(g.relevance)).length > 1 ? (
               <nav aria-label={t("resCount", { count: view.ranked.length })} className="mt-6 flex flex-wrap gap-2">
-                {GROUPS.filter((g) => view.byRelevance[g.relevance].length > 0).map((g) => (
+                {GROUPS.filter((g) => hasGroup(g.relevance)).map((g) => (
                   <a key={g.relevance} href={`#g-${g.relevance}`} className={chip(false)}>
                     {t(g.head)}
-                    <span className="ms-2 text-[13px] opacity-75">{view.byRelevance[g.relevance].length}</span>
+                    {view.byRelevance[g.relevance].length > 0 ? <span className="ms-2 text-[13px] opacity-75">{view.byRelevance[g.relevance].length}</span> : null}
                   </a>
                 ))}
               </nav>
@@ -526,16 +530,18 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {req ? (
               GROUPS.map((g) => {
                 const list = view.byRelevance[g.relevance];
-                if (list.length === 0) return null;
+                const direct = g.relevance === "exact" ? view.derived : null;
+                if (list.length === 0 && !direct) return null;
                 return (
                   <section key={g.relevance} className="mt-9 scroll-mt-6" aria-labelledby={`g-${g.relevance}`}>
                     <h2 id={`g-${g.relevance}`} className="font-serif text-2xl text-[#0e2445]">
                       <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
-                      {t(g.head)} <span className="text-[16px] text-slate-600">· {t("resCount", { count: list.length })}</span>
+                      {t(g.head)} {list.length > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: list.length })}</span> : null}
                     </h2>
                     <Ornament variant="rule" className="mt-2" />
                     <p className="mt-1 text-slate-700">{t(g.desc)}</p>
                     <ul dir="rtl" className={`mt-4 ${ROWS}`}>
+                      {direct ? <ResultCard work={work} locale={locale} compact key={direct.resource.id} item={direct} t={t} showBadge={false} note={t("directLink")} /> : null}
                       {orderRows(list).map((item) => {
                         const isFeatured = view.featured?.item.resource.id === item.resource.id;
                         return (
