@@ -2,6 +2,7 @@ import { Ornament } from "@/components/library/Ornament";
 import { fiveUpRowClass, fourUpRowClass, seferRowClass } from "@/lib/library/grid";
 import BackLinks from "@/components/library/BackLinks";
 import { paginate } from "@/lib/library/browse";
+import { subjectNavLabels } from "@/lib/library/navlabels";
 import { PROMINENT_NAV_SUBJECTS, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, type TalmudKind } from "@/lib/library/subjectnav";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -95,6 +96,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
       ? navGroups.map((g) => ({ collection: g.collection, works: g.works.slice(0, planOf.get(g.collection as string)?.shown ?? g.works.length) }))
       : groupByCollection(list);
   const shownCount = anchorMode ? groups.reduce((n, g) => n + g.works.length, 0) : list.length;
+  const navLabels = subjectNavLabels(t, subject, talmud !== null);
   const talmudQuery = talmud === "yerushalmi" ? "?talmud=yerushalmi" : "";
   const prominent = PROMINENT_NAV_SUBJECTS.includes(category);
   const compactOf = (works: unknown[]) => !q && compactGroup(category, works.length);
@@ -150,7 +152,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
           </p>
         ) : null}
         {talmud ? (
-          <nav aria-label={subject} className="mt-6 flex flex-wrap justify-center gap-2">
+          <nav aria-label={navLabels.talmud} className="mt-6 flex flex-wrap justify-center gap-2">
             {talmudKinds.map((k) => (
               <Link key={k} href={`/library/subject/${slug}${k === "bavli" ? "" : "?talmud=yerushalmi"}`} aria-current={talmud === k ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-5 font-serif text-[18px] ${chipBase} ${talmud === k ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445]"}`}>
                 <span lang="he">{k === "bavli" ? "תלמוד בבלי" : "תלמוד ירושלמי"}</span>
@@ -160,7 +162,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
           </nav>
         ) : null}
         {hasCollections ? (
-          <nav aria-label={subject} className={prominent ? "mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]" : "mt-6"}>
+          <nav aria-label={navLabels.collections} className={prominent ? "mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]" : "mt-6"}>
             <ul dir="rtl" className="flex flex-wrap justify-center gap-2">
               {navGroups.map((g) => {
                 const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
