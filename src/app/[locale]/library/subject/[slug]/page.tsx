@@ -3,6 +3,7 @@ import { fiveUpRowClass, fourUpRowClass, seferRowClass } from "@/lib/library/gri
 import BackLinks from "@/components/library/BackLinks";
 import { paginate } from "@/lib/library/browse";
 import { PROMINENT_NAV_SUBJECTS, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
+import { subjectNavLabels } from "@/lib/library/navlabels";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -63,6 +64,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   // Bavli / Yerushalmi are offered only once verified Yerushalmi Sefarim are catalogued; until then Gemara is one Bavli list.
   const talmudKinds = category === "Gemara" && !q ? talmudKindsIn(inSubject) : [];
   const talmud = selectTalmudKind(talmudKinds, first(sp.talmud));
+  const navLabels = subjectNavLabels(t, subject, talmud !== null);
   const pool = talmud ? inSubject.filter((w) => talmudKindOf(w) === talmud) : inSubject;
   const matched = q
     ? searchWorks(lib.index, q).filter((w) => w.category === category)
@@ -150,7 +152,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
           </p>
         ) : null}
         {talmud ? (
-          <nav aria-label={subject} className="mt-6 flex flex-wrap justify-center gap-2">
+          <nav aria-label={navLabels.talmud} className="mt-6 flex flex-wrap justify-center gap-2">
             {talmudKinds.map((k) => (
               <Link key={k} href={`/library/subject/${slug}${talmudParam(k) ? `?talmud=${talmudParam(k)}` : ""}`} aria-current={talmud === k ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-5 font-serif text-[18px] ${chipBase} ${talmud === k ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445]"}`}>
                 <span lang="he">{k === "bavli" ? "תלמוד בבלי" : k === "yerushalmi" ? "תלמוד ירושלמי" : libraryCollection("he", KETANOS_COLLECTION)}</span>
@@ -160,7 +162,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
           </nav>
         ) : null}
         {hasCollections ? (
-          <nav aria-label={subject} className={prominent ? "mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]" : "mt-6"}>
+          <nav aria-label={navLabels.collections} className={prominent ? "mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]" : "mt-6"}>
             <ul dir="rtl" className="flex flex-wrap justify-center gap-2">
               {navGroups.map((g) => {
                 const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
