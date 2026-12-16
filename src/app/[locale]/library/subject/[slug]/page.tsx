@@ -2,8 +2,8 @@ import { Ornament } from "@/components/library/Ornament";
 import { fiveUpRowClass, fourUpRowClass, seferRowClass } from "@/lib/library/grid";
 import BackLinks from "@/components/library/BackLinks";
 import { paginate } from "@/lib/library/browse";
+import { PROMINENT_NAV_SUBJECTS, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
 import { subjectNavLabels } from "@/lib/library/navlabels";
-import { PROMINENT_NAV_SUBJECTS, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, type TalmudKind } from "@/lib/library/subjectnav";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -63,7 +63,8 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const inSubject = lib.projection.works.filter((w) => w.category === category);
   // Bavli / Yerushalmi are offered only once verified Yerushalmi Sefarim are catalogued; until then Gemara is one Bavli list.
   const talmudKinds = category === "Gemara" && !q ? talmudKindsIn(inSubject) : [];
-  const talmud: TalmudKind | null = talmudKinds.length > 1 ? (first(sp.talmud) === "yerushalmi" ? "yerushalmi" : "bavli") : null;
+  const talmud = selectTalmudKind(talmudKinds, first(sp.talmud));
+  const navLabels = subjectNavLabels(t, subject, talmud !== null);
   const pool = talmud ? inSubject.filter((w) => talmudKindOf(w) === talmud) : inSubject;
   const matched = q
     ? searchWorks(lib.index, q).filter((w) => w.category === category)
@@ -78,7 +79,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const list = pg.items;
   const pageHref = (n: number) =>
     `/library/subject/${slug}${(() => {
-      const u = new URLSearchParams({ ...(q ? { q } : {}), ...(colSel ? { c: first(sp.c) as string } : {}), ...(talmud === "yerushalmi" ? { talmud: "yerushalmi" } : {}), ...(n > 1 ? { page: String(n) } : {}) }).toString();
+      const u = new URLSearchParams({ ...(q ? { q } : {}), ...(colSel ? { c: first(sp.c) as string } : {}), ...(talmudParam(talmud) ? { talmud: talmudParam(talmud) } : {}), ...(n > 1 ? { page: String(n) } : {}) }).toString();
       return u ? `?${u}` : "";
     })()}`;
   const pageChip = (active: boolean) =>
@@ -96,8 +97,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
       ? navGroups.map((g) => ({ collection: g.collection, works: g.works.slice(0, planOf.get(g.collection as string)?.shown ?? g.works.length) }))
       : groupByCollection(list);
   const shownCount = anchorMode ? groups.reduce((n, g) => n + g.works.length, 0) : list.length;
-  const navLabels = subjectNavLabels(t, subject, talmud !== null);
-  const talmudQuery = talmud === "yerushalmi" ? "?talmud=yerushalmi" : "";
+  const talmudQuery = talmudParam(talmud) ? `?talmud=${talmudParam(talmud)}` : "";
   const prominent = PROMINENT_NAV_SUBJECTS.includes(category);
   const compactOf = (works: unknown[]) => !q && compactGroup(category, works.length);
   const chipBase = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
@@ -154,9 +154,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
         {talmud ? (
           <nav aria-label={navLabels.talmud} className="mt-6 flex flex-wrap justify-center gap-2">
             {talmudKinds.map((k) => (
-              <Link key={k} href={`/library/subject/${slug}${k === "bavli" ? "" : "?talmud=yerushalmi"}`} aria-current={talmud === k ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-5 font-serif text-[18px] ${chipBase} ${talmud === k ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445]"}`}>
-                <span lang="he">{k === "bavli" ? "תלמוד בבלי" : "תלמוד ירושלמי"}</span>
-                {locale === "he" ? null : <bdi className="ms-2 text-[14px] opacity-80">{k === "bavli" ? "Talmud Bavli" : "Talmud Yerushalmi"}</bdi>}
+              <Link key={k} href={`/library/subject/${slug}${talmudParam(k) ? `?talmud=${talmudParam(k)}` : ""}`} aria-current={talmud === k ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-5 font-serif text-[18px] ${chipBase} ${talmud === k ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445]"}`}>
+                <span lang="he">{k === "bavli" ? "תלמוד בבלי" : k === "yerushalmi" ? "תלמוד ירושלמי" : libraryCollection("he", KETANOS_COLLECTION)}</span>
+                {locale === "he" ? null : <bdi className="ms-2 text-[14px] opacity-80">{k === "bavli" ? "Talmud Bavli" : k === "yerushalmi" ? "Talmud Yerushalmi" : splitLabel(libraryCollection(locale, KETANOS_COLLECTION)).latin}</bdi>}
               </Link>
             ))}
           </nav>
@@ -234,7 +234,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                 {anchorMode && g.collection && planOf.get(g.collection)?.truncated ? (
                   <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14.5px] text-slate-600">
                     {t("showing", { shown: planOf.get(g.collection)!.shown, total: planOf.get(g.collection)!.total })}
-                    <Link href={`/library/subject/${slug}?c=${subjectSlug(g.collection)}${talmud === "yerushalmi" ? "&talmud=yerushalmi" : ""}`} className="inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                    <Link href={`/library/subject/${slug}?c=${subjectSlug(g.collection)}${talmudParam(talmud) ? `&talmud=${talmudParam(talmud)}` : ""}`} className="inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
                       {t("more")}
                     </Link>
                   </p>

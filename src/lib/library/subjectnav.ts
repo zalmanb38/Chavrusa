@@ -6,17 +6,26 @@
 //    collection, so the Sefarim are one tap away however long the subject grows; "All" returns to the full list.
 //  - A collection of nine or more Sefarim, and every Seder, uses compact cards; smaller collections keep the arch cards.
 
-export type TalmudKind = "bavli" | "yerushalmi";
+export type TalmudKind = "bavli" | "yerushalmi" | "ketanos";
+export const KETANOS_COLLECTION = "Masechtos Ketanos";
+/** Bavli is the default and has no query parameter. */
+export const talmudParam = (k: TalmudKind | null): string => (k === "yerushalmi" || k === "ketanos" ? k : "");
+/** Never select an unavailable kind, including from a stale or malformed URL. */
+export function selectTalmudKind(kinds: readonly TalmudKind[], requested: string | undefined): TalmudKind | null {
+  if (kinds.length < 2) return null;
+  return kinds.find((k) => k === requested) ?? kinds[0];
+}
 
 /** Which Talmud a Gemara work belongs to, from its catalogued title. Everything catalogued today is Bavli. */
-export function talmudKindOf(work: { title: string; hebrewTitle?: string | null }): TalmudKind {
+export function talmudKindOf(work: { title: string; hebrewTitle?: string | null; collection?: string | null }): TalmudKind {
+  if (work.collection === KETANOS_COLLECTION) return "ketanos";
   return /yerushalmi/i.test(work.title) || /ירושלמי/.test(work.hebrewTitle ?? "") ? "yerushalmi" : "bavli";
 }
 
 /** The Talmuds present in a list of Gemara works, Bavli first. Two or more means a Bavli / Yerushalmi switch is offered. */
-export function talmudKindsIn(works: readonly { title: string; hebrewTitle?: string | null }[]): TalmudKind[] {
+export function talmudKindsIn(works: readonly { title: string; hebrewTitle?: string | null; collection?: string | null }[]): TalmudKind[] {
   const have = new Set(works.map(talmudKindOf));
-  return (["bavli", "yerushalmi"] as const).filter((k) => have.has(k));
+  return (["bavli", "yerushalmi", "ketanos"] as const).filter((k) => have.has(k));
 }
 
 /** A bilingual label "עברית — Latin" split into its parts; a Hebrew-only label has no Latin part. */
@@ -26,7 +35,7 @@ export function splitLabel(label: string): { hebrew: string; latin: string | nul
 }
 
 /** Subjects whose collections are Sedarim: always compact. */
-export const SEDER_SUBJECTS: readonly string[] = ["Mishnah", "Gemara"];
+export const SEDER_SUBJECTS: readonly string[] = ["Mishnah", "Gemara", "Tosefta"];
 export const COMPACT_AT = 9;
 
 export function compactGroup(subject: string, count: number): boolean {

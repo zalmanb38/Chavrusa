@@ -66,7 +66,9 @@ test("the subject page: chips are in-page anchors, sections carry the anchors, a
   assert.match(subject, /anchorMode && g\.collection && planOf\.get\(g\.collection\)\?\.truncated/, "a capped section offers its own paged view");
   assert.match(subject, /colSel \? \(\s*<p className="mt-3 text-center">/, "the All link appears only on a scoped view");
   // Bavli / Yerushalmi remains a real filter.
-  assert.match(subject, /\?talmud=yerushalmi/);
+  assert.match(subject, /\?talmud=\$\{talmudParam\(/);
+  assert.match(subject, /selectTalmudKind\(talmudKinds, first\(sp\.talmud\)\)/);
+  assert.match(src("src/lib/library/subjectnav.ts"), /"yerushalmi" \|\| k === "ketanos"/);
 });
 
 test("smooth scrolling is only for visitors who have not asked for reduced motion, and only on pages with section anchors", () => {
