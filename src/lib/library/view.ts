@@ -192,7 +192,7 @@ export function groupByCollection(works: Work[]): { collection: string | null; w
 }
 
 /** Subject order approved by the owner for navigation, filters and grouping. Unknown subjects follow in catalogue order. */
-export const SUBJECT_ORDER = ["Tanach", "Mishnah", "Gemara", "Halacha", "Rambam", "Midrash", "Chabad Chassidus", "Chassidus", "Kabbalah", "Mussar and Hashkafa"];
+export const SUBJECT_ORDER = ["Tanach", "Mishnah", "Tosefta", "Gemara", "Halacha", "Rambam", "Midrash", "Chabad Chassidus", "Chassidus", "Kabbalah", "Mussar and Hashkafa", "Tefillah"];
 
 export function sortSubjects<T extends string>(categories: readonly T[]): T[] {
   const rank = (c: string) => {

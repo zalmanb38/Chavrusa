@@ -6,6 +6,7 @@ import { loadLib } from "./library-ts.mjs";
 
 const g = loadLib("grid");
 const nav = loadLib("subjectnav");
+const view = loadLib("view");
 const catalogue = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
 const src = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
@@ -44,7 +45,9 @@ test("the seven Rebbeim are the Chabad Chassidus collections, in chronological c
 test("Gemara and Mishnayos each have the six Sedarim, so quick Seder navigation has six stops", () => {
   for (const subject of ["Gemara", "Mishnah"]) {
     const names = new Set(catalogue.works.filter((w) => w.category === subject).map((w) => w.collection));
-    assert.deepEqual([...names].sort(), ["Kodashim", "Moed", "Nashim", "Nezikin", "Taharos", "Zeraim"]);
+    const sedarim = ["Kodashim", "Moed", "Nashim", "Nezikin", "Taharos", "Zeraim"];
+    const allowed = subject === "Gemara" && names.has(nav.KETANOS_COLLECTION) ? [...sedarim, nav.KETANOS_COLLECTION].sort() : sedarim;
+    assert.deepEqual([...names].sort(), allowed);
   }
 });
 
@@ -60,12 +63,13 @@ test("Bavli and Yerushalmi are told apart; the switch appears only when both exi
   const gemara = catalogue.works.filter((w) => w.category === "Gemara");
   const kinds = nav.talmudKindsIn(gemara);
   assert.ok(kinds.length >= 1 && kinds[0] === "bavli", "Bavli always leads");
-  assert.deepEqual(kinds, gemara.some((w) => nav.talmudKindOf(w) === "yerushalmi") ? ["bavli", "yerushalmi"] : ["bavli"]);
-  assert.equal(kinds.length > 1, gemara.some((w) => nav.talmudKindOf(w) === "yerushalmi"), "the switch appears only with a Yerushalmi Sefer");
+  assert.deepEqual(kinds.filter((k) => k !== "ketanos"), gemara.some((w) => nav.talmudKindOf(w) === "yerushalmi") ? ["bavli", "yerushalmi"] : ["bavli"]);
+  assert.equal(kinds.includes("ketanos"), gemara.some((w) => w.collection === nav.KETANOS_COLLECTION));
+  assert.equal(kinds.length > 1, gemara.some((w) => nav.talmudKindOf(w) !== "bavli"), "the switch appears only with a distinct kind");
   // Both scenarios, on synthetic expansions of the catalogue.
   assert.deepEqual(nav.talmudKindsIn([bavli, bavli, { title: "Rashi on Brachos", hebrewTitle: "רש״י על ברכות" }]), ["bavli"], "Bavli-only scenario, no switch");
   const withYer = [...gemara, { title: "Talmud Yerushalmi: Brachos", hebrewTitle: "תלמוד ירושלמי — ברכות" }];
-  assert.deepEqual(nav.talmudKindsIn(withYer), ["bavli", "yerushalmi"], "combined Bavli and Yerushalmi scenario");
+  assert.deepEqual(nav.talmudKindsIn(withYer).filter((k) => k !== "ketanos"), ["bavli", "yerushalmi"], "combined Bavli and Yerushalmi scenario");
 });
 
 test("bilingual collection labels split Hebrew first", () => {
@@ -116,4 +120,106 @@ test("signed-in navigation order: Browse, Requests, Torah Library, My Profile, F
   const order = ["/browse", "/requests", "...libraryLink", "/profile", "/#faq", "/admin"].map((k) => block.indexOf(k));
   assert.ok(order.every((i) => i > 0), "all entries present");
   assert.deepEqual([...order].sort((a, b) => a - b), order, "in the requested order");
+});
+
+
+test("Tosefta uses six Sedarim and Ketanos is a distinct kind, with safe URL fallback", () => {
+  const tos = catalogue.works.filter((w) => w.category === "Tosefta");
+  if (tos.length) assert.deepEqual([...new Set(tos.map((w) => w.collection))].sort(), ["Kodashim", "Moed", "Nashim", "Nezikin", "Taharos", "Zeraim"]);
+  assert.equal(nav.compactGroup("Tosefta", 1), true);
+  const bavli = { title: "Talmud Bavli: Brachos" };
+  const yer = { title: "Talmud Yerushalmi: Brachos" };
+  const ketanos = { title: "Avot DeRabbi Natan", collection: nav.KETANOS_COLLECTION };
+  assert.equal(nav.talmudKindOf(ketanos), "ketanos");
+  assert.deepEqual(nav.talmudKindsIn([ketanos,bavli,yer]), ["bavli","yerushalmi","ketanos"]);
+  assert.equal(nav.selectTalmudKind(["bavli","yerushalmi"],"ketanos"), "bavli");
+  assert.equal(nav.selectTalmudKind(["bavli","ketanos"],"yerushalmi"), "bavli");
+  assert.equal(nav.selectTalmudKind(["bavli","ketanos"],"ketanos"), "ketanos");
+  assert.equal(nav.selectTalmudKind(["bavli"],"ketanos"), null);
+  assert.equal(nav.selectTalmudKind([],undefined), null);
+  assert.equal(nav.talmudParam("bavli"), "");
+  assert.equal(nav.talmudParam("yerushalmi"), "yerushalmi");
+  assert.equal(nav.talmudParam("ketanos"), "ketanos");
+});
+test("approved Tefillah and Tosefta order and multilingual labels", () => {
+  const order = view.SUBJECT_ORDER;
+  assert.equal(order.indexOf("Tosefta"), order.indexOf("Mishnah")+1);
+  assert.equal(order.indexOf("Tefillah"), order.indexOf("Mussar and Hashkafa")+1);
+  const tf = catalogue.works.filter((w) => w.category === "Tefillah");
+  const ok = ["Chabad Tefillah","Haggados","Machzorim","Other Tefillos","Piyutim","Selichos","Siddurim"];
+  assert.deepEqual([...new Set(tf.map((w) => w.collection))].sort(),ok);
+  const copy = JSON.parse(src("src/content/library/draft-copy.json"));
+  const expected = {
+  "en": {
+    "cat": {
+      "Tefillah": "Tefillah (Prayer)",
+      "Tosefta": "Tosefta"
+    },
+    "coll": {
+      "Siddurim": "סידורים — Siddurim",
+      "Machzorim": "מחזורים — Machzorim",
+      "Selichos": "סליחות — Selichos",
+      "Haggados": "הגדות — Haggados",
+      "Piyutim": "פיוטים — Piyutim",
+      "Chabad Tefillah": "תפילת חב״ד — Chabad Tefillah",
+      "Other Tefillos": "תפילות נוספות — Other Tefillos",
+      "Maharal": "מהר״ל — Maharal",
+      "Masechtos Ketanos": "מסכתות קטנות — Masechtos Ketanos"
+    }
+  },
+  "he": {
+    "cat": {
+      "Tefillah": "תפילה",
+      "Tosefta": "תוספתא"
+    },
+    "coll": {
+      "Siddurim": "סידורים",
+      "Machzorim": "מחזורים",
+      "Selichos": "סליחות",
+      "Haggados": "הגדות",
+      "Piyutim": "פיוטים",
+      "Chabad Tefillah": "תפילת חב״ד",
+      "Other Tefillos": "תפילות נוספות",
+      "Maharal": "מהר״ל",
+      "Masechtos Ketanos": "מסכתות קטנות"
+    }
+  },
+  "fr": {
+    "cat": {
+      "Tefillah": "Prière",
+      "Tosefta": "Tossefta"
+    },
+    "coll": {
+      "Siddurim": "סידורים — Siddourim",
+      "Machzorim": "מחזורים — Mahzorim",
+      "Selichos": "סליחות — Sélihot",
+      "Haggados": "הגדות — Haggadot",
+      "Piyutim": "פיוטים — Piyoutim",
+      "Chabad Tefillah": "תפילת חב״ד — Prière Habad",
+      "Other Tefillos": "תפילות נוספות — Autres prières",
+      "Maharal": "מהר״ל — Maharal",
+      "Masechtos Ketanos": "מסכתות קטנות — Massekhtot Ketanot"
+    }
+  },
+  "es": {
+    "cat": {
+      "Tefillah": "Tefilá (Oración)",
+      "Tosefta": "Tosefta"
+    },
+    "coll": {
+      "Siddurim": "סידורים — Sidurim",
+      "Machzorim": "מחזורים — Majzorim",
+      "Selichos": "סליחות — Selijot",
+      "Haggados": "הגדות — Hagadot",
+      "Piyutim": "פיוטים — Piyutim",
+      "Chabad Tefillah": "תפילת חב״ד — Tefilá Jabad",
+      "Other Tefillos": "תפילות נוספות — Otras tefilot",
+      "Maharal": "מהר״ל — Maharal",
+      "Masechtos Ketanos": "מסכתות קטנות — Masejtot Ketanot"
+    }
+  }
+};
+  for (const [l, labels] of Object.entries(expected)) {
+    for (const [kind, pairs] of Object.entries(labels)) for (const [k,v] of Object.entries(pairs)) assert.equal(copy[l].Library[kind][k],v,l+" "+k);
+  }
 });
