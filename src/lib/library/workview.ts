@@ -125,6 +125,17 @@ function cmp(a: number[], b: number[]): number {
 /** Stored primary text, as opposed to commentary, audio or a landing page: only these can make a Direct link redundant. */
 const PRIMARY_TEXT = new Set(["text_reference", "text_selection"]);
 
+/**
+ * Plain primary text of `workId`: a TEXT resource (never audio/video) with a primary-text relationship, no structured commentary link,
+ * and the Main Text role. An explicit role never replaces the format and relationship checks, so a mislabelled audio or unrelated
+ * resource can neither be promoted to the exact chapter nor hide a Direct link.
+ */
+const isPlainPrimaryText = (i: Classified, workId: string): boolean =>
+  i.resource.format === "text" &&
+  PRIMARY_TEXT.has(i.association.relationship) &&
+  !i.association.commentary &&
+  roleOf(i.resource, i.association, workId) === "main";
+
 export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structures?: Structures | null, withdrawn: readonly Resource[] = []): WorkView {
   const box = work.scheme === "bavli" ? "bavli" : work.scheme === "numeric" ? "numeric" : null;
   // Commentary on this work (Mefarshim) is never base-text coverage: it is listed in its own section.
@@ -214,9 +225,7 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
         const sc = i.association.scope;
         const whole =
           i.relevance === "partial" &&
-          PRIMARY_TEXT.has(i.association.relationship) &&
-          !i.association.commentary &&
-          roleOf(i.resource, i.association, work.id) === "main" &&
+          isPlainPrimaryText(i, work.id) &&
           sc?.scheme === "numeric" && !sc.section && sc.portion === undefined &&
           sc.from.length === 2 && sc.to.length === 2 && sc.from[0] === c && sc.to[0] === c && sc.from[1] === 1 && sc.to[1] === last;
         return whole ? { ...i, relevance: "exact" as Relevance } : i;
@@ -349,16 +358,12 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
         resource: { id: derivedId(work.id, link.key), url: link.url, title: `${work.title} ${link.key}`, provider: link.provider, format: "text", language: null, associations: [], order: -1 },
       };
       const visible = matchesFormat("text", q.format ?? "all") && filterByLanguage([item], q.lang ?? []).length > 0;
-      // Only an ELIGIBLE card can make the Direct link redundant: visible, not edition-blocked, plain primary text of this work (never a
-      // commentary, Targum or lesson, whether by structured link or by role), from the same provider. Same-URL stored text counts only if eligible too.
-      const eligible = (i: Classified) =>
-        i.resource.format === "text" &&
-        i.resource.provider === link.provider &&
-        PRIMARY_TEXT.has(i.association.relationship) &&
-        !i.association.commentary &&
-        roleOf(i.resource, i.association, work.id) === "main" &&
-        !blocked.has(i.resource.id);
-      const satisfied = ranked.some((i) => eligible(i) && (i.relevance === "exact" || i.resource.url === link.url));
+      // Only an EXACT, eligible card can make the Direct link redundant: plain primary text of this work (see isPlainPrimaryText), from the
+      // same provider, not edition-blocked. A partial card never does, even at the same URL: it is listed as Partial and the exact answer
+      // must still be offered.
+      const satisfied = ranked.some(
+        (i) => i.relevance === "exact" && i.resource.provider === link.provider && isPlainPrimaryText(i, work.id) && !blocked.has(i.resource.id),
+      );
       // A chosen edition is a promise about which edition is shown; a Direct link makes no edition claim, so it steps aside.
       if (visible && !satisfied && !edValid) derived = item;
     }

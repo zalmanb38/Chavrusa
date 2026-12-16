@@ -71,7 +71,20 @@ test("sidecar integrity: valid against the catalogue, no ambiguous association p
   assert.deepEqual(rl.duplicateAssociationKeys(cat), []);
   const dup = { resources: [cat.resources[0], { ...cat.resources[0] }] };
   assert.ok(rl.duplicateAssociationKeys(dup).length > 0);
-  assert.ok(rl.validateRoles(dup, { roles: {} }).length === 0 && rl.usableRoles(dup, new Set(), { roles: { [Object.keys(file.roles)[0]]: "commentary" } }).problems.length >= 0);
+  // an ambiguous pair (same resource AND work twice, whether as two resource objects or two associations of one resource) is never usable
+  const r0 = cat.resources[0], k0 = rl.roleKey(r0.id, r0.associations[0].workId);
+  assert.deepEqual(rl.duplicateAssociationKeys(dup), [k0]);
+  const twice = { resources: [{ ...r0, associations: [r0.associations[0], { ...r0.associations[0] }] }] };
+  assert.deepEqual(rl.duplicateAssociationKeys(twice), [k0]);
+  for (const d of [dup, twice]) {
+    const asRole = { roles: { [k0]: "additional" } };
+    assert.ok(rl.validateRoles(d, asRole).some((e) => /ambiguous/.test(e)), "strict check names the ambiguity");
+    const u = rl.usableRoles(d, new Set(), asRole);
+    assert.deepEqual(u.roles, {}, "the ambiguous key is not used");
+    assert.ok(u.problems.some((e) => /ambiguous/.test(e)));
+    assert.deepEqual(rl.validateRoles(d, { roles: {} }), [], "an empty table has nothing ambiguous to refuse");
+  }
+  assert.deepEqual(rl.duplicateAssociationKeys({ resources: [r0] }), [], "a single association is not a duplicate");
   for (const [k, role] of Object.entries(file.roles)) assert.ok(rl.ROLES.includes(role), k);
   assert.ok(Object.keys(file.roles).every((k) => k in file.source), "every role has a recorded source");
 });
@@ -132,4 +145,61 @@ test("withdrawing one released resource never fails release validation; a stray 
   assert.ok(val.validateProjection(p, { requireRelease: true }).some((e) => /not in the projection/.test(e)));
   // a withdrawn resource that reappears in the projection is still refused
   assert.ok(val.validateProjection(cat, { withdrawnIds: withdrawn, requireRelease: true }).some((e) => /was withdrawn/.test(e)));
+});
+
+test("a partial stored primary-text card never suppresses the exact Direct link, even at the same URL (positive and negative)", () => {
+  const work = { id: "W9001", title: "Synthetic", hebrewTitle: null, category: "Tanach", collection: null, author: null, scheme: "numeric", aliases: [], order: 1 };
+  const landing = { id: "R9000", url: "https://www.sefaria.org/Genesis", title: "Landing", provider: "Sefaria", format: "text", language: null, associations: [{ workId: "W9001", relationship: "work_landing", referenceLabel: "x", scope: { scheme: "unparsed" } }], order: 1 };
+  const card = (id, from, to, url, extra = {}) => ({ id, url, title: id, provider: "Sefaria", format: "text", language: null, order: 2, associations: [{ workId: "W9001", relationship: "text_reference", referenceLabel: id, scope: { scheme: "numeric", from, to }, ...extra }] });
+  const run = (resources, ref) => wv.buildWorkView({ schema: "chavrusa-library-projection-1", works: [work], resources: [landing, ...resources] }, work, { ref }, SYN);
+  const URL11 = "https://www.sefaria.org/Genesis.1.1";
+  const partial = card("R9101", [1, 1], [1, 5], URL11);
+  const v = run([partial], "1:1");
+  assert.equal(v.byRelevance.partial.length, 1, "fixture really is Partial");
+  assert.equal(v.byRelevance.exact.length, 0);
+  assert.ok(v.derived, "NEGATIVE: partial card at the same URL does not suppress the exact Direct link");
+  assert.equal(v.derived.resource.url, URL11);
+  // POSITIVE: an exact eligible card does
+  const exact = run([card("R9102", [1, 1], [1, 1], URL11)], "1:1");
+  assert.equal(exact.byRelevance.exact.length, 1);
+  assert.equal(exact.derived, null);
+  // a partial card plus an exact one: still suppressed by the exact one only
+  assert.equal(run([partial, card("R9102", [1, 1], [1, 1], "https://www.sefaria.org/other")], "1:1").derived, null);
+});
+
+test("an explicit Main Text role never bypasses format and relationship: audio and unrelated resources are not promoted to the exact chapter or hide the Direct link", () => {
+  const work = { id: "W9001", title: "Synthetic", hebrewTitle: null, category: "Tanach", collection: null, author: null, scheme: "numeric", aliases: [], order: 1 };
+  const landing = { id: "R9000", url: "https://www.sefaria.org/Genesis", title: "Landing", provider: "Sefaria", format: "text", language: null, associations: [{ workId: "W9001", relationship: "work_landing", referenceLabel: "x", scope: { scheme: "unparsed" } }], order: 1 };
+  const whole = { scheme: "numeric", from: [1, 1], to: [1, 31] };
+  const mk = (id, format, relationship, extra = {}) => ({ id, url: `https://www.sefaria.org/${id}`, title: id, provider: "Sefaria", format, language: null, order: 2, associations: [{ workId: "W9001", relationship, referenceLabel: id, scope: whole, role: "main", ...extra }] });
+  const run = (resources, ref) => wv.buildWorkView({ schema: "chavrusa-library-projection-1", works: [work], resources: [landing, ...resources] }, work, { ref }, SYN);
+  // POSITIVE control: plain text, text_reference, explicit main -> promoted, and it satisfies the Direct link for that chapter
+  const good = run([mk("R9201", "text", "text_reference")], "1");
+  assert.deepEqual(good.byRelevance.exact.map((i) => i.resource.id), ["R9201"]);
+  assert.equal(good.derived, null);
+  // NEGATIVE: every ineligible shape keeps Partial/Related and the Direct link stays
+  for (const [id, format, rel] of [["R9202", "audio", "text_reference"], ["R9203", "video", "text_selection"], ["R9204", "text", "related_material"], ["R9205", "text", "lesson_on_reference"], ["R9206", "audio", "related_material"], ["R9207", "text", "discovery"]]) {
+    const v = run([mk(id, format, rel)], "1");
+    assert.ok(!v.byRelevance.exact.some((i) => i.resource.id === id), `${id} (${format}/${rel}) must not become exact`);
+    assert.ok(v.derived, `${id} (${format}/${rel}) must not hide the Direct link`);
+  }
+  // and the same through the exact-verse path: an exact audio card with an explicit main role does not hide the Direct link
+  const exactAudio = { ...mk("R9208", "audio", "text_reference"), associations: [{ workId: "W9001", relationship: "text_reference", referenceLabel: "x", scope: { scheme: "numeric", from: [1, 1], to: [1, 1] }, role: "main" }] };
+  assert.ok(run([exactAudio], "1:1").derived, "exact audio card with explicit main role");
+});
+
+test("editorial flags resolved by evidence, not promotion: every Rambam-on-Mishnah resource is Meforshim on its Mishnah and Main Text on Pirush Hamishnayos; Minei Targuma stays Meforshim", () => {
+  const rm = cat.resources.filter((r) => /Rambam on Mishnah|Mishnah Commentary of Rambam/i.test(r.title));
+  assert.equal(rm.length, 63);
+  for (const r of rm) {
+    for (const a of r.associations) {
+      const own = a.workId === "W0189";
+      const role = rl.roleOf(r, { ...a, role: file.roles[rl.roleKey(r.id, a.workId)] }, a.workId);
+      assert.equal(role, own ? "main" : "commentary", `${r.id}|${a.workId}`);
+    }
+  }
+  for (const w of ["W0001", "W0002", "W0003", "W0004", "W0005"]) assert.equal(file.roles[rl.roleKey("R3039", w)], "commentary", "Sefaria files Minei Targuma on Torah as a Commentary (Acharonim on Tanakh), not a Targum");
+  const count = {};
+  for (const v of Object.values(file.roles)) count[v] = (count[v] ?? 0) + 1;
+  assert.deepEqual(count, { additional: 17, commentary: 2029, main: 1, targum: 40 }, "no blanket promotion: the sidecar is unchanged");
 });
