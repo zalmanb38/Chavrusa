@@ -1498,3 +1498,16 @@ test("canonical card titles: Hebrew and transliterated units always correspond (
   }
   assert.ok(checked > 50, "checked " + checked);
 });
+
+// Owner-approved legacy scope corrections; exercise the actual committed catalogue, not the optional private projection.
+test("R0042 and R0044 keep their destinations but cannot masquerade as unqualified chapter references", () => {
+  const catalogue = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
+  const association = (id) => catalogue.resources.find((r) => r.id === id).associations[0];
+  const chapter = { workId: "W0192", scheme: "numeric", parts: [1] };
+  assert.equal(cls.associationRelevance(association("R0043"), chapter), "exact");
+  assert.equal(cls.associationRelevance(association("R0044"), chapter), "related");
+  const treatise = { workId: "W0191", scheme: "numeric", parts: [1, 4] };
+  assert.equal(cls.associationRelevance(association("R0042"), treatise), "related");
+  assert.equal(cls.associationRelevance(association("R0042"), { ...treatise, section: "First Treatise" }), "related");
+  assert.equal(cls.associationRelevance(association("R0042"), { ...treatise, section: "Tenth Treatise" }), "exact");
+});
