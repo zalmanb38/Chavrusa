@@ -43,6 +43,13 @@ export function compactGroup(subject: string, count: number): boolean {
 }
 
 /** Subjects whose collection navigation is shown prominently (boxed, larger): the seven Rebbeim. */
+/** Works listed first within their collection on a subject page (ordering only, no new wording): the Kitzur Shulchan Aruch, the code a beginner can learn straight through. */
+export const LEAD_WORK_IDS: readonly string[] = ["W0179"];
+export function leadFirst<T extends { id: string; order: number }>(works: readonly T[]): T[] {
+  const rank = (w: T) => (LEAD_WORK_IDS.includes(w.id) ? 0 : 1);
+  return [...works].sort((a, b) => rank(a) - rank(b) || a.order - b.order);
+}
+
 export const PROMINENT_NAV_SUBJECTS: readonly string[] = ["Chabad Chassidus"];
 
 // ── Same-page section navigation ─────────────────────────────────────────────────────────────────────────────────────────

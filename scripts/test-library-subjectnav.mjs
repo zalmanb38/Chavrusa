@@ -223,3 +223,12 @@ test("approved Tefillah and Tosefta order and multilingual labels", () => {
     for (const [kind, pairs] of Object.entries(labels)) for (const [k,v] of Object.entries(pairs)) assert.equal(copy[l].Library[kind][k],v,l+" "+k);
   }
 });
+
+test("Kitzur Shulchan Aruch leads its collection on the Halacha page; other order is unchanged", () => {
+  const cat = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
+  const halacha = cat.works.filter((w) => w.category === "Halacha");
+  const out = nav.leadFirst(halacha);
+  assert.equal(out[0].id, "W0179");
+  assert.deepEqual(out.slice(1).map((w) => w.id), halacha.filter((w) => w.id !== "W0179").sort((a, b) => a.order - b.order).map((w) => w.id));
+  assert.equal(out.length, halacha.length);
+});
