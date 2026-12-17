@@ -124,6 +124,7 @@ export default async function LocaleLayout({
   }
 
   const t = await getTranslations("Common");
+  const tNav = await getTranslations("Nav");
 
   return (
     <html
@@ -142,6 +143,9 @@ export default async function LocaleLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <NextIntlClientProvider locale={locale as Locale}>
+          <a href="#main-content" className="skip-link">
+            {tNav("skipToContent")}
+          </a>
           <NavBar
             signedIn={Boolean(user)}
             isAdmin={isAdmin}
