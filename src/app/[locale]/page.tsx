@@ -99,7 +99,7 @@ export default async function HomePage({
           and would otherwise leave the frame feathered.
           Take the blur off only when a real photograph replaces this
           file, not when someone decides the hero looks soft. */}
-      <div className="relative h-[230px] w-full sm:hidden">
+      <div className="relative h-[230px] w-full overflow-hidden sm:hidden">
         <Image
           src="/photos/p1-gemara-shtender.jpg"
           alt=""
