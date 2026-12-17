@@ -147,7 +147,7 @@ export default async function LocaleLayout({
             isAdmin={isAdmin}
             unreadMessages={unreadMessages}
           />
-          <main className="flex-1">
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             {suspended ? (
               <MessageScreen
                 title={t("suspendedTitle")}
