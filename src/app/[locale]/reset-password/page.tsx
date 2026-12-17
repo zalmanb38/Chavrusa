@@ -7,7 +7,6 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
 import PasswordField from "@/components/PasswordField";
-import { passwordProblem } from "@/lib/password-policy";
 import AuthCard from "@/components/AuthCard";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
@@ -133,13 +132,12 @@ export default function ResetPasswordPage() {
       return;
     }
 
-    // The one shared rule (lib/password-policy.ts), mirrored from the Auth
-    // policy so the rejection arrives before a round-trip.
-    const problem = passwordProblem(password);
-    if (problem) {
-      setError(
-        problem === "tooShort" ? t("passwordHint") : t("passwordNeedsLetterAndDigit"),
-      );
+    // Mirrors the Auth policy (a letter and a digit), checked here so the
+    // rejection arrives while someone is still looking at the field rather
+    // than after a round-trip. The letter test is Unicode-aware: on a site
+    // read in Hebrew and French, a letter is not only a-z.
+    if (!/\p{L}/u.test(password) || !/[0-9]/.test(password)) {
+      setError(t("passwordNeedsLetterAndDigit"));
       return;
     }
 
