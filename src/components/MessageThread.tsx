@@ -4,7 +4,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import ErrorNote from "@/components/ErrorNote";
-import { MAX_MESSAGE_LENGTH, mergeThreadMessages, type Message } from "@/lib/messages";
+import {
+  MAX_MESSAGE_LENGTH,
+  findDeliveredSend,
+  mergeThreadMessages,
+  type Message,
+} from "@/lib/messages";
 import UserText from "@/components/UserText";
 import SafetyReminder from "@/components/SafetyReminder";
 
@@ -46,6 +51,20 @@ export default function MessageThread({
   const sendInFlight = useRef(false);
   const attempted = useRef(new Set<string>());
   const readWrites = useRef(Promise.resolve());
+  // A send whose answer was lost: what was typed, and which messages were
+  // already in the thread, so a refreshed thread can tell us if it landed.
+  const unconfirmed = useRef<{ body: string; knownIds: Set<string> } | null>(null);
+
+  useEffect(() => {
+    const pending = unconfirmed.current;
+    if (!pending) return;
+    if (!findDeliveredSend(initialMessages, viewerId, pending.body, pending.knownIds)) return;
+    unconfirmed.current = null;
+    // It did arrive. Clear the draft (unless they have since typed
+    // something else) so that "try again" does not post it twice.
+    setBody((current) => (current.trim() === pending.body ? "" : current));
+    setError(null);
+  }, [initialMessages, viewerId]);
 
   useEffect(() => {
     const fresh = initialMessages.filter(
@@ -111,6 +130,13 @@ export default function MessageThread({
       router.refresh();
     } catch {
       setError(t("sendFailed"));
+      // The request may have reached the server before the connection
+      // dropped. Reload the thread to find out.
+      unconfirmed.current = {
+        body: trimmed,
+        knownIds: new Set([...initialMessages, ...sent].map((m) => m.id)),
+      };
+      router.refresh();
     } finally {
       sendInFlight.current = false;
       setSending(false);

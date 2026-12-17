@@ -39,3 +39,26 @@ export function mergeThreadMessages(snapshot: Message[], sent: Message[]): Messa
       || a.id.localeCompare(b.id);
   });
 }
+
+/**
+ * After a send whose answer never arrived (the network dropped mid-request),
+ * did the message in fact get stored? Looks for a message of the viewer's
+ * with the same text that was not in the thread before the attempt.
+ *
+ * Without this, a retry after a lost acknowledgement posts the same words
+ * twice. Ids rather than clocks: the browser's clock and the database's
+ * need not agree.
+ */
+export function findDeliveredSend(
+  messages: Message[],
+  viewerId: string,
+  body: string,
+  knownIds: ReadonlySet<string>,
+): Message | null {
+  const wanted = body.trim();
+  return (
+    messages.find(
+      (m) => m.sender_id === viewerId && !knownIds.has(m.id) && m.body.trim() === wanted,
+    ) ?? null
+  );
+}
