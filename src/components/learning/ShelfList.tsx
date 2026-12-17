@@ -47,14 +47,19 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
   const [busy, setBusy] = useState(false);
 
   async function patch(body: Record<string, string>, ok: string) {
+    if (busy) return;
     setBusy(true);
     setFeedback("");
     try {
       const res = await fetch("/api/learning/shelf", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: entry.id, ...body }) });
+      // Gone already (removed in another tab, say): reload the list so it stops offering it.
+      if (res.status === 404) router.refresh();
       if (!res.ok) throw new Error("failed");
       setFeedback(ok);
       router.refresh();
     } catch {
+      // Never leave a status on screen that was not stored. A typed note is kept, so it can be tried again.
+      if ("status" in body) setStatus(entry.status);
       setFeedback(labels.failed);
     } finally {
       setBusy(false);
@@ -62,6 +67,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
   }
 
   async function remove() {
+    if (busy) return;
     setBusy(true);
     try {
       const res = await fetch(`/api/learning/shelf?id=${encodeURIComponent(entry.id)}`, { method: "DELETE" });
@@ -91,8 +97,8 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
           <select
             id={`st-${entry.id}`}
             value={status}
-            disabled={busy}
-            onChange={(e) => { const v = e.target.value as ShelfStatus; setStatus(v); void patch({ status: v }, ""); }}
+            aria-disabled={busy}
+            onChange={(e) => { if (busy) return; const v = e.target.value as ShelfStatus; setStatus(v); void patch({ status: v }, ""); }}
             className={`min-h-11 rounded-full border px-4 text-[14.5px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${STATUS_STYLE[status]}`}
           >
             {(Object.keys(labels.statuses) as ShelfStatus[]).map((s) => (
@@ -106,7 +112,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
               <a href={`/${locale}${entry.href}`} className="inline-flex min-h-11 items-center rounded-full bg-[#0e2445] px-5 text-[14.5px] font-semibold text-white hover:bg-[#143765] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.open}</a>
             )
           ) : null}
-          <button type="button" onClick={remove} disabled={busy} className="inline-flex min-h-11 items-center rounded-full border border-[#d9dee6] bg-white px-4 text-[14.5px] text-[#55657c] hover:border-[#9b2c2c] hover:text-[#9b2c2c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.remove}</button>
+          <button type="button" onClick={remove} aria-disabled={busy} className="inline-flex min-h-11 items-center rounded-full border border-[#d9dee6] bg-white px-4 text-[14.5px] text-[#55657c] hover:border-[#9b2c2c] hover:text-[#9b2c2c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.remove}</button>
         </div>
       </div>
       <details className="mt-2" open={note.length > 0 ? true : undefined}>
@@ -121,7 +127,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
             aria-label={labels.noteLabel}
             className="w-full rounded-lg border border-[#d9dee6] bg-white px-3 py-2 text-[15px] text-[#1b2430] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
           />
-          <button type="button" disabled={busy || note.trim() === entry.note} onClick={() => patch({ note }, labels.noteSaved)} className="mt-1 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] px-5 text-[14.5px] font-semibold text-[#0e2445] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.noteSave}</button>
+          <button type="button" aria-disabled={busy || note.trim() === entry.note} onClick={() => { if (note.trim() !== entry.note) void patch({ note }, labels.noteSaved); }} className="mt-1 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] px-5 text-[14.5px] font-semibold text-[#0e2445] aria-disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.noteSave}</button>
         </div>
       </details>
       {entry.chavrusaHref ? (

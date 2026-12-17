@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export interface SettingsLabels {
@@ -20,14 +21,28 @@ export default function SettingsForm({
   const [v, setV] = useState(initial);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const router = useRouter();
+
+  // "Delete my learning data" refreshes this page underneath the form: show what is stored now, not what used to be.
+  const stored = `${initial.timezone}|${initial.location}|${initial.week_starts_on}`;
+  const [from, setFrom] = useState(stored);
+  if (from !== stored) {
+    setFrom(stored);
+    if (stored !== `${v.timezone}|${v.location}|${v.week_starts_on}`) {
+      setV(initial);
+      setMsg("");
+    }
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
     setMsg("");
     try {
       const res = await fetch("/api/learning/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v) });
       setMsg(res.ok ? labels.saved : labels.failed);
+      if (res.ok) router.refresh();
     } catch {
       setMsg(labels.failed);
     } finally {
@@ -59,7 +74,7 @@ export default function SettingsForm({
         </select>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={busy} className="inline-flex min-h-11 items-center rounded-full bg-[#0e2445] px-6 text-[15px] font-semibold text-white hover:bg-[#143765] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.save}</button>
+        <button type="submit" aria-disabled={busy} className="inline-flex min-h-11 items-center rounded-full bg-[#0e2445] px-6 text-[15px] font-semibold text-white hover:bg-[#143765] aria-disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.save}</button>
         <p role="status" aria-live="polite" className={msg ? "text-[14.5px] text-[#35603c]" : "sr-only"}>{msg}</p>
       </div>
     </form>

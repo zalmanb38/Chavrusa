@@ -28,6 +28,7 @@ export default function DataControls({ labels }: { labels: DataLabels }) {
   }, [asking]);
 
   async function download() {
+    if (busy) return;
     setBusy(true);
     setMsg("");
     try {
@@ -50,6 +51,7 @@ export default function DataControls({ labels }: { labels: DataLabels }) {
   }
 
   async function wipe() {
+    if (busy) return;
     setBusy(true);
     try {
       const res = await fetch("/api/learning/data", { method: "DELETE" });
@@ -63,11 +65,11 @@ export default function DataControls({ labels }: { labels: DataLabels }) {
     }
   }
 
-  const pill = "inline-flex min-h-11 items-center rounded-full border px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] disabled:opacity-60";
+  const pill = "inline-flex min-h-11 items-center rounded-full border px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] aria-disabled:opacity-60";
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={download} disabled={busy} className={`${pill} border-[#0e2445] text-[#0e2445] hover:bg-[#eef1f6]`}>{labels.exportBtn}</button>
+        <button type="button" onClick={download} aria-disabled={busy} className={`${pill} border-[#0e2445] text-[#0e2445] hover:bg-[#eef1f6]`}>{labels.exportBtn}</button>
         {asking ? null : (
           <button ref={deleteRef} type="button" onClick={() => { setAsking(true); setMsg(""); }} className={`${pill} border-[#9b2c2c] text-[#9b2c2c] hover:bg-[#fbeeee]`}>{labels.deleteBtn}</button>
         )}
@@ -82,7 +84,7 @@ export default function DataControls({ labels }: { labels: DataLabels }) {
         >
           <p id="learning-delete-confirm" className="text-[15px] text-[#1b2430]">{labels.confirm}</p>
           <div className="mt-3 flex flex-wrap gap-3">
-            <button type="button" onClick={wipe} disabled={busy} className={`${pill} border-[#9b2c2c] bg-[#9b2c2c] text-white`}>{labels.yes}</button>
+            <button type="button" onClick={wipe} aria-disabled={busy} className={`${pill} border-[#9b2c2c] bg-[#9b2c2c] text-white`}>{labels.yes}</button>
             <button ref={cancelRef} type="button" onClick={() => setAsking(false)} className={`${pill} border-[#d9dee6] bg-white text-[#0e2445]`}>{labels.cancel}</button>
           </div>
         </div>

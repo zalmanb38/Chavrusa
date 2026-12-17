@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export interface SaveLabels {
@@ -54,6 +55,16 @@ export default function SaveControl({
   const [saved, setSaved] = useState(initialSaved);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const router = useRouter();
+
+  // The Library moves between places without remounting this control, so follow the server whenever it describes a
+  // different item or a different saved state. Adjusted during render (not by remounting) so keyboard focus stays put.
+  const [from, setFrom] = useState({ itemKey, initialSaved });
+  if (from.itemKey !== itemKey || from.initialSaved !== initialSaved) {
+    setFrom({ itemKey, initialSaved });
+    setSaved(initialSaved);
+    setMessage("");
+  }
 
   const text = kind === "bookmark" ? (saved ? labels.bookmarked : labels.bookmark) : saved ? labels.saved : labels.save;
   const aria = variant === "row" ? (saved ? labels.savedAria : labels.saveAria).replace("{title}", title) : undefined;
@@ -90,6 +101,9 @@ export default function SaveControl({
         setSaved(!next);
         const body = await res.json().catch(() => null);
         setMessage(body?.error === "shelf_full" ? labels.shelfFull : labels.failed);
+      } else {
+        // Drop cached copies of this and other pages that still carry the old saved state.
+        router.refresh();
       }
     } catch {
       setSaved(!next);
@@ -101,7 +115,7 @@ export default function SaveControl({
 
   return (
     <span className="inline-flex flex-col items-center">
-      <button type="button" onClick={toggle} aria-pressed={saved} aria-label={aria} title={variant === "row" ? text : undefined} disabled={busy} className={look}>
+      <button type="button" onClick={toggle} aria-pressed={saved} aria-label={aria} title={variant === "row" ? text : undefined} aria-disabled={busy} className={look}>
         <Icon filled={saved} />
         {variant === "hero" ? <span>{text}</span> : <span className="sr-only">{text}</span>}
       </button>
