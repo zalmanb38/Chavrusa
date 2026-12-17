@@ -1,6 +1,6 @@
 {
  "batch": "LANG-HOLD",
- "count": 78,
+ "count": 79,
  "entries": [
   {
    "resourceId": "R0186",
@@ -938,6 +938,18 @@
    "partial": {},
    "evidence": "sefaria-title-versions-and-counts",
    "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 91/1675 segments"
+  },
+  {
+   "resourceId": "R4177",
+   "url": "https://www.sefaria.org/Dor_Revi%27i_on_Chullin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, measured twice on 2026-12-17: 1772 Hebrew segments",
+   "holdReason": "English version listed but no text matches any Hebrew segment; partial coverage cannot be confirmed"
   }
  ]
 }

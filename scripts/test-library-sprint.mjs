@@ -17,7 +17,7 @@ const byId = new Map(cat.resources.map((r) => [r.id, r]));
 
 test("every language entry names a catalogue resource at its exact current address", () => {
   const entries = Object.entries(languages.languages);
-  assert.equal(entries.length, 5446);
+  assert.equal(entries.length, 5512);
   for (const [id, [url, codes]] of entries) {
     assert.equal(byId.get(id)?.url, url, id);
     assert.ok(codes.length >= 1 && codes.length <= 5 && codes.every((c) => /^[a-z]{2}$/.test(c)) && new Set(codes).size === codes.length, id);
@@ -78,7 +78,7 @@ test("Chabad.org link: a withdrawn page is not rebuilt under its other address",
 
 test("languages apply only at the verified address", () => {
   const out = applyLanguages(cat, sidecar, everything);
-  assert.equal(out.resources.filter((r) => r.language || r.languages?.length).length, 5446);
+  assert.equal(out.resources.filter((r) => r.language || r.languages?.length).length, 5512);
   assert.equal(cat.resources.filter((r) => r.language || r.languages?.length).length, 0, "input not mutated");
   const [id] = Object.keys(languages.languages);
   const moved = applyLanguages({ ...cat, resources: [{ ...byId.get(id), url: "https://example.org/other" }] }, sidecar, everything);

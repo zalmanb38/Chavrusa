@@ -1,0 +1,1169 @@
+{
+ "batch": "LANG-09-hebrew-partial-translation",
+ "count": 66,
+ "note": "Measured, not approved. Language is Hebrew only; the translations listed under partial cover part of the text and are never language filters.",
+ "entries": [
+  {
+   "resourceId": "R3305",
+   "url": "https://www.sefaria.org/Derekh_Chayyim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1008,
+     "segments": 1650,
+     "translationSegmentsFound": 1008
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1650 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3307",
+   "url": "https://www.sefaria.org/Eliyahu_Rabbah_on_Mishnah_Kelim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 327,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 327 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3309",
+   "url": "https://www.sefaria.org/Eliyahu_Rabbah_on_Mishnah_Negaim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 111,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 111 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3456",
+   "url": "https://www.sefaria.org/Marit_HaAyin_on_Pirkei_Avot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 36,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 36 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3521",
+   "url": "https://www.sefaria.org/Midrash_Shmuel_on_Avot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 1511,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1511 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3692",
+   "url": "https://www.sefaria.org/Chiddushei_HaRa%27ah_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 4,
+     "segments": 704,
+     "translationSegmentsFound": 4
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 704 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3843",
+   "url": "https://www.sefaria.org/Mordechai_on_Bava_Batra",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 327,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 327 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3857",
+   "url": "https://www.sefaria.org/Piskei_Tosafot_on_Yevamot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 260,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 260 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3883",
+   "url": "https://www.sefaria.org/Rabbeinu_Gershom_on_Bava_Batra",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 17,
+     "segments": 4395,
+     "translationSegmentsFound": 17
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 4395 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3930",
+   "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 2,
+     "segments": 682,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 682 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3931",
+   "url": "https://www.sefaria.org/Tosafot_HaRosh_on_Kiddushin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 3,
+     "segments": 838,
+     "translationSegmentsFound": 3
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 838 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3934",
+   "url": "https://www.sefaria.org/Tosafot_Yeshanim_on_Yoma",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 827,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 827 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3937",
+   "url": "https://www.sefaria.org/Yad_Ramah_on_Sanhedrin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 1268,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1268 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3941",
+   "url": "https://www.sefaria.org/Ben_Yehoyada_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 21,
+     "segments": 680,
+     "translationSegmentsFound": 21
+    },
+    "fr": {
+     "segmentsWithText": 1,
+     "segments": 680,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 680 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3954",
+   "url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 5,
+     "segments": 565,
+     "translationSegmentsFound": 5
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 565 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3955",
+   "url": "https://www.sefaria.org/Benayahu_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 1,
+     "segments": 166,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 166 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3961",
+   "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Shabbat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 992,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 992 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3962",
+   "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Pesachim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 398,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 398 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3967",
+   "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Gittin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 1204,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1204 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R3973",
+   "url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Niddah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 585,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 585 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4025",
+   "url": "https://www.sefaria.org/Haflaah_on_Ketubot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 1770,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1770 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4028",
+   "url": "https://www.sefaria.org/Haggahot_Ya%27avetz_on_Eruvin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 178,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 178 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4073",
+   "url": "https://www.sefaria.org/Maharam_on_Avodah_Zarah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 3,
+     "segments": 385,
+     "translationSegmentsFound": 4
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 385 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4080",
+   "url": "https://www.sefaria.org/Maharam_Schiff_on_Bava_Metzia",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 1057,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1057 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4082",
+   "url": "https://www.sefaria.org/Maharam_Schiff_on_Chullin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 741,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 741 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4083",
+   "url": "https://www.sefaria.org/Marit_HaAyin_on_Taanit",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 23,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 23 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4087",
+   "url": "https://www.sefaria.org/Penei_Yehoshua_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 2,
+     "segments": 622,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 622 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4088",
+   "url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 928,
+     "translationSegmentsFound": 8
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 928 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4097",
+   "url": "https://www.sefaria.org/Penei_Yehoshua_on_Kiddushin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 1212,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1212 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4098",
+   "url": "https://www.sefaria.org/Penei_Yehoshua_on_Bava_Kamma",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 1368,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1368 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4099",
+   "url": "https://www.sefaria.org/Penei_Yehoshua_on_Bava_Metzia",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 851,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 851 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4103",
+   "url": "https://www.sefaria.org/Petach_Einayim_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 291,
+     "translationSegmentsFound": 2
+    },
+    "fr": {
+     "segmentsWithText": 3,
+     "segments": 291,
+     "translationSegmentsFound": 3
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 291 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4112",
+   "url": "https://www.sefaria.org/Petach_Einayim_on_Sanhedrin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 254,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 254 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4164",
+   "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 950,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 950 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4171",
+   "url": "https://www.sefaria.org/Shita_Mekubetzet_on_Bava_Metzia",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 5,
+     "segments": 3794,
+     "translationSegmentsFound": 5
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 3794 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4173",
+   "url": "https://www.sefaria.org/Tziyyun_LeNefesh_Chayyah_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 914,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 914 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4240",
+   "url": "https://www.sefaria.org/Amudei_Yerushalayim_on_Jerusalem_Talmud_Avodah_Zarah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 1,
+     "segments": 26,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 26 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4436",
+   "url": "https://www.sefaria.org/Sheyarei_Korban_on_Jerusalem_Talmud_Pesachim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 193,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 193 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4437",
+   "url": "https://www.sefaria.org/Sheyarei_Korban_on_Jerusalem_Talmud_Yoma",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 1,
+     "segments": 125,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 125 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4498",
+   "url": "https://www.sefaria.org/Annotations_of_Maharatz_Chajes_on_Mishneh_Torah,_Repentance",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 5,
+     "translationSegmentsFound": 3
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4623",
+   "url": "https://www.sefaria.org/Chidushei_Mayim_Chayim_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 89,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 89 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4646",
+   "url": "https://www.sefaria.org/Peirush_on_Mishneh_Torah,_Foundations_of_the_Torah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 125,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 125 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R4657",
+   "url": "https://www.sefaria.org/Divrei_Yirmiyahu_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 146,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 146 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5261",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Forbidden_Intercourse",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 15,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 15 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5297",
+   "url": "https://www.sefaria.org/Ateret_Zekenim_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 1003,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1003 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5298",
+   "url": "https://www.sefaria.org/Be%27er_HaGolah_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 23,
+     "segments": 7827,
+     "translationSegmentsFound": 23
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 7827 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5299",
+   "url": "https://www.sefaria.org/Be%27er_HaGolah_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 4,
+     "segments": 7423,
+     "translationSegmentsFound": 4
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 7423 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5303",
+   "url": "https://www.sefaria.org/Beit_Shmuel",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 4,
+     "segments": 3196,
+     "translationSegmentsFound": 4
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 3196 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5304",
+   "url": "https://www.sefaria.org/Beur_HaGra_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 11,
+     "segments": 9410,
+     "translationSegmentsFound": 11
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 9410 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5305",
+   "url": "https://www.sefaria.org/Beur_HaGra_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 7500,
+     "translationSegmentsFound": 1
+    },
+    "fr": {
+     "segmentsWithText": 1,
+     "segments": 7500,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 7500 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5310",
+   "url": "https://www.sefaria.org/Chelkat_Mechokek",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 7,
+     "segments": 2112,
+     "translationSegmentsFound": 7
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 2112 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5311",
+   "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 561,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 561 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5313",
+   "url": "https://www.sefaria.org/Eliyah_Rabbah_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 7474,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 7474 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5316",
+   "url": "https://www.sefaria.org/Kereti_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 1608,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1608 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5318",
+   "url": "https://www.sefaria.org/Ketzot_HaChoshen_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 1842,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1842 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5322",
+   "url": "https://www.sefaria.org/Me%27irat_Einayim_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 74,
+     "segments": 8594,
+     "translationSegmentsFound": 74
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 8594 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5324",
+   "url": "https://www.sefaria.org/Nekudot_HaKesef_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 1,
+     "segments": 636,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 636 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5329",
+   "url": "https://www.sefaria.org/Pitchei_Teshuva_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 4,
+     "segments": 2539,
+     "translationSegmentsFound": 4
+    },
+    "fr": {
+     "segmentsWithText": 1,
+     "segments": 2539,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 2539 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5330",
+   "url": "https://www.sefaria.org/Pitchei_Teshuva_on_Shulchan_Arukh,_Even_HaEzer",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 1861,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1861 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5331",
+   "url": "https://www.sefaria.org/Pitchei_Teshuva_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2,
+     "segments": 1925,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1925 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5334",
+   "url": "https://www.sefaria.org/Rabbi_Akiva_Eiger_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 1409,
+     "translationSegmentsFound": 1
+    },
+    "fr": {
+     "segmentsWithText": 2,
+     "segments": 1409,
+     "translationSegmentsFound": 2
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1409 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5335",
+   "url": "https://www.sefaria.org/Sha%27arei_Teshuvah_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 1,
+     "segments": 1396,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 1396 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5336",
+   "url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 109,
+     "segments": 6693,
+     "translationSegmentsFound": 118
+    },
+    "fr": {
+     "segmentsWithText": 5,
+     "segments": 6693,
+     "translationSegmentsFound": 5
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 6693 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5337",
+   "url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 51,
+     "segments": 5456,
+     "translationSegmentsFound": 51
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 5456 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5338",
+   "url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 7,
+     "segments": 3195,
+     "translationSegmentsFound": 8
+    },
+    "fr": {
+     "segmentsWithText": 1,
+     "segments": 3195,
+     "translationSegmentsFound": 1
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 3195 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5339",
+   "url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 18,
+     "segments": 3421,
+     "translationSegmentsFound": 18
+    },
+    "fr": {
+     "segmentsWithText": 4,
+     "segments": 3421,
+     "translationSegmentsFound": 4
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, measured twice with the same result on 2026-12-17: 3421 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  }
+ ]
+}
