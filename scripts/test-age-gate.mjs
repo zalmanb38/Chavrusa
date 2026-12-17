@@ -31,6 +31,18 @@ test("help, legal, sign-in and recovery pages stay open", () => {
   }
 });
 
+test("only the member's own learning data page is exempt from the Learning Center", () => {
+  for (const l of LOCALES) {
+    for (const p of ["/learning/your-data", "/learning/your-data/"]) {
+      assert.equal(ageGateApplies(`/${l}${p}`, LOCALES), false, `/${l}${p}`);
+    }
+    for (const p of ["/learning", "/learning/shelf", "/learning/settings", "/learning/your-data/x", "/learning/your-datax",
+      "/learning/Your-Data", "/learning//your-data", "/learning/your-data/../shelf", "/your-data", "/profile/learning/your-data"]) {
+      assert.equal(ageGateApplies(`/${l}${p}`, LOCALES), true, `/${l}${p}`);
+    }
+  }
+});
+
 test("the Torah Library is public in every locale and needs no confirmation", () => {
   for (const l of LOCALES) {
     for (const p of ["/library", "/library/", "/library/W0041-talmud-bavli-berachos", "/library/S-W1-talmud-bavli-berachos", "/library/resources", "/library/pathway/S-P1", "/library/subject/gemara"]) {

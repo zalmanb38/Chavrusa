@@ -29,6 +29,8 @@ select
 ## 1. Apply the migration (approval required)
 Apply `supabase/migrations/0054_learning_center_foundations.sql` to staging only. It ships with the gate closed and is safe to re-run.
 
+The number 0054 is provisional. Before any database is touched, reconcile it with the other proposed migrations; if it changes, update the file name in this document and in the scripts that read the file (`scripts/test-learning-center-db.mjs`, `scripts/e2e/supabase-bridge.mjs`).
+
 ## 2. Allow the script to target staging (reviewed commit)
 Add the ref to `refs` in `staging-projects.json`.
 
@@ -44,6 +46,7 @@ With a synthetic account, in English and Hebrew, on a phone and a desktop:
 4. Change settings; download; confirm the file; delete all; settings show defaults and the shelf is empty.
 5. With a second account, confirm none of the first account's items are visible.
 6. Remove `LEARNING_CENTER`: Learning pages disappear; download and delete still work.
+7. With a synthetic account that has not confirmed 18+, in all four languages, with the variable set and unset: `/learning/your-data` opens and download and delete work for that account only; every other Learning page goes to the confirmation screen; nothing can be saved or changed.
 
 ## 5. Close down
 Gate `false`, `LEARNING_CENTER` unset, delete the synthetic accounts, keep both script outputs.

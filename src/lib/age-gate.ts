@@ -33,6 +33,9 @@ const OPEN_PATHS = new Set([
   "/privacy",
   "/about",
   "/unsubscribe",
+  // A member's own download and delete of their learning data (owner approved). The page still requires sign-in and
+  // offers nothing that creates or changes a record; every other Learning page stays behind the confirmation.
+  "/learning/your-data",
 ]);
 
 /**

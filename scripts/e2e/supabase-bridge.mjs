@@ -108,6 +108,11 @@ http.createServer(async (req, res) => {
       const rows = await run(null, "select user_id from public.age_confirmations where user_id = $1", [account?.id ?? A]);
       return single ? one(rows) : send(200, rows);
     }
+    // The layout's suspension lookup: the signed-in account's own row.
+    if (name === "profiles" && req.method === "GET" && account) {
+      const rows = await run(null, "select false as is_admin, suspended from public.profiles where id = $1", [account.id]);
+      return single ? one(rows) : send(200, rows);
+    }
     if (!(name in COLUMNS)) return send(200, single ? null : []);
     if (!account) return send(401, { code: "42501", message: "permission denied" });
 
