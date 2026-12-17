@@ -21,6 +21,7 @@ import type { NotificationChannel as Channel } from "@/lib/notifications";
 import { isTopicKey, type Profile } from "@/lib/profile-options";
 import type { ProfileContacts } from "@/lib/contacts";
 import { ANCHORS, profileProgress } from "@/lib/profile-progress";
+import { readOwnPhone, type PhoneReader } from "@/lib/own-phone";
 
 export default async function ProfilePage({
   params,
@@ -49,7 +50,7 @@ export default async function ProfilePage({
   const { data: profile } = await supabase
     .from("profiles")
     .select(
-      "id, name, username, languages, study_languages, topics, topic_other, topic_detail, level, city, country, region, neighborhood, meeting_spot, preference, availability, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, display_name_set, is_active, is_looking, match_count, photo_public, phone, phone_verified",
+      "id, name, username, languages, study_languages, topics, topic_other, topic_detail, level, city, country, region, neighborhood, meeting_spot, preference, availability, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, display_name_set, is_active, is_looking, match_count, photo_public, phone_verified",
     )
     .eq("id", user.id)
     .maybeSingle();
@@ -92,7 +93,10 @@ export default async function ProfilePage({
     activity_emails: boolean;
   } | null;
 
-  const phone = (profile as { phone: string | null } | null)?.phone ?? null;
+  // Never selected from the profiles table (other members can read that);
+  // see lib/own-phone.ts.
+  const ownPhone = await readOwnPhone(supabase as unknown as PhoneReader, user.id);
+  const phone = ownPhone?.phone ?? null;
 
   const { data: nameRow } = await supabase
     .from("profile_names")
