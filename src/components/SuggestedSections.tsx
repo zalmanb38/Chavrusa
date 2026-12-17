@@ -172,7 +172,7 @@ function SuggestedSection({
       <ul
         ref={trackRef}
         onScroll={measure}
-        className="-mx-1 flex snap-x snap-mandatory gap-x-5 overflow-x-auto px-1 py-3 scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-1 flex snap-x snap-mandatory gap-x-5 overflow-x-auto px-1 py-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {group.suggestions.map((suggestion, index) => (
           <SuggestedCard

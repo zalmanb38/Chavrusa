@@ -605,14 +605,12 @@ header.royal-header .locale-seg[aria-pressed="true"] {
   }
 }
 
-/* Reduced motion: no pulsing skeletons, no smooth scrolling, no fades. */
+/* Reduced motion: no pulsing skeletons, no fades. Smooth scrolling is
+   already opt-in for people without the preference (Library anchors) and
+   the carousel checks the preference in script. */
 @media (prefers-reduced-motion: reduce) {
   .animate-pulse {
     animation: none;
-  }
-  .scroll-smooth,
-  html {
-    scroll-behavior: auto !important;
   }
   *,
   *::before,
@@ -637,5 +635,15 @@ header.royal-header .locale-seg[aria-pressed="true"] {
     --color-neutral-700: #465267;
     --color-neutral-800: #2f3a4e;
     --color-neutral-900: #1b2538;
+  }
+}
+
+/* Touch: a checkbox or radio is only as big as its mark, so the whole label
+   row is made a 44px target on touch screens. */
+@media (pointer: coarse) {
+  label:has(> input[type="checkbox"]),
+  label:has(> input[type="radio"]) {
+    min-height: 44px;
+    align-items: center;
   }
 }
