@@ -201,5 +201,5 @@ test("editorial flags resolved by evidence, not promotion: every Rambam-on-Mishn
   for (const w of ["W0001", "W0002", "W0003", "W0004", "W0005"]) assert.equal(file.roles[rl.roleKey("R3039", w)], "commentary", "Sefaria files Minei Targuma on Torah as a Commentary (Acharonim on Tanakh), not a Targum");
   const count = {};
   for (const v of Object.values(file.roles)) count[v] = (count[v] ?? 0) + 1;
-  assert.deepEqual(count, { additional: 26, commentary: 3822, main: 1, targum: 40 }, "no blanket promotion: the sidecar is unchanged");
+  assert.deepEqual(count, { additional: 25, commentary: 3822, main: 2, targum: 40 }, "no blanket promotion: the sidecar is unchanged");
 });

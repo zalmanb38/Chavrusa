@@ -8,13 +8,21 @@ export interface SectionScopes {
   scopes: Record<string, { url: string; workId: string; section: string; evidence: string }>;
 }
 
-export function applySections(p: Projection, structures: unknown, file: unknown): Projection {
-  const table = (structures as { works?: Record<string, { kind?: string; sections?: Record<string, unknown> }> })?.works ?? {};
+export function applySections(p: Projection, structures: unknown, file: unknown, chabad?: unknown): Projection {
   const scopes = (file as SectionScopes | null)?.schema === "chavrusa-library-section-scopes-1" ? (file as SectionScopes).scopes : {};
-  const partsOf = (workId: string) => (Object.hasOwn(table, workId) && table[workId].kind === "sections" ? Object.keys(table[workId].sections ?? {}) : null);
+  type Table = { works?: Record<string, { kind?: string; sections?: Record<string, unknown> }> } | undefined;
+  const tables = [structures as Table, chabad as Table].map((t) => t?.works ?? {});
+  const partsOf = (workId: string) => {
+    const names = tables.flatMap((t) => (Object.hasOwn(t, workId) && t[workId].kind === "sections" ? Object.keys(t[workId].sections ?? {}) : []));
+    return names.length ? [...new Set(names)] : null;
+  };
   return {
     ...p,
-    works: p.works.map((w) => (!w.sections?.length && partsOf(w.id) ? { ...w, sections: partsOf(w.id)! } : w)),
+    works: p.works.map((w) => {
+      const parts = partsOf(w.id);
+      // Parts the catalogue already names come first and are never dropped.
+      return parts ? { ...w, sections: [...new Set([...(w.sections ?? []), ...parts])] } : w;
+    }),
     resources: p.resources.map((r) => {
       const s = Object.hasOwn(scopes, r.id) ? scopes[r.id] : undefined;
       if (!s || s.url !== r.url || !partsOf(s.workId)?.includes(s.section)) return r;

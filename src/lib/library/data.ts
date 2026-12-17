@@ -16,8 +16,7 @@ import withdrawalsFile from "@/content/library/withdrawals.json";
 import rolesFile from "@/content/library/roles.json";
 import languagesFile from "@/content/library/languages.json";
 import languageApprovals from "@/content/library/language-approvals.json";
-import structuresFile from "@/content/library/structures.json";
-import chabadFile from "@/content/library/chabad-structures.json";
+import { LIVE } from "./livestructures";
 import { applyLanguages } from "./languagedata";
 import { applySections } from "./sectiondata";
 import sectionScopesFile from "@/content/library/section-scopes.json";
@@ -99,9 +98,9 @@ export function loadLibrary(): LoadedLibrary | null {
     // Learning languages, the same way, and only from batches the release owner has explicitly approved.
     projection = applyLanguages(projection, languagesFile, languageApprovals);
     // A Sefer with a verified chapter structure gets the reference boxes, without touching the catalogue.
-    const structured: Record<string, unknown> = { ...(chabadFile as { works: Record<string, unknown> }).works, ...(structuresFile as { works: Record<string, unknown> }).works };
+    const structured: Record<string, unknown> = { ...LIVE.chabad.works, ...LIVE.structures.works };
     projection = { ...projection, works: projection.works.map((w) => (!w.scheme && Object.hasOwn(structured, w.id) ? { ...w, scheme: "numeric" as const } : w)) };
-    projection = applySections(projection, structuresFile, sectionScopesFile);
+    projection = applySections(projection, LIVE.structures, sectionScopesFile, LIVE.chabad);
   }
   cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works) };
   return cached;

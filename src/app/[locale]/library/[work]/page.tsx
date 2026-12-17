@@ -22,8 +22,7 @@ import { dafDisplay, heroTitles, safeDecode, refLabel, scopeLabel } from "@/lib/
 import { pageMetadata } from "@/lib/seo";
 import { ROLE_HEADING } from "@/lib/library/roles";
 import { buildSections, type SectionEntry } from "@/lib/library/sections";
-import STRUCTURES from "@/content/library/structures.json";
-import CHABAD from "@/content/library/chabad-structures.json";
+import { LIVE } from "@/lib/library/livestructures";
 import type { Structures } from "@/lib/library/referencelinks";
 
 type Props = {
@@ -124,7 +123,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const state: LibraryState = { ref: refRaw || undefined, format, lang, ed: ed || undefined, sec: sec || undefined };
 
-  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec }, STRUCTURES as unknown as Structures, lib.withdrawn, CHABAD);
+  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec }, LIVE.structures as unknown as Structures, lib.withdrawn, LIVE.chabad);
   const req = view.request;
   const refLine =
     req?.scheme === "bavli"
@@ -136,7 +135,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             // A plain chapter/verse/siman request reads with its traditional unit words: Hebrew on Hebrew pages, transliterated elsewhere.
             const plain = !req.section && req.portion === undefined ? numericRefLabel(work, req.parts) : null;
             if (plain) return locale === "he" ? { latin: plain.hebrew, hebrew: null } : { latin: plain.latin, hebrew: plain.hebrew };
-            return { latin: [req.section ? sectionLabel(locale, req.section) : null, req.parts.join(":"), req.portion ? `${t("portionW")} ${req.portion}` : null].filter(Boolean).join(" "), hebrew: null };
+            return { latin: [req.section ? sectionLabel(locale, req.section, LIVE.labels) : null, req.parts.join(":"), req.portion ? `${t("portionW")} ${req.portion}` : null].filter(Boolean).join(" "), hebrew: null };
           })()
         : null;
 
@@ -350,7 +349,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       aria-current={view.section === s ? "true" : undefined}
                       className={chip(view.section === s)}
                     >
-                      <bdi>{sectionLabel(locale, s)}</bdi>
+                      <bdi>{sectionLabel(locale, s, LIVE.labels)}</bdi>
                     </Link>
                   ))}
                 </div>
@@ -597,7 +596,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   ) : (
                     sectionGroups(x.items, view.sections, view.section).map((g, gi) => (
                       <div key={g.section ?? "whole"} className={gi === 0 ? "" : "mt-6"}>
-                        {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section)}</bdi></h3> : null}
+                        {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
                         <ul dir="rtl" className={`mt-4 ${ROWS}`}>{orderRows(g.items).map((item) => card({ item }))}</ul>
                       </div>
                     ))

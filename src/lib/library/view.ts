@@ -277,8 +277,9 @@ const SECTION_HEBREW: Record<string, string> = {
 };
 /** Latin form shown beside the Hebrew where it differs from the catalogue key. */
 const SECTION_LATIN: Record<string, string> = { "Tractate Shabbata": "Masechta DeShabbata" };
-export function sectionLabel(locale: string, section: string): string {
-  const he = SECTION_HEBREW[section];
+export function sectionLabel(locale: string, section: string, approved: Record<string, { he: string; latin: string }> = {}): string {
+  const extra = Object.hasOwn(approved, section) ? approved[section] : undefined;
+  const he = SECTION_HEBREW[section] ?? extra?.he;
   if (!he) return section;
-  return locale === "he" ? he : `${he} — ${SECTION_LATIN[section] ?? section}`;
+  return locale === "he" ? he : `${he} — ${SECTION_LATIN[section] ?? extra?.latin ?? section}`;
 }
