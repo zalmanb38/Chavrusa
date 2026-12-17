@@ -134,7 +134,11 @@ test("the original catalogue is preserved byte for byte, and the learning entrie
   const cat = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
   // Baseline identity: the 208 works W0001-W0210 and the 350 resources R0001-R0349 / I01-I15 that were live at 69d8bcc.
   // Integrated batches only ever ADD records with higher ids; this fails if any original record changes, moves or disappears.
-  const works = cat.works.filter((w) => w.id <= "W0210");
+  // The only permitted change to an original work: TL-UX-11 Phase 1 sets scheme "numeric" on the four Chumashim that had none
+  // (W0002-W0005), which turns on their Perek / Possuk boxes. The digest is taken with those four values reset, so every other
+  // byte of every original work is still pinned; the exception itself is asserted explicitly below.
+  const works = cat.works.filter((w) => w.id <= "W0210").map((w) => (["W0002", "W0003", "W0004", "W0005"].includes(w.id) ? { ...w, scheme: null } : w));
+  for (const id of ["W0002", "W0003", "W0004", "W0005"]) assert.equal(cat.works.find((w) => w.id === id).scheme, "numeric", id);
   const resources = cat.resources.filter((r) => r.id <= "R0349" || r.id.startsWith("I"));
   assert.equal(works.length, 208);
   assert.equal(resources.length, 350);

@@ -78,6 +78,8 @@ export interface Association {
   edition?: string;
   /** Present when this resource comments on a passage of another work. */
   commentary?: CommentaryLink;
+  /** Where this association is listed on the Sefer page (TL-UX-10). Per association, never per resource. Absent = derived default. */
+  role?: "main" | "commentary" | "targum" | "additional";
 }
 
 export interface Resource {

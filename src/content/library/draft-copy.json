@@ -186,7 +186,12 @@
         "Other Tefillos": "תפילות נוספות — Other Tefillos",
         "Maharal": "מהר״ל — Maharal",
         "Masechtos Ketanos": "מסכתות קטנות — Masechtos Ketanos"
-      }
+      },
+      "secMain": "Main Text",
+      "secMef": "Meforshim",
+      "secTar": "Targumim",
+      "secAdd": "Additional Learning",
+      "directLink": "Direct link"
     }
   },
   "he": {
@@ -375,7 +380,12 @@
         "Other Tefillos": "תפילות נוספות",
         "Maharal": "מהר״ל",
         "Masechtos Ketanos": "מסכתות קטנות"
-      }
+      },
+      "secMain": "הטקסט המקורי",
+      "secMef": "מפרשים",
+      "secTar": "תרגומים",
+      "secAdd": "לימוד נוסף",
+      "directLink": "קישור ישיר"
     }
   },
   "fr": {
@@ -564,7 +574,12 @@
         "Other Tefillos": "תפילות נוספות — Autres prières",
         "Maharal": "מהר״ל — Maharal",
         "Masechtos Ketanos": "מסכתות קטנות — Massekhtot Ketanot"
-      }
+      },
+      "secMain": "Texte principal",
+      "secMef": "Commentaires",
+      "secTar": "Targoumim",
+      "secAdd": "Étude complémentaire",
+      "directLink": "Lien direct"
     }
   },
   "es": {
@@ -753,7 +768,12 @@
         "Other Tefillos": "תפילות נוספות — Otras tefilot",
         "Maharal": "מהר״ל — Maharal",
         "Masechtos Ketanos": "מסכתות קטנות — Masejtot Ketanot"
-      }
+      },
+      "secMain": "Texto principal",
+      "secMef": "Comentarios",
+      "secTar": "Targumim",
+      "secAdd": "Estudio adicional",
+      "directLink": "Enlace directo"
     }
   }
 }

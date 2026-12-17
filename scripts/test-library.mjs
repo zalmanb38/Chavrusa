@@ -497,7 +497,7 @@ test("exposure: committed library content is synthetic or draft copy only", () =
   const dir = join(root, "src/content/library");
   const files = readdirSync(dir).filter((f) => statSync(join(dir, f)).isFile());
   // The only real content allowed here is the release catalogue, and only with a release manifest that names its authorization.
-  assert.deepEqual(files.filter((f) => f !== "catalogue.json").sort(), ["draft-copy.json", "learning.json", "synthetic.json", "withdrawals.json"]);
+  assert.deepEqual(files.filter((f) => f !== "catalogue.json").sort(), ["draft-copy.json", "learning.json", "roles.json", "structures.json", "synthetic.json", "withdrawals.json"]);
   // learning.json holds the four owner-approved Chumash learning entries, none a catalogue record (ID/URL binding: test-library-ux03b04bc.mjs).
   assert.equal(JSON.parse(readFileSync(join(dir, "learning.json"), "utf8")).entries.length, 4);
   if (files.includes("catalogue.json")) {
@@ -1255,7 +1255,10 @@ test("scopeLabel shows exactly the verified base reference, as digits only, with
 
 test("every Mefarshim card receives its covered reference from the structured commentary scope", () => {
   const page = readFileSync("src/app/[locale]/library/[work]/page.tsx", "utf8");
-  assert.match(page, /covers=\{scopeLabel\(m\.association\.commentary!\.baseScope, locale\)\}/);
+  // TL-UX-10: the covered reference is still taken only from the structured commentary scope; it now travels with the Meforshim entry to its card.
+  assert.match(page, /covers: \(m\) => scopeLabel\(m\.association\.commentary!\.baseScope, locale\)/);
+  assert.match(readFileSync("src/lib/library/sections.ts", "utf8"), /covers: args\.covers\(m\)/);
+  assert.match(page, /covers=\{e\.covers\}/);
   assert.match(readFileSync("src/components/library/ResultCard.tsx", "utf8"), /\{covers \? \(/);
 });
 
