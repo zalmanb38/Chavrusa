@@ -7,6 +7,9 @@ import { SITE_URL } from "@/lib/site";
 const TYPES = ["report_filed"] as const;
 type NotifyType = (typeof TYPES)[number];
 
+/** How long after filing a report may still trigger its admin alert. */
+const REPORT_ALERT_WINDOW_MS = 10 * 60 * 1000;
+
 /**
  * Admin-bound counterpart of /api/notify: fires an email to the admin
  * inbox for something a signed-in user just wrote to the database, after
@@ -46,7 +49,7 @@ export async function POST(request: Request) {
   const { data: row } = await admin
     .from("reports")
     .select(
-      "reason, reporter_id, reported:reported_id(name), reporter:reporter_id(name)",
+      "reason, reporter_id, created_at, reported:reported_id(name), reporter:reporter_id(name)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -54,6 +57,7 @@ export async function POST(request: Request) {
   const report = row as unknown as {
     reason: string;
     reporter_id: string;
+    created_at: string;
     reported: { name: string } | null;
     reporter: { name: string } | null;
   } | null;
@@ -61,6 +65,15 @@ export async function POST(request: Request) {
   // Only the person who filed it can trigger its alert — the same
   // self-only check /api/notify makes before emailing on anyone's behalf.
   if (!report || report.reporter_id !== user.id) {
+    return NextResponse.json({ error: "not_applicable" }, { status: 409 });
+  }
+
+  // The alert is for a report that was just filed. Without this window the
+  // same id could be posted again and again, flooding the admin inbox with
+  // copies of one report. (A once-only stamp on the row would close it fully;
+  // that needs a column, so it is proposed separately.)
+  const ageMs = Date.now() - new Date(report.created_at).getTime();
+  if (!Number.isFinite(ageMs) || ageMs > REPORT_ALERT_WINDOW_MS) {
     return NextResponse.json({ error: "not_applicable" }, { status: 409 });
   }
 
