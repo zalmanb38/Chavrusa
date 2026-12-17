@@ -81,3 +81,35 @@ export function buildConnectStatusMap(
 
   return map;
 }
+
+/**
+ * What a member's own page should say, judged just before sending a request,
+ * from every request row between the two people. Returns the live status
+ * (matched, or a request already waiting either way) when sending would
+ * duplicate it, and null when sending is fine.
+ *
+ * The database stops a second request in the SAME direction, but nothing
+ * stops one the other way: while A's request to B is pending, a stale page
+ * lets B ask A too, and once both are accepted the pair has two matches and
+ * two threads. A page that is out of date is how that happens, so the
+ * button looks at the current rows first.
+ */
+export function liveStatusBeforeSend(
+  rows: ConnectRequestRow[],
+  userId: string,
+  otherId: string,
+  now: number = Date.now(),
+): ConnectStatus | null {
+  const info = buildConnectStatusMap(rows, userId, now).get(otherId);
+  if (!info) return null;
+  return info.status === "matched" ||
+    info.status === "pending_sent" ||
+    info.status === "pending_received"
+    ? info.status
+    : null;
+}
+
+/** Postgres unique_violation, as PostgREST reports it. */
+export function isDuplicateRowError(error: { code?: string } | null | undefined): boolean {
+  return error?.code === "23505";
+}

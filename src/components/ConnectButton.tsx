@@ -5,7 +5,12 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { notify } from "@/lib/notify";
-import type { ConnectStatus } from "@/lib/connect";
+import {
+  isDuplicateRowError,
+  liveStatusBeforeSend,
+  type ConnectRequestRow,
+  type ConnectStatus,
+} from "@/lib/connect";
 import type { TopicKey } from "@/lib/profile-options";
 import {
   hasOfferedSubjects,
@@ -78,6 +83,31 @@ export default function ConnectButton({
     setStale(false);
 
     const supabase = createClient();
+
+    // This page may be out of date: the other person may have asked first,
+    // or accepted, since it loaded. If so, show what is true now instead
+    // of creating a second request between the same two people.
+    const { data: existing } = await supabase
+      .from("connect_requests")
+      .select("id, requester_id, recipient_id, status, updated_at")
+      .or(
+        `and(requester_id.eq.${currentUserId},recipient_id.eq.${recipientId}),` +
+          `and(requester_id.eq.${recipientId},recipient_id.eq.${currentUserId})`,
+      );
+    const live = liveStatusBeforeSend(
+      (existing ?? []) as ConnectRequestRow[],
+      currentUserId,
+      recipientId,
+    );
+    if (live) {
+      setSending(false);
+      setDialogOpen(false);
+      setStatus(live);
+      onStatusChange?.(live);
+      router.refresh();
+      return;
+    }
+
     const { data: inserted, error: insertError } = await supabase
       .from("connect_requests")
       .insert({
@@ -89,6 +119,15 @@ export default function ConnectButton({
       .single();
 
     if (insertError) {
+      if (isDuplicateRowError(insertError)) {
+        // Sent from another tab or device a moment ago: it is already there.
+        setSending(false);
+        setDialogOpen(false);
+        setStatus("pending_sent");
+        onStatusChange?.("pending_sent");
+        router.refresh();
+        return;
+      }
       if (isInvalidSubjectsError(insertError) && topics.length > 0) {
         // The subjects were refused: most often the recipient changed
         // their profile while the dialog was open. Look again at what
