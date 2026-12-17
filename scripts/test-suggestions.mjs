@@ -139,3 +139,13 @@ test("regression: country 'Other' is not one place", () => {
   assert.equal(cell(buildSuggestions(v, [c]).groups[0].suggestions[0], "place").shared, false);
 });
 
+test("regression: duplicate subjects and duplicate rows are collapsed", () => {
+  const v = person({ topics: ["gemara", "gemara", "halacha"] });
+  const c = person({ topics: ["gemara", "gemara"] });
+  const r = buildSuggestions(v, [c, { ...c }]);
+  assert.equal(r.groups.length, 1);
+  assert.equal(r.groups[0].suggestions.length, 1);
+  assert.equal(r.groups[0].suggestions[0].sharedTopics.length, 1);
+  assert.equal(r.groups[0].total, 1);
+});
+

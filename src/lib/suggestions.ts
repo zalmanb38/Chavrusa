@@ -390,14 +390,20 @@ export function buildSuggestions(
   viewer: Viewer,
   candidates: Profile[],
 ): SuggestionResult {
-  const viewerTopics = (viewer.topics ?? []).filter(isTopicKey);
+  // A subject ticked twice would otherwise make two headings and score
+  // the same overlap twice.
+  const viewerTopics = [...new Set((viewer.topics ?? []).filter(isTopicKey))];
   if (viewerTopics.length === 0) {
     return { groups: [], shown: 0, heldBack: 0 };
   }
 
   const scored: Suggestion[] = [];
+  const seen = new Set<string>();
   for (const candidate of candidates) {
     if (candidate.id === viewer.id) continue;
+    // One card per person, even if the same row arrives twice.
+    if (seen.has(candidate.id)) continue;
+    seen.add(candidate.id);
 
     const sharedTopics = viewerTopics.filter((topic) =>
       (candidate.topics ?? []).includes(topic),
