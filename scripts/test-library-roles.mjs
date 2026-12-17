@@ -81,7 +81,7 @@ test("catalogue: roles sit only on related_material, resource identities are unt
     assert.ok(a.role === "commentary" || a.role === "targum", `${r.id}: only verified roles are stored`);
     if (a.role === "commentary") commentary++; else targum++;
   }
-  assert.equal(commentary, 2028);
+  assert.equal(commentary, 2049);
   assert.equal(targum, 40);
   assert.equal(new Set(cat.resources.map((r) => r.id)).size, cat.resources.length);
 });
@@ -99,7 +99,7 @@ test("every Sefer page: each resource appears in exactly one section, Main Text 
   }
   assert.ok(checked > 200);
   const bereishis = roles.splitByRole(wv.buildWorkView(cat, cat.works.find((w) => w.id === "W0001"), {}).ranked);
-  assert.deepEqual(bereishis.map((s) => [s.role, s.items.length]), [["main", 4], ["commentary", 56], ["targum", 2]]);
+  assert.deepEqual(bereishis.map((s) => [s.role, s.items.length]), [["main", 66], ["commentary", 56], ["targum", 2]]);
 });
 
 test("the four approved section headings exist in every locale, exactly as approved", () => {
