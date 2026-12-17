@@ -296,9 +296,19 @@ function scorePair(
   if (placeMatters(viewer.preference, candidate.preference)) {
     possible += 3;
     let placePoints = 0;
+    // "Other" is every country we do not list, and Israel, the UK and
+    // France have no regions, so those profiles store region "". Equal
+    // empty strings are not a shared region: without these guards two
+    // members in Jerusalem and Eilat, or Sydney and Sao Paulo, were shown
+    // a gold Place box for nothing but a country code.
     const sameCountry =
       Boolean(viewer.country) && viewer.country === candidate.country;
-    const sameRegion = sameCountry && viewer.region === candidate.region;
+    const sameRegion =
+      sameCountry &&
+      viewer.country !== "OTHER" &&
+      Boolean(viewer.region) &&
+      viewer.region !== "OTHER" &&
+      viewer.region === candidate.region;
     const sameCity =
       sameCountry &&
       Boolean(viewer.city) &&

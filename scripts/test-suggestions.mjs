@@ -127,3 +127,15 @@ test("someone sharing two subjects appears under both", () => {
   assert.equal(r.groups.length, 2);
   assert.equal(r.shown, 1);
 });
+test("regression: no-region countries do not count as the same region", () => {
+  const v = person({ preference: "in_person", country: "IL", city: "Jerusalem" });
+  const c = person({ preference: "in_person", country: "IL", city: "Eilat" });
+  assert.equal(cell(buildSuggestions(v, [c]).groups[0].suggestions[0], "place").shared, false);
+});
+
+test("regression: country 'Other' is not one place", () => {
+  const v = person({ preference: "in_person", country: "OTHER", city: "Sydney" });
+  const c = person({ preference: "in_person", country: "OTHER", city: "Sao Paulo" });
+  assert.equal(cell(buildSuggestions(v, [c]).groups[0].suggestions[0], "place").shared, false);
+});
+
