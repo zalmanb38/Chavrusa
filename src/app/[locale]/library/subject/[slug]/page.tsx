@@ -2,7 +2,7 @@ import { Ornament } from "@/components/library/Ornament";
 import { fiveUpRowClass, fourUpRowClass, seferRowClass } from "@/lib/library/grid";
 import BackLinks from "@/components/library/BackLinks";
 import { paginate } from "@/lib/library/browse";
-import { PROMINENT_NAV_SUBJECTS, leadFirst, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
+import { LEAD_WORK_IDS, PROMINENT_NAV_SUBJECTS, leadFirst, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
 import { subjectNavLabels } from "@/lib/library/navlabels";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -161,6 +161,19 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             ))}
           </nav>
         ) : null}
+        {category === "Halacha" && !q ? (() => {
+          const lead = inSubject.find((w) => LEAD_WORK_IDS.includes(w.id));
+          if (!lead) return null;
+          return (
+            <section aria-labelledby="start-here-h" className="mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4">
+              <h2 id="start-here-h" className="font-serif text-xl text-[#0e2445]">{t("startHereH")}</h2>
+              <Link href={`/library/${workSlug(lead)}`} className="mt-2 inline-flex min-h-11 items-center gap-3 rounded-full border border-[#0e2445] px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                <span lang="he" dir="rtl" className="font-serif text-[19px]">{lead.hebrewTitle ?? lead.title}</span>
+                {locale === "he" ? null : <bdi className="text-[15px] opacity-80">{lead.title}</bdi>}
+              </Link>
+            </section>
+          );
+        })() : null}
         {hasCollections ? (
           <nav aria-label={navLabels.collections} className={prominent ? "mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]" : "mt-6"}>
             <ul dir="rtl" className="flex flex-wrap justify-center gap-2">

@@ -190,7 +190,9 @@
       "secMain": "Main Text",
       "secMef": "Meforshim",
       "secTar": "Targumim",
-      "secAdd": "Additional Learning"
+      "secAdd": "Additional Learning",
+      "supplementaryH": "Supplementary resources",
+      "startHereH": "Start here"
     }
   },
   "he": {
@@ -383,7 +385,9 @@
       "secMain": "הטקסט המקורי",
       "secMef": "מפרשים",
       "secTar": "תרגומים",
-      "secAdd": "לימוד נוסף"
+      "secAdd": "לימוד נוסף",
+      "supplementaryH": "משאבים נוספים",
+      "startHereH": "התחילו כאן"
     }
   },
   "fr": {
@@ -576,7 +580,9 @@
       "secMain": "Texte principal",
       "secMef": "Commentaires",
       "secTar": "Targoumim",
-      "secAdd": "Étude complémentaire"
+      "secAdd": "Étude complémentaire",
+      "supplementaryH": "Ressources complémentaires",
+      "startHereH": "Commencez ici"
     }
   },
   "es": {
@@ -769,7 +775,9 @@
       "secMain": "Texto principal",
       "secMef": "Comentarios",
       "secTar": "Targumim",
-      "secAdd": "Estudio adicional"
+      "secAdd": "Estudio adicional",
+      "supplementaryH": "Recursos complementarios",
+      "startHereH": "Empiece aquí"
     }
   }
 }
