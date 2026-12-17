@@ -1,0 +1,5797 @@
+{
+"batch": "LANG-01-hebrew-1",
+"count": 500,
+"note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
+"entries": [
+{
+"resourceId": "R0224",
+"url": "https://www.sefaria.org/Likkutei_Torah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.13212304626272367
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0293",
+"url": "https://www.sefaria.org/Tikkunei_Zohar",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 60.493460166468495
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0296",
+"url": "https://www.sefaria.org/Likutei_Moharan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 60.83161531091965
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0223",
+"url": "https://www.sefaria.org/Torah_Ohr",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.761078624523829
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0225",
+"url": "https://www.sefaria.org/Derekh_Mitzvotekha",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.8867924528301887
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0247",
+"url": "https://www.sefaria.org/Orchot_Tzadikim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 80.18440634098998
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0248",
+"url": "https://www.sefaria.org/Shemirat_HaLashon",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 91.36320458722761
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0295",
+"url": "https://www.sefaria.org/Keter_Shem_Tov",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.7575757575757576
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0297",
+"url": "https://www.sefaria.org/Noam_Elimelekh",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 21.02178406744944
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0227",
+"url": "https://www.sefaria.org/Shulchan_Arukh_HaRav",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 8.395335338504564
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0267",
+"url": "https://www.sefaria.org/Sefer_HaMitzvot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 91.66666666666667
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0269",
+"url": "https://www.sefaria.org/Duties_of_the_Heart",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 93.69041982323233
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0344",
+"url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh%2C_Yoreh_De%27ah.252",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0345",
+"url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh%2C_Yoreh_De%27ah.252.1.1",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0389",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Berakhot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0390",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Berakhot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.22747952684258416
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0391",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Peah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0392",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Peah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0393",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Demai",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0394",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Demai",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0395",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Kilayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0396",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Kilayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0397",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Sheviit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0398",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Sheviit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0399",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Terumot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0400",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Terumot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0401",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Maasrot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0402",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Maasrot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0403",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Maaser_Sheni",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0404",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Maaser_Sheni",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0405",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Challah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0406",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Challah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0407",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Orlah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0408",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Orlah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0409",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0410",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0411",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0412",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0413",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0414",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0415",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0416",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0417",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0418",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0419",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0420",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Shekalim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0421",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Shekalim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0422",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Shekalim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0423",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0424",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0425",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0426",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0427",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0428",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0429",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0430",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0431",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0432",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0433",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0434",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0435",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0436",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0437",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0438",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0439",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0440",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0441",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0442",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0443",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0444",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0445",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0446",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0447",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0448",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0449",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0450",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0451",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0452",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0453",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0454",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0455",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0456",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0457",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0458",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0459",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0460",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0461",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0462",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0463",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0464",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0465",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0466",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0467",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0468",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0469",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0470",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0471",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0472",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0473",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0474",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0475",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0476",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0477",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0478",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0479",
+"url": "https://www.sefaria.org/Korban_HaEdah_on_Jerusalem_Talmud_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0480",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0481",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0482",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0483",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0484",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0485",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0486",
+"url": "https://www.sefaria.org/Mareh_HaPanim_on_Jerusalem_Talmud_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0487",
+"url": "https://www.sefaria.org/Penei_Moshe_on_Jerusalem_Talmud_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0488",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Berakhot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.631578947368421
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0489",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Berakhot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.3333333333333335
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0490",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Berakhot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0491",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Berakhot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0492",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Berakhot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0494",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Peah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0495",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Peah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0496",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Peah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0497",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Peah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0498",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Peah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0499",
+"url": "https://www.sefaria.org/Tosefot_Yom_Tov_on_Mishnah_Peah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0500",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Peah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0502",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Demai",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0503",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Demai",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0504",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Demai",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0505",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Demai",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0506",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Demai",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0507",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Demai",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0508",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Demai",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0510",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Kilayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0511",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Kilayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0512",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Kilayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0513",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Kilayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0514",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Kilayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0515",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Kilayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0516",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Kilayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0518",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Sheviit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0519",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Sheviit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0520",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Sheviit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0521",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Sheviit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0522",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Sheviit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0523",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Sheviit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0524",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Sheviit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0526",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Terumot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0527",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Terumot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0528",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Terumot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0529",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Terumot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.547770700636943
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0530",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Terumot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0531",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Terumot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0532",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Terumot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0534",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Maasrot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0535",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Maasrot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0536",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Maasrot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0537",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Maasrot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0538",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Maasrot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0539",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Maasrot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.6369426751592357
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0541",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Maaser_Sheni",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0542",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Maaser_Sheni",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0543",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Maaser_Sheni",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0544",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Maaser_Sheni",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0545",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Maaser_Sheni",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0546",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Maaser_Sheni",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0547",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Maaser_Sheni",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0549",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Challah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0550",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Challah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0551",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Challah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 10.227272727272728
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0552",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Challah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0553",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Challah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0554",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Challah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.4018691588785046
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0555",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Orlah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 91.72932330827066
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0556",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Orlah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0557",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Orlah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0558",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Orlah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0559",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Orlah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0560",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Orlah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0561",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Orlah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0562",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 85.8108108108108
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0563",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0564",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0565",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0566",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0567",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0568",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0569",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Bikkurim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0571",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0572",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0573",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0574",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0575",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0576",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0578",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0579",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0580",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0581",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.0618556701030926
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0582",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0583",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0585",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0586",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0587",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0588",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 94.88636363636364
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0589",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0590",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0592",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Shekalim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0593",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Shekalim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0594",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Shekalim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0595",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Shekalim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0596",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Shekalim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0597",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Shekalim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0599",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.263157894736842
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0600",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5617977528089888
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0601",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0602",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 91.74311926605505
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0603",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0604",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0606",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0607",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0608",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 76.23762376237624
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0609",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0610",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0612",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0613",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0614",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0615",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0616",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0617",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0619",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0620",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8333333333333334
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0621",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0622",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 81.69014084507043
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0623",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0624",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0626",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0627",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0628",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Ta%27anit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0629",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 70.0
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0630",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0631",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8620689655172413
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0633",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0634",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0636",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0637",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0639",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0640",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0642",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0643",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0645",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0646",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0647",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0648",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0649",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0651",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0652",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0653",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0654",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0655",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0657",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0658",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0659",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0660",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.6535947712418301
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0661",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0662",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0664",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0665",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0666",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0667",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0668",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0669",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0671",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0672",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.9433962264150944
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0673",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0674",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0675",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0676",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0678",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0679",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.411522633744856
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0680",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0681",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0682",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0683",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0685",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0686",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0687",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0688",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0689",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0690",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0692",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0693",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0694",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0695",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0696",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0697",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0699",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0700",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0701",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0702",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 31.132075471698112
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0703",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0704",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0706",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0707",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0708",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0709",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.9615384615384616
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0710",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0711",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0713",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0714",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0715",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 8.791208791208792
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0716",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0717",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.27472527472527475
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0719",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0720",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5277044854881267
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0721",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0722",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 27.67857142857143
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0723",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0724",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0726",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0727",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0728",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0729",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.857142857142857
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0730",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0731",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0733",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0734",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0735",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0736",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0737",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0738",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0740",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Eduyot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0741",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Eduyot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0742",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Eduyot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0743",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Eduyot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0744",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Eduyot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0745",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Eduyot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0747",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0748",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0749",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 13.20754716981132
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0750",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0751",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0752",
+"url": "https://www.sefaria.org/Bartenura_on_Pirkei_Avot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 92.03539823008849
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0753",
+"url": "https://www.sefaria.org/Boaz_on_Pirkei_Avot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 10.0
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0754",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Pirkei_Avot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 89.78328173374614
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0755",
+"url": "https://www.sefaria.org/Kehati_on_Pirkei_Avot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0758",
+"url": "https://www.sefaria.org/Yachin_on_Pirkei_Avot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.056338028169014
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0760",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0761",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0762",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 15.422077922077921
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0763",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0764",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0766",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Zevachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0767",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Zevachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0768",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Zevachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0769",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Zevachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0770",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Zevachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0771",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Zevachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0773",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Menachot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0774",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Menachot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0775",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Menachot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0776",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Menachot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0777",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Menachot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0778",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Menachot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0780",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0781",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0782",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0783",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.2987012987012987
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0784",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0786",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0787",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0788",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0789",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0790",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0791",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0793",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Arakhin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0794",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Arakhin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0795",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Arakhin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0796",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Arakhin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0797",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Arakhin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0798",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Arakhin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0800",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Temurah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0801",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Temurah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0802",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Temurah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0803",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Temurah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0804",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Temurah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0806",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Keritot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0807",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Keritot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0808",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Keritot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0809",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Keritot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0810",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Keritot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0811",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Keritot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0813",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Meilah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0814",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Meilah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0815",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Meilah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0816",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Meilah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0817",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Meilah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0818",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Meilah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0820",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Tamid",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0821",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Tamid",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0822",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Tamid",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0823",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Tamid",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0824",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tamid",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0825",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Tamid",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0827",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Middot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0828",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Middot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0830",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Middot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0831",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Middot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0832",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Middot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0834",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Kinnim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0835",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Kinnim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0836",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Kinnim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0837",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Kinnim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0838",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Kinnim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0839",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Kinnim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0841",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Kelim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0842",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Kelim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0843",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Kelim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0844",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Kelim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0845",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Kelim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0846",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Kelim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0847",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Kelim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.04268032437046522
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0849",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Oholot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0850",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Oholot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0852",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Oholot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0853",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Oholot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0854",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Oholot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0855",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Oholot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0857",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Negaim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0858",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Negaim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0859",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Negaim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0860",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Negaim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0861",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Negaim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0862",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Negaim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.1111111111111111
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0863",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Negaim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0865",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Parah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0866",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Parah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0867",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Parah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0868",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Parah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0869",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Parah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0870",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Parah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0871",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Parah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0873",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Tahorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0874",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Tahorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0875",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Tahorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0876",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Tahorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0877",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Tahorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0878",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tahorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0879",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Tahorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0881",
+"url": "https://www.sefaria.org/Boaz_on_Mishnah_Mikvaot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0882",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Mikvaot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0883",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Mikvaot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0884",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Mikvaot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0885",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Mikvaot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0886",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Mikvaot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0887",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Mikvaot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0889",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0890",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0891",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0892",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0893",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0895",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Makhshirin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0897",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Makhshirin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0898",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Makhshirin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0899",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Makhshirin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0900",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Makhshirin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0902",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Zavim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0903",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Zavim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0904",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Zavim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0905",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Zavim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0906",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Zavim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0907",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Zavim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0909",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Tevul_Yom",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0910",
+"url": "https://www.sefaria.org/Kehati_on_Mishnah_Tevul_Yom",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0911",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Tevul_Yom",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0912",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Tevul_Yom",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0913",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Tevul_Yom",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0914",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Tevul_Yom",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0916",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Yadayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0918",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Yadayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 8.928571428571429
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0919",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Yadayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0920",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Yadayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0921",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Yadayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5208333333333333
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0923",
+"url": "https://www.sefaria.org/Ikar_Tosafot_Yom_Tov_on_Mishnah_Oktzin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0925",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Oktzin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0926",
+"url": "https://www.sefaria.org/Rash_MiShantz_on_Mishnah_Oktzin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0927",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Mishnah_Oktzin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0928",
+"url": "https://www.sefaria.org/Yachin_on_Mishnah_Oktzin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0930",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Berakhot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0937",
+"url": "https://www.sefaria.org/Steinsaltz_on_Berakhot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.07262164124909223
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0939",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0940",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.912621359223301
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0941",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0942",
+"url": "https://www.sefaria.org/Meiri_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0943",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0944",
+"url": "https://www.sefaria.org/Rashba_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0945",
+"url": "https://www.sefaria.org/Rashi_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 3.1258961858330943
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0946",
+"url": "https://www.sefaria.org/Rif_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0947",
+"url": "https://www.sefaria.org/Rosh_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.4514672686230248
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0948",
+"url": "https://www.sefaria.org/Steinsaltz_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0949",
+"url": "https://www.sefaria.org/Tosafot_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.6009228457989055
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0950",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+}
+]
+}

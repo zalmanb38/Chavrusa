@@ -1,0 +1,5932 @@
+{
+"batch": "LANG-02-hebrew-english",
+"count": 388,
+"note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
+"entries": [
+{
+"resourceId": "R0246",
+"url": "https://www.sefaria.org/Sha%27arei_Teshuvah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0250",
+"url": "https://www.sefaria.org/Sifra",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0294",
+"url": "https://www.sefaria.org/Tzava%27at_HaRivash",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0002",
+"url": "https://www.chabad.org/torah-texts/6504076/Chapter-1/default.htm",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "present",
+"en": "present"
+},
+"partial": {},
+"evidence": "chabadorg-leaf-api-verified"
+},
+{
+"resourceId": "R0222",
+"url": "https://www.sefaria.org/Tanya",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0010",
+"url": "https://www.chabad.org/library/tanya/tanya_cdo/aid/6237/jewish/Lessons-in-Tanya.htm",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "present",
+"en": "present"
+},
+"partial": {},
+"evidence": "chabadorg-book-leaf-aggregate"
+},
+{
+"resourceId": "R0015",
+"url": "https://www.chabad.org/library/tanya/tanya_cdo/aid/7934/jewish/Chapter-1.htm",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "present",
+"en": "present"
+},
+"partial": {},
+"evidence": "chabadorg-leaf-api-verified"
+},
+{
+"resourceId": "R0034",
+"url": "https://www.chabad.org/torah-texts/4297846/Kitzur-Shulchan-Aruch/Chapter-1-Laws-Upon-Awakening-in-the-Morning",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "present",
+"en": "present"
+},
+"partial": {},
+"evidence": "chabadorg-leaf-api-verified"
+},
+{
+"resourceId": "R0040",
+"url": "https://www.chabad.org/torah-texts/5407154/Shaar-Habitachon-Gate-of-Trust",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "present",
+"en": "present"
+},
+"partial": {},
+"evidence": "chabadorg-book-leaf-aggregate"
+},
+{
+"resourceId": "R0004",
+"url": "https://www.sefaria.org/Berakhot.2a",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0008",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Berakhot.1.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0042",
+"url": "https://www.sefaria.org/Duties_of_the_Heart%2C_Tenth_Treatise_on_Devotion_to_God.1.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0043",
+"url": "https://www.sefaria.org/Mesillat_Yesharim.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0044",
+"url": "https://www.sefaria.org/Mesillat_Yesharim%2C_Introduction.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0226",
+"url": "https://www.sefaria.org/Kuntres_HaHitpa%27alut",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0346",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Berakhot.1.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0347",
+"url": "https://www.sefaria.org/Bereshit_Rabbah.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0348",
+"url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael%2C_Tractate_Shabbata.1.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0349",
+"url": "https://www.sefaria.org/Sifrei_Devarim.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0039",
+"url": "https://www.sefaria.org/Duties_of_the_Heart%2C_Fourth_Treatise_on_Trust.1/?vhe=hebrew%7CSefaria_Vocalized_Edition&vside=Duties_of_the_Heart%2C_trans._Rabbi_Yosef_Sebag&with=all",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0270",
+"url": "https://www.sefaria.org/Kitzur_Shulchan_Arukh.1.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R0493",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Peah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0501",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Demai",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0509",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Kilayim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0517",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sheviit",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0525",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Terumot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0533",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Maasrot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0540",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Maaser_Sheni",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0548",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Challah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0570",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Shabbat",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0577",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Eruvin",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0584",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Pesachim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0591",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Shekalim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0598",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Yoma",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0605",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sukkah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0611",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Beitzah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0618",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Rosh_Hashanah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0625",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Taanit",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0632",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Megillah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0635",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Megillah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0638",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Moed_Katan",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0641",
+"url": "https://www.sefaria.org/Rambam_on_Mishnah_Moed_Katan",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0644",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Chagigah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0650",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Yevamot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0656",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Ketubot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0663",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Nedarim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0670",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Nazir",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0677",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sotah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0684",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Gittin",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0691",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Kiddushin",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0698",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Bava_Kamma",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0705",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Bava_Metzia",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0712",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Bava_Batra",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0718",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Sanhedrin",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0725",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Makkot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0732",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Shevuot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0739",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Eduyot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0746",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Avodah_Zarah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0757",
+"url": "https://www.sefaria.org/Tosafot_Yom_Tov_on_Pirkei_Avot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0759",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Horayot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0765",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Zevachim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0772",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Menachot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0779",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Chullin",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0785",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Bekhorot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0792",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Arakhin",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0799",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Temurah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0805",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Keritot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0812",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Meilah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0819",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tamid",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0826",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Middot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0833",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Kinnim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0840",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Kelim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0848",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Oholot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0856",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Negaim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0864",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Parah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0872",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tahorot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0880",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Mikvaot",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0888",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Niddah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0894",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Makhshirin",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0901",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Zavim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0908",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Tevul_Yom",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0915",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Yadayim",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0922",
+"url": "https://www.sefaria.org/Bartenura_on_Mishnah_Oktzin",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1247",
+"url": "https://www.sefaria.org/Onkelos_Genesis",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1253",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Genesis",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1258",
+"url": "https://www.sefaria.org/Onkelos_Exodus",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1264",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Exodus",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1268",
+"url": "https://www.sefaria.org/Onkelos_Leviticus",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1274",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Leviticus",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1279",
+"url": "https://www.sefaria.org/Onkelos_Numbers",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1285",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Numbers",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1290",
+"url": "https://www.sefaria.org/Onkelos_Deuteronomy",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1296",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Deuteronomy",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1320",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_I_Samuel",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1328",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_II_Samuel",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1346",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1352",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Isaiah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1393",
+"url": "https://www.sefaria.org/Malbim_on_Jonah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1398",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Jonah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1409",
+"url": "https://www.sefaria.org/Malbim_on_Nahum",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1413",
+"url": "https://www.sefaria.org/Rashi_on_Nahum",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1414",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Nahum",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1424",
+"url": "https://www.sefaria.org/Malbim_on_Zephaniah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1439",
+"url": "https://www.sefaria.org/Malbim_on_Malachi",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1469",
+"url": "https://www.sefaria.org/Malbim_on_Song_of_Songs",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1473",
+"url": "https://www.sefaria.org/Rashi_on_Song_of_Songs",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1475",
+"url": "https://www.sefaria.org/Aramaic_Targum_to_Ruth",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1480",
+"url": "https://www.sefaria.org/Aramaic_Targum_to_Lamentations",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1483",
+"url": "https://www.sefaria.org/Aramaic_Targum_to_Ecclesiastes",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1488",
+"url": "https://www.sefaria.org/Rashi_on_Ecclesiastes",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1528",
+"url": "https://www.sefaria.org/Shulchan_Arukh,_Even_HaEzer",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1542",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_Who_Serve_Therein",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1544",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1545",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Sacrificial_Procedure",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1546",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1548",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Service_on_the_Day_of_Atonement",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1550",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Oaths",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1551",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Vows",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1553",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Appraisals_and_Devoted_Property",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1557",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Sales",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1559",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Neighbors",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1560",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Agents_and_Partners",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1563",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Festival_Offering",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1565",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Unintentional_Transgressions",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1567",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Substitution",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1573",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Hiring",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1574",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Borrowing_and_Deposit",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1575",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Creditor_and_Debtor",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1576",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Plaintiff_and_Defendant",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1585",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Robbery_and_Lost_Property",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1586",
+"url": "https://www.sefaria.org/Mishneh_Torah,_One_Who_Injures_a_Person_or_Property",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1590",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Rebels",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1594",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Red_Heifer",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1612",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Gifts_to_the_Poor",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1616",
+"url": "https://www.sefaria.org/Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1623",
+"url": "https://www.sefaria.org/Ruth_Rabbah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1624",
+"url": "https://www.sefaria.org/Esther_Rabbah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1626",
+"url": "https://www.sefaria.org/Eikhah_Rabbah",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2827",
+"url": "https://www.sefaria.org/Selichot_Edot_HaMizrach",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2828",
+"url": "https://www.sefaria.org/Selichot_Nusach_Ashkenaz_Lita",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2829",
+"url": "https://www.sefaria.org/Selichot_Nusach_Lita_Linear",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2833",
+"url": "https://www.sefaria.org/Unetaneh_Tokef",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2835",
+"url": "https://www.sefaria.org/Keter_Malkhut",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2837",
+"url": "https://www.sefaria.org/Shalom_Aleichem",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2838",
+"url": "https://www.sefaria.org/Shir_HaKavod",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2840",
+"url": "https://www.sefaria.org/Akdamut_Milin",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2842",
+"url": "https://www.sefaria.org/Hadran",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2844",
+"url": "https://www.sefaria.org/Hallel",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2853",
+"url": "https://www.sefaria.org/Tikkun_HaKlali",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2854",
+"url": "https://www.sefaria.org/Yizkor",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R6239",
+"url": "https://www.sefaria.org/Mishnah_Oktzin.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6240",
+"url": "https://www.sefaria.org/Mishnah_Oktzin.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6241",
+"url": "https://www.sefaria.org/Mishnah_Oktzin.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6252",
+"url": "https://www.sefaria.org/Mishnah_Demai.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 5,
+"segments": 6,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6268",
+"url": "https://www.sefaria.org/Mishnah_Sheviit.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 9,
+"segments": 10,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6273",
+"url": "https://www.sefaria.org/Mishnah_Sheviit.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 10,
+"segments": 11,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6292",
+"url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6294",
+"url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 3,
+"segments": 9,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6295",
+"url": "https://www.sefaria.org/Mishnah_Maaser_Sheni.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 2,
+"segments": 8,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6307",
+"url": "https://www.sefaria.org/Mishnah_Bikkurim.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6338",
+"url": "https://www.sefaria.org/Mishnah_Eruvin.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 10,
+"segments": 11,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6349",
+"url": "https://www.sefaria.org/Mishnah_Pesachim.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 7,
+"segments": 8,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6351",
+"url": "https://www.sefaria.org/Mishnah_Pesachim.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 4,
+"segments": 6,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6361",
+"url": "https://www.sefaria.org/Mishnah_Yoma.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 6,
+"segments": 7,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6380",
+"url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 7,
+"segments": 8,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6382",
+"url": "https://www.sefaria.org/Mishnah_Megillah.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 9,
+"segments": 11,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6421",
+"url": "https://www.sefaria.org/Mishnah_Nedarim.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 3,
+"segments": 4,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6433",
+"url": "https://www.sefaria.org/Mishnah_Nazir.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 8,
+"segments": 10,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6461",
+"url": "https://www.sefaria.org/Mishnah_Kiddushin.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 12,
+"segments": 13,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6515",
+"url": "https://www.sefaria.org/Mishnah_Eduyot.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6516",
+"url": "https://www.sefaria.org/Mishnah_Eduyot.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6517",
+"url": "https://www.sefaria.org/Mishnah_Eduyot.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6518",
+"url": "https://www.sefaria.org/Mishnah_Eduyot.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6519",
+"url": "https://www.sefaria.org/Mishnah_Eduyot.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6520",
+"url": "https://www.sefaria.org/Mishnah_Eduyot.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6521",
+"url": "https://www.sefaria.org/Mishnah_Eduyot.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6522",
+"url": "https://www.sefaria.org/Mishnah_Eduyot.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6531",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6532",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6533",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6534",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6535",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6536",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6537",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6538",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6539",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6540",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6541",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.11",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6542",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.12",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6543",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.13",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6544",
+"url": "https://www.sefaria.org/Mishnah_Zevachim.14",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6545",
+"url": "https://www.sefaria.org/Mishnah_Menachot.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6546",
+"url": "https://www.sefaria.org/Mishnah_Menachot.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6547",
+"url": "https://www.sefaria.org/Mishnah_Menachot.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6548",
+"url": "https://www.sefaria.org/Mishnah_Menachot.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6549",
+"url": "https://www.sefaria.org/Mishnah_Menachot.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6550",
+"url": "https://www.sefaria.org/Mishnah_Menachot.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6551",
+"url": "https://www.sefaria.org/Mishnah_Menachot.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6552",
+"url": "https://www.sefaria.org/Mishnah_Menachot.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6553",
+"url": "https://www.sefaria.org/Mishnah_Menachot.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6554",
+"url": "https://www.sefaria.org/Mishnah_Menachot.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6555",
+"url": "https://www.sefaria.org/Mishnah_Menachot.11",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6556",
+"url": "https://www.sefaria.org/Mishnah_Menachot.12",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6557",
+"url": "https://www.sefaria.org/Mishnah_Menachot.13",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6558",
+"url": "https://www.sefaria.org/Mishnah_Chullin.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6559",
+"url": "https://www.sefaria.org/Mishnah_Chullin.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6560",
+"url": "https://www.sefaria.org/Mishnah_Chullin.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6561",
+"url": "https://www.sefaria.org/Mishnah_Chullin.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6562",
+"url": "https://www.sefaria.org/Mishnah_Chullin.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6563",
+"url": "https://www.sefaria.org/Mishnah_Chullin.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6564",
+"url": "https://www.sefaria.org/Mishnah_Chullin.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6565",
+"url": "https://www.sefaria.org/Mishnah_Chullin.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6566",
+"url": "https://www.sefaria.org/Mishnah_Chullin.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6567",
+"url": "https://www.sefaria.org/Mishnah_Chullin.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6568",
+"url": "https://www.sefaria.org/Mishnah_Chullin.11",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6569",
+"url": "https://www.sefaria.org/Mishnah_Chullin.12",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6570",
+"url": "https://www.sefaria.org/Mishnah_Bekhorot.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6571",
+"url": "https://www.sefaria.org/Mishnah_Bekhorot.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6572",
+"url": "https://www.sefaria.org/Mishnah_Bekhorot.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6573",
+"url": "https://www.sefaria.org/Mishnah_Bekhorot.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6574",
+"url": "https://www.sefaria.org/Mishnah_Bekhorot.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6575",
+"url": "https://www.sefaria.org/Mishnah_Bekhorot.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6576",
+"url": "https://www.sefaria.org/Mishnah_Bekhorot.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6577",
+"url": "https://www.sefaria.org/Mishnah_Bekhorot.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6578",
+"url": "https://www.sefaria.org/Mishnah_Bekhorot.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6579",
+"url": "https://www.sefaria.org/Mishnah_Arakhin.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6580",
+"url": "https://www.sefaria.org/Mishnah_Arakhin.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6581",
+"url": "https://www.sefaria.org/Mishnah_Arakhin.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6582",
+"url": "https://www.sefaria.org/Mishnah_Arakhin.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6583",
+"url": "https://www.sefaria.org/Mishnah_Arakhin.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6584",
+"url": "https://www.sefaria.org/Mishnah_Arakhin.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6585",
+"url": "https://www.sefaria.org/Mishnah_Arakhin.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6586",
+"url": "https://www.sefaria.org/Mishnah_Arakhin.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6587",
+"url": "https://www.sefaria.org/Mishnah_Arakhin.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6588",
+"url": "https://www.sefaria.org/Mishnah_Temurah.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6589",
+"url": "https://www.sefaria.org/Mishnah_Temurah.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6590",
+"url": "https://www.sefaria.org/Mishnah_Temurah.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6591",
+"url": "https://www.sefaria.org/Mishnah_Temurah.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6592",
+"url": "https://www.sefaria.org/Mishnah_Temurah.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6593",
+"url": "https://www.sefaria.org/Mishnah_Temurah.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6594",
+"url": "https://www.sefaria.org/Mishnah_Temurah.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6595",
+"url": "https://www.sefaria.org/Mishnah_Keritot.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6596",
+"url": "https://www.sefaria.org/Mishnah_Keritot.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6597",
+"url": "https://www.sefaria.org/Mishnah_Keritot.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6598",
+"url": "https://www.sefaria.org/Mishnah_Keritot.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6599",
+"url": "https://www.sefaria.org/Mishnah_Keritot.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6600",
+"url": "https://www.sefaria.org/Mishnah_Keritot.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6601",
+"url": "https://www.sefaria.org/Mishnah_Meilah.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6602",
+"url": "https://www.sefaria.org/Mishnah_Meilah.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6603",
+"url": "https://www.sefaria.org/Mishnah_Meilah.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6604",
+"url": "https://www.sefaria.org/Mishnah_Meilah.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6605",
+"url": "https://www.sefaria.org/Mishnah_Meilah.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6606",
+"url": "https://www.sefaria.org/Mishnah_Meilah.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6607",
+"url": "https://www.sefaria.org/Mishnah_Tamid.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6608",
+"url": "https://www.sefaria.org/Mishnah_Tamid.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6609",
+"url": "https://www.sefaria.org/Mishnah_Tamid.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6610",
+"url": "https://www.sefaria.org/Mishnah_Tamid.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6611",
+"url": "https://www.sefaria.org/Mishnah_Tamid.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6612",
+"url": "https://www.sefaria.org/Mishnah_Tamid.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6613",
+"url": "https://www.sefaria.org/Mishnah_Tamid.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6614",
+"url": "https://www.sefaria.org/Mishnah_Middot.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6615",
+"url": "https://www.sefaria.org/Mishnah_Middot.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6616",
+"url": "https://www.sefaria.org/Mishnah_Middot.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6617",
+"url": "https://www.sefaria.org/Mishnah_Middot.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6618",
+"url": "https://www.sefaria.org/Mishnah_Middot.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6619",
+"url": "https://www.sefaria.org/Mishnah_Kinnim.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6620",
+"url": "https://www.sefaria.org/Mishnah_Kinnim.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6621",
+"url": "https://www.sefaria.org/Mishnah_Kinnim.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6622",
+"url": "https://www.sefaria.org/Mishnah_Kelim.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6623",
+"url": "https://www.sefaria.org/Mishnah_Kelim.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6624",
+"url": "https://www.sefaria.org/Mishnah_Kelim.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6625",
+"url": "https://www.sefaria.org/Mishnah_Kelim.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6626",
+"url": "https://www.sefaria.org/Mishnah_Kelim.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6627",
+"url": "https://www.sefaria.org/Mishnah_Kelim.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6628",
+"url": "https://www.sefaria.org/Mishnah_Kelim.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6629",
+"url": "https://www.sefaria.org/Mishnah_Kelim.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6630",
+"url": "https://www.sefaria.org/Mishnah_Kelim.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6631",
+"url": "https://www.sefaria.org/Mishnah_Kelim.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6632",
+"url": "https://www.sefaria.org/Mishnah_Kelim.11",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6633",
+"url": "https://www.sefaria.org/Mishnah_Kelim.12",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6634",
+"url": "https://www.sefaria.org/Mishnah_Kelim.13",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6635",
+"url": "https://www.sefaria.org/Mishnah_Kelim.14",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6636",
+"url": "https://www.sefaria.org/Mishnah_Kelim.15",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6637",
+"url": "https://www.sefaria.org/Mishnah_Kelim.16",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6638",
+"url": "https://www.sefaria.org/Mishnah_Kelim.17",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6639",
+"url": "https://www.sefaria.org/Mishnah_Kelim.18",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6640",
+"url": "https://www.sefaria.org/Mishnah_Kelim.19",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6641",
+"url": "https://www.sefaria.org/Mishnah_Kelim.20",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6642",
+"url": "https://www.sefaria.org/Mishnah_Kelim.21",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6643",
+"url": "https://www.sefaria.org/Mishnah_Kelim.22",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6644",
+"url": "https://www.sefaria.org/Mishnah_Kelim.23",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6645",
+"url": "https://www.sefaria.org/Mishnah_Kelim.24",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6646",
+"url": "https://www.sefaria.org/Mishnah_Kelim.25",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6647",
+"url": "https://www.sefaria.org/Mishnah_Kelim.26",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6648",
+"url": "https://www.sefaria.org/Mishnah_Kelim.27",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6649",
+"url": "https://www.sefaria.org/Mishnah_Kelim.28",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6650",
+"url": "https://www.sefaria.org/Mishnah_Kelim.29",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6651",
+"url": "https://www.sefaria.org/Mishnah_Kelim.30",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6652",
+"url": "https://www.sefaria.org/Mishnah_Oholot.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6653",
+"url": "https://www.sefaria.org/Mishnah_Oholot.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6654",
+"url": "https://www.sefaria.org/Mishnah_Oholot.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6655",
+"url": "https://www.sefaria.org/Mishnah_Oholot.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6656",
+"url": "https://www.sefaria.org/Mishnah_Oholot.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6657",
+"url": "https://www.sefaria.org/Mishnah_Oholot.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6658",
+"url": "https://www.sefaria.org/Mishnah_Oholot.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6659",
+"url": "https://www.sefaria.org/Mishnah_Oholot.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6660",
+"url": "https://www.sefaria.org/Mishnah_Oholot.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6661",
+"url": "https://www.sefaria.org/Mishnah_Oholot.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6662",
+"url": "https://www.sefaria.org/Mishnah_Oholot.11",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6663",
+"url": "https://www.sefaria.org/Mishnah_Oholot.12",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6664",
+"url": "https://www.sefaria.org/Mishnah_Oholot.13",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6665",
+"url": "https://www.sefaria.org/Mishnah_Oholot.14",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6666",
+"url": "https://www.sefaria.org/Mishnah_Oholot.15",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6667",
+"url": "https://www.sefaria.org/Mishnah_Oholot.16",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6668",
+"url": "https://www.sefaria.org/Mishnah_Oholot.17",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6669",
+"url": "https://www.sefaria.org/Mishnah_Oholot.18",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6670",
+"url": "https://www.sefaria.org/Mishnah_Negaim.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6671",
+"url": "https://www.sefaria.org/Mishnah_Negaim.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6672",
+"url": "https://www.sefaria.org/Mishnah_Negaim.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6673",
+"url": "https://www.sefaria.org/Mishnah_Negaim.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6674",
+"url": "https://www.sefaria.org/Mishnah_Negaim.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6675",
+"url": "https://www.sefaria.org/Mishnah_Negaim.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6676",
+"url": "https://www.sefaria.org/Mishnah_Negaim.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6677",
+"url": "https://www.sefaria.org/Mishnah_Negaim.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6678",
+"url": "https://www.sefaria.org/Mishnah_Negaim.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6679",
+"url": "https://www.sefaria.org/Mishnah_Negaim.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6680",
+"url": "https://www.sefaria.org/Mishnah_Negaim.11",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6681",
+"url": "https://www.sefaria.org/Mishnah_Negaim.12",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6682",
+"url": "https://www.sefaria.org/Mishnah_Negaim.13",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6683",
+"url": "https://www.sefaria.org/Mishnah_Negaim.14",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6684",
+"url": "https://www.sefaria.org/Mishnah_Parah.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6685",
+"url": "https://www.sefaria.org/Mishnah_Parah.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6686",
+"url": "https://www.sefaria.org/Mishnah_Parah.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6687",
+"url": "https://www.sefaria.org/Mishnah_Parah.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6688",
+"url": "https://www.sefaria.org/Mishnah_Parah.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6689",
+"url": "https://www.sefaria.org/Mishnah_Parah.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6690",
+"url": "https://www.sefaria.org/Mishnah_Parah.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6691",
+"url": "https://www.sefaria.org/Mishnah_Parah.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6692",
+"url": "https://www.sefaria.org/Mishnah_Parah.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6693",
+"url": "https://www.sefaria.org/Mishnah_Parah.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6694",
+"url": "https://www.sefaria.org/Mishnah_Parah.11",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6695",
+"url": "https://www.sefaria.org/Mishnah_Parah.12",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6696",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6697",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6698",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6699",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6700",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6701",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6702",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6703",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6704",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6705",
+"url": "https://www.sefaria.org/Mishnah_Tahorot.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6706",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6707",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6708",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6709",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6710",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6711",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6712",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6713",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6714",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6715",
+"url": "https://www.sefaria.org/Mishnah_Mikvaot.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6718",
+"url": "https://www.sefaria.org/Mishnah_Niddah.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 6,
+"segments": 7,
+"versionTitle": "Le Talmud de Jérusalem, traduit par Moise Schwab, 1878-1890 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6720",
+"url": "https://www.sefaria.org/Mishnah_Niddah.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6721",
+"url": "https://www.sefaria.org/Mishnah_Niddah.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6722",
+"url": "https://www.sefaria.org/Mishnah_Niddah.7",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6723",
+"url": "https://www.sefaria.org/Mishnah_Niddah.8",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6724",
+"url": "https://www.sefaria.org/Mishnah_Niddah.9",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6725",
+"url": "https://www.sefaria.org/Mishnah_Niddah.10",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6726",
+"url": "https://www.sefaria.org/Mishnah_Makhshirin.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6727",
+"url": "https://www.sefaria.org/Mishnah_Makhshirin.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6728",
+"url": "https://www.sefaria.org/Mishnah_Makhshirin.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6729",
+"url": "https://www.sefaria.org/Mishnah_Makhshirin.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6730",
+"url": "https://www.sefaria.org/Mishnah_Makhshirin.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6731",
+"url": "https://www.sefaria.org/Mishnah_Makhshirin.6",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6732",
+"url": "https://www.sefaria.org/Mishnah_Zavim.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6733",
+"url": "https://www.sefaria.org/Mishnah_Zavim.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6734",
+"url": "https://www.sefaria.org/Mishnah_Zavim.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6735",
+"url": "https://www.sefaria.org/Mishnah_Zavim.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6736",
+"url": "https://www.sefaria.org/Mishnah_Zavim.5",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6737",
+"url": "https://www.sefaria.org/Mishnah_Tevul_Yom.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6738",
+"url": "https://www.sefaria.org/Mishnah_Tevul_Yom.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6739",
+"url": "https://www.sefaria.org/Mishnah_Tevul_Yom.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6740",
+"url": "https://www.sefaria.org/Mishnah_Tevul_Yom.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6741",
+"url": "https://www.sefaria.org/Mishnah_Yadayim.1",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6742",
+"url": "https://www.sefaria.org/Mishnah_Yadayim.2",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6743",
+"url": "https://www.sefaria.org/Mishnah_Yadayim.3",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R6744",
+"url": "https://www.sefaria.org/Mishnah_Yadayim.4",
+"language": null,
+"languages": [
+"he",
+"en"
+],
+"roles": {
+"he": "original",
+"en": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+}
+]
+}
