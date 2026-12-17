@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     key: claimKey,
     kind: "report_alert",
     writtenAt: report.created_at,
-    retryInterrupted: true,
+    retryInterrupted: false, // an interrupted send is ambiguous: review, never resend
   });
   if (claim.outcome === "unavailable") {
     return NextResponse.json({ error: "try_again" }, { status: 503 });
