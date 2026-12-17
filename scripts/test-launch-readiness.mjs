@@ -48,4 +48,5 @@ test("notification replay guard: one send per row state, fresh rows only", () =>
   assert.equal(withinNotifyWindow(new Date(now - 60_000).toISOString(), now), true);
   assert.equal(withinNotifyWindow(new Date(now - NOTIFY_WINDOW_MS - 1000).toISOString(), now), false);
   assert.equal(withinNotifyWindow("not a date", now), false);
+  assert.equal(withinNotifyWindow(new Date(now + 1000).toISOString(), now), false, "a future timestamp is never fresh");
 });

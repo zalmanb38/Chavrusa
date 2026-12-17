@@ -1,4 +1,7 @@
 /**
+ * In-process fallback for the durable claims in notification-claims.ts
+ * (used only while migration proposal 0054 is not applied).
+ *
  * Replay protection for the notification routes, which let a signed-in
  * member ask for an email or text to be sent to someone else after an
  * action. The route re-checks the database row, but the same valid row can
@@ -22,7 +25,8 @@ const seen = new Map<string, number>();
 /** True while a row written at `writtenAt` may still trigger a notification. */
 export function withinNotifyWindow(writtenAt: string, now = Date.now()): boolean {
   const age = now - new Date(writtenAt).getTime();
-  return Number.isFinite(age) && age <= NOTIFY_WINDOW_MS;
+  // A negative age is a timestamp in the future: never fresh.
+  return Number.isFinite(age) && age >= 0 && age <= NOTIFY_WINDOW_MS;
 }
 
 /**

@@ -18,11 +18,12 @@ export async function sendAdminAlert({
 }: {
   subject: string;
   text: string;
-}): Promise<void> {
+}): Promise<boolean> {
   const result = await sendEmail({ to: ADMIN_ALERT_EMAIL, subject, text });
   if (!result.sent) {
     console.error(`admin-notify: "${subject}" not sent (${result.reason})`);
   }
+  return result.sent;
 }
 
 /**

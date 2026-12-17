@@ -2,13 +2,11 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendAdminAlert } from "@/lib/admin-notify";
+import { claimDurable, finishDurable } from "@/lib/notification-claims";
 import { SITE_URL } from "@/lib/site";
 
 const TYPES = ["report_filed"] as const;
 type NotifyType = (typeof TYPES)[number];
-
-/** How long after filing a report may still trigger its admin alert. */
-const REPORT_ALERT_WINDOW_MS = 10 * 60 * 1000;
 
 /**
  * Admin-bound counterpart of /api/notify: fires an email to the admin
@@ -68,19 +66,29 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "not_applicable" }, { status: 409 });
   }
 
-  // The alert is for a report that was just filed. Without this window the
-  // same id could be posted again and again, flooding the admin inbox with
-  // copies of one report. (A once-only stamp on the row would close it fully;
-  // that needs a column, so it is proposed separately.)
-  const ageMs = Date.now() - new Date(report.created_at).getTime();
-  if (!Number.isFinite(ageMs) || ageMs > REPORT_ALERT_WINDOW_MS) {
+  // One alert per report, claimed in the database (any worker, any number
+  // of repeats) and only while the report is fresh on the database clock;
+  // a future-dated or old report sends nothing. An alert interrupted
+  // mid-send may be re-taken once, since a lost alert is worse than a
+  // duplicate here (src/lib/notification-claims.ts).
+  const claimKey = `report_alert:${id}`;
+  const claim = await claimDurable(admin, {
+    key: claimKey,
+    kind: "report_alert",
+    writtenAt: report.created_at,
+    retryInterrupted: true,
+  });
+  if (claim === "unavailable") {
+    return NextResponse.json({ error: "try_again" }, { status: 503 });
+  }
+  if (claim !== "claimed" && claim !== "local") {
     return NextResponse.json({ error: "not_applicable" }, { status: 409 });
   }
 
   const reporterName = report.reporter?.name || "Someone";
   const reportedName = report.reported?.name || "someone";
 
-  await sendAdminAlert({
+  const sent = await sendAdminAlert({
     subject: `New report: ${reporterName} reported ${reportedName}`,
     text: [
       `${reporterName} reported ${reportedName}.`,
@@ -91,5 +99,8 @@ export async function POST(request: Request) {
     ].join("\n"),
   });
 
-  return NextResponse.json({ sent: true });
+  // An alert that did not go out is released so a repeat may try again:
+  // a lost admin alert is worse than a duplicate one.
+  await finishDurable(admin, claimKey, sent ? "sent" : "released", sent ? undefined : "alert email not sent");
+  return NextResponse.json({ sent });
 }
