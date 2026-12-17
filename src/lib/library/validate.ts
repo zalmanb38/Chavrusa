@@ -213,7 +213,7 @@ export function validateProjection(
       errors.push(`resource ${r.id}: standalone but has work associations`);
     }
     if (r.languages !== undefined) {
-      const okLang = Array.isArray(r.languages) && r.languages.length >= 1 && r.languages.length <= 4 && new Set(r.languages).size === r.languages.length && r.languages.every((c) => /^[a-z]{2}$/.test(c));
+      const okLang = Array.isArray(r.languages) && r.languages.length >= 1 && r.languages.length <= 5 && new Set(r.languages).size === r.languages.length && r.languages.every((c) => /^[a-z]{2}$/.test(c));
       if (!okLang) errors.push(`resource ${r.id}: invalid language set`);
     }
     for (const a of r.associations) {
