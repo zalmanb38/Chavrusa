@@ -145,45 +145,34 @@ test("self-deletion deletes only the signed-in member, whatever the body says", 
   assert.equal(JSON.stringify(deleted), JSON.stringify(["user-a"]));
 });
 
-test("the deletion helper removes photo files only after the login is gone", async () => {
-  const log = [];
-  const admin = {
-    from: () => ({ select: () => ({ eq: async () => ({ data: [{ storage_path: "a/p.jpg" }, { storage_path: null }] }) }) }),
-    auth: { admin: { deleteUser: async (id) => (log.push("delete:" + id), { error: null }) } },
-    storage: { from: (b) => ({ remove: async (p) => (log.push(`remove:${b}:${p.join(",")}`), { error: null }) }) },
-  };
-  const lib = load("../src/lib/account-deletion.ts", { "@/lib/photos": { PHOTO_BUCKET: "profile-photos" } });
-  const res = await lib.deleteMemberAccount(admin, "u1");
-  assert.equal(res.ok, true);
-  assert.equal(JSON.stringify(log), JSON.stringify(["delete:u1", "remove:profile-photos:a/p.jpg"]));
-});
-
-test("the deletion helper leaves the photo files alone if the login delete fails", async () => {
-  const log = [];
-  const admin = {
-    from: () => ({ select: () => ({ eq: async () => ({ data: [{ storage_path: "a/p.jpg" }] }) }) }),
-    auth: { admin: { deleteUser: async () => ({ error: { message: "fk" } }) } },
-    storage: { from: () => ({ remove: async () => (log.push("remove"), { error: null }) }) },
-  };
-  const lib = load("../src/lib/account-deletion.ts", { "@/lib/photos": { PHOTO_BUCKET: "b" } }, { console: { error() {} } });
-  const res = await lib.deleteMemberAccount(admin, "u1");
-  assert.equal(res.ok, false);
-  assert.equal(log.length, 0);
-});
-
-// ── Partial failures during deletion (Codex review of PR #167) ───────────
-function fakeAdmin({ lookup = { data: [{ storage_path: "u1/a.jpg" }, { storage_path: "u1/b.jpg" }], error: null }, deleteError = null, removeResults = [null], upsertError = null, queued = [] } = {}) {
+// ── Partial failures during deletion (Codex reviews of PR #167) ──────────
+const PATHS = ["u1/a.jpg", "u1/b.jpg"];
+function fakeAdmin({
+  lookup = { data: PATHS.map((storage_path) => ({ storage_path })), error: null },
+  queueError = null,        // error from writing the queue
+  queueReadError = null,    // error from reading the queue
+  deleteError = null,
+  removeResults = [null],   // one entry per storage.remove call
+  clearError = null,
+  queued = [],              // rows already in the queue
+  livePaths = [],           // paths a profile_photos row still owns
+  liveError = null,
+} = {}) {
   const log = [];
   let removeCall = 0;
   const admin = {
     log,
     from: (table) => ({
       select: () => ({
-        eq: async () => lookup,
-        then: (f) => f({ data: queued.map((storage_path) => ({ storage_path })), error: null }),
+        eq: async () => (table === "profile_photos" ? lookup : { data: [], error: null }),
+        in: async (_c, v) =>
+          table === "profile_photos"
+            ? liveError ? { data: null, error: liveError } : { data: v.filter((x) => livePaths.includes(x)).map((storage_path) => ({ storage_path })), error: null }
+            : { data: [], error: null },
+        then: (f) => f(queueReadError ? { data: null, error: queueReadError } : { data: queued.map((storage_path) => ({ storage_path })), error: null }),
       }),
-      upsert: async (rows) => (log.push(`upsert:${table}:${rows.map((r) => r.storage_path).join(",")}`), { error: upsertError }),
-      delete: () => ({ in: async (_c, v) => (log.push(`clear:${v.join(",")}`), { error: null }) }),
+      upsert: async (rows) => (log.push(`queue:${rows.map((r) => r.storage_path).join(",")}`), { error: queueError }),
+      delete: () => ({ in: async (_c, v) => (log.push(`clear:${v.join(",")}`), { error: clearError }) }),
     }),
     auth: { admin: { deleteUser: async (id) => (log.push("deleteUser:" + id), { error: deleteError }) } },
     storage: {
@@ -205,17 +194,62 @@ function deletionLib() {
   });
   return { lib, errors };
 }
+const index = (log, prefix) => log.findIndex((l) => l.startsWith(prefix));
 
-test("a failed photo lookup stops the deletion before anything is removed", async () => {
+test("a failed photo lookup stops the deletion before anything is written or removed", async () => {
   const { lib } = deletionLib();
   const admin = fakeAdmin({ lookup: { data: null, error: { message: "timeout" } } });
   const res = await lib.deleteMemberAccount(admin, "u1");
   assert.equal(res.ok, false);
   assert.equal(res.error, "photo_lookup_failed");
-  assert.equal(admin.log.length, 0, "no login delete, no file removal");
+  assert.equal(admin.log.length, 0);
 });
 
-test("an empty photo lookup is not an error", async () => {
+test("the cleanup record is written BEFORE the login is deleted", async () => {
+  const { lib } = deletionLib();
+  const admin = fakeAdmin();
+  const res = await lib.deleteMemberAccount(admin, "u1");
+  assert.equal(res.ok, true);
+  assert.ok(index(admin.log, "queue:") >= 0);
+  assert.ok(index(admin.log, "queue:") < index(admin.log, "deleteUser:"));
+  assert.ok(index(admin.log, "deleteUser:") < index(admin.log, "remove:"));
+  assert.ok(index(admin.log, "remove:") < index(admin.log, "clear:"), "rows cleared only after the files went");
+  assert.equal(res.leftoverPaths.length, 0);
+  assert.equal(res.queued, false, "nothing remains queued after a clean run");
+});
+
+test("if the cleanup record cannot be written, nothing is deleted", async () => {
+  const { lib } = deletionLib();
+  const admin = fakeAdmin({ queueError: { code: "57014", message: "timeout" } });
+  const res = await lib.deleteMemberAccount(admin, "u1");
+  assert.equal(res.ok, false);
+  assert.equal(res.error, "cleanup_record_failed");
+  assert.equal(admin.log.some((l) => l.startsWith("deleteUser") || l.startsWith("remove")), false);
+});
+
+test("a missing queue table aborts by default and is only tolerated when asked, with the paths logged first", async () => {
+  const missing = { code: "42P01", message: 'relation "photo_cleanup_queue" does not exist' };
+  let { lib } = deletionLib();
+  let admin = fakeAdmin({ queueError: missing });
+  let res = await lib.deleteMemberAccount(admin, "u1");
+  assert.equal(res.error, "cleanup_record_unavailable");
+  assert.equal(admin.log.some((l) => l.startsWith("deleteUser")), false);
+
+  const second = deletionLib();
+  admin = fakeAdmin({ queueError: missing });
+  res = await second.lib.deleteMemberAccount(admin, "u1", { whenQueueMissing: "log" });
+  assert.equal(res.ok, true);
+  assert.ok(second.errors.some((e) => e.includes("ACCOUNT_DELETE_UNRECORDED_PHOTO_FILES") && e.includes("u1/a.jpg") && e.includes("u1/b.jpg")));
+
+  // "log" never excuses a different queue failure.
+  const third = deletionLib();
+  admin = fakeAdmin({ queueError: { code: "57014", message: "timeout" } });
+  res = await third.lib.deleteMemberAccount(admin, "u1", { whenQueueMissing: "log" });
+  assert.equal(res.ok, false);
+  assert.equal(admin.log.some((l) => l.startsWith("deleteUser")), false);
+});
+
+test("a deletion with no photo needs no queue and still works", async () => {
   const { lib } = deletionLib();
   const admin = fakeAdmin({ lookup: { data: [], error: null } });
   const res = await lib.deleteMemberAccount(admin, "u1");
@@ -223,7 +257,16 @@ test("an empty photo lookup is not an error", async () => {
   assert.equal(JSON.stringify(admin.log), JSON.stringify(["deleteUser:u1"]));
 });
 
-test("a file removal that fails once is retried and nothing is left over", async () => {
+test("a failed login delete withdraws the cleanup records and removes no file", async () => {
+  const { lib } = deletionLib();
+  const admin = fakeAdmin({ deleteError: { message: "fk" } });
+  const res = await lib.deleteMemberAccount(admin, "u1");
+  assert.equal(res.error, "delete_failed");
+  assert.equal(admin.log.some((l) => l.startsWith("remove:")), false);
+  assert.ok(index(admin.log, "clear:u1/a.jpg,u1/b.jpg") > index(admin.log, "deleteUser:"));
+});
+
+test("a file removal that fails once is retried and everything is cleared", async () => {
   const { lib } = deletionLib();
   const admin = fakeAdmin({ removeResults: [{ message: "503" }, null] });
   const res = await lib.deleteMemberAccount(admin, "u1");
@@ -232,42 +275,61 @@ test("a file removal that fails once is retried and nothing is left over", async
   assert.equal(admin.log.filter((l) => l.startsWith("remove:")).length, 2);
 });
 
-test("files that cannot be removed are queued and logged with their paths", async () => {
+test("files that cannot be removed stay queued and are logged with their paths", async () => {
   const { lib, errors } = deletionLib();
   const admin = fakeAdmin({ removeResults: [{ message: "down" }] });
   const res = await lib.deleteMemberAccount(admin, "u1");
   assert.equal(res.ok, true, "the account is gone, so the deletion succeeded");
-  assert.equal(JSON.stringify(res.leftoverPaths), JSON.stringify(["u1/a.jpg", "u1/b.jpg"]));
+  assert.equal(JSON.stringify(res.leftoverPaths), JSON.stringify(PATHS));
   assert.equal(res.queued, true);
-  assert.ok(admin.log.includes("upsert:photo_cleanup_queue:u1/a.jpg,u1/b.jpg"));
+  assert.equal(admin.log.some((l) => l.startsWith("clear:")), false, "rows stay until the files are gone");
   assert.ok(errors.some((e) => e.includes("ACCOUNT_DELETE_ORPHANED_PHOTO_FILES") && e.includes("u1/a.jpg") && e.includes("u1/b.jpg")));
 });
 
-test("if the queue table is missing the paths are still in the log", async () => {
-  const { lib, errors } = deletionLib();
-  const admin = fakeAdmin({ removeResults: [{ message: "down" }], upsertError: { message: "relation does not exist" } });
-  const res = await lib.deleteMemberAccount(admin, "u1");
-  assert.equal(res.ok, true);
-  assert.equal(res.queued, false);
-  assert.ok(errors.some((e) => e.includes("ACCOUNT_DELETE_ORPHANED_PHOTO_FILES") && e.includes("u1/b.jpg")));
+test("recovery is idempotent: a second attempt after a half-finished one converges", async () => {
+  const { lib } = deletionLib();
+  // First attempt left the rows queued (files could not be removed).
+  const retry1 = fakeAdmin({ queued: PATHS });
+  const r1 = await lib.retryPhotoCleanup(retry1);
+  assert.equal(JSON.stringify(r1), JSON.stringify({ status: "ok", removed: 2, skippedLive: 0, remaining: 0 }));
+  // Running it again, even with the rows still listed, does the same harmless thing.
+  const retry2 = fakeAdmin({ queued: PATHS });
+  const r2 = await lib.retryPhotoCleanup(retry2);
+  assert.equal(JSON.stringify(r2), JSON.stringify(r1));
+  // A row already cleared by a concurrent run leaves an empty queue, which is "ok".
+  const empty = await lib.retryPhotoCleanup(fakeAdmin({ queued: [] }));
+  assert.equal(JSON.stringify(empty), JSON.stringify({ status: "ok", removed: 0, skippedLive: 0, remaining: 0 }));
 });
 
-test("a failed login delete touches no files and is reported", async () => {
+test("an unreadable queue is reported as unavailable, never as empty", async () => {
   const { lib } = deletionLib();
-  const admin = fakeAdmin({ deleteError: { message: "fk" } });
-  const res = await lib.deleteMemberAccount(admin, "u1");
-  assert.equal(res.error, "delete_failed");
-  assert.equal(admin.log.some((l) => l.startsWith("remove:")), false);
+  const missing = await lib.retryPhotoCleanup(fakeAdmin({ queueReadError: { code: "42P01", message: "does not exist" } }));
+  assert.equal(JSON.stringify(missing), JSON.stringify({ status: "unavailable", reason: "queue_missing" }));
+  const broken = await lib.retryPhotoCleanup(fakeAdmin({ queueReadError: { code: "57014", message: "timeout" } }));
+  assert.equal(JSON.stringify(broken), JSON.stringify({ status: "unavailable", reason: "queue_unreadable" }));
+  const check = await lib.retryPhotoCleanup(fakeAdmin({ queued: PATHS, liveError: { message: "down" } }));
+  assert.equal(JSON.stringify(check), JSON.stringify({ status: "unavailable", reason: "check_failed" }));
+  const nothingRemoved = fakeAdmin({ queued: PATHS, liveError: { message: "down" } });
+  await lib.retryPhotoCleanup(nothingRemoved);
+  assert.equal(nothingRemoved.log.some((l) => l.startsWith("remove:")), false, "no removal when ownership could not be checked");
 });
 
-test("retrying the cleanup queue removes files and clears only what went", async () => {
+test("retry never removes a file a live profile photo row still owns", async () => {
   const { lib } = deletionLib();
-  const ok = fakeAdmin({ queued: ["u1/a.jpg"] });
-  assert.equal(JSON.stringify(await lib.retryPhotoCleanup(ok)), JSON.stringify({ removed: 1, remaining: 0 }));
-  assert.ok(ok.log.includes("clear:u1/a.jpg"));
-  const bad = fakeAdmin({ queued: ["u1/a.jpg"], removeResults: [{ message: "down" }] });
-  assert.equal(JSON.stringify(await lib.retryPhotoCleanup(bad)), JSON.stringify({ removed: 0, remaining: 1 }));
-  assert.equal(bad.log.some((l) => l.startsWith("clear:")), false, "queue rows stay until the file is gone");
+  const admin = fakeAdmin({ queued: PATHS, livePaths: ["u1/a.jpg"] });
+  const res = await lib.retryPhotoCleanup(admin);
+  assert.equal(JSON.stringify(res), JSON.stringify({ status: "ok", removed: 1, skippedLive: 1, remaining: 0 }));
+  assert.ok(admin.log.includes("remove:u1/b.jpg:ok"));
+  assert.equal(admin.log.some((l) => l.includes("remove:") && l.includes("u1/a.jpg")), false);
+  assert.ok(admin.log.includes("clear:u1/a.jpg"), "the live path's queue row is dropped, its file kept");
+});
+
+test("a failed retry removal leaves the rows queued", async () => {
+  const { lib } = deletionLib();
+  const admin = fakeAdmin({ queued: PATHS, removeResults: [{ message: "down" }] });
+  const res = await lib.retryPhotoCleanup(admin);
+  assert.equal(JSON.stringify(res), JSON.stringify({ status: "ok", removed: 0, skippedLive: 0, remaining: 2 }));
+  assert.equal(admin.log.some((l) => l.startsWith("clear:")), false);
 });
 
 test("the deletion routes tell the caller when photo cleanup is pending", async () => {
