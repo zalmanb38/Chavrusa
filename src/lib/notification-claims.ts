@@ -5,7 +5,7 @@ import type { Dispatch } from "@/lib/email";
  * One-shot notifications (an email or text to another member, an alert to
  * the admin inbox) are claimed in the database before they are sent, so any
  * number of server workers agree on a single sender. The SQL is migration
- * proposal 0054 (docs/proposals/0054_notification_claims.sql); the number
+ * migration 0054 (supabase/migrations/0054_notification_claims.sql); the number
  * is provisional.
  *
  * Rules, in one place:

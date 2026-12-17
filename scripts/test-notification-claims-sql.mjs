@@ -1,6 +1,6 @@
 // Run with node --test scripts/test-notification-claims-sql.mjs
 // Real-Postgres tests of the PROPOSED claim and report-limit SQL
-// (docs/proposals/*.sql) with synthetic data in a throwaway cluster:
+// (supabase/migrations/0054-0056) with synthetic data in a throwaway cluster:
 // concurrent workers, interrupted sends, future/stale timestamps, RLS.
 // Run with RUN_PG_TESTS=1; skipped otherwise or when no PostgreSQL binaries exist. Never touches Supabase.
 import assert from "node:assert/strict";
@@ -65,8 +65,8 @@ before(() => {
   execFileSync("/bin/bash", ["-c", `cat > ${dir}/shim.sql <<'EOS'\n${shim}\nEOS`]);
   if (isRoot) execFileSync("chmod", ["-R", "a+rX", dir]);
   psqlFile(`${dir}/shim.sql`);
-  for (const f of ["0054_notification_claims.sql", "0055_report_rate_limit.sql", "0056_report_review_controls.sql"]) {
-    execFileSync("cp", [new URL(`../docs/proposals/${f}`, import.meta.url).pathname, `${dir}/${f}`]);
+  for (const f of ["0054_notification_claims.sql", "0055_report_hardening.sql", "0056_report_review_controls.sql"]) {
+    execFileSync("cp", [new URL(`../supabase/migrations/${f}`, import.meta.url).pathname, `${dir}/${f}`]);
     if (isRoot) execFileSync("chmod", ["a+r", `${dir}/${f}`]);
     psqlFile(`${dir}/${f}`);
   }

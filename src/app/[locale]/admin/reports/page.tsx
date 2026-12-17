@@ -8,6 +8,7 @@ import AdminPager, {
   pageFrom,
 } from "@/components/AdminPager";
 import AdminDeactivateButton from "@/components/AdminDeactivateButton";
+import AdminReopenReportButton from "@/components/AdminReopenReportButton";
 import AdminDismissReportButton from "@/components/AdminDismissReportButton";
 
 interface ProfileSummary {
@@ -26,6 +27,11 @@ interface ReportRow {
   connect_request_id: string | null;
   reporter: ProfileSummary | null;
   reported: ReportedProfile | null;
+}
+
+// Start of the 90-day window in which a dismissed report can be reopened.
+function reopenWindowStart() {
+  return new Date(Date.now() - 90 * 86_400_000).toISOString();
 }
 
 export default async function AdminReportsPage({
@@ -57,6 +63,26 @@ export default async function AdminReportsPage({
     .range(from, from + ADMIN_PAGE_SIZE - 1);
 
   const reportRows = (reports ?? []) as unknown as ReportRow[];
+
+  // Dismissed in the last 90 days: the window in which the database lets an
+  // admin reopen a report (migration 0056).
+  const { data: dismissed } = await supabase
+    .from("reports")
+    .select(
+      "id, reason, created_at, reviewed_at, reporter:reporter_id(id, name), reported:reported_id(id, name)",
+    )
+    .eq("status", "dismissed")
+    .not("connect_request_id", "is", null)
+    .gte("created_at", reopenWindowStart())
+    .order("created_at", { ascending: false })
+    .limit(20);
+  const dismissedRows = (dismissed ?? []) as unknown as {
+    id: string;
+    reason: string;
+    created_at: string;
+    reporter: { id: string; name: string } | null;
+    reported: { id: string; name: string } | null;
+  }[];
   const total = count ?? 0;
 
   // Only the threads that reports actually name. The RLS policy grants
@@ -214,6 +240,33 @@ export default async function AdminReportsPage({
             );
           })}
         </ul>
+      )}
+
+      {dismissedRows.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <h2 className="text-[15px] font-semibold">{t("dismissedReportsTitle")}</h2>
+          <ul className="flex flex-col border-t border-border">
+            {dismissedRows.map((row) => (
+              <li key={row.id} className="flex flex-col gap-1 border-b border-border py-3">
+                <p className="text-[14.5px]">
+                  <UserText>{row.reporter?.name || t("unknownUser")}</UserText>{" "}
+                  <span className="text-muted">{t("reportedArrow")}</span>{" "}
+                  <UserText>{row.reported?.name || t("unknownUser")}</UserText>
+                  <time
+                    className="ms-3 text-[13px] text-muted tabular-nums"
+                    dateTime={row.created_at}
+                  >
+                    {new Date(row.created_at).toLocaleString(locale)}
+                  </time>
+                </p>
+                <p className="max-w-[85ch] text-[14.5px]">
+                  <UserText>{row.reason}</UserText>
+                </p>
+                <AdminReopenReportButton reportId={row.id} />
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <AdminPager pathname="/admin/reports" page={page} total={total} query={{}} />

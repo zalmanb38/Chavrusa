@@ -1,7 +1,7 @@
--- PROPOSED ONLY. NOT APPLIED. Replaces the earlier draft
+-- FINAL (release 2026-12-17). Not applied until the owner's local Claude Code runs it. Replaces the earlier draft
 -- (proposed-migration-report-alert-and-rate-limit.sql); the alert stamp it
--- carried is superseded by notification_claims (0054). Number to be
--- re-checked on main (numbers are provisional). The daily cap below was APPROVED
+-- carried is superseded by notification_claims (0054).
+-- re-checked on main: 0055 confirmed free. The daily cap below was APPROVED
 -- by the owner on 2026-12-17: 10 reports per member per rolling 24 hours, keeping
 -- the existing per-target restriction and human moderation review.
 --

@@ -1,6 +1,6 @@
--- PROPOSED ONLY. NOT APPLIED. Provisional number 0054 (re-check main and
--- open PRs before use). Apply only through the owner's local Claude Code
--- after separate approval, and BEFORE the app change merges: the app fails
+-- FINAL (release 2026-12-17). Not applied until the owner's local Claude Code runs it. Number 0054 confirmed against main (ends 0053) and open PRs (none add migrations).
+-- Apply only through the owner's local Claude Code, and BEFORE the app change
+-- merges: the app fails
 -- closed (sends nothing, answers 503) while these functions are missing.
 --
 -- Durable, atomic, token-owned claims for one-shot notifications (activity

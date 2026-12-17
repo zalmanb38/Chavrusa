@@ -1,5 +1,5 @@
--- PROPOSED, NOT APPLIED. Number is provisional; do not reserve it.
--- Depends on 0055 (report column restrictions). Review only.
+-- FINAL (release 2026-12-17).
+-- Depends on 0055 (report column restrictions).
 --
 -- Owner policy (2026-12-17): admin access to reported conversations is limited
 -- to open reports; dismissed reports no longer open a private thread; moderation
