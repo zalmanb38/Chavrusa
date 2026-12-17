@@ -96,12 +96,12 @@
 
 :root {
   /* Semantic roles */
-  --color-bg: #f8f6f0;
-  --color-surface: #efece2;
+  --color-bg: #f7f8fa;
+  --color-surface: #eef1f6;
   --color-text: #1b2430;
   --color-accent: #1c4b8f;
   --color-accent-2: #c2410c;
-  --color-divider: color-mix(in srgb, #1b2430 16%, transparent);
+  --color-divider: color-mix(in srgb, #0e2445 14%, transparent);
 
   /* Gold — rules, numerals, ornament. Never a fill behind body copy. */
   --brass: #c48f2a;
@@ -113,18 +113,20 @@
      this is a muted sage with the same warmth as the rest. */
   --sage: #4a7a52;
   --sage-deep: #35603c;
-  --ivory: #faf8f3;
+  --ivory: #ffffff;
+  --card: #ffffff;
+  --heading: #0e2445;
 
   /* Warm neutral ramp */
-  --color-neutral-100: #f6f4ee;
-  --color-neutral-200: #e9e5db;
-  --color-neutral-300: #d5d0c3;
-  --color-neutral-400: #b3ada0;
-  --color-neutral-500: #918b7f;
-  --color-neutral-600: #756f64;
-  --color-neutral-700: #59544c;
-  --color-neutral-800: #3c3934;
-  --color-neutral-900: #26241f;
+  --color-neutral-100: #f3f5f8;
+  --color-neutral-200: #e4e8ee;
+  --color-neutral-300: #ccd3de;
+  --color-neutral-400: #637086;
+  --color-neutral-500: #5a667a;
+  --color-neutral-600: #5f6b7e;
+  --color-neutral-700: #465267;
+  --color-neutral-800: #2f3a4e;
+  --color-neutral-900: #1b2538;
 
   /* Slate blue — actions, links, states. 500 is "sky", the hover step. */
   --color-accent-100: #eaf1fb;
@@ -155,8 +157,8 @@
   --surface: var(--color-surface);
   --border: var(--color-divider);
   --muted: var(--color-neutral-700);
-  --primary: var(--color-accent);
-  --primary-foreground: var(--ivory);
+  --primary: var(--color-accent-800);
+  --primary-foreground: #ffffff;
   /* Gold at text weight: the base brass is tuned for rules and figures,
      not for paragraphs sitting on paper. */
   --accent: var(--brass-deep);
@@ -171,12 +173,30 @@
   :root {
     --color-bg: #14191f;
     --color-surface: #1c232b;
+    --card: #1c232b;
+    --ivory: #1c232b;
+    --brass-deep: #e8cd8a;
+    --brass-tint: #4a3a14;
+    --color-accent-100: #1f2d44;
+    --color-accent-200: #2a3c5a;
+    --color-neutral-100: #222a33;
+    --color-neutral-200: #2c3540;
+    --color-neutral-300: #3b4654;
+    --color-neutral-600: #b4bdcb;
+    --color-neutral-700: #c4ccd8;
+    --color-neutral-800: #dde2ea;
+    --color-neutral-900: #f1eee6;
+    --color-accent-600: #9dbdea;
+    --color-accent-700: #b6d0f0;
+    --color-neutral-400: #a4aebe;
+    --color-neutral-500: #8d98aa;
+    --heading: #f1eee6;
     --color-text: #f1eee6;
     --color-divider: color-mix(in srgb, #f1eee6 18%, transparent);
 
     --primary: var(--color-accent-400);
     --primary-foreground: #0a1a31;
-    --accent: var(--brass-tint);
+    --accent: #e8cd8a;
     --accent-foreground: #14191f;
 
     /* Stepped lighter so the done colour clears contrast on slate, the
@@ -240,20 +260,82 @@
      circular map pins and radio dots." Collapsing the whole named scale
      here squares every rounded-sm…rounded-3xl in one place; rounded-full
      is left alone for the genuinely circular cases. */
-  --radius-xs: 2px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
-  --radius-2xl: 2px;
-  --radius-3xl: 2px;
-  --radius-4xl: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   text-wrap: pretty;
+}
+
+/* ── Royal (SITE-UX-01) ───────────────────────────────────────────────
+   Pearl ground, navy bands, gold hairlines. The primary action is a navy
+   pill on pearl; everything that was a square block button is a pill. */
+:where(a, button)[class*="bg-primary"] {
+  border-radius: 9999px;
+}
+.royal-card {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+  border-top: 2px solid var(--brass);
+  border-radius: 16px;
+  box-shadow: 0 6px 22px -12px rgba(14, 36, 69, 0.28);
+}
+.royal-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--brass);
+}
+.royal-rule::before,
+.royal-rule::after {
+  content: "";
+  height: 1px;
+  width: 44px;
+  background: currentColor;
+}
+.royal-rule > i {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.royal-rule-start {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brass);
+}
+.royal-rule-start::before,
+.royal-rule-start::after {
+  content: "";
+  height: 1px;
+  width: 44px;
+  background: currentColor;
+}
+.royal-rule-start > i {
+  order: 0;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.royal-rule-start::before {
+  order: -1;
+}
+.royal-lattice {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(232, 205, 138, 0.05) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-45deg, rgba(232, 205, 138, 0.05) 0 1px, transparent 1px 34px);
 }
 
 /* Keyboard focus is specified by the design system, not left to the
@@ -357,31 +439,31 @@ header nav details::details-content {
 /* Torah Library: navy header treatment. Scoped to pages that render the
    library wrapper, so the shared navigation keeps its markup, links and
    account controls everywhere else exactly as they are. */
-body:has([data-library]) header {
+header.royal-header {
   background: #0a1a31;
   border-bottom: 1px solid rgba(196, 143, 42, 0.55);
 }
-body:has([data-library]) header a:not([class*="bg-primary"]),
-body:has([data-library]) header label,
-body:has([data-library]) header summary,
-body:has([data-library]) header .text-foreground,
-body:has([data-library]) header .text-slate-700 {
+header.royal-header a:not([class*="bg-primary"]),
+header.royal-header label,
+header.royal-header summary,
+header.royal-header .text-foreground,
+header.royal-header .text-slate-700 {
   color: #e9edf5;
 }
-body:has([data-library]) header a[aria-current="page"],
-body:has([data-library]) header a[href$="/library"] {
+header.royal-header a[aria-current="page"],
+header.royal-header a[href$="/library"] {
   color: #e8cd8a;
 }
-body:has([data-library]) header select {
+header.royal-header select {
   background: #12294d;
   color: #e9edf5;
   border-color: rgba(233, 237, 245, 0.35);
 }
-body:has([data-library]) header .bg-slate-100 {
+header.royal-header .bg-slate-100 {
   background: #12294d;
   color: #e9edf5;
 }
-body:has([data-library]) header svg {
+header.royal-header svg {
   color: #e8cd8a;
 }
 .library-pattern {
@@ -390,25 +472,40 @@ body:has([data-library]) header svg {
     repeating-linear-gradient(-45deg, rgba(232, 205, 138, 0.05) 0 1px, transparent 1px 34px),
     linear-gradient(135deg, #0a1a31 0%, #0e2445 45%, #1c4b8f 100%);
 }
-body:has([data-library]) header a[class*="bg-primary"] {
+header.royal-header a[class*="bg-primary"] {
   background: #d9b25f;
   color: #0a1a31;
+  border-radius: 9999px;
+}
+header.royal-header a[class*="bg-primary"]:hover {
+  background: #e8cd8a;
+  color: #0a1a31;
+}
+header.royal-header a:hover,
+header.royal-header summary:hover {
+  color: #e8cd8a;
+}
+header.royal-header select {
+  border-radius: 9999px;
+}
+header.royal-header {
+  border-bottom: 2px solid var(--brass);
 }
 
 /* Library pages: touch-sized targets inside the shared header, without changing its markup or other pages. */
-body:has([data-library]) header a,
-body:has([data-library]) header select,
-body:has([data-library]) header summary,
-body:has([data-library]) header button {
+header.royal-header a,
+header.royal-header select,
+header.royal-header summary,
+header.royal-header button {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
 }
 body:has([data-library]) summary::-webkit-details-marker { display: none; }
-body:has([data-library]) header a:focus-visible,
-body:has([data-library]) header select:focus-visible,
-body:has([data-library]) header summary:focus-visible,
-body:has([data-library]) header button:focus-visible {
+header.royal-header a:focus-visible,
+header.royal-header select:focus-visible,
+header.royal-header summary:focus-visible,
+header.royal-header button:focus-visible {
   outline: 2px solid #e8cd8a;
   outline-offset: 2px;
 }
@@ -434,14 +531,14 @@ body:has([data-library]) header button:focus-visible {
 /* Library header: the Log Out control is a button, not a link, so it did not pick up the light header text and showed
    as dark text on navy. Give it the same light colour as the links, plus a thin gold outline so it reads as a control
    (same height and focus ring as the other header controls). Wide header only; the menu chip keeps its own styling. */
-body:has([data-library]) header .library-logout {
+header.royal-header .library-logout {
   color: #e9edf5;
   background: transparent;
   border: 1px solid rgba(232, 205, 138, 0.7);
   border-radius: 9999px;
   padding: 0 1rem;
 }
-body:has([data-library]) header .library-logout:hover {
+header.royal-header .library-logout:hover {
   color: #e8cd8a;
   border-color: #e8cd8a;
   text-decoration: none;
@@ -452,5 +549,101 @@ body:has([data-library]) header .library-logout:hover {
 @media (prefers-reduced-motion: no-preference) {
   html:has([data-anchor-nav]) {
     scroll-behavior: smooth;
+  }
+}
+
+/* Language switcher inside the navy header: segmented pill, gold current. */
+header.royal-header [role="group"] {
+  border-color: rgba(232, 205, 138, 0.6);
+}
+header.royal-header .locale-seg {
+  color: #e9edf5;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+header.royal-header .locale-seg:hover {
+  color: #e8cd8a;
+}
+header.royal-header .locale-seg[aria-pressed="true"] {
+  background: #d9b25f;
+  color: #0a1a31;
+}
+
+/* Focus rings on navy bands: the default accent is too dark there. */
+.royal-footer :focus-visible,
+.royal-hero :focus-visible,
+.royal-band :focus-visible {
+  outline-color: #e8cd8a;
+}
+
+/* Skip-to-content link: off-screen until it receives keyboard focus, then a
+   gold pill at the top-start corner above the sticky header. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #d9b25f;
+  color: #0a1a31;
+  font-weight: 600;
+  font-size: 15px;
+  transform: translateY(-200%);
+  transition: transform 0.12s ease-out;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #0a1a31;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
+
+/* Reduced motion: no pulsing skeletons, no fades. Smooth scrolling is
+   already opt-in for people without the preference (Library anchors) and
+   the carousel checks the preference in script. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The Library draws its own light-on-navy surfaces with the slate and
+   neutral ramps as fixed colours, so it keeps the light-mode ramps even
+   when the rest of the site is in dark mode. */
+@media (prefers-color-scheme: dark) {
+  [data-library] {
+    --color-accent-100: #eaf1fb;
+    --color-accent-200: #cfe0f6;
+    --color-accent-600: #173d75;
+    --color-accent-700: #12305c;
+    --color-neutral-100: #f3f5f8;
+    --color-neutral-200: #e4e8ee;
+    --color-neutral-300: #ccd3de;
+    --color-neutral-600: #5f6b7e;
+    --color-neutral-700: #465267;
+    --color-neutral-800: #2f3a4e;
+    --color-neutral-900: #1b2538;
+  }
+}
+
+/* Touch: a checkbox or radio is only as big as its mark, so the whole label
+   row is made a 44px target on touch screens. */
+@media (pointer: coarse) {
+  label:has(> input[type="checkbox"]),
+  label:has(> input[type="radio"]) {
+    min-height: 44px;
+    align-items: center;
   }
 }

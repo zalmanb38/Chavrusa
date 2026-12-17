@@ -85,7 +85,7 @@ export default async function NavBar({
   return (
     // A hairline, not a shadow or a tinted bar: the design uses elevation
     // only for the modal layer.
-    <header className="sticky top-0 z-20 border-b border-border bg-background">
+    <header className="royal-header royal-lattice sticky top-0 z-20 border-b border-border bg-background">
       <nav className="relative mx-auto flex max-w-[1240px] items-center gap-8 px-6 py-3 sm:px-14 xl:py-3.5">
         {/* Wordmark pushed left, everything else trailing it. */}
         <Link

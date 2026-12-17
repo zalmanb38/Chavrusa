@@ -8,32 +8,32 @@ export default async function Footer() {
   const common = await getTranslations("Common");
 
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-6 py-7 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-14">
+    <footer className="royal-footer border-t-2 border-brass bg-[#0a1a31] text-[#c9d2e3]">
+      <div className="mx-auto flex max-w-[1240px] flex-col gap-3 px-6 py-7 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:px-14">
         <p>
           © {new Date().getFullYear()} {common("appName")}
         </p>
 
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link href="/about" className="hover:text-foreground">
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-0 sm:gap-y-2">
+          <Link href="/about" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("about")}
           </Link>
-          <Link href="/browse" className="hover:text-foreground">
+          <Link href="/browse" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("browse")}
           </Link>
-          <Link href="/#faq" className="hover:text-foreground">
+          <Link href="/#faq" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("faq")}
           </Link>
-          <Link href="/privacy" className="hover:text-foreground">
+          <Link href="/privacy" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("privacy")}
           </Link>
-          <Link href="/terms" className="hover:text-foreground">
+          <Link href="/terms" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("terms")}
           </Link>
-          <Link href="/safety" className="hover:text-foreground">
+          <Link href="/safety" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {safety.title}
           </Link>
-          <Link href="/contact" className="hover:text-foreground">
+          <Link href="/contact" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("contact")}
           </Link>
         </nav>

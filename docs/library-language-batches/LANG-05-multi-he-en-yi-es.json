@@ -1,0 +1,33 @@
+{
+"batch": "LANG-05-multi-he-en-yi-es",
+"count": 1,
+"note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
+"entries": [
+{
+"resourceId": "R6862",
+"url": "https://www.sefaria.org/Joshua.21",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {
+"fr": {
+"role": "translation",
+"segmentsWithText": 43,
+"segments": 45,
+"versionTitle": "Bible du Rabbinat 1899 [fr]"
+}
+},
+"evidence": "sefaria-v3-destination"
+}
+]
+}

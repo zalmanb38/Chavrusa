@@ -82,7 +82,7 @@ export default function SuggestedCard({
     // this used to carry cost 200px of every row to two buttons and left
     // the same person repeated down a single column of a wide screen.
     <li
-      className={`flex flex-col border-t border-border py-4 transition-colors hover:bg-surface ${className}`}
+      className={`royal-card flex flex-col px-5 py-4 ${className}`}
     >
       <div className="flex items-start gap-3">
         {/* The gold numeral: "gold — rules, numerals, ornament". It gives

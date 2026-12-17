@@ -1,0 +1,9079 @@
+{
+"batch": "LANG-05-multi-he-en-yi-fr-es-2",
+"count": 432,
+"note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
+"entries": [
+{
+"resourceId": "R7159",
+"url": "https://www.sefaria.org/Micah.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7160",
+"url": "https://www.sefaria.org/Micah.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7161",
+"url": "https://www.sefaria.org/Micah.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7162",
+"url": "https://www.sefaria.org/Micah.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7163",
+"url": "https://www.sefaria.org/Nahum.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7164",
+"url": "https://www.sefaria.org/Nahum.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7165",
+"url": "https://www.sefaria.org/Nahum.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7166",
+"url": "https://www.sefaria.org/Habakkuk.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7167",
+"url": "https://www.sefaria.org/Habakkuk.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7168",
+"url": "https://www.sefaria.org/Habakkuk.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7169",
+"url": "https://www.sefaria.org/Zephaniah.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7170",
+"url": "https://www.sefaria.org/Zephaniah.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7171",
+"url": "https://www.sefaria.org/Zephaniah.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7172",
+"url": "https://www.sefaria.org/Haggai.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7173",
+"url": "https://www.sefaria.org/Haggai.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7174",
+"url": "https://www.sefaria.org/Zechariah.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7175",
+"url": "https://www.sefaria.org/Zechariah.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7176",
+"url": "https://www.sefaria.org/Zechariah.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7177",
+"url": "https://www.sefaria.org/Zechariah.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7178",
+"url": "https://www.sefaria.org/Zechariah.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7179",
+"url": "https://www.sefaria.org/Zechariah.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7180",
+"url": "https://www.sefaria.org/Zechariah.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7181",
+"url": "https://www.sefaria.org/Zechariah.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7182",
+"url": "https://www.sefaria.org/Zechariah.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7183",
+"url": "https://www.sefaria.org/Zechariah.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7184",
+"url": "https://www.sefaria.org/Zechariah.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7185",
+"url": "https://www.sefaria.org/Zechariah.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7186",
+"url": "https://www.sefaria.org/Zechariah.13",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7187",
+"url": "https://www.sefaria.org/Zechariah.14",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7188",
+"url": "https://www.sefaria.org/Malachi.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7189",
+"url": "https://www.sefaria.org/Malachi.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7190",
+"url": "https://www.sefaria.org/Malachi.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7191",
+"url": "https://www.sefaria.org/Psalms.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7192",
+"url": "https://www.sefaria.org/Psalms.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7193",
+"url": "https://www.sefaria.org/Psalms.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7194",
+"url": "https://www.sefaria.org/Psalms.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7195",
+"url": "https://www.sefaria.org/Psalms.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7196",
+"url": "https://www.sefaria.org/Psalms.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7197",
+"url": "https://www.sefaria.org/Psalms.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7198",
+"url": "https://www.sefaria.org/Psalms.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7199",
+"url": "https://www.sefaria.org/Psalms.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7200",
+"url": "https://www.sefaria.org/Psalms.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7201",
+"url": "https://www.sefaria.org/Psalms.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7202",
+"url": "https://www.sefaria.org/Psalms.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7203",
+"url": "https://www.sefaria.org/Psalms.13",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7204",
+"url": "https://www.sefaria.org/Psalms.14",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7205",
+"url": "https://www.sefaria.org/Psalms.15",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7206",
+"url": "https://www.sefaria.org/Psalms.16",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7207",
+"url": "https://www.sefaria.org/Psalms.17",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7208",
+"url": "https://www.sefaria.org/Psalms.18",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7209",
+"url": "https://www.sefaria.org/Psalms.19",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7210",
+"url": "https://www.sefaria.org/Psalms.20",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7211",
+"url": "https://www.sefaria.org/Psalms.21",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7212",
+"url": "https://www.sefaria.org/Psalms.22",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7213",
+"url": "https://www.sefaria.org/Psalms.23",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7214",
+"url": "https://www.sefaria.org/Psalms.24",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7215",
+"url": "https://www.sefaria.org/Psalms.25",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7216",
+"url": "https://www.sefaria.org/Psalms.26",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7217",
+"url": "https://www.sefaria.org/Psalms.27",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7218",
+"url": "https://www.sefaria.org/Psalms.28",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7219",
+"url": "https://www.sefaria.org/Psalms.29",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7220",
+"url": "https://www.sefaria.org/Psalms.30",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7221",
+"url": "https://www.sefaria.org/Psalms.31",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7222",
+"url": "https://www.sefaria.org/Psalms.32",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7223",
+"url": "https://www.sefaria.org/Psalms.33",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7224",
+"url": "https://www.sefaria.org/Psalms.34",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7225",
+"url": "https://www.sefaria.org/Psalms.35",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7226",
+"url": "https://www.sefaria.org/Psalms.36",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7227",
+"url": "https://www.sefaria.org/Psalms.37",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7228",
+"url": "https://www.sefaria.org/Psalms.38",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7229",
+"url": "https://www.sefaria.org/Psalms.39",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7230",
+"url": "https://www.sefaria.org/Psalms.40",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7231",
+"url": "https://www.sefaria.org/Psalms.41",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7232",
+"url": "https://www.sefaria.org/Psalms.42",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7233",
+"url": "https://www.sefaria.org/Psalms.43",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7234",
+"url": "https://www.sefaria.org/Psalms.44",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7235",
+"url": "https://www.sefaria.org/Psalms.45",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7236",
+"url": "https://www.sefaria.org/Psalms.46",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7237",
+"url": "https://www.sefaria.org/Psalms.47",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7238",
+"url": "https://www.sefaria.org/Psalms.48",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7239",
+"url": "https://www.sefaria.org/Psalms.49",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7240",
+"url": "https://www.sefaria.org/Psalms.50",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7241",
+"url": "https://www.sefaria.org/Psalms.51",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7242",
+"url": "https://www.sefaria.org/Psalms.52",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7243",
+"url": "https://www.sefaria.org/Psalms.53",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7244",
+"url": "https://www.sefaria.org/Psalms.54",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7245",
+"url": "https://www.sefaria.org/Psalms.55",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7246",
+"url": "https://www.sefaria.org/Psalms.56",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7247",
+"url": "https://www.sefaria.org/Psalms.57",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7248",
+"url": "https://www.sefaria.org/Psalms.58",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7249",
+"url": "https://www.sefaria.org/Psalms.59",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7250",
+"url": "https://www.sefaria.org/Psalms.60",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7251",
+"url": "https://www.sefaria.org/Psalms.61",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7252",
+"url": "https://www.sefaria.org/Psalms.62",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7253",
+"url": "https://www.sefaria.org/Psalms.63",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7254",
+"url": "https://www.sefaria.org/Psalms.64",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7255",
+"url": "https://www.sefaria.org/Psalms.65",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7256",
+"url": "https://www.sefaria.org/Psalms.66",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7257",
+"url": "https://www.sefaria.org/Psalms.67",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7258",
+"url": "https://www.sefaria.org/Psalms.68",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7259",
+"url": "https://www.sefaria.org/Psalms.69",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7260",
+"url": "https://www.sefaria.org/Psalms.70",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7261",
+"url": "https://www.sefaria.org/Psalms.71",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7262",
+"url": "https://www.sefaria.org/Psalms.72",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7263",
+"url": "https://www.sefaria.org/Psalms.73",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7264",
+"url": "https://www.sefaria.org/Psalms.74",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7265",
+"url": "https://www.sefaria.org/Psalms.75",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7266",
+"url": "https://www.sefaria.org/Psalms.76",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7267",
+"url": "https://www.sefaria.org/Psalms.77",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7268",
+"url": "https://www.sefaria.org/Psalms.78",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7269",
+"url": "https://www.sefaria.org/Psalms.79",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7270",
+"url": "https://www.sefaria.org/Psalms.80",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7271",
+"url": "https://www.sefaria.org/Psalms.81",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7272",
+"url": "https://www.sefaria.org/Psalms.82",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7273",
+"url": "https://www.sefaria.org/Psalms.83",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7274",
+"url": "https://www.sefaria.org/Psalms.84",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7275",
+"url": "https://www.sefaria.org/Psalms.85",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7276",
+"url": "https://www.sefaria.org/Psalms.86",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7277",
+"url": "https://www.sefaria.org/Psalms.87",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7278",
+"url": "https://www.sefaria.org/Psalms.88",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7279",
+"url": "https://www.sefaria.org/Psalms.89",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7280",
+"url": "https://www.sefaria.org/Psalms.90",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7281",
+"url": "https://www.sefaria.org/Psalms.91",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7282",
+"url": "https://www.sefaria.org/Psalms.92",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7283",
+"url": "https://www.sefaria.org/Psalms.93",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7284",
+"url": "https://www.sefaria.org/Psalms.94",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7285",
+"url": "https://www.sefaria.org/Psalms.95",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7286",
+"url": "https://www.sefaria.org/Psalms.96",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7287",
+"url": "https://www.sefaria.org/Psalms.97",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7288",
+"url": "https://www.sefaria.org/Psalms.98",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7289",
+"url": "https://www.sefaria.org/Psalms.99",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7290",
+"url": "https://www.sefaria.org/Psalms.100",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7291",
+"url": "https://www.sefaria.org/Psalms.101",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7292",
+"url": "https://www.sefaria.org/Psalms.102",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7293",
+"url": "https://www.sefaria.org/Psalms.103",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7294",
+"url": "https://www.sefaria.org/Psalms.104",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7295",
+"url": "https://www.sefaria.org/Psalms.105",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7296",
+"url": "https://www.sefaria.org/Psalms.106",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7297",
+"url": "https://www.sefaria.org/Psalms.107",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7298",
+"url": "https://www.sefaria.org/Psalms.108",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7299",
+"url": "https://www.sefaria.org/Psalms.109",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7300",
+"url": "https://www.sefaria.org/Psalms.110",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7301",
+"url": "https://www.sefaria.org/Psalms.111",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7302",
+"url": "https://www.sefaria.org/Psalms.112",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7303",
+"url": "https://www.sefaria.org/Psalms.113",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7304",
+"url": "https://www.sefaria.org/Psalms.114",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7305",
+"url": "https://www.sefaria.org/Psalms.115",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7306",
+"url": "https://www.sefaria.org/Psalms.116",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7307",
+"url": "https://www.sefaria.org/Psalms.117",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7308",
+"url": "https://www.sefaria.org/Psalms.118",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7309",
+"url": "https://www.sefaria.org/Psalms.119",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7310",
+"url": "https://www.sefaria.org/Psalms.120",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7311",
+"url": "https://www.sefaria.org/Psalms.121",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7312",
+"url": "https://www.sefaria.org/Psalms.122",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7313",
+"url": "https://www.sefaria.org/Psalms.123",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7314",
+"url": "https://www.sefaria.org/Psalms.124",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7315",
+"url": "https://www.sefaria.org/Psalms.125",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7316",
+"url": "https://www.sefaria.org/Psalms.126",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7317",
+"url": "https://www.sefaria.org/Psalms.127",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7318",
+"url": "https://www.sefaria.org/Psalms.128",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7319",
+"url": "https://www.sefaria.org/Psalms.129",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7320",
+"url": "https://www.sefaria.org/Psalms.130",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7321",
+"url": "https://www.sefaria.org/Psalms.131",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7322",
+"url": "https://www.sefaria.org/Psalms.132",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7323",
+"url": "https://www.sefaria.org/Psalms.133",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7324",
+"url": "https://www.sefaria.org/Psalms.134",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7325",
+"url": "https://www.sefaria.org/Psalms.135",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7326",
+"url": "https://www.sefaria.org/Psalms.136",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7327",
+"url": "https://www.sefaria.org/Psalms.137",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7328",
+"url": "https://www.sefaria.org/Psalms.138",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7329",
+"url": "https://www.sefaria.org/Psalms.139",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7330",
+"url": "https://www.sefaria.org/Psalms.140",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7331",
+"url": "https://www.sefaria.org/Psalms.141",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7332",
+"url": "https://www.sefaria.org/Psalms.142",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7333",
+"url": "https://www.sefaria.org/Psalms.143",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7334",
+"url": "https://www.sefaria.org/Psalms.144",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7335",
+"url": "https://www.sefaria.org/Psalms.145",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7336",
+"url": "https://www.sefaria.org/Psalms.146",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7337",
+"url": "https://www.sefaria.org/Psalms.147",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7338",
+"url": "https://www.sefaria.org/Psalms.148",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7339",
+"url": "https://www.sefaria.org/Psalms.149",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7340",
+"url": "https://www.sefaria.org/Psalms.150",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7341",
+"url": "https://www.sefaria.org/Proverbs.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7342",
+"url": "https://www.sefaria.org/Proverbs.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7343",
+"url": "https://www.sefaria.org/Proverbs.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7344",
+"url": "https://www.sefaria.org/Proverbs.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7346",
+"url": "https://www.sefaria.org/Proverbs.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7347",
+"url": "https://www.sefaria.org/Proverbs.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7348",
+"url": "https://www.sefaria.org/Proverbs.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7349",
+"url": "https://www.sefaria.org/Proverbs.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7350",
+"url": "https://www.sefaria.org/Proverbs.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7351",
+"url": "https://www.sefaria.org/Proverbs.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7352",
+"url": "https://www.sefaria.org/Proverbs.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7353",
+"url": "https://www.sefaria.org/Proverbs.13",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7354",
+"url": "https://www.sefaria.org/Proverbs.14",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7355",
+"url": "https://www.sefaria.org/Proverbs.15",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7356",
+"url": "https://www.sefaria.org/Proverbs.16",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7357",
+"url": "https://www.sefaria.org/Proverbs.17",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7358",
+"url": "https://www.sefaria.org/Proverbs.18",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7359",
+"url": "https://www.sefaria.org/Proverbs.19",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7360",
+"url": "https://www.sefaria.org/Proverbs.20",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7361",
+"url": "https://www.sefaria.org/Proverbs.21",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7362",
+"url": "https://www.sefaria.org/Proverbs.22",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7363",
+"url": "https://www.sefaria.org/Proverbs.23",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7364",
+"url": "https://www.sefaria.org/Proverbs.24",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7365",
+"url": "https://www.sefaria.org/Proverbs.25",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7366",
+"url": "https://www.sefaria.org/Proverbs.26",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7367",
+"url": "https://www.sefaria.org/Proverbs.27",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7368",
+"url": "https://www.sefaria.org/Proverbs.28",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7369",
+"url": "https://www.sefaria.org/Proverbs.29",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7370",
+"url": "https://www.sefaria.org/Proverbs.30",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7371",
+"url": "https://www.sefaria.org/Proverbs.31",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7372",
+"url": "https://www.sefaria.org/Job.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7373",
+"url": "https://www.sefaria.org/Job.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7374",
+"url": "https://www.sefaria.org/Job.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7375",
+"url": "https://www.sefaria.org/Job.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7376",
+"url": "https://www.sefaria.org/Job.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7377",
+"url": "https://www.sefaria.org/Job.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7378",
+"url": "https://www.sefaria.org/Job.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7379",
+"url": "https://www.sefaria.org/Job.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7380",
+"url": "https://www.sefaria.org/Job.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7381",
+"url": "https://www.sefaria.org/Job.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7382",
+"url": "https://www.sefaria.org/Job.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7383",
+"url": "https://www.sefaria.org/Job.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7384",
+"url": "https://www.sefaria.org/Job.13",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7385",
+"url": "https://www.sefaria.org/Job.14",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7386",
+"url": "https://www.sefaria.org/Job.15",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7387",
+"url": "https://www.sefaria.org/Job.16",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7388",
+"url": "https://www.sefaria.org/Job.17",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7389",
+"url": "https://www.sefaria.org/Job.18",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7390",
+"url": "https://www.sefaria.org/Job.19",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7391",
+"url": "https://www.sefaria.org/Job.20",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7392",
+"url": "https://www.sefaria.org/Job.21",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7393",
+"url": "https://www.sefaria.org/Job.22",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7394",
+"url": "https://www.sefaria.org/Job.23",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7395",
+"url": "https://www.sefaria.org/Job.24",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7396",
+"url": "https://www.sefaria.org/Job.25",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7397",
+"url": "https://www.sefaria.org/Job.26",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7398",
+"url": "https://www.sefaria.org/Job.27",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7399",
+"url": "https://www.sefaria.org/Job.28",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7400",
+"url": "https://www.sefaria.org/Job.29",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7401",
+"url": "https://www.sefaria.org/Job.30",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7402",
+"url": "https://www.sefaria.org/Job.31",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7403",
+"url": "https://www.sefaria.org/Job.32",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7404",
+"url": "https://www.sefaria.org/Job.33",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7405",
+"url": "https://www.sefaria.org/Job.34",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7406",
+"url": "https://www.sefaria.org/Job.35",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7407",
+"url": "https://www.sefaria.org/Job.36",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7408",
+"url": "https://www.sefaria.org/Job.37",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7409",
+"url": "https://www.sefaria.org/Job.38",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7410",
+"url": "https://www.sefaria.org/Job.39",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7411",
+"url": "https://www.sefaria.org/Job.40",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7412",
+"url": "https://www.sefaria.org/Job.41",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7413",
+"url": "https://www.sefaria.org/Job.42",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7414",
+"url": "https://www.sefaria.org/Song_of_Songs.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7415",
+"url": "https://www.sefaria.org/Song_of_Songs.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7416",
+"url": "https://www.sefaria.org/Song_of_Songs.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7417",
+"url": "https://www.sefaria.org/Song_of_Songs.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7418",
+"url": "https://www.sefaria.org/Song_of_Songs.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7419",
+"url": "https://www.sefaria.org/Song_of_Songs.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7420",
+"url": "https://www.sefaria.org/Song_of_Songs.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7421",
+"url": "https://www.sefaria.org/Song_of_Songs.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7422",
+"url": "https://www.sefaria.org/Ruth.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7423",
+"url": "https://www.sefaria.org/Ruth.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7424",
+"url": "https://www.sefaria.org/Ruth.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7425",
+"url": "https://www.sefaria.org/Ruth.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7426",
+"url": "https://www.sefaria.org/Lamentations.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7427",
+"url": "https://www.sefaria.org/Lamentations.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7428",
+"url": "https://www.sefaria.org/Lamentations.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7429",
+"url": "https://www.sefaria.org/Lamentations.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7430",
+"url": "https://www.sefaria.org/Lamentations.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7431",
+"url": "https://www.sefaria.org/Ecclesiastes.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7432",
+"url": "https://www.sefaria.org/Ecclesiastes.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7433",
+"url": "https://www.sefaria.org/Ecclesiastes.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7434",
+"url": "https://www.sefaria.org/Ecclesiastes.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7435",
+"url": "https://www.sefaria.org/Ecclesiastes.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7436",
+"url": "https://www.sefaria.org/Ecclesiastes.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7437",
+"url": "https://www.sefaria.org/Ecclesiastes.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7438",
+"url": "https://www.sefaria.org/Ecclesiastes.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7439",
+"url": "https://www.sefaria.org/Ecclesiastes.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7440",
+"url": "https://www.sefaria.org/Ecclesiastes.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7441",
+"url": "https://www.sefaria.org/Ecclesiastes.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7442",
+"url": "https://www.sefaria.org/Ecclesiastes.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7443",
+"url": "https://www.sefaria.org/Daniel.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7444",
+"url": "https://www.sefaria.org/Daniel.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7445",
+"url": "https://www.sefaria.org/Daniel.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7446",
+"url": "https://www.sefaria.org/Daniel.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7447",
+"url": "https://www.sefaria.org/Daniel.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7448",
+"url": "https://www.sefaria.org/Daniel.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7449",
+"url": "https://www.sefaria.org/Daniel.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7450",
+"url": "https://www.sefaria.org/Daniel.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7451",
+"url": "https://www.sefaria.org/Daniel.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7452",
+"url": "https://www.sefaria.org/Daniel.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7453",
+"url": "https://www.sefaria.org/Daniel.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7454",
+"url": "https://www.sefaria.org/Daniel.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"yi": "translation",
+"fr": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7455",
+"url": "https://www.sefaria.org/Ezra.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7456",
+"url": "https://www.sefaria.org/Ezra.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7457",
+"url": "https://www.sefaria.org/Ezra.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7458",
+"url": "https://www.sefaria.org/Ezra.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7459",
+"url": "https://www.sefaria.org/Ezra.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7460",
+"url": "https://www.sefaria.org/Ezra.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7461",
+"url": "https://www.sefaria.org/Ezra.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7462",
+"url": "https://www.sefaria.org/Ezra.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7463",
+"url": "https://www.sefaria.org/Ezra.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7464",
+"url": "https://www.sefaria.org/Ezra.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7465",
+"url": "https://www.sefaria.org/Nehemiah.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7466",
+"url": "https://www.sefaria.org/Nehemiah.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7467",
+"url": "https://www.sefaria.org/Nehemiah.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7468",
+"url": "https://www.sefaria.org/Nehemiah.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7469",
+"url": "https://www.sefaria.org/Nehemiah.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7470",
+"url": "https://www.sefaria.org/Nehemiah.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7471",
+"url": "https://www.sefaria.org/Nehemiah.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7472",
+"url": "https://www.sefaria.org/Nehemiah.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7473",
+"url": "https://www.sefaria.org/Nehemiah.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7474",
+"url": "https://www.sefaria.org/Nehemiah.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7475",
+"url": "https://www.sefaria.org/Nehemiah.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7476",
+"url": "https://www.sefaria.org/Nehemiah.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7477",
+"url": "https://www.sefaria.org/Nehemiah.13",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7478",
+"url": "https://www.sefaria.org/I_Chronicles.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7479",
+"url": "https://www.sefaria.org/I_Chronicles.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7480",
+"url": "https://www.sefaria.org/I_Chronicles.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7481",
+"url": "https://www.sefaria.org/I_Chronicles.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7482",
+"url": "https://www.sefaria.org/I_Chronicles.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7483",
+"url": "https://www.sefaria.org/I_Chronicles.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7484",
+"url": "https://www.sefaria.org/I_Chronicles.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7485",
+"url": "https://www.sefaria.org/I_Chronicles.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7486",
+"url": "https://www.sefaria.org/I_Chronicles.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7487",
+"url": "https://www.sefaria.org/I_Chronicles.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7488",
+"url": "https://www.sefaria.org/I_Chronicles.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7489",
+"url": "https://www.sefaria.org/I_Chronicles.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7490",
+"url": "https://www.sefaria.org/I_Chronicles.13",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7491",
+"url": "https://www.sefaria.org/I_Chronicles.14",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7492",
+"url": "https://www.sefaria.org/I_Chronicles.15",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7493",
+"url": "https://www.sefaria.org/I_Chronicles.16",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7494",
+"url": "https://www.sefaria.org/I_Chronicles.17",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7495",
+"url": "https://www.sefaria.org/I_Chronicles.18",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7496",
+"url": "https://www.sefaria.org/I_Chronicles.19",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7497",
+"url": "https://www.sefaria.org/I_Chronicles.20",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7498",
+"url": "https://www.sefaria.org/I_Chronicles.21",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7499",
+"url": "https://www.sefaria.org/I_Chronicles.22",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7500",
+"url": "https://www.sefaria.org/I_Chronicles.23",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7501",
+"url": "https://www.sefaria.org/I_Chronicles.24",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7502",
+"url": "https://www.sefaria.org/I_Chronicles.25",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7503",
+"url": "https://www.sefaria.org/I_Chronicles.26",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7504",
+"url": "https://www.sefaria.org/I_Chronicles.27",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7505",
+"url": "https://www.sefaria.org/I_Chronicles.28",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7506",
+"url": "https://www.sefaria.org/I_Chronicles.29",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7507",
+"url": "https://www.sefaria.org/II_Chronicles.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7508",
+"url": "https://www.sefaria.org/II_Chronicles.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7509",
+"url": "https://www.sefaria.org/II_Chronicles.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7510",
+"url": "https://www.sefaria.org/II_Chronicles.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7511",
+"url": "https://www.sefaria.org/II_Chronicles.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7512",
+"url": "https://www.sefaria.org/II_Chronicles.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7513",
+"url": "https://www.sefaria.org/II_Chronicles.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7514",
+"url": "https://www.sefaria.org/II_Chronicles.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7515",
+"url": "https://www.sefaria.org/II_Chronicles.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7516",
+"url": "https://www.sefaria.org/II_Chronicles.10",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7517",
+"url": "https://www.sefaria.org/II_Chronicles.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7518",
+"url": "https://www.sefaria.org/II_Chronicles.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7519",
+"url": "https://www.sefaria.org/II_Chronicles.13",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7520",
+"url": "https://www.sefaria.org/II_Chronicles.14",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7521",
+"url": "https://www.sefaria.org/II_Chronicles.15",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7522",
+"url": "https://www.sefaria.org/II_Chronicles.16",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7523",
+"url": "https://www.sefaria.org/II_Chronicles.17",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7524",
+"url": "https://www.sefaria.org/II_Chronicles.18",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7525",
+"url": "https://www.sefaria.org/II_Chronicles.19",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7526",
+"url": "https://www.sefaria.org/II_Chronicles.20",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7527",
+"url": "https://www.sefaria.org/II_Chronicles.21",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7528",
+"url": "https://www.sefaria.org/II_Chronicles.22",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7529",
+"url": "https://www.sefaria.org/II_Chronicles.23",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7530",
+"url": "https://www.sefaria.org/II_Chronicles.24",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7531",
+"url": "https://www.sefaria.org/II_Chronicles.25",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7532",
+"url": "https://www.sefaria.org/II_Chronicles.26",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7533",
+"url": "https://www.sefaria.org/II_Chronicles.27",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7534",
+"url": "https://www.sefaria.org/II_Chronicles.28",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7535",
+"url": "https://www.sefaria.org/II_Chronicles.29",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7536",
+"url": "https://www.sefaria.org/II_Chronicles.30",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7537",
+"url": "https://www.sefaria.org/II_Chronicles.31",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7538",
+"url": "https://www.sefaria.org/II_Chronicles.32",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7539",
+"url": "https://www.sefaria.org/II_Chronicles.33",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7540",
+"url": "https://www.sefaria.org/II_Chronicles.34",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7541",
+"url": "https://www.sefaria.org/II_Chronicles.35",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7542",
+"url": "https://www.sefaria.org/II_Chronicles.36",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7543",
+"url": "https://www.sefaria.org/Genesis.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"es": "translation",
+"yi": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7544",
+"url": "https://www.sefaria.org/Genesis.2",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7545",
+"url": "https://www.sefaria.org/Genesis.3",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7546",
+"url": "https://www.sefaria.org/Genesis.4",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7547",
+"url": "https://www.sefaria.org/Genesis.5",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7548",
+"url": "https://www.sefaria.org/Genesis.6",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7549",
+"url": "https://www.sefaria.org/Genesis.7",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7550",
+"url": "https://www.sefaria.org/Genesis.8",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7551",
+"url": "https://www.sefaria.org/Genesis.9",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7553",
+"url": "https://www.sefaria.org/Genesis.11",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7554",
+"url": "https://www.sefaria.org/Genesis.12",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7555",
+"url": "https://www.sefaria.org/Genesis.13",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7556",
+"url": "https://www.sefaria.org/Genesis.14",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7557",
+"url": "https://www.sefaria.org/Genesis.15",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7558",
+"url": "https://www.sefaria.org/Genesis.16",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7559",
+"url": "https://www.sefaria.org/Genesis.17",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7560",
+"url": "https://www.sefaria.org/Genesis.18",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7561",
+"url": "https://www.sefaria.org/Genesis.19",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7562",
+"url": "https://www.sefaria.org/Genesis.20",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7563",
+"url": "https://www.sefaria.org/Genesis.21",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7564",
+"url": "https://www.sefaria.org/Genesis.22",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7565",
+"url": "https://www.sefaria.org/Genesis.23",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7566",
+"url": "https://www.sefaria.org/Genesis.24",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7567",
+"url": "https://www.sefaria.org/Genesis.25",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7568",
+"url": "https://www.sefaria.org/Genesis.26",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7569",
+"url": "https://www.sefaria.org/Genesis.27",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7570",
+"url": "https://www.sefaria.org/Genesis.28",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7571",
+"url": "https://www.sefaria.org/Genesis.29",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7572",
+"url": "https://www.sefaria.org/Genesis.30",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7573",
+"url": "https://www.sefaria.org/Genesis.31",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7574",
+"url": "https://www.sefaria.org/Genesis.32",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7575",
+"url": "https://www.sefaria.org/Genesis.33",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7576",
+"url": "https://www.sefaria.org/Genesis.34",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7577",
+"url": "https://www.sefaria.org/Genesis.35",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7578",
+"url": "https://www.sefaria.org/Genesis.36",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7579",
+"url": "https://www.sefaria.org/Genesis.37",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7580",
+"url": "https://www.sefaria.org/Genesis.38",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7581",
+"url": "https://www.sefaria.org/Genesis.39",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7582",
+"url": "https://www.sefaria.org/Genesis.40",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7583",
+"url": "https://www.sefaria.org/Genesis.41",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7584",
+"url": "https://www.sefaria.org/Genesis.42",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7585",
+"url": "https://www.sefaria.org/Genesis.43",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7586",
+"url": "https://www.sefaria.org/Genesis.44",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7587",
+"url": "https://www.sefaria.org/Genesis.45",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7588",
+"url": "https://www.sefaria.org/Genesis.46",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7589",
+"url": "https://www.sefaria.org/Genesis.47",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7590",
+"url": "https://www.sefaria.org/Genesis.48",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7592",
+"url": "https://www.sefaria.org/Genesis.50",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"fr": "translation",
+"yi": "translation",
+"es": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+},
+{
+"resourceId": "R7602",
+"url": "https://www.sefaria.org/Pirkei_Avot.1",
+"language": null,
+"languages": [
+"he",
+"en",
+"yi",
+"fr",
+"es"
+],
+"roles": {
+"he": "original",
+"en": "translation",
+"es": "translation",
+"fr": "translation",
+"yi": "translation"
+},
+"partial": {},
+"evidence": "sefaria-v3-destination"
+}
+]
+}

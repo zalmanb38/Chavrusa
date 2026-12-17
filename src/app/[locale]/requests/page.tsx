@@ -330,7 +330,7 @@ export default async function RequestsPage({
     <>
       <PageMasthead
         src={MASTHEAD_PHOTOS.requests}
-        width="reading"
+        width="wide"
         priority
         className="flex flex-col gap-1.5"
       >
@@ -352,7 +352,7 @@ export default async function RequestsPage({
         )}
       </PageMasthead>
 
-      <div className="mx-auto flex w-full max-w-[940px] flex-col px-6 pt-6 pb-10 sm:px-8">
+      <div className="mx-auto flex w-full max-w-[1240px] flex-col px-6 pt-6 pb-10 sm:px-11 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-x-10">
         <section id="requests-incoming" className="flex scroll-mt-20 flex-col gap-3">
           <SectionHead
             kind="incoming"
@@ -367,7 +367,7 @@ export default async function RequestsPage({
               {t("noIncoming")}
             </EmptyState>
           ) : (
-            <ul className="flex flex-col">
+            <ul className="flex flex-col gap-3">
               {incomingRows.map((row) => {
                 const asked = askedAgo(row.created_at);
                 return (
@@ -379,7 +379,7 @@ export default async function RequestsPage({
                       buttons take the full width of the row underneath
                       rather than squeezing the name into a column.
                     */
-                    className="flex flex-wrap items-start gap-x-4 gap-y-3 border-t border-border py-4 sm:flex-nowrap"
+                    className="royal-card flex flex-wrap items-start gap-x-4 gap-y-3 px-5 py-4 sm:flex-nowrap"
                   >
                     {photoByRequester.has(row.requester.id) ? (
                       /* Signed Supabase URLs are short-lived and
@@ -454,7 +454,7 @@ export default async function RequestsPage({
 
         <section
           id="requests-matched"
-          className="mt-9 flex scroll-mt-20 flex-col gap-3"
+          className="mt-9 flex scroll-mt-20 flex-col gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0"
         >
           <SectionHead
             kind="matched"
@@ -470,7 +470,7 @@ export default async function RequestsPage({
               {t("noMatched")}
             </EmptyState>
           ) : (
-            <ul className="flex flex-col">
+            <ul className="flex flex-col gap-3">
               {matchedRows.map((row) => {
                 const other =
                   row.requester.id === userId ? row.recipient : row.requester;
@@ -478,7 +478,7 @@ export default async function RequestsPage({
                 return (
                   <li
                     key={row.id}
-                    className="flex items-center gap-3 border-t border-border py-4 transition-colors hover:bg-surface"
+                    className="royal-card flex items-center gap-3 px-5 py-4"
                   >
                     <span
                       aria-hidden

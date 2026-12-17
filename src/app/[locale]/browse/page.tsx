@@ -423,7 +423,7 @@ export default async function BrowsePage({
             Opaque rather than transparent: over a photograph a control
             with nothing behind it reads as part of the picture, and the
             two views you are not on go nearly invisible. */}
-        <div className="flex border border-border bg-background shadow-[0_1px_0_color-mix(in_srgb,var(--color-text)_8%,transparent)]">
+        <div className="flex overflow-hidden rounded-full border border-slate-800 bg-background shadow-[0_1px_0_color-mix(in_srgb,var(--color-text)_8%,transparent)]">
           {(["suggested", "list", "map"] as const).map((view) => {
             const active =
               view === "list" ? !mapView && !suggestedView : filters.view === view;
@@ -437,8 +437,8 @@ export default async function BrowsePage({
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
-                    : "px-4 py-2 text-sm hover:bg-surface"
+                    ? "flex min-h-[44px] items-center bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+                    : "flex min-h-[44px] items-center px-4 py-2 text-sm hover:bg-surface"
                 }
               >
                 {view === "suggested"
@@ -490,7 +490,7 @@ export default async function BrowsePage({
             steps. The subject headings link into Browse for anyone who
             wants the controls back. */}
         {!suggestedView && (
-<form className="flex flex-col gap-3 border-t border-border py-4">
+<form className="royal-card flex flex-col gap-3 px-5 py-4">
           {editionPath && <input type="hidden" name="edition" value={filters.edition} />}
           {editionPath && filters.editionTopic && <input type="hidden" name="editionTopic" value={filters.editionTopic} />}
           {/*
@@ -515,7 +515,7 @@ export default async function BrowsePage({
               defaultValue={filters.q ?? ""}
               placeholder={t("filterKeywordPlaceholder")}
               aria-label={t("filterKeyword")}
-              className="min-w-[12rem] flex-1 border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none"
+              className="min-h-[44px] min-w-[12rem] flex-1 border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none"
             />
 
             <MultiSelectFilter
@@ -574,7 +574,7 @@ export default async function BrowsePage({
 
             <button
               type="submit"
-              className="bg-primary px-4 py-2 text-[13.5px] font-semibold text-primary-foreground hover:bg-slate-600"
+              className="min-h-[44px] bg-primary px-4 py-2 text-[13.5px] font-semibold text-primary-foreground hover:bg-slate-600"
             >
               {t("applyFilters")}
             </button>
@@ -591,7 +591,7 @@ export default async function BrowsePage({
             that would leave people wondering why their results look odd.
           */}
           <details className="group" open={advancedFilterCount > 0}>
-            <summary className="w-fit cursor-pointer text-[13.5px] text-slate-600 underline underline-offset-4 select-none hover:text-brass">
+            <summary className="flex min-h-[44px] w-fit cursor-pointer items-center text-[13.5px] text-slate-600 underline underline-offset-4 select-none hover:text-brass">
               <span className="group-open:hidden">
                 {t("moreFilters")}
                 {advancedFilterCount > 0 && ` (${advancedFilterCount})`}
@@ -826,7 +826,7 @@ export default async function BrowsePage({
                 /* Two columns from xl. A row that fills the width of a
                    desktop holds one person's name and then 700px of
                    paper; two of them hold two people. */
-                <ul className="grid gap-x-10 xl:grid-cols-2">
+                <ul className="grid gap-5 xl:grid-cols-2">
                   {profiles.map((profile) => (
                     <BrowseCard
                       key={profile.id}
