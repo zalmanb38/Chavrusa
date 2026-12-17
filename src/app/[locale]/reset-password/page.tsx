@@ -7,9 +7,9 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
 import PasswordField from "@/components/PasswordField";
-import { endOtherSessions } from "@/lib/auth-session";
 import AuthCard from "@/components/AuthCard";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
+import { endOtherSessions } from "@/lib/auth-session";
 
 export default function ResetPasswordPage() {
   const t = useTranslations("Auth");
