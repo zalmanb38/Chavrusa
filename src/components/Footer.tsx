@@ -14,26 +14,26 @@ export default async function Footer() {
           © {new Date().getFullYear()} {common("appName")}
         </p>
 
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          <Link href="/about" className="text-brass-tint hover:text-white">
+        <nav className="flex flex-wrap items-center gap-x-5 gap-y-0 sm:gap-y-2">
+          <Link href="/about" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("about")}
           </Link>
-          <Link href="/browse" className="text-brass-tint hover:text-white">
+          <Link href="/browse" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("browse")}
           </Link>
-          <Link href="/#faq" className="text-brass-tint hover:text-white">
+          <Link href="/#faq" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("faq")}
           </Link>
-          <Link href="/privacy" className="text-brass-tint hover:text-white">
+          <Link href="/privacy" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("privacy")}
           </Link>
-          <Link href="/terms" className="text-brass-tint hover:text-white">
+          <Link href="/terms" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("terms")}
           </Link>
-          <Link href="/safety" className="text-brass-tint hover:text-white">
+          <Link href="/safety" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {safety.title}
           </Link>
-          <Link href="/contact" className="text-brass-tint hover:text-white">
+          <Link href="/contact" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("contact")}
           </Link>
         </nav>

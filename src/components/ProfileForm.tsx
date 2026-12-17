@@ -767,7 +767,7 @@ export default function ProfileForm({
         >
           {tCommon("save")}
         </button>
-        {success && <p className="text-sm text-brass-tint">{t("saveSuccess")}</p>}
+        {success && <p className="text-sm text-[#e8cd8a]">{t("saveSuccess")}</p>}
       </div>
     </form>
   );

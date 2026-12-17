@@ -121,8 +121,8 @@
   --color-neutral-100: #f3f5f8;
   --color-neutral-200: #e4e8ee;
   --color-neutral-300: #ccd3de;
-  --color-neutral-400: #a4aebe;
-  --color-neutral-500: #7d889a;
+  --color-neutral-400: #637086;
+  --color-neutral-500: #5a667a;
   --color-neutral-600: #5f6b7e;
   --color-neutral-700: #465267;
   --color-neutral-800: #2f3a4e;
@@ -174,13 +174,29 @@
     --color-bg: #14191f;
     --color-surface: #1c232b;
     --card: #1c232b;
+    --ivory: #1c232b;
+    --brass-deep: #e8cd8a;
+    --brass-tint: #4a3a14;
+    --color-accent-100: #1f2d44;
+    --color-accent-200: #2a3c5a;
+    --color-neutral-100: #222a33;
+    --color-neutral-200: #2c3540;
+    --color-neutral-300: #3b4654;
+    --color-neutral-600: #b4bdcb;
+    --color-neutral-700: #c4ccd8;
+    --color-neutral-800: #dde2ea;
+    --color-neutral-900: #f1eee6;
+    --color-accent-600: #9dbdea;
+    --color-accent-700: #b6d0f0;
+    --color-neutral-400: #a4aebe;
+    --color-neutral-500: #8d98aa;
     --heading: #f1eee6;
     --color-text: #f1eee6;
     --color-divider: color-mix(in srgb, #f1eee6 18%, transparent);
 
     --primary: var(--color-accent-400);
     --primary-foreground: #0a1a31;
-    --accent: var(--brass-tint);
+    --accent: #e8cd8a;
     --accent-foreground: #14191f;
 
     /* Stepped lighter so the done colour clears contrast on slate, the
@@ -534,4 +550,29 @@ header.royal-header .library-logout:hover {
   html:has([data-anchor-nav]) {
     scroll-behavior: smooth;
   }
+}
+
+/* Language switcher inside the navy header: segmented pill, gold current. */
+header.royal-header [role="group"] {
+  border-color: rgba(232, 205, 138, 0.6);
+}
+header.royal-header .locale-seg {
+  color: #e9edf5;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+header.royal-header .locale-seg:hover {
+  color: #e8cd8a;
+}
+header.royal-header .locale-seg[aria-pressed="true"] {
+  background: #d9b25f;
+  color: #0a1a31;
+}
+
+/* Focus rings on navy bands: the default accent is too dark there. */
+.royal-footer :focus-visible,
+.royal-hero :focus-visible,
+.royal-band :focus-visible {
+  outline-color: #e8cd8a;
 }

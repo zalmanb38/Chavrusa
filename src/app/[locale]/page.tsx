@@ -144,7 +144,7 @@ export default async function HomePage({
           <p
             lang="he"
             dir="rtl"
-            className="text-[25px] text-brass-tint"
+            className="text-[25px] text-[#e8cd8a]"
           >
             וּקְנֵה לְךָ חָבֵר
           </p>
@@ -163,7 +163,7 @@ export default async function HomePage({
           <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
             <Link
               href="/signup"
-              className="rounded-full bg-[#d9b25f] px-[22px] py-[11px] text-[15px] font-semibold text-[#0a1a31] hover:bg-brass-tint"
+              className="rounded-full bg-[#d9b25f] px-[22px] py-[11px] text-[15px] font-semibold text-[#0a1a31] hover:bg-[#e8cd8a]"
             >
               {t("getStarted")}
             </Link>
@@ -175,7 +175,7 @@ export default async function HomePage({
             </Link>
           </div>
 
-          <p className="text-[13px] text-brass-tint">{t("heroReassurance")}</p>
+          <p className="text-[13px] text-[#e8cd8a]">{t("heroReassurance")}</p>
         </div>
 
         </div>
@@ -199,7 +199,7 @@ export default async function HomePage({
                   was most of this section's height on a phone, and the
                   number means nothing apart from the step it counts. */}
               <div className="mb-1.5 flex flex-col items-start gap-3">
-                <span className="flex size-9 items-center justify-center rounded-full border border-brass bg-slate-800 text-[16px] leading-none text-brass-tint">
+                <span className="flex size-9 items-center justify-center rounded-full border border-brass bg-[#0e2445] text-[16px] leading-none text-[#e8cd8a]">
                   {numeral}
                 </span>
                 {/* Two lines' worth of floor: titles run to one or two
@@ -276,7 +276,7 @@ export default async function HomePage({
       <HomeFaq />
 
       {/* ── Closing CTA: the one full-bleed colour band on the page ──── */}
-      <section className="royal-lattice border-t-2 border-brass bg-primary text-ivory">
+      <section className="royal-band royal-lattice border-t-2 border-brass bg-primary text-ivory">
         {/* items-stretch rather than items-center: the stats card grows to
             match whatever height the sign-up column ends up at, instead of
             sitting shorter and centered beside it. If the goal has been
@@ -314,7 +314,7 @@ export default async function HomePage({
               />
               <button
                 type="submit"
-                className="min-h-[44px] rounded-full bg-brass px-6 text-[15px] font-semibold whitespace-nowrap text-slate-900 hover:bg-brass-tint"
+                className="min-h-[44px] rounded-full bg-brass px-6 text-[15px] font-semibold whitespace-nowrap text-slate-900 hover:bg-[#e8cd8a]"
               >
                 {t("getStarted")}
               </button>

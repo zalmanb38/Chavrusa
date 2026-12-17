@@ -83,6 +83,7 @@ function Dial({
       aria-valuemax={100}
       aria-valuenow={percent}
       aria-valuetext={label}
+      aria-label={label}
     >
       {/* Rotated so the arc starts at twelve o'clock; mirrored in RTL so
           it fills the way the page reads. */}

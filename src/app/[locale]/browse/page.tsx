@@ -437,8 +437,8 @@ export default async function BrowsePage({
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
-                    : "px-4 py-2 text-sm hover:bg-surface"
+                    ? "flex min-h-[44px] items-center bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
+                    : "flex min-h-[44px] items-center px-4 py-2 text-sm hover:bg-surface"
                 }
               >
                 {view === "suggested"
@@ -515,7 +515,7 @@ export default async function BrowsePage({
               defaultValue={filters.q ?? ""}
               placeholder={t("filterKeywordPlaceholder")}
               aria-label={t("filterKeyword")}
-              className="min-w-[12rem] flex-1 border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none"
+              className="min-h-[44px] min-w-[12rem] flex-1 border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none"
             />
 
             <MultiSelectFilter
@@ -574,7 +574,7 @@ export default async function BrowsePage({
 
             <button
               type="submit"
-              className="bg-primary px-4 py-2 text-[13.5px] font-semibold text-primary-foreground hover:bg-slate-600"
+              className="min-h-[44px] bg-primary px-4 py-2 text-[13.5px] font-semibold text-primary-foreground hover:bg-slate-600"
             >
               {t("applyFilters")}
             </button>
@@ -591,7 +591,7 @@ export default async function BrowsePage({
             that would leave people wondering why their results look odd.
           */}
           <details className="group" open={advancedFilterCount > 0}>
-            <summary className="w-fit cursor-pointer text-[13.5px] text-slate-600 underline underline-offset-4 select-none hover:text-brass">
+            <summary className="flex min-h-[44px] w-fit cursor-pointer items-center text-[13.5px] text-slate-600 underline underline-offset-4 select-none hover:text-brass">
               <span className="group-open:hidden">
                 {t("moreFilters")}
                 {advancedFilterCount > 0 && ` (${advancedFilterCount})`}

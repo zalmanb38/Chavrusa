@@ -58,7 +58,7 @@ export default function ProfileSectionNav({
               href={`#${s.id}`}
               data-chip={s.id}
               aria-current={active === s.id ? "true" : undefined}
-              className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] ${
+              className={`flex items-center gap-1.5 min-h-[44px] rounded-full border px-3.5 py-2 text-[13px] ${
                 active === s.id
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border"
@@ -80,7 +80,7 @@ export default function ProfileSectionNav({
               aria-current={active === s.id ? "true" : undefined}
               className={`flex items-center gap-2.5 rounded-full px-4 py-2 text-sm ${
                 active === s.id
-                  ? "bg-slate-800 font-medium text-white"
+                  ? "bg-[#0e2445] font-medium text-white"
                   : "text-muted hover:bg-surface hover:text-foreground"
               }`}
             >
