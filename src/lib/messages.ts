@@ -40,25 +40,34 @@ export function mergeThreadMessages(snapshot: Message[], sent: Message[]): Messa
   });
 }
 
+const MESSAGE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** A message id the browser may choose for its own send (a UUID). */
+export function isMessageId(value: unknown): value is string {
+  return typeof value === "string" && MESSAGE_ID.test(value);
+}
+
 /**
- * After a send whose answer never arrived (the network dropped mid-request),
- * did the message in fact get stored? Looks for a message of the viewer's
- * with the same text that was not in the thread before the attempt.
- *
- * Without this, a retry after a lost acknowledgement posts the same words
- * twice. Ids rather than clocks: the browser's clock and the database's
- * need not agree.
+ * Each draft gets one logical identity, kept across retries of the same
+ * text and replaced when the text changes. The id is stored as the
+ * message's own id, so a retry after a lost acknowledgement cannot create a
+ * second message, and two tabs that happen to send identical words each
+ * have their own id and stay two messages.
  */
+export function draftIdentity(
+  current: { id: string; body: string } | null,
+  body: string,
+  makeId: () => string,
+): { id: string; body: string } {
+  const text = body.trim();
+  return current && current.body === text ? current : { id: makeId(), body: text };
+}
+
+/** Did the send with this logical id reach the database? */
 export function findDeliveredSend(
   messages: Message[],
   viewerId: string,
-  body: string,
-  knownIds: ReadonlySet<string>,
+  id: string,
 ): Message | null {
-  const wanted = body.trim();
-  return (
-    messages.find(
-      (m) => m.sender_id === viewerId && !knownIds.has(m.id) && m.body.trim() === wanted,
-    ) ?? null
-  );
+  return messages.find((m) => m.id === id && m.sender_id === viewerId) ?? null;
 }

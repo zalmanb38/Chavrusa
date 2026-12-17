@@ -70,7 +70,8 @@ test("match page reconciles sends and incoming rows during read writes", {
         // Suppress the optional notification path inside the test transport.
         if (req.headers.apikey === "synthetic-admin") count = 0;
         res.setHeader("Content-Range", `*/${count}`);
-      } else if (params.has("read_at")) result = rows.filter(r => !r.read_at);
+      } else if (params.has("id")) result = rows.filter(r => r.id === params.get("id").slice(3)); // idempotent-send lookup
+      else if (params.has("read_at")) result = rows.filter(r => !r.read_at);
       else if (params.get("connect_request_id") === "eq." + match) result = rows;
     }
     res.setHeader("Content-Type", "application/json");

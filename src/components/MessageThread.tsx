@@ -6,6 +6,7 @@ import { useRouter } from "@/i18n/navigation";
 import ErrorNote from "@/components/ErrorNote";
 import {
   MAX_MESSAGE_LENGTH,
+  draftIdentity,
   findDeliveredSend,
   mergeThreadMessages,
   type Message,
@@ -53,13 +54,15 @@ export default function MessageThread({
   const readWrites = useRef(Promise.resolve());
   // A send whose answer was lost: what was typed, and which messages were
   // already in the thread, so a refreshed thread can tell us if it landed.
-  const unconfirmed = useRef<{ body: string; knownIds: Set<string> } | null>(null);
+  const draft = useRef<{ id: string; body: string } | null>(null);
+  const unconfirmed = useRef<{ id: string; body: string } | null>(null);
 
   useEffect(() => {
     const pending = unconfirmed.current;
     if (!pending) return;
-    if (!findDeliveredSend(initialMessages, viewerId, pending.body, pending.knownIds)) return;
+    if (!findDeliveredSend(initialMessages, viewerId, pending.id)) return;
     unconfirmed.current = null;
+    if (draft.current?.id === pending.id) draft.current = null;
     // It did arrive. Clear the draft (unless they have since typed
     // something else) so that "try again" does not post it twice.
     setBody((current) => (current.trim() === pending.body ? "" : current));
@@ -95,6 +98,9 @@ export default function MessageThread({
     const trimmed = body.trim();
     if (!trimmed || sendInFlight.current) return;
     sendInFlight.current = true;
+    // The same text keeps the same identity across retries.
+    const identity = draftIdentity(draft.current, trimmed, () => crypto.randomUUID());
+    draft.current = identity;
 
     setSending(true);
     setError(null);
@@ -103,7 +109,7 @@ export default function MessageThread({
       const response = await fetch("/api/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ requestId, body: trimmed }),
+        body: JSON.stringify({ requestId, body: trimmed, id: identity.id }),
       });
 
       if (!response.ok) {
@@ -126,16 +132,15 @@ export default function MessageThread({
           read_at: null,
         }]);
       }
+      draft.current = null;
+      unconfirmed.current = null;
       setBody("");
       router.refresh();
     } catch {
       setError(t("sendFailed"));
       // The request may have reached the server before the connection
       // dropped. Reload the thread to find out.
-      unconfirmed.current = {
-        body: trimmed,
-        knownIds: new Set([...initialMessages, ...sent].map((m) => m.id)),
-      };
+      unconfirmed.current = identity;
       router.refresh();
     } finally {
       sendInFlight.current = false;
