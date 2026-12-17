@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireMayInteract } from "@/lib/age-confirmation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { deliver, type NotificationKind } from "@/lib/notifications";
+import { claimDurable, finishDurable, outcomeFor } from "@/lib/notification-claims";
 import { OTHER_TOPIC, isTopicKey, type TopicKey } from "@/lib/profile-options";
 
 const TYPES = [
@@ -63,18 +64,21 @@ export async function POST(request: Request) {
   // that actually says so, with this caller on the right side of it, can
   // cause an email to be sent to someone else.
   let target: Target | null = null;
+  // When the row this notification announces was written (database time).
+  let writtenAt: string | null = null;
 
   if (type === "connect_request" || type === "request_accepted") {
     const { data: row } = await supabase
       .from("connect_requests")
       .select(
-        "id, status, topics, requester_id, recipient_id, requester:requester_id(name), recipient:recipient_id(name)",
+        "id, status, topics, updated_at, requester_id, recipient_id, requester:requester_id(name), recipient:recipient_id(name)",
       )
       .eq("id", id)
       .maybeSingle();
 
     const req = row as unknown as {
       status: string;
+      updated_at: string;
       topics: string[] | null;
       requester_id: string;
       recipient_id: string;
@@ -85,6 +89,8 @@ export async function POST(request: Request) {
     if (!req) {
       return NextResponse.json({ error: "not_found" }, { status: 404 });
     }
+
+    writtenAt = req.updated_at;
 
     if (type === "connect_request") {
       // Only the person who sent it, and only while it's still pending.
@@ -132,6 +138,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "not_found" }, { status: 404 });
     }
 
+    writtenAt = session.updated_at;
     const { requester_id, recipient_id } = session.connect_requests;
     const isParticipant = user.id === requester_id || user.id === recipient_id;
 
@@ -170,7 +177,7 @@ export async function POST(request: Request) {
     };
   }
 
-  if (!target) {
+  if (!target || !writtenAt) {
     return NextResponse.json({ error: "invalid_request" }, { status: 400 });
   }
 
@@ -180,6 +187,19 @@ export async function POST(request: Request) {
   } catch {
     console.error("notify: service role not configured");
     return NextResponse.json({ error: "server_misconfigured" }, { status: 500 });
+  }
+
+  // Claimed in the database before anything is sent, so concurrent or
+  // repeated requests (any number of workers) produce one notification per
+  // row state. A stale or future-dated row, a duplicate, or a database
+  // that cannot say, sends nothing. See src/lib/notification-claims.ts.
+  const claimKey = `${type}:${id}:${writtenAt}`;
+  const claim = await claimDurable(admin, { key: claimKey, kind: type, writtenAt });
+  if (claim.outcome === "unavailable") {
+    return NextResponse.json({ error: "try_again" }, { status: 503 });
+  }
+  if (claim.outcome !== "claimed" || !claim.token) {
+    return NextResponse.json({ error: "not_applicable" }, { status: 409 });
   }
 
   // From here the recipient's own preferences decide the channels: the
@@ -194,6 +214,18 @@ export async function POST(request: Request) {
     path: target.path,
     subjects: target.subjects,
   });
+
+  // Recorded with what is actually known. An ambiguous failure (timeout,
+  // network error) is never resent automatically: it may have reached the
+  // person, and a text costs money. It lands in the human-review queue.
+  const finished = await finishDurable(
+    admin,
+    claimKey,
+    claim.token,
+    outcomeFor(result),
+    result.notes.join("; "),
+  );
+  if (!finished) console.error(`notify: claim ${claimKey} was no longer ours at finish`);
 
   if (result.skipped === "recipient_suspended") {
     return NextResponse.json({ skipped: "recipient_suspended" });

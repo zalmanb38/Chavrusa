@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendAdminAlert } from "@/lib/admin-notify";
+import { claimDurable, finishDurable } from "@/lib/notification-claims";
 import { SITE_URL } from "@/lib/site";
 
 const TYPES = ["report_filed"] as const;
@@ -46,7 +47,7 @@ export async function POST(request: Request) {
   const { data: row } = await admin
     .from("reports")
     .select(
-      "reason, reporter_id, reported:reported_id(name), reporter:reporter_id(name)",
+      "reason, reporter_id, created_at, reported:reported_id(name), reporter:reporter_id(name)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -54,6 +55,7 @@ export async function POST(request: Request) {
   const report = row as unknown as {
     reason: string;
     reporter_id: string;
+    created_at: string;
     reported: { name: string } | null;
     reporter: { name: string } | null;
   } | null;
@@ -64,10 +66,29 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "not_applicable" }, { status: 409 });
   }
 
+  // One alert per report, claimed in the database (any worker, any number
+  // of repeats) and only while the report is fresh on the database clock;
+  // a future-dated or old report sends nothing. An alert interrupted
+  // mid-send may be re-taken once, since a lost alert is worse than a
+  // duplicate here (src/lib/notification-claims.ts).
+  const claimKey = `report_alert:${id}`;
+  const claim = await claimDurable(admin, {
+    key: claimKey,
+    kind: "report_alert",
+    writtenAt: report.created_at,
+    retryInterrupted: true,
+  });
+  if (claim.outcome === "unavailable") {
+    return NextResponse.json({ error: "try_again" }, { status: 503 });
+  }
+  if (claim.outcome !== "claimed" || !claim.token) {
+    return NextResponse.json({ error: "not_applicable" }, { status: 409 });
+  }
+
   const reporterName = report.reporter?.name || "Someone";
   const reportedName = report.reported?.name || "someone";
 
-  await sendAdminAlert({
+  const alert = await sendAdminAlert({
     subject: `New report: ${reporterName} reported ${reportedName}`,
     text: [
       `${reporterName} reported ${reportedName}.`,
@@ -78,5 +99,15 @@ export async function POST(request: Request) {
     ].join("\n"),
   });
 
-  return NextResponse.json({ sent: true });
+  // Provably not sent and retryable: release, so a repeat may try again
+  // (bounded in the database). Ambiguous: a person looks, nothing is resent.
+  const status = alert.sent
+    ? "sent"
+    : alert.dispatch === "deferred"
+      ? "released"
+      : alert.dispatch === "refused"
+        ? "failed"
+        : "unknown";
+  await finishDurable(admin, claimKey, claim.token, status, alert.sent ? undefined : alert.reason?.slice(0, 200));
+  return NextResponse.json({ sent: alert.sent });
 }

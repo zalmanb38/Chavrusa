@@ -1,4 +1,4 @@
-import { sendEmail } from "@/lib/email";
+import { sendEmail, type SendEmailResult } from "@/lib/email";
 import { ADMIN_ALERT_EMAIL } from "@/lib/site";
 
 /**
@@ -18,11 +18,12 @@ export async function sendAdminAlert({
 }: {
   subject: string;
   text: string;
-}): Promise<void> {
+}): Promise<SendEmailResult> {
   const result = await sendEmail({ to: ADMIN_ALERT_EMAIL, subject, text });
   if (!result.sent) {
     console.error(`admin-notify: "${subject}" not sent (${result.reason})`);
   }
+  return result;
 }
 
 /**

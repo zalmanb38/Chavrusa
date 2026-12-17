@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { routing } from "@/i18n/routing";
-import { sendEmail } from "@/lib/email";
+import { sendEmail, type Dispatch } from "@/lib/email";
 import { countSegments, sendSms, smsAvailableFor } from "@/lib/sms";
 import { renderEmailHtml, renderEmailText } from "@/lib/email-template";
 import { SITE_URL } from "@/lib/site";
@@ -33,6 +33,12 @@ export interface DeliverResult {
   smsSent: boolean;
   /** Why a channel did not go out, for the server log. */
   notes: string[];
+  /**
+   * For each channel that was tried and failed: whether it provably did
+   * not go out ("refused", "deferred") or may have ("ambiguous"). Empty
+   * when everything that was attempted was sent, or nothing was attempted.
+   */
+  failures: Dispatch[];
   skipped?: "recipient_suspended" | "no_recipient";
 }
 
@@ -119,11 +125,13 @@ interface DeliverOptions {
  * has already succeeded.
  */
 export async function deliver(options: DeliverOptions): Promise<DeliverResult> {
-  const result: DeliverResult = { emailSent: false, smsSent: false, notes: [] };
+  const result: DeliverResult = { emailSent: false, smsSent: false, notes: [], failures: [] };
   try {
     await deliverNotification(options, result);
   } catch {
     result.notes.push("notification_delivery_failed");
+    // Unknown how far it got: it may already have sent.
+    result.failures.push("ambiguous");
   }
   return result;
 }
@@ -152,10 +160,12 @@ async function deliverNotification({
 
   if (profileLookup.status === "rejected" || profileLookup.value.error) {
     notes.push("recipient_profile_lookup_failed");
+    result.failures.push("deferred");
     return;
   }
   if (preferenceLookup.status === "rejected" || preferenceLookup.value.error) {
     notes.push("recipient_preferences_lookup_failed");
+    result.failures.push("deferred");
     return;
   }
   const recipient = profileLookup.value.data as Recipient | null;
@@ -220,8 +230,10 @@ async function deliverNotification({
         phone,
         body: tSms(kind, { name, link: smsLink(locale) }),
         notes,
+        failures: result.failures,
       }).catch(() => {
         notes.push("sms_delivery_failed");
+        result.failures.push("ambiguous");
         return false;
       });
     }
@@ -242,6 +254,7 @@ async function deliverNotification({
     const authLookup = await admin.auth.admin.getUserById(recipientId).catch(() => null);
     if (!authLookup || authLookup.error) {
       notes.push("recipient_auth_lookup_failed");
+      result.failures.push("deferred");
       return;
     }
     const to = authLookup.data?.user?.email;
@@ -290,7 +303,10 @@ async function deliverNotification({
       });
 
       result.emailSent = email.sent;
-      if (!email.sent) notes.push("email_delivery_failed");
+      if (!email.sent) {
+        notes.push("email_delivery_failed");
+        result.failures.push(email.dispatch ?? "ambiguous");
+      }
     }
   }
 
@@ -326,6 +342,7 @@ async function sendSmsWithinCap({
   phone,
   body,
   notes,
+  failures,
 }: {
   admin: SupabaseClient;
   recipientId: string;
@@ -333,6 +350,7 @@ async function sendSmsWithinCap({
   phone: string;
   body: string;
   notes: string[];
+  failures: Dispatch[];
 }): Promise<boolean> {
   const segments = countSegments(body);
 
@@ -347,6 +365,7 @@ async function sendSmsWithinCap({
     // message, so a broken gate must not become an open one — the email
     // fallback below still reaches them.
     notes.push("sms_cap_unavailable");
+    failures.push("deferred");
     return false;
   }
 
@@ -361,6 +380,7 @@ async function sendSmsWithinCap({
 
   if (!result.sent) {
     notes.push("sms_delivery_failed");
+    failures.push(result.dispatch ?? "ambiguous");
     return false;
   }
 

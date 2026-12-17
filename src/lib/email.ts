@@ -1,8 +1,21 @@
 import { SUPPORT_EMAIL } from "@/lib/site";
 
+/**
+ * What a failed send tells us about whether anything left the building.
+ *  - "refused": the provider definitely did not send it and never will
+ *    (a 4xx rejection, bad configuration). Final.
+ *  - "deferred": definitely not sent, and safe to try again later (no key
+ *    yet, rate limited).
+ *  - "ambiguous": we cannot tell (network error, timeout, 5xx): the
+ *    provider may have accepted it, so a person decides, never a resend.
+ */
+export type Dispatch = "refused" | "deferred" | "ambiguous";
+
 export interface SendEmailResult {
   sent: boolean;
   reason?: string;
+  /** Present when `sent` is false. */
+  dispatch?: Dispatch;
 }
 
 /**
@@ -46,7 +59,7 @@ export async function sendEmail({
   timeoutMs?: number;
 }): Promise<SendEmailResult> {
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return { sent: false, reason: "no_api_key" };
+  if (!apiKey) return { sent: false, reason: "no_api_key", dispatch: "deferred" };
 
   const from = process.env.CONTACT_FROM_EMAIL ?? `noreply@chavrusalink.com`;
 
@@ -78,11 +91,15 @@ export async function sendEmail({
     return {
       sent: false,
       reason: `resend_${res.status}${detail ? `: ${detail.slice(0, 300)}` : ""}`,
+      dispatch: res.status === 429 ? "deferred" : res.status < 500 ? "refused" : "ambiguous",
     };
   } catch (err) {
     return {
       sent: false,
       reason: err instanceof Error ? err.message : "network_error",
+      // A timeout or dropped connection may have come after the provider
+      // accepted the message.
+      dispatch: "ambiguous",
     };
   }
 }
