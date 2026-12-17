@@ -1,11 +1,9 @@
--- AI Learning Chavrusa: consent, usage ledger and spending cap.
--- PROPOSED, NOT A MIGRATION: lives in docs/ so it is not applied by accident.
--- To release: copy to supabase/migrations/<next free number>_ai_chavrusa.sql
--- (check main and open PRs for the number first), then apply via Zalman's
--- local Claude Code. Nothing in the app calls these objects until
--- AI_CHAVRUSA_ENABLED=true, and the route fails closed if they are missing.
---
--- Stores NO question text and NO answer text. Only counts and cost.
+-- 0065: AI Learning Chavrusa consent, usage ledger and spending cap.
+-- Additive only: two new tables and two functions; no existing row is read,
+-- changed or removed. NOT applied to production until a database backup exists.
+-- Stores no question text and no answer text, only counts and cost.
+-- Rollback: drop function public.ai_chavrusa_reserve, public.ai_chavrusa_settle;
+--   drop table public.ai_chavrusa_usage, public.ai_chavrusa_consent;
 
 create table public.ai_chavrusa_consent (
   member_id uuid primary key references auth.users (id) on delete cascade,

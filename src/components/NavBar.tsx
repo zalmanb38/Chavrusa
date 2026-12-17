@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { libraryNavLabel } from "@/lib/library/copy";
 import { libraryEnabled } from "@/lib/library/release";
+import { aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "./LocaleSwitcher";
 import LogoutButton from "./LogoutButton";
@@ -35,11 +36,16 @@ export default async function NavBar({
     ? [{ href: "/library", label: libraryNavLabel(await getLocale()) }]
     : [];
 
+  const aiLink = aiChavrusaOffered()
+    ? [{ href: "/ai-chavrusa", label: (await getTranslations("AiChavrusa"))("navLabel") }]
+    : [];
+
   const links: { href: string; label: string; badge?: number }[] = signedIn
     ? [
         { href: "/browse", label: t("browse") },
         { href: "/requests", label: t("requests"), badge: unreadMessages },
         ...libraryLink,
+        ...aiLink,
         { href: "/profile", label: t("profile") },
         { href: "/#faq", label: t("faq") },
         ...(isAdmin ? [{ href: "/admin", label: t("admin") }] : []),

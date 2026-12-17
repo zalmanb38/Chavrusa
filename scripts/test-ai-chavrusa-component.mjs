@@ -1,0 +1,71 @@
+// The real chat component in jsdom: consent first, coded refusals become the
+// translated message, citations link correctly. No network, no database.
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { test } from "node:test";
+import { loadTsx, setupDom } from "./component-harness.mjs";
+
+const require = createRequire(import.meta.url);
+setupDom();
+const React = require("react");
+const { act } = React;
+const { createRoot } = require("react-dom/client");
+
+const writes = [];
+const table = {
+  insert: async (row) => { writes.push(["insert", row]); return { error: null }; },
+  delete: () => ({ eq: async (_c, id) => { writes.push(["delete", id]); return { error: null }; } }),
+};
+const AiChavrusa = loadTsx("components/AiChavrusa.tsx", {
+  "next-intl": { useTranslations: () => (k) => k, useLocale: () => "en" },
+  "@/i18n/navigation": { Link: ({ href, children }) => React.createElement("a", { href: `/en${href}` }, children) },
+  "@/lib/supabase/client": { createClient: () => ({ from: () => table }) },
+}).default;
+
+const flush = () => act(async () => { for (let i = 0; i < 10; i++) await Promise.resolve(); });
+const button = (c, text) => [...c.querySelectorAll("button")].find((b) => b.textContent === text);
+const click = async (el) => { await act(async () => { el.click(); }); await flush(); };
+
+test("consent, question, sources, refusal and withdrawal", async () => {
+  let reply;
+  const sent = [];
+  globalThis.fetch = async (url, init) => { sent.push([url, JSON.parse(init.body)]); return { json: async () => reply }; };
+
+  const c = document.createElement("div");
+  document.body.appendChild(c);
+  const root = createRoot(c);
+  await act(async () => root.render(React.createElement(AiChavrusa, { memberId: "m1", consented: false })));
+  assert.equal(c.querySelector("textarea"), null, "no question box before consent");
+  await click(button(c, "consentAgree"));
+  assert.deepEqual(writes[0], ["insert", { member_id: "m1" }]);
+
+  const box = c.querySelector("textarea");
+  const set = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
+  await act(async () => { set.call(box, "Berachos 2a"); box.dispatchEvent(new window.Event("input", { bubbles: true })); });
+  const submit = async () => {
+    await act(async () => { c.querySelector("form").dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true })); });
+    await flush();
+  };
+
+  reply = { status: "ok", answer: "See S1.", citations: [
+    { id: "S1", title: "Berachos", href: "/library/berachos", provider: null, referenceLabel: null },
+    { id: "S2", title: "Shiur", href: "javascript:alert(1)", provider: null, referenceLabel: null },
+  ] };
+  await submit();
+  assert.deepEqual(sent[0], ["/api/ai-chavrusa", { question: "Berachos 2a", locale: "en" }]);
+  const links = [...c.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+  assert.deepEqual(links, ["/en/library/berachos"], "only safe links");
+
+  reply = { status: "refused", reason: "self_harm" };
+  await submit();
+  assert.equal(c.querySelector('[role="alert"]').textContent, "selfHarm");
+
+  reply = { error: "not_found" };
+  await submit();
+  assert.equal(c.querySelector('[role="alert"]').textContent, "unavailable");
+
+  await click(button(c, "withdraw"));
+  assert.deepEqual(writes[1], ["delete", "m1"]);
+  assert.ok(button(c, "consentAgree"));
+  await act(async () => root.unmount());
+});

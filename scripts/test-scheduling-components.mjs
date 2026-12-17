@@ -221,7 +221,11 @@ async function shown(iso, tz) {
     const text = c.querySelector("li span").textContent;
     await unmount();
     return text;
-  } finally { process.env.TZ = prev; }
+  } finally {
+    // Assigning undefined would set the string "undefined", an invalid zone.
+    if (prev === undefined) delete process.env.TZ;
+    else process.env.TZ = prev;
+  }
 }
 
 test("each viewer sees the same instant in their own zone, never the server's", async () => {
