@@ -20,6 +20,7 @@ import {
   type TopicKey,
 } from "@/lib/profile-options";
 import { coordsOf, distanceKm, visibleAgeRange } from "@/lib/browse-filters";
+import { hasRegions } from "@/lib/locations";
 
 /** The viewer's own row. Same columns Browse already selects. */
 export type Viewer = Pick<
@@ -296,11 +297,34 @@ function scorePair(
   if (placeMatters(viewer.preference, candidate.preference)) {
     possible += 3;
     let placePoints = 0;
+    // "Other" is every country we do not list, and Israel, the UK and
+    // France have no regions, so those profiles store region "". Equal
+    // empty strings are not a shared region: without these guards two
+    // members in Jerusalem and Eilat, or Sydney and Sao Paulo, were shown
+    // a gold Place box for nothing but a country code.
     const sameCountry =
       Boolean(viewer.country) && viewer.country === candidate.country;
-    const sameRegion = sameCountry && viewer.region === candidate.region;
-    const sameCity =
+    const sameRegion =
       sameCountry &&
+      viewer.country !== "OTHER" &&
+      Boolean(viewer.region) &&
+      viewer.region !== "OTHER" &&
+      viewer.region === candidate.region;
+    // A city name alone is not a place: Springfield exists in many states
+    // and "Other" is every unlisted country. Locality points need the
+    // city to be anchored — a listed country, and where that country has
+    // regions, the same non-empty region. Anything less is ambiguous and
+    // earns nothing here (the 50 km coordinate check below still can).
+    const cityAnchored =
+      sameCountry &&
+      viewer.country !== "OTHER" &&
+      (hasRegions(viewer.country)
+        ? Boolean(viewer.region) &&
+          viewer.region !== "OTHER" &&
+          viewer.region === candidate.region
+        : true);
+    const sameCity =
+      cityAnchored &&
       Boolean(viewer.city) &&
       viewer.city.toLowerCase() === (candidate.city ?? "").toLowerCase();
     const sameNeighborhood =
@@ -380,14 +404,20 @@ export function buildSuggestions(
   viewer: Viewer,
   candidates: Profile[],
 ): SuggestionResult {
-  const viewerTopics = (viewer.topics ?? []).filter(isTopicKey);
+  // A subject ticked twice would otherwise make two headings and score
+  // the same overlap twice.
+  const viewerTopics = [...new Set((viewer.topics ?? []).filter(isTopicKey))];
   if (viewerTopics.length === 0) {
     return { groups: [], shown: 0, heldBack: 0 };
   }
 
   const scored: Suggestion[] = [];
+  const seen = new Set<string>();
   for (const candidate of candidates) {
     if (candidate.id === viewer.id) continue;
+    // One card per person, even if the same row arrives twice.
+    if (seen.has(candidate.id)) continue;
+    seen.add(candidate.id);
 
     const sharedTopics = viewerTopics.filter((topic) =>
       (candidate.topics ?? []).includes(topic),
