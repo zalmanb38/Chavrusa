@@ -39,3 +39,50 @@ export function mergeThreadMessages(snapshot: Message[], sent: Message[]): Messa
       || a.id.localeCompare(b.id);
   });
 }
+
+const MESSAGE_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** A message id the browser may choose for its own send (a UUID). */
+export function isMessageId(value: unknown): value is string {
+  return typeof value === "string" && MESSAGE_ID.test(value);
+}
+
+/**
+ * Each draft gets one logical identity, kept across retries of the same
+ * text and replaced when the text changes. The id is stored as the
+ * message's own id, so a retry after a lost acknowledgement cannot create a
+ * second message, and two tabs that happen to send identical words each
+ * have their own id and stay two messages.
+ */
+export function draftIdentity(
+  current: { id: string; body: string } | null,
+  body: string,
+  makeId: () => string,
+): { id: string; body: string } {
+  const text = body.trim();
+  return current && current.body === text ? current : { id: makeId(), body: text };
+}
+
+/** Did the send with this logical id reach the database? */
+export function findDeliveredSend(
+  messages: Message[],
+  viewerId: string,
+  id: string,
+): Message | null {
+  return messages.find((m) => m.id === id && m.sender_id === viewerId) ?? null;
+}
+
+/**
+ * Does a send's response prove that THIS draft (by its logical id) was
+ * stored? Anything else on a 2xx, such as an unreadable body, a body
+ * without ok, or another message's id, proves nothing.
+ */
+export function acknowledgedSend(
+  json: unknown,
+  id: string,
+): { id: string; created_at: string | null } | null {
+  if (typeof json !== "object" || json === null) return null;
+  const r = json as { ok?: unknown; id?: unknown; created_at?: unknown };
+  if (r.ok !== true || r.id !== id) return null;
+  return { id, created_at: typeof r.created_at === "string" ? r.created_at : null };
+}

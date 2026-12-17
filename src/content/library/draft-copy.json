@@ -51,7 +51,6 @@
       "taught": "Taught in",
       "textLang": "Text language",
       "avail": "Available in",
-      "partialT": "Partial translation: {languages}",
       "unk": "Language not stated",
       "opens": "Opens",
       "sr": "external site",
@@ -192,7 +191,10 @@
       "secMef": "Meforshim",
       "secTar": "Targumim",
       "secAdd": "Additional Learning",
-      "directLink": "Direct link"
+      "supplementaryH": "Supplementary resources",
+      "startHereH": "Start here",
+      "directLink": "Direct link",
+      "partialT": "Partial translation: {languages}"
     }
   },
   "he": {
@@ -246,7 +248,6 @@
       "taught": "שפת השיעור",
       "textLang": "שפת הטקסט",
       "avail": "זמין בשפות",
-      "partialT": "תרגום חלקי: {languages}",
       "unk": "השפה לא צוינה",
       "opens": "נפתח ב־",
       "sr": "אתר חיצוני",
@@ -387,7 +388,10 @@
       "secMef": "מפרשים",
       "secTar": "תרגומים",
       "secAdd": "לימוד נוסף",
-      "directLink": "קישור ישיר"
+      "supplementaryH": "משאבים נוספים",
+      "startHereH": "התחילו כאן",
+      "directLink": "קישור ישיר",
+      "partialT": "תרגום חלקי: {languages}"
     }
   },
   "fr": {
@@ -441,7 +445,6 @@
       "taught": "Enseigné en",
       "textLang": "Langue du texte",
       "avail": "Disponible en",
-      "partialT": "Traduction partielle : {languages}",
       "unk": "Langue non indiquée",
       "opens": "S'ouvre sur",
       "sr": "site externe",
@@ -582,7 +585,10 @@
       "secMef": "Commentaires",
       "secTar": "Targoumim",
       "secAdd": "Étude complémentaire",
-      "directLink": "Lien direct"
+      "supplementaryH": "Ressources complémentaires",
+      "startHereH": "Commencez ici",
+      "directLink": "Lien direct",
+      "partialT": "Traduction partielle : {languages}"
     }
   },
   "es": {
@@ -636,7 +642,6 @@
       "taught": "Impartido en",
       "textLang": "Idioma del texto",
       "avail": "Disponible en",
-      "partialT": "Traducción parcial: {languages}",
       "unk": "Idioma no indicado",
       "opens": "Se abre en",
       "sr": "sitio externo",
@@ -777,7 +782,10 @@
       "secMef": "Comentarios",
       "secTar": "Targumim",
       "secAdd": "Estudio adicional",
-      "directLink": "Enlace directo"
+      "supplementaryH": "Recursos complementarios",
+      "startHereH": "Empiece aquí",
+      "directLink": "Enlace directo",
+      "partialT": "Traducción parcial: {languages}"
     }
   }
 }

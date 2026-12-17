@@ -57,6 +57,7 @@
     "safetyDescription": "Practical guidance for learning together safely: get acquainted first, protect your privacy and arrange your first meeting in a public place."
   },
   "Nav": {
+    "skipToContent": "Skip to main content",
     "home": "Home",
     "browse": "Browse",
     "profile": "My Profile",
@@ -423,6 +424,7 @@
     "statusWaiting": "Waiting on {name}",
     "confirm": "Confirm",
     "suggestDifferentTime": "Suggest a different time",
+    "counterSaveFailed": "Couldn't save your suggested time. What you entered is still here. Please try again.",
     "cancel": "Cancel",
     "withdraw": "Withdraw",
     "contactRevealedTitle": "You're all set to connect",
@@ -461,6 +463,10 @@
     "deactivateProfile": "Deactivate profile",
     "reactivateProfile": "Reactivate profile",
     "dismissReport": "Dismiss report",
+    "reopenReport": "Reopen report",
+    "reopenReasonPlaceholder": "Why is this being reopened? (required)",
+    "reopenFailed": "Couldn't reopen the report.",
+    "dismissedReportsTitle": "Recently dismissed (last 90 days)",
     "backToReports": "Back to reports",
     "statusLabel": "Status",
     "activeStatus": "Active",

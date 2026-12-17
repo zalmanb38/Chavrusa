@@ -49,6 +49,14 @@ export async function GET(request: Request) {
 
   const s = data as DigestStats;
 
+  // Notification deliveries a person should look at (ambiguous sends,
+  // interrupted or exhausted claims). The view exists once the claims
+  // migration is applied; until then the query errors and is simply skipped.
+  const review = await admin
+    .from("notification_review_queue")
+    .select("key", { count: "exact", head: true });
+  const needReview = review.error ? 0 : (review.count ?? 0);
+
   await sendAdminAlert({
     subject: `Chavrusa Link daily digest — ${plural(s.new_signups_24h, "signup")}, ${plural(s.pending_reports, "open report")}`,
     text: [
@@ -59,6 +67,9 @@ export async function GET(request: Request) {
       "Still open:",
       `  ${plural(s.pending_reports, "report")} awaiting review — ${SITE_URL}/en/admin/reports`,
       `  ${plural(s.pending_photos, "photo")} awaiting review — ${SITE_URL}/en/admin/photos`,
+      ...(needReview > 0
+        ? [`  ${needReview} notification ${needReview === 1 ? "delivery" : "deliveries"} to check (may or may not have been sent) — ask Claude to list the review queue`]
+        : []),
       "",
       `Overall: ${plural(s.total_users, "member")}, ${plural(s.active_matches, "active match")}.`,
     ].join("\n"),

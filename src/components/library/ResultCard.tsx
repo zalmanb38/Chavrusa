@@ -56,7 +56,7 @@ export default function ResultCard({
   covers?: string;
   /** Approved wording saying how that covered reference relates to the requested one. */
   relation?: string;
-  /** Label of a derived (never stored) reference link: "Direct link". */
+  /** Draft label for a derived (never stored) reference link. */
   note?: string;
   /** Hebrew-first canonical name of the one Sefer this resource belongs to; the original title stays directly beneath it. */
   hebrew?: string;
@@ -125,7 +125,7 @@ export default function ResultCard({
           {partialLine ? <p className="text-[13px] text-[#55657c]">{partialLine}</p> : null}
           {covers ? <p className="mt-1 text-[13.5px] font-semibold text-[#0e2445]"><span aria-hidden="true">▤ </span><bdi>{covers}</bdi></p> : null}
           {relation ? <p className="text-[13px] text-[#55657c]">{relation}</p> : null}
-          {note ? <p className="mt-1 text-[13px] font-semibold text-[#35603c]"><span aria-hidden="true">↗ </span>{note}</p> : null}
+          {note ? <p className="mt-1 text-[13px] font-semibold text-[#35603c]"><span aria-hidden="true">✓ </span>{note}</p> : null}
           <span className="sr-only">{t("opens")} {host} ({t("sr")})</span>
           {blockedUntilEdition ? <p className="mt-1 inline-block rounded border border-dashed border-[#7a5713] px-2 py-0.5 text-[13px] text-[#6b4c10]">{t("edFirst")}</p> : null}
         </div>

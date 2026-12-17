@@ -57,6 +57,7 @@
     "safetyDescription": "עצות מעשיות ללמוד יחד בבטחה: להכיר קודם, לשמור על הפרטיות ולקבוע את המפגש הראשון במקום ציבורי."
   },
   "Nav": {
+    "skipToContent": "דלגו לתוכן הראשי",
     "home": "בית",
     "browse": "עיון",
     "profile": "הפרופיל שלי",
@@ -423,6 +424,7 @@
     "statusWaiting": "ממתין/ה ל-{name}",
     "confirm": "אישור",
     "suggestDifferentTime": "הצעת זמן אחר",
+    "counterSaveFailed": "לא הצלחנו לשמור את המועד שהוצע. הפרטים שהוזנו נשמרו בטופס. אפשר לנסות שוב.",
     "cancel": "ביטול",
     "withdraw": "משיכת ההצעה",
     "contactRevealedTitle": "הכל מוכן להתחברות",
@@ -461,6 +463,10 @@
     "deactivateProfile": "השבתת פרופיל",
     "reactivateProfile": "הפעלת פרופיל מחדש",
     "dismissReport": "סגירת דיווח",
+    "reopenReport": "פתיחת הדיווח מחדש",
+    "reopenReasonPlaceholder": "מדוע הדיווח נפתח מחדש? (חובה)",
+    "reopenFailed": "לא ניתן היה לפתוח את הדיווח מחדש.",
+    "dismissedReportsTitle": "דיווחים שנסגרו לאחרונה (90 הימים האחרונים)",
     "backToReports": "חזרה לדיווחים",
     "statusLabel": "סטטוס",
     "activeStatus": "פעיל/ה",

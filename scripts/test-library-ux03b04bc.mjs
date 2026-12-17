@@ -134,23 +134,20 @@ test("the original catalogue is preserved byte for byte, and the learning entrie
   const cat = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
   // Baseline identity: the 208 works W0001-W0210 and the 350 resources R0001-R0349 / I01-I15 that were live at 69d8bcc.
   // Integrated batches only ever ADD records with higher ids; this fails if any original record changes, moves or disappears.
-  // The only permitted change to an original work: TL-UX-11 Phase 1 sets scheme "numeric" on the four Chumashim that had none
-  // (W0002-W0005), which turns on their Perek / Possuk boxes. The digest is taken with those four values reset, so every other
-  // byte of every original work is still pinned; the exception itself is asserted explicitly below.
-  // Second permitted change (owner, 2026-12-17): W0209 and W0210 are spelled Mechilta, keeping the old spelling as a search alias.
+  // Permitted change (owner, 2026-12-17): W0209 and W0210 are spelled Mechilta, keeping the old spelling as a search alias. The
+  // digest is taken with that spelling reset, so every other byte of the original works and resources is pinned.
   const renamed = { W0209: "Mekhilta DeRabbi Yishmael", W0210: "Mekhilta DeRabbi Shimon Ben Yochai" };
   for (const [id, was] of Object.entries(renamed)) {
     const w = cat.works.find((x) => x.id === id);
     assert.equal(w.title, was.replace("Mekhilta", "Mechilta"), id);
     assert.deepEqual(w.aliases, [was], id);
   }
-  const works = cat.works.filter((w) => w.id <= "W0210").map((w) => (["W0002", "W0003", "W0004", "W0005"].includes(w.id) ? { ...w, scheme: null } : Object.hasOwn(renamed, w.id) ? { ...w, title: renamed[w.id], aliases: [] } : w));
-  for (const id of ["W0002", "W0003", "W0004", "W0005"]) assert.equal(cat.works.find((w) => w.id === id).scheme, "numeric", id);
+  const works = cat.works.filter((w) => w.id <= "W0210").map((w) => (Object.hasOwn(renamed, w.id) ? { ...w, title: renamed[w.id], aliases: [] } : w));
   const resources = cat.resources.filter((r) => r.id <= "R0349" || r.id.startsWith("I"));
   assert.equal(works.length, 208);
   assert.equal(resources.length, 350);
   const digest = createHash("sha256").update(JSON.stringify({ w: works, r: resources })).digest("hex");
-  assert.equal(digest, "e0bd55bbbb92ff4c9c199d203ba4b15f96d40acb572e23405f007e366907c7dd", "original works and resources are unchanged except the two owner-approved scope corrections R0042 and R0044");
+  assert.equal(digest, "27fdd916affd0a03abf79eccf7196b9a41983ec4ba258a0be8a3023560bc9ef1", "original works and resources are unchanged except the two owner-approved scope corrections R0042 and R0044");
   assert.ok(new Set(cat.works.map((w) => w.id)).size === cat.works.length, "work ids stay unique");
   assert.ok(!cat.resources.some((r) => /aid\/(9175|7339651|1022120|1771208)\//.test(r.url)), "learning entries are not catalogue records");
 });

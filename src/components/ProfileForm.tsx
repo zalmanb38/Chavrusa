@@ -167,7 +167,12 @@ export default function ProfileForm({
   // happened. Bring the message to them.
   useEffect(() => {
     if (error) {
-      errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      errorRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "center",
+      });
     }
   }, [error]);
 
@@ -327,7 +332,7 @@ export default function ProfileForm({
         someone whose circumstances change should find it where they left
         it.
       */}
-      <section id="sec-about" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+      <section id="sec-about" className="royal-card flex scroll-mt-24 flex-col gap-5 p-6">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("about")}</h2>
       <div
         id={ANCHORS.looking}
@@ -462,7 +467,7 @@ export default function ProfileForm({
       </label>
       </section>
 
-      <section id="sec-subjects" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+      <section id="sec-subjects" className="royal-card flex scroll-mt-24 flex-col gap-5 p-6">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("subjects")}</h2>
       <fieldset
         id={ANCHORS.subjects}
@@ -550,7 +555,7 @@ export default function ProfileForm({
       </label>
       </section>
 
-      <section id="sec-more" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+      <section id="sec-more" className="royal-card flex scroll-mt-24 flex-col gap-5 p-6">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("more")}</h2>
       <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
         <legend className="px-1 text-sm font-medium">
@@ -679,7 +684,7 @@ export default function ProfileForm({
 
       </section>
 
-      <section id="sec-contact" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+      <section id="sec-contact" className="royal-card flex scroll-mt-24 flex-col gap-5 p-6">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("contact")}</h2>
       <fieldset
         id={ANCHORS.contact}
@@ -759,15 +764,15 @@ export default function ProfileForm({
         the viewport, on the page's own ground so the fields do not show
         through it.
       */}
-      <div className="sticky bottom-0 -mx-1 flex items-center gap-4 border-t border-border bg-background/95 px-1 py-3 backdrop-blur-[2px]">
+      <div className="sticky bottom-3 z-10 flex items-center gap-4 rounded-2xl border-t-2 border-brass bg-[#0a1a31] px-5 py-3 shadow-lg">
         <button
           type="submit"
           disabled={saving}
-          className="w-fit rounded-sm bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground disabled:opacity-50"
+          className="w-fit rounded-full bg-[#d9b25f] px-6 py-2.5 text-sm font-semibold text-[#0a1a31] disabled:opacity-50"
         >
           {tCommon("save")}
         </button>
-        {success && <p className="text-sm text-accent">{t("saveSuccess")}</p>}
+        {success && <p className="text-sm text-[#e8cd8a]">{t("saveSuccess")}</p>}
       </div>
     </form>
   );

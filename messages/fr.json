@@ -57,6 +57,7 @@
     "safetyDescription": "Des conseils pratiques pour étudier ensemble en toute sécurité : faire connaissance d’abord, protéger sa vie privée et fixer une première rencontre dans un lieu public."
   },
   "Nav": {
+    "skipToContent": "Aller au contenu principal",
     "home": "Accueil",
     "browse": "Parcourir",
     "profile": "Mon profil",
@@ -423,6 +424,7 @@
     "statusWaiting": "En attente de {name}",
     "confirm": "Confirmer",
     "suggestDifferentTime": "Proposer un autre horaire",
+    "counterSaveFailed": "Impossible d'enregistrer l'horaire proposé. Ce que vous avez saisi est conservé. Veuillez réessayer.",
     "cancel": "Annuler",
     "withdraw": "Retirer",
     "contactRevealedTitle": "Tout est prêt pour vous connecter",
@@ -461,6 +463,10 @@
     "deactivateProfile": "Désactiver le profil",
     "reactivateProfile": "Réactiver le profil",
     "dismissReport": "Rejeter le signalement",
+    "reopenReport": "Rouvrir le signalement",
+    "reopenReasonPlaceholder": "Pourquoi le rouvrir ? (obligatoire)",
+    "reopenFailed": "Impossible de rouvrir le signalement.",
+    "dismissedReportsTitle": "Rejetés récemment (90 derniers jours)",
     "backToReports": "Retour aux signalements",
     "statusLabel": "Statut",
     "activeStatus": "Actif",

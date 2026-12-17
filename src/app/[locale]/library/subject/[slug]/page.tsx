@@ -2,7 +2,7 @@ import { Ornament } from "@/components/library/Ornament";
 import { fiveUpRowClass, fourUpRowClass, seferRowClass } from "@/lib/library/grid";
 import BackLinks from "@/components/library/BackLinks";
 import { paginate } from "@/lib/library/browse";
-import { PROMINENT_NAV_SUBJECTS, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
+import { LEAD_WORK_IDS, PROMINENT_NAV_SUBJECTS, leadFirst, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
 import { subjectNavLabels } from "@/lib/library/navlabels";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -12,7 +12,7 @@ import BilingualTitle from "@/components/library/BilingualTitle";
 import { libraryCategory, libraryCollection, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary, workSlug } from "@/lib/library/data";
 import { searchWorks, MAX_QUERY } from "@/lib/library/search";
-import { KEY_WORKS, groupByCollection, shortWorkTitles, subjectSlug, workTitles } from "@/lib/library/view";
+import { groupByCollection, shortWorkTitles, subjectSlug } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
 import ChumashEntries from "@/components/library/ChumashEntries";
 import { draftEnabled } from "@/lib/library/draftgate";
@@ -68,7 +68,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const pool = talmud ? inSubject.filter((w) => talmudKindOf(w) === talmud) : inSubject;
   const matched = q
     ? searchWorks(lib.index, q).filter((w) => w.category === category)
-    : [...pool].sort((a, b) => a.order - b.order);
+    : leadFirst(pool);
   // One collection at a time when a collection is chosen (?c=): the Sefarim of a Seder or a Rebbe, without scrolling past the rest.
   const collectionOf = (w: { collection: string | null }) => w.collection;
   const hasCollections = !q && new Set(matched.map(collectionOf)).size > 1 && matched.every((w) => w.collection);
@@ -101,9 +101,6 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const prominent = PROMINENT_NAV_SUBJECTS.includes(category);
   const compactOf = (works: unknown[]) => !q && compactGroup(category, works.length);
   const chipBase = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
-
-  // The sefarim a learner most often wants first, shown above the collections; they stay in their collections too.
-  const keyWorks = !q && !colSel && pg.page === 1 ? (KEY_WORKS[category] ?? []).map((id) => inSubject.find((w) => w.id === id)).filter((w): w is NonNullable<typeof w> => Boolean(w)) : [];
 
   const learnEntries = visibleLearning(learning.entries as LearningEntry[], draftEnabled(process.env.LIBRARY_DRAFT_LEARNING));
 
@@ -164,20 +161,19 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             ))}
           </nav>
         ) : null}
-        {keyWorks.length > 0 ? (
-          <ul dir="rtl" className="mt-6 grid gap-3 sm:grid-cols-3">
-            {keyWorks.map((w) => {
-              const titles = workTitles(w);
-              return (
-                <li key={w.id}>
-                  <Link href={`/library/${workSlug(w)}`} dir={locale === "he" ? "rtl" : "ltr"} className={`flex h-full min-h-20 flex-col items-center justify-center rounded-2xl border border-[#c48f2a] bg-white px-4 py-3 text-center shadow-[0_6px_18px_rgba(14,36,69,.09)] ${chipBase}`}>
-                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="font-serif text-[22px] font-bold leading-tight text-[#0e2445]" secondaryClass="text-[14.5px] text-[#55657c]" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        ) : null}
+        {category === "Halacha" && !q ? (() => {
+          const lead = inSubject.find((w) => LEAD_WORK_IDS.includes(w.id));
+          if (!lead) return null;
+          return (
+            <section aria-labelledby="start-here-h" className="mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4">
+              <h2 id="start-here-h" className="font-serif text-xl text-[#0e2445]">{t("startHereH")}</h2>
+              <Link href={`/library/${workSlug(lead)}`} className="mt-2 inline-flex min-h-11 items-center gap-3 rounded-full border border-[#0e2445] px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                <span lang="he" dir="rtl" className="font-serif text-[19px]">{lead.hebrewTitle ?? lead.title}</span>
+                {locale === "he" ? null : <bdi className="text-[15px] opacity-80">{lead.title}</bdi>}
+              </Link>
+            </section>
+          );
+        })() : null}
         {hasCollections ? (
           <nav aria-label={navLabels.collections} className={prominent ? "mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]" : "mt-6"}>
             <ul dir="rtl" className="flex flex-wrap justify-center gap-2">

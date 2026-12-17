@@ -60,7 +60,9 @@ test("applyRoles is pure and never changes a destination, mapping or count", () 
   for (let i = 0; i < cat.resources.length; i++) {
     const a = cat.resources[i], b = out.resources[i];
     assert.equal(b.id, a.id); assert.equal(b.url, a.url); assert.equal(b.title, a.title); assert.equal(b.order, a.order);
-    assert.deepEqual(b.associations.map((x) => { const rest = { ...x }; delete rest.role; return rest; }), a.associations);
+    const noRole = (list) => list.map((x) => { const rest = { ...x }; delete rest.role; return rest; });
+    assert.deepEqual(noRole(b.associations), noRole(a.associations));
+    for (const x of a.associations) if (x.role) assert.equal(b.associations.find((y) => y.workId === x.workId && y.relationship === x.relationship).role, x.role, "a role stored in the catalogue is kept");
   }
   const keep = rl.applyRoles({ ...p, resources: [{ ...cat.resources[0], associations: [{ ...cat.resources[0].associations[0], role: "targum" }] }] }, { roles: {} });
   assert.equal(keep.resources[0].associations[0].role, "targum", "an existing explicit role is kept");

@@ -57,6 +57,7 @@
     "safetyDescription": "Consejos prácticos para estudiar juntos con seguridad: conocerse primero, proteger tu privacidad y acordar el primer encuentro en un lugar público."
   },
   "Nav": {
+    "skipToContent": "Saltar al contenido principal",
     "home": "Inicio",
     "browse": "Explorar",
     "profile": "Mi perfil",
@@ -423,6 +424,7 @@
     "statusWaiting": "Esperando a {name}",
     "confirm": "Confirmar",
     "suggestDifferentTime": "Proponer otro horario",
+    "counterSaveFailed": "No pudimos guardar el horario que propusiste. Lo que escribiste sigue aquí. Inténtalo de nuevo.",
     "cancel": "Cancelar",
     "withdraw": "Retirar",
     "contactRevealedTitle": "Todo listo para conectarse",
@@ -461,6 +463,10 @@
     "deactivateProfile": "Desactivar perfil",
     "reactivateProfile": "Reactivar perfil",
     "dismissReport": "Descartar reporte",
+    "reopenReport": "Reabrir el reporte",
+    "reopenReasonPlaceholder": "¿Por qué se reabre? (obligatorio)",
+    "reopenFailed": "No se pudo reabrir el reporte.",
+    "dismissedReportsTitle": "Descartados recientemente (últimos 90 días)",
     "backToReports": "Volver a reportes",
     "statusLabel": "Estado",
     "activeStatus": "Activo",

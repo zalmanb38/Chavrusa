@@ -4,7 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import ErrorNote from "@/components/ErrorNote";
-import { MAX_MESSAGE_LENGTH, mergeThreadMessages, type Message } from "@/lib/messages";
+import {
+  MAX_MESSAGE_LENGTH,
+  acknowledgedSend,
+  draftIdentity,
+  findDeliveredSend,
+  mergeThreadMessages,
+  type Message,
+} from "@/lib/messages";
+import { useBrowserTimeZone } from "@/lib/browser-time-zone";
 import UserText from "@/components/UserText";
 import SafetyReminder from "@/components/SafetyReminder";
 
@@ -33,6 +41,7 @@ export default function MessageThread({
   // then reformatted them in the reader's, which is a hydration mismatch
   // on every thread with a message in it.
   const format = useFormatter();
+  const timeZone = useBrowserTimeZone();
   const router = useRouter();
 
   const [sent, setSent] = useState<Message[]>([]);
@@ -46,6 +55,22 @@ export default function MessageThread({
   const sendInFlight = useRef(false);
   const attempted = useRef(new Set<string>());
   const readWrites = useRef(Promise.resolve());
+  // A send whose answer was lost: what was typed, and which messages were
+  // already in the thread, so a refreshed thread can tell us if it landed.
+  const draft = useRef<{ id: string; body: string } | null>(null);
+  const unconfirmed = useRef<{ id: string; body: string } | null>(null);
+
+  useEffect(() => {
+    const pending = unconfirmed.current;
+    if (!pending) return;
+    if (!findDeliveredSend(initialMessages, viewerId, pending.id)) return;
+    unconfirmed.current = null;
+    if (draft.current?.id === pending.id) draft.current = null;
+    // It did arrive. Clear the draft (unless they have since typed
+    // something else) so that "try again" does not post it twice.
+    setBody((current) => (current.trim() === pending.body ? "" : current));
+    setError(null);
+  }, [initialMessages, viewerId]);
 
   useEffect(() => {
     const fresh = initialMessages.filter(
@@ -76,6 +101,9 @@ export default function MessageThread({
     const trimmed = body.trim();
     if (!trimmed || sendInFlight.current) return;
     sendInFlight.current = true;
+    // The same text keeps the same identity across retries.
+    const identity = draftIdentity(draft.current, trimmed, () => crypto.randomUUID());
+    draft.current = identity;
 
     setSending(true);
     setError(null);
@@ -84,7 +112,7 @@ export default function MessageThread({
       const response = await fetch("/api/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ requestId, body: trimmed }),
+        body: JSON.stringify({ requestId, body: trimmed, id: identity.id }),
       });
 
       if (!response.ok) {
@@ -94,23 +122,36 @@ export default function MessageThread({
         return;
       }
 
-      const json = await response.json().catch(() => ({}));
-      // A refresh can arrive before the acknowledgement, or omit this
-      // send even after a newer snapshot included it.
-      if (typeof json.id === "string") {
-        setSent((prev) => [...prev, {
-          id: json.id,
-          connect_request_id: requestId,
-          sender_id: viewerId,
-          body: trimmed,
-          created_at: json.created_at ?? new Date().toISOString(),
-          read_at: null,
-        }]);
+      const json = await response.json().catch(() => null);
+      // Only the exact logical id coming back proves this draft was stored.
+      // A 2xx with a missing, different or unreadable body proves nothing:
+      // keep the text and its retry identity, and reload the thread, which
+      // is the authority on whether it arrived.
+      const ack = acknowledgedSend(json, identity.id);
+      if (!ack) {
+        setError(t("sendFailed"));
+        unconfirmed.current = identity;
+        router.refresh();
+        return;
       }
+      setSent((prev) => [...prev, {
+        id: identity.id,
+        connect_request_id: requestId,
+        sender_id: viewerId,
+        body: trimmed,
+        created_at: ack.created_at ?? new Date().toISOString(),
+        read_at: null,
+      }]);
+      draft.current = null;
+      unconfirmed.current = null;
       setBody("");
       router.refresh();
     } catch {
       setError(t("sendFailed"));
+      // The request may have reached the server before the connection
+      // dropped. Reload the thread to find out.
+      unconfirmed.current = identity;
+      router.refresh();
     } finally {
       sendInFlight.current = false;
       setSending(false);
@@ -153,6 +194,7 @@ export default function MessageThread({
                   {format.dateTime(new Date(message.created_at), {
                     dateStyle: "medium",
                     timeStyle: "short",
+                    timeZone,
                   })}
                 </span>
               </li>

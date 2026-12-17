@@ -21,6 +21,7 @@ import type { NotificationChannel as Channel } from "@/lib/notifications";
 import { isTopicKey, type Profile } from "@/lib/profile-options";
 import type { ProfileContacts } from "@/lib/contacts";
 import { ANCHORS, profileProgress } from "@/lib/profile-progress";
+import { readOwnPhone, type PhoneReader } from "@/lib/own-phone";
 
 export default async function ProfilePage({
   params,
@@ -49,7 +50,7 @@ export default async function ProfilePage({
   const { data: profile } = await supabase
     .from("profiles")
     .select(
-      "id, name, username, languages, study_languages, topics, topic_other, topic_detail, level, city, country, region, neighborhood, meeting_spot, preference, availability, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, display_name_set, is_active, is_looking, match_count, photo_public, phone, phone_verified",
+      "id, name, username, languages, study_languages, topics, topic_other, topic_detail, level, city, country, region, neighborhood, meeting_spot, preference, availability, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, display_name_set, is_active, is_looking, match_count, photo_public, phone_verified",
     )
     .eq("id", user.id)
     .maybeSingle();
@@ -92,7 +93,10 @@ export default async function ProfilePage({
     activity_emails: boolean;
   } | null;
 
-  const phone = (profile as { phone: string | null } | null)?.phone ?? null;
+  // Never selected from the profiles table (other members can read that);
+  // see lib/own-phone.ts.
+  const ownPhone = await readOwnPhone(supabase as unknown as PhoneReader, user.id);
+  const phone = ownPhone?.phone ?? null;
 
   const { data: nameRow } = await supabase
     .from("profile_names")
@@ -192,7 +196,7 @@ export default async function ProfilePage({
 
           <div className="flex flex-col gap-6">
 
-            <section id="sec-email" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+            <section id="sec-email" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
             <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("email")}</h2>
             {/* The next screen after an OAuth round-trip, so this is
                 where the one-time linking notice lands. */}
@@ -230,7 +234,7 @@ export default async function ProfilePage({
                 wide screen: the second box is about the first, and
                 stacking them put a question and its answer a screen
                 apart. */}
-            <section id="sec-notifications" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+            <section id="sec-notifications" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
             <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("notifications")}</h2>
             <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
             <div id={ANCHORS.phone} className="scroll-mt-20">
@@ -263,7 +267,7 @@ export default async function ProfilePage({
             </div>
             </section>
 
-            <section id="sec-photo" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+            <section id="sec-photo" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
             <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("photo")}</h2>
             <div id={ANCHORS.photo} className="scroll-mt-20">
               <PhotoUpload

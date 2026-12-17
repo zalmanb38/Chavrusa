@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { proposeSession, type SessionsClient } from "@/lib/session-actions";
 import { notify } from "@/lib/notify";
 import ErrorNote from "@/components/ErrorNote";
 import SafetyReminder from "@/components/SafetyReminder";
+import { localInputMax, localInputMin, parseProposedTime } from "@/lib/schedule-time";
 
 /**
  * Suggesting a time.
@@ -30,6 +32,7 @@ export default function ProposeSessionForm({
   inPersonPossible?: boolean;
 }) {
   const t = useTranslations("Schedule");
+  const tAuth = useTranslations("Auth");
   const router = useRouter();
 
   const [open, setOpen] = useState(defaultOpen);
@@ -37,37 +40,39 @@ export default function ProposeSessionForm({
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // State updates are async, so a fast double tap or Enter could submit twice.
+  const submitting = useRef(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!scheduledAt) return;
+    if (submitting.current) return;
+    const parsed = parseProposedTime(scheduledAt, new Date());
+    if (!parsed.ok) return;
 
+    submitting.current = true;
     setSaving(true);
     setError(null);
 
-    const supabase = createClient();
-    // The id comes back because the notification needs it: proposing a
-    // time was silent, so the other person only learned of it by
-    // happening to open the match.
-    const { data: created, error: insertError } = await supabase
-      .from("study_sessions")
-      .insert({
-        connect_request_id: connectRequestId,
-        proposed_by: currentUserId,
-        scheduled_at: new Date(scheduledAt).toISOString(),
-        note,
-      })
-      .select("id")
-      .single();
+    // The id comes back because the notification needs it. If the answer is
+    // lost in flight the helper looks the row up instead of letting a retry
+    // create a second identical proposal.
+    const result = await proposeSession(createClient() as unknown as SessionsClient, {
+      connectRequestId,
+      currentUserId,
+      iso: parsed.iso,
+      note,
+    });
 
+    submitting.current = false;
     setSaving(false);
 
-    if (insertError) {
-      setError(insertError.message);
+    if (result.outcome === "error") {
+      // Nothing saved: keep the typed time and note.
+      setError(tAuth("genericError"));
       return;
     }
 
-    if (created?.id) notify("session_proposed", created.id);
+    if (result.id) notify("session_proposed", result.id);
 
     setScheduledAt("");
     setNote("");
@@ -98,6 +103,8 @@ export default function ProposeSessionForm({
           <input
             type="datetime-local"
             required
+            min={localInputMin(new Date())}
+            max={localInputMax(new Date())}
             value={scheduledAt}
             onChange={(e) => setScheduledAt(e.target.value)}
             className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"

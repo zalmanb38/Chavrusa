@@ -433,7 +433,7 @@ export default async function BrowseWall({
               key={step}
               className="flex items-start gap-4 border-border ps-0 sm:border-s sm:ps-6 sm:first:border-s-0 sm:first:ps-0"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brass-tint text-[17px] font-semibold text-slate-900">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brass-tint text-[17px] font-semibold text-brass-deep">
                 {step}
               </span>
               <div className="flex flex-col">
@@ -478,7 +478,7 @@ export default async function BrowseWall({
           <div className="flex shrink-0 flex-wrap gap-3">
             <Link
               href={signupHref}
-              className="bg-brass px-[26px] py-[13px] text-base font-semibold text-slate-900 hover:bg-brass-tint"
+              className="bg-brass px-[26px] py-[13px] text-base font-semibold text-slate-900 hover:bg-[#e8cd8a]"
             >
               {t("createAccount")}
             </Link>
