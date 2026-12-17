@@ -113,3 +113,12 @@ export function liveStatusBeforeSend(
 export function isDuplicateRowError(error: { code?: string } | null | undefined): boolean {
   return error?.code === "23505";
 }
+
+/**
+ * Did an update to a request change a row? PostgREST reports success with an
+ * empty result when nothing matched, which is what an answer to a request
+ * that has since been answered, ended or withdrawn looks like.
+ */
+export function answerApplied(updated: readonly unknown[] | null | undefined): boolean {
+  return Array.isArray(updated) && updated.length > 0;
+}
