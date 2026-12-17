@@ -26,18 +26,22 @@ const SYN = { schema: "chavrusa-library-structures-1", provider: "Sefaria", work
 const proj = (resources) => ({ schema: "chavrusa-library-projection-1", works: [work("W9001")], resources });
 const view = (resources, q, structures = SYN) => wv.buildWorkView(proj(resources), work("W9001"), q, structures);
 
-test("structures.json: exactly the five Chumashim, slugs equal their visible Sefaria landing, well-formed", () => {
-  assert.deepEqual(Object.keys(S.works), CHUMASH);
+test("structures.json: every entry is well-formed, matches its Sefer's visible Sefaria landing and category; the Chumashim are unchanged", () => {
   assert.equal(S.provider, "Sefaria");
-  for (const id of CHUMASH) {
-    const e = S.works[id];
-    assert.equal(e.kind, "chapter-verse");
+  const kinds = {};
+  for (const [id, e] of Object.entries(S.works)) {
+    const w = cat.works.find((x) => x.id === id);
     assert.ok(rl.validStructure(e), id);
     assert.equal(e.slug, rl.sefariaLandingSlug(cat.resources, id), `${id}: slug must equal the catalogue's Sefaria landing`);
-    assert.ok(cat.works.some((w) => w.id === id && w.category === "Tanach" && w.collection === "Chumash" && w.scheme === "numeric"), `${id} is a numeric Chumash work`);
+    assert.equal({ "chapter-verse": "Tanach", "chapter-mishnah": "Mishnah", amud: "Gemara", "chapter-halacha": "Gemara" }[e.kind], w.category, id);
+    kinds[e.kind] = (kinds[e.kind] ?? 0) + 1;
   }
+  assert.deepEqual(kinds, { "chapter-verse": 39, "chapter-mishnah": 63, amud: 37, "chapter-halacha": 39 });
   assert.deepEqual(CHUMASH.map((id) => S.works[id].chapters.length), [50, 40, 27, 36, 34]);
   assert.equal(CHUMASH.reduce((n, id) => n + S.works[id].chapters.reduce((a, b) => a + b, 0), 0), 5846);
+  const chapters = (kind) => Object.values(S.works).filter((e) => e.kind === kind).reduce((n, e) => n + e.chapters.length, 0);
+  assert.equal(chapters("chapter-verse"), 929, "all of Tanach");
+  assert.equal(chapters("chapter-mishnah"), 525, "all of Mishnah");
 });
 
 test("A1: all 54 Parsha primary-text links are untouched", () => {
@@ -111,8 +115,6 @@ test("A3/A4: the same module is ready for Mishnah, Bavli and Yerushalmi (synthet
   assert.equal(rl.deriveReferenceLink("W9004", bav("W9004", 1, "b"), T, vis), null);
   assert.equal(rl.deriveReferenceLink("W9004", num("W9004", 2), T, vis), null, "a numeric request never matches a Bavli structure");
   assert.equal(rl.deriveReferenceLink("W9002", bav("W9002", 2, "a"), T, vis), null, "a daf request never matches a chapter structure");
-  // The shipped table enables only the Chumashim, so no other work gets a link in Phase 1.
-  for (const w of cat.works.filter((x) => !CHUMASH.includes(x.id))) assert.equal(S.works[w.id], undefined, w.id);
 });
 
 test("A5: strict validation of structures, slugs, requests and provider identity", () => {

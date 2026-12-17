@@ -18,7 +18,7 @@ import { dafKey } from "./reference";
 
 export type StructureEntry =
   | { slug: string; kind: "chapter-verse" | "chapter-mishnah" | "chapter-halacha"; chapters: number[] }
-  | { slug: string; kind: "amud"; first: [number, "a" | "b"]; last: [number, "a" | "b"] };
+  | { slug: string; kind: "amud"; first: [number, "a" | "b"]; last: [number, "a" | "b"]; absent?: string[] };
 
 export interface Structures {
   schema: "chavrusa-library-structures-1";
@@ -92,7 +92,8 @@ export function checkRequest(workId: string, request: ReferenceRequest, s: Struc
     const at = request.daf * 2 + (request.amud === "b" ? 1 : 0);
     const lo = e.first[0] * 2 + (e.first[1] === "b" ? 1 : 0);
     const hi = e.last[0] * 2 + (e.last[1] === "b" ? 1 : 0);
-    return Number.isInteger(request.daf) && at >= lo && at <= hi ? { ok: true } : { ok: false, reason: "out-of-range" };
+    const gone = e.absent?.includes(`${request.daf}${request.amud}`) === true;
+    return !gone && Number.isInteger(request.daf) && at >= lo && at <= hi ? { ok: true } : { ok: false, reason: "out-of-range" };
   }
   if (e.kind === "amud") return { ok: false, reason: "unsupported" };
   if (request.section || request.portion !== undefined) return { ok: false, reason: "unsupported" };

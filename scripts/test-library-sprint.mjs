@@ -22,14 +22,14 @@ test("no audio or video resource is given a language (none was verified)", () =>
   for (const id of Object.keys(languages.languages)) assert.ok(!["audio", "video"].includes(byId.get(id).format), id);
 });
 
-test("Chabad.org table: whole chapters or Simanim only, complete and unique", () => {
-  const sizes = { W0001: 50, W0002: 40, W0003: 27, W0004: 36, W0005: 34, W0006: 24, W0040: 9, W0179: 221 };
-  assert.deepEqual(Object.fromEntries(Object.entries(chabad.works).map(([k, v]) => [k, v.ids.length])), sizes);
-  for (const { kind, ids } of Object.values(chabad.works)) {
-    assert.equal(kind, "chapter");
-    assert.equal(new Set(ids).size, ids.length);
-    assert.ok(ids.every((n) => Number.isSafeInteger(n) && n > 0));
-  }
+test("Chabad.org tables: whole Perakim, Simanim or single-page amudim only, unique", () => {
+  const all = Object.values(chabad.works);
+  assert.equal(all.filter((e) => e.kind === "chapter").length, 142);
+  assert.equal(all.filter((e) => e.kind === "amud").length, 37);
+  const every = [];
+  for (const e of all) every.push(...Object.values(e.ids));
+  assert.ok(every.every((n) => Number.isSafeInteger(n) && n > 0));
+  assert.equal(new Set(every).size, every.length, "no leaf serves two places");
 });
 
 test("stored Chabad.org resources never disagree with the table for the same place", () => {
@@ -40,7 +40,7 @@ test("stored Chabad.org resources never disagree with the table for the same pla
     for (const a of r.associations) {
       const s = a.scope;
       // A named other edition (Daily Studies in Chitas) is a different page of the same place.
-      if (a.edition || !chabad.works[a.workId] || !s || s.scheme !== "numeric" || s.from.length !== 1 || s.to?.[0] !== s.from[0]) continue;
+      if (a.edition || chabad.works[a.workId]?.kind !== "chapter" || !s || s.scheme !== "numeric" || s.from.length !== 1 || s.to?.[0] !== s.from[0]) continue;
       assert.ok(r.url.startsWith(url(a.workId, s.from[0])), `${r.id} differs from the table`);
     }
   }
@@ -59,7 +59,7 @@ test("Chabad.org link: exact Siman or Perek only", () => {
   // Ids are not consecutive: Chapter 6 is 8171 and Chapter 7 is 8170 (Chapter 6 checked in a browser).
   assert.equal(deriveChabadLink("W0001", req("W0001", 6), chabad).url, "https://www.chabad.org/torah-texts/8171");
   assert.equal(deriveChabadLink("W0001", req("W0001", 7), chabad).url, "https://www.chabad.org/torah-texts/8170");
-  for (const bad of [req("W0001", 6, 5), req("W0179", 222), req("W0179", 0), req("W0007", 1), req("W0001", 51)]) assert.equal(deriveChabadLink(bad.workId, bad, chabad), null, JSON.stringify(bad));
+  for (const bad of [req("W0001", 6, 5), req("W0179", 222), req("W0179", 0), req("W0144", 1), req("W0001", 51)]) assert.equal(deriveChabadLink(bad.workId, bad, chabad), null, JSON.stringify(bad));
   assert.equal(deriveChabadLink("W0001", req("W0001", 1), { ...chabad, provider: "Other" }), null);
 });
 
@@ -76,4 +76,83 @@ test("languages apply only at the verified address", () => {
   const [id] = Object.keys(languages.languages);
   const moved = applyLanguages({ ...cat, resources: [{ ...byId.get(id), url: "https://example.org/other" }] }, languages);
   assert.equal(moved.resources[0].language, null);
+});
+
+const S = json("structures.json");
+const rl = await import("../src/lib/library/referencelinks.ts");
+const wv = await import("../src/lib/library/workview.ts");
+const bav = (workId, daf, amud) => ({ workId, scheme: "bavli", daf, amud });
+const work = (id) => ({ ...cat.works.find((w) => w.id === id), scheme: cat.works.find((w) => w.id === id).scheme ?? "numeric" });
+const view = (id, q) => wv.buildWorkView(cat, work(id), q, S, [], chabad);
+
+test("Bavli: amud links from both providers; an absent or two-page amud is never presented as exact", () => {
+  assert.equal(rl.deriveReferenceLink("W0041", bav("W0041", 2, "a"), S, cat.resources).url, "https://www.sefaria.org/Berakhot.2a");
+  assert.ok(deriveChabadLink("W0041", bav("W0041", 2, "a"), chabad));
+  assert.equal(rl.deriveReferenceLink("W0082", bav("W0082", 33, "b"), S, cat.resources), null, "Nazir 33b");
+  assert.equal(deriveChabadLink("W0082", bav("W0082", 33, "b"), chabad), null);
+  const split = [];
+  for (const [id, e] of Object.entries(S.works)) {
+    if (e.kind !== "amud") continue;
+    for (let daf = e.first[0]; daf <= e.last[0]; daf++) for (const amud of ["a", "b"]) {
+      if (rl.checkRequest(id, bav(id, daf, amud), S).ok && !chabad.works[id].ids[daf + amud]) split.push([id, daf, amud]);
+    }
+  }
+  assert.ok(split.length > 100, "two-page amudim exist");
+  for (const [id, daf, amud] of split.slice(0, 40)) assert.equal(deriveChabadLink(id, bav(id, daf, amud), chabad), null);
+});
+
+test("Every chapter of Tanach and Mishnah resolves on Sefaria, and on Chabad.org where listed", () => {
+  for (const [id, e] of Object.entries(S.works)) {
+    if (e.kind === "amud") continue;
+    for (let c = 1; c <= e.chapters.length; c++) {
+      assert.ok(rl.deriveReferenceLink(id, req(id, c), S, cat.resources), id + " " + c);
+      if (chabad.works[id]) assert.ok(deriveChabadLink(id, req(id, c), chabad), "chabad " + id + " " + c);
+    }
+    if (chabad.works[id]) assert.equal(chabad.works[id].ids.length, e.chapters.length, id);
+  }
+});
+
+test("derived links under filters: hidden when a language is selected (none is claimed) and outside their format", () => {
+  const plain = view("W0007", { ref: "3" });
+  assert.ok(plain.derived || plain.derivedChabad);
+  for (const q of [{ ref: "3", lang: ["en"] }, { ref: "3", lang: ["he"] }, { ref: "3", format: "audio" }, { ref: "3", format: "video" }]) {
+    const v = view("W0007", q);
+    assert.equal(v.derived, null, JSON.stringify(q));
+    assert.equal(v.derivedChabad, null, JSON.stringify(q));
+  }
+  const text = view("W0007", { ref: "3", format: "text" });
+  assert.equal(Boolean(text.derivedChabad), Boolean(plain.derivedChabad));
+});
+
+test("derived links under an edition choice: a Direct link makes no edition claim, so it steps aside", () => {
+  const w = work("W0001");
+  const base = wv.buildWorkView(cat, w, { ref: "1" }, S, [], chabad);
+  for (const ed of (base.editions ?? []).map((e) => (typeof e === "string" ? e : e.id ?? e.edition ?? e.key)).filter(Boolean)) {
+    const v = wv.buildWorkView(cat, w, { ref: "1", ed }, S, [], chabad);
+    assert.equal(v.derived, null, ed);
+    assert.equal(v.derivedChabad, null, ed);
+  }
+});
+
+test("withdrawn Sefaria chapter or Chabad.org page is never rebuilt", () => {
+  const url = rl.deriveReferenceLink("W0007", req("W0007", 3), S, cat.resources).url;
+  const gone = { id: "X1", provider: "Sefaria", url, title: "t", format: "text", associations: [], order: 0 };
+  assert.equal(rl.deriveReferenceLink("W0007", req("W0007", 3), S, cat.resources, [gone]), null);
+  const id = chabad.works.W0007.ids[2];
+  for (const u of [`https://www.chabad.org/library/bible_cdo/aid/${id}/jewish/Chapter-3.htm`, `https://www.chabad.org/torah-texts/${id}`, `https://www.chabad.org/torah-texts/${id}/x?y=1`]) {
+    assert.equal(deriveChabadLink("W0007", req("W0007", 3), chabad, [{ ...gone, provider: "Chabad.org", url: u }]), null, u);
+  }
+});
+
+test("content exposure: the sidecars hold only addresses and codes already public in the catalogue or provider navigation", () => {
+  const urls = new Set(cat.resources.map((r) => r.url));
+  const ids = new Set(cat.resources.map((r) => r.id));
+  for (const [id, [u, codes]] of Object.entries(languages.languages)) assert.ok(ids.has(id) && urls.has(u) && codes.every((c) => /^[a-z]{2}$/.test(c)), id);
+  assert.deepEqual(Object.keys(languages).sort(), ["_note", "languages", "schema"]);
+  assert.deepEqual(Object.keys(chabad).sort(), ["provider", "schema", "works"]);
+  for (const [id, e] of Object.entries(chabad.works)) {
+    assert.ok(cat.works.some((w) => w.id === id), id);
+    assert.deepEqual(Object.keys(e).sort(), ["ids", "kind"]);
+  }
+  for (const [id, e] of Object.entries(S.works)) assert.ok(cat.works.some((w) => w.id === id) && /^[A-Za-z0-9_,'()%-]+$/.test(e.slug), id);
 });
