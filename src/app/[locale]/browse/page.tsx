@@ -423,7 +423,7 @@ export default async function BrowsePage({
             Opaque rather than transparent: over a photograph a control
             with nothing behind it reads as part of the picture, and the
             two views you are not on go nearly invisible. */}
-        <div className="flex border border-border bg-background shadow-[0_1px_0_color-mix(in_srgb,var(--color-text)_8%,transparent)]">
+        <div className="flex overflow-hidden rounded-full border border-slate-800 bg-background shadow-[0_1px_0_color-mix(in_srgb,var(--color-text)_8%,transparent)]">
           {(["suggested", "list", "map"] as const).map((view) => {
             const active =
               view === "list" ? !mapView && !suggestedView : filters.view === view;
@@ -490,7 +490,7 @@ export default async function BrowsePage({
             steps. The subject headings link into Browse for anyone who
             wants the controls back. */}
         {!suggestedView && (
-<form className="flex flex-col gap-3 border-t border-border py-4">
+<form className="royal-card flex flex-col gap-3 px-5 py-4">
           {editionPath && <input type="hidden" name="edition" value={filters.edition} />}
           {editionPath && filters.editionTopic && <input type="hidden" name="editionTopic" value={filters.editionTopic} />}
           {/*
@@ -826,7 +826,7 @@ export default async function BrowsePage({
                 /* Two columns from xl. A row that fills the width of a
                    desktop holds one person's name and then 700px of
                    paper; two of them hold two people. */
-                <ul className="grid gap-x-10 xl:grid-cols-2">
+                <ul className="grid gap-5 xl:grid-cols-2">
                   {profiles.map((profile) => (
                     <BrowseCard
                       key={profile.id}
