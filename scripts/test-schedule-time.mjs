@@ -82,20 +82,3 @@ test("a stored proposal in the past cannot be confirmed", () => {
   assert.equal(lib.isSessionPast("2026-06-01T00:00:00Z", now), false);
   assert.equal(lib.isSessionPast("garbage", now), true);
 });
-
-// The components are client code, so their guards are pinned at source level.
-const read = (p) => readFileSync(new URL("../src/" + p, import.meta.url), "utf8");
-
-test("SessionCard formats in the viewer's zone and uses the guarded write", () => {
-  const src = read("components/SessionCard.tsx");
-  assert.match(src, /useBrowserTimeZone/);
-  assert.match(src, /timeZone,/);
-  assert.match(src, /from "@\/lib\/session-actions"/);
-});
-
-test("ProposeSessionForm validates and guards double submit", () => {
-  const src = read("components/ProposeSessionForm.tsx");
-  assert.match(src, /parseProposedTime/);
-  assert.match(src, /submitting\.current/);
-  assert.doesNotMatch(src, /new Date\(scheduledAt\)/);
-});

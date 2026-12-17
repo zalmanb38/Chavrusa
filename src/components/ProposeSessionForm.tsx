@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { proposeSession, type SessionsClient } from "@/lib/session-actions";
 import { notify } from "@/lib/notify";
 import ErrorNote from "@/components/ErrorNote";
 import SafetyReminder from "@/components/SafetyReminder";
@@ -52,30 +53,26 @@ export default function ProposeSessionForm({
     setSaving(true);
     setError(null);
 
-    const supabase = createClient();
-    // The id comes back because the notification needs it: proposing a
-    // time was silent, so the other person only learned of it by
-    // happening to open the match.
-    const { data: created, error: insertError } = await supabase
-      .from("study_sessions")
-      .insert({
-        connect_request_id: connectRequestId,
-        proposed_by: currentUserId,
-        scheduled_at: parsed.iso,
-        note,
-      })
-      .select("id")
-      .single();
+    // The id comes back because the notification needs it. If the answer is
+    // lost in flight the helper looks the row up instead of letting a retry
+    // create a second identical proposal.
+    const result = await proposeSession(createClient() as unknown as SessionsClient, {
+      connectRequestId,
+      currentUserId,
+      iso: parsed.iso,
+      note,
+    });
 
     submitting.current = false;
     setSaving(false);
 
-    if (insertError) {
+    if (result.outcome === "error") {
+      // Nothing saved: keep the typed time and note.
       setError(tAuth("genericError"));
       return;
     }
 
-    if (created?.id) notify("session_proposed", created.id);
+    if (result.id) notify("session_proposed", result.id);
 
     setScheduledAt("");
     setNote("");

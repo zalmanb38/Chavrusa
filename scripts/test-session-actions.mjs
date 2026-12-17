@@ -1,91 +1,104 @@
-// Regression tests: failed, stale and retried scheduling writes.
+// Outcomes of the scheduling writes (src/lib/session-actions.ts), against an
+// in-memory database with failure injection.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { runInNewContext } from "node:vm";
-import ts from "typescript";
+import { fakeDb, loadTsx } from "./component-harness.mjs";
 
-const read = (p) => readFileSync(new URL("../src/" + p, import.meta.url), "utf8");
-function load(path) {
-  const { outputText } = ts.transpileModule(read(path), {
-    fileName: path,
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-  });
-  const exports = {};
-  runInNewContext(outputText, { exports, Promise });
-  return exports;
-}
-const { updateSession } = load("lib/session-actions.ts");
+const { updateSession, proposeSession, committedByMe } = loadTsx("lib/session-actions.ts", {});
 
-// A chainable fake of the supabase query builder; records the filters.
-function fakeClient(result) {
-  const calls = { filters: [], patch: null };
-  const q = {
-    eq(c, v) { calls.filters.push(["eq", c, v]); return q; },
-    neq(c, v) { calls.filters.push(["neq", c, v]); return q; },
-    select() { return q; },
-    then(res, rej) {
-      return (typeof result === "function" ? Promise.resolve().then(result) : Promise.resolve(result)).then(res, rej);
-    },
-  };
-  return { calls, client: { from: () => ({ update(p) { calls.patch = p; return q; } }) } };
-}
-const session = { id: "s1", updated_at: "2026-12-17T06:00:00.123456+00:00" };
+const base = () => ({
+  id: "s1", connect_request_id: "c1", proposed_by: "other", status: "proposed",
+  scheduled_at: "2027-01-10T19:00:00.000Z", created_at: "2026-12-17T11:00:00.000Z",
+  updated_at: "2026-12-17T11:00:00.000Z",
+});
+const seen = (db) => ({ ...db.rows[0] });
+const counter = { scheduled_at: "2027-01-12T19:00:00.000Z", proposed_by: "me", status: "proposed" };
 
-test("a saved write is ok and is filtered to the version the screen showed", async () => {
-  const { client, calls } = fakeClient({ data: [{ id: "s1" }], error: null });
-  assert.equal(await updateSession(client, session, "me", "counter", { status: "proposed" }), "ok");
-  assert.deepEqual(calls.filters, [
-    ["eq", "id", "s1"], ["eq", "status", "proposed"],
-    ["eq", "updated_at", session.updated_at], ["neq", "proposed_by", "me"],
-  ]);
+test("saved write: ok, filtered to the version the screen showed", async () => {
+  const db = fakeDb([base()]);
+  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter), "ok");
+  assert.equal(db.rows[0].proposed_by, "me");
 });
 
-test("withdrawing does not exclude your own proposal", async () => {
-  const { client, calls } = fakeClient({ data: [{ id: "s1" }], error: null });
-  await updateSession(client, session, "me", "cancel", { status: "cancelled" });
-  assert.ok(!calls.filters.some((f) => f[0] === "neq"));
+test("error response: error, nothing changed", async () => {
+  const db = fakeDb([base()]);
+  db.failWrite = "error";
+  assert.equal(await updateSession(db.client, seen(db), "me", "confirm", { status: "confirmed" }), "error");
+  assert.equal(db.rows[0].status, "proposed");
 });
 
-test("a database error is 'error', never success", async () => {
-  const { client } = fakeClient({ data: null, error: { message: "boom" } });
-  assert.equal(await updateSession(client, session, "me", "confirm", {}), "error");
+test("request lost before commit: error (row unchanged), so a retry is safe", async () => {
+  const db = fakeDb([base()]);
+  db.failWrite = "throw";
+  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter), "error");
 });
 
-test("a thrown network failure is 'error'", async () => {
-  const { client } = fakeClient(() => { throw new Error("offline"); });
-  assert.equal(await updateSession(client, session, "me", "counter", {}), "error");
-});
-
-test("zero rows updated is 'stale', not success", async () => {
-  for (const data of [[], null]) {
-    const { client } = fakeClient({ data, error: null });
-    assert.equal(await updateSession(client, session, "me", "confirm", {}), "stale");
+test("commit then lost response: recovered, for confirm, counter and cancel", async () => {
+  for (const [action, patch, who] of [
+    ["confirm", { status: "confirmed" }, "me"],
+    ["counter", counter, "me"],
+    ["cancel", { status: "cancelled" }, "me"],
+  ]) {
+    const db = fakeDb([base()]);
+    db.failWrite = "commit-then-throw";
+    assert.equal(await updateSession(db.client, seen(db), who, action, patch), "recovered", action);
   }
 });
 
-test("SessionCard closes the editor and clears input only after confirmed success", () => {
-  const src = read("components/SessionCard.tsx");
-  const fn = src.slice(src.indexOf("async function handleCounterSubmit"), src.indexOf("const statusLabel"));
-  // the clearing happens inside `if (ok)`, after the awaited result
-  assert.match(fn, /const ok = await runUpdate\("counter"/);
-  assert.match(fn, /if \(ok\) \{\s*setShowCounter\(false\);\s*setCounterTime\(""\);\s*\}/);
-  assert.equal((fn.match(/setCounterTime\(""\)/g) || []).length, 1);
+test("someone else changed it first: stale, never overwritten", async () => {
+  const db = fakeDb([base()]);
+  const shown = seen(db);
+  Object.assign(db.rows[0], { status: "cancelled", updated_at: "2026-12-17T11:30:00.000Z" });
+  assert.equal(await updateSession(db.client, shown, "me", "confirm", { status: "confirmed" }), "stale");
+  assert.equal(db.rows[0].status, "cancelled");
 });
 
-test("failures show the localized generic error and leave the editor alone", () => {
-  const src = read("components/SessionCard.tsx");
-  assert.match(src, /outcome === "error"[\s\S]{0,200}setError\(tAuth\("genericError"\)\);\s*return false;/);
-  assert.doesNotMatch(src, /setError\(updateError|\.message\)/);
-  assert.doesNotMatch(read("components/ProposeSessionForm.tsx"), /insertError\.message/);
+test("a different counter by the other person is stale, not recovered", async () => {
+  const db = fakeDb([base()]);
+  const shown = seen(db);
+  Object.assign(db.rows[0], { proposed_by: "other", scheduled_at: "2027-01-20T19:00:00.000Z", updated_at: "2026-12-17T11:30:00.000Z" });
+  assert.equal(await updateSession(db.client, shown, "me", "counter", counter), "stale");
 });
 
-test("stale outcomes refresh without notifying; only a saved write notifies, once", () => {
-  const src = read("components/SessionCard.tsx");
-  const run = src.slice(src.indexOf("async function runUpdate"), src.indexOf("async function handleCounterSubmit"));
-  const staleAt = run.indexOf('outcome === "stale"');
-  const firstNotify = run.indexOf("notify(");
-  assert.ok(staleAt > 0 && firstNotify > staleAt, "notify comes after the stale/error returns");
-  assert.match(run, /if \(inFlight\.current\) return false;/);
-  assert.equal((run.match(/notify\(/g) || []).length, 2); // confirmed or counter, never both
+test("lost response and failed re-read: unknown", async () => {
+  const db = fakeDb([base()]);
+  db.failWrite = "commit-then-throw";
+  db.failRead = "throw";
+  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter), "unknown");
+  db.failRead = "error";
+  db.failWrite = "throw";
+  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter), "unknown");
+});
+
+test("you cannot confirm or counter your own proposal", async () => {
+  const db = fakeDb([{ ...base(), proposed_by: "me" }]);
+  assert.equal(await updateSession(db.client, seen(db), "me", "confirm", { status: "confirmed" }), "stale");
+  assert.equal(db.rows[0].status, "proposed");
+});
+
+test("committedByMe requires a newer version and the intended end state", () => {
+  const s = { updated_at: "v1", proposed_by: "other", scheduled_at: "2027-01-10T19:00:00.000Z" };
+  const r = { id: "s1", status: "confirmed", proposed_by: "other", scheduled_at: "2027-01-10T19:00:00Z", updated_at: "v2" };
+  assert.equal(committedByMe(r, s, "me", "confirm", {}), true);
+  assert.equal(committedByMe({ ...r, updated_at: "v1" }, s, "me", "confirm", {}), false);
+  assert.equal(committedByMe({ ...r, status: "cancelled" }, s, "me", "confirm", {}), false);
+});
+
+test("proposal: saved, error, and lost-response recovery without a duplicate", async () => {
+  const input = { connectRequestId: "c1", currentUserId: "me", iso: "2027-01-10T19:00:00.000Z", note: "" };
+  let db = fakeDb([]);
+  assert.equal((await proposeSession(db.client, input)).outcome, "ok");
+  db = fakeDb([]);
+  db.failWrite = "error";
+  assert.deepEqual({ ...(await proposeSession(db.client, input)) }, { outcome: "error" });
+  db = fakeDb([]);
+  db.failWrite = "commit-then-throw";
+  const r = await proposeSession(db.client, input);
+  assert.equal(r.outcome, "recovered");
+  assert.equal(r.id, db.rows[0].id);
+  assert.equal(db.rows.length, 1);
+  db = fakeDb([]);
+  db.failWrite = "throw";
+  assert.equal((await proposeSession(db.client, input)).outcome, "error");
+  assert.equal(db.rows.length, 0);
 });

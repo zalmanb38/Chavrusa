@@ -63,9 +63,12 @@ export default function SessionCard({
     inFlight.current = false;
     setLoading(null);
 
-    if (outcome === "error") {
-      // Nothing was saved: leave the editor and what was typed as they are.
+    if (outcome === "error" || outcome === "unknown") {
+      // Not saved (or not known to be): leave the editor and what was typed
+      // as they are. After an uncertain answer also refresh, so the page
+      // shows what the database actually holds.
       setError(tAuth("genericError"));
+      if (outcome === "unknown") router.refresh();
       return false;
     }
 
@@ -77,6 +80,9 @@ export default function SessionCard({
       return false;
     }
 
+    // "ok" and "recovered" are both saved. A recovered write never got its
+    // answer back, so its notification has not been sent yet; notify is
+    // idempotent per row state, so sending it here is safe.
     // Confirming is what unlocks contact details for both sides, so it's
     // the moment the other person most needs to hear about. Countering is
     // the turn passing back. Only a confirmed write notifies, once.
