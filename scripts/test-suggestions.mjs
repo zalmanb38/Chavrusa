@@ -26,8 +26,10 @@ const filters = loadSource("lib/browse-filters.ts", {
   "@/lib/profile-options": options,
   "@/lib/city-coords": cityCoords,
 });
+const locations = loadSource("lib/locations.ts", {});
 const { buildSuggestions, PER_TOPIC, TOTAL_ROWS } = loadSource("lib/suggestions.ts", {
   "@/lib/profile-options": options,
+  "@/lib/locations": locations,
   "@/lib/browse-filters": filters,
 });
 
@@ -149,3 +151,43 @@ test("regression: duplicate subjects and duplicate rows are collapsed", () => {
   assert.equal(r.groups[0].total, 1);
 });
 
+
+// Locality needs an anchored city identity (country, plus region where the
+// country has them). Ambiguous names earn no locality points.
+const inPerson = (over) => person({ preference: "in_person", ...over });
+const placeOf = (v, c) => cell(buildSuggestions(v, [c]).groups[0].suggestions[0], "place");
+
+test("locality: identical city names in different regions earn nothing", () => {
+  const p = placeOf(
+    inPerson({ country: "US", region: "IL", city: "Springfield" }),
+    inPerson({ country: "US", region: "MA", city: "Springfield" }),
+  );
+  assert.equal(p.shared, false);
+});
+
+test("locality: identical city names under country Other earn nothing", () => {
+  const p = placeOf(
+    inPerson({ country: "OTHER", region: "", city: "Newcastle" }),
+    inPerson({ country: "OTHER", region: "", city: "Newcastle" }),
+  );
+  assert.equal(p.shared, false);
+});
+
+test("locality: missing geographic information earns nothing", () => {
+  assert.equal(placeOf(inPerson({ city: "Brooklyn" }), inPerson({ city: "Brooklyn" })).shared, false);
+  assert.equal(placeOf(
+    inPerson({ country: "US", region: "", city: "Brooklyn" }),
+    inPerson({ country: "US", region: "", city: "Brooklyn" })).shared, false);
+  assert.equal(placeOf(
+    inPerson({ country: "", region: "NY", city: "Brooklyn" }),
+    inPerson({ country: "", region: "NY", city: "Brooklyn" })).shared, false);
+});
+
+test("locality: confirmed same city is still a positive control", () => {
+  assert.equal(placeOf(
+    inPerson({ country: "US", region: "NY", city: "Brooklyn" }),
+    inPerson({ country: "US", region: "NY", city: "brooklyn" })).shared, true);
+  assert.equal(placeOf(
+    inPerson({ country: "IL", city: "Jerusalem" }),
+    inPerson({ country: "IL", city: "Jerusalem" })).shared, true);
+});

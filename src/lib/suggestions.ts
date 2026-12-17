@@ -20,6 +20,7 @@ import {
   type TopicKey,
 } from "@/lib/profile-options";
 import { coordsOf, distanceKm, visibleAgeRange } from "@/lib/browse-filters";
+import { hasRegions } from "@/lib/locations";
 
 /** The viewer's own row. Same columns Browse already selects. */
 export type Viewer = Pick<
@@ -309,8 +310,21 @@ function scorePair(
       Boolean(viewer.region) &&
       viewer.region !== "OTHER" &&
       viewer.region === candidate.region;
-    const sameCity =
+    // A city name alone is not a place: Springfield exists in many states
+    // and "Other" is every unlisted country. Locality points need the
+    // city to be anchored — a listed country, and where that country has
+    // regions, the same non-empty region. Anything less is ambiguous and
+    // earns nothing here (the 50 km coordinate check below still can).
+    const cityAnchored =
       sameCountry &&
+      viewer.country !== "OTHER" &&
+      (hasRegions(viewer.country)
+        ? Boolean(viewer.region) &&
+          viewer.region !== "OTHER" &&
+          viewer.region === candidate.region
+        : true);
+    const sameCity =
+      cityAnchored &&
       Boolean(viewer.city) &&
       viewer.city.toLowerCase() === (candidate.city ?? "").toLowerCase();
     const sameNeighborhood =
