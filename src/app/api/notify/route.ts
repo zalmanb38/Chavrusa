@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireMayInteract } from "@/lib/age-confirmation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { deliver, type NotificationKind } from "@/lib/notifications";
-import { claimDurable, finishDurable } from "@/lib/notification-claims";
+import { claimDurable, finishDurable, outcomeFor } from "@/lib/notification-claims";
 import { OTHER_TOPIC, isTopicKey, type TopicKey } from "@/lib/profile-options";
 
 const TYPES = [
@@ -195,10 +195,10 @@ export async function POST(request: Request) {
   // that cannot say, sends nothing. See src/lib/notification-claims.ts.
   const claimKey = `${type}:${id}:${writtenAt}`;
   const claim = await claimDurable(admin, { key: claimKey, kind: type, writtenAt });
-  if (claim === "unavailable") {
+  if (claim.outcome === "unavailable") {
     return NextResponse.json({ error: "try_again" }, { status: 503 });
   }
-  if (claim !== "claimed" && claim !== "local") {
+  if (claim.outcome !== "claimed" || !claim.token) {
     return NextResponse.json({ error: "not_applicable" }, { status: 409 });
   }
 
@@ -215,20 +215,17 @@ export async function POST(request: Request) {
     subjects: target.subjects,
   });
 
-  // Never resent automatically after this point: a delivery that failed
-  // may still have reached the person, and a text costs money.
-  await finishDurable(
+  // Recorded with what is actually known. An ambiguous failure (timeout,
+  // network error) is never resent automatically: it may have reached the
+  // person, and a text costs money. It lands in the human-review queue.
+  const finished = await finishDurable(
     admin,
     claimKey,
-    result.emailSent || result.smsSent
-      ? "sent"
-      : result.skipped
-        ? "skipped"
-        : result.notes.some((n) => n.endsWith("_failed"))
-          ? "failed"
-          : "skipped",
+    claim.token,
+    outcomeFor(result),
     result.notes.join("; "),
   );
+  if (!finished) console.error(`notify: claim ${claimKey} was no longer ours at finish`);
 
   if (result.skipped === "recipient_suspended") {
     return NextResponse.json({ skipped: "recipient_suspended" });

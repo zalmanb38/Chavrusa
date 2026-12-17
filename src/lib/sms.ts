@@ -1,10 +1,13 @@
 import twilio from "twilio";
+import type { Dispatch } from "@/lib/email";
 
 export interface SendSmsResult {
   sent: boolean;
   reason?: string;
   /** What the message would cost, in billed units. */
   segments: number;
+  /** Present when `sent` is false; see Dispatch in email.ts. */
+  dispatch?: Dispatch;
 }
 
 /**
@@ -115,10 +118,10 @@ export async function sendSms({
   const messagingServiceSid = process.env.TWILIO_MESSAGING_SERVICE_SID?.trim();
 
   if (!accountSid || !authToken) {
-    return { sent: false, reason: "twilio_not_configured", segments };
+    return { sent: false, reason: "twilio_not_configured", segments, dispatch: "deferred" };
   }
   if (!messagingServiceSid) {
-    return { sent: false, reason: "no_messaging_service", segments };
+    return { sent: false, reason: "no_messaging_service", segments, dispatch: "deferred" };
   }
   // The same prefix check twilio-server.ts makes of its own identifiers:
   // a Verify service SID pasted into this variable would otherwise
@@ -128,11 +131,12 @@ export async function sendSms({
       sent: false,
       reason: `messaging_service_sid_should_start_with_MG_but_starts_with_${messagingServiceSid.slice(0, 2)}`,
       segments,
+      dispatch: "refused",
     };
   }
 
   if (!smsAvailableFor(to)) {
-    return { sent: false, reason: "country_not_enabled", segments };
+    return { sent: false, reason: "country_not_enabled", segments, dispatch: "refused" };
   }
 
   try {
@@ -143,10 +147,18 @@ export async function sendSms({
     });
     return { sent: true, segments };
   } catch (err) {
+    // Twilio's own rejections carry the HTTP status; anything else (a
+    // dropped connection, a timeout) may have come after acceptance.
+    const status = (err as { status?: unknown } | null)?.status;
+    const dispatch: Dispatch =
+      status === 429 ? "deferred"
+      : typeof status === "number" && status >= 400 && status < 500 ? "refused"
+      : "ambiguous";
     return {
       sent: false,
       reason: err instanceof Error ? err.message : "twilio_error",
       segments,
+      dispatch,
     };
   }
 }

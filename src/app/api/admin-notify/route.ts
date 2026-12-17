@@ -78,17 +78,17 @@ export async function POST(request: Request) {
     writtenAt: report.created_at,
     retryInterrupted: true,
   });
-  if (claim === "unavailable") {
+  if (claim.outcome === "unavailable") {
     return NextResponse.json({ error: "try_again" }, { status: 503 });
   }
-  if (claim !== "claimed" && claim !== "local") {
+  if (claim.outcome !== "claimed" || !claim.token) {
     return NextResponse.json({ error: "not_applicable" }, { status: 409 });
   }
 
   const reporterName = report.reporter?.name || "Someone";
   const reportedName = report.reported?.name || "someone";
 
-  const sent = await sendAdminAlert({
+  const alert = await sendAdminAlert({
     subject: `New report: ${reporterName} reported ${reportedName}`,
     text: [
       `${reporterName} reported ${reportedName}.`,
@@ -99,8 +99,15 @@ export async function POST(request: Request) {
     ].join("\n"),
   });
 
-  // An alert that did not go out is released so a repeat may try again:
-  // a lost admin alert is worse than a duplicate one.
-  await finishDurable(admin, claimKey, sent ? "sent" : "released", sent ? undefined : "alert email not sent");
-  return NextResponse.json({ sent });
+  // Provably not sent and retryable: release, so a repeat may try again
+  // (bounded in the database). Ambiguous: a person looks, nothing is resent.
+  const status = alert.sent
+    ? "sent"
+    : alert.dispatch === "deferred"
+      ? "released"
+      : alert.dispatch === "refused"
+        ? "failed"
+        : "unknown";
+  await finishDurable(admin, claimKey, claim.token, status, alert.sent ? undefined : alert.reason?.slice(0, 200));
+  return NextResponse.json({ sent: alert.sent });
 }

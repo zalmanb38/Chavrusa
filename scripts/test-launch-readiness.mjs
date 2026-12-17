@@ -35,18 +35,3 @@ test("password rule: length, letter and number; Unicode letters count", () => {
   assert.equal(passwordProblem("éééééé12"), null);
 });
 
-const { claimNotification, withinNotifyWindow, resetNotificationMemo, NOTIFY_WINDOW_MS } =
-  await import("../src/lib/notify-guard.ts");
-
-test("notification replay guard: one send per row state, fresh rows only", () => {
-  resetNotificationMemo();
-  const now = Date.now();
-  assert.equal(claimNotification("connect_request:1:t1", now), true);
-  assert.equal(claimNotification("connect_request:1:t1", now + 1000), false, "replay refused");
-  assert.equal(claimNotification("connect_request:1:t2", now + 1000), true, "new state (counter) allowed");
-  assert.equal(claimNotification("connect_request:1:t1", now + NOTIFY_WINDOW_MS + 1), true, "memo expires");
-  assert.equal(withinNotifyWindow(new Date(now - 60_000).toISOString(), now), true);
-  assert.equal(withinNotifyWindow(new Date(now - NOTIFY_WINDOW_MS - 1000).toISOString(), now), false);
-  assert.equal(withinNotifyWindow("not a date", now), false);
-  assert.equal(withinNotifyWindow(new Date(now + 1000).toISOString(), now), false, "a future timestamp is never fresh");
-});
