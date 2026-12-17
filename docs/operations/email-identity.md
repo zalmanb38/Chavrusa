@@ -45,3 +45,35 @@ No code or DNS touched: ImprovMX forward, Resend transactional mail, hook sendin
 2. Monthly: send a test to `info@` from outside and confirm it arrives (the forward is a single point of failure, noted in the earlier audit).
 3. Keep the Resend API key used by Gmail separate from the site's key (already the case) and note its name in the private secrets list.
 4. Decide later on BIMI (paid certificate).
+
+---
+# Addendum (2026-12-17, after owner acceptance of the review)
+Decisions recorded: keep the Gmail, forwarding and Resend setup; defer BIMI and certificates; keep DMARC `p=none` until reports have been read.
+
+## A. Source review: failure handling, duplicates, retries
+| Mail | Behaviour | Verdict |
+|---|---|---|
+| Sign-up / reset / email-change (Supabase hook) | A Resend failure returns 500 so Supabase surfaces and retries it; both messages of a secure email change are attempted in order. | Good. |
+| Welcome | Disabled unless `WELCOME_EMAIL_ENABLED=true`; one claim per member in the database; Resend idempotency key; rate-limit/no-key releases the claim, other 4xx marks failed, ambiguous errors are marked unknown and never resent; 8s overall deadline so sign-in never waits. | Good. Open question from the earlier audit (two `sent` rows without `finished_at`): the current code writes `finished_at` together with `sent`, so those rows probably predate that code or the update failed silently; the code ignores a failed status update. Owner can look at the two rows; low priority. |
+| Weekly digest | Disabled unless `NEW_MEMBER_DIGEST_ENABLED=true` (stays OFF); per-member claim function with `claimed`/`uncertain` outcomes; 60 s claim guard. | Good. CI workflow forces both flags to `false`. |
+| Admin alerts / contact form | Failure is logged, never breaks the action; report alert now limited to a fresh report (commit a2a2060). | Good. |
+| Activity emails/texts (`/api/notify`) | **Defect found and fixed (b10d7b5):** a signed-in member could re-post the same valid request id and email or text the other member again (and SMS costs money). Now only a row written in the last 10 minutes can notify, and the same row state notifies once per server instance. A complete fix is a once-only stamp on the row (a migration), proposed only. | Fixed, partial by design. |
+
+## B. Rendering (templates, no sends)
+All four account emails render in en/he/fr/es (tested; previews in launch-readiness/implementation-01/email-previews/). Findings: `dir="rtl"` for Hebrew; a plain-text part is always sent; layout is a single centred 560px column of `div`s with inline styles, which reads well on phones and in Gmail, Apple Mail and Outlook web. Not covered by tests, and recommendations only (no change made): the HTML has no `<head>`, viewport or `color-scheme` meta, so dark-mode clients auto-invert the pale background (readable but unbranded), and Outlook desktop ignores `max-width` centring (shows left-aligned full width, still readable). If wanted later: add `<meta name="color-scheme" content="light">` and a table wrapper. Real-client screenshots need a paid tool or manual sends, so they were not done.
+
+## C. Exact owner instructions
+### C1. DMARC reports through a dedicated forwarding alias (owner DNS and ImprovMX change; nothing done by me)
+1. ImprovMX dashboard, domain chavrusalink.com, Aliases, add alias `dmarc` forwarding to your own Gmail. (ImprovMX's free plan allows aliases; confirm in your dashboard.)
+2. In Gmail create a filter: To `dmarc@chavrusalink.com` then Skip Inbox, apply label "DMARC reports", never send to spam.
+3. In your DNS provider, edit the existing TXT record at `_dmarc.chavrusalink.com` from `v=DMARC1; p=none;` to `v=DMARC1; p=none; rua=mailto:dmarc@chavrusalink.com;`. Keep `p=none`.
+4. Within 1 to 3 days Google, Microsoft and Yahoo begin sending a daily zipped XML report per day. Open them with a free online DMARC report viewer, or ask a thread to summarise the XML (strip nothing: the reports contain only sending IPs and counts, no message content).
+5. After 2 to 4 weeks, check that every source of your mail (Resend, Gmail via Resend) shows DKIM pass and aligned. Only then consider `p=quarantine`, and later `p=reject`. Any unknown sending source in the reports means someone is spoofing the domain.
+### C2. Monthly forwarding and sending test (5 minutes)
+1. From a different mail account (not chavrusalink.com), send a message to `info@chavrusalink.com`. It should reach your Gmail within a few minutes (check Spam too).
+2. Reply from Gmail using the `info@chavrusalink.com` Send-as option. On the receiving account, open the message, More, Show original, and confirm SPF, DKIM and DMARC all say PASS and the sender name reads Chavrusa Link.
+3. Glance at ImprovMX (forward errors) and Resend (delivery log) dashboards; note anything unusual. Put the date in your calendar for next month.
+### C3. Display name and logo in Gmail Send-as without touching your personal identity
+- **Display name (supported):** Gmail, Settings, See all settings, Accounts and Import, Send mail as, "edit info" next to `info@chavrusalink.com`, set Name to "Chavrusa Link", save. This applies only to that address; your personal name and address are unchanged. Leave "Treat as an alias" on, and choose "Reply from the same address the message was sent to" so replies always go out as the right identity.
+- **Signature with logo (supported, free):** Settings, General, Signature, create one named "Chavrusa Link" with the logo image and the site address, then under "Signature defaults" assign it to be used for new emails and replies *for the info@ address only*; your personal signature stays as is.
+- **Profile picture (not supported per alias):** the avatar Gmail shows to recipients comes from the Google Account, not from a Send-as address, so the Chavrusa Link logo cannot be attached to `info@` without also changing your own account photo. Free workaround: create a separate Google account for the business, add the Send-as there, and give that account the logo as its photo; this adds an account to maintain, so it is optional. A logo next to the sender in other people's inboxes otherwise needs BIMI with a paid certificate (deferred). Confidence: high on name and signature (standard Gmail settings); medium on the avatar limitation (based on how Gmail attributes pictures; Google's help pages do not spell it out).
