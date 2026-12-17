@@ -9,6 +9,7 @@ import ErrorNote from "@/components/ErrorNote";
 import PasswordField from "@/components/PasswordField";
 import AuthCard from "@/components/AuthCard";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
+import { endOtherSessions } from "@/lib/auth-session";
 
 export default function ResetPasswordPage() {
   const t = useTranslations("Auth");
@@ -150,6 +151,10 @@ export default function ResetPasswordPage() {
       setError(updateError.message || t("genericError"));
       return;
     }
+
+    // A reset is what somebody does when the old password may be known to
+    // someone else, so every other sign-in of the account ends here.
+    await endOtherSessions(supabase);
 
     setSuccess(true);
     setTimeout(() => {

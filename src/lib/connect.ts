@@ -81,3 +81,68 @@ export function buildConnectStatusMap(
 
   return map;
 }
+
+/**
+ * What a member's own page should say, judged just before sending a request,
+ * from every request row between the two people. Returns the live status
+ * (matched, or a request already waiting either way) when sending would
+ * duplicate it, and null when sending is fine.
+ *
+ * The database stops a second request in the SAME direction, but nothing
+ * stops one the other way: while A's request to B is pending, a stale page
+ * lets B ask A too, and once both are accepted the pair has two matches and
+ * two threads. A page that is out of date is how that happens, so the
+ * button looks at the current rows first.
+ */
+export function liveStatusBeforeSend(
+  rows: ConnectRequestRow[],
+  userId: string,
+  otherId: string,
+  now: number = Date.now(),
+): { status: ConnectStatus; requestId: string | null } | null {
+  // Only requests that are waiting or accepted are live. An admin-resolved
+  // or declined row is history, and must not read as a pending request.
+  const live = rows.filter((r) => r.status === "pending" || r.status === "accepted");
+  const info = buildConnectStatusMap(live, userId, now).get(otherId);
+  if (!info) return null;
+  return info.status === "matched" ||
+    info.status === "pending_sent" ||
+    info.status === "pending_received"
+    ? { status: info.status, requestId: info.requestId }
+    : null;
+}
+
+/** Postgres unique_violation, as PostgREST reports it. */
+export function isDuplicateRowError(error: { code?: string } | null | undefined): boolean {
+  return error?.code === "23505";
+}
+
+/**
+ * Did an update to a request change a row? PostgREST reports success with an
+ * empty result when nothing matched, which is what an answer to a request
+ * that has since been answered, ended or withdrawn looks like.
+ */
+export function answerApplied(updated: readonly unknown[] | null | undefined): boolean {
+  return Array.isArray(updated) && updated.length > 0;
+}
+
+export type LookupOutcome =
+  | { kind: "failed"; message: string }
+  | { kind: "live"; live: NonNullable<ReturnType<typeof liveStatusBeforeSend>> }
+  | { kind: "clear" };
+
+/**
+ * Turns the answer to "what requests exist between us?" into a decision.
+ * A lookup that failed is its own outcome: it must never be read as an
+ * empty result, which would send a request on the strength of not knowing.
+ */
+export function decideFromLookup(
+  result: { data: ConnectRequestRow[] | null; error: { message: string } | null },
+  userId: string,
+  otherId: string,
+  now: number = Date.now(),
+): LookupOutcome {
+  if (result.error) return { kind: "failed", message: result.error.message };
+  const live = liveStatusBeforeSend(result.data ?? [], userId, otherId, now);
+  return live ? { kind: "live", live } : { kind: "clear" };
+}

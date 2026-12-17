@@ -423,6 +423,7 @@
     "statusWaiting": "Waiting on {name}",
     "confirm": "Confirm",
     "suggestDifferentTime": "Suggest a different time",
+    "counterSaveFailed": "Couldn't save your suggested time. What you entered is still here. Please try again.",
     "cancel": "Cancel",
     "withdraw": "Withdraw",
     "contactRevealedTitle": "You're all set to connect",

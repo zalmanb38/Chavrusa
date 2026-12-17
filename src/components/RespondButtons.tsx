@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { notify } from "@/lib/notify";
+import { answerApplied } from "@/lib/connect";
 import ErrorNote from "@/components/ErrorNote";
 
 export default function RespondButtons({ requestId }: { requestId: string }) {
@@ -18,15 +19,25 @@ export default function RespondButtons({ requestId }: { requestId: string }) {
     setError(null);
 
     const supabase = createClient();
-    const { error: updateError } = await supabase
+    const { data: updated, error: updateError } = await supabase
       .from("connect_requests")
       .update({ status })
-      .eq("id", requestId);
+      .eq("id", requestId)
+      // Without this a request already answered, withdrawn or ended from
+      // another tab updates nothing and still looks like success.
+      .select("id");
 
     setLoading(null);
 
     if (updateError) {
       setError(updateError.message);
+      return;
+    }
+
+    // Nothing was waiting any more: show the page as it now stands, and
+    // send no "accepted" email for an acceptance that did not happen here.
+    if (!answerApplied(updated)) {
+      router.refresh();
       return;
     }
 
