@@ -61,7 +61,10 @@ export async function POST(request: Request) {
       targetLabel: target.name ?? "",
     });
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({
+      ok: true,
+      photoCleanup: result.leftoverPaths.length > 0 ? "pending" : "done",
+    });
   }
 
   const { data: account, error: accountError } =

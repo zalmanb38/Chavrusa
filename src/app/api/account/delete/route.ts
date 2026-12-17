@@ -102,5 +102,10 @@ export async function POST(request: Request) {
 
   // The browser's own session cookie is now for a login that no longer
   // exists; clearing it is the caller's job (supabase.auth.signOut()).
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({
+    ok: true,
+    // "pending" means some photo files could not be removed yet and are
+    // recorded for a retry; the account itself is gone either way.
+    photoCleanup: result.leftoverPaths.length > 0 ? "pending" : "done",
+  });
 }
