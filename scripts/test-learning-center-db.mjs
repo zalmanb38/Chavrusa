@@ -1,6 +1,6 @@
 // Run with: PGLITE_DIR=<folder containing node_modules/@electric-sql/pglite> node --test scripts/test-learning-center-db.mjs
 //
-// Runs migration 0063 for real, in an in-memory Postgres, against minimal stand-ins for the Supabase pieces it depends on
+// Runs migration 0064 for real, in an in-memory Postgres, against minimal stand-ins for the Supabase pieces it depends on
 // (auth.uid(), the roles, profiles, private.may_interact()), and checks what the gate, the write functions, row-level
 // security, the grants, the constraints, the shelf cap, atomic deletion and the cascade actually do.
 // PGlite is NOT a project dependency: without PGLITE_DIR these tests skip.
@@ -25,7 +25,7 @@ if (dir) {
 }
 const skip = PGlite ? false : "set PGLITE_DIR to run the database tests";
 
-const MIGRATION = readFileSync(new URL("../supabase/migrations/0063_learning_center_foundations.sql", import.meta.url), "utf8");
+const MIGRATION = readFileSync(new URL("../supabase/migrations/0064_learning_center_foundations.sql", import.meta.url), "utf8");
 const A = "00000000-0000-0000-0000-00000000000a";
 const B = "00000000-0000-0000-0000-00000000000b";
 const S = "00000000-0000-0000-0000-00000000000c"; // suspended

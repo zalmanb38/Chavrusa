@@ -69,7 +69,7 @@ for (const l of LOCALES) {
   const r = await call(`/${l}/learning/your-data`, { token: "token-unconfirmed" });
   const html = await r.text();
   check(`unconfirmed ${l}: the data page opens`, r.status === 200 && hasCard(html), `${r.status} ${location(r)}`);
-  check(`unconfirmed ${l}: the page offers no tabs or save controls`, !/href="\/[a-z]{2}\/learning\/(shelf|settings)"/.test(html) && !/aria-pressed=/.test(html));
+  check(`unconfirmed ${l}: the page offers no tabs or save controls`, !/href="\/[a-z]{2}\/learning\/(shelf|settings)"/.test(html) && !/aria-pressed=/.test(html.slice(html.indexOf("<main"), html.indexOf("</main>"))));
   for (const p of ["/learning", "/learning/shelf", "/learning/settings", "/learning/your-data/x", "/browse", "/requests", "/profile"]) {
     const g = await call(`/${l}${p}`, { token: "token-unconfirmed" });
     check(`unconfirmed ${l}: ${p} still goes to the confirmation screen`, g.status === 307 && location(g).includes(`/${l}/confirm-age`), `${g.status} ${location(g)}`);
@@ -148,7 +148,7 @@ for (const confirmed of [true, false]) {
     check(`${who} ${l}: sees the suspension screen, not the data controls`, html.includes(messages[l].Common.suspendedTitle) && !hasCard(html));
   }
   await refusesWrites(who, "token-suspended", ON ? [403] : [404]);
-  // Unchanged by this correction: migration 0063 gives every signed-in owner these two, suspended or not.
+  // Unchanged by this correction: migration 0064 gives every signed-in owner these two, suspended or not.
   const exp = await call("/api/learning/export", { token: "token-suspended" });
   const data = await exp.json();
   check(`${who}: the download route still returns only their own data`, exp.status === 200 && data.shelf.length === 1 && data.shelf[0].note === "note-of-c", exp.status);

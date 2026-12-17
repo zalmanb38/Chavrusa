@@ -1,6 +1,6 @@
 // Server-side helpers for My Learning Center: the API guard, the member's own
 // reads, and the Library-side context. Nothing here reads another member's
-// learning data; row-level security (migration 0063) would refuse it anyway.
+// learning data; row-level security (migration 0064) would refuse it anyway.
 
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
@@ -54,7 +54,7 @@ export function logFailure(operation: string, error: { code?: string } | null | 
   console.error(`learning: ${operation} failed`, error?.code ?? "unknown");
 }
 
-/** Map a database function error to a safe HTTP answer. The codes are the fixed ones raised by migration 0063. */
+/** Map a database function error to a safe HTTP answer. The codes are the fixed ones raised by migration 0064. */
 export function rpcFailure(operation: string, error: { code?: string; message?: string }): NextResponse {
   const m = error.message ?? "";
   // Before the migration the functions do not exist: say "not found" instead of a server error.

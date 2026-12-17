@@ -1,4 +1,4 @@
-// LOCAL TEST STAND-IN for Supabase: migration 0063 running for real in an in-memory Postgres (PGlite), behind just enough
+// LOCAL TEST STAND-IN for Supabase: migration 0064 running for real in an in-memory Postgres (PGlite), behind just enough
 // of the Auth and REST surface for the Learning Center pages and routes. Synthetic accounts only; nothing leaves this machine.
 // Member requests run as the `authenticated` role with the caller's id, so row-level security and the gate are the real ones.
 // NOT a Supabase emulator: JWT checking, PostgREST's full grammar and true parallel connections are not reproduced.
@@ -12,7 +12,7 @@ import { pathToFileURL } from "node:url";
 const require = createRequire(path.join(process.env.PGLITE_DIR, "x.js"));
 const { PGlite } = await import(pathToFileURL(require.resolve("@electric-sql/pglite")).href);
 const root = new URL("../../", import.meta.url);
-const MIGRATION = readFileSync(new URL("supabase/migrations/0063_learning_center_foundations.sql", root), "utf8");
+const MIGRATION = readFileSync(new URL("supabase/migrations/0064_learning_center_foundations.sql", root), "utf8");
 // The same stand-ins the database tests use, read from that file so the two cannot drift.
 const testSrc = readFileSync(new URL("scripts/test-learning-center-db.mjs", root), "utf8");
 

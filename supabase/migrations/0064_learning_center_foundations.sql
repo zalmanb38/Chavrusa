@@ -1,7 +1,7 @@
--- 0063: My Learning Center foundations (LC-1): private learning settings and My Shelf.
+-- 0064: My Learning Center foundations (LC-1): private learning settings and My Shelf.
 --
 -- PROPOSED, NOT APPLIED. Handed to Zalman for review and for his local Claude Code to apply
--- (AI_COLLABORATION.md). Renumbered from 0054 to 0063 to follow the 0054-0062 release set; 0054 was free on origin/main when written (rechecked against d8375c7);
+-- (AI_COLLABORATION.md). Renumbered from 0054 to 0064: 0054-0062 belong to the release set and 0063 to recurring sedarim; 0054 was free on origin/main when written (rechecked against d8375c7);
 -- recheck open PRs before applying. Applying this migration does NOT switch the feature on: the database gate
 -- below ships CLOSED, and the application flag LEARNING_CENTER stays unset until both are separately approved.
 --

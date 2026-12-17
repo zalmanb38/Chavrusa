@@ -50,7 +50,7 @@ const click = (page, selector, pattern) => page.evaluate((selector, pattern) => 
   return true;
 }, selector, pattern);
 const idle = async (page) => { await sleep(250); await page.waitForNetworkIdle({ idleTime: 500, timeout: 60000 }).catch(() => {}); };
-const heroButtons = (page) => page.$$eval("button[aria-pressed]", (bs) => bs.filter((b) => !b.getAttribute("aria-label")).map((b) => ({ text: b.textContent.trim(), pressed: b.getAttribute("aria-pressed") })));
+const heroButtons = (page) => page.$$eval("main button[aria-pressed]", (bs) => bs.filter((b) => !b.getAttribute("aria-label")).map((b) => ({ text: b.textContent.trim(), pressed: b.getAttribute("aria-pressed") })));
 /** Call an app API from inside the page, so cookies and Origin are the browser's own. */
 const api = (page, method, p, body) => page.evaluate(async (method, p, body) => {
   const r = await fetch(p, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
@@ -64,7 +64,7 @@ await ctl("reset");
 await section("Save, bookmark, persist, no duplicates", async () => {
   const a = await member("token-a");
   await go(a, WORK);
-  check("signed-in member is offered Save on a sefer", await click(a, "button[aria-pressed=false]", "^Save( to My Shelf)?$"), JSON.stringify(await heroButtons(a)));
+  check("signed-in member is offered Save on a sefer", await click(a, "main button[aria-pressed=false]", "^Save( to My Shelf)?$"), JSON.stringify(await heroButtons(a)));
   await idle(a);
   check("save writes exactly one row", (await rows()).filter((r) => r.item_key === "work:W0001").length === 1);
   await a.reload({ waitUntil: "networkidle0" });
@@ -72,12 +72,12 @@ await section("Save, bookmark, persist, no duplicates", async () => {
   const dup = await Promise.all([1, 2, 3, 4, 5].map(() => api(a, "POST", "/api/learning/shelf", { key: "work:W0001" })));
   check("five simultaneous saves all succeed and make no duplicate", dup.every((r) => r.status === 200) && (await rows()).length === 1);
   check("API answers are private and never cached", dup[0].cache === "private, no-store", dup[0].cache);
-  await click(a, "button[aria-pressed=true]", "^Saved");
+  await click(a, "main button[aria-pressed=true]", "^Saved");
   await idle(a);
   check("pressing Saved removes it", (await rows()).length === 0);
 
   await go(a, `${WORK}?ref=1`);
-  await click(a, "button[aria-pressed=false]", "^Bookmark");
+  await click(a, "main button[aria-pressed=false]", "^Bookmark");
   await idle(a);
   check("bookmark is stored against the exact place", (await rows()).some((r) => r.item_key === "ref:W0001@1"), JSON.stringify(await rows()));
   // In-page (client side) navigation to another place in the same sefer: the control must describe the new place.
@@ -86,7 +86,7 @@ await section("Save, bookmark, persist, no duplicates", async () => {
   await idle(a);
   let state = await heroButtons(a);
   check("moving to another place shows it as not bookmarked", state[1]?.pressed === "false", JSON.stringify(state));
-  if (state[1]?.pressed === "false") await click(a, "button[aria-pressed=false]", "^Bookmark this");
+  if (state[1]?.pressed === "false") await click(a, "main button[aria-pressed=false]", "^Bookmark this");
   await idle(a);
   check("bookmarking the second place keeps the first", (await rows()).filter((r) => r.item_key.startsWith("ref:")).length === 2, JSON.stringify(await rows()));
   await a.goBack({ waitUntil: "networkidle0" });
@@ -95,13 +95,13 @@ await section("Save, bookmark, persist, no duplicates", async () => {
   check("going back shows the first place's bookmark", state[1]?.pressed === "true", JSON.stringify(state));
 
   await go(a, "/en/library/resources");
-  const label = await a.$eval("button[aria-pressed=false][aria-label]", (b) => b.getAttribute("aria-label")).catch(() => null);
+  const label = await a.$eval("main button[aria-pressed=false][aria-label]", (b) => b.getAttribute("aria-label")).catch(() => null);
   check("resource rows offer Save", label);
-  await a.$eval("button[aria-pressed=false][aria-label]", (b) => b.click());
+  await a.$eval("main button[aria-pressed=false][aria-label]", (b) => b.click());
   await idle(a);
   check("saving a resource writes a resource row", (await rows()).some((r) => r.item_key.startsWith("resource:")));
   await a.reload({ waitUntil: "networkidle0" });
-  check("resource stays saved after refresh", await a.$("button[aria-pressed=true][aria-label]"));
+  check("resource stays saved after refresh", await a.$("main button[aria-pressed=true][aria-label]"));
   check("no page errors", a.errors.length === 0, a.errors.join(" | "));
 });
 
@@ -143,7 +143,7 @@ await section("Failed and interrupted requests", async () => {
   for (const mode of ["500", "drop"]) {
     await go(a, WORK);
     await fault("POST /rest/v1/rpc/learning_shelf_add", mode);
-    await a.$eval("button[aria-pressed=false]", (b) => b.click());
+    await a.$eval("main button[aria-pressed=false]", (b) => b.click());
     await idle(a);
     const state = await heroButtons(a);
     const status = await a.$$eval("[role=status]", (s) => s.map((x) => x.textContent.trim()).filter(Boolean));
@@ -339,7 +339,7 @@ await section("The 500-item limit, paging, and keyboard use", async () => {
   const a = await member("token-a");
   await sql(`insert into public.shelf_items (user_id, item_key) select '${UID.a}', 'work:W' || (5000 + g)::text from generate_series(1, 500) g`);
   await go(a, WORK);
-  await a.$eval("button[aria-pressed=false]", (b) => b.click());
+  await a.$eval("main button[aria-pressed=false]", (b) => b.click());
   await idle(a);
   const said = await a.$$eval("[role=status]", (s) => s.map((x) => x.textContent.trim()).filter(Boolean).join(" "));
   check("a full shelf is reported as full and nothing is added", /500|full/i.test(said) && (await rows()).length === 500 && (await heroButtons(a))[0].pressed === "false", said);
@@ -355,7 +355,7 @@ await section("The 500-item limit, paging, and keyboard use", async () => {
 
   await sql("delete from public.shelf_items");
   await go(a, WORK);
-  await a.focus("button[aria-pressed=false]");
+  await a.focus("main button[aria-pressed=false]");
   await a.keyboard.press("Enter");
   await idle(a);
   const focus = () => a.evaluate(() => document.activeElement?.getAttribute("aria-pressed") ?? document.activeElement?.tagName);

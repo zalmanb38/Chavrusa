@@ -21,15 +21,15 @@ select
   (select count(*) from public.profiles) as profiles,
   (select count(*) from public.messages) as messages,
   to_regprocedure('private.may_interact()') is not null as has_0050,
-  to_regclass('public.shelf_items') is not null as already_has_0063;
+  to_regclass('public.shelf_items') is not null as already_has_0064;
 ```
 
 `non_test_addresses` above zero needs the owner to say whose they are before going on.
 
 ## 1. Apply the migration (approval required)
-Apply `supabase/migrations/0063_learning_center_foundations.sql` to staging only. It ships with the gate closed and is safe to re-run.
+Apply `supabase/migrations/0064_learning_center_foundations.sql` to staging only. It ships with the gate closed and is safe to re-run.
 
-The number is 0063; 0054-0062 belong to the separate release set.
+The number is 0064; 0054-0063 belong to other releases.
 
 ## 2. Allow the script to target staging (reviewed commit)
 Add the ref to `refs` in `staging-projects.json`.

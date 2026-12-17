@@ -1,4 +1,4 @@
-// ISOLATED STAGING CHECK for migration 0063 (My Learning Center). NOT part of `npm test`; never run by CI.
+// ISOLATED STAGING CHECK for migration 0064 (My Learning Center). NOT part of `npm test`; never run by CI.
 //
 // What it is for: the in-memory database tests (scripts/test-learning-center-db.mjs) use one connection and stand-ins for
 // Supabase's roles. This script checks the same promises against a REAL Supabase project, through its real HTTP API, with

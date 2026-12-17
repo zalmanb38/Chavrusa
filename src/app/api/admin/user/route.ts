@@ -48,12 +48,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "not_allowed" }, { status: 403 });
     }
 
-    const result = await deleteMemberAccount(admin, userId, {
-      // The admin button worked before the cleanup queue (proposed 0054c)
-      // existed; until it is applied, a missing queue table is logged, not
-      // fatal. Remove this once 0054c is live.
-      whenQueueMissing: "log",
-    });
+    const result = await deleteMemberAccount(admin, userId);
 
     if (!result.ok) {
       return NextResponse.json({ error: result.error }, { status: 500 });
