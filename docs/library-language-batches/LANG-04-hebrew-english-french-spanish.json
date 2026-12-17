@@ -1,1343 +1,1343 @@
 {
-"batch": "LANG-04-hebrew-english-french-spanish",
-"count": 53,
-"note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
-"entries": [
-{
-"resourceId": "R6101",
-"url": "https://www.sefaria.org/Genesis.6.9-11.32",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 152,
-"segments": 153,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6111",
-"url": "https://www.sefaria.org/Genesis.47.28-50.26",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 84,
-"segments": 85,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6112",
-"url": "https://www.sefaria.org/Exodus.1.1-6.1",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 121,
-"segments": 122,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6114",
-"url": "https://www.sefaria.org/Exodus.10.1-13.16",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 105,
-"segments": 106,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6121",
-"url": "https://www.sefaria.org/Exodus.35.1-38.20",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 120,
-"segments": 122,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6126",
-"url": "https://www.sefaria.org/Leviticus.12.1-13.59",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 65,
-"segments": 67,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6127",
-"url": "https://www.sefaria.org/Leviticus.14.1-15.33",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 89,
-"segments": 90,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6134",
-"url": "https://www.sefaria.org/Numbers.4.21-7.89",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 175,
-"segments": 176,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6136",
-"url": "https://www.sefaria.org/Numbers.13.1-15.41",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 118,
-"segments": 119,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6158",
-"url": "https://www.sefaria.org/Exodus.5",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 22,
-"segments": 23,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6166",
-"url": "https://www.sefaria.org/Exodus.13",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 21,
-"segments": 22,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6190",
-"url": "https://www.sefaria.org/Exodus.37",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 28,
-"segments": 29,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6191",
-"url": "https://www.sefaria.org/Exodus.38",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 30,
-"segments": 31,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6314",
-"url": "https://www.sefaria.org/Mishnah_Shabbat.7",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"es": "translation",
-"fr": "translation"
-},
-"partial": {},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6757",
-"url": "https://www.sefaria.org/Leviticus.13",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 57,
-"segments": 59,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6759",
-"url": "https://www.sefaria.org/Leviticus.15",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 32,
-"segments": 33,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6778",
-"url": "https://www.sefaria.org/Numbers.7",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 88,
-"segments": 89,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6785",
-"url": "https://www.sefaria.org/Numbers.14",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 44,
-"segments": 45,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6867",
-"url": "https://www.sefaria.org/Judges.2",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 18,
-"segments": 20,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6868",
-"url": "https://www.sefaria.org/Judges.3",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 26,
-"segments": 31,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6871",
-"url": "https://www.sefaria.org/Judges.6",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 37,
-"segments": 40,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6873",
-"url": "https://www.sefaria.org/Judges.8",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 34,
-"segments": 35,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6874",
-"url": "https://www.sefaria.org/Judges.9",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 56,
-"segments": 57,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6911",
-"url": "https://www.sefaria.org/I_Kings.1",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 52,
-"segments": 53,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6912",
-"url": "https://www.sefaria.org/I_Kings.2",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 41,
-"segments": 46,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6914",
-"url": "https://www.sefaria.org/I_Kings.4",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 19,
-"segments": 20,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6915",
-"url": "https://www.sefaria.org/I_Kings.5",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 31,
-"segments": 32,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6916",
-"url": "https://www.sefaria.org/I_Kings.6",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 35,
-"segments": 38,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6917",
-"url": "https://www.sefaria.org/I_Kings.7",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 50,
-"segments": 51,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6918",
-"url": "https://www.sefaria.org/I_Kings.8",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 64,
-"segments": 66,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6919",
-"url": "https://www.sefaria.org/I_Kings.9",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 25,
-"segments": 28,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6921",
-"url": "https://www.sefaria.org/I_Kings.11",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 40,
-"segments": 43,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6925",
-"url": "https://www.sefaria.org/I_Kings.15",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 33,
-"segments": 34,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6929",
-"url": "https://www.sefaria.org/I_Kings.19",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 20,
-"segments": 21,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6930",
-"url": "https://www.sefaria.org/I_Kings.20",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 41,
-"segments": 43,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6931",
-"url": "https://www.sefaria.org/I_Kings.21",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 28,
-"segments": 29,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6932",
-"url": "https://www.sefaria.org/I_Kings.22",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 53,
-"segments": 54,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6935",
-"url": "https://www.sefaria.org/II_Kings.3",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 25,
-"segments": 27,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6936",
-"url": "https://www.sefaria.org/II_Kings.4",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 42,
-"segments": 44,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6938",
-"url": "https://www.sefaria.org/II_Kings.6",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 32,
-"segments": 33,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6942",
-"url": "https://www.sefaria.org/II_Kings.10",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 34,
-"segments": 35,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6951",
-"url": "https://www.sefaria.org/II_Kings.19",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 36,
-"segments": 37,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6956",
-"url": "https://www.sefaria.org/II_Kings.24",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 19,
-"segments": 20,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6957",
-"url": "https://www.sefaria.org/II_Kings.25",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 29,
-"segments": 30,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6974",
-"url": "https://www.sefaria.org/Isaiah.17",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 13,
-"segments": 14,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R7345",
-"url": "https://www.sefaria.org/Proverbs.5",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 22,
-"segments": 23,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R7552",
-"url": "https://www.sefaria.org/Genesis.10",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 31,
-"segments": 32,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R7591",
-"url": "https://www.sefaria.org/Genesis.49",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"fr": "translation",
-"es": "translation"
-},
-"partial": {
-"yi": {
-"role": "translation",
-"segmentsWithText": 32,
-"segments": 33,
-"versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R7603",
-"url": "https://www.sefaria.org/Pirkei_Avot.2",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"es": "translation",
-"fr": "translation"
-},
-"partial": {},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R7604",
-"url": "https://www.sefaria.org/Pirkei_Avot.3",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"es": "translation",
-"fr": "translation"
-},
-"partial": {},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R7605",
-"url": "https://www.sefaria.org/Pirkei_Avot.4",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"es": "translation",
-"fr": "translation"
-},
-"partial": {},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R7606",
-"url": "https://www.sefaria.org/Pirkei_Avot.5",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"es": "translation",
-"fr": "translation"
-},
-"partial": {},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R7607",
-"url": "https://www.sefaria.org/Pirkei_Avot.6",
-"language": null,
-"languages": [
-"he",
-"en",
-"fr",
-"es"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"es": "translation",
-"fr": "translation"
-},
-"partial": {},
-"evidence": "sefaria-v3-destination"
-}
-]
+ "batch": "LANG-04-hebrew-english-french-spanish",
+ "count": 53,
+ "note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
+ "entries": [
+  {
+   "resourceId": "R6101",
+   "url": "https://www.sefaria.org/Genesis.6.9-11.32",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 152,
+     "segments": 153,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6111",
+   "url": "https://www.sefaria.org/Genesis.47.28-50.26",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 84,
+     "segments": 85,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6112",
+   "url": "https://www.sefaria.org/Exodus.1.1-6.1",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 121,
+     "segments": 122,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6114",
+   "url": "https://www.sefaria.org/Exodus.10.1-13.16",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 105,
+     "segments": 106,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6121",
+   "url": "https://www.sefaria.org/Exodus.35.1-38.20",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 120,
+     "segments": 122,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6126",
+   "url": "https://www.sefaria.org/Leviticus.12.1-13.59",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 65,
+     "segments": 67,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6127",
+   "url": "https://www.sefaria.org/Leviticus.14.1-15.33",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 89,
+     "segments": 90,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6134",
+   "url": "https://www.sefaria.org/Numbers.4.21-7.89",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 175,
+     "segments": 176,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6136",
+   "url": "https://www.sefaria.org/Numbers.13.1-15.41",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 118,
+     "segments": 119,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6158",
+   "url": "https://www.sefaria.org/Exodus.5",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 22,
+     "segments": 23,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6166",
+   "url": "https://www.sefaria.org/Exodus.13",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 21,
+     "segments": 22,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6190",
+   "url": "https://www.sefaria.org/Exodus.37",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 28,
+     "segments": 29,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6191",
+   "url": "https://www.sefaria.org/Exodus.38",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 30,
+     "segments": 31,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6314",
+   "url": "https://www.sefaria.org/Mishnah_Shabbat.7",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "es": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6757",
+   "url": "https://www.sefaria.org/Leviticus.13",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 57,
+     "segments": 59,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6759",
+   "url": "https://www.sefaria.org/Leviticus.15",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 32,
+     "segments": 33,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6778",
+   "url": "https://www.sefaria.org/Numbers.7",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 88,
+     "segments": 89,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6785",
+   "url": "https://www.sefaria.org/Numbers.14",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 44,
+     "segments": 45,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6867",
+   "url": "https://www.sefaria.org/Judges.2",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 18,
+     "segments": 20,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6868",
+   "url": "https://www.sefaria.org/Judges.3",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 26,
+     "segments": 31,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6871",
+   "url": "https://www.sefaria.org/Judges.6",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 37,
+     "segments": 40,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6873",
+   "url": "https://www.sefaria.org/Judges.8",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 34,
+     "segments": 35,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6874",
+   "url": "https://www.sefaria.org/Judges.9",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 56,
+     "segments": 57,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6911",
+   "url": "https://www.sefaria.org/I_Kings.1",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 52,
+     "segments": 53,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6912",
+   "url": "https://www.sefaria.org/I_Kings.2",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 41,
+     "segments": 46,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6914",
+   "url": "https://www.sefaria.org/I_Kings.4",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 19,
+     "segments": 20,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6915",
+   "url": "https://www.sefaria.org/I_Kings.5",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 31,
+     "segments": 32,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6916",
+   "url": "https://www.sefaria.org/I_Kings.6",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 35,
+     "segments": 38,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6917",
+   "url": "https://www.sefaria.org/I_Kings.7",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 50,
+     "segments": 51,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6918",
+   "url": "https://www.sefaria.org/I_Kings.8",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 64,
+     "segments": 66,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6919",
+   "url": "https://www.sefaria.org/I_Kings.9",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 25,
+     "segments": 28,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6921",
+   "url": "https://www.sefaria.org/I_Kings.11",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 40,
+     "segments": 43,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6925",
+   "url": "https://www.sefaria.org/I_Kings.15",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 33,
+     "segments": 34,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6929",
+   "url": "https://www.sefaria.org/I_Kings.19",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 20,
+     "segments": 21,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6930",
+   "url": "https://www.sefaria.org/I_Kings.20",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 41,
+     "segments": 43,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6931",
+   "url": "https://www.sefaria.org/I_Kings.21",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 28,
+     "segments": 29,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6932",
+   "url": "https://www.sefaria.org/I_Kings.22",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 53,
+     "segments": 54,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6935",
+   "url": "https://www.sefaria.org/II_Kings.3",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 25,
+     "segments": 27,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6936",
+   "url": "https://www.sefaria.org/II_Kings.4",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 42,
+     "segments": 44,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6938",
+   "url": "https://www.sefaria.org/II_Kings.6",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 32,
+     "segments": 33,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6942",
+   "url": "https://www.sefaria.org/II_Kings.10",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 34,
+     "segments": 35,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6951",
+   "url": "https://www.sefaria.org/II_Kings.19",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 36,
+     "segments": 37,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6956",
+   "url": "https://www.sefaria.org/II_Kings.24",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 19,
+     "segments": 20,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6957",
+   "url": "https://www.sefaria.org/II_Kings.25",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 29,
+     "segments": 30,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6974",
+   "url": "https://www.sefaria.org/Isaiah.17",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 13,
+     "segments": 14,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R7345",
+   "url": "https://www.sefaria.org/Proverbs.5",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 22,
+     "segments": 23,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R7552",
+   "url": "https://www.sefaria.org/Genesis.10",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 31,
+     "segments": 32,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R7591",
+   "url": "https://www.sefaria.org/Genesis.49",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "role": "translation",
+     "segmentsWithText": 32,
+     "segments": 33,
+     "versionTitle": "Yehoyesh's Yiddish Tanakh Translation [yi]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R7603",
+   "url": "https://www.sefaria.org/Pirkei_Avot.2",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "es": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R7604",
+   "url": "https://www.sefaria.org/Pirkei_Avot.3",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "es": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R7605",
+   "url": "https://www.sefaria.org/Pirkei_Avot.4",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "es": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R7606",
+   "url": "https://www.sefaria.org/Pirkei_Avot.5",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "es": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R7607",
+   "url": "https://www.sefaria.org/Pirkei_Avot.6",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "es": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3-destination"
+  }
+ ]
 }

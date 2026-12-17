@@ -1,85 +1,85 @@
 {
-"batch": "LANG-05-multi-he-en-yi-fr",
-"count": 3,
-"note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
-"entries": [
-{
-"resourceId": "R6149",
-"url": "https://www.sefaria.org/Deuteronomy.26.1-29.8",
-"language": null,
-"languages": [
-"he",
-"en",
-"yi",
-"fr"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"yi": "translation",
-"fr": "translation"
-},
-"partial": {
-"es": {
-"role": "translation",
-"segmentsWithText": 2,
-"segments": 10,
-"versionTitle": "Sefaria Community Translation [es]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6150",
-"url": "https://www.sefaria.org/Deuteronomy.29.9-30.20",
-"language": null,
-"languages": [
-"he",
-"en",
-"yi",
-"fr"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"yi": "translation",
-"fr": "translation"
-},
-"partial": {
-"es": {
-"role": "translation",
-"segmentsWithText": 5,
-"segments": 9,
-"versionTitle": "Sefaria Community Translation [es]"
-}
-},
-"evidence": "sefaria-v3-destination"
-},
-{
-"resourceId": "R6836",
-"url": "https://www.sefaria.org/Deuteronomy.29",
-"language": null,
-"languages": [
-"he",
-"en",
-"yi",
-"fr"
-],
-"roles": {
-"he": "original",
-"en": "translation",
-"yi": "translation",
-"fr": "translation"
-},
-"partial": {
-"es": {
-"role": "translation",
-"segmentsWithText": 5,
-"segments": 17,
-"versionTitle": "Sefaria Community Translation [es]"
-}
-},
-"evidence": "sefaria-v3-destination"
-}
-]
+ "batch": "LANG-05-multi-he-en-yi-fr",
+ "count": 3,
+ "note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
+ "entries": [
+  {
+   "resourceId": "R6149",
+   "url": "https://www.sefaria.org/Deuteronomy.26.1-29.8",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation"
+   },
+   "partial": {
+    "es": {
+     "role": "translation",
+     "segmentsWithText": 2,
+     "segments": 10,
+     "versionTitle": "Sefaria Community Translation [es]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6150",
+   "url": "https://www.sefaria.org/Deuteronomy.29.9-30.20",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation"
+   },
+   "partial": {
+    "es": {
+     "role": "translation",
+     "segmentsWithText": 5,
+     "segments": 9,
+     "versionTitle": "Sefaria Community Translation [es]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  },
+  {
+   "resourceId": "R6836",
+   "url": "https://www.sefaria.org/Deuteronomy.29",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation"
+   },
+   "partial": {
+    "es": {
+     "role": "translation",
+     "segmentsWithText": 5,
+     "segments": 17,
+     "versionTitle": "Sefaria Community Translation [es]"
+    }
+   },
+   "evidence": "sefaria-v3-destination"
+  }
+ ]
 }
