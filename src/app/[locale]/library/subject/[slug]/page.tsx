@@ -2,7 +2,7 @@ import { Ornament } from "@/components/library/Ornament";
 import { fiveUpRowClass, fourUpRowClass, seferRowClass } from "@/lib/library/grid";
 import BackLinks from "@/components/library/BackLinks";
 import { paginate } from "@/lib/library/browse";
-import { PROMINENT_NAV_SUBJECTS, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
+import { PROMINENT_NAV_SUBJECTS, leadFirst, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
 import { subjectNavLabels } from "@/lib/library/navlabels";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -68,7 +68,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const pool = talmud ? inSubject.filter((w) => talmudKindOf(w) === talmud) : inSubject;
   const matched = q
     ? searchWorks(lib.index, q).filter((w) => w.category === category)
-    : [...pool].sort((a, b) => a.order - b.order);
+    : leadFirst(pool);
   // One collection at a time when a collection is chosen (?c=): the Sefarim of a Seder or a Rebbe, without scrolling past the rest.
   const collectionOf = (w: { collection: string | null }) => w.collection;
   const hasCollections = !q && new Set(matched.map(collectionOf)).size > 1 && matched.every((w) => w.collection);
