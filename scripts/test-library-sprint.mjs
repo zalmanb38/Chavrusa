@@ -11,7 +11,7 @@ const byId = new Map(cat.resources.map((r) => [r.id, r]));
 
 test("every language entry names a catalogue resource at its exact current address", () => {
   const entries = Object.entries(languages.languages);
-  assert.equal(entries.length, 3820);
+  assert.equal(entries.length, 3742);
   for (const [id, [url, codes]] of entries) {
     assert.equal(byId.get(id)?.url, url, id);
     assert.ok(codes.length >= 1 && codes.length <= 5 && codes.every((c) => /^[a-z]{2}$/.test(c)) && new Set(codes).size === codes.length, id);
@@ -72,7 +72,7 @@ test("Chabad.org link: a withdrawn page is not rebuilt under its other address",
 
 test("languages apply only at the verified address", () => {
   const out = applyLanguages(cat, languages);
-  assert.equal(out.resources.filter((r) => r.language || r.languages?.length).length, 3820);
+  assert.equal(out.resources.filter((r) => r.language || r.languages?.length).length, 3742);
   assert.equal(cat.resources.filter((r) => r.language || r.languages?.length).length, 0, "input not mutated");
   const [id] = Object.keys(languages.languages);
   const moved = applyLanguages({ ...cat, resources: [{ ...byId.get(id), url: "https://example.org/other" }] }, languages);
@@ -169,4 +169,19 @@ test("Tanya needs its section; Mishnah Berurah links only listed Orach Chayim Si
   const n = chabad.works.W0180.ids.length;
   assert.ok(deriveChabadLink("W0180", req("W0180", n), chabad));
   assert.equal(deriveChabadLink("W0180", req("W0180", n + 1), chabad), null);
+});
+
+test("the sidecar is exactly the union of the reviewable batches, and nothing held is applied", async () => {
+  const { readdirSync } = await import("node:fs");
+  const dir = new URL("../docs/library-language-batches/", import.meta.url);
+  const want = {};
+  let held = [];
+  for (const f of readdirSync(dir).filter((x) => /^LANG-.*\.json$/.test(x))) {
+    const b = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+    if (b.batch === "LANG-HOLD") held = b.entries;
+    else for (const e of b.entries) want[e.resourceId] = [e.url, e.languages ?? [e.language]];
+  }
+  assert.deepEqual(languages.languages, Object.fromEntries(Object.keys(want).sort().map((k) => [k, want[k]])));
+  assert.ok(held.length > 0);
+  for (const e of held) assert.equal(languages.languages[e.resourceId], undefined, e.resourceId);
 });
