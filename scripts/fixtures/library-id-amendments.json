@@ -1,4 +1,17 @@
 {
  "note": "Reviewed corrections to a ledgered record's identity fingerprint (a dead link replaced, a title typo fixed). Each entry says exactly which ID changed from which fingerprint to which, and why. Empty is the normal state. Never edit or remove an entry.",
- "amendments": []
+ "amendments": [
+  {
+   "id": "R0042",
+   "from": "f7ca154d04529583",
+   "to": "1af4514dbf781da1",
+   "reason": "Reference scope corrected and merged to main (commit 864f8b4, PR 160): same Sefer, same provider, title and address; only the recorded reference scope changed."
+  },
+  {
+   "id": "R0044",
+   "from": "5a55a378422f5bb2",
+   "to": "7699c911262d76cd",
+   "reason": "Reference scope corrected and merged to main (commit 864f8b4, PR 160): same Sefer, same provider, title and address; only the recorded reference scope changed."
+  }
+ ]
 }

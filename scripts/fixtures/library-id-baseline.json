@@ -1033,6 +1033,214 @@
   "W0734": {
    "fp": "3a34dc3eb0fef106",
    "label": "Toras Shalom — Responsa"
+  },
+  "W0736": {
+   "fp": "bd52c561b83b4be7",
+   "label": "Siddur Edot HaMizrach"
+  },
+  "W0737": {
+   "fp": "8d7da979b9cb4605",
+   "label": "Siddur Sefard"
+  },
+  "W0741": {
+   "fp": "b70d3d3ef5abf335",
+   "label": "Weekday Siddur Chabad"
+  },
+  "W0743": {
+   "fp": "f5c56f9eb27de6a7",
+   "label": "Pesach Haggadah"
+  },
+  "W0744": {
+   "fp": "464553bba40d45f0",
+   "label": "Pesach Haggadah Edot Hamizrah"
+  },
+  "W0748": {
+   "fp": "29834ea14835e6d3",
+   "label": "Machzor Rosh Hashanah Edot HaMizrach"
+  },
+  "W0749": {
+   "fp": "f5d1633b0d64ccbf",
+   "label": "Machzor Rosh Hashanah Sefard"
+  },
+  "W0753": {
+   "fp": "b04e9f120dd530ea",
+   "label": "Machzor Yom Kippur Sefard"
+  },
+  "W0756": {
+   "fp": "dfcebfd674136a61",
+   "label": "Selichot Edot HaMizrach"
+  },
+  "W0757": {
+   "fp": "4f5cf766812b8362",
+   "label": "Selichot Nusach Ashkenaz Lita"
+  },
+  "W0759": {
+   "fp": "44db12e27b2db0e8",
+   "label": "Selichot Nusach Polin"
+  },
+  "W0762": {
+   "fp": "55ed4133668e6280",
+   "label": "Unetaneh Tokef"
+  },
+  "W0763": {
+   "fp": "417000517b39810c",
+   "label": "Azharot of Solomon ibn Gabirol"
+  },
+  "W0764": {
+   "fp": "b264fa46eed07b71",
+   "label": "Keter Malkhut"
+  },
+  "W0765": {
+   "fp": "8fd0a243b03e112b",
+   "label": "Lekha Dodi"
+  },
+  "W0766": {
+   "fp": "272369ba4bc432e7",
+   "label": "Shalom Aleichem"
+  },
+  "W0767": {
+   "fp": "d982e7e26f7c2b74",
+   "label": "Shir HaKavod"
+  },
+  "W0768": {
+   "fp": "4bd27e4b4dd88fed",
+   "label": "Yedid Nefesh"
+  },
+  "W0769": {
+   "fp": "e1ca807f7e2b24e2",
+   "label": "Akdamut Milin"
+  },
+  "W0770": {
+   "fp": "394fc0de7468211c",
+   "label": "Birkat Hamazon"
+  },
+  "W0771": {
+   "fp": "8a911c7b853034f5",
+   "label": "Hadran"
+  },
+  "W0772": {
+   "fp": "6a918641d512f0cc",
+   "label": "Hadran for Tanakh"
+  },
+  "W0773": {
+   "fp": "30dbe049ca23da02",
+   "label": "Hallel"
+  },
+  "W0774": {
+   "fp": "60b44c5dbed00994",
+   "label": "Kabbalat Shabbat"
+  },
+  "W0776": {
+   "fp": "d5eea0d82dedbd78",
+   "label": "Kinnot for Tisha B'Av (Ashkenaz)"
+  },
+  "W0778": {
+   "fp": "e694b1c8ddcf165e",
+   "label": "Ma'aneh Lashon Chabad"
+  },
+  "W0779": {
+   "fp": "e9229f3acb35d0c4",
+   "label": "Ma'avar Yabbok"
+  },
+  "W0780": {
+   "fp": "61e9f270e9cdcd1c",
+   "label": "Perek Shirah"
+  },
+  "W0781": {
+   "fp": "6c53733d374ba089",
+   "label": "Seder Ma'amadot"
+  },
+  "W0782": {
+   "fp": "d4a3ff39e7dfc559",
+   "label": "Seder Tisha B'Av (Edot HaMizrach)"
+  },
+  "W0783": {
+   "fp": "89091ce2b3f53674",
+   "label": "Tikkun HaKlali"
+  },
+  "W0784": {
+   "fp": "0af7421cbda81623",
+   "label": "Yizkor"
+  },
+  "W0791": {
+   "fp": "2ca9adb96bc849a3",
+   "label": "Causing a Fire to Ignite or Extinguish on Shabbos"
+  },
+  "W0792": {
+   "fp": "d70644aac131257d",
+   "label": "Prenuptial Agreement (halachic essay)"
+  },
+  "W0793": {
+   "fp": "31a302dc3f9d332f",
+   "label": "Seder Tikkunei Mikvaos according to the Chabad Rebbeim"
+  },
+  "W0794": {
+   "fp": "6d3dbb2c515bb709",
+   "label": "Kuntres: HaEiruv BeIyaros HaGedolos (According to the Alter Rebbe and the Chabad Rebbeim)"
+  },
+  "W0795": {
+   "fp": "ae6ead9fe4170739",
+   "label": "Tenaim, Vort, Eirusin U'Nissuin According to Chabad Minhag"
+  },
+  "W0798": {
+   "fp": "a57170e728c5304c",
+   "label": "Igros Kodesh — Alter Rebbe"
+  },
+  "W0799": {
+   "fp": "804eb3ce0888a347",
+   "label": "Igros Kodesh — Mitteler Rebbe"
+  },
+  "W0800": {
+   "fp": "067851c302ed59a8",
+   "label": "Igros Kodesh — Tzemach Tzedek"
+  },
+  "W0801": {
+   "fp": "48cd6d9002fb0096",
+   "label": "Igros Kodesh — Rebbe Rashab"
+  },
+  "W0802": {
+   "fp": "5febbcac4b4ecd26",
+   "label": "Ner Mitzvah V’Torah Or"
+  },
+  "W0803": {
+   "fp": "c793791f04e21efa",
+   "label": "Peirush HaMilos"
+  },
+  "W0804": {
+   "fp": "843b13689da74a79",
+   "label": "Shaarei Teshuvah — Mitteler Rebbe"
+  },
+  "W0805": {
+   "fp": "d265fa5a210c753b",
+   "label": "Maamarei Admor HaEmtzai"
+  },
+  "W0806": {
+   "fp": "46db08b31f40fdfa",
+   "label": "Sefer HaChakirah"
+  },
+  "W0807": {
+   "fp": "e800aadd2f29705d",
+   "label": "Yahel Ohr on Tehillim"
+  },
+  "W0808": {
+   "fp": "51198c53b6e1565d",
+   "label": "Maamarei Admor Tzemach Tzedek"
+  },
+  "W0809": {
+   "fp": "7733b85c4871d763",
+   "label": "Inyana Shel Toras HaChassidus"
+  },
+  "W0810": {
+   "fp": "b1f304535c6b31f6",
+   "label": "Likkutei Taamim UMinhagim LeHaggadah Shel Pesach"
+  },
+  "W0812": {
+   "fp": "e44bea51b3d6ed4e",
+   "label": "Seder Mechiras Chametz Lefi Takanas Rabbosainu"
+  },
+  "W0815": {
+   "fp": "6b796f4c1880cd39",
+   "label": "Sichos Kodesh"
   }
  },
  "resources": {
@@ -9888,6 +10096,226 @@
    "fp": "b274d30aec0e824b",
    "label": "Sefaria: Sources and References on Torah Ohr"
   },
+  "R2784": {
+   "fp": "86c7e93df514f44e",
+   "label": "Sefaria: Weekday Siddur Chabad"
+  },
+  "R2785": {
+   "fp": "9b7f8db94940340b",
+   "label": "Sefaria: Ma'aneh Lashon Chabad"
+  },
+  "R2787": {
+   "fp": "c3f5deac2b74b8c5",
+   "label": "Sefaria: Siddur Edot HaMizrach"
+  },
+  "R2788": {
+   "fp": "2bc1258c5a277322",
+   "label": "Sefaria: Siddur Sefard"
+  },
+  "R2790": {
+   "fp": "428b3df6a842b550",
+   "label": "Sefaria: Shabbat Siddur Sefard Linear"
+  },
+  "R2793": {
+   "fp": "6d3794cd8df177b3",
+   "label": "Sefaria: Pesach Haggadah"
+  },
+  "R2794": {
+   "fp": "6e165df51712c371",
+   "label": "Sefaria: Pesach Haggadah Edot Hamizrah"
+  },
+  "R2795": {
+   "fp": "9be0322ecd8fc6ec",
+   "label": "Sefaria: Ephod Bad on Pesach Haggadah"
+  },
+  "R2796": {
+   "fp": "1535c8de890adfac",
+   "label": "Sefaria: Kimcha Davshuna on Pesach Haggadah"
+  },
+  "R2797": {
+   "fp": "9b797e54b0970a19",
+   "label": "Sefaria: Kos Eliyahu on Pesach Haggadah"
+  },
+  "R2798": {
+   "fp": "b9a69990950ba407",
+   "label": "Sefaria: Tevele Bondi on Pesach Haggadah"
+  },
+  "R2799": {
+   "fp": "5ec54a0418323d30",
+   "label": "Sefaria: Maaseh Nissim on Pesach Haggadah"
+  },
+  "R2800": {
+   "fp": "42b391107d2ec616",
+   "label": "Sefaria: Marbeh Lesaper on Pesach Haggadah"
+  },
+  "R2801": {
+   "fp": "12e7b998f2b0a9e3",
+   "label": "Sefaria: Naftali Seva Ratzon on Pesach Haggadah"
+  },
+  "R2802": {
+   "fp": "7ee2b241fc805be2",
+   "label": "Sefaria: Yismach Yisrael on Pesach Haggadah"
+  },
+  "R2803": {
+   "fp": "8bb64b9026ca3030",
+   "label": "Sefaria: Commentary of Ritva on Pesach Haggadah"
+  },
+  "R2804": {
+   "fp": "3e294dd12ed1a72c",
+   "label": "Sefaria: Simchat HaRegel on Pesach Haggadah"
+  },
+  "R2805": {
+   "fp": "2c3b8df72e7d9087",
+   "label": "Sefaria: Geulat Olam on Pesach Haggadah"
+  },
+  "R2806": {
+   "fp": "a8ef2c15f4e3cfec",
+   "label": "Sefaria: Safa Echat on Pesach Haggadah"
+  },
+  "R2807": {
+   "fp": "57b24d4027d773f7",
+   "label": "Sefaria: Zeroa Yamin on Pesach Haggadah"
+  },
+  "R2808": {
+   "fp": "2671b9ca0f9fbccd",
+   "label": "Sefaria: Peh Echad on Pesach Haggadah"
+  },
+  "R2809": {
+   "fp": "75fdaa20d4f00d33",
+   "label": "Sefaria: Batei HaNefesh on Pesach Haggadah"
+  },
+  "R2810": {
+   "fp": "5694c8542a7135c0",
+   "label": "Sefaria: Minchat Ani on Pesach Haggadah"
+  },
+  "R2811": {
+   "fp": "86dc360c292d4d0a",
+   "label": "Sefaria: Shibolei HaLeket on Pesach Haggadah"
+  },
+  "R2812": {
+   "fp": "224032427bdbe34f",
+   "label": "Sefaria: Barukh SheAmar on Pesach Haggadah"
+  },
+  "R2813": {
+   "fp": "41e719c38bbfc910",
+   "label": "Sefaria: Divrei Negidim on Pesach Haggadah"
+  },
+  "R2814": {
+   "fp": "bcfa07088e9ce198",
+   "label": "Sefaria: Zevach Pesach on Pesach Haggadah"
+  },
+  "R2816": {
+   "fp": "456baba41f671e7f",
+   "label": "Sefaria: Midrash BeChiddush on Pesach Haggadah"
+  },
+  "R2819": {
+   "fp": "c724d6b3c9705e88",
+   "label": "Sefaria: Machzor Rosh Hashanah Edot HaMizrach"
+  },
+  "R2820": {
+   "fp": "a457f80848ac55c3",
+   "label": "Sefaria: Machzor Rosh Hashanah Sefard"
+  },
+  "R2824": {
+   "fp": "88cdcc60cd66447c",
+   "label": "Sefaria: Machzor Yom Kippur Sefard"
+  },
+  "R2827": {
+   "fp": "55ddbdc3947c301f",
+   "label": "Sefaria: Selichot Edot HaMizrach"
+  },
+  "R2828": {
+   "fp": "4e0f26e8ff797ef3",
+   "label": "Sefaria: Selichot Nusach Ashkenaz Lita"
+  },
+  "R2829": {
+   "fp": "baaea2ef92199d05",
+   "label": "Sefaria: Selichot Nusach Lita Linear"
+  },
+  "R2830": {
+   "fp": "197995712524d758",
+   "label": "Sefaria: Selichot Nusach Polin"
+  },
+  "R2833": {
+   "fp": "a9e76d7e00cb8053",
+   "label": "Sefaria: Unetaneh Tokef"
+  },
+  "R2834": {
+   "fp": "59702d4e4b7ab79d",
+   "label": "Sefaria: Azharot of Solomon ibn Gabirol"
+  },
+  "R2835": {
+   "fp": "0ad41fe168560d7f",
+   "label": "Sefaria: Keter Malkhut"
+  },
+  "R2836": {
+   "fp": "22ff5c258dcbc1db",
+   "label": "Sefaria: Lekha Dodi"
+  },
+  "R2837": {
+   "fp": "faca421b072fb6fc",
+   "label": "Sefaria: Shalom Aleichem"
+  },
+  "R2838": {
+   "fp": "a95f20323952308d",
+   "label": "Sefaria: Shir HaKavod"
+  },
+  "R2839": {
+   "fp": "2e22c4614152d125",
+   "label": "Sefaria: Yedid Nefesh"
+  },
+  "R2840": {
+   "fp": "a42e66f0aba2f3da",
+   "label": "Sefaria: Akdamut Milin"
+  },
+  "R2841": {
+   "fp": "c8229f8f1793ef37",
+   "label": "Sefaria: Birkat Hamazon"
+  },
+  "R2842": {
+   "fp": "6dde40d4272db841",
+   "label": "Sefaria: Hadran"
+  },
+  "R2843": {
+   "fp": "fa04cf503966a83e",
+   "label": "Sefaria: Hadran for Tanakh"
+  },
+  "R2844": {
+   "fp": "9b0e1cad2aaff8df",
+   "label": "Sefaria: Hallel"
+  },
+  "R2845": {
+   "fp": "58ae4a41b495ae33",
+   "label": "Sefaria: Kabbalat Shabbat"
+  },
+  "R2847": {
+   "fp": "775a7e3929425726",
+   "label": "Sefaria: Kinnot for Tisha B'Av (Ashkenaz)"
+  },
+  "R2849": {
+   "fp": "9247317277f212db",
+   "label": "Sefaria: Ma'avar Yabbok"
+  },
+  "R2850": {
+   "fp": "4576760371227e8c",
+   "label": "Sefaria: Perek Shirah"
+  },
+  "R2851": {
+   "fp": "763dde04f5b95270",
+   "label": "Sefaria: Seder Ma'amadot"
+  },
+  "R2852": {
+   "fp": "3dc1baa8b5203e7e",
+   "label": "Sefaria: Seder Tisha B'Av (Edot HaMizrach)"
+  },
+  "R2853": {
+   "fp": "525802329bbb4391",
+   "label": "Sefaria: Tikkun HaKlali"
+  },
+  "R2854": {
+   "fp": "e64160e49ec04e07",
+   "label": "Sefaria: Yizkor"
+  },
   "R2856": {
    "fp": "b0e9b730dbda0b5b",
    "label": "Sefaria: Crescas on Guide for the Perplexed"
@@ -10747,6 +11175,6206 @@
   "R3071": {
    "fp": "b19a992460639bb3",
    "label": "Sefaria: Yesha Elohim on Esther"
+  },
+  "R5510": {
+   "fp": "e8731e9af05f1e37",
+   "label": "Lubavitch Library: Lubavitch Library: Causing a Fire to Ignite or Extinguish on Shabbos"
+  },
+  "R5511": {
+   "fp": "3f7ebc24cafa8c60",
+   "label": "Lubavitch Library: Lubavitch Library: Prenuptial Agreement (halachic essay)"
+  },
+  "R5512": {
+   "fp": "65715f520fd7f236",
+   "label": "Lubavitch Library: Lubavitch Library: Seder Tikkunei Mikvaos according to the Chabad Rebbeim"
+  },
+  "R5513": {
+   "fp": "a6af45aee295d8bd",
+   "label": "Lubavitch Library: Lubavitch Library: Kuntres: HaEiruv BeIyaros HaGedolos (According to the Alter Rebbe and the Chabad Rebbeim)"
+  },
+  "R5514": {
+   "fp": "4da013c078a49ec5",
+   "label": "Lubavitch Library: Lubavitch Library: Tenaim, Vort, Eirusin U'Nissuin According to Chabad Minhag"
+  },
+  "R6100": {
+   "fp": "e318fddf1cd12fb0",
+   "label": "Sefaria: Parshas Bereishis, Genesis 1:1–6:8"
+  },
+  "R6101": {
+   "fp": "6f7eb4e65d7f49cf",
+   "label": "Sefaria: Parshas Noach, Genesis 6:9–11:32"
+  },
+  "R6102": {
+   "fp": "30c5983b7364468b",
+   "label": "Sefaria: Parshas Lech Lecha, Genesis 12:1–17:27"
+  },
+  "R6103": {
+   "fp": "5565154e4cad3f55",
+   "label": "Sefaria: Parshas Vayeira, Genesis 18:1–22:24"
+  },
+  "R6104": {
+   "fp": "9ffd7c43136062e5",
+   "label": "Sefaria: Parshas Chayei Sarah, Genesis 23:1–25:18"
+  },
+  "R6105": {
+   "fp": "a0f7a02a978572f1",
+   "label": "Sefaria: Parshas Toldos, Genesis 25:19–28:9"
+  },
+  "R6106": {
+   "fp": "ff338c542f66c26a",
+   "label": "Sefaria: Parshas Vayeitzei, Genesis 28:10–32:3"
+  },
+  "R6107": {
+   "fp": "291c786f2c9c1676",
+   "label": "Sefaria: Parshas Vayishlach, Genesis 32:4–36:43"
+  },
+  "R6108": {
+   "fp": "852ad7c234a8f13c",
+   "label": "Sefaria: Parshas Vayeishev, Genesis 37:1–40:23"
+  },
+  "R6109": {
+   "fp": "b2a2b46295411a3e",
+   "label": "Sefaria: Parshas Mikeitz, Genesis 41:1–44:17"
+  },
+  "R6110": {
+   "fp": "fdde4541df0557e3",
+   "label": "Sefaria: Parshas Vayigash, Genesis 44:18–47:27"
+  },
+  "R6111": {
+   "fp": "d03e5803815ffadb",
+   "label": "Sefaria: Parshas Vayechi, Genesis 47:28–50:26"
+  },
+  "R6112": {
+   "fp": "2057504cd33685d5",
+   "label": "Sefaria: Parshas Shemos, Exodus 1:1–6:1"
+  },
+  "R6113": {
+   "fp": "e0d91341ff8add5d",
+   "label": "Sefaria: Parshas Va’eira, Exodus 6:2–9:35"
+  },
+  "R6114": {
+   "fp": "fbe89759d9cd67ee",
+   "label": "Sefaria: Parshas Bo, Exodus 10:1–13:16"
+  },
+  "R6115": {
+   "fp": "8a2cc73e89206637",
+   "label": "Sefaria: Parshas Beshalach, Exodus 13:17–17:16"
+  },
+  "R6116": {
+   "fp": "9c7ef4d635aa5733",
+   "label": "Sefaria: Parshas Yisro, Exodus 18:1–20:23"
+  },
+  "R6117": {
+   "fp": "f39dbff78f0dfd7b",
+   "label": "Sefaria: Parshas Mishpatim, Exodus 21:1–24:18"
+  },
+  "R6118": {
+   "fp": "56d7c2201e3997fb",
+   "label": "Sefaria: Parshas Terumah, Exodus 25:1–27:19"
+  },
+  "R6119": {
+   "fp": "2837a6b1a5c73c3c",
+   "label": "Sefaria: Parshas Tetzaveh, Exodus 27:20–30:10"
+  },
+  "R6120": {
+   "fp": "c57802b5f03a9265",
+   "label": "Sefaria: Parshas Ki Sisa, Exodus 30:11–34:35"
+  },
+  "R6121": {
+   "fp": "2dc2ce4e206451d3",
+   "label": "Sefaria: Parshas Vayakhel, Exodus 35:1–38:20"
+  },
+  "R6122": {
+   "fp": "5c49162866937000",
+   "label": "Sefaria: Parshas Pekudei, Exodus 38:21–40:38"
+  },
+  "R6123": {
+   "fp": "b2b3f33ff685c839",
+   "label": "Sefaria: Parshas Vayikra, Leviticus 1:1–5:26"
+  },
+  "R6124": {
+   "fp": "75b983f28d5d99b8",
+   "label": "Sefaria: Parshas Tzav, Leviticus 6:1–8:36"
+  },
+  "R6125": {
+   "fp": "e82808d8b3b3b91b",
+   "label": "Sefaria: Parshas Shemini, Leviticus 9:1–11:47"
+  },
+  "R6126": {
+   "fp": "12c235b1b0c9cf6a",
+   "label": "Sefaria: Parshas Tazria, Leviticus 12:1–13:59"
+  },
+  "R6127": {
+   "fp": "499cd6fc76258882",
+   "label": "Sefaria: Parshas Metzora, Leviticus 14:1–15:33"
+  },
+  "R6128": {
+   "fp": "0ac4bf4ef0967aeb",
+   "label": "Sefaria: Parshas Acharei Mos, Leviticus 16:1–18:30"
+  },
+  "R6129": {
+   "fp": "3ba2eced90f8607b",
+   "label": "Sefaria: Parshas Kedoshim, Leviticus 19:1–20:27"
+  },
+  "R6130": {
+   "fp": "d0e7d431fea4489f",
+   "label": "Sefaria: Parshas Emor, Leviticus 21:1–24:23"
+  },
+  "R6131": {
+   "fp": "86b45fb96f3260cc",
+   "label": "Sefaria: Parshas Behar, Leviticus 25:1–26:2"
+  },
+  "R6132": {
+   "fp": "0a01e356191120ac",
+   "label": "Sefaria: Parshas Bechukosai, Leviticus 26:3–27:34"
+  },
+  "R6133": {
+   "fp": "654992ae794f38f7",
+   "label": "Sefaria: Parshas Bamidbar, Numbers 1:1–4:20"
+  },
+  "R6134": {
+   "fp": "af2d69f925cf372d",
+   "label": "Sefaria: Parshas Naso, Numbers 4:21–7:89"
+  },
+  "R6135": {
+   "fp": "10c27e1e41592e0d",
+   "label": "Sefaria: Parshas Beha’aloscha, Numbers 8:1–12:16"
+  },
+  "R6136": {
+   "fp": "f2e79809c852816f",
+   "label": "Sefaria: Parshas Shelach, Numbers 13:1–15:41"
+  },
+  "R6137": {
+   "fp": "3d4dd5015303d8e2",
+   "label": "Sefaria: Parshas Korach, Numbers 16:1–18:32"
+  },
+  "R6138": {
+   "fp": "73827bb7d40d2d76",
+   "label": "Sefaria: Parshas Chukas, Numbers 19:1–22:1"
+  },
+  "R6139": {
+   "fp": "16937a27529ad0e1",
+   "label": "Sefaria: Parshas Balak, Numbers 22:2–25:9"
+  },
+  "R6140": {
+   "fp": "cd544c556003b366",
+   "label": "Sefaria: Parshas Pinchas, Numbers 25:10–30:1"
+  },
+  "R6141": {
+   "fp": "b26f590d3ccfb293",
+   "label": "Sefaria: Parshas Matos, Numbers 30:2–32:42"
+  },
+  "R6142": {
+   "fp": "b7922fe3c23d0a53",
+   "label": "Sefaria: Parshas Masei, Numbers 33:1–36:13"
+  },
+  "R6143": {
+   "fp": "f5a2f6b014b1407e",
+   "label": "Sefaria: Parshas Devarim, Deuteronomy 1:1–3:22"
+  },
+  "R6144": {
+   "fp": "d1d8fa29113c7fbb",
+   "label": "Sefaria: Parshas Va’eschanan, Deuteronomy 3:23–7:11"
+  },
+  "R6145": {
+   "fp": "4942eb42a6f1d26b",
+   "label": "Sefaria: Parshas Eikev, Deuteronomy 7:12–11:25"
+  },
+  "R6146": {
+   "fp": "751c669f593ea7e1",
+   "label": "Sefaria: Parshas Re’eh, Deuteronomy 11:26–16:17"
+  },
+  "R6147": {
+   "fp": "360c22816eb0d7a3",
+   "label": "Sefaria: Parshas Shoftim, Deuteronomy 16:18–21:9"
+  },
+  "R6148": {
+   "fp": "6f7806c9ab986ffb",
+   "label": "Sefaria: Parshas Ki Seitzei, Deuteronomy 21:10–25:19"
+  },
+  "R6149": {
+   "fp": "d72d327c284bba35",
+   "label": "Sefaria: Parshas Ki Savo, Deuteronomy 26:1–29:8"
+  },
+  "R6150": {
+   "fp": "95d2dbc3846c72bd",
+   "label": "Sefaria: Parshas Nitzavim, Deuteronomy 29:9–30:20"
+  },
+  "R6151": {
+   "fp": "d720ef043ecb643b",
+   "label": "Sefaria: Parshas Vayeilech, Deuteronomy 31:1–31:30"
+  },
+  "R6152": {
+   "fp": "a4a7def962af7a81",
+   "label": "Sefaria: Parshas Ha’azinu, Deuteronomy 32:1–32:52"
+  },
+  "R6153": {
+   "fp": "9b15484d16c627ad",
+   "label": "Sefaria: Parshas Vezos Haberachah, Deuteronomy 33:1–34:12"
+  },
+  "R6154": {
+   "fp": "34c358940bd19174",
+   "label": "Sefaria: Shemos 1"
+  },
+  "R6155": {
+   "fp": "a8d007ea5239577f",
+   "label": "Sefaria: Shemos 2"
+  },
+  "R6156": {
+   "fp": "ab49002c9cccf2c9",
+   "label": "Sefaria: Shemos 3"
+  },
+  "R6157": {
+   "fp": "9309be5328eaeaa6",
+   "label": "Sefaria: Shemos 4"
+  },
+  "R6158": {
+   "fp": "6ee8d7d83a7e1253",
+   "label": "Sefaria: Shemos 5"
+  },
+  "R6159": {
+   "fp": "cc636cac5553d4dd",
+   "label": "Sefaria: Shemos 6"
+  },
+  "R6160": {
+   "fp": "8ecb8d1b4b301a12",
+   "label": "Sefaria: Shemos 7"
+  },
+  "R6161": {
+   "fp": "dcd541d0af4ac1d8",
+   "label": "Sefaria: Shemos 8"
+  },
+  "R6162": {
+   "fp": "392ddc412e57a55d",
+   "label": "Sefaria: Shemos 9"
+  },
+  "R6163": {
+   "fp": "c05cdf82461d6d49",
+   "label": "Sefaria: Shemos 10"
+  },
+  "R6164": {
+   "fp": "2ecd811243923ee5",
+   "label": "Sefaria: Shemos 11"
+  },
+  "R6165": {
+   "fp": "e8a09ac26cf224d3",
+   "label": "Sefaria: Shemos 12"
+  },
+  "R6166": {
+   "fp": "ced1317c47f7b47e",
+   "label": "Sefaria: Shemos 13"
+  },
+  "R6167": {
+   "fp": "793fb5c307c74ef9",
+   "label": "Sefaria: Shemos 14"
+  },
+  "R6168": {
+   "fp": "293bcf4eb553b9cf",
+   "label": "Sefaria: Shemos 15"
+  },
+  "R6169": {
+   "fp": "6382c47a4a374818",
+   "label": "Sefaria: Shemos 16"
+  },
+  "R6170": {
+   "fp": "5d8165f5c6fbc9a7",
+   "label": "Sefaria: Shemos 17"
+  },
+  "R6171": {
+   "fp": "0b32b8e90245c5a2",
+   "label": "Sefaria: Shemos 18"
+  },
+  "R6172": {
+   "fp": "3034adae395d2be3",
+   "label": "Sefaria: Shemos 19"
+  },
+  "R6173": {
+   "fp": "868998896ce93c50",
+   "label": "Sefaria: Shemos 20"
+  },
+  "R6174": {
+   "fp": "bea6db3d6967958f",
+   "label": "Sefaria: Shemos 21"
+  },
+  "R6175": {
+   "fp": "96e02f2ead1daf9b",
+   "label": "Sefaria: Shemos 22"
+  },
+  "R6176": {
+   "fp": "4c2af57236862d3a",
+   "label": "Sefaria: Shemos 23"
+  },
+  "R6177": {
+   "fp": "2d2484021ab0056e",
+   "label": "Sefaria: Shemos 24"
+  },
+  "R6178": {
+   "fp": "11c374eb22e7305c",
+   "label": "Sefaria: Shemos 25"
+  },
+  "R6179": {
+   "fp": "7a861bf5db9b41dc",
+   "label": "Sefaria: Shemos 26"
+  },
+  "R6180": {
+   "fp": "fdaedda0df33bb1d",
+   "label": "Sefaria: Shemos 27"
+  },
+  "R6181": {
+   "fp": "540005fa60d12640",
+   "label": "Sefaria: Shemos 28"
+  },
+  "R6182": {
+   "fp": "9557969e9da1d79f",
+   "label": "Sefaria: Shemos 29"
+  },
+  "R6183": {
+   "fp": "2044c6c050ec721a",
+   "label": "Sefaria: Shemos 30"
+  },
+  "R6184": {
+   "fp": "e303b4bfcab104a2",
+   "label": "Sefaria: Shemos 31"
+  },
+  "R6185": {
+   "fp": "f6382bfd873484e0",
+   "label": "Sefaria: Shemos 32"
+  },
+  "R6186": {
+   "fp": "184a12d88b5e4cfc",
+   "label": "Sefaria: Shemos 33"
+  },
+  "R6187": {
+   "fp": "378da8285e440090",
+   "label": "Sefaria: Shemos 34"
+  },
+  "R6188": {
+   "fp": "1bd2a43ee0692b5b",
+   "label": "Sefaria: Shemos 35"
+  },
+  "R6189": {
+   "fp": "7ad64eff78ad854c",
+   "label": "Sefaria: Shemos 36"
+  },
+  "R6190": {
+   "fp": "410a08675b4a6610",
+   "label": "Sefaria: Shemos 37"
+  },
+  "R6191": {
+   "fp": "bace4e7d54a5fca0",
+   "label": "Sefaria: Shemos 38"
+  },
+  "R6192": {
+   "fp": "baa575a13092e506",
+   "label": "Sefaria: Shemos 39"
+  },
+  "R6193": {
+   "fp": "c3b0cc9a5f6b4a61",
+   "label": "Sefaria: Shemos 40"
+  },
+  "R6194": {
+   "fp": "0a9916934a77883b",
+   "label": "Sefaria: Shmuel I 1"
+  },
+  "R6195": {
+   "fp": "8388fde5c1660c07",
+   "label": "Sefaria: Shmuel I 2"
+  },
+  "R6196": {
+   "fp": "aef449c367ddb714",
+   "label": "Sefaria: Shmuel I 3"
+  },
+  "R6197": {
+   "fp": "def5e75db922dc1d",
+   "label": "Sefaria: Shmuel I 4"
+  },
+  "R6198": {
+   "fp": "de04d7c01e32fa64",
+   "label": "Sefaria: Shmuel I 5"
+  },
+  "R6199": {
+   "fp": "469ac271532f8683",
+   "label": "Sefaria: Shmuel I 6"
+  },
+  "R6200": {
+   "fp": "3dfa660b9f7b0b7f",
+   "label": "Sefaria: Shmuel I 7"
+  },
+  "R6201": {
+   "fp": "8c6e1224c95b0d7e",
+   "label": "Sefaria: Shmuel I 8"
+  },
+  "R6202": {
+   "fp": "f9b0507b4cd34454",
+   "label": "Sefaria: Shmuel I 9"
+  },
+  "R6203": {
+   "fp": "031b6c002313bca2",
+   "label": "Sefaria: Shmuel I 10"
+  },
+  "R6204": {
+   "fp": "f499dfae773ec853",
+   "label": "Sefaria: Shmuel I 11"
+  },
+  "R6205": {
+   "fp": "f59cdc89e5b944d5",
+   "label": "Sefaria: Shmuel I 12"
+  },
+  "R6206": {
+   "fp": "d78c5ffb700de145",
+   "label": "Sefaria: Shmuel I 13"
+  },
+  "R6207": {
+   "fp": "701f9bd5d8711dc5",
+   "label": "Sefaria: Shmuel I 14"
+  },
+  "R6208": {
+   "fp": "410be7027662272b",
+   "label": "Sefaria: Shmuel I 15"
+  },
+  "R6209": {
+   "fp": "f14e81f7ff77b532",
+   "label": "Sefaria: Shmuel I 16"
+  },
+  "R6210": {
+   "fp": "37a1444dd5f25d42",
+   "label": "Sefaria: Shmuel I 17"
+  },
+  "R6211": {
+   "fp": "040832758dc08c17",
+   "label": "Sefaria: Shmuel I 18"
+  },
+  "R6212": {
+   "fp": "fefbcb128ca576c6",
+   "label": "Sefaria: Shmuel I 19"
+  },
+  "R6213": {
+   "fp": "788330b26da98dc9",
+   "label": "Sefaria: Shmuel I 20"
+  },
+  "R6214": {
+   "fp": "40c19a4e8679ed95",
+   "label": "Sefaria: Shmuel I 21"
+  },
+  "R6215": {
+   "fp": "dbc30aa47216ff05",
+   "label": "Sefaria: Shmuel I 22"
+  },
+  "R6216": {
+   "fp": "2c6fefffa3c68920",
+   "label": "Sefaria: Shmuel I 23"
+  },
+  "R6217": {
+   "fp": "204126c5cdcab05a",
+   "label": "Sefaria: Shmuel I 24"
+  },
+  "R6218": {
+   "fp": "44e5af19201bebe5",
+   "label": "Sefaria: Shmuel I 25"
+  },
+  "R6219": {
+   "fp": "abffdef3a8bbe913",
+   "label": "Sefaria: Shmuel I 26"
+  },
+  "R6220": {
+   "fp": "fae21ddc56d2d0a6",
+   "label": "Sefaria: Shmuel I 27"
+  },
+  "R6221": {
+   "fp": "41613cbb4356ec95",
+   "label": "Sefaria: Shmuel I 28"
+  },
+  "R6222": {
+   "fp": "58b0dd8ab8397b66",
+   "label": "Sefaria: Shmuel I 29"
+  },
+  "R6223": {
+   "fp": "3febec068e1f660b",
+   "label": "Sefaria: Shmuel I 30"
+  },
+  "R6224": {
+   "fp": "6867b3b51dc1ea6f",
+   "label": "Sefaria: Shmuel I 31"
+  },
+  "R6225": {
+   "fp": "23569e1839bcc1b9",
+   "label": "Sefaria: Esther 1"
+  },
+  "R6226": {
+   "fp": "47bad58f874333fa",
+   "label": "Sefaria: Esther 2"
+  },
+  "R6227": {
+   "fp": "ecd8aae6c2520db3",
+   "label": "Sefaria: Esther 3"
+  },
+  "R6228": {
+   "fp": "7957823958b138a5",
+   "label": "Sefaria: Esther 4"
+  },
+  "R6229": {
+   "fp": "41cf2f8c1c318768",
+   "label": "Sefaria: Esther 5"
+  },
+  "R6230": {
+   "fp": "e66b8cd6c1a7bb66",
+   "label": "Sefaria: Esther 6"
+  },
+  "R6231": {
+   "fp": "8d87157df87095e2",
+   "label": "Sefaria: Esther 7"
+  },
+  "R6232": {
+   "fp": "62b3ad71510fdef1",
+   "label": "Sefaria: Esther 8"
+  },
+  "R6233": {
+   "fp": "87ca6c53d33795b0",
+   "label": "Sefaria: Esther 9"
+  },
+  "R6234": {
+   "fp": "53fe379496144ca6",
+   "label": "Sefaria: Esther 10"
+  },
+  "R6235": {
+   "fp": "c703a1b135ca903d",
+   "label": "Sefaria: Mishnah Taanis 1"
+  },
+  "R6236": {
+   "fp": "e3afdf7ff85404f4",
+   "label": "Sefaria: Mishnah Taanis 2"
+  },
+  "R6237": {
+   "fp": "ebe089c6cf1bbc74",
+   "label": "Sefaria: Mishnah Taanis 3"
+  },
+  "R6238": {
+   "fp": "2f7d1269e4d8ba3d",
+   "label": "Sefaria: Mishnah Taanis 4"
+  },
+  "R6239": {
+   "fp": "9443f32c73a585dd",
+   "label": "Sefaria: Mishnah Uktzin 1"
+  },
+  "R6240": {
+   "fp": "2f6c90dcff9dbcf0",
+   "label": "Sefaria: Mishnah Uktzin 2"
+  },
+  "R6241": {
+   "fp": "ee46e1f6feb8bb17",
+   "label": "Sefaria: Mishnah Uktzin 3"
+  },
+  "R6242": {
+   "fp": "954fa8cb9c56c52c",
+   "label": "Sefaria: Mishnah Peah 1"
+  },
+  "R6243": {
+   "fp": "fd4bd09a27abb1b7",
+   "label": "Sefaria: Mishnah Peah 2"
+  },
+  "R6244": {
+   "fp": "cd3f9482433c2eb6",
+   "label": "Sefaria: Mishnah Peah 3"
+  },
+  "R6245": {
+   "fp": "a4ffa7a9bde1c445",
+   "label": "Sefaria: Mishnah Peah 4"
+  },
+  "R6246": {
+   "fp": "0339550a01dcf6c0",
+   "label": "Sefaria: Mishnah Peah 5"
+  },
+  "R6247": {
+   "fp": "772b7b1669ce37e5",
+   "label": "Sefaria: Mishnah Peah 6"
+  },
+  "R6248": {
+   "fp": "14f1a75d716def7d",
+   "label": "Sefaria: Mishnah Peah 7"
+  },
+  "R6249": {
+   "fp": "beb70612026a2b29",
+   "label": "Sefaria: Mishnah Peah 8"
+  },
+  "R6250": {
+   "fp": "ffb9d40583d2067e",
+   "label": "Sefaria: Mishnah Demai 1"
+  },
+  "R6251": {
+   "fp": "9793580bda404f7d",
+   "label": "Sefaria: Mishnah Demai 2"
+  },
+  "R6252": {
+   "fp": "092d1881b29ea5c9",
+   "label": "Sefaria: Mishnah Demai 3"
+  },
+  "R6253": {
+   "fp": "c6718ff09459fe41",
+   "label": "Sefaria: Mishnah Demai 4"
+  },
+  "R6254": {
+   "fp": "5f4dd9bd5628d29d",
+   "label": "Sefaria: Mishnah Demai 5"
+  },
+  "R6255": {
+   "fp": "c5fdb9d590fc491d",
+   "label": "Sefaria: Mishnah Demai 6"
+  },
+  "R6256": {
+   "fp": "d42b58f6ac0be91e",
+   "label": "Sefaria: Mishnah Demai 7"
+  },
+  "R6257": {
+   "fp": "1503426339851d50",
+   "label": "Sefaria: Mishnah Kilayim 1"
+  },
+  "R6258": {
+   "fp": "971a25f4f6d43230",
+   "label": "Sefaria: Mishnah Kilayim 2"
+  },
+  "R6259": {
+   "fp": "1fb35365f512099b",
+   "label": "Sefaria: Mishnah Kilayim 3"
+  },
+  "R6260": {
+   "fp": "0070d634b1d35eec",
+   "label": "Sefaria: Mishnah Kilayim 4"
+  },
+  "R6261": {
+   "fp": "4437269373a913b8",
+   "label": "Sefaria: Mishnah Kilayim 5"
+  },
+  "R6262": {
+   "fp": "7170678909134b8f",
+   "label": "Sefaria: Mishnah Kilayim 6"
+  },
+  "R6263": {
+   "fp": "706e3eeed99e91c7",
+   "label": "Sefaria: Mishnah Kilayim 7"
+  },
+  "R6264": {
+   "fp": "55647b1375de4689",
+   "label": "Sefaria: Mishnah Kilayim 8"
+  },
+  "R6265": {
+   "fp": "9c6604d3c3737da1",
+   "label": "Sefaria: Mishnah Kilayim 9"
+  },
+  "R6266": {
+   "fp": "83e5ee4ec7c4ce0c",
+   "label": "Sefaria: Mishnah Sheviis 1"
+  },
+  "R6267": {
+   "fp": "9ee8fc5a317ffa2d",
+   "label": "Sefaria: Mishnah Sheviis 2"
+  },
+  "R6268": {
+   "fp": "4a815b96c8effe63",
+   "label": "Sefaria: Mishnah Sheviis 3"
+  },
+  "R6269": {
+   "fp": "dc54c6a9df27a5f5",
+   "label": "Sefaria: Mishnah Sheviis 4"
+  },
+  "R6270": {
+   "fp": "e6ded9581ff56678",
+   "label": "Sefaria: Mishnah Sheviis 5"
+  },
+  "R6271": {
+   "fp": "250be35a831b10bf",
+   "label": "Sefaria: Mishnah Sheviis 6"
+  },
+  "R6272": {
+   "fp": "280e8e1609d590dd",
+   "label": "Sefaria: Mishnah Sheviis 7"
+  },
+  "R6273": {
+   "fp": "ea3121b30f90e02e",
+   "label": "Sefaria: Mishnah Sheviis 8"
+  },
+  "R6274": {
+   "fp": "d035349272e73774",
+   "label": "Sefaria: Mishnah Sheviis 9"
+  },
+  "R6275": {
+   "fp": "d8bfb4f46f2f4e35",
+   "label": "Sefaria: Mishnah Sheviis 10"
+  },
+  "R6276": {
+   "fp": "a067acf2cc31c143",
+   "label": "Sefaria: Mishnah Terumos 1"
+  },
+  "R6277": {
+   "fp": "b9ff10fb6e446710",
+   "label": "Sefaria: Mishnah Terumos 2"
+  },
+  "R6278": {
+   "fp": "6ad2ffdb8450375c",
+   "label": "Sefaria: Mishnah Terumos 3"
+  },
+  "R6279": {
+   "fp": "c1478c1af5d954ec",
+   "label": "Sefaria: Mishnah Terumos 4"
+  },
+  "R6280": {
+   "fp": "69dbb9e826713857",
+   "label": "Sefaria: Mishnah Terumos 5"
+  },
+  "R6281": {
+   "fp": "f4a529a1e0fd7aab",
+   "label": "Sefaria: Mishnah Terumos 6"
+  },
+  "R6282": {
+   "fp": "3de286a0295df70d",
+   "label": "Sefaria: Mishnah Terumos 7"
+  },
+  "R6283": {
+   "fp": "9c7dabc1c0f94a80",
+   "label": "Sefaria: Mishnah Terumos 8"
+  },
+  "R6284": {
+   "fp": "790e01a81ab478d1",
+   "label": "Sefaria: Mishnah Terumos 9"
+  },
+  "R6285": {
+   "fp": "591491780d0bb4fe",
+   "label": "Sefaria: Mishnah Terumos 10"
+  },
+  "R6286": {
+   "fp": "c93c8eedd3c7ecb8",
+   "label": "Sefaria: Mishnah Terumos 11"
+  },
+  "R6287": {
+   "fp": "7324edd1bacac4e2",
+   "label": "Sefaria: Mishnah Maasros 1"
+  },
+  "R6288": {
+   "fp": "eb6899008b9150ee",
+   "label": "Sefaria: Mishnah Maasros 2"
+  },
+  "R6289": {
+   "fp": "d2abf018ac4c851d",
+   "label": "Sefaria: Mishnah Maasros 3"
+  },
+  "R6290": {
+   "fp": "5284f3f0e567a570",
+   "label": "Sefaria: Mishnah Maasros 4"
+  },
+  "R6291": {
+   "fp": "218482b9203a6c3f",
+   "label": "Sefaria: Mishnah Maasros 5"
+  },
+  "R6292": {
+   "fp": "e964c40f8f355c2a",
+   "label": "Sefaria: Mishnah Maaser Sheni 1"
+  },
+  "R6293": {
+   "fp": "0e949444055320c6",
+   "label": "Sefaria: Mishnah Maaser Sheni 2"
+  },
+  "R6294": {
+   "fp": "fce562c1c760e209",
+   "label": "Sefaria: Mishnah Maaser Sheni 3"
+  },
+  "R6295": {
+   "fp": "96eb527526b9f8ca",
+   "label": "Sefaria: Mishnah Maaser Sheni 4"
+  },
+  "R6296": {
+   "fp": "ad602e1d3648c2bf",
+   "label": "Sefaria: Mishnah Maaser Sheni 5"
+  },
+  "R6297": {
+   "fp": "98b3639917d36fcb",
+   "label": "Sefaria: Mishnah Challah 1"
+  },
+  "R6298": {
+   "fp": "a37f6f32e34efc4d",
+   "label": "Sefaria: Mishnah Challah 2"
+  },
+  "R6299": {
+   "fp": "761ec44dc70cc4d0",
+   "label": "Sefaria: Mishnah Challah 3"
+  },
+  "R6300": {
+   "fp": "818f5bbc539d8c18",
+   "label": "Sefaria: Mishnah Challah 4"
+  },
+  "R6301": {
+   "fp": "c953d315d4a0c15d",
+   "label": "Sefaria: Mishnah Orlah 1"
+  },
+  "R6302": {
+   "fp": "5260c92e7a21168f",
+   "label": "Sefaria: Mishnah Orlah 2"
+  },
+  "R6303": {
+   "fp": "8287e42056576ef5",
+   "label": "Sefaria: Mishnah Orlah 3"
+  },
+  "R6304": {
+   "fp": "8925805fe457170b",
+   "label": "Sefaria: Mishnah Bikkurim 1"
+  },
+  "R6305": {
+   "fp": "7055efedaf24c36e",
+   "label": "Sefaria: Mishnah Bikkurim 2"
+  },
+  "R6306": {
+   "fp": "9aa4f9e356062a2a",
+   "label": "Sefaria: Mishnah Bikkurim 3"
+  },
+  "R6307": {
+   "fp": "29573bdac2450abe",
+   "label": "Sefaria: Mishnah Bikkurim 4"
+  },
+  "R6308": {
+   "fp": "a66dca892b7f6583",
+   "label": "Sefaria: Mishnah Shabbos 1"
+  },
+  "R6309": {
+   "fp": "6fe27d52d7f7f2ad",
+   "label": "Sefaria: Mishnah Shabbos 2"
+  },
+  "R6310": {
+   "fp": "a2978e3f1c4c3def",
+   "label": "Sefaria: Mishnah Shabbos 3"
+  },
+  "R6311": {
+   "fp": "c8e7aff7ca78a99c",
+   "label": "Sefaria: Mishnah Shabbos 4"
+  },
+  "R6312": {
+   "fp": "a930bfec5fd3c577",
+   "label": "Sefaria: Mishnah Shabbos 5"
+  },
+  "R6313": {
+   "fp": "3d03196e24671613",
+   "label": "Sefaria: Mishnah Shabbos 6"
+  },
+  "R6314": {
+   "fp": "e532b5dc66fd1832",
+   "label": "Sefaria: Mishnah Shabbos 7"
+  },
+  "R6315": {
+   "fp": "91b577a6cfeb931b",
+   "label": "Sefaria: Mishnah Shabbos 8"
+  },
+  "R6316": {
+   "fp": "08d8ab239f3b2356",
+   "label": "Sefaria: Mishnah Shabbos 9"
+  },
+  "R6317": {
+   "fp": "80be41bc69809901",
+   "label": "Sefaria: Mishnah Shabbos 10"
+  },
+  "R6318": {
+   "fp": "9a20241eba5ec4ef",
+   "label": "Sefaria: Mishnah Shabbos 11"
+  },
+  "R6319": {
+   "fp": "889a6c6ba6e8b3ad",
+   "label": "Sefaria: Mishnah Shabbos 12"
+  },
+  "R6320": {
+   "fp": "757706a729fc6984",
+   "label": "Sefaria: Mishnah Shabbos 13"
+  },
+  "R6321": {
+   "fp": "0d7c7365e7dab13e",
+   "label": "Sefaria: Mishnah Shabbos 14"
+  },
+  "R6322": {
+   "fp": "2ac3f38f7a93667e",
+   "label": "Sefaria: Mishnah Shabbos 15"
+  },
+  "R6323": {
+   "fp": "98a45c3f7a257168",
+   "label": "Sefaria: Mishnah Shabbos 16"
+  },
+  "R6324": {
+   "fp": "9ce1b0d22f01dfb5",
+   "label": "Sefaria: Mishnah Shabbos 17"
+  },
+  "R6325": {
+   "fp": "e7824adc9dca58f1",
+   "label": "Sefaria: Mishnah Shabbos 18"
+  },
+  "R6326": {
+   "fp": "3023ea6be8a08715",
+   "label": "Sefaria: Mishnah Shabbos 19"
+  },
+  "R6327": {
+   "fp": "52a18d7d44e35bb8",
+   "label": "Sefaria: Mishnah Shabbos 20"
+  },
+  "R6328": {
+   "fp": "a608fc89f6f92241",
+   "label": "Sefaria: Mishnah Shabbos 21"
+  },
+  "R6329": {
+   "fp": "857c06c4157045be",
+   "label": "Sefaria: Mishnah Shabbos 22"
+  },
+  "R6330": {
+   "fp": "2425b39665cd3a83",
+   "label": "Sefaria: Mishnah Shabbos 23"
+  },
+  "R6331": {
+   "fp": "e1e41efbf29aa9e8",
+   "label": "Sefaria: Mishnah Shabbos 24"
+  },
+  "R6332": {
+   "fp": "76b3ee5d6b99bacf",
+   "label": "Sefaria: Mishnah Eruvin 1"
+  },
+  "R6333": {
+   "fp": "3c4ba4d6be4a1a3a",
+   "label": "Sefaria: Mishnah Eruvin 2"
+  },
+  "R6334": {
+   "fp": "6a8e0f944ef8da91",
+   "label": "Sefaria: Mishnah Eruvin 3"
+  },
+  "R6335": {
+   "fp": "b37e055f1bd1b680",
+   "label": "Sefaria: Mishnah Eruvin 4"
+  },
+  "R6336": {
+   "fp": "b8851e7be29dc904",
+   "label": "Sefaria: Mishnah Eruvin 5"
+  },
+  "R6337": {
+   "fp": "f5315a300023f6f3",
+   "label": "Sefaria: Mishnah Eruvin 6"
+  },
+  "R6338": {
+   "fp": "2fb8cbf302711d3a",
+   "label": "Sefaria: Mishnah Eruvin 7"
+  },
+  "R6339": {
+   "fp": "5a8264c8c29ba1cd",
+   "label": "Sefaria: Mishnah Eruvin 8"
+  },
+  "R6340": {
+   "fp": "e207f494b29fcdaf",
+   "label": "Sefaria: Mishnah Eruvin 9"
+  },
+  "R6341": {
+   "fp": "43d624a09c9aefe6",
+   "label": "Sefaria: Mishnah Eruvin 10"
+  },
+  "R6342": {
+   "fp": "4656a4b665f165e4",
+   "label": "Sefaria: Mishnah Pesachim 1"
+  },
+  "R6343": {
+   "fp": "6d5087eb3d02d333",
+   "label": "Sefaria: Mishnah Pesachim 2"
+  },
+  "R6344": {
+   "fp": "be9ff275d85ad3de",
+   "label": "Sefaria: Mishnah Pesachim 3"
+  },
+  "R6345": {
+   "fp": "dc31198c3554f557",
+   "label": "Sefaria: Mishnah Pesachim 4"
+  },
+  "R6346": {
+   "fp": "acf4538878e9eff2",
+   "label": "Sefaria: Mishnah Pesachim 5"
+  },
+  "R6347": {
+   "fp": "5ebc959da6ba01a5",
+   "label": "Sefaria: Mishnah Pesachim 6"
+  },
+  "R6348": {
+   "fp": "762bcf4cd266305e",
+   "label": "Sefaria: Mishnah Pesachim 7"
+  },
+  "R6349": {
+   "fp": "8743c3beae567e0f",
+   "label": "Sefaria: Mishnah Pesachim 8"
+  },
+  "R6350": {
+   "fp": "29277efee4be0506",
+   "label": "Sefaria: Mishnah Pesachim 9"
+  },
+  "R6351": {
+   "fp": "30795258ad8ab958",
+   "label": "Sefaria: Mishnah Pesachim 10"
+  },
+  "R6352": {
+   "fp": "709f4d0ebc0117d0",
+   "label": "Sefaria: Mishnah Shekalim 1"
+  },
+  "R6353": {
+   "fp": "67e25f210ced67f9",
+   "label": "Sefaria: Mishnah Shekalim 2"
+  },
+  "R6354": {
+   "fp": "90f5557a0ef3d3cc",
+   "label": "Sefaria: Mishnah Shekalim 3"
+  },
+  "R6355": {
+   "fp": "61c3b210837cba3a",
+   "label": "Sefaria: Mishnah Shekalim 4"
+  },
+  "R6356": {
+   "fp": "b6e22f41a818a2c2",
+   "label": "Sefaria: Mishnah Shekalim 5"
+  },
+  "R6357": {
+   "fp": "145bc8ddfdadb334",
+   "label": "Sefaria: Mishnah Shekalim 6"
+  },
+  "R6358": {
+   "fp": "8e29ca68cbbfada5",
+   "label": "Sefaria: Mishnah Shekalim 7"
+  },
+  "R6359": {
+   "fp": "97ae06d24eec4337",
+   "label": "Sefaria: Mishnah Shekalim 8"
+  },
+  "R6360": {
+   "fp": "3012e8250039de92",
+   "label": "Sefaria: Mishnah Yoma 1"
+  },
+  "R6361": {
+   "fp": "d2c09b3562b155d3",
+   "label": "Sefaria: Mishnah Yoma 2"
+  },
+  "R6362": {
+   "fp": "c7f742f5dcadf4e8",
+   "label": "Sefaria: Mishnah Yoma 3"
+  },
+  "R6363": {
+   "fp": "a83f6f1c191da6ff",
+   "label": "Sefaria: Mishnah Yoma 4"
+  },
+  "R6364": {
+   "fp": "ae7a2a036c3cf84a",
+   "label": "Sefaria: Mishnah Yoma 5"
+  },
+  "R6365": {
+   "fp": "0493c27f231f03b7",
+   "label": "Sefaria: Mishnah Yoma 6"
+  },
+  "R6366": {
+   "fp": "eecdaad4170b592e",
+   "label": "Sefaria: Mishnah Yoma 7"
+  },
+  "R6367": {
+   "fp": "689f6c376f405b81",
+   "label": "Sefaria: Mishnah Yoma 8"
+  },
+  "R6368": {
+   "fp": "c1031e9e8292701c",
+   "label": "Sefaria: Mishnah Sukkah 1"
+  },
+  "R6369": {
+   "fp": "9f6444b237b477cf",
+   "label": "Sefaria: Mishnah Sukkah 2"
+  },
+  "R6370": {
+   "fp": "81b5edbe6a52d379",
+   "label": "Sefaria: Mishnah Sukkah 3"
+  },
+  "R6371": {
+   "fp": "ec035fc06134ea5d",
+   "label": "Sefaria: Mishnah Sukkah 4"
+  },
+  "R6372": {
+   "fp": "7ba9e476c75ee0ac",
+   "label": "Sefaria: Mishnah Sukkah 5"
+  },
+  "R6373": {
+   "fp": "574d64a9d75fe40d",
+   "label": "Sefaria: Mishnah Beitzah 1"
+  },
+  "R6374": {
+   "fp": "38f19e979bce4c44",
+   "label": "Sefaria: Mishnah Beitzah 2"
+  },
+  "R6375": {
+   "fp": "f2714e315247c061",
+   "label": "Sefaria: Mishnah Beitzah 3"
+  },
+  "R6376": {
+   "fp": "a5f1fdac6cc6d5e5",
+   "label": "Sefaria: Mishnah Beitzah 4"
+  },
+  "R6377": {
+   "fp": "db8b978941171535",
+   "label": "Sefaria: Mishnah Beitzah 5"
+  },
+  "R6378": {
+   "fp": "683a8162cf99bd91",
+   "label": "Sefaria: Mishnah Rosh Hashanah 1"
+  },
+  "R6379": {
+   "fp": "e6e8fe3ed71bfaef",
+   "label": "Sefaria: Mishnah Rosh Hashanah 2"
+  },
+  "R6380": {
+   "fp": "75021410a88c317a",
+   "label": "Sefaria: Mishnah Rosh Hashanah 3"
+  },
+  "R6381": {
+   "fp": "d2d656698d70f83f",
+   "label": "Sefaria: Mishnah Rosh Hashanah 4"
+  },
+  "R6382": {
+   "fp": "2c373a2d4a4d245d",
+   "label": "Sefaria: Mishnah Megillah 1"
+  },
+  "R6383": {
+   "fp": "43386a69a7da95ac",
+   "label": "Sefaria: Mishnah Megillah 2"
+  },
+  "R6384": {
+   "fp": "42911f371305552b",
+   "label": "Sefaria: Mishnah Megillah 3"
+  },
+  "R6385": {
+   "fp": "6066fee3b1132139",
+   "label": "Sefaria: Mishnah Megillah 4"
+  },
+  "R6386": {
+   "fp": "50742f4a8e325a67",
+   "label": "Sefaria: Mishnah Moed Katan 1"
+  },
+  "R6387": {
+   "fp": "35f33f5a6c5b8930",
+   "label": "Sefaria: Mishnah Moed Katan 2"
+  },
+  "R6388": {
+   "fp": "3e003e78d719181d",
+   "label": "Sefaria: Mishnah Moed Katan 3"
+  },
+  "R6389": {
+   "fp": "dbb95c1beb4c2f87",
+   "label": "Sefaria: Mishnah Chagigah 1"
+  },
+  "R6390": {
+   "fp": "2107e4949ccb0a50",
+   "label": "Sefaria: Mishnah Chagigah 2"
+  },
+  "R6391": {
+   "fp": "311f97419018535f",
+   "label": "Sefaria: Mishnah Chagigah 3"
+  },
+  "R6392": {
+   "fp": "70f8f96def0e33c8",
+   "label": "Sefaria: Mishnah Yevamos 1"
+  },
+  "R6393": {
+   "fp": "49ed08a2911726cd",
+   "label": "Sefaria: Mishnah Yevamos 2"
+  },
+  "R6394": {
+   "fp": "cde05cb324a214e4",
+   "label": "Sefaria: Mishnah Yevamos 3"
+  },
+  "R6395": {
+   "fp": "ed478f91e59fbc80",
+   "label": "Sefaria: Mishnah Yevamos 4"
+  },
+  "R6396": {
+   "fp": "e8b2687f92b34b1b",
+   "label": "Sefaria: Mishnah Yevamos 5"
+  },
+  "R6397": {
+   "fp": "89e39c3d4a6d305a",
+   "label": "Sefaria: Mishnah Yevamos 6"
+  },
+  "R6398": {
+   "fp": "2ad14dbe6b9757fc",
+   "label": "Sefaria: Mishnah Yevamos 7"
+  },
+  "R6399": {
+   "fp": "19dca0951eb4952d",
+   "label": "Sefaria: Mishnah Yevamos 8"
+  },
+  "R6400": {
+   "fp": "8e0cd1c583a94765",
+   "label": "Sefaria: Mishnah Yevamos 9"
+  },
+  "R6401": {
+   "fp": "96157f73126597e5",
+   "label": "Sefaria: Mishnah Yevamos 10"
+  },
+  "R6402": {
+   "fp": "4882050df10a60b7",
+   "label": "Sefaria: Mishnah Yevamos 11"
+  },
+  "R6403": {
+   "fp": "e31970c122796475",
+   "label": "Sefaria: Mishnah Yevamos 12"
+  },
+  "R6404": {
+   "fp": "d835edabefb06db9",
+   "label": "Sefaria: Mishnah Yevamos 13"
+  },
+  "R6405": {
+   "fp": "375c660d01a82d2b",
+   "label": "Sefaria: Mishnah Yevamos 14"
+  },
+  "R6406": {
+   "fp": "2c99b33914a5f139",
+   "label": "Sefaria: Mishnah Yevamos 15"
+  },
+  "R6407": {
+   "fp": "8a8f51ac67ed75d9",
+   "label": "Sefaria: Mishnah Yevamos 16"
+  },
+  "R6408": {
+   "fp": "19ee2aea5ee1fa45",
+   "label": "Sefaria: Mishnah Kesubos 1"
+  },
+  "R6409": {
+   "fp": "2a65246a062fbe80",
+   "label": "Sefaria: Mishnah Kesubos 2"
+  },
+  "R6410": {
+   "fp": "6c770a4c82a8213f",
+   "label": "Sefaria: Mishnah Kesubos 3"
+  },
+  "R6411": {
+   "fp": "5a7067361e9cc612",
+   "label": "Sefaria: Mishnah Kesubos 4"
+  },
+  "R6412": {
+   "fp": "02f7d62748e4d8cb",
+   "label": "Sefaria: Mishnah Kesubos 5"
+  },
+  "R6413": {
+   "fp": "1e13048c2c7228cb",
+   "label": "Sefaria: Mishnah Kesubos 6"
+  },
+  "R6414": {
+   "fp": "4216aa7e45943d95",
+   "label": "Sefaria: Mishnah Kesubos 7"
+  },
+  "R6415": {
+   "fp": "a2e636be9c996ea5",
+   "label": "Sefaria: Mishnah Kesubos 8"
+  },
+  "R6416": {
+   "fp": "d4203399e9e92a51",
+   "label": "Sefaria: Mishnah Kesubos 9"
+  },
+  "R6417": {
+   "fp": "1d16bd230f453bc6",
+   "label": "Sefaria: Mishnah Kesubos 10"
+  },
+  "R6418": {
+   "fp": "f120eb2a235444b4",
+   "label": "Sefaria: Mishnah Kesubos 11"
+  },
+  "R6419": {
+   "fp": "81f80e35b34e20d5",
+   "label": "Sefaria: Mishnah Kesubos 12"
+  },
+  "R6420": {
+   "fp": "212e28d00e134bad",
+   "label": "Sefaria: Mishnah Kesubos 13"
+  },
+  "R6421": {
+   "fp": "2a7903bc49d20afd",
+   "label": "Sefaria: Mishnah Nedarim 1"
+  },
+  "R6422": {
+   "fp": "36a011e6f7e41b88",
+   "label": "Sefaria: Mishnah Nedarim 2"
+  },
+  "R6423": {
+   "fp": "ab030708bf54d987",
+   "label": "Sefaria: Mishnah Nedarim 3"
+  },
+  "R6424": {
+   "fp": "cd704ae6e245ba4f",
+   "label": "Sefaria: Mishnah Nedarim 4"
+  },
+  "R6425": {
+   "fp": "32588a6309c47742",
+   "label": "Sefaria: Mishnah Nedarim 5"
+  },
+  "R6426": {
+   "fp": "be12fb45a28bb0c3",
+   "label": "Sefaria: Mishnah Nedarim 6"
+  },
+  "R6427": {
+   "fp": "32fafdb2d48d7e09",
+   "label": "Sefaria: Mishnah Nedarim 7"
+  },
+  "R6428": {
+   "fp": "618b0f40928b6c15",
+   "label": "Sefaria: Mishnah Nedarim 8"
+  },
+  "R6429": {
+   "fp": "b73b1d23d61bcd99",
+   "label": "Sefaria: Mishnah Nedarim 9"
+  },
+  "R6430": {
+   "fp": "6721853d56daae33",
+   "label": "Sefaria: Mishnah Nedarim 10"
+  },
+  "R6431": {
+   "fp": "398e968bbb1ed577",
+   "label": "Sefaria: Mishnah Nedarim 11"
+  },
+  "R6432": {
+   "fp": "6acdce0a6ab48136",
+   "label": "Sefaria: Mishnah Nazir 1"
+  },
+  "R6433": {
+   "fp": "a91cbc8781f66205",
+   "label": "Sefaria: Mishnah Nazir 2"
+  },
+  "R6434": {
+   "fp": "617e3714148501d4",
+   "label": "Sefaria: Mishnah Nazir 3"
+  },
+  "R6435": {
+   "fp": "832bf525f5cc6560",
+   "label": "Sefaria: Mishnah Nazir 4"
+  },
+  "R6436": {
+   "fp": "98f08003e962c02b",
+   "label": "Sefaria: Mishnah Nazir 5"
+  },
+  "R6437": {
+   "fp": "0d138cf7b3730f3f",
+   "label": "Sefaria: Mishnah Nazir 6"
+  },
+  "R6438": {
+   "fp": "4934d2a3e341017b",
+   "label": "Sefaria: Mishnah Nazir 7"
+  },
+  "R6439": {
+   "fp": "4e84b8ad4d37b570",
+   "label": "Sefaria: Mishnah Nazir 8"
+  },
+  "R6440": {
+   "fp": "8a4bde2e143333c1",
+   "label": "Sefaria: Mishnah Nazir 9"
+  },
+  "R6441": {
+   "fp": "05608822b2b3a9b4",
+   "label": "Sefaria: Mishnah Sotah 1"
+  },
+  "R6442": {
+   "fp": "77b1bf19e48fc32b",
+   "label": "Sefaria: Mishnah Sotah 2"
+  },
+  "R6443": {
+   "fp": "3a3233f09fec96fd",
+   "label": "Sefaria: Mishnah Sotah 3"
+  },
+  "R6444": {
+   "fp": "f8f6bc0361c5f7af",
+   "label": "Sefaria: Mishnah Sotah 4"
+  },
+  "R6445": {
+   "fp": "68035063de262511",
+   "label": "Sefaria: Mishnah Sotah 5"
+  },
+  "R6446": {
+   "fp": "b296dad59a23622e",
+   "label": "Sefaria: Mishnah Sotah 6"
+  },
+  "R6447": {
+   "fp": "c49b66f0a9aa0eb2",
+   "label": "Sefaria: Mishnah Sotah 7"
+  },
+  "R6448": {
+   "fp": "08b6d74f305c9968",
+   "label": "Sefaria: Mishnah Sotah 8"
+  },
+  "R6449": {
+   "fp": "5b0b1d7c7b682f1d",
+   "label": "Sefaria: Mishnah Sotah 9"
+  },
+  "R6450": {
+   "fp": "467de1fc5a8c0696",
+   "label": "Sefaria: Mishnah Gittin 1"
+  },
+  "R6451": {
+   "fp": "9607f1648f6a4192",
+   "label": "Sefaria: Mishnah Gittin 2"
+  },
+  "R6452": {
+   "fp": "a22d31f5c4a31b11",
+   "label": "Sefaria: Mishnah Gittin 3"
+  },
+  "R6453": {
+   "fp": "44f3d9df3e303f5f",
+   "label": "Sefaria: Mishnah Gittin 4"
+  },
+  "R6454": {
+   "fp": "9e27513d840a0f9f",
+   "label": "Sefaria: Mishnah Gittin 5"
+  },
+  "R6455": {
+   "fp": "426fd4f04286094e",
+   "label": "Sefaria: Mishnah Gittin 6"
+  },
+  "R6456": {
+   "fp": "97abdce5d90113ad",
+   "label": "Sefaria: Mishnah Gittin 7"
+  },
+  "R6457": {
+   "fp": "267e46950e00c913",
+   "label": "Sefaria: Mishnah Gittin 8"
+  },
+  "R6458": {
+   "fp": "779615acbe2667ca",
+   "label": "Sefaria: Mishnah Gittin 9"
+  },
+  "R6459": {
+   "fp": "82c9797b90eb8070",
+   "label": "Sefaria: Mishnah Kiddushin 1"
+  },
+  "R6460": {
+   "fp": "fb3b355cee710ceb",
+   "label": "Sefaria: Mishnah Kiddushin 2"
+  },
+  "R6461": {
+   "fp": "14042fc57d1d1ab2",
+   "label": "Sefaria: Mishnah Kiddushin 3"
+  },
+  "R6462": {
+   "fp": "3192b055fc43d6ba",
+   "label": "Sefaria: Mishnah Kiddushin 4"
+  },
+  "R6463": {
+   "fp": "060617f9ed7ab20a",
+   "label": "Sefaria: Mishnah Bava Kamma 1"
+  },
+  "R6464": {
+   "fp": "ac8ff966e6c130e7",
+   "label": "Sefaria: Mishnah Bava Kamma 2"
+  },
+  "R6465": {
+   "fp": "ab8c6bdf46d09f9e",
+   "label": "Sefaria: Mishnah Bava Kamma 3"
+  },
+  "R6466": {
+   "fp": "8c4f8b86a73c557d",
+   "label": "Sefaria: Mishnah Bava Kamma 4"
+  },
+  "R6467": {
+   "fp": "bd45054c5bb28c5e",
+   "label": "Sefaria: Mishnah Bava Kamma 5"
+  },
+  "R6468": {
+   "fp": "02bce52ed794b02c",
+   "label": "Sefaria: Mishnah Bava Kamma 6"
+  },
+  "R6469": {
+   "fp": "a4a2ef0ccdf984e2",
+   "label": "Sefaria: Mishnah Bava Kamma 7"
+  },
+  "R6470": {
+   "fp": "e5a00c41c3f2b3fe",
+   "label": "Sefaria: Mishnah Bava Kamma 8"
+  },
+  "R6471": {
+   "fp": "7dd74a746ba41a74",
+   "label": "Sefaria: Mishnah Bava Kamma 9"
+  },
+  "R6472": {
+   "fp": "b0a4436759bd8979",
+   "label": "Sefaria: Mishnah Bava Kamma 10"
+  },
+  "R6473": {
+   "fp": "b837567dc0654d30",
+   "label": "Sefaria: Mishnah Bava Metzia 1"
+  },
+  "R6474": {
+   "fp": "ee3f55ea8de54908",
+   "label": "Sefaria: Mishnah Bava Metzia 2"
+  },
+  "R6475": {
+   "fp": "003e1bbec073e298",
+   "label": "Sefaria: Mishnah Bava Metzia 3"
+  },
+  "R6476": {
+   "fp": "44d0cb762243a25b",
+   "label": "Sefaria: Mishnah Bava Metzia 4"
+  },
+  "R6477": {
+   "fp": "f32cb0e11e1c1edd",
+   "label": "Sefaria: Mishnah Bava Metzia 5"
+  },
+  "R6478": {
+   "fp": "f5972f6e70fd895d",
+   "label": "Sefaria: Mishnah Bava Metzia 6"
+  },
+  "R6479": {
+   "fp": "d7c1a49a242d33d5",
+   "label": "Sefaria: Mishnah Bava Metzia 7"
+  },
+  "R6480": {
+   "fp": "5958fbae866178f6",
+   "label": "Sefaria: Mishnah Bava Metzia 8"
+  },
+  "R6481": {
+   "fp": "e4bb37974cb4b98e",
+   "label": "Sefaria: Mishnah Bava Metzia 9"
+  },
+  "R6482": {
+   "fp": "758452d5de2ccda4",
+   "label": "Sefaria: Mishnah Bava Metzia 10"
+  },
+  "R6483": {
+   "fp": "8da45ec049918dd0",
+   "label": "Sefaria: Mishnah Bava Basra 1"
+  },
+  "R6484": {
+   "fp": "40b97fa502365979",
+   "label": "Sefaria: Mishnah Bava Basra 2"
+  },
+  "R6485": {
+   "fp": "e09b51132df480be",
+   "label": "Sefaria: Mishnah Bava Basra 3"
+  },
+  "R6486": {
+   "fp": "13815307009a6ddd",
+   "label": "Sefaria: Mishnah Bava Basra 4"
+  },
+  "R6487": {
+   "fp": "a2e8afbb4ba7fbd1",
+   "label": "Sefaria: Mishnah Bava Basra 5"
+  },
+  "R6488": {
+   "fp": "f44306cc1e14c9a2",
+   "label": "Sefaria: Mishnah Bava Basra 6"
+  },
+  "R6489": {
+   "fp": "a63fb8d6b03be3ec",
+   "label": "Sefaria: Mishnah Bava Basra 7"
+  },
+  "R6490": {
+   "fp": "fb4786faf579ad89",
+   "label": "Sefaria: Mishnah Bava Basra 8"
+  },
+  "R6491": {
+   "fp": "cedb458a426e4db4",
+   "label": "Sefaria: Mishnah Bava Basra 9"
+  },
+  "R6492": {
+   "fp": "91da3b2887db2cea",
+   "label": "Sefaria: Mishnah Bava Basra 10"
+  },
+  "R6493": {
+   "fp": "11147909c123e0fe",
+   "label": "Sefaria: Mishnah Sanhedrin 1"
+  },
+  "R6494": {
+   "fp": "688620e313eb2e5f",
+   "label": "Sefaria: Mishnah Sanhedrin 2"
+  },
+  "R6495": {
+   "fp": "6d6c67a4c3e4f7a6",
+   "label": "Sefaria: Mishnah Sanhedrin 3"
+  },
+  "R6496": {
+   "fp": "9f839c22e53f121d",
+   "label": "Sefaria: Mishnah Sanhedrin 4"
+  },
+  "R6497": {
+   "fp": "3c8d77db589f3283",
+   "label": "Sefaria: Mishnah Sanhedrin 5"
+  },
+  "R6498": {
+   "fp": "79dfe3fd6a46b3f0",
+   "label": "Sefaria: Mishnah Sanhedrin 6"
+  },
+  "R6499": {
+   "fp": "448fda4855999baa",
+   "label": "Sefaria: Mishnah Sanhedrin 7"
+  },
+  "R6500": {
+   "fp": "9156ad96fb205683",
+   "label": "Sefaria: Mishnah Sanhedrin 8"
+  },
+  "R6501": {
+   "fp": "e48fe04376ad9771",
+   "label": "Sefaria: Mishnah Sanhedrin 9"
+  },
+  "R6502": {
+   "fp": "2fab5155cb542ae7",
+   "label": "Sefaria: Mishnah Sanhedrin 10"
+  },
+  "R6503": {
+   "fp": "54352095db6c698c",
+   "label": "Sefaria: Mishnah Sanhedrin 11"
+  },
+  "R6504": {
+   "fp": "561dba8cb31172a1",
+   "label": "Sefaria: Mishnah Makkos 1"
+  },
+  "R6505": {
+   "fp": "e762335cf5c56863",
+   "label": "Sefaria: Mishnah Makkos 2"
+  },
+  "R6506": {
+   "fp": "bc588f1ba3b7b5e9",
+   "label": "Sefaria: Mishnah Makkos 3"
+  },
+  "R6507": {
+   "fp": "2db31ec5cb4f9e66",
+   "label": "Sefaria: Mishnah Shevuos 1"
+  },
+  "R6508": {
+   "fp": "385cbfcf63132a73",
+   "label": "Sefaria: Mishnah Shevuos 2"
+  },
+  "R6509": {
+   "fp": "dbfad1e3eb976ce2",
+   "label": "Sefaria: Mishnah Shevuos 3"
+  },
+  "R6510": {
+   "fp": "6ad0385c7cc2fd43",
+   "label": "Sefaria: Mishnah Shevuos 4"
+  },
+  "R6511": {
+   "fp": "7732c89480a9ab8d",
+   "label": "Sefaria: Mishnah Shevuos 5"
+  },
+  "R6512": {
+   "fp": "54591b94789263b9",
+   "label": "Sefaria: Mishnah Shevuos 6"
+  },
+  "R6513": {
+   "fp": "5740707e226f108e",
+   "label": "Sefaria: Mishnah Shevuos 7"
+  },
+  "R6514": {
+   "fp": "ba3963075fa202d4",
+   "label": "Sefaria: Mishnah Shevuos 8"
+  },
+  "R6515": {
+   "fp": "96f804b6eb1ecfb1",
+   "label": "Sefaria: Mishnah Eduyos 1"
+  },
+  "R6516": {
+   "fp": "4f8da5828224cc11",
+   "label": "Sefaria: Mishnah Eduyos 2"
+  },
+  "R6517": {
+   "fp": "256a58c0331dd775",
+   "label": "Sefaria: Mishnah Eduyos 3"
+  },
+  "R6518": {
+   "fp": "69ab7c0a5b5e0210",
+   "label": "Sefaria: Mishnah Eduyos 4"
+  },
+  "R6519": {
+   "fp": "921bed31f9e72fb5",
+   "label": "Sefaria: Mishnah Eduyos 5"
+  },
+  "R6520": {
+   "fp": "959dbd11843b7db4",
+   "label": "Sefaria: Mishnah Eduyos 6"
+  },
+  "R6521": {
+   "fp": "84d676801e7289fd",
+   "label": "Sefaria: Mishnah Eduyos 7"
+  },
+  "R6522": {
+   "fp": "2f6122601df032b6",
+   "label": "Sefaria: Mishnah Eduyos 8"
+  },
+  "R6523": {
+   "fp": "c619825ec02d2a21",
+   "label": "Sefaria: Mishnah Avodah Zarah 1"
+  },
+  "R6524": {
+   "fp": "378f79c0e7d4099b",
+   "label": "Sefaria: Mishnah Avodah Zarah 2"
+  },
+  "R6525": {
+   "fp": "733f6ab2f8484022",
+   "label": "Sefaria: Mishnah Avodah Zarah 3"
+  },
+  "R6526": {
+   "fp": "26a4cb7f037b8ac7",
+   "label": "Sefaria: Mishnah Avodah Zarah 4"
+  },
+  "R6527": {
+   "fp": "52b26d8a4d353114",
+   "label": "Sefaria: Mishnah Avodah Zarah 5"
+  },
+  "R6528": {
+   "fp": "cb5b5a044265f1c6",
+   "label": "Sefaria: Mishnah Horayos 1"
+  },
+  "R6529": {
+   "fp": "d28eba83940d0a0a",
+   "label": "Sefaria: Mishnah Horayos 2"
+  },
+  "R6530": {
+   "fp": "f20c92eb57e32a8c",
+   "label": "Sefaria: Mishnah Horayos 3"
+  },
+  "R6531": {
+   "fp": "d550326b52168080",
+   "label": "Sefaria: Mishnah Zevachim 1"
+  },
+  "R6532": {
+   "fp": "0ab50cb5b2bc0973",
+   "label": "Sefaria: Mishnah Zevachim 2"
+  },
+  "R6533": {
+   "fp": "30311e78e73c7fda",
+   "label": "Sefaria: Mishnah Zevachim 3"
+  },
+  "R6534": {
+   "fp": "c4e111538e762a3f",
+   "label": "Sefaria: Mishnah Zevachim 4"
+  },
+  "R6535": {
+   "fp": "34fd775c1753ebab",
+   "label": "Sefaria: Mishnah Zevachim 5"
+  },
+  "R6536": {
+   "fp": "3b7588ce11d6bba4",
+   "label": "Sefaria: Mishnah Zevachim 6"
+  },
+  "R6537": {
+   "fp": "ea7a706e36d441d7",
+   "label": "Sefaria: Mishnah Zevachim 7"
+  },
+  "R6538": {
+   "fp": "c7a187b2d8b01f2f",
+   "label": "Sefaria: Mishnah Zevachim 8"
+  },
+  "R6539": {
+   "fp": "d113cea42d3ebea6",
+   "label": "Sefaria: Mishnah Zevachim 9"
+  },
+  "R6540": {
+   "fp": "a0ed72f771996def",
+   "label": "Sefaria: Mishnah Zevachim 10"
+  },
+  "R6541": {
+   "fp": "67f1a29c64398a8e",
+   "label": "Sefaria: Mishnah Zevachim 11"
+  },
+  "R6542": {
+   "fp": "d4272cd5fb9d428d",
+   "label": "Sefaria: Mishnah Zevachim 12"
+  },
+  "R6543": {
+   "fp": "75d657530a9dbb90",
+   "label": "Sefaria: Mishnah Zevachim 13"
+  },
+  "R6544": {
+   "fp": "14995571d14e4d01",
+   "label": "Sefaria: Mishnah Zevachim 14"
+  },
+  "R6545": {
+   "fp": "cde96499f1bd2df5",
+   "label": "Sefaria: Mishnah Menachos 1"
+  },
+  "R6546": {
+   "fp": "3655bd4822337692",
+   "label": "Sefaria: Mishnah Menachos 2"
+  },
+  "R6547": {
+   "fp": "4a9fc01c64dd77b0",
+   "label": "Sefaria: Mishnah Menachos 3"
+  },
+  "R6548": {
+   "fp": "242bf41960af0373",
+   "label": "Sefaria: Mishnah Menachos 4"
+  },
+  "R6549": {
+   "fp": "0c2155655862e211",
+   "label": "Sefaria: Mishnah Menachos 5"
+  },
+  "R6550": {
+   "fp": "a384f09cd0f35ef5",
+   "label": "Sefaria: Mishnah Menachos 6"
+  },
+  "R6551": {
+   "fp": "cab55e8a7fd8355a",
+   "label": "Sefaria: Mishnah Menachos 7"
+  },
+  "R6552": {
+   "fp": "5419e5abe4f63283",
+   "label": "Sefaria: Mishnah Menachos 8"
+  },
+  "R6553": {
+   "fp": "d665cf2ee0e18930",
+   "label": "Sefaria: Mishnah Menachos 9"
+  },
+  "R6554": {
+   "fp": "6ddfe16483dee2d3",
+   "label": "Sefaria: Mishnah Menachos 10"
+  },
+  "R6555": {
+   "fp": "c71ace57082885af",
+   "label": "Sefaria: Mishnah Menachos 11"
+  },
+  "R6556": {
+   "fp": "871d88184ad770f8",
+   "label": "Sefaria: Mishnah Menachos 12"
+  },
+  "R6557": {
+   "fp": "6d6a52a56cb7744f",
+   "label": "Sefaria: Mishnah Menachos 13"
+  },
+  "R6558": {
+   "fp": "43eff32319661383",
+   "label": "Sefaria: Mishnah Chullin 1"
+  },
+  "R6559": {
+   "fp": "14503bca666fa725",
+   "label": "Sefaria: Mishnah Chullin 2"
+  },
+  "R6560": {
+   "fp": "87c07abb69b883e9",
+   "label": "Sefaria: Mishnah Chullin 3"
+  },
+  "R6561": {
+   "fp": "7072e8c4367e9918",
+   "label": "Sefaria: Mishnah Chullin 4"
+  },
+  "R6562": {
+   "fp": "3b8212a216e5a4a6",
+   "label": "Sefaria: Mishnah Chullin 5"
+  },
+  "R6563": {
+   "fp": "ca1d9c5db29e5720",
+   "label": "Sefaria: Mishnah Chullin 6"
+  },
+  "R6564": {
+   "fp": "58cb755f32b59651",
+   "label": "Sefaria: Mishnah Chullin 7"
+  },
+  "R6565": {
+   "fp": "8f65f81ae57b0dcd",
+   "label": "Sefaria: Mishnah Chullin 8"
+  },
+  "R6566": {
+   "fp": "d0b88c2c4feae215",
+   "label": "Sefaria: Mishnah Chullin 9"
+  },
+  "R6567": {
+   "fp": "bf85b02556686ab9",
+   "label": "Sefaria: Mishnah Chullin 10"
+  },
+  "R6568": {
+   "fp": "1de3869960f029c2",
+   "label": "Sefaria: Mishnah Chullin 11"
+  },
+  "R6569": {
+   "fp": "3b6f31b1bf5317a1",
+   "label": "Sefaria: Mishnah Chullin 12"
+  },
+  "R6570": {
+   "fp": "5cf7410283458d15",
+   "label": "Sefaria: Mishnah Bechoros 1"
+  },
+  "R6571": {
+   "fp": "69b84548c9372755",
+   "label": "Sefaria: Mishnah Bechoros 2"
+  },
+  "R6572": {
+   "fp": "94662208c93ce79d",
+   "label": "Sefaria: Mishnah Bechoros 3"
+  },
+  "R6573": {
+   "fp": "b60bcebccb34b0f1",
+   "label": "Sefaria: Mishnah Bechoros 4"
+  },
+  "R6574": {
+   "fp": "01e52510aef3e94e",
+   "label": "Sefaria: Mishnah Bechoros 5"
+  },
+  "R6575": {
+   "fp": "e541acd4fad4915b",
+   "label": "Sefaria: Mishnah Bechoros 6"
+  },
+  "R6576": {
+   "fp": "7cb9bfe1e193a99e",
+   "label": "Sefaria: Mishnah Bechoros 7"
+  },
+  "R6577": {
+   "fp": "7511623d46ad3a22",
+   "label": "Sefaria: Mishnah Bechoros 8"
+  },
+  "R6578": {
+   "fp": "3dc2e3dd0741923e",
+   "label": "Sefaria: Mishnah Bechoros 9"
+  },
+  "R6579": {
+   "fp": "8028d79c461672e2",
+   "label": "Sefaria: Mishnah Arachin 1"
+  },
+  "R6580": {
+   "fp": "3de4de4116f13576",
+   "label": "Sefaria: Mishnah Arachin 2"
+  },
+  "R6581": {
+   "fp": "a6787b164b254f97",
+   "label": "Sefaria: Mishnah Arachin 3"
+  },
+  "R6582": {
+   "fp": "6a396185fe667490",
+   "label": "Sefaria: Mishnah Arachin 4"
+  },
+  "R6583": {
+   "fp": "43a6e35321be4c6d",
+   "label": "Sefaria: Mishnah Arachin 5"
+  },
+  "R6584": {
+   "fp": "a6bedc4b680c6831",
+   "label": "Sefaria: Mishnah Arachin 6"
+  },
+  "R6585": {
+   "fp": "d9737981f0f4c594",
+   "label": "Sefaria: Mishnah Arachin 7"
+  },
+  "R6586": {
+   "fp": "a4e3962d189c0e0c",
+   "label": "Sefaria: Mishnah Arachin 8"
+  },
+  "R6587": {
+   "fp": "6013b38c78967114",
+   "label": "Sefaria: Mishnah Arachin 9"
+  },
+  "R6588": {
+   "fp": "ee2a2d23440b05e5",
+   "label": "Sefaria: Mishnah Temurah 1"
+  },
+  "R6589": {
+   "fp": "4f7846b86b1bba30",
+   "label": "Sefaria: Mishnah Temurah 2"
+  },
+  "R6590": {
+   "fp": "5add3c6a537dfac0",
+   "label": "Sefaria: Mishnah Temurah 3"
+  },
+  "R6591": {
+   "fp": "bce58de1b0db052c",
+   "label": "Sefaria: Mishnah Temurah 4"
+  },
+  "R6592": {
+   "fp": "ede660075f003ea6",
+   "label": "Sefaria: Mishnah Temurah 5"
+  },
+  "R6593": {
+   "fp": "8e473f69c3ea444b",
+   "label": "Sefaria: Mishnah Temurah 6"
+  },
+  "R6594": {
+   "fp": "2042a50c8f56a711",
+   "label": "Sefaria: Mishnah Temurah 7"
+  },
+  "R6595": {
+   "fp": "25c999d23fa6f0d2",
+   "label": "Sefaria: Mishnah Kerisos 1"
+  },
+  "R6596": {
+   "fp": "ea199e514eedcf17",
+   "label": "Sefaria: Mishnah Kerisos 2"
+  },
+  "R6597": {
+   "fp": "fa967d36a465e489",
+   "label": "Sefaria: Mishnah Kerisos 3"
+  },
+  "R6598": {
+   "fp": "b52bf4185fa78eef",
+   "label": "Sefaria: Mishnah Kerisos 4"
+  },
+  "R6599": {
+   "fp": "66251dcb3f171a89",
+   "label": "Sefaria: Mishnah Kerisos 5"
+  },
+  "R6600": {
+   "fp": "19d542f88b5f1c1f",
+   "label": "Sefaria: Mishnah Kerisos 6"
+  },
+  "R6601": {
+   "fp": "2f003f3e20efba66",
+   "label": "Sefaria: Mishnah Meilah 1"
+  },
+  "R6602": {
+   "fp": "6a51e526f8176cfb",
+   "label": "Sefaria: Mishnah Meilah 2"
+  },
+  "R6603": {
+   "fp": "46779899e9ab8e6a",
+   "label": "Sefaria: Mishnah Meilah 3"
+  },
+  "R6604": {
+   "fp": "32706172381e940c",
+   "label": "Sefaria: Mishnah Meilah 4"
+  },
+  "R6605": {
+   "fp": "8a6df8d73ed83af1",
+   "label": "Sefaria: Mishnah Meilah 5"
+  },
+  "R6606": {
+   "fp": "6e907829561b3683",
+   "label": "Sefaria: Mishnah Meilah 6"
+  },
+  "R6607": {
+   "fp": "f8769f7b77687251",
+   "label": "Sefaria: Mishnah Tamid 1"
+  },
+  "R6608": {
+   "fp": "e6016c6a78f23bfa",
+   "label": "Sefaria: Mishnah Tamid 2"
+  },
+  "R6609": {
+   "fp": "034f9beee51f908b",
+   "label": "Sefaria: Mishnah Tamid 3"
+  },
+  "R6610": {
+   "fp": "8faba1b79e4002b9",
+   "label": "Sefaria: Mishnah Tamid 4"
+  },
+  "R6611": {
+   "fp": "908538286fd70a8f",
+   "label": "Sefaria: Mishnah Tamid 5"
+  },
+  "R6612": {
+   "fp": "5aa3d174097d3475",
+   "label": "Sefaria: Mishnah Tamid 6"
+  },
+  "R6613": {
+   "fp": "4173282925bf866a",
+   "label": "Sefaria: Mishnah Tamid 7"
+  },
+  "R6614": {
+   "fp": "e22b6ba84668e309",
+   "label": "Sefaria: Mishnah Middos 1"
+  },
+  "R6615": {
+   "fp": "ef8a8dae19f0ea4e",
+   "label": "Sefaria: Mishnah Middos 2"
+  },
+  "R6616": {
+   "fp": "226a726ead7a5780",
+   "label": "Sefaria: Mishnah Middos 3"
+  },
+  "R6617": {
+   "fp": "cdcfaaca47ed824a",
+   "label": "Sefaria: Mishnah Middos 4"
+  },
+  "R6618": {
+   "fp": "c68eedca0f1c3038",
+   "label": "Sefaria: Mishnah Middos 5"
+  },
+  "R6619": {
+   "fp": "2cedae0ac0586479",
+   "label": "Sefaria: Mishnah Kinnim 1"
+  },
+  "R6620": {
+   "fp": "f876cbc163e3079d",
+   "label": "Sefaria: Mishnah Kinnim 2"
+  },
+  "R6621": {
+   "fp": "7a5701b11b8af74f",
+   "label": "Sefaria: Mishnah Kinnim 3"
+  },
+  "R6622": {
+   "fp": "3a8ad188fd17c679",
+   "label": "Sefaria: Mishnah Keilim 1"
+  },
+  "R6623": {
+   "fp": "c96776e1002f8726",
+   "label": "Sefaria: Mishnah Keilim 2"
+  },
+  "R6624": {
+   "fp": "2430141f5f7b07ef",
+   "label": "Sefaria: Mishnah Keilim 3"
+  },
+  "R6625": {
+   "fp": "a127b69a2787469a",
+   "label": "Sefaria: Mishnah Keilim 4"
+  },
+  "R6626": {
+   "fp": "7d953d81a959174e",
+   "label": "Sefaria: Mishnah Keilim 5"
+  },
+  "R6627": {
+   "fp": "6eda1576f95744d9",
+   "label": "Sefaria: Mishnah Keilim 6"
+  },
+  "R6628": {
+   "fp": "e0891db358624e42",
+   "label": "Sefaria: Mishnah Keilim 7"
+  },
+  "R6629": {
+   "fp": "5776849ca988a0cb",
+   "label": "Sefaria: Mishnah Keilim 8"
+  },
+  "R6630": {
+   "fp": "76dcf21cf0eca1cd",
+   "label": "Sefaria: Mishnah Keilim 9"
+  },
+  "R6631": {
+   "fp": "ce6fbda56acf5f15",
+   "label": "Sefaria: Mishnah Keilim 10"
+  },
+  "R6632": {
+   "fp": "e60a1aba8bfb8902",
+   "label": "Sefaria: Mishnah Keilim 11"
+  },
+  "R6633": {
+   "fp": "72e4bbb4c4a55466",
+   "label": "Sefaria: Mishnah Keilim 12"
+  },
+  "R6634": {
+   "fp": "b081335b9166607a",
+   "label": "Sefaria: Mishnah Keilim 13"
+  },
+  "R6635": {
+   "fp": "9ca8f63955a1343e",
+   "label": "Sefaria: Mishnah Keilim 14"
+  },
+  "R6636": {
+   "fp": "032dcb60a28863cc",
+   "label": "Sefaria: Mishnah Keilim 15"
+  },
+  "R6637": {
+   "fp": "d02a7bcba8b1dd4e",
+   "label": "Sefaria: Mishnah Keilim 16"
+  },
+  "R6638": {
+   "fp": "009d69fdd59a3f42",
+   "label": "Sefaria: Mishnah Keilim 17"
+  },
+  "R6639": {
+   "fp": "5f7a7571c367a2b8",
+   "label": "Sefaria: Mishnah Keilim 18"
+  },
+  "R6640": {
+   "fp": "18908e15a44f47cf",
+   "label": "Sefaria: Mishnah Keilim 19"
+  },
+  "R6641": {
+   "fp": "3be37d63c9e58e87",
+   "label": "Sefaria: Mishnah Keilim 20"
+  },
+  "R6642": {
+   "fp": "46efe1e4e9b15dec",
+   "label": "Sefaria: Mishnah Keilim 21"
+  },
+  "R6643": {
+   "fp": "4fb31a0d4d434823",
+   "label": "Sefaria: Mishnah Keilim 22"
+  },
+  "R6644": {
+   "fp": "03fa1408be697302",
+   "label": "Sefaria: Mishnah Keilim 23"
+  },
+  "R6645": {
+   "fp": "0d728c536e19fc4b",
+   "label": "Sefaria: Mishnah Keilim 24"
+  },
+  "R6646": {
+   "fp": "189012439790917e",
+   "label": "Sefaria: Mishnah Keilim 25"
+  },
+  "R6647": {
+   "fp": "e70551839c78c98d",
+   "label": "Sefaria: Mishnah Keilim 26"
+  },
+  "R6648": {
+   "fp": "b705b9a1ecf17a37",
+   "label": "Sefaria: Mishnah Keilim 27"
+  },
+  "R6649": {
+   "fp": "e4dda00c508fc55f",
+   "label": "Sefaria: Mishnah Keilim 28"
+  },
+  "R6650": {
+   "fp": "8a7c7b773329737f",
+   "label": "Sefaria: Mishnah Keilim 29"
+  },
+  "R6651": {
+   "fp": "9cea77e3de1b5c4c",
+   "label": "Sefaria: Mishnah Keilim 30"
+  },
+  "R6652": {
+   "fp": "5427047c497dab1f",
+   "label": "Sefaria: Mishnah Ohalos 1"
+  },
+  "R6653": {
+   "fp": "fdeb8af8aab9b474",
+   "label": "Sefaria: Mishnah Ohalos 2"
+  },
+  "R6654": {
+   "fp": "ad4a0587749d64aa",
+   "label": "Sefaria: Mishnah Ohalos 3"
+  },
+  "R6655": {
+   "fp": "14b89d35ed4cab2a",
+   "label": "Sefaria: Mishnah Ohalos 4"
+  },
+  "R6656": {
+   "fp": "95e4c1c21ac00057",
+   "label": "Sefaria: Mishnah Ohalos 5"
+  },
+  "R6657": {
+   "fp": "2dd7c62a2c1c5280",
+   "label": "Sefaria: Mishnah Ohalos 6"
+  },
+  "R6658": {
+   "fp": "6102b33d81eaa7ae",
+   "label": "Sefaria: Mishnah Ohalos 7"
+  },
+  "R6659": {
+   "fp": "47417c40e72b1a39",
+   "label": "Sefaria: Mishnah Ohalos 8"
+  },
+  "R6660": {
+   "fp": "06432e0461b5ddbf",
+   "label": "Sefaria: Mishnah Ohalos 9"
+  },
+  "R6661": {
+   "fp": "a194b5fd56aaf82d",
+   "label": "Sefaria: Mishnah Ohalos 10"
+  },
+  "R6662": {
+   "fp": "1d456627efde54d1",
+   "label": "Sefaria: Mishnah Ohalos 11"
+  },
+  "R6663": {
+   "fp": "137bee01e5cb1d96",
+   "label": "Sefaria: Mishnah Ohalos 12"
+  },
+  "R6664": {
+   "fp": "4fec797a599fa04e",
+   "label": "Sefaria: Mishnah Ohalos 13"
+  },
+  "R6665": {
+   "fp": "4e76f60b79341ab7",
+   "label": "Sefaria: Mishnah Ohalos 14"
+  },
+  "R6666": {
+   "fp": "575729d1a5be56bc",
+   "label": "Sefaria: Mishnah Ohalos 15"
+  },
+  "R6667": {
+   "fp": "e61b64b234b29a46",
+   "label": "Sefaria: Mishnah Ohalos 16"
+  },
+  "R6668": {
+   "fp": "39df9c3592a111a8",
+   "label": "Sefaria: Mishnah Ohalos 17"
+  },
+  "R6669": {
+   "fp": "0d957a6f0277f982",
+   "label": "Sefaria: Mishnah Ohalos 18"
+  },
+  "R6670": {
+   "fp": "f43fe77f505b6e0a",
+   "label": "Sefaria: Mishnah Negaim 1"
+  },
+  "R6671": {
+   "fp": "f33f3f0a9d5b2687",
+   "label": "Sefaria: Mishnah Negaim 2"
+  },
+  "R6672": {
+   "fp": "c03d7852f3eaca01",
+   "label": "Sefaria: Mishnah Negaim 3"
+  },
+  "R6673": {
+   "fp": "bbf3572add4769da",
+   "label": "Sefaria: Mishnah Negaim 4"
+  },
+  "R6674": {
+   "fp": "0f7c71a28c0084ff",
+   "label": "Sefaria: Mishnah Negaim 5"
+  },
+  "R6675": {
+   "fp": "6b85d352de744957",
+   "label": "Sefaria: Mishnah Negaim 6"
+  },
+  "R6676": {
+   "fp": "722f9e3be4b1bcea",
+   "label": "Sefaria: Mishnah Negaim 7"
+  },
+  "R6677": {
+   "fp": "e68f0555c57b09c0",
+   "label": "Sefaria: Mishnah Negaim 8"
+  },
+  "R6678": {
+   "fp": "fe0d58f93ba2f4ee",
+   "label": "Sefaria: Mishnah Negaim 9"
+  },
+  "R6679": {
+   "fp": "738947652cdb34c1",
+   "label": "Sefaria: Mishnah Negaim 10"
+  },
+  "R6680": {
+   "fp": "4a0948c0e76528f6",
+   "label": "Sefaria: Mishnah Negaim 11"
+  },
+  "R6681": {
+   "fp": "df88ea9ef59c6245",
+   "label": "Sefaria: Mishnah Negaim 12"
+  },
+  "R6682": {
+   "fp": "43299a321952cee9",
+   "label": "Sefaria: Mishnah Negaim 13"
+  },
+  "R6683": {
+   "fp": "978bd04f35a5b4cd",
+   "label": "Sefaria: Mishnah Negaim 14"
+  },
+  "R6684": {
+   "fp": "66466883071d1957",
+   "label": "Sefaria: Mishnah Parah 1"
+  },
+  "R6685": {
+   "fp": "179a51ebc580bd74",
+   "label": "Sefaria: Mishnah Parah 2"
+  },
+  "R6686": {
+   "fp": "30ba7cab61b5871d",
+   "label": "Sefaria: Mishnah Parah 3"
+  },
+  "R6687": {
+   "fp": "5755f3fe2d766572",
+   "label": "Sefaria: Mishnah Parah 4"
+  },
+  "R6688": {
+   "fp": "d8f82946863cc450",
+   "label": "Sefaria: Mishnah Parah 5"
+  },
+  "R6689": {
+   "fp": "d9c676abd821c9d4",
+   "label": "Sefaria: Mishnah Parah 6"
+  },
+  "R6690": {
+   "fp": "030704980006e6f7",
+   "label": "Sefaria: Mishnah Parah 7"
+  },
+  "R6691": {
+   "fp": "02330b0c22bab553",
+   "label": "Sefaria: Mishnah Parah 8"
+  },
+  "R6692": {
+   "fp": "9d2e83fd4ad22bec",
+   "label": "Sefaria: Mishnah Parah 9"
+  },
+  "R6693": {
+   "fp": "08f9a042f357d2cf",
+   "label": "Sefaria: Mishnah Parah 10"
+  },
+  "R6694": {
+   "fp": "503de86edb9651d7",
+   "label": "Sefaria: Mishnah Parah 11"
+  },
+  "R6695": {
+   "fp": "05305238a070c944",
+   "label": "Sefaria: Mishnah Parah 12"
+  },
+  "R6696": {
+   "fp": "41b70a17b1dd22c0",
+   "label": "Sefaria: Mishnah Taharos 1"
+  },
+  "R6697": {
+   "fp": "37d5bb72ef2e1e43",
+   "label": "Sefaria: Mishnah Taharos 2"
+  },
+  "R6698": {
+   "fp": "da467fa157a2afe0",
+   "label": "Sefaria: Mishnah Taharos 3"
+  },
+  "R6699": {
+   "fp": "10483474cb36a1f9",
+   "label": "Sefaria: Mishnah Taharos 4"
+  },
+  "R6700": {
+   "fp": "ef1c0f394afae9b9",
+   "label": "Sefaria: Mishnah Taharos 5"
+  },
+  "R6701": {
+   "fp": "0c24a8e94f84989c",
+   "label": "Sefaria: Mishnah Taharos 6"
+  },
+  "R6702": {
+   "fp": "a9b8649152f36f44",
+   "label": "Sefaria: Mishnah Taharos 7"
+  },
+  "R6703": {
+   "fp": "216acc5a0023ec2c",
+   "label": "Sefaria: Mishnah Taharos 8"
+  },
+  "R6704": {
+   "fp": "b39c51cca6fbb445",
+   "label": "Sefaria: Mishnah Taharos 9"
+  },
+  "R6705": {
+   "fp": "f301815d5368988a",
+   "label": "Sefaria: Mishnah Taharos 10"
+  },
+  "R6706": {
+   "fp": "93a6b6eee89fde0b",
+   "label": "Sefaria: Mishnah Mikvaos 1"
+  },
+  "R6707": {
+   "fp": "6564aa2758436f03",
+   "label": "Sefaria: Mishnah Mikvaos 2"
+  },
+  "R6708": {
+   "fp": "258c250b2377744c",
+   "label": "Sefaria: Mishnah Mikvaos 3"
+  },
+  "R6709": {
+   "fp": "a7e94d1d355e30c5",
+   "label": "Sefaria: Mishnah Mikvaos 4"
+  },
+  "R6710": {
+   "fp": "deb52c1dcab91163",
+   "label": "Sefaria: Mishnah Mikvaos 5"
+  },
+  "R6711": {
+   "fp": "8bb20689b0e7a90f",
+   "label": "Sefaria: Mishnah Mikvaos 6"
+  },
+  "R6712": {
+   "fp": "2095e9ceb24f7371",
+   "label": "Sefaria: Mishnah Mikvaos 7"
+  },
+  "R6713": {
+   "fp": "821dc177c4289c3f",
+   "label": "Sefaria: Mishnah Mikvaos 8"
+  },
+  "R6714": {
+   "fp": "327bf06619c493b6",
+   "label": "Sefaria: Mishnah Mikvaos 9"
+  },
+  "R6715": {
+   "fp": "8d553e4a7c6bc69c",
+   "label": "Sefaria: Mishnah Mikvaos 10"
+  },
+  "R6716": {
+   "fp": "f5ce0f318c111435",
+   "label": "Sefaria: Mishnah Niddah 1"
+  },
+  "R6717": {
+   "fp": "4526e46682e5c2c8",
+   "label": "Sefaria: Mishnah Niddah 2"
+  },
+  "R6718": {
+   "fp": "cd3d349686c715a3",
+   "label": "Sefaria: Mishnah Niddah 3"
+  },
+  "R6719": {
+   "fp": "f9ea2544580fcdb7",
+   "label": "Sefaria: Mishnah Niddah 4"
+  },
+  "R6720": {
+   "fp": "6db692932aefe5c0",
+   "label": "Sefaria: Mishnah Niddah 5"
+  },
+  "R6721": {
+   "fp": "72c58762f1edff42",
+   "label": "Sefaria: Mishnah Niddah 6"
+  },
+  "R6722": {
+   "fp": "5edae143746b7e86",
+   "label": "Sefaria: Mishnah Niddah 7"
+  },
+  "R6723": {
+   "fp": "f77cc644d4a6c7f9",
+   "label": "Sefaria: Mishnah Niddah 8"
+  },
+  "R6724": {
+   "fp": "d49b3ad28ed97938",
+   "label": "Sefaria: Mishnah Niddah 9"
+  },
+  "R6725": {
+   "fp": "ed9dd2462804d5d6",
+   "label": "Sefaria: Mishnah Niddah 10"
+  },
+  "R6726": {
+   "fp": "b35425c605f6ae7f",
+   "label": "Sefaria: Mishnah Machshirin 1"
+  },
+  "R6727": {
+   "fp": "69226e3361c3ec4b",
+   "label": "Sefaria: Mishnah Machshirin 2"
+  },
+  "R6728": {
+   "fp": "d33aa64a5eeb9b1c",
+   "label": "Sefaria: Mishnah Machshirin 3"
+  },
+  "R6729": {
+   "fp": "20178913d0d5a9b7",
+   "label": "Sefaria: Mishnah Machshirin 4"
+  },
+  "R6730": {
+   "fp": "739c2b1d6ed9408b",
+   "label": "Sefaria: Mishnah Machshirin 5"
+  },
+  "R6731": {
+   "fp": "4cfca7c802403c02",
+   "label": "Sefaria: Mishnah Machshirin 6"
+  },
+  "R6732": {
+   "fp": "1b4c12eb377ac076",
+   "label": "Sefaria: Mishnah Zavim 1"
+  },
+  "R6733": {
+   "fp": "a00826a1a2541243",
+   "label": "Sefaria: Mishnah Zavim 2"
+  },
+  "R6734": {
+   "fp": "58e4ec3f03b36e86",
+   "label": "Sefaria: Mishnah Zavim 3"
+  },
+  "R6735": {
+   "fp": "565fd8a7d53c9b59",
+   "label": "Sefaria: Mishnah Zavim 4"
+  },
+  "R6736": {
+   "fp": "4b998a91ae84f97e",
+   "label": "Sefaria: Mishnah Zavim 5"
+  },
+  "R6737": {
+   "fp": "2c12c53b886f59e5",
+   "label": "Sefaria: Mishnah Tevul Yom 1"
+  },
+  "R6738": {
+   "fp": "b25a92eaca8f5ebe",
+   "label": "Sefaria: Mishnah Tevul Yom 2"
+  },
+  "R6739": {
+   "fp": "fde5905cab1a880b",
+   "label": "Sefaria: Mishnah Tevul Yom 3"
+  },
+  "R6740": {
+   "fp": "9f8f9b3945ed894e",
+   "label": "Sefaria: Mishnah Tevul Yom 4"
+  },
+  "R6741": {
+   "fp": "7da64b14c141b2b3",
+   "label": "Sefaria: Mishnah Yadayim 1"
+  },
+  "R6742": {
+   "fp": "a7fbd61ada7b5844",
+   "label": "Sefaria: Mishnah Yadayim 2"
+  },
+  "R6743": {
+   "fp": "78d8120d6e1085ad",
+   "label": "Sefaria: Mishnah Yadayim 3"
+  },
+  "R6744": {
+   "fp": "fc3d5867248b0043",
+   "label": "Sefaria: Mishnah Yadayim 4"
+  },
+  "R6745": {
+   "fp": "cffac24547994f89",
+   "label": "Sefaria: Vayikra 1"
+  },
+  "R6746": {
+   "fp": "2511b32c4ffd69de",
+   "label": "Sefaria: Vayikra 2"
+  },
+  "R6747": {
+   "fp": "f2bc2372b1e647b1",
+   "label": "Sefaria: Vayikra 3"
+  },
+  "R6748": {
+   "fp": "14ee97b58d839cfa",
+   "label": "Sefaria: Vayikra 4"
+  },
+  "R6749": {
+   "fp": "c576c47f227f3618",
+   "label": "Sefaria: Vayikra 5"
+  },
+  "R6750": {
+   "fp": "014a311d20898a7d",
+   "label": "Sefaria: Vayikra 6"
+  },
+  "R6751": {
+   "fp": "4bd7bcf9584e61c1",
+   "label": "Sefaria: Vayikra 7"
+  },
+  "R6752": {
+   "fp": "38dd1e6ce57d505b",
+   "label": "Sefaria: Vayikra 8"
+  },
+  "R6753": {
+   "fp": "d2c3dc16bcb5ca7d",
+   "label": "Sefaria: Vayikra 9"
+  },
+  "R6754": {
+   "fp": "676faf87da94d7fc",
+   "label": "Sefaria: Vayikra 10"
+  },
+  "R6755": {
+   "fp": "5382aadfd78d7f7d",
+   "label": "Sefaria: Vayikra 11"
+  },
+  "R6756": {
+   "fp": "fca62647bb6bfcb2",
+   "label": "Sefaria: Vayikra 12"
+  },
+  "R6757": {
+   "fp": "68bc60a691c1ae1c",
+   "label": "Sefaria: Vayikra 13"
+  },
+  "R6758": {
+   "fp": "12fc5bf4ec6c9b6d",
+   "label": "Sefaria: Vayikra 14"
+  },
+  "R6759": {
+   "fp": "7548a00f82a1c55f",
+   "label": "Sefaria: Vayikra 15"
+  },
+  "R6760": {
+   "fp": "63a85eb4f7648bfa",
+   "label": "Sefaria: Vayikra 16"
+  },
+  "R6761": {
+   "fp": "ecc3d6f3f889c1af",
+   "label": "Sefaria: Vayikra 17"
+  },
+  "R6762": {
+   "fp": "0466efffd856e3b0",
+   "label": "Sefaria: Vayikra 18"
+  },
+  "R6763": {
+   "fp": "1a2f735440272285",
+   "label": "Sefaria: Vayikra 19"
+  },
+  "R6764": {
+   "fp": "aff9aa4bb9790dc9",
+   "label": "Sefaria: Vayikra 20"
+  },
+  "R6765": {
+   "fp": "6e4e4aef7cbf0487",
+   "label": "Sefaria: Vayikra 21"
+  },
+  "R6766": {
+   "fp": "58840bfea74f05eb",
+   "label": "Sefaria: Vayikra 22"
+  },
+  "R6767": {
+   "fp": "258b4bc5e93c092e",
+   "label": "Sefaria: Vayikra 23"
+  },
+  "R6768": {
+   "fp": "9d0cb8c9591761d6",
+   "label": "Sefaria: Vayikra 24"
+  },
+  "R6769": {
+   "fp": "c4b434e2877134ef",
+   "label": "Sefaria: Vayikra 25"
+  },
+  "R6770": {
+   "fp": "06a8e0903c2bff04",
+   "label": "Sefaria: Vayikra 26"
+  },
+  "R6771": {
+   "fp": "161d5ce82e559988",
+   "label": "Sefaria: Vayikra 27"
+  },
+  "R6772": {
+   "fp": "60b60ff47867d32b",
+   "label": "Sefaria: Bamidbar 1"
+  },
+  "R6773": {
+   "fp": "93da07cc493f0306",
+   "label": "Sefaria: Bamidbar 2"
+  },
+  "R6774": {
+   "fp": "68e2efcaa1655502",
+   "label": "Sefaria: Bamidbar 3"
+  },
+  "R6775": {
+   "fp": "08d3a34deb51b48a",
+   "label": "Sefaria: Bamidbar 4"
+  },
+  "R6776": {
+   "fp": "172aeeebf86e68d0",
+   "label": "Sefaria: Bamidbar 5"
+  },
+  "R6777": {
+   "fp": "eec78ae02727f33d",
+   "label": "Sefaria: Bamidbar 6"
+  },
+  "R6778": {
+   "fp": "d2dc00accf881d6b",
+   "label": "Sefaria: Bamidbar 7"
+  },
+  "R6779": {
+   "fp": "4aeb2c786345fcea",
+   "label": "Sefaria: Bamidbar 8"
+  },
+  "R6780": {
+   "fp": "6e2dd62b02793284",
+   "label": "Sefaria: Bamidbar 9"
+  },
+  "R6781": {
+   "fp": "bc0b92b1a72d192f",
+   "label": "Sefaria: Bamidbar 10"
+  },
+  "R6782": {
+   "fp": "624edcb9fdbec235",
+   "label": "Sefaria: Bamidbar 11"
+  },
+  "R6783": {
+   "fp": "a84af8491b37edeb",
+   "label": "Sefaria: Bamidbar 12"
+  },
+  "R6784": {
+   "fp": "edcd0eb4ec20f193",
+   "label": "Sefaria: Bamidbar 13"
+  },
+  "R6785": {
+   "fp": "9fe2350c62274337",
+   "label": "Sefaria: Bamidbar 14"
+  },
+  "R6786": {
+   "fp": "2a7c64c97ac15d24",
+   "label": "Sefaria: Bamidbar 15"
+  },
+  "R6787": {
+   "fp": "957c771075534769",
+   "label": "Sefaria: Bamidbar 16"
+  },
+  "R6788": {
+   "fp": "7d0294d0e3d117f2",
+   "label": "Sefaria: Bamidbar 17"
+  },
+  "R6789": {
+   "fp": "1740d037387c0cd7",
+   "label": "Sefaria: Bamidbar 18"
+  },
+  "R6790": {
+   "fp": "675ab7275eb0a0ab",
+   "label": "Sefaria: Bamidbar 19"
+  },
+  "R6791": {
+   "fp": "fedd57f3ad24ed04",
+   "label": "Sefaria: Bamidbar 20"
+  },
+  "R6792": {
+   "fp": "f6eac31f1fd7c052",
+   "label": "Sefaria: Bamidbar 21"
+  },
+  "R6793": {
+   "fp": "40354e4677715a5f",
+   "label": "Sefaria: Bamidbar 22"
+  },
+  "R6794": {
+   "fp": "0d4c956d73ab1f3a",
+   "label": "Sefaria: Bamidbar 23"
+  },
+  "R6795": {
+   "fp": "da042c1437e9fcaa",
+   "label": "Sefaria: Bamidbar 24"
+  },
+  "R6796": {
+   "fp": "010f31fdfef13e58",
+   "label": "Sefaria: Bamidbar 25"
+  },
+  "R6797": {
+   "fp": "cdcc8528370fbd1a",
+   "label": "Sefaria: Bamidbar 26"
+  },
+  "R6798": {
+   "fp": "68eaace54dba41f6",
+   "label": "Sefaria: Bamidbar 27"
+  },
+  "R6799": {
+   "fp": "ae2fb103d8c920d7",
+   "label": "Sefaria: Bamidbar 28"
+  },
+  "R6800": {
+   "fp": "a58c8c977f147a9a",
+   "label": "Sefaria: Bamidbar 29"
+  },
+  "R6801": {
+   "fp": "9b353f9904200238",
+   "label": "Sefaria: Bamidbar 30"
+  },
+  "R6802": {
+   "fp": "9bbfc4516617c16f",
+   "label": "Sefaria: Bamidbar 31"
+  },
+  "R6803": {
+   "fp": "2725ab82af64ff7c",
+   "label": "Sefaria: Bamidbar 32"
+  },
+  "R6804": {
+   "fp": "5891c30ce335062d",
+   "label": "Sefaria: Bamidbar 33"
+  },
+  "R6805": {
+   "fp": "6ed340f82f56e956",
+   "label": "Sefaria: Bamidbar 34"
+  },
+  "R6806": {
+   "fp": "93270da37a0b1afc",
+   "label": "Sefaria: Bamidbar 35"
+  },
+  "R6807": {
+   "fp": "c20de2e35ae174a9",
+   "label": "Sefaria: Bamidbar 36"
+  },
+  "R6808": {
+   "fp": "04f197db0db5cb97",
+   "label": "Sefaria: Devarim 1"
+  },
+  "R6809": {
+   "fp": "d3744b1caeafa3cb",
+   "label": "Sefaria: Devarim 2"
+  },
+  "R6810": {
+   "fp": "6d188d0805651f7e",
+   "label": "Sefaria: Devarim 3"
+  },
+  "R6811": {
+   "fp": "7cdf8be0600344c9",
+   "label": "Sefaria: Devarim 4"
+  },
+  "R6812": {
+   "fp": "e9e1974c3e02bc8b",
+   "label": "Sefaria: Devarim 5"
+  },
+  "R6813": {
+   "fp": "d46ef16d265c412f",
+   "label": "Sefaria: Devarim 6"
+  },
+  "R6814": {
+   "fp": "24450e4a0041cc51",
+   "label": "Sefaria: Devarim 7"
+  },
+  "R6815": {
+   "fp": "a6f989160ea99301",
+   "label": "Sefaria: Devarim 8"
+  },
+  "R6816": {
+   "fp": "718f68ed71b90d38",
+   "label": "Sefaria: Devarim 9"
+  },
+  "R6817": {
+   "fp": "01dbe43d42ee41ae",
+   "label": "Sefaria: Devarim 10"
+  },
+  "R6818": {
+   "fp": "9542b531516aaa16",
+   "label": "Sefaria: Devarim 11"
+  },
+  "R6819": {
+   "fp": "d75a139b9625e16b",
+   "label": "Sefaria: Devarim 12"
+  },
+  "R6820": {
+   "fp": "fa07a2b96381724e",
+   "label": "Sefaria: Devarim 13"
+  },
+  "R6821": {
+   "fp": "bffe545b54a3183e",
+   "label": "Sefaria: Devarim 14"
+  },
+  "R6822": {
+   "fp": "11ecf5c4b499a531",
+   "label": "Sefaria: Devarim 15"
+  },
+  "R6823": {
+   "fp": "e1e99d399a07eb41",
+   "label": "Sefaria: Devarim 16"
+  },
+  "R6824": {
+   "fp": "d5cffeeb13f3ffd8",
+   "label": "Sefaria: Devarim 17"
+  },
+  "R6825": {
+   "fp": "d6e83287392069d9",
+   "label": "Sefaria: Devarim 18"
+  },
+  "R6826": {
+   "fp": "8cb033c1bce8c80c",
+   "label": "Sefaria: Devarim 19"
+  },
+  "R6827": {
+   "fp": "1b811e92fed77b35",
+   "label": "Sefaria: Devarim 20"
+  },
+  "R6828": {
+   "fp": "5b563c8e4587bfad",
+   "label": "Sefaria: Devarim 21"
+  },
+  "R6829": {
+   "fp": "58d346de4117a809",
+   "label": "Sefaria: Devarim 22"
+  },
+  "R6830": {
+   "fp": "469c4162d1ed2a3a",
+   "label": "Sefaria: Devarim 23"
+  },
+  "R6831": {
+   "fp": "b9c5318e3d165f75",
+   "label": "Sefaria: Devarim 24"
+  },
+  "R6832": {
+   "fp": "8aadaf8178a4a429",
+   "label": "Sefaria: Devarim 25"
+  },
+  "R6833": {
+   "fp": "5c088cde0f44ae56",
+   "label": "Sefaria: Devarim 26"
+  },
+  "R6834": {
+   "fp": "769d158425eb0d15",
+   "label": "Sefaria: Devarim 27"
+  },
+  "R6835": {
+   "fp": "65df3b9ad33c9b51",
+   "label": "Sefaria: Devarim 28"
+  },
+  "R6836": {
+   "fp": "d750fd008d1ef207",
+   "label": "Sefaria: Devarim 29"
+  },
+  "R6837": {
+   "fp": "c4ce330f98995633",
+   "label": "Sefaria: Devarim 30"
+  },
+  "R6840": {
+   "fp": "16d71345383e2068",
+   "label": "Sefaria: Devarim 33"
+  },
+  "R6841": {
+   "fp": "53230f9df4df17a7",
+   "label": "Sefaria: Devarim 34"
+  },
+  "R6842": {
+   "fp": "1763795edfc59a54",
+   "label": "Sefaria: Yehoshua 1"
+  },
+  "R6843": {
+   "fp": "beb4895c7596c5ad",
+   "label": "Sefaria: Yehoshua 2"
+  },
+  "R6844": {
+   "fp": "704c95032a68ad5f",
+   "label": "Sefaria: Yehoshua 3"
+  },
+  "R6845": {
+   "fp": "39f1c123a327a1f7",
+   "label": "Sefaria: Yehoshua 4"
+  },
+  "R6846": {
+   "fp": "cf850a08418c3273",
+   "label": "Sefaria: Yehoshua 5"
+  },
+  "R6847": {
+   "fp": "80220d41add59f70",
+   "label": "Sefaria: Yehoshua 6"
+  },
+  "R6848": {
+   "fp": "30f0d77532026479",
+   "label": "Sefaria: Yehoshua 7"
+  },
+  "R6849": {
+   "fp": "6261f9d5cc9ed759",
+   "label": "Sefaria: Yehoshua 8"
+  },
+  "R6850": {
+   "fp": "6de12ef10383f495",
+   "label": "Sefaria: Yehoshua 9"
+  },
+  "R6851": {
+   "fp": "e4ba320fa6505be9",
+   "label": "Sefaria: Yehoshua 10"
+  },
+  "R6852": {
+   "fp": "beb5034af6af6d4a",
+   "label": "Sefaria: Yehoshua 11"
+  },
+  "R6853": {
+   "fp": "aba8339b23cf0f09",
+   "label": "Sefaria: Yehoshua 12"
+  },
+  "R6854": {
+   "fp": "a8d0ed2bed706872",
+   "label": "Sefaria: Yehoshua 13"
+  },
+  "R6855": {
+   "fp": "df41795042f9d3b9",
+   "label": "Sefaria: Yehoshua 14"
+  },
+  "R6856": {
+   "fp": "d631bba14a4e1331",
+   "label": "Sefaria: Yehoshua 15"
+  },
+  "R6857": {
+   "fp": "714b7eba204739e6",
+   "label": "Sefaria: Yehoshua 16"
+  },
+  "R6858": {
+   "fp": "8e51d2d03d34b9fb",
+   "label": "Sefaria: Yehoshua 17"
+  },
+  "R6859": {
+   "fp": "82fb8d4d5dcb4c33",
+   "label": "Sefaria: Yehoshua 18"
+  },
+  "R6860": {
+   "fp": "df3ce7daba3d5904",
+   "label": "Sefaria: Yehoshua 19"
+  },
+  "R6861": {
+   "fp": "231a885ab94e9f06",
+   "label": "Sefaria: Yehoshua 20"
+  },
+  "R6862": {
+   "fp": "57d837a5894bc347",
+   "label": "Sefaria: Yehoshua 21"
+  },
+  "R6863": {
+   "fp": "0e67127140f1156c",
+   "label": "Sefaria: Yehoshua 22"
+  },
+  "R6864": {
+   "fp": "4eedfe52798e1e9f",
+   "label": "Sefaria: Yehoshua 23"
+  },
+  "R6865": {
+   "fp": "85bbcff9e360dee0",
+   "label": "Sefaria: Yehoshua 24"
+  },
+  "R6866": {
+   "fp": "f2e801093a87a814",
+   "label": "Sefaria: Shoftim 1"
+  },
+  "R6867": {
+   "fp": "0b68eedbbac7d18d",
+   "label": "Sefaria: Shoftim 2"
+  },
+  "R6868": {
+   "fp": "ee41f4ebc4ab979c",
+   "label": "Sefaria: Shoftim 3"
+  },
+  "R6869": {
+   "fp": "81a16ad0b89e5d44",
+   "label": "Sefaria: Shoftim 4"
+  },
+  "R6870": {
+   "fp": "deec6f7fa0971e5e",
+   "label": "Sefaria: Shoftim 5"
+  },
+  "R6871": {
+   "fp": "53727946b2568696",
+   "label": "Sefaria: Shoftim 6"
+  },
+  "R6872": {
+   "fp": "dea7347ebd15ee83",
+   "label": "Sefaria: Shoftim 7"
+  },
+  "R6873": {
+   "fp": "cae635ae69ce237a",
+   "label": "Sefaria: Shoftim 8"
+  },
+  "R6874": {
+   "fp": "fe6788c640c19476",
+   "label": "Sefaria: Shoftim 9"
+  },
+  "R6875": {
+   "fp": "554152ddb7d4ff4c",
+   "label": "Sefaria: Shoftim 10"
+  },
+  "R6876": {
+   "fp": "0c69788ee1b599de",
+   "label": "Sefaria: Shoftim 11"
+  },
+  "R6877": {
+   "fp": "1640d17ce53ffb58",
+   "label": "Sefaria: Shoftim 12"
+  },
+  "R6878": {
+   "fp": "c7c7290acfc82eb3",
+   "label": "Sefaria: Shoftim 13"
+  },
+  "R6879": {
+   "fp": "b139bafe80f0fc5f",
+   "label": "Sefaria: Shoftim 14"
+  },
+  "R6880": {
+   "fp": "1d1e7f90a48fde7f",
+   "label": "Sefaria: Shoftim 15"
+  },
+  "R6881": {
+   "fp": "5fbe1a6baecbd3fe",
+   "label": "Sefaria: Shoftim 16"
+  },
+  "R6882": {
+   "fp": "a47553869cfc117e",
+   "label": "Sefaria: Shoftim 17"
+  },
+  "R6883": {
+   "fp": "0fa030c77e27722f",
+   "label": "Sefaria: Shoftim 18"
+  },
+  "R6884": {
+   "fp": "9e790fc00d5c7e75",
+   "label": "Sefaria: Shoftim 19"
+  },
+  "R6885": {
+   "fp": "335e59422646c782",
+   "label": "Sefaria: Shoftim 20"
+  },
+  "R6886": {
+   "fp": "ba626eac61c313a7",
+   "label": "Sefaria: Shoftim 21"
+  },
+  "R6887": {
+   "fp": "7cc871817dcbf2e2",
+   "label": "Sefaria: Shmuel II 1"
+  },
+  "R6888": {
+   "fp": "9df01f465571f760",
+   "label": "Sefaria: Shmuel II 2"
+  },
+  "R6889": {
+   "fp": "ee63811e9e616357",
+   "label": "Sefaria: Shmuel II 3"
+  },
+  "R6890": {
+   "fp": "365c575c6158e7a9",
+   "label": "Sefaria: Shmuel II 4"
+  },
+  "R6891": {
+   "fp": "8695f7f34313f87b",
+   "label": "Sefaria: Shmuel II 5"
+  },
+  "R6892": {
+   "fp": "5cbdfdff6eab3155",
+   "label": "Sefaria: Shmuel II 6"
+  },
+  "R6893": {
+   "fp": "518a8f0c313fe61a",
+   "label": "Sefaria: Shmuel II 7"
+  },
+  "R6894": {
+   "fp": "abe3abdecbbf7a17",
+   "label": "Sefaria: Shmuel II 8"
+  },
+  "R6895": {
+   "fp": "b7fe0562baf05abe",
+   "label": "Sefaria: Shmuel II 9"
+  },
+  "R6896": {
+   "fp": "78ca248a2236b3c0",
+   "label": "Sefaria: Shmuel II 10"
+  },
+  "R6897": {
+   "fp": "c63faf88846e7d49",
+   "label": "Sefaria: Shmuel II 11"
+  },
+  "R6898": {
+   "fp": "0394f1d523dc6503",
+   "label": "Sefaria: Shmuel II 12"
+  },
+  "R6899": {
+   "fp": "cd8233e17037e0d2",
+   "label": "Sefaria: Shmuel II 13"
+  },
+  "R6900": {
+   "fp": "d5c5b10ef8fddbc2",
+   "label": "Sefaria: Shmuel II 14"
+  },
+  "R6901": {
+   "fp": "8cad91d82f714c15",
+   "label": "Sefaria: Shmuel II 15"
+  },
+  "R6902": {
+   "fp": "2764f1d62074f30d",
+   "label": "Sefaria: Shmuel II 16"
+  },
+  "R6903": {
+   "fp": "d33c6309414e4879",
+   "label": "Sefaria: Shmuel II 17"
+  },
+  "R6904": {
+   "fp": "6fcf3c9c36e054ba",
+   "label": "Sefaria: Shmuel II 18"
+  },
+  "R6905": {
+   "fp": "9ea37e77d9b1e4b5",
+   "label": "Sefaria: Shmuel II 19"
+  },
+  "R6906": {
+   "fp": "2c4661b9de5909e2",
+   "label": "Sefaria: Shmuel II 20"
+  },
+  "R6907": {
+   "fp": "c65a47aede79e367",
+   "label": "Sefaria: Shmuel II 21"
+  },
+  "R6908": {
+   "fp": "c0cacb989db19c3e",
+   "label": "Sefaria: Shmuel II 22"
+  },
+  "R6909": {
+   "fp": "ba66071e4a0e5277",
+   "label": "Sefaria: Shmuel II 23"
+  },
+  "R6910": {
+   "fp": "7e102373250f8c1d",
+   "label": "Sefaria: Shmuel II 24"
+  },
+  "R6911": {
+   "fp": "387cb2bfb5e4687e",
+   "label": "Sefaria: Melachim I 1"
+  },
+  "R6912": {
+   "fp": "82924d7bbc6f68e9",
+   "label": "Sefaria: Melachim I 2"
+  },
+  "R6913": {
+   "fp": "fa96ce30e3bde161",
+   "label": "Sefaria: Melachim I 3"
+  },
+  "R6914": {
+   "fp": "ac6d04cd2dc43415",
+   "label": "Sefaria: Melachim I 4"
+  },
+  "R6915": {
+   "fp": "603e48a405536767",
+   "label": "Sefaria: Melachim I 5"
+  },
+  "R6916": {
+   "fp": "51eaa3301a0b750c",
+   "label": "Sefaria: Melachim I 6"
+  },
+  "R6917": {
+   "fp": "622009ce65bd6719",
+   "label": "Sefaria: Melachim I 7"
+  },
+  "R6918": {
+   "fp": "4a0cd5cc26c372a7",
+   "label": "Sefaria: Melachim I 8"
+  },
+  "R6919": {
+   "fp": "8242eda331a720d6",
+   "label": "Sefaria: Melachim I 9"
+  },
+  "R6920": {
+   "fp": "330c4bcbd98d7dea",
+   "label": "Sefaria: Melachim I 10"
+  },
+  "R6921": {
+   "fp": "dee90ba59726ad02",
+   "label": "Sefaria: Melachim I 11"
+  },
+  "R6922": {
+   "fp": "8667057880f0370d",
+   "label": "Sefaria: Melachim I 12"
+  },
+  "R6923": {
+   "fp": "eb4a80a9ea0bbac4",
+   "label": "Sefaria: Melachim I 13"
+  },
+  "R6924": {
+   "fp": "489028f878cde5ca",
+   "label": "Sefaria: Melachim I 14"
+  },
+  "R6925": {
+   "fp": "5cef51655ed605b7",
+   "label": "Sefaria: Melachim I 15"
+  },
+  "R6926": {
+   "fp": "429b519d7c8ac299",
+   "label": "Sefaria: Melachim I 16"
+  },
+  "R6927": {
+   "fp": "c866f5633dcfd120",
+   "label": "Sefaria: Melachim I 17"
+  },
+  "R6928": {
+   "fp": "645920207a5e9c7c",
+   "label": "Sefaria: Melachim I 18"
+  },
+  "R6929": {
+   "fp": "0e28012f5339b150",
+   "label": "Sefaria: Melachim I 19"
+  },
+  "R6930": {
+   "fp": "e8358b289c1a4709",
+   "label": "Sefaria: Melachim I 20"
+  },
+  "R6931": {
+   "fp": "e0ccd578c8ec6e44",
+   "label": "Sefaria: Melachim I 21"
+  },
+  "R6932": {
+   "fp": "efdde71ef978e307",
+   "label": "Sefaria: Melachim I 22"
+  },
+  "R6933": {
+   "fp": "1eddccd160c72cab",
+   "label": "Sefaria: Melachim II 1"
+  },
+  "R6934": {
+   "fp": "47432742e4ef5d5b",
+   "label": "Sefaria: Melachim II 2"
+  },
+  "R6935": {
+   "fp": "dbf2d20f1a66fad1",
+   "label": "Sefaria: Melachim II 3"
+  },
+  "R6936": {
+   "fp": "cf1c8cb3257baa48",
+   "label": "Sefaria: Melachim II 4"
+  },
+  "R6937": {
+   "fp": "462a88a12e54d26e",
+   "label": "Sefaria: Melachim II 5"
+  },
+  "R6938": {
+   "fp": "5389d6af6835b97e",
+   "label": "Sefaria: Melachim II 6"
+  },
+  "R6939": {
+   "fp": "1baf767926c23f2e",
+   "label": "Sefaria: Melachim II 7"
+  },
+  "R6940": {
+   "fp": "0d216b1f0eebda12",
+   "label": "Sefaria: Melachim II 8"
+  },
+  "R6941": {
+   "fp": "c7c842b8bf6a0948",
+   "label": "Sefaria: Melachim II 9"
+  },
+  "R6942": {
+   "fp": "ebfa88d7f6a072d9",
+   "label": "Sefaria: Melachim II 10"
+  },
+  "R6943": {
+   "fp": "48838869c5f85c07",
+   "label": "Sefaria: Melachim II 11"
+  },
+  "R6944": {
+   "fp": "fd80a79142564176",
+   "label": "Sefaria: Melachim II 12"
+  },
+  "R6945": {
+   "fp": "fe1a67229fd68a26",
+   "label": "Sefaria: Melachim II 13"
+  },
+  "R6946": {
+   "fp": "ec6ce9c45c28cc8c",
+   "label": "Sefaria: Melachim II 14"
+  },
+  "R6947": {
+   "fp": "f026f9e93c206d0f",
+   "label": "Sefaria: Melachim II 15"
+  },
+  "R6948": {
+   "fp": "355e12f46c09add9",
+   "label": "Sefaria: Melachim II 16"
+  },
+  "R6949": {
+   "fp": "ac16f4edc25280bb",
+   "label": "Sefaria: Melachim II 17"
+  },
+  "R6950": {
+   "fp": "7c63d16b298dd5f3",
+   "label": "Sefaria: Melachim II 18"
+  },
+  "R6951": {
+   "fp": "ed501e677a4571fa",
+   "label": "Sefaria: Melachim II 19"
+  },
+  "R6952": {
+   "fp": "ee1094ddf4ded208",
+   "label": "Sefaria: Melachim II 20"
+  },
+  "R6953": {
+   "fp": "5e9ba3eceb4c26fd",
+   "label": "Sefaria: Melachim II 21"
+  },
+  "R6954": {
+   "fp": "d6724c2d220b130e",
+   "label": "Sefaria: Melachim II 22"
+  },
+  "R6955": {
+   "fp": "c2279b8321b1de0e",
+   "label": "Sefaria: Melachim II 23"
+  },
+  "R6956": {
+   "fp": "6687fda8d77d0080",
+   "label": "Sefaria: Melachim II 24"
+  },
+  "R6957": {
+   "fp": "6ddf01b0081fd66d",
+   "label": "Sefaria: Melachim II 25"
+  },
+  "R6958": {
+   "fp": "62af6a9c0e3c6f30",
+   "label": "Sefaria: Yeshayahu 1"
+  },
+  "R6959": {
+   "fp": "588ded7be5f2571e",
+   "label": "Sefaria: Yeshayahu 2"
+  },
+  "R6960": {
+   "fp": "bf2965674d1fe5c7",
+   "label": "Sefaria: Yeshayahu 3"
+  },
+  "R6961": {
+   "fp": "c1dd293ef56c914e",
+   "label": "Sefaria: Yeshayahu 4"
+  },
+  "R6962": {
+   "fp": "f1a95f52d4d9b732",
+   "label": "Sefaria: Yeshayahu 5"
+  },
+  "R6963": {
+   "fp": "0ddb03e5619cc957",
+   "label": "Sefaria: Yeshayahu 6"
+  },
+  "R6964": {
+   "fp": "3cc39f8763137e38",
+   "label": "Sefaria: Yeshayahu 7"
+  },
+  "R6965": {
+   "fp": "8e6c217e8c5e2a95",
+   "label": "Sefaria: Yeshayahu 8"
+  },
+  "R6966": {
+   "fp": "1c87b374b0c2ac5d",
+   "label": "Sefaria: Yeshayahu 9"
+  },
+  "R6967": {
+   "fp": "243605be2934f634",
+   "label": "Sefaria: Yeshayahu 10"
+  },
+  "R6968": {
+   "fp": "861377bfc1419aed",
+   "label": "Sefaria: Yeshayahu 11"
+  },
+  "R6969": {
+   "fp": "0686a2479f8b18b3",
+   "label": "Sefaria: Yeshayahu 12"
+  },
+  "R6970": {
+   "fp": "cb76a297fe21347f",
+   "label": "Sefaria: Yeshayahu 13"
+  },
+  "R6971": {
+   "fp": "0c0151c48b2e4fdf",
+   "label": "Sefaria: Yeshayahu 14"
+  },
+  "R6972": {
+   "fp": "368703bfa7e8c9cd",
+   "label": "Sefaria: Yeshayahu 15"
+  },
+  "R6973": {
+   "fp": "665a858467f634db",
+   "label": "Sefaria: Yeshayahu 16"
+  },
+  "R6974": {
+   "fp": "7bab82491af5a953",
+   "label": "Sefaria: Yeshayahu 17"
+  },
+  "R6975": {
+   "fp": "18560959185e8c25",
+   "label": "Sefaria: Yeshayahu 18"
+  },
+  "R6976": {
+   "fp": "866dc084cff08bc0",
+   "label": "Sefaria: Yeshayahu 19"
+  },
+  "R6977": {
+   "fp": "81120588e549bf9e",
+   "label": "Sefaria: Yeshayahu 20"
+  },
+  "R6978": {
+   "fp": "6b2449d7e5b20dfc",
+   "label": "Sefaria: Yeshayahu 21"
+  },
+  "R6979": {
+   "fp": "370dd5b7d724a426",
+   "label": "Sefaria: Yeshayahu 22"
+  },
+  "R6980": {
+   "fp": "93bd5df030e80eb2",
+   "label": "Sefaria: Yeshayahu 23"
+  },
+  "R6981": {
+   "fp": "709e98e829eb77ed",
+   "label": "Sefaria: Yeshayahu 24"
+  },
+  "R6982": {
+   "fp": "200c919e02112f35",
+   "label": "Sefaria: Yeshayahu 25"
+  },
+  "R6983": {
+   "fp": "51f67e89f2c05925",
+   "label": "Sefaria: Yeshayahu 26"
+  },
+  "R6984": {
+   "fp": "b82c0425643d815a",
+   "label": "Sefaria: Yeshayahu 27"
+  },
+  "R6985": {
+   "fp": "42aad051fb9343ae",
+   "label": "Sefaria: Yeshayahu 28"
+  },
+  "R6986": {
+   "fp": "3932a3f2a03ed202",
+   "label": "Sefaria: Yeshayahu 29"
+  },
+  "R6987": {
+   "fp": "645290cf51c9ada8",
+   "label": "Sefaria: Yeshayahu 30"
+  },
+  "R6988": {
+   "fp": "4581ef1f631eb117",
+   "label": "Sefaria: Yeshayahu 31"
+  },
+  "R6989": {
+   "fp": "ee8ea3c83573d4ea",
+   "label": "Sefaria: Yeshayahu 32"
+  },
+  "R6990": {
+   "fp": "35752782b8fcea69",
+   "label": "Sefaria: Yeshayahu 33"
+  },
+  "R6991": {
+   "fp": "c031147dd4ade929",
+   "label": "Sefaria: Yeshayahu 34"
+  },
+  "R6992": {
+   "fp": "50b34df6e2f9f60f",
+   "label": "Sefaria: Yeshayahu 35"
+  },
+  "R6993": {
+   "fp": "951cb16bb443fd89",
+   "label": "Sefaria: Yeshayahu 36"
+  },
+  "R6994": {
+   "fp": "5210825c71ef784d",
+   "label": "Sefaria: Yeshayahu 37"
+  },
+  "R6995": {
+   "fp": "8356adf20e51add4",
+   "label": "Sefaria: Yeshayahu 38"
+  },
+  "R6996": {
+   "fp": "2bb91bd0fb2f8358",
+   "label": "Sefaria: Yeshayahu 39"
+  },
+  "R6997": {
+   "fp": "da3202861535c193",
+   "label": "Sefaria: Yeshayahu 40"
+  },
+  "R6998": {
+   "fp": "0c8f6c2a636cd89d",
+   "label": "Sefaria: Yeshayahu 41"
+  },
+  "R6999": {
+   "fp": "41ab145c8b3ff6df",
+   "label": "Sefaria: Yeshayahu 42"
+  },
+  "R7000": {
+   "fp": "8c2a6354ff336e59",
+   "label": "Sefaria: Yeshayahu 43"
+  },
+  "R7001": {
+   "fp": "ece0f0fb7866ab5c",
+   "label": "Sefaria: Yeshayahu 44"
+  },
+  "R7002": {
+   "fp": "5837ebd7562b480a",
+   "label": "Sefaria: Yeshayahu 45"
+  },
+  "R7003": {
+   "fp": "fe5a5277665451a7",
+   "label": "Sefaria: Yeshayahu 46"
+  },
+  "R7004": {
+   "fp": "73529f2f05ebaa8d",
+   "label": "Sefaria: Yeshayahu 47"
+  },
+  "R7005": {
+   "fp": "74edadda0b2faec7",
+   "label": "Sefaria: Yeshayahu 48"
+  },
+  "R7006": {
+   "fp": "d641ea776516c7f3",
+   "label": "Sefaria: Yeshayahu 49"
+  },
+  "R7007": {
+   "fp": "41214a0fed4843b1",
+   "label": "Sefaria: Yeshayahu 50"
+  },
+  "R7008": {
+   "fp": "653da41d9fb3e0cc",
+   "label": "Sefaria: Yeshayahu 51"
+  },
+  "R7009": {
+   "fp": "34219bd7de547c18",
+   "label": "Sefaria: Yeshayahu 52"
+  },
+  "R7010": {
+   "fp": "7315a05725efdf38",
+   "label": "Sefaria: Yeshayahu 53"
+  },
+  "R7011": {
+   "fp": "ed54ddc2bde636e9",
+   "label": "Sefaria: Yeshayahu 54"
+  },
+  "R7012": {
+   "fp": "6f8dcdd7daeeca6c",
+   "label": "Sefaria: Yeshayahu 55"
+  },
+  "R7013": {
+   "fp": "ff1c3e1b074a850a",
+   "label": "Sefaria: Yeshayahu 56"
+  },
+  "R7014": {
+   "fp": "17700f2c7983f209",
+   "label": "Sefaria: Yeshayahu 57"
+  },
+  "R7015": {
+   "fp": "416d886111003b8f",
+   "label": "Sefaria: Yeshayahu 58"
+  },
+  "R7016": {
+   "fp": "c6f2385122da1321",
+   "label": "Sefaria: Yeshayahu 59"
+  },
+  "R7017": {
+   "fp": "dfd84f1fc8a4f810",
+   "label": "Sefaria: Yeshayahu 60"
+  },
+  "R7018": {
+   "fp": "6062314defce94f4",
+   "label": "Sefaria: Yeshayahu 61"
+  },
+  "R7019": {
+   "fp": "fbc351b5e28e3245",
+   "label": "Sefaria: Yeshayahu 62"
+  },
+  "R7020": {
+   "fp": "538d82810e981eb9",
+   "label": "Sefaria: Yeshayahu 63"
+  },
+  "R7021": {
+   "fp": "70abc695b7081d53",
+   "label": "Sefaria: Yeshayahu 64"
+  },
+  "R7022": {
+   "fp": "615f54444185e627",
+   "label": "Sefaria: Yeshayahu 65"
+  },
+  "R7023": {
+   "fp": "4184d8679035cb58",
+   "label": "Sefaria: Yeshayahu 66"
+  },
+  "R7024": {
+   "fp": "f2a93788820dbf13",
+   "label": "Sefaria: Yirmiyahu 1"
+  },
+  "R7025": {
+   "fp": "31fdfb29bee2febe",
+   "label": "Sefaria: Yirmiyahu 2"
+  },
+  "R7026": {
+   "fp": "c08dbefd6128877a",
+   "label": "Sefaria: Yirmiyahu 3"
+  },
+  "R7027": {
+   "fp": "01a3f6d34ab1fafe",
+   "label": "Sefaria: Yirmiyahu 4"
+  },
+  "R7028": {
+   "fp": "c3f94fdda8b6dd4d",
+   "label": "Sefaria: Yirmiyahu 5"
+  },
+  "R7029": {
+   "fp": "f336aa8044aa525a",
+   "label": "Sefaria: Yirmiyahu 6"
+  },
+  "R7030": {
+   "fp": "634d97961b162f30",
+   "label": "Sefaria: Yirmiyahu 7"
+  },
+  "R7031": {
+   "fp": "928dc68d6cc95063",
+   "label": "Sefaria: Yirmiyahu 8"
+  },
+  "R7032": {
+   "fp": "650d3907f778d900",
+   "label": "Sefaria: Yirmiyahu 9"
+  },
+  "R7033": {
+   "fp": "304a6cbe9c1eb278",
+   "label": "Sefaria: Yirmiyahu 10"
+  },
+  "R7034": {
+   "fp": "4e58f0a22863d71f",
+   "label": "Sefaria: Yirmiyahu 11"
+  },
+  "R7035": {
+   "fp": "fef5b82acee8f4c0",
+   "label": "Sefaria: Yirmiyahu 12"
+  },
+  "R7036": {
+   "fp": "893b29507a549a8e",
+   "label": "Sefaria: Yirmiyahu 13"
+  },
+  "R7037": {
+   "fp": "866c069115dffb8e",
+   "label": "Sefaria: Yirmiyahu 14"
+  },
+  "R7038": {
+   "fp": "b614336ce4d6e357",
+   "label": "Sefaria: Yirmiyahu 15"
+  },
+  "R7039": {
+   "fp": "fa72c48d329f602d",
+   "label": "Sefaria: Yirmiyahu 16"
+  },
+  "R7040": {
+   "fp": "49ab4f5527126bdb",
+   "label": "Sefaria: Yirmiyahu 17"
+  },
+  "R7041": {
+   "fp": "28c3ad6ab3a31a1b",
+   "label": "Sefaria: Yirmiyahu 18"
+  },
+  "R7042": {
+   "fp": "368659ed6a2b2125",
+   "label": "Sefaria: Yirmiyahu 19"
+  },
+  "R7043": {
+   "fp": "9d82bd12720eaace",
+   "label": "Sefaria: Yirmiyahu 20"
+  },
+  "R7044": {
+   "fp": "265fa2af851a2657",
+   "label": "Sefaria: Yirmiyahu 21"
+  },
+  "R7045": {
+   "fp": "ef68cefadf88e619",
+   "label": "Sefaria: Yirmiyahu 22"
+  },
+  "R7046": {
+   "fp": "c3144ec0f937cbba",
+   "label": "Sefaria: Yirmiyahu 23"
+  },
+  "R7047": {
+   "fp": "80ce54a4a295f54e",
+   "label": "Sefaria: Yirmiyahu 24"
+  },
+  "R7048": {
+   "fp": "f971d1ab868e97ef",
+   "label": "Sefaria: Yirmiyahu 25"
+  },
+  "R7049": {
+   "fp": "847c8ab196982e9e",
+   "label": "Sefaria: Yirmiyahu 26"
+  },
+  "R7050": {
+   "fp": "6cd445ce78b51fac",
+   "label": "Sefaria: Yirmiyahu 27"
+  },
+  "R7051": {
+   "fp": "077f555bd98cc3e2",
+   "label": "Sefaria: Yirmiyahu 28"
+  },
+  "R7052": {
+   "fp": "4f1b072bf9d17545",
+   "label": "Sefaria: Yirmiyahu 29"
+  },
+  "R7053": {
+   "fp": "350280bc4090a1d5",
+   "label": "Sefaria: Yirmiyahu 30"
+  },
+  "R7054": {
+   "fp": "c3283159448cd915",
+   "label": "Sefaria: Yirmiyahu 31"
+  },
+  "R7055": {
+   "fp": "fec732c6336a8227",
+   "label": "Sefaria: Yirmiyahu 32"
+  },
+  "R7056": {
+   "fp": "61def4a58d5b0c01",
+   "label": "Sefaria: Yirmiyahu 33"
+  },
+  "R7057": {
+   "fp": "004edac6f481749b",
+   "label": "Sefaria: Yirmiyahu 34"
+  },
+  "R7058": {
+   "fp": "27d8965d4b67d9bf",
+   "label": "Sefaria: Yirmiyahu 35"
+  },
+  "R7059": {
+   "fp": "a171833387104748",
+   "label": "Sefaria: Yirmiyahu 36"
+  },
+  "R7060": {
+   "fp": "c8eb5e4c8f562d86",
+   "label": "Sefaria: Yirmiyahu 37"
+  },
+  "R7061": {
+   "fp": "d5ae3e888614ec04",
+   "label": "Sefaria: Yirmiyahu 38"
+  },
+  "R7062": {
+   "fp": "127adb075e7899fa",
+   "label": "Sefaria: Yirmiyahu 39"
+  },
+  "R7063": {
+   "fp": "0b35bc9cd5192093",
+   "label": "Sefaria: Yirmiyahu 40"
+  },
+  "R7064": {
+   "fp": "ab6fb7633bc42c49",
+   "label": "Sefaria: Yirmiyahu 41"
+  },
+  "R7065": {
+   "fp": "10067ae3e734997c",
+   "label": "Sefaria: Yirmiyahu 42"
+  },
+  "R7066": {
+   "fp": "91df938b34768002",
+   "label": "Sefaria: Yirmiyahu 43"
+  },
+  "R7067": {
+   "fp": "7b34ded482d72bc4",
+   "label": "Sefaria: Yirmiyahu 44"
+  },
+  "R7068": {
+   "fp": "0fd10849ea242280",
+   "label": "Sefaria: Yirmiyahu 45"
+  },
+  "R7069": {
+   "fp": "e319e12c0d84a5e7",
+   "label": "Sefaria: Yirmiyahu 46"
+  },
+  "R7070": {
+   "fp": "ff61428de2fcb399",
+   "label": "Sefaria: Yirmiyahu 47"
+  },
+  "R7071": {
+   "fp": "4736c1bc6966651c",
+   "label": "Sefaria: Yirmiyahu 48"
+  },
+  "R7072": {
+   "fp": "4d62788f6669c371",
+   "label": "Sefaria: Yirmiyahu 49"
+  },
+  "R7073": {
+   "fp": "3e3d0234ac761473",
+   "label": "Sefaria: Yirmiyahu 50"
+  },
+  "R7074": {
+   "fp": "70d71caa8133821c",
+   "label": "Sefaria: Yirmiyahu 51"
+  },
+  "R7075": {
+   "fp": "929b14097e3a5449",
+   "label": "Sefaria: Yirmiyahu 52"
+  },
+  "R7076": {
+   "fp": "6641f44e6b99a8d9",
+   "label": "Sefaria: Yechezkel 1"
+  },
+  "R7077": {
+   "fp": "2899c78b5fb5dee4",
+   "label": "Sefaria: Yechezkel 2"
+  },
+  "R7078": {
+   "fp": "d7b1bf3b94a082f8",
+   "label": "Sefaria: Yechezkel 3"
+  },
+  "R7079": {
+   "fp": "d94045630e5ed3d7",
+   "label": "Sefaria: Yechezkel 4"
+  },
+  "R7080": {
+   "fp": "48966069463d0387",
+   "label": "Sefaria: Yechezkel 5"
+  },
+  "R7081": {
+   "fp": "bdaeb9eb790e981c",
+   "label": "Sefaria: Yechezkel 6"
+  },
+  "R7082": {
+   "fp": "2d5d585fe6678add",
+   "label": "Sefaria: Yechezkel 7"
+  },
+  "R7083": {
+   "fp": "cc20f891b4de32f5",
+   "label": "Sefaria: Yechezkel 8"
+  },
+  "R7084": {
+   "fp": "8c34306056248155",
+   "label": "Sefaria: Yechezkel 9"
+  },
+  "R7085": {
+   "fp": "f7c91c467baca0b3",
+   "label": "Sefaria: Yechezkel 10"
+  },
+  "R7086": {
+   "fp": "b17f02256f58f80b",
+   "label": "Sefaria: Yechezkel 11"
+  },
+  "R7087": {
+   "fp": "c99a450191edfbb0",
+   "label": "Sefaria: Yechezkel 12"
+  },
+  "R7088": {
+   "fp": "96326a123aa7d3f7",
+   "label": "Sefaria: Yechezkel 13"
+  },
+  "R7089": {
+   "fp": "52cafc1cab0c93dd",
+   "label": "Sefaria: Yechezkel 14"
+  },
+  "R7090": {
+   "fp": "fb5ce6fa1d12516e",
+   "label": "Sefaria: Yechezkel 15"
+  },
+  "R7091": {
+   "fp": "1dd7fd59bce351d7",
+   "label": "Sefaria: Yechezkel 16"
+  },
+  "R7092": {
+   "fp": "b04466761fca70ac",
+   "label": "Sefaria: Yechezkel 17"
+  },
+  "R7093": {
+   "fp": "3e2caa8d174f708e",
+   "label": "Sefaria: Yechezkel 18"
+  },
+  "R7094": {
+   "fp": "60e1e6956ccef83a",
+   "label": "Sefaria: Yechezkel 19"
+  },
+  "R7095": {
+   "fp": "f304651cb1ca26ec",
+   "label": "Sefaria: Yechezkel 20"
+  },
+  "R7096": {
+   "fp": "53693d110c5797b4",
+   "label": "Sefaria: Yechezkel 21"
+  },
+  "R7097": {
+   "fp": "052d14405454421a",
+   "label": "Sefaria: Yechezkel 22"
+  },
+  "R7098": {
+   "fp": "1eda36a300410f4c",
+   "label": "Sefaria: Yechezkel 23"
+  },
+  "R7099": {
+   "fp": "f4b65c1b397780f1",
+   "label": "Sefaria: Yechezkel 24"
+  },
+  "R7100": {
+   "fp": "de52ae6d95bd4a0b",
+   "label": "Sefaria: Yechezkel 25"
+  },
+  "R7101": {
+   "fp": "f85eba8cc283245d",
+   "label": "Sefaria: Yechezkel 26"
+  },
+  "R7102": {
+   "fp": "104cc10114c03d7e",
+   "label": "Sefaria: Yechezkel 27"
+  },
+  "R7103": {
+   "fp": "408c20b1b48c62bd",
+   "label": "Sefaria: Yechezkel 28"
+  },
+  "R7104": {
+   "fp": "75fa4a7e85c7b959",
+   "label": "Sefaria: Yechezkel 29"
+  },
+  "R7105": {
+   "fp": "748fdeb66d2ac87b",
+   "label": "Sefaria: Yechezkel 30"
+  },
+  "R7106": {
+   "fp": "12e869497aff0f48",
+   "label": "Sefaria: Yechezkel 31"
+  },
+  "R7107": {
+   "fp": "72f3fa80221e2238",
+   "label": "Sefaria: Yechezkel 32"
+  },
+  "R7108": {
+   "fp": "0115457113e122a1",
+   "label": "Sefaria: Yechezkel 33"
+  },
+  "R7109": {
+   "fp": "e0238f6af7a964f5",
+   "label": "Sefaria: Yechezkel 34"
+  },
+  "R7110": {
+   "fp": "05ad3f8076fca61c",
+   "label": "Sefaria: Yechezkel 35"
+  },
+  "R7111": {
+   "fp": "deec65bdad168611",
+   "label": "Sefaria: Yechezkel 36"
+  },
+  "R7112": {
+   "fp": "f3932a1216f1090a",
+   "label": "Sefaria: Yechezkel 37"
+  },
+  "R7113": {
+   "fp": "4649197dcd9cecfb",
+   "label": "Sefaria: Yechezkel 38"
+  },
+  "R7114": {
+   "fp": "7e9ea82ab56b8b76",
+   "label": "Sefaria: Yechezkel 39"
+  },
+  "R7115": {
+   "fp": "b6056b1a49460b9f",
+   "label": "Sefaria: Yechezkel 40"
+  },
+  "R7116": {
+   "fp": "4cd007d2a64e129c",
+   "label": "Sefaria: Yechezkel 41"
+  },
+  "R7117": {
+   "fp": "72656cb7fe209c34",
+   "label": "Sefaria: Yechezkel 42"
+  },
+  "R7118": {
+   "fp": "da142b6c4fe7632c",
+   "label": "Sefaria: Yechezkel 43"
+  },
+  "R7119": {
+   "fp": "4c3f11a0dd14ac7b",
+   "label": "Sefaria: Yechezkel 44"
+  },
+  "R7120": {
+   "fp": "825888d90fc9d59a",
+   "label": "Sefaria: Yechezkel 45"
+  },
+  "R7121": {
+   "fp": "ae697420e980ab95",
+   "label": "Sefaria: Yechezkel 46"
+  },
+  "R7122": {
+   "fp": "63d29210adb36e50",
+   "label": "Sefaria: Yechezkel 47"
+  },
+  "R7123": {
+   "fp": "ead8f6d2f045ce72",
+   "label": "Sefaria: Yechezkel 48"
+  },
+  "R7124": {
+   "fp": "ae66ddc2c7b94e7b",
+   "label": "Sefaria: Hoshea 1"
+  },
+  "R7125": {
+   "fp": "c45cc359b96e07c7",
+   "label": "Sefaria: Hoshea 2"
+  },
+  "R7126": {
+   "fp": "ba4db336a5ec68ea",
+   "label": "Sefaria: Hoshea 3"
+  },
+  "R7127": {
+   "fp": "231c5b2e32e30d6c",
+   "label": "Sefaria: Hoshea 4"
+  },
+  "R7128": {
+   "fp": "e8d11dc91117cc72",
+   "label": "Sefaria: Hoshea 5"
+  },
+  "R7129": {
+   "fp": "51034f68f4734850",
+   "label": "Sefaria: Hoshea 6"
+  },
+  "R7130": {
+   "fp": "567682e52f66d819",
+   "label": "Sefaria: Hoshea 7"
+  },
+  "R7131": {
+   "fp": "0c3486fa2e00f3c3",
+   "label": "Sefaria: Hoshea 8"
+  },
+  "R7132": {
+   "fp": "71667359dcdd9ecc",
+   "label": "Sefaria: Hoshea 9"
+  },
+  "R7133": {
+   "fp": "068cebcee0002716",
+   "label": "Sefaria: Hoshea 10"
+  },
+  "R7134": {
+   "fp": "9fadc999ec4e300f",
+   "label": "Sefaria: Hoshea 11"
+  },
+  "R7135": {
+   "fp": "9e6c201a551488b3",
+   "label": "Sefaria: Hoshea 12"
+  },
+  "R7136": {
+   "fp": "5b8218dbcd6e06a8",
+   "label": "Sefaria: Hoshea 13"
+  },
+  "R7137": {
+   "fp": "58620ab90023448e",
+   "label": "Sefaria: Hoshea 14"
+  },
+  "R7138": {
+   "fp": "e3b9979240965d29",
+   "label": "Sefaria: Yoel 1"
+  },
+  "R7139": {
+   "fp": "bf0a79049b54af18",
+   "label": "Sefaria: Yoel 2"
+  },
+  "R7140": {
+   "fp": "28d52323ed6a7564",
+   "label": "Sefaria: Yoel 3"
+  },
+  "R7141": {
+   "fp": "2be285636694126d",
+   "label": "Sefaria: Yoel 4"
+  },
+  "R7142": {
+   "fp": "603fa2c2a2b94cf4",
+   "label": "Sefaria: Amos 1"
+  },
+  "R7143": {
+   "fp": "4cbaae4bfd60dfff",
+   "label": "Sefaria: Amos 2"
+  },
+  "R7144": {
+   "fp": "430b39a1d954bf08",
+   "label": "Sefaria: Amos 3"
+  },
+  "R7145": {
+   "fp": "39f49b45d7ddee87",
+   "label": "Sefaria: Amos 4"
+  },
+  "R7146": {
+   "fp": "fcb5c9f535be9930",
+   "label": "Sefaria: Amos 5"
+  },
+  "R7147": {
+   "fp": "5f5ced3a5e431397",
+   "label": "Sefaria: Amos 6"
+  },
+  "R7148": {
+   "fp": "a572cf1f6d35e8b0",
+   "label": "Sefaria: Amos 7"
+  },
+  "R7149": {
+   "fp": "b37db01218ff9538",
+   "label": "Sefaria: Amos 8"
+  },
+  "R7150": {
+   "fp": "cca4b78eaabae2f4",
+   "label": "Sefaria: Amos 9"
+  },
+  "R7151": {
+   "fp": "4b0b8bbc0aea4408",
+   "label": "Sefaria: Ovadiah 1"
+  },
+  "R7152": {
+   "fp": "f2ff1c745128907d",
+   "label": "Sefaria: Yonah 1"
+  },
+  "R7153": {
+   "fp": "aca54ae07abd04b8",
+   "label": "Sefaria: Yonah 2"
+  },
+  "R7154": {
+   "fp": "abee025e65a0ae27",
+   "label": "Sefaria: Yonah 3"
+  },
+  "R7155": {
+   "fp": "9943769ee6ff39c6",
+   "label": "Sefaria: Yonah 4"
+  },
+  "R7156": {
+   "fp": "a5fe437dbb67cfb5",
+   "label": "Sefaria: Michah 1"
+  },
+  "R7157": {
+   "fp": "df98aab8fb64e0f8",
+   "label": "Sefaria: Michah 2"
+  },
+  "R7158": {
+   "fp": "a612f9b98679ad5c",
+   "label": "Sefaria: Michah 3"
+  },
+  "R7159": {
+   "fp": "7586c4d37a465913",
+   "label": "Sefaria: Michah 4"
+  },
+  "R7160": {
+   "fp": "dfb57e7c8782c2b6",
+   "label": "Sefaria: Michah 5"
+  },
+  "R7161": {
+   "fp": "13e7af7cb9f7f51f",
+   "label": "Sefaria: Michah 6"
+  },
+  "R7162": {
+   "fp": "a61c31d4f693ea0f",
+   "label": "Sefaria: Michah 7"
+  },
+  "R7163": {
+   "fp": "5f84e7ab5ef025c5",
+   "label": "Sefaria: Nachum 1"
+  },
+  "R7164": {
+   "fp": "6bb01be4490644c1",
+   "label": "Sefaria: Nachum 2"
+  },
+  "R7165": {
+   "fp": "6f35f1aa1ec01248",
+   "label": "Sefaria: Nachum 3"
+  },
+  "R7166": {
+   "fp": "31cc14f03bc8974a",
+   "label": "Sefaria: Chavakuk 1"
+  },
+  "R7167": {
+   "fp": "328ed44e26a9b4b5",
+   "label": "Sefaria: Chavakuk 2"
+  },
+  "R7168": {
+   "fp": "fc6dfc7aac034879",
+   "label": "Sefaria: Chavakuk 3"
+  },
+  "R7169": {
+   "fp": "d98f2d54e63f6a74",
+   "label": "Sefaria: Tzefaniah 1"
+  },
+  "R7170": {
+   "fp": "2f9a7d9fac0d5721",
+   "label": "Sefaria: Tzefaniah 2"
+  },
+  "R7171": {
+   "fp": "6248302c90034e20",
+   "label": "Sefaria: Tzefaniah 3"
+  },
+  "R7172": {
+   "fp": "b6bacf0a72746dc7",
+   "label": "Sefaria: Chaggai 1"
+  },
+  "R7173": {
+   "fp": "00dda042b0b58d8c",
+   "label": "Sefaria: Chaggai 2"
+  },
+  "R7174": {
+   "fp": "269da971fcbfabfb",
+   "label": "Sefaria: Zechariah 1"
+  },
+  "R7175": {
+   "fp": "47f809055b09ccf8",
+   "label": "Sefaria: Zechariah 2"
+  },
+  "R7176": {
+   "fp": "e8617b0188af4dcb",
+   "label": "Sefaria: Zechariah 3"
+  },
+  "R7177": {
+   "fp": "269e785f85fe6516",
+   "label": "Sefaria: Zechariah 4"
+  },
+  "R7178": {
+   "fp": "c97c46def30e4242",
+   "label": "Sefaria: Zechariah 5"
+  },
+  "R7179": {
+   "fp": "08254e5e3a5b23a0",
+   "label": "Sefaria: Zechariah 6"
+  },
+  "R7180": {
+   "fp": "5189d666b9bab859",
+   "label": "Sefaria: Zechariah 7"
+  },
+  "R7181": {
+   "fp": "f0dd9bfe044f2495",
+   "label": "Sefaria: Zechariah 8"
+  },
+  "R7182": {
+   "fp": "e47aa8a177f732ed",
+   "label": "Sefaria: Zechariah 9"
+  },
+  "R7183": {
+   "fp": "f55f1cfa8618ef89",
+   "label": "Sefaria: Zechariah 10"
+  },
+  "R7184": {
+   "fp": "d8f4e5ed3eac6da7",
+   "label": "Sefaria: Zechariah 11"
+  },
+  "R7185": {
+   "fp": "50a0763c09634dff",
+   "label": "Sefaria: Zechariah 12"
+  },
+  "R7186": {
+   "fp": "f1e0ce7a2d9bd3ed",
+   "label": "Sefaria: Zechariah 13"
+  },
+  "R7187": {
+   "fp": "13da3992395ebb22",
+   "label": "Sefaria: Zechariah 14"
+  },
+  "R7188": {
+   "fp": "5384700294a40a16",
+   "label": "Sefaria: Malachi 1"
+  },
+  "R7189": {
+   "fp": "68c3282945acdc4f",
+   "label": "Sefaria: Malachi 2"
+  },
+  "R7190": {
+   "fp": "26c883847b55211b",
+   "label": "Sefaria: Malachi 3"
+  },
+  "R7191": {
+   "fp": "30d497b0899bd42c",
+   "label": "Sefaria: Tehillim 1"
+  },
+  "R7192": {
+   "fp": "c54e260144082817",
+   "label": "Sefaria: Tehillim 2"
+  },
+  "R7193": {
+   "fp": "159842ddea098572",
+   "label": "Sefaria: Tehillim 3"
+  },
+  "R7194": {
+   "fp": "d28b9fd3d1d3d1c7",
+   "label": "Sefaria: Tehillim 4"
+  },
+  "R7195": {
+   "fp": "2f434bcb88183303",
+   "label": "Sefaria: Tehillim 5"
+  },
+  "R7196": {
+   "fp": "3dc55473b6b9da8f",
+   "label": "Sefaria: Tehillim 6"
+  },
+  "R7197": {
+   "fp": "6ee190ee386ea180",
+   "label": "Sefaria: Tehillim 7"
+  },
+  "R7198": {
+   "fp": "0c0ef2efd2e7eaac",
+   "label": "Sefaria: Tehillim 8"
+  },
+  "R7199": {
+   "fp": "adb3abf5ea99c44b",
+   "label": "Sefaria: Tehillim 9"
+  },
+  "R7200": {
+   "fp": "92c6a995c24a5f09",
+   "label": "Sefaria: Tehillim 10"
+  },
+  "R7201": {
+   "fp": "be59d636eb6f7877",
+   "label": "Sefaria: Tehillim 11"
+  },
+  "R7202": {
+   "fp": "2e90d9af7503d7f6",
+   "label": "Sefaria: Tehillim 12"
+  },
+  "R7203": {
+   "fp": "731bfcfb53c055b0",
+   "label": "Sefaria: Tehillim 13"
+  },
+  "R7204": {
+   "fp": "fadb9ab94bff8bb7",
+   "label": "Sefaria: Tehillim 14"
+  },
+  "R7205": {
+   "fp": "1655b024b08fe616",
+   "label": "Sefaria: Tehillim 15"
+  },
+  "R7206": {
+   "fp": "dd35518f39e40bfd",
+   "label": "Sefaria: Tehillim 16"
+  },
+  "R7207": {
+   "fp": "fd91813bd71c4d47",
+   "label": "Sefaria: Tehillim 17"
+  },
+  "R7208": {
+   "fp": "4c9843f8d3aa82bb",
+   "label": "Sefaria: Tehillim 18"
+  },
+  "R7209": {
+   "fp": "313e463dffd85fb4",
+   "label": "Sefaria: Tehillim 19"
+  },
+  "R7210": {
+   "fp": "c026f5c392ebc9fe",
+   "label": "Sefaria: Tehillim 20"
+  },
+  "R7211": {
+   "fp": "0c9bb504b73d6002",
+   "label": "Sefaria: Tehillim 21"
+  },
+  "R7212": {
+   "fp": "368f2283fafad6fc",
+   "label": "Sefaria: Tehillim 22"
+  },
+  "R7213": {
+   "fp": "ea1abb597a6d1860",
+   "label": "Sefaria: Tehillim 23"
+  },
+  "R7214": {
+   "fp": "9ae3539ae152783e",
+   "label": "Sefaria: Tehillim 24"
+  },
+  "R7215": {
+   "fp": "1aa13d55f494e71a",
+   "label": "Sefaria: Tehillim 25"
+  },
+  "R7216": {
+   "fp": "b47eaffa850b45e2",
+   "label": "Sefaria: Tehillim 26"
+  },
+  "R7217": {
+   "fp": "d5603e504f4fe5ec",
+   "label": "Sefaria: Tehillim 27"
+  },
+  "R7218": {
+   "fp": "9bc8fdab68a15eb3",
+   "label": "Sefaria: Tehillim 28"
+  },
+  "R7219": {
+   "fp": "a5b3a7afdaba46ed",
+   "label": "Sefaria: Tehillim 29"
+  },
+  "R7220": {
+   "fp": "6237b3aa9099da2f",
+   "label": "Sefaria: Tehillim 30"
+  },
+  "R7221": {
+   "fp": "cdb86d869faf3bbb",
+   "label": "Sefaria: Tehillim 31"
+  },
+  "R7222": {
+   "fp": "c480aaeb38bf07df",
+   "label": "Sefaria: Tehillim 32"
+  },
+  "R7223": {
+   "fp": "bbba8294bd273a2e",
+   "label": "Sefaria: Tehillim 33"
+  },
+  "R7224": {
+   "fp": "5e53a9d7619a4f76",
+   "label": "Sefaria: Tehillim 34"
+  },
+  "R7225": {
+   "fp": "8f43925faf5acdcc",
+   "label": "Sefaria: Tehillim 35"
+  },
+  "R7226": {
+   "fp": "7f736ed982deade6",
+   "label": "Sefaria: Tehillim 36"
+  },
+  "R7227": {
+   "fp": "b2dcf95351965722",
+   "label": "Sefaria: Tehillim 37"
+  },
+  "R7228": {
+   "fp": "a54104e83e99bb45",
+   "label": "Sefaria: Tehillim 38"
+  },
+  "R7229": {
+   "fp": "4556085cdeac95e0",
+   "label": "Sefaria: Tehillim 39"
+  },
+  "R7230": {
+   "fp": "22e1705b99e28433",
+   "label": "Sefaria: Tehillim 40"
+  },
+  "R7231": {
+   "fp": "9044c64bdc408d3d",
+   "label": "Sefaria: Tehillim 41"
+  },
+  "R7232": {
+   "fp": "d95ddc4e9cf61399",
+   "label": "Sefaria: Tehillim 42"
+  },
+  "R7233": {
+   "fp": "5fc659bc47cd797a",
+   "label": "Sefaria: Tehillim 43"
+  },
+  "R7234": {
+   "fp": "d9a3f966536441ca",
+   "label": "Sefaria: Tehillim 44"
+  },
+  "R7235": {
+   "fp": "770743b061a971aa",
+   "label": "Sefaria: Tehillim 45"
+  },
+  "R7236": {
+   "fp": "b20b6dd65eab6182",
+   "label": "Sefaria: Tehillim 46"
+  },
+  "R7237": {
+   "fp": "9fbe642cb61b074a",
+   "label": "Sefaria: Tehillim 47"
+  },
+  "R7238": {
+   "fp": "f08b35d9668190b6",
+   "label": "Sefaria: Tehillim 48"
+  },
+  "R7239": {
+   "fp": "4ef9bc4e82bf8269",
+   "label": "Sefaria: Tehillim 49"
+  },
+  "R7240": {
+   "fp": "909f099e0b3e691c",
+   "label": "Sefaria: Tehillim 50"
+  },
+  "R7241": {
+   "fp": "5a57786e2ffbd35f",
+   "label": "Sefaria: Tehillim 51"
+  },
+  "R7242": {
+   "fp": "637809f920216618",
+   "label": "Sefaria: Tehillim 52"
+  },
+  "R7243": {
+   "fp": "b6c5ac8d91dca047",
+   "label": "Sefaria: Tehillim 53"
+  },
+  "R7244": {
+   "fp": "f37d01cf8385711d",
+   "label": "Sefaria: Tehillim 54"
+  },
+  "R7245": {
+   "fp": "97b5f78ac6c2887f",
+   "label": "Sefaria: Tehillim 55"
+  },
+  "R7246": {
+   "fp": "048f1703c5d569e9",
+   "label": "Sefaria: Tehillim 56"
+  },
+  "R7247": {
+   "fp": "756fd9f26f350dfa",
+   "label": "Sefaria: Tehillim 57"
+  },
+  "R7248": {
+   "fp": "395fc276bbc5a003",
+   "label": "Sefaria: Tehillim 58"
+  },
+  "R7249": {
+   "fp": "df86bce6121229ac",
+   "label": "Sefaria: Tehillim 59"
+  },
+  "R7250": {
+   "fp": "8d7b77421b685ea3",
+   "label": "Sefaria: Tehillim 60"
+  },
+  "R7251": {
+   "fp": "e112b97fe9fefa56",
+   "label": "Sefaria: Tehillim 61"
+  },
+  "R7252": {
+   "fp": "48b33a2733426d85",
+   "label": "Sefaria: Tehillim 62"
+  },
+  "R7253": {
+   "fp": "5425fb52a0266558",
+   "label": "Sefaria: Tehillim 63"
+  },
+  "R7254": {
+   "fp": "02f5c17d941d31de",
+   "label": "Sefaria: Tehillim 64"
+  },
+  "R7255": {
+   "fp": "999da7b1f5b2cf6d",
+   "label": "Sefaria: Tehillim 65"
+  },
+  "R7256": {
+   "fp": "a6e6514c0693b2e5",
+   "label": "Sefaria: Tehillim 66"
+  },
+  "R7257": {
+   "fp": "6e6ea2a466ed9248",
+   "label": "Sefaria: Tehillim 67"
+  },
+  "R7258": {
+   "fp": "85937751158d07df",
+   "label": "Sefaria: Tehillim 68"
+  },
+  "R7259": {
+   "fp": "ffab3f1e906b927d",
+   "label": "Sefaria: Tehillim 69"
+  },
+  "R7260": {
+   "fp": "2b69447a5fd35573",
+   "label": "Sefaria: Tehillim 70"
+  },
+  "R7261": {
+   "fp": "5150f2d9b7ee456e",
+   "label": "Sefaria: Tehillim 71"
+  },
+  "R7262": {
+   "fp": "fd26421bd47fe9a3",
+   "label": "Sefaria: Tehillim 72"
+  },
+  "R7263": {
+   "fp": "ba990d587d81bb9d",
+   "label": "Sefaria: Tehillim 73"
+  },
+  "R7264": {
+   "fp": "186584a5d81e3b6c",
+   "label": "Sefaria: Tehillim 74"
+  },
+  "R7265": {
+   "fp": "a1210707257413e0",
+   "label": "Sefaria: Tehillim 75"
+  },
+  "R7266": {
+   "fp": "5af1900631e84631",
+   "label": "Sefaria: Tehillim 76"
+  },
+  "R7267": {
+   "fp": "72c0a25cac75d822",
+   "label": "Sefaria: Tehillim 77"
+  },
+  "R7268": {
+   "fp": "24687aacc191f95b",
+   "label": "Sefaria: Tehillim 78"
+  },
+  "R7269": {
+   "fp": "78c115bfb970b86c",
+   "label": "Sefaria: Tehillim 79"
+  },
+  "R7270": {
+   "fp": "1ecd37ec0d67c3e7",
+   "label": "Sefaria: Tehillim 80"
+  },
+  "R7271": {
+   "fp": "0b9f825bff127693",
+   "label": "Sefaria: Tehillim 81"
+  },
+  "R7272": {
+   "fp": "9bccc0dd7693e808",
+   "label": "Sefaria: Tehillim 82"
+  },
+  "R7273": {
+   "fp": "8cd3d9783f71f3bb",
+   "label": "Sefaria: Tehillim 83"
+  },
+  "R7274": {
+   "fp": "1f27654dbd8080d8",
+   "label": "Sefaria: Tehillim 84"
+  },
+  "R7275": {
+   "fp": "a0e37ff468e4e5a5",
+   "label": "Sefaria: Tehillim 85"
+  },
+  "R7276": {
+   "fp": "c6ef576c28623e01",
+   "label": "Sefaria: Tehillim 86"
+  },
+  "R7277": {
+   "fp": "986a9a344bf9fb17",
+   "label": "Sefaria: Tehillim 87"
+  },
+  "R7278": {
+   "fp": "a3a1cba031b04e3a",
+   "label": "Sefaria: Tehillim 88"
+  },
+  "R7279": {
+   "fp": "a0db413a14ab3b10",
+   "label": "Sefaria: Tehillim 89"
+  },
+  "R7280": {
+   "fp": "c40bbed0f499268e",
+   "label": "Sefaria: Tehillim 90"
+  },
+  "R7281": {
+   "fp": "668f20a263dcc56f",
+   "label": "Sefaria: Tehillim 91"
+  },
+  "R7282": {
+   "fp": "bb6d0e594dac5c20",
+   "label": "Sefaria: Tehillim 92"
+  },
+  "R7283": {
+   "fp": "02263627d3ed8874",
+   "label": "Sefaria: Tehillim 93"
+  },
+  "R7284": {
+   "fp": "7464c425616bef11",
+   "label": "Sefaria: Tehillim 94"
+  },
+  "R7285": {
+   "fp": "86ad998498518cc4",
+   "label": "Sefaria: Tehillim 95"
+  },
+  "R7286": {
+   "fp": "342850e563380df1",
+   "label": "Sefaria: Tehillim 96"
+  },
+  "R7287": {
+   "fp": "3580fd39aaf3f169",
+   "label": "Sefaria: Tehillim 97"
+  },
+  "R7288": {
+   "fp": "54958ba457e28fc9",
+   "label": "Sefaria: Tehillim 98"
+  },
+  "R7289": {
+   "fp": "864e679a4d4a8e5a",
+   "label": "Sefaria: Tehillim 99"
+  },
+  "R7290": {
+   "fp": "176e65a4be773635",
+   "label": "Sefaria: Tehillim 100"
+  },
+  "R7291": {
+   "fp": "220b59f83a8a4339",
+   "label": "Sefaria: Tehillim 101"
+  },
+  "R7292": {
+   "fp": "edb0e2cea73f8dd0",
+   "label": "Sefaria: Tehillim 102"
+  },
+  "R7293": {
+   "fp": "65e49126e4756f4a",
+   "label": "Sefaria: Tehillim 103"
+  },
+  "R7294": {
+   "fp": "ff51363ccd85b029",
+   "label": "Sefaria: Tehillim 104"
+  },
+  "R7295": {
+   "fp": "162c787a87702883",
+   "label": "Sefaria: Tehillim 105"
+  },
+  "R7296": {
+   "fp": "b373383daed85775",
+   "label": "Sefaria: Tehillim 106"
+  },
+  "R7297": {
+   "fp": "1f7c9691f0f7d5b2",
+   "label": "Sefaria: Tehillim 107"
+  },
+  "R7298": {
+   "fp": "04d8e48713eb61f4",
+   "label": "Sefaria: Tehillim 108"
+  },
+  "R7299": {
+   "fp": "c5b2a6f6002efec9",
+   "label": "Sefaria: Tehillim 109"
+  },
+  "R7300": {
+   "fp": "60efd48b738c01a2",
+   "label": "Sefaria: Tehillim 110"
+  },
+  "R7301": {
+   "fp": "3ebade04c4f6b761",
+   "label": "Sefaria: Tehillim 111"
+  },
+  "R7302": {
+   "fp": "6d70ef45279d6138",
+   "label": "Sefaria: Tehillim 112"
+  },
+  "R7303": {
+   "fp": "a1488be40f60bbde",
+   "label": "Sefaria: Tehillim 113"
+  },
+  "R7304": {
+   "fp": "628d21ab00ed0b2f",
+   "label": "Sefaria: Tehillim 114"
+  },
+  "R7305": {
+   "fp": "6b661ae177f6e33f",
+   "label": "Sefaria: Tehillim 115"
+  },
+  "R7306": {
+   "fp": "730d632b51c68379",
+   "label": "Sefaria: Tehillim 116"
+  },
+  "R7307": {
+   "fp": "3bf3d2a8ebcecd19",
+   "label": "Sefaria: Tehillim 117"
+  },
+  "R7308": {
+   "fp": "ad2f3447a4ade20d",
+   "label": "Sefaria: Tehillim 118"
+  },
+  "R7309": {
+   "fp": "c54009d543bde79b",
+   "label": "Sefaria: Tehillim 119"
+  },
+  "R7310": {
+   "fp": "4a5546ca6642c5b0",
+   "label": "Sefaria: Tehillim 120"
+  },
+  "R7311": {
+   "fp": "c5dd6338eabae5cf",
+   "label": "Sefaria: Tehillim 121"
+  },
+  "R7312": {
+   "fp": "8ab5b5e5efd3bfa8",
+   "label": "Sefaria: Tehillim 122"
+  },
+  "R7313": {
+   "fp": "bccfe9fea98fcdd3",
+   "label": "Sefaria: Tehillim 123"
+  },
+  "R7314": {
+   "fp": "beb7c4ab56af7bfa",
+   "label": "Sefaria: Tehillim 124"
+  },
+  "R7315": {
+   "fp": "42f6ffc530599cb6",
+   "label": "Sefaria: Tehillim 125"
+  },
+  "R7316": {
+   "fp": "e82b999255dd15bc",
+   "label": "Sefaria: Tehillim 126"
+  },
+  "R7317": {
+   "fp": "5be527c3f3cc2da4",
+   "label": "Sefaria: Tehillim 127"
+  },
+  "R7318": {
+   "fp": "745aea93575b46f5",
+   "label": "Sefaria: Tehillim 128"
+  },
+  "R7319": {
+   "fp": "b2863c8ca501fd1a",
+   "label": "Sefaria: Tehillim 129"
+  },
+  "R7320": {
+   "fp": "730f9eddd7151b63",
+   "label": "Sefaria: Tehillim 130"
+  },
+  "R7321": {
+   "fp": "024d5bfc77880284",
+   "label": "Sefaria: Tehillim 131"
+  },
+  "R7322": {
+   "fp": "424b683658149bc0",
+   "label": "Sefaria: Tehillim 132"
+  },
+  "R7323": {
+   "fp": "474f3ce18f6669bd",
+   "label": "Sefaria: Tehillim 133"
+  },
+  "R7324": {
+   "fp": "4f4eceb5fdf272e8",
+   "label": "Sefaria: Tehillim 134"
+  },
+  "R7325": {
+   "fp": "1992d53e4d3dd7ed",
+   "label": "Sefaria: Tehillim 135"
+  },
+  "R7326": {
+   "fp": "4e9ad362de065ad3",
+   "label": "Sefaria: Tehillim 136"
+  },
+  "R7327": {
+   "fp": "975f18b48c9e3df8",
+   "label": "Sefaria: Tehillim 137"
+  },
+  "R7328": {
+   "fp": "da6fbcc21529fcdf",
+   "label": "Sefaria: Tehillim 138"
+  },
+  "R7329": {
+   "fp": "62fec41b257a697d",
+   "label": "Sefaria: Tehillim 139"
+  },
+  "R7330": {
+   "fp": "40bc9d9d254fc9e8",
+   "label": "Sefaria: Tehillim 140"
+  },
+  "R7331": {
+   "fp": "c7fcfd43291455c7",
+   "label": "Sefaria: Tehillim 141"
+  },
+  "R7332": {
+   "fp": "2265492eaf2ced93",
+   "label": "Sefaria: Tehillim 142"
+  },
+  "R7333": {
+   "fp": "8c404ce6154f7239",
+   "label": "Sefaria: Tehillim 143"
+  },
+  "R7334": {
+   "fp": "fd6d6427bcfd7ce2",
+   "label": "Sefaria: Tehillim 144"
+  },
+  "R7335": {
+   "fp": "da81d995a2b2a56f",
+   "label": "Sefaria: Tehillim 145"
+  },
+  "R7336": {
+   "fp": "3a9c4f61fb1d947e",
+   "label": "Sefaria: Tehillim 146"
+  },
+  "R7337": {
+   "fp": "0d809156cddf6d6e",
+   "label": "Sefaria: Tehillim 147"
+  },
+  "R7338": {
+   "fp": "0ed7cb72d426e1ca",
+   "label": "Sefaria: Tehillim 148"
+  },
+  "R7339": {
+   "fp": "f3fb0f0fae3830d1",
+   "label": "Sefaria: Tehillim 149"
+  },
+  "R7340": {
+   "fp": "584c81be72b523c4",
+   "label": "Sefaria: Tehillim 150"
+  },
+  "R7341": {
+   "fp": "52a55885e67ed3dc",
+   "label": "Sefaria: Mishlei 1"
+  },
+  "R7342": {
+   "fp": "875d5266a804c347",
+   "label": "Sefaria: Mishlei 2"
+  },
+  "R7343": {
+   "fp": "7896d66d49737149",
+   "label": "Sefaria: Mishlei 3"
+  },
+  "R7344": {
+   "fp": "1669f1d43ff15751",
+   "label": "Sefaria: Mishlei 4"
+  },
+  "R7345": {
+   "fp": "90cf96a7f5713a87",
+   "label": "Sefaria: Mishlei 5"
+  },
+  "R7346": {
+   "fp": "232e198ab3bcd187",
+   "label": "Sefaria: Mishlei 6"
+  },
+  "R7347": {
+   "fp": "c5252098c1e88d32",
+   "label": "Sefaria: Mishlei 7"
+  },
+  "R7348": {
+   "fp": "74116be18945fb46",
+   "label": "Sefaria: Mishlei 8"
+  },
+  "R7349": {
+   "fp": "2279c9092e62e49d",
+   "label": "Sefaria: Mishlei 9"
+  },
+  "R7350": {
+   "fp": "f420fd42c2e7d40c",
+   "label": "Sefaria: Mishlei 10"
+  },
+  "R7351": {
+   "fp": "df530f4792477f61",
+   "label": "Sefaria: Mishlei 11"
+  },
+  "R7352": {
+   "fp": "00f09d13451241dc",
+   "label": "Sefaria: Mishlei 12"
+  },
+  "R7353": {
+   "fp": "1eddf5a625a75f5a",
+   "label": "Sefaria: Mishlei 13"
+  },
+  "R7354": {
+   "fp": "80cd082d829d72ed",
+   "label": "Sefaria: Mishlei 14"
+  },
+  "R7355": {
+   "fp": "53c963d5cd7dfe81",
+   "label": "Sefaria: Mishlei 15"
+  },
+  "R7356": {
+   "fp": "5ed19b277ffe0e3d",
+   "label": "Sefaria: Mishlei 16"
+  },
+  "R7357": {
+   "fp": "8786adf166b1d334",
+   "label": "Sefaria: Mishlei 17"
+  },
+  "R7358": {
+   "fp": "577c0c39a56ffbd4",
+   "label": "Sefaria: Mishlei 18"
+  },
+  "R7359": {
+   "fp": "cffc0707fd9cdd0d",
+   "label": "Sefaria: Mishlei 19"
+  },
+  "R7360": {
+   "fp": "f6adb43323b69d05",
+   "label": "Sefaria: Mishlei 20"
+  },
+  "R7361": {
+   "fp": "e98cb02e54fe7156",
+   "label": "Sefaria: Mishlei 21"
+  },
+  "R7362": {
+   "fp": "da31f609f4c5a8c5",
+   "label": "Sefaria: Mishlei 22"
+  },
+  "R7363": {
+   "fp": "8ad09e3bdd102ce1",
+   "label": "Sefaria: Mishlei 23"
+  },
+  "R7364": {
+   "fp": "c26f76182919ffa5",
+   "label": "Sefaria: Mishlei 24"
+  },
+  "R7365": {
+   "fp": "33f5fa8c0f62a57f",
+   "label": "Sefaria: Mishlei 25"
+  },
+  "R7366": {
+   "fp": "b3e55499811fa351",
+   "label": "Sefaria: Mishlei 26"
+  },
+  "R7367": {
+   "fp": "d5ab1309c354718e",
+   "label": "Sefaria: Mishlei 27"
+  },
+  "R7368": {
+   "fp": "399e74c33c7b679c",
+   "label": "Sefaria: Mishlei 28"
+  },
+  "R7369": {
+   "fp": "b1460fe29709fbd4",
+   "label": "Sefaria: Mishlei 29"
+  },
+  "R7370": {
+   "fp": "2ee2291346ea5eee",
+   "label": "Sefaria: Mishlei 30"
+  },
+  "R7371": {
+   "fp": "415f81a137b06d4d",
+   "label": "Sefaria: Mishlei 31"
+  },
+  "R7372": {
+   "fp": "ad4766a1c66eeaee",
+   "label": "Sefaria: Iyov 1"
+  },
+  "R7373": {
+   "fp": "beb89bfd2780cfc1",
+   "label": "Sefaria: Iyov 2"
+  },
+  "R7374": {
+   "fp": "1f976b90654ce37e",
+   "label": "Sefaria: Iyov 3"
+  },
+  "R7375": {
+   "fp": "92d508f73d2b7933",
+   "label": "Sefaria: Iyov 4"
+  },
+  "R7376": {
+   "fp": "c2e0ced34dbbd749",
+   "label": "Sefaria: Iyov 5"
+  },
+  "R7377": {
+   "fp": "57d7e1f55de964e5",
+   "label": "Sefaria: Iyov 6"
+  },
+  "R7378": {
+   "fp": "7964d39085d29fc2",
+   "label": "Sefaria: Iyov 7"
+  },
+  "R7379": {
+   "fp": "b4daabe8068298a6",
+   "label": "Sefaria: Iyov 8"
+  },
+  "R7380": {
+   "fp": "1dabd587abf52784",
+   "label": "Sefaria: Iyov 9"
+  },
+  "R7381": {
+   "fp": "dc0024285118e0b2",
+   "label": "Sefaria: Iyov 10"
+  },
+  "R7382": {
+   "fp": "fef8b0f10e39487c",
+   "label": "Sefaria: Iyov 11"
+  },
+  "R7383": {
+   "fp": "c5ca191d9d540465",
+   "label": "Sefaria: Iyov 12"
+  },
+  "R7384": {
+   "fp": "22c9bbda9132b8b4",
+   "label": "Sefaria: Iyov 13"
+  },
+  "R7385": {
+   "fp": "e2f291c98182377e",
+   "label": "Sefaria: Iyov 14"
+  },
+  "R7386": {
+   "fp": "b8229d3f47f61fcd",
+   "label": "Sefaria: Iyov 15"
+  },
+  "R7387": {
+   "fp": "6412696ddedd5236",
+   "label": "Sefaria: Iyov 16"
+  },
+  "R7388": {
+   "fp": "53cd6d28755f3b6e",
+   "label": "Sefaria: Iyov 17"
+  },
+  "R7389": {
+   "fp": "0c6a85c7d386d74a",
+   "label": "Sefaria: Iyov 18"
+  },
+  "R7390": {
+   "fp": "39b8a65147149177",
+   "label": "Sefaria: Iyov 19"
+  },
+  "R7391": {
+   "fp": "6f3d211918498a5b",
+   "label": "Sefaria: Iyov 20"
+  },
+  "R7392": {
+   "fp": "2262c59c6119b111",
+   "label": "Sefaria: Iyov 21"
+  },
+  "R7393": {
+   "fp": "3b26c552063ce577",
+   "label": "Sefaria: Iyov 22"
+  },
+  "R7394": {
+   "fp": "d28be8cd26230339",
+   "label": "Sefaria: Iyov 23"
+  },
+  "R7395": {
+   "fp": "06a7f90a437d3099",
+   "label": "Sefaria: Iyov 24"
+  },
+  "R7396": {
+   "fp": "fa3bb44533855007",
+   "label": "Sefaria: Iyov 25"
+  },
+  "R7397": {
+   "fp": "57583ceb727a438d",
+   "label": "Sefaria: Iyov 26"
+  },
+  "R7398": {
+   "fp": "71257e9e1a3f6a31",
+   "label": "Sefaria: Iyov 27"
+  },
+  "R7399": {
+   "fp": "2398e48315057fa0",
+   "label": "Sefaria: Iyov 28"
+  },
+  "R7400": {
+   "fp": "e2d4c2ef53a87f7e",
+   "label": "Sefaria: Iyov 29"
+  },
+  "R7401": {
+   "fp": "af967e3e7617f7ee",
+   "label": "Sefaria: Iyov 30"
+  },
+  "R7402": {
+   "fp": "cdbb8c0a68eddc1f",
+   "label": "Sefaria: Iyov 31"
+  },
+  "R7403": {
+   "fp": "80b7cc9ac3cbb4e7",
+   "label": "Sefaria: Iyov 32"
+  },
+  "R7404": {
+   "fp": "e6e653646e430f5d",
+   "label": "Sefaria: Iyov 33"
+  },
+  "R7405": {
+   "fp": "f8f25e34465ad547",
+   "label": "Sefaria: Iyov 34"
+  },
+  "R7406": {
+   "fp": "45bf602f2f00953b",
+   "label": "Sefaria: Iyov 35"
+  },
+  "R7407": {
+   "fp": "6c1764d36d3599bc",
+   "label": "Sefaria: Iyov 36"
+  },
+  "R7408": {
+   "fp": "574633b897044839",
+   "label": "Sefaria: Iyov 37"
+  },
+  "R7409": {
+   "fp": "5dea732ac43df576",
+   "label": "Sefaria: Iyov 38"
+  },
+  "R7410": {
+   "fp": "bf3f9ae78efe26e1",
+   "label": "Sefaria: Iyov 39"
+  },
+  "R7411": {
+   "fp": "0f54170c74b10baa",
+   "label": "Sefaria: Iyov 40"
+  },
+  "R7412": {
+   "fp": "690f4d398b3b1f1e",
+   "label": "Sefaria: Iyov 41"
+  },
+  "R7413": {
+   "fp": "28dc7ede8594e7c1",
+   "label": "Sefaria: Iyov 42"
+  },
+  "R7414": {
+   "fp": "201fa57b976de1b2",
+   "label": "Sefaria: Shir Hashirim 1"
+  },
+  "R7415": {
+   "fp": "2075988d249bcb6f",
+   "label": "Sefaria: Shir Hashirim 2"
+  },
+  "R7416": {
+   "fp": "bcf09b295c279d15",
+   "label": "Sefaria: Shir Hashirim 3"
+  },
+  "R7417": {
+   "fp": "d1dbe9ff801528c4",
+   "label": "Sefaria: Shir Hashirim 4"
+  },
+  "R7418": {
+   "fp": "62b5885c6748ae5c",
+   "label": "Sefaria: Shir Hashirim 5"
+  },
+  "R7419": {
+   "fp": "19aca3e063f91728",
+   "label": "Sefaria: Shir Hashirim 6"
+  },
+  "R7420": {
+   "fp": "fc872dfbfe850700",
+   "label": "Sefaria: Shir Hashirim 7"
+  },
+  "R7421": {
+   "fp": "979786c9d9174bb6",
+   "label": "Sefaria: Shir Hashirim 8"
+  },
+  "R7422": {
+   "fp": "3d1516c4a73995eb",
+   "label": "Sefaria: Rus 1"
+  },
+  "R7423": {
+   "fp": "830239e83e376d60",
+   "label": "Sefaria: Rus 2"
+  },
+  "R7424": {
+   "fp": "e81ef93aef98f7bc",
+   "label": "Sefaria: Rus 3"
+  },
+  "R7425": {
+   "fp": "c74c1d9859b0738d",
+   "label": "Sefaria: Rus 4"
+  },
+  "R7426": {
+   "fp": "b519a8c6a501ec69",
+   "label": "Sefaria: Eichah 1"
+  },
+  "R7427": {
+   "fp": "8e68a607815d524e",
+   "label": "Sefaria: Eichah 2"
+  },
+  "R7428": {
+   "fp": "ccc63e9febfaab28",
+   "label": "Sefaria: Eichah 3"
+  },
+  "R7429": {
+   "fp": "6ebdd44aaa173f39",
+   "label": "Sefaria: Eichah 4"
+  },
+  "R7430": {
+   "fp": "c29f039a52b87997",
+   "label": "Sefaria: Eichah 5"
+  },
+  "R7431": {
+   "fp": "8ec4de7592b3265c",
+   "label": "Sefaria: Koheles 1"
+  },
+  "R7432": {
+   "fp": "8615e363b6faa1b6",
+   "label": "Sefaria: Koheles 2"
+  },
+  "R7433": {
+   "fp": "8b5593b4806ba1ac",
+   "label": "Sefaria: Koheles 3"
+  },
+  "R7434": {
+   "fp": "61e905d06c6514b1",
+   "label": "Sefaria: Koheles 4"
+  },
+  "R7435": {
+   "fp": "40503afc40d688b8",
+   "label": "Sefaria: Koheles 5"
+  },
+  "R7436": {
+   "fp": "0fdbaf8b0737c5e2",
+   "label": "Sefaria: Koheles 6"
+  },
+  "R7437": {
+   "fp": "0cd52603db6a2c1d",
+   "label": "Sefaria: Koheles 7"
+  },
+  "R7438": {
+   "fp": "a983f32fc2489e20",
+   "label": "Sefaria: Koheles 8"
+  },
+  "R7439": {
+   "fp": "31365250b06375ec",
+   "label": "Sefaria: Koheles 9"
+  },
+  "R7440": {
+   "fp": "ab45f20b9d264554",
+   "label": "Sefaria: Koheles 10"
+  },
+  "R7441": {
+   "fp": "b7f4b25df9c42b13",
+   "label": "Sefaria: Koheles 11"
+  },
+  "R7442": {
+   "fp": "f759ea6e56f72337",
+   "label": "Sefaria: Koheles 12"
+  },
+  "R7443": {
+   "fp": "3acb480fe281b883",
+   "label": "Sefaria: Daniel 1"
+  },
+  "R7444": {
+   "fp": "5f22717151501639",
+   "label": "Sefaria: Daniel 2"
+  },
+  "R7445": {
+   "fp": "b6973a1cd448f7e5",
+   "label": "Sefaria: Daniel 3"
+  },
+  "R7446": {
+   "fp": "6d8c6ca2e24a403d",
+   "label": "Sefaria: Daniel 4"
+  },
+  "R7447": {
+   "fp": "0a3dc66e8968f897",
+   "label": "Sefaria: Daniel 5"
+  },
+  "R7448": {
+   "fp": "cea7260f75caea26",
+   "label": "Sefaria: Daniel 6"
+  },
+  "R7449": {
+   "fp": "61df0b2547fb4b8d",
+   "label": "Sefaria: Daniel 7"
+  },
+  "R7450": {
+   "fp": "39a0f78b66c4dc54",
+   "label": "Sefaria: Daniel 8"
+  },
+  "R7451": {
+   "fp": "64fdd154b9d433ba",
+   "label": "Sefaria: Daniel 9"
+  },
+  "R7452": {
+   "fp": "665c6fdf237209a4",
+   "label": "Sefaria: Daniel 10"
+  },
+  "R7453": {
+   "fp": "ba22d4e7b6cf1309",
+   "label": "Sefaria: Daniel 11"
+  },
+  "R7454": {
+   "fp": "acd7b3b5684810cf",
+   "label": "Sefaria: Daniel 12"
+  },
+  "R7455": {
+   "fp": "07247610c415159f",
+   "label": "Sefaria: Ezra 1"
+  },
+  "R7456": {
+   "fp": "485de4db37fd8fec",
+   "label": "Sefaria: Ezra 2"
+  },
+  "R7457": {
+   "fp": "6b1eac323bc0ce2d",
+   "label": "Sefaria: Ezra 3"
+  },
+  "R7458": {
+   "fp": "831657817f2f78c0",
+   "label": "Sefaria: Ezra 4"
+  },
+  "R7459": {
+   "fp": "b580a956fd0c4dc9",
+   "label": "Sefaria: Ezra 5"
+  },
+  "R7460": {
+   "fp": "c16c8a2fe0b6a1cc",
+   "label": "Sefaria: Ezra 6"
+  },
+  "R7461": {
+   "fp": "ff61f215ae9d768a",
+   "label": "Sefaria: Ezra 7"
+  },
+  "R7462": {
+   "fp": "15c5857e9fe9ab02",
+   "label": "Sefaria: Ezra 8"
+  },
+  "R7463": {
+   "fp": "0f1b3acd33293302",
+   "label": "Sefaria: Ezra 9"
+  },
+  "R7464": {
+   "fp": "fd911a668f0796cb",
+   "label": "Sefaria: Ezra 10"
+  },
+  "R7465": {
+   "fp": "1110d832943fb9b3",
+   "label": "Sefaria: Nechemiah 1"
+  },
+  "R7466": {
+   "fp": "caea24c1b16bc563",
+   "label": "Sefaria: Nechemiah 2"
+  },
+  "R7467": {
+   "fp": "5c065234a2215bd5",
+   "label": "Sefaria: Nechemiah 3"
+  },
+  "R7468": {
+   "fp": "ddb4ed40f04485bc",
+   "label": "Sefaria: Nechemiah 4"
+  },
+  "R7469": {
+   "fp": "83eee195a187e4ad",
+   "label": "Sefaria: Nechemiah 5"
+  },
+  "R7470": {
+   "fp": "bdf6d00af453144d",
+   "label": "Sefaria: Nechemiah 6"
+  },
+  "R7471": {
+   "fp": "01f78f0ee11572b3",
+   "label": "Sefaria: Nechemiah 7"
+  },
+  "R7472": {
+   "fp": "bb003efc0a12d4a2",
+   "label": "Sefaria: Nechemiah 8"
+  },
+  "R7473": {
+   "fp": "14383937e631f5c8",
+   "label": "Sefaria: Nechemiah 9"
+  },
+  "R7474": {
+   "fp": "747b59d91ca364cc",
+   "label": "Sefaria: Nechemiah 10"
+  },
+  "R7475": {
+   "fp": "c0b528a3a46d4de8",
+   "label": "Sefaria: Nechemiah 11"
+  },
+  "R7476": {
+   "fp": "d32637e9912531af",
+   "label": "Sefaria: Nechemiah 12"
+  },
+  "R7477": {
+   "fp": "2543fd5ee3e5a507",
+   "label": "Sefaria: Nechemiah 13"
+  },
+  "R7478": {
+   "fp": "18e5fef8880fe60a",
+   "label": "Sefaria: Divrei Hayamim I 1"
+  },
+  "R7479": {
+   "fp": "3f599be8bd8e216f",
+   "label": "Sefaria: Divrei Hayamim I 2"
+  },
+  "R7480": {
+   "fp": "bc299c9a82855796",
+   "label": "Sefaria: Divrei Hayamim I 3"
+  },
+  "R7481": {
+   "fp": "548bb7a986a6dfca",
+   "label": "Sefaria: Divrei Hayamim I 4"
+  },
+  "R7482": {
+   "fp": "b7144a3a16d5c273",
+   "label": "Sefaria: Divrei Hayamim I 5"
+  },
+  "R7483": {
+   "fp": "0d75a285f90eaa53",
+   "label": "Sefaria: Divrei Hayamim I 6"
+  },
+  "R7484": {
+   "fp": "7b338ef9a20a176a",
+   "label": "Sefaria: Divrei Hayamim I 7"
+  },
+  "R7485": {
+   "fp": "afcb4f91ebf51fd3",
+   "label": "Sefaria: Divrei Hayamim I 8"
+  },
+  "R7486": {
+   "fp": "c91d3edf17b27a9f",
+   "label": "Sefaria: Divrei Hayamim I 9"
+  },
+  "R7487": {
+   "fp": "31f4a8b0e15e753d",
+   "label": "Sefaria: Divrei Hayamim I 10"
+  },
+  "R7488": {
+   "fp": "55488b42494b1e88",
+   "label": "Sefaria: Divrei Hayamim I 11"
+  },
+  "R7489": {
+   "fp": "5713ce4a5b54b60f",
+   "label": "Sefaria: Divrei Hayamim I 12"
+  },
+  "R7490": {
+   "fp": "032ca69086065fbc",
+   "label": "Sefaria: Divrei Hayamim I 13"
+  },
+  "R7491": {
+   "fp": "0f782d55c31c0485",
+   "label": "Sefaria: Divrei Hayamim I 14"
+  },
+  "R7492": {
+   "fp": "c4dd141907331ca3",
+   "label": "Sefaria: Divrei Hayamim I 15"
+  },
+  "R7493": {
+   "fp": "2c385d0a2e678c1e",
+   "label": "Sefaria: Divrei Hayamim I 16"
+  },
+  "R7494": {
+   "fp": "5a703a38b5eff540",
+   "label": "Sefaria: Divrei Hayamim I 17"
+  },
+  "R7495": {
+   "fp": "1710ec527d29a0a2",
+   "label": "Sefaria: Divrei Hayamim I 18"
+  },
+  "R7496": {
+   "fp": "01a1702aa3134ae6",
+   "label": "Sefaria: Divrei Hayamim I 19"
+  },
+  "R7497": {
+   "fp": "9a5c8abf6e5b5d28",
+   "label": "Sefaria: Divrei Hayamim I 20"
+  },
+  "R7498": {
+   "fp": "d1e7a797f1364a72",
+   "label": "Sefaria: Divrei Hayamim I 21"
+  },
+  "R7499": {
+   "fp": "2a96f2957a73e16f",
+   "label": "Sefaria: Divrei Hayamim I 22"
+  },
+  "R7500": {
+   "fp": "cf755c48ffa61055",
+   "label": "Sefaria: Divrei Hayamim I 23"
+  },
+  "R7501": {
+   "fp": "e126ea39c66e9e3b",
+   "label": "Sefaria: Divrei Hayamim I 24"
+  },
+  "R7502": {
+   "fp": "5ca30278bee18e10",
+   "label": "Sefaria: Divrei Hayamim I 25"
+  },
+  "R7503": {
+   "fp": "d44145ba3ae1bb2b",
+   "label": "Sefaria: Divrei Hayamim I 26"
+  },
+  "R7504": {
+   "fp": "6e67e5c71bda3137",
+   "label": "Sefaria: Divrei Hayamim I 27"
+  },
+  "R7505": {
+   "fp": "18b125a26ae7d983",
+   "label": "Sefaria: Divrei Hayamim I 28"
+  },
+  "R7506": {
+   "fp": "bd8de924887f1c78",
+   "label": "Sefaria: Divrei Hayamim I 29"
+  },
+  "R7507": {
+   "fp": "6f537c3213c7ce79",
+   "label": "Sefaria: Divrei Hayamim II 1"
+  },
+  "R7508": {
+   "fp": "457b7de302d4bc89",
+   "label": "Sefaria: Divrei Hayamim II 2"
+  },
+  "R7509": {
+   "fp": "14a2b5ac36409d27",
+   "label": "Sefaria: Divrei Hayamim II 3"
+  },
+  "R7510": {
+   "fp": "c3e90a34d58b5d46",
+   "label": "Sefaria: Divrei Hayamim II 4"
+  },
+  "R7511": {
+   "fp": "80b2204b35c5efb3",
+   "label": "Sefaria: Divrei Hayamim II 5"
+  },
+  "R7512": {
+   "fp": "cd07307d90d7da58",
+   "label": "Sefaria: Divrei Hayamim II 6"
+  },
+  "R7513": {
+   "fp": "3f2d4388f6643fce",
+   "label": "Sefaria: Divrei Hayamim II 7"
+  },
+  "R7514": {
+   "fp": "f735935cbc5e48e6",
+   "label": "Sefaria: Divrei Hayamim II 8"
+  },
+  "R7515": {
+   "fp": "65810c86b5b6681d",
+   "label": "Sefaria: Divrei Hayamim II 9"
+  },
+  "R7516": {
+   "fp": "aea3243b34141e35",
+   "label": "Sefaria: Divrei Hayamim II 10"
+  },
+  "R7517": {
+   "fp": "a09729f9d5c19dd0",
+   "label": "Sefaria: Divrei Hayamim II 11"
+  },
+  "R7518": {
+   "fp": "ff9b773cb7d40530",
+   "label": "Sefaria: Divrei Hayamim II 12"
+  },
+  "R7519": {
+   "fp": "21aac55787437085",
+   "label": "Sefaria: Divrei Hayamim II 13"
+  },
+  "R7520": {
+   "fp": "38ec28b6d5e4eb04",
+   "label": "Sefaria: Divrei Hayamim II 14"
+  },
+  "R7521": {
+   "fp": "387ec121d832d0ba",
+   "label": "Sefaria: Divrei Hayamim II 15"
+  },
+  "R7522": {
+   "fp": "90512dd4a8149c1e",
+   "label": "Sefaria: Divrei Hayamim II 16"
+  },
+  "R7523": {
+   "fp": "f648f5447eefa4d4",
+   "label": "Sefaria: Divrei Hayamim II 17"
+  },
+  "R7524": {
+   "fp": "e10b9ba3e01407bb",
+   "label": "Sefaria: Divrei Hayamim II 18"
+  },
+  "R7525": {
+   "fp": "96d485b73527cf5a",
+   "label": "Sefaria: Divrei Hayamim II 19"
+  },
+  "R7526": {
+   "fp": "2da345c551c27514",
+   "label": "Sefaria: Divrei Hayamim II 20"
+  },
+  "R7527": {
+   "fp": "b3339837399548bb",
+   "label": "Sefaria: Divrei Hayamim II 21"
+  },
+  "R7528": {
+   "fp": "9a2c175c8c55a5db",
+   "label": "Sefaria: Divrei Hayamim II 22"
+  },
+  "R7529": {
+   "fp": "63be3ef33b1d7966",
+   "label": "Sefaria: Divrei Hayamim II 23"
+  },
+  "R7530": {
+   "fp": "f6b3414dc77d653d",
+   "label": "Sefaria: Divrei Hayamim II 24"
+  },
+  "R7531": {
+   "fp": "4d9229ffc2ab2f4f",
+   "label": "Sefaria: Divrei Hayamim II 25"
+  },
+  "R7532": {
+   "fp": "03ae2ff62572c9a1",
+   "label": "Sefaria: Divrei Hayamim II 26"
+  },
+  "R7533": {
+   "fp": "83ecea571793e274",
+   "label": "Sefaria: Divrei Hayamim II 27"
+  },
+  "R7534": {
+   "fp": "5e21f0481a9ef714",
+   "label": "Sefaria: Divrei Hayamim II 28"
+  },
+  "R7535": {
+   "fp": "be5014a57a2bd4ee",
+   "label": "Sefaria: Divrei Hayamim II 29"
+  },
+  "R7536": {
+   "fp": "2b59336d8d691e06",
+   "label": "Sefaria: Divrei Hayamim II 30"
+  },
+  "R7537": {
+   "fp": "92d5b050b94d044d",
+   "label": "Sefaria: Divrei Hayamim II 31"
+  },
+  "R7538": {
+   "fp": "ffaa21cfced8540d",
+   "label": "Sefaria: Divrei Hayamim II 32"
+  },
+  "R7539": {
+   "fp": "abe3c52eef98c6d3",
+   "label": "Sefaria: Divrei Hayamim II 33"
+  },
+  "R7540": {
+   "fp": "9f11537cdbd36bfd",
+   "label": "Sefaria: Divrei Hayamim II 34"
+  },
+  "R7541": {
+   "fp": "7a6c00bbc972d455",
+   "label": "Sefaria: Divrei Hayamim II 35"
+  },
+  "R7542": {
+   "fp": "ff7d90cf06bc687a",
+   "label": "Sefaria: Divrei Hayamim II 36"
+  },
+  "R7543": {
+   "fp": "e984ae069a617765",
+   "label": "Sefaria: Bereishis 1"
+  },
+  "R7544": {
+   "fp": "cc8c4b6827091de1",
+   "label": "Sefaria: Bereishis 2"
+  },
+  "R7545": {
+   "fp": "c1a1e3fbce4a07a8",
+   "label": "Sefaria: Bereishis 3"
+  },
+  "R7546": {
+   "fp": "e60a84bc4523187c",
+   "label": "Sefaria: Bereishis 4"
+  },
+  "R7547": {
+   "fp": "f7ac8e7db7971f0f",
+   "label": "Sefaria: Bereishis 5"
+  },
+  "R7548": {
+   "fp": "7fac348b2a95623c",
+   "label": "Sefaria: Bereishis 6"
+  },
+  "R7549": {
+   "fp": "dd2ac0d3c7f522a2",
+   "label": "Sefaria: Bereishis 7"
+  },
+  "R7550": {
+   "fp": "d16574135a3c06ad",
+   "label": "Sefaria: Bereishis 8"
+  },
+  "R7551": {
+   "fp": "5b2a97c4e7e100c3",
+   "label": "Sefaria: Bereishis 9"
+  },
+  "R7552": {
+   "fp": "5bdfea44b59f4fdd",
+   "label": "Sefaria: Bereishis 10"
+  },
+  "R7553": {
+   "fp": "9685371408fa921e",
+   "label": "Sefaria: Bereishis 11"
+  },
+  "R7554": {
+   "fp": "105689690867ed03",
+   "label": "Sefaria: Bereishis 12"
+  },
+  "R7555": {
+   "fp": "36692b23b6e87817",
+   "label": "Sefaria: Bereishis 13"
+  },
+  "R7556": {
+   "fp": "91c8b1013b18c00c",
+   "label": "Sefaria: Bereishis 14"
+  },
+  "R7557": {
+   "fp": "c54929eb63ee58e4",
+   "label": "Sefaria: Bereishis 15"
+  },
+  "R7558": {
+   "fp": "ca6b335d5e438b90",
+   "label": "Sefaria: Bereishis 16"
+  },
+  "R7559": {
+   "fp": "0ae16551e30e4981",
+   "label": "Sefaria: Bereishis 17"
+  },
+  "R7560": {
+   "fp": "f10764e925bcc8f0",
+   "label": "Sefaria: Bereishis 18"
+  },
+  "R7561": {
+   "fp": "aea63097aa662826",
+   "label": "Sefaria: Bereishis 19"
+  },
+  "R7562": {
+   "fp": "73f69d7bb0272d60",
+   "label": "Sefaria: Bereishis 20"
+  },
+  "R7563": {
+   "fp": "cc438debd499531b",
+   "label": "Sefaria: Bereishis 21"
+  },
+  "R7564": {
+   "fp": "33847e44c7b663fe",
+   "label": "Sefaria: Bereishis 22"
+  },
+  "R7565": {
+   "fp": "c09148fbe7920160",
+   "label": "Sefaria: Bereishis 23"
+  },
+  "R7566": {
+   "fp": "16a529fc547bd056",
+   "label": "Sefaria: Bereishis 24"
+  },
+  "R7567": {
+   "fp": "25eae81607aa5c38",
+   "label": "Sefaria: Bereishis 25"
+  },
+  "R7568": {
+   "fp": "320d1573d22c893f",
+   "label": "Sefaria: Bereishis 26"
+  },
+  "R7569": {
+   "fp": "0619e5c8d96d4734",
+   "label": "Sefaria: Bereishis 27"
+  },
+  "R7570": {
+   "fp": "32222a1148066f28",
+   "label": "Sefaria: Bereishis 28"
+  },
+  "R7571": {
+   "fp": "44ffde1aa1bb788e",
+   "label": "Sefaria: Bereishis 29"
+  },
+  "R7572": {
+   "fp": "28b3c02f5287c1b3",
+   "label": "Sefaria: Bereishis 30"
+  },
+  "R7573": {
+   "fp": "63bc241a90e830cd",
+   "label": "Sefaria: Bereishis 31"
+  },
+  "R7574": {
+   "fp": "937cca3276304afe",
+   "label": "Sefaria: Bereishis 32"
+  },
+  "R7575": {
+   "fp": "4cc05cd1c7f55ded",
+   "label": "Sefaria: Bereishis 33"
+  },
+  "R7576": {
+   "fp": "7a27ce51281007eb",
+   "label": "Sefaria: Bereishis 34"
+  },
+  "R7577": {
+   "fp": "7b0d660101a04a7a",
+   "label": "Sefaria: Bereishis 35"
+  },
+  "R7578": {
+   "fp": "c5fe93bd719b20ba",
+   "label": "Sefaria: Bereishis 36"
+  },
+  "R7579": {
+   "fp": "f6f51d71e0a0d3ea",
+   "label": "Sefaria: Bereishis 37"
+  },
+  "R7580": {
+   "fp": "6b786bb4d8b16ec4",
+   "label": "Sefaria: Bereishis 38"
+  },
+  "R7581": {
+   "fp": "3ded43fa648a3fb9",
+   "label": "Sefaria: Bereishis 39"
+  },
+  "R7582": {
+   "fp": "9331799b956c10f0",
+   "label": "Sefaria: Bereishis 40"
+  },
+  "R7583": {
+   "fp": "0f08b8dc4b5015c9",
+   "label": "Sefaria: Bereishis 41"
+  },
+  "R7584": {
+   "fp": "2714a847885d2b93",
+   "label": "Sefaria: Bereishis 42"
+  },
+  "R7585": {
+   "fp": "c732a11391686fb3",
+   "label": "Sefaria: Bereishis 43"
+  },
+  "R7586": {
+   "fp": "9330cd4b924c7014",
+   "label": "Sefaria: Bereishis 44"
+  },
+  "R7587": {
+   "fp": "8bf8dac5e34c230a",
+   "label": "Sefaria: Bereishis 45"
+  },
+  "R7588": {
+   "fp": "74b307e96775a4ca",
+   "label": "Sefaria: Bereishis 46"
+  },
+  "R7589": {
+   "fp": "fb530ac95096230e",
+   "label": "Sefaria: Bereishis 47"
+  },
+  "R7590": {
+   "fp": "d760bb629d5a2e9f",
+   "label": "Sefaria: Bereishis 48"
+  },
+  "R7591": {
+   "fp": "0c982bbe160c9f74",
+   "label": "Sefaria: Bereishis 49"
+  },
+  "R7592": {
+   "fp": "e32171b3305d634d",
+   "label": "Sefaria: Bereishis 50"
+  },
+  "R7593": {
+   "fp": "4bb18e3e0235d710",
+   "label": "Sefaria: Mishnah Brachos 1"
+  },
+  "R7594": {
+   "fp": "43c83513167c2463",
+   "label": "Sefaria: Mishnah Brachos 2"
+  },
+  "R7595": {
+   "fp": "5f2f048817b23679",
+   "label": "Sefaria: Mishnah Brachos 3"
+  },
+  "R7596": {
+   "fp": "e3ee65ed692a2179",
+   "label": "Sefaria: Mishnah Brachos 4"
+  },
+  "R7597": {
+   "fp": "01f25a39a9b923c3",
+   "label": "Sefaria: Mishnah Brachos 5"
+  },
+  "R7598": {
+   "fp": "be9a5fdd16ab03b6",
+   "label": "Sefaria: Mishnah Brachos 6"
+  },
+  "R7599": {
+   "fp": "8631e24fac87d678",
+   "label": "Sefaria: Mishnah Brachos 7"
+  },
+  "R7600": {
+   "fp": "05ee3765e27a8a3a",
+   "label": "Sefaria: Mishnah Brachos 8"
+  },
+  "R7601": {
+   "fp": "d68c2c3df0c6fc9d",
+   "label": "Sefaria: Mishnah Brachos 9"
+  },
+  "R7602": {
+   "fp": "6736b14318dd51de",
+   "label": "Sefaria: Mishnah Avos 1"
+  },
+  "R7603": {
+   "fp": "e95b89124104d05d",
+   "label": "Sefaria: Mishnah Avos 2"
+  },
+  "R7604": {
+   "fp": "93b4fad6c6bc6318",
+   "label": "Sefaria: Mishnah Avos 3"
+  },
+  "R7605": {
+   "fp": "b9f984ea2a4499b4",
+   "label": "Sefaria: Mishnah Avos 4"
+  },
+  "R7606": {
+   "fp": "31140f823936d835",
+   "label": "Sefaria: Mishnah Avos 5"
+  },
+  "R7607": {
+   "fp": "3bbc5e411449b752",
+   "label": "Sefaria: Mishnah Avos 6"
+  },
+  "R7700": {
+   "fp": "c82bf3598422eeff",
+   "label": "Lubavitch Library: Tanya"
+  },
+  "R7701": {
+   "fp": "1f70437f1a02a398",
+   "label": "Lubavitch Library: Imrei Binah"
+  },
+  "R7702": {
+   "fp": "088a1ce0b4666e1d",
+   "label": "Lubavitch Library: Shaarei Orah"
+  },
+  "R7703": {
+   "fp": "e9e2bba9e1d93680",
+   "label": "Lubavitch Library: Toras Chaim"
+  },
+  "R7704": {
+   "fp": "ba1301a9a217e4d2",
+   "label": "Lubavitch Library: Derech Mitzvosecha"
+  },
+  "R7705": {
+   "fp": "6deba8b089b29fad",
+   "label": "Lubavitch Library: Toras Shalom — Responsa"
+  },
+  "R7706": {
+   "fp": "e42449926a96edc5",
+   "label": "Lubavitch Library: Responsa of the Alter Rebbe"
+  },
+  "R7707": {
+   "fp": "5d348f0fd3f9ef1b",
+   "label": "Lubavitch Library: Shulchan Aruch Harav — with Divrei Shalom commentary"
+  },
+  "R7708": {
+   "fp": "11cbc0ff16737ce4",
+   "label": "Lubavitch Library: Likkutei Sichos — Selected Volumes"
+  },
+  "R7709": {
+   "fp": "e5bb01d793046da1",
+   "label": "Lubavitch Library: Hayom Yom"
+  },
+  "R7710": {
+   "fp": "20aefa553187c21c",
+   "label": "Lubavitch Library: Maamarei Admur Hazaken — Selected Collections"
+  },
+  "R7711": {
+   "fp": "1d3662207005cdd5",
+   "label": "Lubavitch Library: Igros Kodesh — Alter Rebbe"
+  },
+  "R7712": {
+   "fp": "18a007cc7af392d6",
+   "label": "Lubavitch Library: Igros Kodesh — Mitteler Rebbe"
+  },
+  "R7713": {
+   "fp": "814b754c49f49f0d",
+   "label": "Lubavitch Library: Igros Kodesh — Tzemach Tzedek"
+  },
+  "R7714": {
+   "fp": "b0b79745a3777a92",
+   "label": "Lubavitch Library: Igros Kodesh — Rebbe Rashab, Volume 6"
+  },
+  "R7715": {
+   "fp": "c32ae9a2e3db400e",
+   "label": "Lubavitch Library: Ner Mitzvah V’Torah Or"
+  },
+  "R7716": {
+   "fp": "f14d28e5d464af94",
+   "label": "Lubavitch Library: Peirush HaMilos"
+  },
+  "R7717": {
+   "fp": "7dcedab173963baf",
+   "label": "Lubavitch Library: Shaarei Teshuvah — Mitteler Rebbe"
+  },
+  "R7718": {
+   "fp": "d955c383a22e19b7",
+   "label": "Lubavitch Library: Maamarei Admor HaEmtzai"
+  },
+  "R7719": {
+   "fp": "e1cd0858f7f8b803",
+   "label": "Lubavitch Library: Sefer HaChakirah"
+  },
+  "R7720": {
+   "fp": "f43ba6480deb5149",
+   "label": "Lubavitch Library: Yahel Ohr on Tehillim"
+  },
+  "R7721": {
+   "fp": "be183c2043a63feb",
+   "label": "Lubavitch Library: Maamarei Admor Tzemach Tzedek — Sefer 5615"
+  },
+  "R7722": {
+   "fp": "513d487e9e264c00",
+   "label": "Lubavitch Library: Inyana Shel Toras HaChassidus"
+  },
+  "R7723": {
+   "fp": "99f93c4ddad60e32",
+   "label": "Lubavitch Library: Likkutei Taamim UMinhagim LeHaggadah Shel Pesach"
+  },
+  "R7724": {
+   "fp": "b0ac7b31d3bbe99c",
+   "label": "Lubavitch Library: Seder Tikkunei Mikvaos according to the Chabad Rebbeim"
+  },
+  "R7725": {
+   "fp": "eaade812c963b075",
+   "label": "Lubavitch Library: Seder Mechiras Chametz Lefi Takanas Rabbosainu"
+  },
+  "R7726": {
+   "fp": "7380978b4a0e838b",
+   "label": "Lubavitch Library: Shiurei Halacha LeMaaseh in Shulchan Aruch Admor HaZaken"
+  },
+  "R7727": {
+   "fp": "a594baa203985307",
+   "label": "Lubavitch Library: Tenaim, Vort, Eirusin U'Nissuin According to Chabad Minhag"
+  },
+  "R7728": {
+   "fp": "5c936eef68e9fd0b",
+   "label": "Lubavitch Library: Likkutei Taamim UMinhagim LeHaggadah Shel Pesach — with Divrei Shalom commentary"
+  },
+  "R7729": {
+   "fp": "ee163160d505fd79",
+   "label": "Lubavitch Library: Igros Kodesh — The Rebbe, Volume 25"
+  },
+  "R7730": {
+   "fp": "f904e438006b1c83",
+   "label": "Lubavitch Library: Igros Kodesh — The Rebbe, Volume 26"
+  },
+  "R7731": {
+   "fp": "5a4c51f5f7b38d31",
+   "label": "Lubavitch Library: Igros Kodesh — The Rebbe, Volume 27"
+  },
+  "R7732": {
+   "fp": "124f125d1180d172",
+   "label": "Lubavitch Library: Igros Kodesh — The Rebbe, Volume 28"
+  },
+  "R7733": {
+   "fp": "ec9283b59b0326a0",
+   "label": "Chabad.org: Likkutei Sichos (Chabad.org)"
+  },
+  "R7734": {
+   "fp": "179a7ff7f66f1c29",
+   "label": "Chabad.org: Reshimos (Chabad.org)"
+  },
+  "R7735": {
+   "fp": "ed553a71e53ea31b",
+   "label": "Chabad.org: Sichos Kodesh (Chabad.org)"
+  },
+  "R7736": {
+   "fp": "cef54c38b1f9f6f1",
+   "label": "Chabad.org: Reshimos on Tanya (Chabad.org)"
+  },
+  "R7737": {
+   "fp": "a4bcc28526471094",
+   "label": "Chabad.org: Tanya Hashalem — Part I, Likkutei Amarim (Chabad.org)"
+  },
+  "R7738": {
+   "fp": "ff852da6e5adafe3",
+   "label": "Chabad.org: On the Essence of Chassidus (Chabad.org)"
   }
  }
 }
