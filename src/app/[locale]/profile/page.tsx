@@ -15,6 +15,8 @@ import PhotoUpload from "@/components/PhotoUpload";
 import AccountLinkedBanner from "@/components/AccountLinkedBanner";
 import ChangeEmailForm from "@/components/ChangeEmailForm";
 import EmailPreferences from "@/components/EmailPreferences";
+import DeleteAccountCard from "@/components/DeleteAccountCard";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
 import { smsAvailableFor } from "@/lib/sms";
 import type { NotificationChannel as Channel } from "@/lib/notifications";
@@ -33,6 +35,7 @@ export default async function ProfilePage({
   const tAccount = await getTranslations("Account");
   const tProfile = await getTranslations("Profile");
   const tSec = await getTranslations("ProfileSections");
+  const tDelete = await getTranslations("DeleteAccount");
 
   const supabase = await createClient();
   const {
@@ -278,6 +281,15 @@ export default async function ProfilePage({
               />
             </div>
             </section>
+
+            {/* Only while self-service deletion is switched on in the
+                environment; with the flag off the card does not exist. */}
+            {process.env.ACCOUNT_SELF_DELETE_ENABLED === "true" && user.email && (
+              <section id="sec-delete" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
+                <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tDelete("title")}</h2>
+                <DeleteAccountCard email={user.email} supportEmail={SUPPORT_EMAIL} />
+              </section>
+            )}
           </div>
         </div>
       </div>
