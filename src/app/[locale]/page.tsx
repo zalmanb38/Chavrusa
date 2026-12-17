@@ -111,7 +111,7 @@ export default async function HomePage({
         />
       </div>
 
-      <section className="relative isolate overflow-hidden">
+      <section className="royal-hero relative isolate overflow-hidden border-b-2 border-brass bg-[#0a1a31] text-white">
         <Image
           src="/photos/p1-gemara-shtender.jpg"
           alt=""
@@ -122,7 +122,7 @@ export default async function HomePage({
         />
         {/* Paper over the reading side, photograph over the far side.
             Mirrored for Hebrew, where the reading side is the right. */}
-        <div className="absolute inset-0 -z-10 hidden bg-linear-to-r from-background from-30% via-background/85 to-background/25 sm:block rtl:bg-linear-to-l" />
+        <div className="absolute inset-0 -z-10 hidden bg-linear-to-r from-[#0a1a31] from-35% via-[#0a1a31]/85 to-[#0e2445]/45 sm:block rtl:bg-linear-to-l" />
         {/* The band is only as tall as what is in it. It carried 112px
             of padding top and bottom, which on a wide screen put a
             screen's worth of empty paper above the verse and below the
@@ -144,7 +144,7 @@ export default async function HomePage({
           <p
             lang="he"
             dir="rtl"
-            className="text-[25px] text-brass-deep"
+            className="text-[25px] text-brass-tint"
           >
             וּקְנֵה לְךָ חָבֵר
           </p>
@@ -163,19 +163,19 @@ export default async function HomePage({
           <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
             <Link
               href="/signup"
-              className="bg-primary px-[22px] py-[11px] text-[15px] font-semibold text-primary-foreground hover:bg-slate-600"
+              className="rounded-full bg-[#d9b25f] px-[22px] py-[11px] text-[15px] font-semibold text-[#0a1a31] hover:bg-brass-tint"
             >
               {t("getStarted")}
             </Link>
             <Link
               href="/browse"
-              className="border border-border px-[22px] py-[11px] text-[15px] hover:bg-surface"
+              className="rounded-full border border-brass-tint/70 px-[22px] py-[11px] text-[15px] text-white hover:bg-white/10"
             >
               {t("browseChavrusas")}
             </Link>
           </div>
 
-          <p className="text-[13px] text-muted">{t("heroReassurance")}</p>
+          <p className="text-[13px] text-brass-tint">{t("heroReassurance")}</p>
         </div>
 
         </div>
@@ -183,8 +183,9 @@ export default async function HomePage({
 
       {/* ── How the matching works ───────────────────────────────────── */}
       <section id="how" className="mx-auto w-full max-w-[1240px] px-6 pb-14 sm:px-14">
-        <div className="border-t border-border pt-5">
-          <h2 className="text-[24px] font-semibold">{t("howTitle")}</h2>
+        <div className="flex flex-col items-center gap-3 pt-12 text-center">
+          <h2 className="text-[28px] font-semibold text-[var(--heading)]">{t("howTitle")}</h2>
+          <span className="royal-rule" aria-hidden="true"><i /></span>
         </div>
 
         {/* Row gap is the larger one: once the grid folds to two columns and
@@ -192,20 +193,20 @@ export default async function HomePage({
             columns" horizontally is far too tight vertically. */}
         <div className="mt-7 grid items-start gap-x-[30px] gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((numeral, i) => (
-            <div key={numeral} className="flex flex-col border-t-2 border-brass pt-3">
+            <div key={numeral} className="royal-card flex flex-col p-6">
               {/* The numeral sits on the title's own line rather than on a
                   line of its own: four 48px figures each reserving a row
                   was most of this section's height on a phone, and the
                   number means nothing apart from the step it counts. */}
-              <div className="mb-1.5 flex items-baseline gap-2.5">
-                <span className="text-[26px] leading-none text-brass">
+              <div className="mb-1.5 flex flex-col items-start gap-3">
+                <span className="flex size-9 items-center justify-center rounded-full border border-brass bg-slate-800 text-[16px] leading-none text-brass-tint">
                   {numeral}
                 </span>
                 {/* Two lines' worth of floor: titles run to one or two
                     lines depending on the language, and without it the
                     bodies start at different heights across the four
                     columns. */}
-                <h3 className="text-[17.5px] leading-[1.25] font-semibold text-balance lg:min-h-[2.5em]">
+                <h3 className="text-[17.5px] leading-[1.25] font-semibold text-balance text-[var(--heading)] lg:min-h-[2.5em]">
                   {t(`step${i + 1}Title`)}
                 </h3>
               </div>
@@ -219,8 +220,9 @@ export default async function HomePage({
 
       {/* ── What people are learning ─────────────────────────────────── */}
       <section className="mx-auto w-full max-w-[1240px] px-6 pb-12 sm:px-14">
-        <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-border pt-5">
-          <h2 className="text-[24px] font-semibold">{t("subjectsTitle")}</h2>
+        <div className="flex flex-col items-center gap-3 pt-6 text-center">
+          <h2 className="text-[28px] font-semibold text-[var(--heading)]">{t("subjectsTitle")}</h2>
+          <span className="royal-rule" aria-hidden="true"><i /></span>
           <Link
             href="/browse"
             className="text-sm text-slate-600 underline hover:text-brass"
@@ -234,7 +236,7 @@ export default async function HomePage({
             <Link
               key={subject}
               href={{ pathname: "/browse", query: { topic: subject } }}
-              className="flex flex-col gap-0.5 bg-surface px-4 py-3.5 hover:bg-neutral-200"
+              className="flex flex-col items-center gap-0.5 rounded-t-[60px] rounded-b-2xl border border-brass-tint/70 bg-[var(--card)] px-4 pt-6 pb-4 text-center shadow-[0_6px_18px_-12px_rgba(14,36,69,0.35)] hover:border-brass"
             >
               {/* Hebrew as an accent inside the interface — its own
                   direction, not the tile's. dir stays for correct shaping,
@@ -246,7 +248,7 @@ export default async function HomePage({
               <span
                 lang="he"
                 dir="rtl"
-                className="text-[20px] leading-tight text-brass-deep ltr:text-left"
+                className="text-[20px] leading-tight text-brass-deep"
               >
                 {topicNameHe(subject)}
               </span>
@@ -274,7 +276,7 @@ export default async function HomePage({
       <HomeFaq />
 
       {/* ── Closing CTA: the one full-bleed colour band on the page ──── */}
-      <section className="bg-primary text-ivory">
+      <section className="royal-lattice border-t-2 border-brass bg-primary text-ivory">
         {/* items-stretch rather than items-center: the stats card grows to
             match whatever height the sign-up column ends up at, instead of
             sitting shorter and centered beside it. If the goal has been
@@ -308,11 +310,11 @@ export default async function HomePage({
                 type="email"
                 name="email"
                 placeholder={t("ctaEmailPlaceholder")}
-                className="min-h-[44px] flex-1 border border-ivory/30 bg-ivory/10 px-4 text-[15px] text-ivory placeholder:text-ivory/60 focus:border-ivory focus:outline-none"
+                className="min-h-[44px] flex-1 rounded-full border border-ivory/30 bg-ivory/10 px-4 text-[15px] text-ivory placeholder:text-ivory/60 focus:border-ivory focus:outline-none"
               />
               <button
                 type="submit"
-                className="min-h-[44px] bg-brass px-6 text-[15px] font-semibold whitespace-nowrap text-slate-900 hover:bg-brass-tint"
+                className="min-h-[44px] rounded-full bg-brass px-6 text-[15px] font-semibold whitespace-nowrap text-slate-900 hover:bg-brass-tint"
               >
                 {t("getStarted")}
               </button>
