@@ -756,6 +756,23 @@
     "unmatching": "Ending…",
     "unmatchFailed": "Couldn't end the match. Please try again."
   },
+  "DeleteAccount": {
+    "title": "Delete your account",
+    "intro": "This permanently removes your account and cannot be undone.",
+    "open": "Delete my account",
+    "removedHeading": "What is removed",
+    "removed1": "Your profile, photo, and contact details",
+    "removed2": "Your requests, messages, and scheduled sessions. The people you were connected with will no longer see them",
+    "removed3": "Your notification settings and phone number",
+    "keptHeading": "What we may keep",
+    "kept": "Only records we are required to keep, such as those needed to look into a safety report, as described in our <privacy>Privacy Policy</privacy>.",
+    "confirmLabel": "To confirm, type your account email: <email></email>",
+    "confirm": "Permanently delete my account",
+    "cancel": "Cancel",
+    "errorMismatch": "That doesn't match your account email.",
+    "errorNeedsReview": "We can't delete this account yet. Please contact us at {email}.",
+    "errorGeneric": "Something went wrong and your account was not deleted. Please try again."
+  },
   "Account": {
     "emailLabel": "Account email",
     "emailHint": "Private — only you can see this. It's also the email you sign in with.",

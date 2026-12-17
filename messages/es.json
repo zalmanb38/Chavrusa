@@ -756,6 +756,23 @@
     "unmatching": "Terminando…",
     "unmatchFailed": "No se pudo terminar la conexión. Inténtalo de nuevo."
   },
+  "DeleteAccount": {
+    "title": "Eliminar tu cuenta",
+    "intro": "Esto elimina tu cuenta de forma permanente y no se puede deshacer.",
+    "open": "Eliminar mi cuenta",
+    "removedHeading": "Qué se elimina",
+    "removed1": "Tu perfil, tu foto y tus datos de contacto",
+    "removed2": "Tus solicitudes, mensajes y sesiones programadas. Las personas con las que estabas conectado ya no los verán",
+    "removed3": "Tus ajustes de notificaciones y tu número de teléfono",
+    "keptHeading": "Qué podemos conservar",
+    "kept": "Solo los registros que estamos obligados a conservar, por ejemplo los necesarios para investigar un reporte de seguridad, como se describe en nuestra <privacy>Política de privacidad</privacy>.",
+    "confirmLabel": "Para confirmar, escribe el correo de tu cuenta: <email></email>",
+    "confirm": "Eliminar mi cuenta de forma permanente",
+    "cancel": "Cancelar",
+    "errorMismatch": "Ese correo no coincide con el de la cuenta.",
+    "errorNeedsReview": "Ahora no podemos eliminar esta cuenta. Escríbenos a {email}.",
+    "errorGeneric": "Algo salió mal y tu cuenta no se eliminó. Inténtalo de nuevo."
+  },
   "Account": {
     "emailLabel": "Correo de la cuenta",
     "emailHint": "Privado — solo tú lo ves. Es también el correo con el que inicias sesión.",

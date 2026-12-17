@@ -756,6 +756,23 @@
     "unmatching": "En cours…",
     "unmatchFailed": "Impossible de mettre fin à la mise en relation. Veuillez réessayer."
   },
+  "DeleteAccount": {
+    "title": "Supprimer votre compte",
+    "intro": "Cette action supprime définitivement votre compte et ne peut pas être annulée.",
+    "open": "Supprimer mon compte",
+    "removedHeading": "Ce qui est supprimé",
+    "removed1": "Votre profil, votre photo et vos coordonnées",
+    "removed2": "Vos demandes, vos messages et vos séances planifiées. Les personnes avec qui vous étiez en contact ne les verront plus",
+    "removed3": "Vos réglages de notification et votre numéro de téléphone",
+    "keptHeading": "Ce que nous pouvons conserver",
+    "kept": "Uniquement les enregistrements que nous devons conserver, par exemple ceux nécessaires à l'examen d'un signalement de sécurité, comme indiqué dans notre <privacy>politique de confidentialité</privacy>.",
+    "confirmLabel": "Pour confirmer, saisissez l'adresse e-mail de votre compte : <email></email>",
+    "confirm": "Supprimer définitivement mon compte",
+    "cancel": "Annuler",
+    "errorMismatch": "Cette adresse ne correspond pas à l'e-mail du compte.",
+    "errorNeedsReview": "Nous ne pouvons pas supprimer ce compte pour le moment. Écrivez-nous à {email}.",
+    "errorGeneric": "Un problème est survenu et votre compte n'a pas été supprimé. Veuillez réessayer."
+  },
   "Account": {
     "emailLabel": "E-mail du compte",
     "emailHint": "Privé — vous seul le voyez. C'est aussi l'adresse avec laquelle vous vous connectez.",
