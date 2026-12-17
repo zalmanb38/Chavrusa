@@ -423,6 +423,7 @@
     "statusWaiting": "Esperando a {name}",
     "confirm": "Confirmar",
     "suggestDifferentTime": "Proponer otro horario",
+    "counterSaveFailed": "No pudimos guardar el horario que propusiste. Lo que escribiste sigue aquí. Inténtalo de nuevo.",
     "cancel": "Cancelar",
     "withdraw": "Retirar",
     "contactRevealedTitle": "Todo listo para conectarse",
