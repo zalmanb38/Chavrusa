@@ -21,6 +21,8 @@ import type { AssociationRole, Relevance } from "@/lib/library/types";
 import { ROLE_HEADING, roleOf, splitByRole } from "@/lib/library/roles";
 import { dafDisplay, heroTitles, safeDecode, refLabel, scopeLabel } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
+import STRUCTURES from "@/content/library/structures.json";
+import type { Structures } from "@/lib/library/referencelinks";
 
 type Props = {
   params: Promise<{ locale: string; work: string }>;
@@ -120,7 +122,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const state: LibraryState = { ref: refRaw || undefined, format, lang, ed: ed || undefined, sec: sec || undefined };
 
-  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec });
+  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec }, STRUCTURES as unknown as Structures);
   const req = view.request;
   const refLine =
     req?.scheme === "bavli"
@@ -195,11 +197,12 @@ export default async function WorkPage({ params, searchParams }: Props) {
     : [];
   const parshaCount = new Set([...parshaItems.map((i) => i.resource.id), ...parshaMefarshim.map((i) => i.resource.id)]).size;
   const unit = t(unitCopyKey(unitOf(work, view.request)));
-  const exactCount = view.byRelevance.exact.length;
+  const exactCount = view.byRelevance.exact.length + (view.derived ? 1 : 0);
   const showing = !["ambiguous-daf", "choose-section", "out-of-range"].includes(view.refStatus);
 
   // ---- Sections: Main Text, Meforshim, Targumim, Additional Learning (empty ones omitted) ----
-  type Entry = { item: Classified; kicker?: string; covers?: string; relation?: string };
+  type Entry = { item: Classified; kicker?: string; covers?: string; relation?: string; derived?: boolean };
+  const stored = (entries: Entry[]) => entries.filter((e) => !e.derived).length;
   const ROLE_ORDER_VIEW: AssociationRole[] = ["main", "commentary", "targum", "additional"];
   const isFeatured = (e: Entry) => Boolean(req && !parshaSel && view.featured?.item.resource.id === e.item.resource.id);
   const card = (e: Entry) => (
@@ -242,13 +245,14 @@ export default async function WorkPage({ params, searchParams }: Props) {
     const H = (level === 2 ? "h3" : "h4") as "h3" | "h4";
     if (req && !parshaSel) {
       return GROUPS.map((g) => {
-        const part = orderRows(entries.map((e) => e.item).filter((i) => i.relevance === g.relevance)).map((item) => ({ item }));
+        const inGroup = entries.filter((e) => e.item.relevance === g.relevance);
+        const part: Entry[] = [...inGroup.filter((e) => e.derived), ...orderRows(inGroup.filter((e) => !e.derived).map((e) => e.item)).map((item) => ({ item }))];
         if (part.length === 0) return null;
         return (
           <div key={g.relevance} className="mt-6">
             <H className="font-serif text-xl text-[#0e2445]">
               <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
-              {t(g.head)} <span className="text-[16px] text-slate-600">· {t("resCount", { count: part.length })}</span>
+              {t(g.head)} {part.some((e) => e.derived) && stored(part) === 0 ? null : <span className="text-[16px] text-slate-600">· {t("resCount", { count: stored(part) })}</span>}
             </H>
             <p className="mt-1 text-slate-700">{t(g.desc)}</p>
             {list(part)}
@@ -273,11 +277,11 @@ export default async function WorkPage({ params, searchParams }: Props) {
     return (
       <>
         {live.length > 1 ? (
-          <nav aria-label={t("resCount", { count: live.reduce((n, g) => n + g.entries.length, 0) })} className="mt-6 flex flex-wrap gap-2">
+          <nav aria-label={t("resCount", { count: live.reduce((n, g) => n + stored(g.entries), 0) })} className="mt-6 flex flex-wrap gap-2">
             {live.map((g) => (
               <a key={g.role} href={`#${idp}sec-${g.role}`} className={chip(false)}>
                 {t(ROLE_HEADING[g.role])}
-                <span className="ms-2 text-[13px] opacity-75">{g.entries.length}</span>
+                {stored(g.entries) > 0 ? <span className="ms-2 text-[13px] opacity-75">{stored(g.entries)}</span> : null}
               </a>
             ))}
           </nav>
@@ -285,7 +289,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
         {live.map((g) => (
           <section key={g.role} id={`${idp}sec-${g.role}`} className="mt-9 scroll-mt-6" aria-labelledby={`${idp}sec-${g.role}-h`}>
             <H id={`${idp}sec-${g.role}-h`} className="font-serif text-2xl text-[#0e2445]">
-              {t(ROLE_HEADING[g.role])} <span className="text-[16px] text-slate-600">· {t("resCount", { count: g.entries.length })}</span>
+              {t(ROLE_HEADING[g.role])} {stored(g.entries) > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: stored(g.entries) })}</span> : null}
             </H>
             <Ornament variant="rule" className="mt-2" />
             {g.role === "commentary" ? list(g.entries, 8) : g.role === "targum" ? list(g.entries) : organised(g.role, g.entries, level)}
@@ -295,6 +299,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
     );
   }
   function generalSections(): { role: AssociationRole; entries: Entry[] }[] {
+    const wk = work!;
     const structured: Entry[] = view.mefarshim.map((m) => ({
       item: { resource: m.resource, association: m.association, relevance: "related" as Relevance },
       kicker: m.commentator,
@@ -310,7 +315,17 @@ export default async function WorkPage({ params, searchParams }: Props) {
       if (role === "commentary") {
         return { role, entries: [...structured, ...independent, ...orderRows(items.filter((i) => !seen.has(i.resource.id))).map((item) => ({ item }))] };
       }
-      return { role, entries: role === "targum" ? orderRows(items).map((item) => ({ item })) : (req ? items : orderRows(items)).map((item) => ({ item })) };
+      const base: Entry[] = role === "targum" ? orderRows(items).map((item) => ({ item })) : (req ? items : orderRows(items)).map((item) => ({ item }));
+      if (role === "main" && view.derived && req && !view.ranked.some((i) => i.relevance === "exact" && i.resource.provider === view.derived!.provider) && (format === "all" || format === "text") && lang.length === 0) {
+        const d = view.derived;
+        const derivedItem: Classified = {
+          relevance: "exact",
+          association: { workId: wk.id, relationship: "text_reference", scope: d.scope, referenceLabel: d.key },
+          resource: { id: `derived:${wk.id}:${d.key}`, url: d.url, title: `${wk.title} ${d.key}`, provider: d.provider, format: "text", language: null, associations: [], order: -1 },
+        };
+        return { role, entries: [{ item: derivedItem, derived: true }, ...base] };
+      }
+      return { role, entries: base };
     });
   }
 

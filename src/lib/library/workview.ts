@@ -14,6 +14,7 @@ import {
 } from "./reference";
 import type { Format, Projection, ReferenceRequest, Relevance, Resource, Work } from "./types";
 import { matchesFormat, type FormatFilter } from "./view";
+import { checkRequest, deriveReferenceLink, type DerivedLink, type Structures } from "./referencelinks";
 
 export interface WorkQuery {
   ref?: string;
@@ -68,6 +69,8 @@ export interface WorkView {
   mefarshim: Mefarshim[];
   /** Key of the requested place as used in URLs: "2a", "3:2". */
   refKey: string | null;
+  /** A deterministic provider link for exactly the requested place. Never stored, never counted. */
+  derived: DerivedLink | null;
   /** Resources per format before the format filter narrows the list. */
   formatCounts: Record<"all" | Format, number>;
 }
@@ -114,7 +117,7 @@ function cmp(a: number[], b: number[]): number {
   return 0;
 }
 
-export function buildWorkView(p: Projection, work: Work, q: WorkQuery): WorkView {
+export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structures?: Structures): WorkView {
   const box = work.scheme === "bavli" ? "bavli" : work.scheme === "numeric" ? "numeric" : null;
   // Commentary on this work (Mefarshim) is never base-text coverage: it is listed in its own section.
   const explainsThis = (a: Resource["associations"][number]) => a.commentary?.baseWorkId === work.id;
@@ -169,6 +172,15 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery): WorkView
   } else if (raw) {
     // A reference was asked for on a work that has no reference navigation.
     refStatus = "unreadable";
+  }
+
+  // Verified structure: a place outside it is out of range, whatever the work's other bounds say.
+  if (request && structures && structures.works[work.id]) {
+    const c = checkRequest(work, request, structures);
+    if (!c.ok && c.reason === "out-of-range") {
+      request = null;
+      refStatus = "out-of-range";
+    }
   }
 
   // 2. Classified items, or the plain list.
@@ -316,6 +328,7 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery): WorkView
     available,
     commentaries,
     mefarshim,
+    derived: request && structures ? deriveReferenceLink(work, request, structures) : null,
     refKey: request ? placeKey(request) : null,
     formatCounts,
   };
