@@ -14,6 +14,8 @@ import path from "node:path";
 import synthetic from "@/content/library/synthetic.json";
 import withdrawalsFile from "@/content/library/withdrawals.json";
 import rolesFile from "@/content/library/roles.json";
+import languagesFile from "@/content/library/languages.json";
+import { applyLanguages } from "./languagedata";
 import { applyRoles, usableRoles } from "./roles";
 import { libraryMode, type LibraryMode } from "./release";
 import { buildIndex, type Index } from "./search";
@@ -89,6 +91,8 @@ export function loadLibrary(): LoadedLibrary | null {
     const { roles, problems } = usableRoles(fullProjection, withdrawn, rolesFile);
     if (problems.length > 0) console.warn(`Torah Library roles: ${problems.length} entries ignored: ${problems.slice(0, 3).join("; ")}`);
     projection = applyRoles(projection, { roles });
+    // Verified learning languages, the same way: merged in memory only.
+    projection = applyLanguages(projection, languagesFile);
   }
   cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works) };
   return cached;
