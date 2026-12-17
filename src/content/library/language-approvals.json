@@ -1,0 +1,6 @@
+{
+  "schema": "chavrusa-library-language-approvals-1",
+  "_note": "Release owner only. Empty: no language batch is published. Add {batch, digest, approvedBy, approvedOn}; digests come from scripts/build-language-sidecar.mjs.",
+  "approved": [],
+  "rejected": []
+}

@@ -62,6 +62,11 @@ function hash53(text: string): string {
  * them changes (a replaced URL, a widened scope, a new edition), the binding no
  * longer matches and the release is refused until it is approved afresh.
  */
+/** Order-independent digest of plain data: how an approval is tied to exactly what was reviewed. */
+export function stableHash(v: unknown): string {
+  return hash53(stable(v));
+}
+
 export function bindingOf(r: Resource): string {
   return hash53(stable({ url: r.url, title: r.title, provider: r.provider, format: r.format, language: r.language, languages: r.languages ?? null, associations: r.associations }));
 }

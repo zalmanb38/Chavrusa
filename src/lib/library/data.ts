@@ -15,6 +15,7 @@ import synthetic from "@/content/library/synthetic.json";
 import withdrawalsFile from "@/content/library/withdrawals.json";
 import rolesFile from "@/content/library/roles.json";
 import languagesFile from "@/content/library/languages.json";
+import languageApprovals from "@/content/library/language-approvals.json";
 import structuresFile from "@/content/library/structures.json";
 import chabadFile from "@/content/library/chabad-structures.json";
 import { applyLanguages } from "./languagedata";
@@ -95,8 +96,8 @@ export function loadLibrary(): LoadedLibrary | null {
     const { roles, problems } = usableRoles(fullProjection, withdrawn, rolesFile);
     if (problems.length > 0) console.warn(`Torah Library roles: ${problems.length} entries ignored: ${problems.slice(0, 3).join("; ")}`);
     projection = applyRoles(projection, { roles });
-    // Verified learning languages, the same way: merged in memory only.
-    projection = applyLanguages(projection, languagesFile);
+    // Learning languages, the same way, and only from batches the release owner has explicitly approved.
+    projection = applyLanguages(projection, languagesFile, languageApprovals);
     // A Sefer with a verified chapter structure gets the reference boxes, without touching the catalogue.
     const structured: Record<string, unknown> = { ...(chabadFile as { works: Record<string, unknown> }).works, ...(structuresFile as { works: Record<string, unknown> }).works };
     projection = { ...projection, works: projection.works.map((w) => (!w.scheme && Object.hasOwn(structured, w.id) ? { ...w, scheme: "numeric" as const } : w)) };

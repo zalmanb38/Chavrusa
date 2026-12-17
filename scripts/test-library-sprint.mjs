@@ -5,7 +5,13 @@ import { readFileSync } from "node:fs";
 
 const json = (p) => JSON.parse(readFileSync(new URL(`../src/content/library/${p}`, import.meta.url), "utf8"));
 const cat = json("catalogue.json");
-const languages = json("languages.json");
+const sidecar = json("languages.json");
+const approvals = json("language-approvals.json");
+const languages = { languages: Object.assign({}, ...Object.values(sidecar.batches)) };
+const { loadLib } = await import("./library-ts.mjs");
+const lang = loadLib("languagedata");
+const approve = (names, rejected = []) => ({ schema: "chavrusa-library-language-approvals-1", rejected, approved: names.map((batch) => ({ batch, digest: lang.batchDigest(sidecar.batches[batch]), approvedBy: "test", approvedOn: "2026-12-17" })) });
+const everything = approve(Object.keys(sidecar.batches));
 const chabad = json("chabad-structures.json");
 const byId = new Map(cat.resources.map((r) => [r.id, r]));
 
@@ -52,7 +58,7 @@ const { register } = await import("node:module");
 const hook = 'export async function resolve(s,c,n){try{return await n(s,c)}catch(e){if(s.startsWith(".")&&!/\\.[a-z]+$/.test(s))return n(s+".ts",c);throw e}}';
 register(`data:text/javascript,${encodeURIComponent(hook)}`, import.meta.url);
 const { deriveChabadLink } = await import("../src/lib/library/chabadlinks.ts");
-const { applyLanguages } = await import("../src/lib/library/languagedata.ts");
+const { applyLanguages } = lang;
 const req = (workId, ...parts) => ({ workId, scheme: "numeric", parts });
 
 test("Chabad.org link: exact Siman or Perek only", () => {
@@ -71,11 +77,11 @@ test("Chabad.org link: a withdrawn page is not rebuilt under its other address",
 });
 
 test("languages apply only at the verified address", () => {
-  const out = applyLanguages(cat, languages);
+  const out = applyLanguages(cat, sidecar, everything);
   assert.equal(out.resources.filter((r) => r.language || r.languages?.length).length, 3742);
   assert.equal(cat.resources.filter((r) => r.language || r.languages?.length).length, 0, "input not mutated");
   const [id] = Object.keys(languages.languages);
-  const moved = applyLanguages({ ...cat, resources: [{ ...byId.get(id), url: "https://example.org/other" }] }, languages);
+  const moved = applyLanguages({ ...cat, resources: [{ ...byId.get(id), url: "https://example.org/other" }] }, sidecar, everything);
   assert.equal(moved.resources[0].language, null);
 });
 
@@ -149,7 +155,7 @@ test("content exposure: the sidecars hold only addresses and codes already publi
   const urls = new Set(cat.resources.map((r) => r.url));
   const ids = new Set(cat.resources.map((r) => r.id));
   for (const [id, [u, codes]] of Object.entries(languages.languages)) assert.ok(ids.has(id) && urls.has(u) && codes.every((c) => /^[a-z]{2}$/.test(c)), id);
-  assert.deepEqual(Object.keys(languages).sort(), ["_note", "languages", "schema"]);
+  assert.deepEqual(Object.keys(sidecar).sort(), ["_note", "batches", "schema"]);
   assert.deepEqual(Object.keys(chabad).sort(), ["provider", "schema", "works"]);
   for (const [id, e] of Object.entries(chabad.works)) {
     assert.ok(cat.works.some((w) => w.id === id), id);
@@ -171,17 +177,21 @@ test("Tanya needs its section; Mishnah Berurah links only listed Orach Chayim Si
   assert.equal(deriveChabadLink("W0180", req("W0180", n + 1), chabad), null);
 });
 
-test("the sidecar is exactly the union of the reviewable batches, and nothing held is applied", async () => {
+test("the sidecar is exactly the reviewable batches, with no record twice and nothing held", async () => {
   const { readdirSync } = await import("node:fs");
   const dir = new URL("../docs/library-language-batches/", import.meta.url);
   const want = {};
-  let held = [];
+  let held = [], total = 0;
   for (const f of readdirSync(dir).filter((x) => /^LANG-.*\.json$/.test(x))) {
     const b = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
     if (b.batch === "LANG-HOLD") held = b.entries;
-    else for (const e of b.entries) want[e.resourceId] = [e.url, e.languages ?? [e.language]];
+    else {
+      want[b.batch] = Object.fromEntries(b.entries.map((e) => [e.resourceId, [e.url, e.languages ?? [e.language]]]));
+      total += b.entries.length;
+    }
   }
-  assert.deepEqual(languages.languages, Object.fromEntries(Object.keys(want).sort().map((k) => [k, want[k]])));
+  assert.deepEqual(sidecar.batches, want);
+  assert.equal(Object.keys(languages.languages).length, total, "no resource is in two batches");
   assert.ok(held.length > 0);
   for (const e of held) assert.equal(languages.languages[e.resourceId], undefined, e.resourceId);
 });
@@ -242,4 +252,30 @@ test("stored numbered resources keep their place: section added in memory, at th
   assert.equal(moved.resources[0].associations[0].scope.section, undefined);
   const numbered = out.resources.filter((r) => r.associations.some((a) => ["W0178", "W0182", "W0181", "W0143"].includes(a.workId) && a.scope?.scheme === "numeric" && !a.scope.section));
   assert.deepEqual(numbered.map((r) => r.id), [], "no numbered resource is left outside a section");
+});
+
+const stated = (p) => p.resources.filter((r) => r.language || r.languages?.length).length;
+
+test("publication gate: as committed, no language batch is approved and nothing shows", () => {
+  assert.deepEqual(approvals.approved, []);
+  assert.equal(stated(lang.applyLanguages(cat, sidecar, approvals)), 0);
+});
+
+test("publication gate: only the named, unaltered batch shows; rejected, missing and malformed approvals show nothing extra", () => {
+  const [first, second] = Object.keys(sidecar.batches);
+  const ids = Object.keys(sidecar.batches[first]);
+  assert.equal(stated(lang.applyLanguages(cat, sidecar, approve([first]))), ids.length);
+  assert.equal(stated(lang.applyLanguages(cat, sidecar, approve([first], [ids[0]]))), ids.length - 1, "a rejected record stays hidden");
+  const edited = { ...sidecar, batches: { ...sidecar.batches, [first]: { ...sidecar.batches[first], [ids[0]]: [sidecar.batches[first][ids[0]][0], ["fr"]] } } };
+  assert.equal(stated(lang.applyLanguages(cat, edited, approve([first]))), 0, "edited after approval");
+  for (const bad of [null, {}, { ...approve([first]), schema: "x" }, { ...approve([first]), approved: [{ batch: first, digest: "0" }] }, { ...approve([second]), approved: [{ ...approve([second]).approved[0], approvedBy: "" }] }, { ...approve([first]), rejected: null }]) {
+    assert.equal(stated(lang.applyLanguages(cat, sidecar, bad)), 0, JSON.stringify(bad)?.slice(0, 80));
+  }
+});
+
+test("publication gate: a withdrawn resource gains nothing", () => {
+  const [first] = Object.keys(sidecar.batches);
+  const id = Object.keys(sidecar.batches[first])[0];
+  const without = { ...cat, resources: cat.resources.filter((r) => r.id !== id) };
+  assert.ok(!lang.applyLanguages(without, sidecar, approve([first])).resources.some((r) => r.id === id));
 });
