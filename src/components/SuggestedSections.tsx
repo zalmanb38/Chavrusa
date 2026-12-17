@@ -120,7 +120,9 @@ function SuggestedSection({
     const rtl = getComputedStyle(el).direction === "rtl";
     el.scrollBy({
       left: direction * el.clientWidth * (rtl ? -1 : 1),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
   };
 

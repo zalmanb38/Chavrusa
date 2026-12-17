@@ -167,7 +167,12 @@ export default function ProfileForm({
   // happened. Bring the message to them.
   useEffect(() => {
     if (error) {
-      errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      errorRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "center",
+      });
     }
   }, [error]);
 

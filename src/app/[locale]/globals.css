@@ -576,3 +576,66 @@ header.royal-header .locale-seg[aria-pressed="true"] {
 .royal-band :focus-visible {
   outline-color: #e8cd8a;
 }
+
+/* Skip-to-content link: off-screen until it receives keyboard focus, then a
+   gold pill at the top-start corner above the sticky header. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 8px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background: #d9b25f;
+  color: #0a1a31;
+  font-weight: 600;
+  font-size: 15px;
+  transform: translateY(-200%);
+  transition: transform 0.12s ease-out;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid #0a1a31;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
+
+/* Reduced motion: no pulsing skeletons, no smooth scrolling, no fades. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+  }
+  .scroll-smooth,
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The Library draws its own light-on-navy surfaces with the slate and
+   neutral ramps as fixed colours, so it keeps the light-mode ramps even
+   when the rest of the site is in dark mode. */
+@media (prefers-color-scheme: dark) {
+  [data-library] {
+    --color-accent-100: #eaf1fb;
+    --color-accent-200: #cfe0f6;
+    --color-accent-600: #173d75;
+    --color-accent-700: #12305c;
+    --color-neutral-100: #f3f5f8;
+    --color-neutral-200: #e4e8ee;
+    --color-neutral-300: #ccd3de;
+    --color-neutral-600: #5f6b7e;
+    --color-neutral-700: #465267;
+    --color-neutral-800: #2f3a4e;
+    --color-neutral-900: #1b2538;
+  }
+}
