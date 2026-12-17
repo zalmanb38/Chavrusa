@@ -99,13 +99,16 @@ export function liveStatusBeforeSend(
   userId: string,
   otherId: string,
   now: number = Date.now(),
-): ConnectStatus | null {
-  const info = buildConnectStatusMap(rows, userId, now).get(otherId);
+): { status: ConnectStatus; requestId: string | null } | null {
+  // Only requests that are waiting or accepted are live. An admin-resolved
+  // or declined row is history, and must not read as a pending request.
+  const live = rows.filter((r) => r.status === "pending" || r.status === "accepted");
+  const info = buildConnectStatusMap(live, userId, now).get(otherId);
   if (!info) return null;
   return info.status === "matched" ||
     info.status === "pending_sent" ||
     info.status === "pending_received"
-    ? info.status
+    ? { status: info.status, requestId: info.requestId }
     : null;
 }
 
@@ -121,4 +124,25 @@ export function isDuplicateRowError(error: { code?: string } | null | undefined)
  */
 export function answerApplied(updated: readonly unknown[] | null | undefined): boolean {
   return Array.isArray(updated) && updated.length > 0;
+}
+
+export type LookupOutcome =
+  | { kind: "failed"; message: string }
+  | { kind: "live"; live: NonNullable<ReturnType<typeof liveStatusBeforeSend>> }
+  | { kind: "clear" };
+
+/**
+ * Turns the answer to "what requests exist between us?" into a decision.
+ * A lookup that failed is its own outcome: it must never be read as an
+ * empty result, which would send a request on the strength of not knowing.
+ */
+export function decideFromLookup(
+  result: { data: ConnectRequestRow[] | null; error: { message: string } | null },
+  userId: string,
+  otherId: string,
+  now: number = Date.now(),
+): LookupOutcome {
+  if (result.error) return { kind: "failed", message: result.error.message };
+  const live = liveStatusBeforeSend(result.data ?? [], userId, otherId, now);
+  return live ? { kind: "live", live } : { kind: "clear" };
 }
