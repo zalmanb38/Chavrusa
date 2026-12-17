@@ -16,6 +16,7 @@ import withdrawalsFile from "@/content/library/withdrawals.json";
 import rolesFile from "@/content/library/roles.json";
 import languagesFile from "@/content/library/languages.json";
 import structuresFile from "@/content/library/structures.json";
+import chabadFile from "@/content/library/chabad-structures.json";
 import { applyLanguages } from "./languagedata";
 import { applyRoles, usableRoles } from "./roles";
 import { libraryMode, type LibraryMode } from "./release";
@@ -95,7 +96,7 @@ export function loadLibrary(): LoadedLibrary | null {
     // Verified learning languages, the same way: merged in memory only.
     projection = applyLanguages(projection, languagesFile);
     // A Sefer with a verified chapter structure gets the reference boxes, without touching the catalogue.
-    const structured = (structuresFile as { works: Record<string, unknown> }).works;
+    const structured: Record<string, unknown> = { ...(chabadFile as { works: Record<string, unknown> }).works, ...(structuresFile as { works: Record<string, unknown> }).works };
     projection = { ...projection, works: projection.works.map((w) => (!w.scheme && Object.hasOwn(structured, w.id) ? { ...w, scheme: "numeric" as const } : w)) };
   }
   cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works) };

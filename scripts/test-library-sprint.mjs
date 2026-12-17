@@ -24,10 +24,11 @@ test("no audio or video resource is given a language (none was verified)", () =>
 
 test("Chabad.org tables: whole Perakim, Simanim or single-page amudim only, unique", () => {
   const all = Object.values(chabad.works);
-  assert.equal(all.filter((e) => e.kind === "chapter").length, 142);
+  assert.equal(all.filter((e) => e.kind === "chapter").length, 143); // includes Mishnah Berurah
+  assert.equal(all.filter((e) => e.kind === "sections").length, 1);
   assert.equal(all.filter((e) => e.kind === "amud").length, 37);
   const every = [];
-  for (const e of all) every.push(...Object.values(e.ids));
+  for (const e of all) every.push(...(e.sections ? Object.values(e.sections).flat() : Object.values(e.ids)));
   assert.ok(every.every((n) => Number.isSafeInteger(n) && n > 0));
   assert.equal(new Set(every).size, every.length, "no leaf serves two places");
 });
@@ -152,7 +153,20 @@ test("content exposure: the sidecars hold only addresses and codes already publi
   assert.deepEqual(Object.keys(chabad).sort(), ["provider", "schema", "works"]);
   for (const [id, e] of Object.entries(chabad.works)) {
     assert.ok(cat.works.some((w) => w.id === id), id);
-    assert.deepEqual(Object.keys(e).sort(), ["ids", "kind"]);
+    assert.deepEqual(Object.keys(e).sort(), [e.sections ? "kind" : "ids", e.sections ? "sections" : "kind"]);
   }
   for (const [id, e] of Object.entries(S.works)) assert.ok(cat.works.some((w) => w.id === id) && /^[A-Za-z0-9_,'()%-]+$/.test(e.slug), id);
+});
+
+test("Tanya needs its section; Mishnah Berurah links only listed Orach Chayim Simanim", () => {
+  const t = (n, section) => deriveChabadLink("W0140", { ...req("W0140", n), ...(section ? { section } : {}) }, chabad);
+  assert.equal(t(1, "Likutei Amarim").url, "https://www.chabad.org/torah-texts/7880");
+  assert.equal(t(1), null, "no section, no link");
+  assert.equal(t(13, "Shaar Hayichud Vehaemunah"), null);
+  assert.equal(t(54, "Likutei Amarim"), null);
+  assert.notEqual(t(12, "Iggeres Hateshuvah").url, t(12, "Shaar Hayichud Vehaemunah").url);
+  assert.equal(deriveChabadLink("W0001", { ...req("W0001", 1), section: "Likutei Amarim" }, chabad), null);
+  const n = chabad.works.W0180.ids.length;
+  assert.ok(deriveChabadLink("W0180", req("W0180", n), chabad));
+  assert.equal(deriveChabadLink("W0180", req("W0180", n + 1), chabad), null);
 });
