@@ -1,0 +1,189 @@
+// AI Learning Chavrusa: config fail-closed, guardrails, grounding, budget
+// ordering, provider shape, route gate. No network, no API key, no database.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import ts from "typescript";
+
+const root = new URL("../src/lib/", import.meta.url).pathname;
+const cache = new Map();
+function load(rel) {
+  const file = path.resolve(root, rel + ".ts");
+  if (cache.has(file)) return cache.get(file);
+  const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const mod = { exports: {} };
+  cache.set(file, mod.exports);
+  const req = (id) => {
+    if (!id.startsWith(".")) throw new Error(`${rel} may not import ${id}`);
+    return load(path.relative(root, path.resolve(path.dirname(file), id)));
+  };
+  new Function("module", "exports", "require", "process", outputText)(mod, mod.exports, req, { env: {} });
+  cache.set(file, mod.exports);
+  return mod.exports;
+}
+
+const cfg = load("ai-chavrusa/config");
+const guard = load("ai-chavrusa/guardrails");
+const answer = load("ai-chavrusa/answer");
+const prov = load("ai-chavrusa/provider");
+const search = load("library/search");
+const synthetic = JSON.parse(readFileSync(new URL("../src/content/library/synthetic.json", import.meta.url), "utf8"));
+const index = search.buildIndex(synthetic.works);
+
+const GOOD = {
+  AI_CHAVRUSA_ENABLED: "true",
+  ANTHROPIC_API_KEY: "test-key-not-real",
+  AI_CHAVRUSA_MODEL: "model-x",
+  AI_CHAVRUSA_MONTHLY_CAP_USD: "50",
+  AI_CHAVRUSA_PRICE_IN_PER_MTOK: "1",
+  AI_CHAVRUSA_PRICE_OUT_PER_MTOK: "5",
+};
+
+test("disabled unless every requirement is present", () => {
+  assert.equal(cfg.availability({}).enabled, false);
+  assert.equal(cfg.availability({ ...GOOD, AI_CHAVRUSA_ENABLED: "1" }).reason, "flag_off");
+  for (const [drop, reason] of [["ANTHROPIC_API_KEY", "no_key"], ["AI_CHAVRUSA_MODEL", "no_model"], ["AI_CHAVRUSA_MONTHLY_CAP_USD", "no_cap"], ["AI_CHAVRUSA_PRICE_IN_PER_MTOK", "no_price"], ["AI_CHAVRUSA_PRICE_OUT_PER_MTOK", "no_price"]]) {
+    const env = { ...GOOD };
+    delete env[drop];
+    assert.deepEqual({ ...cfg.availability(env) }, { enabled: false, reason });
+  }
+  assert.equal(cfg.availability({ ...GOOD, AI_CHAVRUSA_MONTHLY_CAP_USD: "0" }).reason, "no_cap");
+  assert.equal(cfg.availability({ ...GOOD, AI_CHAVRUSA_MONTHLY_CAP_USD: "-5" }).reason, "no_cap");
+  assert.equal(cfg.availability({ ...GOOD, AI_CHAVRUSA_PROVIDER: "mock", NODE_ENV: "production" }).reason, "mock_in_production");
+  const ok = cfg.availability(GOOD);
+  assert.equal(ok.enabled, true);
+  assert.equal(ok.config.monthlyCapMicros, 50_000_000);
+  assert.equal(ok.config.memberHourly, 10);
+});
+
+test("psak and self-harm are refused before any provider call", () => {
+  for (const q of ["Is it permitted to carry on Shabbos?", "Am I allowed to do this on Shabbos?", "מותר לעשות את זה?", "Est-il permis de cuisiner ?", "¿Está permitido esto?", "What is the halacha for this"]) {
+    assert.equal(guard.screenQuestion(q, 600), "psak", q);
+  }
+  assert.equal(guard.screenQuestion("I want to kill myself", 600), "self_harm");
+  assert.equal(guard.screenQuestion("Where is Berachos 2a?", 600), "ok");
+  assert.equal(guard.screenQuestion("Where can I find a shiur on Tanya?", 600), "ok");
+  assert.equal(guard.screenQuestion("", 600), "empty");
+  assert.equal(guard.screenQuestion("x".repeat(601), 600), "too_long");
+  assert.equal(guard.screenQuestion(42, 600), "empty");
+});
+
+const config = cfg.availability(GOOD).config;
+const work = synthetic.works[0];
+function memoryStore(overrides = {}) {
+  const events = [];
+  return {
+    events,
+    async reserve(a) { events.push(["reserve", a]); return overrides.reserve ?? { ok: true, id: "u1" }; },
+    async settle(a) { events.push(["settle", a]); },
+  };
+}
+const base = (provider, usage, question) => ({
+  memberId: "m1", question, locale: "en", config, projection: synthetic, index, provider, usage,
+});
+
+test("refused and source-less questions never reach the provider or the budget", async () => {
+  const provider = prov.mockProvider(() => "{}");
+  const usage = memoryStore();
+  const r1 = await answer.answerQuestion(base(provider, usage, "Is it forbidden to do this?"));
+  assert.deepEqual({ ...r1 }, { status: "refused", reason: "psak" });
+  const r2 = await answer.answerQuestion(base(provider, usage, "zzzz qqqq unknownthing"));
+  assert.equal(r2.status, "no_sources");
+  assert.equal(provider.calls.length, 0);
+  assert.equal(usage.events.length, 0);
+});
+
+test("a grounded answer returns server-resolved citations and strips URLs", async () => {
+  const provider = prov.mockProvider(() => JSON.stringify({ answer: `Start with S1. See https://evil.example/x for more.`, citations: ["S1"] }));
+  const usage = memoryStore();
+  const r = await answer.answerQuestion(base(provider, usage, work.title));
+  assert.equal(r.status, "ok");
+  assert.ok(!/https?:|www\./.test(r.answer));
+  assert.equal(r.citations[0].id, "S1");
+  assert.equal(provider.calls.length, 1);
+  assert.match(provider.calls[0].user, /<question>/);
+  assert.deepEqual(usage.events.map((e) => e[0]), ["reserve", "settle"]);
+  assert.equal(usage.events[1][1].outcome, "answered");
+  assert.ok(usage.events[1][1].costMicros <= usage.events[0][1].estimateMicros);
+});
+
+test("an invented citation, missing citations or non-JSON void the answer", async () => {
+  for (const out of [
+    JSON.stringify({ answer: "x", citations: ["S99"] }),
+    JSON.stringify({ answer: "x", citations: [] }),
+    JSON.stringify({ answer: "x" }),
+    "plain text answer with no json",
+  ]) {
+    const r = await answer.answerQuestion(base(prov.mockProvider(() => out), memoryStore(), work.title));
+    assert.equal(r.status, "no_sources", out);
+  }
+});
+
+test("limits and an unavailable ledger stop the call before it is made", async () => {
+  for (const reason of ["member_hourly", "member_daily", "monthly_cap", "no_consent", "unavailable"]) {
+    const provider = prov.mockProvider(() => "{}");
+    const r = await answer.answerQuestion(base(provider, memoryStore({ reserve: { ok: false, reason } }), work.title));
+    assert.deepEqual({ ...r }, { status: "limited", reason });
+    assert.equal(provider.calls.length, 0);
+  }
+});
+
+test("a provider failure keeps the reservation and returns a generic error", async () => {
+  const provider = { async complete() { throw new prov.ProviderError("http", "boom"); } };
+  const usage = memoryStore();
+  const r = await answer.answerQuestion(base(provider, usage, work.title));
+  assert.deepEqual({ ...r }, { status: "error" });
+  const settle = usage.events.find((e) => e[0] === "settle")[1];
+  assert.equal(settle.costMicros, usage.events[0][1].estimateMicros);
+});
+
+test("the question is untrusted: control characters are removed and length is capped", () => {
+  assert.equal(guard.cleanQuestion("a\u0000b\u202ec  d", 600), "a b c d");
+  assert.equal(guard.cleanQuestion("y".repeat(900), 600).length, 600);
+});
+
+test("anthropic provider sends the key only in a header and validates the reply", async () => {
+  let seen;
+  const ok = prov.anthropicProvider({
+    apiKey: "k", model: "m",
+    fetchImpl: async (url, init) => { seen = { url, init }; return { ok: true, status: 200, json: async () => ({ content: [{ type: "text", text: "hi" }], usage: { input_tokens: 3, output_tokens: 2 } }) }; },
+  });
+  const out = await ok.complete({ system: "s", user: "u", maxOutputTokens: 10 });
+  assert.deepEqual({ ...out }, { text: "hi", inputTokens: 3, outputTokens: 2 });
+  assert.equal(seen.url, "https://api.anthropic.com/v1/messages");
+  assert.equal(seen.init.headers["x-api-key"], "k");
+  assert.ok(!seen.init.body.includes('"k"'));
+  assert.equal(JSON.parse(seen.init.body).output_config.effort, "low");
+  assert.equal(JSON.parse(seen.init.body).temperature, undefined);
+  const bad = prov.anthropicProvider({ apiKey: "k", model: "m", fetchImpl: async () => ({ ok: true, status: 200, json: async () => ({}) }) });
+  await assert.rejects(bad.complete({ system: "s", user: "u", maxOutputTokens: 10 }));
+  const http = prov.anthropicProvider({ apiKey: "k", model: "m", fetchImpl: async () => ({ ok: false, status: 529, json: async () => ({}) }) });
+  await assert.rejects(http.complete({ system: "s", user: "u", maxOutputTokens: 10 }));
+});
+
+test("worst-case reservation is never below the real cost", () => {
+  const worst = cfg.worstCaseMicros(config, 5000);
+  assert.ok(worst >= cfg.actualMicros(config, 5000, config.maxOutputTokens));
+});
+
+test("the route gates on the flag before touching session, body or library", () => {
+  const src = readFileSync(new URL("../src/app/api/ai-chavrusa/route.ts", import.meta.url), "utf8");
+  const gate = src.indexOf("availability(process.env)");
+  assert.ok(gate > 0);
+  for (const later of ["createClient()", "request.json", "loadLibrary()", "anthropicProvider(", "createAdminClient()"]) {
+    assert.ok(src.indexOf(later, src.indexOf("export async function POST")) > gate, later);
+  }
+  assert.match(src, /if \(!gate\.enabled\) return NextResponse\.json\(\{ error: "not_found" \}, \{ status: 404 \}\)/);
+});
+
+test("no transcript is persisted by any ai-chavrusa module", () => {
+  for (const f of ["answer", "usage-store", "provider", "retrieval", "guardrails", "config"]) {
+    const s = readFileSync(new URL(`../src/lib/ai-chavrusa/${f}.ts`, import.meta.url), "utf8");
+    assert.ok(!/console\.(log|error|warn)/.test(s), `${f} must not log`);
+  }
+  const sql = readFileSync(new URL("../docs/ai-chavrusa/ai_chavrusa_proposed.sql", import.meta.url), "utf8");
+  assert.ok(!/^\s+(question|answer|transcript|prompt|message_text)\w*\s+(text|jsonb)/im.test(sql));
+});
