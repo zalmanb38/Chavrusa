@@ -27,7 +27,7 @@ export interface Structures {
 }
 
 export interface DerivedLink {
-  provider: "Sefaria";
+  provider: "Sefaria" | "Chabad.org";
   url: string;
   /** Exactly the requested place; a derived link never claims more. */
   scope: Exclude<ResourceScope, { scheme: "unparsed" }>;

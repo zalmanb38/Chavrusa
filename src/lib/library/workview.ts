@@ -15,7 +15,8 @@ import {
 import type { Format, Projection, ReferenceRequest, Relevance, Resource, Work } from "./types";
 import { matchesFormat, type FormatFilter } from "./view";
 import { roleOf } from "./roles";
-import { chapterUnits, checkRequest, deriveReferenceLink, derivedId, type Structures } from "./referencelinks";
+import { chapterUnits, checkRequest, deriveReferenceLink, derivedId, type DerivedLink, type Structures } from "./referencelinks";
+import { deriveChabadLink } from "./chabadlinks";
 
 export interface WorkQuery {
   ref?: string;
@@ -76,6 +77,8 @@ export interface WorkView {
    * already satisfies the request, or the format / language filters would hide it.
    */
   derived: Classified | null;
+  /** The same for Chabad.org, chapter or Siman only (preferred provider). */
+  derivedChabad: Classified | null;
   /** Resources per format before the format filter narrows the list. */
   formatCounts: Record<"all" | Format, number>;
 }
@@ -136,7 +139,7 @@ const isPlainPrimaryText = (i: Classified, workId: string): boolean =>
   !i.association.commentary &&
   roleOf(i.resource, i.association, workId) === "main";
 
-export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structures?: Structures | null, withdrawn: readonly Resource[] = []): WorkView {
+export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structures?: Structures | null, withdrawn: readonly Resource[] = [], chabad?: unknown): WorkView {
   const box = work.scheme === "bavli" ? "bavli" : work.scheme === "numeric" ? "numeric" : null;
   // Commentary on this work (Mefarshim) is never base-text coverage: it is listed in its own section.
   const explainsThis = (a: Resource["associations"][number]) => a.commentary?.baseWorkId === work.id;
@@ -347,27 +350,26 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
     mefarshim.sort((a, b) => rank[a.covers] - rank[b.covers] || a.commentator.localeCompare(b.commentator) || a.resource.order - b.resource.order);
   }
 
-  // 8. Direct link: only for a valid request, never counted, never replacing stored primary text from the same provider.
-  let derived: Classified | null = null;
-  if (request && structures) {
-    const link = deriveReferenceLink(work.id, request, structures, p.resources, withdrawn);
-    if (link) {
-      const item: Classified = {
-        relevance: "exact",
-        association: { workId: work.id, relationship: "text_reference", scope: link.scope, referenceLabel: link.key },
-        resource: { id: derivedId(work.id, link.key), url: link.url, title: `${work.title} ${link.key}`, provider: link.provider, format: "text", language: null, associations: [], order: -1 },
-      };
-      const visible = matchesFormat("text", q.format ?? "all") && filterByLanguage([item], q.lang ?? []).length > 0;
-      // Only an EXACT, eligible card can make the Direct link redundant: plain primary text of this work (see isPlainPrimaryText), from the
-      // same provider, not edition-blocked. A partial card never does, even at the same URL: it is listed as Partial and the exact answer
-      // must still be offered.
-      const satisfied = ranked.some(
-        (i) => i.relevance === "exact" && i.resource.provider === link.provider && isPlainPrimaryText(i, work.id) && !blocked.has(i.resource.id),
-      );
-      // A chosen edition is a promise about which edition is shown; a Direct link makes no edition claim, so it steps aside.
-      if (visible && !satisfied && !edValid) derived = item;
-    }
-  }
+  // 8. Direct links: only for a valid request, never counted, never replacing stored primary text from the same provider.
+  const directItem = (link: DerivedLink | null): Classified | null => {
+    if (!link) return null;
+    const item: Classified = {
+      relevance: "exact",
+      association: { workId: work.id, relationship: "text_reference", scope: link.scope, referenceLabel: link.key },
+      resource: { id: derivedId(work.id, `${link.provider === "Sefaria" ? "" : "c"}${link.key}`), url: link.url, title: `${work.title} ${link.key}`, provider: link.provider, format: "text", language: null, associations: [], order: -1 },
+    };
+    const visible = matchesFormat("text", q.format ?? "all") && filterByLanguage([item], q.lang ?? []).length > 0;
+    // Only an EXACT, eligible card can make the Direct link redundant: plain primary text of this work (see isPlainPrimaryText), from the
+    // same provider, not edition-blocked. A partial card never does, even at the same URL: it is listed as Partial and the exact answer
+    // must still be offered.
+    const satisfied = ranked.some(
+      (i) => i.relevance === "exact" && i.resource.provider === link.provider && isPlainPrimaryText(i, work.id) && !blocked.has(i.resource.id),
+    );
+    // A chosen edition is a promise about which edition is shown; a Direct link makes no edition claim, so it steps aside.
+    return visible && !satisfied && !edValid ? item : null;
+  };
+  const derived = request && structures ? directItem(deriveReferenceLink(work.id, request, structures, p.resources, withdrawn)) : null;
+  const derivedChabad = request && chabad ? directItem(deriveChabadLink(work.id, request, chabad, withdrawn)) : null;
 
   return {
     refStatus,
@@ -389,6 +391,7 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
     commentaries,
     mefarshim,
     derived,
+    derivedChabad,
     refKey: request ? placeKey(request) : null,
     formatCounts,
   };
