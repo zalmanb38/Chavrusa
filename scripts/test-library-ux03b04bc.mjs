@@ -137,7 +137,14 @@ test("the original catalogue is preserved byte for byte, and the learning entrie
   // The only permitted change to an original work: TL-UX-11 Phase 1 sets scheme "numeric" on the four Chumashim that had none
   // (W0002-W0005), which turns on their Perek / Possuk boxes. The digest is taken with those four values reset, so every other
   // byte of every original work is still pinned; the exception itself is asserted explicitly below.
-  const works = cat.works.filter((w) => w.id <= "W0210").map((w) => (["W0002", "W0003", "W0004", "W0005"].includes(w.id) ? { ...w, scheme: null } : w));
+  // Second permitted change (owner, 2026-12-17): W0209 and W0210 are spelled Mechilta, keeping the old spelling as a search alias.
+  const renamed = { W0209: "Mekhilta DeRabbi Yishmael", W0210: "Mekhilta DeRabbi Shimon Ben Yochai" };
+  for (const [id, was] of Object.entries(renamed)) {
+    const w = cat.works.find((x) => x.id === id);
+    assert.equal(w.title, was.replace("Mekhilta", "Mechilta"), id);
+    assert.deepEqual(w.aliases, [was], id);
+  }
+  const works = cat.works.filter((w) => w.id <= "W0210").map((w) => (["W0002", "W0003", "W0004", "W0005"].includes(w.id) ? { ...w, scheme: null } : Object.hasOwn(renamed, w.id) ? { ...w, title: renamed[w.id], aliases: [] } : w));
   for (const id of ["W0002", "W0003", "W0004", "W0005"]) assert.equal(cat.works.find((w) => w.id === id).scheme, "numeric", id);
   const resources = cat.resources.filter((r) => r.id <= "R0349" || r.id.startsWith("I"));
   assert.equal(works.length, 208);

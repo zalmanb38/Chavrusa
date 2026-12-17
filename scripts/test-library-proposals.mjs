@@ -11,13 +11,14 @@ const S = json("structures.json"), C = json("chabad-structures.json"), proposed 
 const approve = (...works) => ({ schema: "chavrusa-library-structure-approvals-1", approved: works.map((work) => ({ work, digest: sd.proposalDigest(proposed.works[work]), approvedBy: "test", approvedOn: "2026-12-17" })) });
 const all = Object.keys(proposed.works);
 
-test("as committed, nothing proposed is live", () => {
-  assert.deepEqual(approvals.approved, []);
-  const live = sd.activeStructures(S, C, proposed, approvals);
-  assert.deepEqual(live.structures, S);
-  assert.deepEqual(live.chabad, C);
-  assert.deepEqual(live.labels, {});
-  assert.deepEqual(live.groups, {});
+test("as committed, every proposed work is approved at its exact current digest, and nothing is live without that", () => {
+  assert.deepEqual(approvals.approved.map((x) => x.work).sort(), [...all].sort());
+  for (const x of approvals.approved) assert.equal(x.digest, sd.proposalDigest(proposed.works[x.work]), x.work);
+  const none = sd.activeStructures(S, C, proposed, { ...approvals, approved: [] });
+  assert.deepEqual(none.structures, S);
+  assert.deepEqual(none.chabad, C);
+  assert.deepEqual(none.labels, {});
+  assert.deepEqual(none.groups, {});
 });
 
 test("an approval turns on only its own work, only unaltered, and never edits a live part", () => {
