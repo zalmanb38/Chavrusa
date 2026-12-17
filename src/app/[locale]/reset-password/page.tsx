@@ -7,6 +7,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
 import PasswordField from "@/components/PasswordField";
+import { endOtherSessions } from "@/lib/auth-session";
 import AuthCard from "@/components/AuthCard";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
@@ -150,6 +151,10 @@ export default function ResetPasswordPage() {
       setError(updateError.message || t("genericError"));
       return;
     }
+
+    // A reset is what somebody does when the old password may be known to
+    // someone else, so every other sign-in of the account ends here.
+    await endOtherSessions(supabase);
 
     setSuccess(true);
     setTimeout(() => {
