@@ -1,0 +1,22 @@
+{
+ "batch": "LANG-08-hebrew-english",
+ "count": 1,
+ "note": "Measured, not approved. Every Hebrew segment also has English.",
+ "entries": [
+  {
+   "resourceId": "R3304",
+   "url": "https://www.sefaria.org/Rabbeinu_Yonah_on_Pirkei_Avot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 437 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  }
+ ]
+}
