@@ -6,11 +6,13 @@ import { useRouter } from "@/i18n/navigation";
 import ErrorNote from "@/components/ErrorNote";
 import {
   MAX_MESSAGE_LENGTH,
+  acknowledgedSend,
   draftIdentity,
   findDeliveredSend,
   mergeThreadMessages,
   type Message,
 } from "@/lib/messages";
+import { useBrowserTimeZone } from "@/lib/browser-time-zone";
 import UserText from "@/components/UserText";
 import SafetyReminder from "@/components/SafetyReminder";
 
@@ -39,6 +41,7 @@ export default function MessageThread({
   // then reformatted them in the reader's, which is a hydration mismatch
   // on every thread with a message in it.
   const format = useFormatter();
+  const timeZone = useBrowserTimeZone();
   const router = useRouter();
 
   const [sent, setSent] = useState<Message[]>([]);
@@ -119,19 +122,26 @@ export default function MessageThread({
         return;
       }
 
-      const json = await response.json().catch(() => ({}));
-      // A refresh can arrive before the acknowledgement, or omit this
-      // send even after a newer snapshot included it.
-      if (typeof json.id === "string") {
-        setSent((prev) => [...prev, {
-          id: json.id,
-          connect_request_id: requestId,
-          sender_id: viewerId,
-          body: trimmed,
-          created_at: json.created_at ?? new Date().toISOString(),
-          read_at: null,
-        }]);
+      const json = await response.json().catch(() => null);
+      // Only the exact logical id coming back proves this draft was stored.
+      // A 2xx with a missing, different or unreadable body proves nothing:
+      // keep the text and its retry identity, and reload the thread, which
+      // is the authority on whether it arrived.
+      const ack = acknowledgedSend(json, identity.id);
+      if (!ack) {
+        setError(t("sendFailed"));
+        unconfirmed.current = identity;
+        router.refresh();
+        return;
       }
+      setSent((prev) => [...prev, {
+        id: identity.id,
+        connect_request_id: requestId,
+        sender_id: viewerId,
+        body: trimmed,
+        created_at: ack.created_at ?? new Date().toISOString(),
+        read_at: null,
+      }]);
       draft.current = null;
       unconfirmed.current = null;
       setBody("");
@@ -184,6 +194,7 @@ export default function MessageThread({
                   {format.dateTime(new Date(message.created_at), {
                     dateStyle: "medium",
                     timeStyle: "short",
+                    timeZone,
                   })}
                 </span>
               </li>

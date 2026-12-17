@@ -40,3 +40,14 @@ test("only UUIDs are accepted as a client message id", () => {
     assert.equal(isMessageId(bad), false);
   }
 });
+
+test("only the exact logical id acknowledged by the server counts as stored", async () => {
+  const { acknowledgedSend } = await import("../src/lib/messages.ts");
+  const id = mint();
+  assert.deepEqual(acknowledgedSend({ ok: true, id, created_at: "2026-12-17T00:00:00Z" }, id), { id, created_at: "2026-12-17T00:00:00Z" });
+  assert.deepEqual(acknowledgedSend({ ok: true, id }, id), { id, created_at: null });
+  // A 2xx that proves nothing: keep the draft and its identity.
+  for (const bad of [null, undefined, "", "ok", [], {}, { ok: true }, { ok: true, id: null }, { ok: true, id: mint() }, { ok: false, id }, { id }]) {
+    assert.equal(acknowledgedSend(bad, id), null);
+  }
+});

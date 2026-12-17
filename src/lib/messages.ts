@@ -71,3 +71,18 @@ export function findDeliveredSend(
 ): Message | null {
   return messages.find((m) => m.id === id && m.sender_id === viewerId) ?? null;
 }
+
+/**
+ * Does a send's response prove that THIS draft (by its logical id) was
+ * stored? Anything else on a 2xx, such as an unreadable body, a body
+ * without ok, or another message's id, proves nothing.
+ */
+export function acknowledgedSend(
+  json: unknown,
+  id: string,
+): { id: string; created_at: string | null } | null {
+  if (typeof json !== "object" || json === null) return null;
+  const r = json as { ok?: unknown; id?: unknown; created_at?: unknown };
+  if (r.ok !== true || r.id !== id) return null;
+  return { id, created_at: typeof r.created_at === "string" ? r.created_at : null };
+}
