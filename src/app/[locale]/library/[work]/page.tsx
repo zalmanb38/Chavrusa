@@ -23,6 +23,7 @@ import { pageMetadata } from "@/lib/seo";
 import { ROLE_HEADING } from "@/lib/library/roles";
 import { buildSections, type SectionEntry } from "@/lib/library/sections";
 import { LIVE } from "@/lib/library/livestructures";
+import type { SectionGroup } from "@/lib/library/structuredata";
 import type { Structures } from "@/lib/library/referencelinks";
 
 type Props = {
@@ -88,6 +89,17 @@ function sectionGroups(items: readonly Classified[], sections: string[] | null, 
     if (hit.length) out.push({ section: s, items: hit });
   }
   return out;
+}
+
+const headingId = (key: string) => `group-${key.replace(/[^A-Za-z]+/g, "-")}`;
+
+/** The section buttons under their headings, where the work has them; a part under no heading stays in a last, unheaded set. */
+function sectionSets(sections: readonly string[], groups: readonly SectionGroup[]): { group: SectionGroup | null; sections: string[] }[] {
+  const sets: { group: SectionGroup | null; sections: string[] }[] = groups
+    .map((group) => ({ group, sections: group.sections.filter((s) => sections.includes(s)) }))
+    .filter((set) => set.sections.length > 0);
+  const rest = sections.filter((s) => !sets.some((set) => set.sections.includes(s)));
+  return rest.length ? [...sets, { group: null, sections: rest }] : sets;
 }
 
 export default async function WorkPage({ params, searchParams }: Props) {
@@ -341,18 +353,27 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 ) : (
                   <p className="text-[14px] font-semibold text-[#0e2445]">{t("secT")}</p>
                 )}
-                <div dir="rtl" className="mt-2 flex flex-wrap gap-2">
-                  {view.sections.map((s) => (
-                    <Link
-                      key={s}
-                      href={`${base}${stateQuery(state, { sec: view.section === s ? undefined : s })}`}
-                      aria-current={view.section === s ? "true" : undefined}
-                      className={chip(view.section === s)}
-                    >
-                      <bdi>{sectionLabel(locale, s, LIVE.labels)}</bdi>
-                    </Link>
-                  ))}
-                </div>
+                {sectionSets(view.sections, Object.hasOwn(LIVE.groups, work.id) ? LIVE.groups[work.id] : []).map((set) => (
+                  <div key={set.group?.key ?? ""} dir="rtl" role={set.group ? "group" : undefined} aria-labelledby={set.group ? headingId(set.group.key) : undefined}>
+                    {set.group ? (
+                      <h3 id={headingId(set.group.key)} className="mt-4 font-serif text-[17px] text-[#0e2445]">
+                        <bdi>{sectionLabel(locale, set.group.key, { [set.group.key]: set.group })}</bdi>
+                      </h3>
+                    ) : null}
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {set.sections.map((s) => (
+                        <Link
+                          key={s}
+                          href={`${base}${stateQuery(state, { sec: view.section === s ? undefined : s })}`}
+                          aria-current={view.section === s ? "true" : undefined}
+                          className={chip(view.section === s)}
+                        >
+                          <bdi>{sectionLabel(locale, s, LIVE.labels)}</bdi>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : null}
             {view.refStatus === "out-of-range" ? (

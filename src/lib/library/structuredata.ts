@@ -9,6 +9,12 @@ export interface SectionLabel {
   latin: string;
 }
 
+/** Headings a proposal files its parts under (Mishneh Torah: the Sefarim), in Torah order. */
+export interface SectionGroup extends SectionLabel {
+  key: string;
+  sections: string[];
+}
+
 interface Sectioned {
   kind: string;
   sections?: Record<string, unknown>;
@@ -22,6 +28,7 @@ interface Proposal {
   sefaria?: unknown;
   chabad?: unknown;
   labels: Record<string, SectionLabel>;
+  groups?: SectionGroup[];
 }
 
 export function proposalDigest(proposal: unknown): string {
@@ -37,7 +44,7 @@ function joined(live: unknown, added: unknown): unknown {
 }
 
 export function activeStructures<S extends Table, C extends Table>(structures: S, chabad: C, proposed: unknown, approvals: unknown) {
-  const out = { structures: { ...structures, works: { ...structures.works } }, chabad: { ...chabad, works: { ...chabad.works } }, labels: {} as Record<string, SectionLabel> };
+  const out = { structures: { ...structures, works: { ...structures.works } }, chabad: { ...chabad, works: { ...chabad.works } }, labels: {} as Record<string, SectionLabel>, groups: {} as Record<string, SectionGroup[]> };
   const p = proposed as { schema?: string; works?: Record<string, Proposal> } | null;
   const a = approvals as { schema?: string; approved?: { work?: string; digest?: string; approvedBy?: string; approvedOn?: string }[] } | null;
   if (p?.schema !== "chavrusa-library-proposed-structures-1" || !p.works || a?.schema !== "chavrusa-library-structure-approvals-1" || !Array.isArray(a.approved)) return out;
@@ -48,6 +55,7 @@ export function activeStructures<S extends Table, C extends Table>(structures: S
     if (w.sefaria && validStructure(w.sefaria as StructureEntry)) out.structures.works[x.work] = joined(out.structures.works[x.work], w.sefaria);
     if (w.chabad) out.chabad.works[x.work] = joined(out.chabad.works[x.work], w.chabad);
     Object.assign(out.labels, w.labels);
+    if (w.groups) out.groups[x.work] = w.groups;
   }
   return out;
 }

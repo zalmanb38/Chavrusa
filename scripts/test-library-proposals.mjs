@@ -17,6 +17,7 @@ test("as committed, nothing proposed is live", () => {
   assert.deepEqual(live.structures, S);
   assert.deepEqual(live.chabad, C);
   assert.deepEqual(live.labels, {});
+  assert.deepEqual(live.groups, {});
 });
 
 test("an approval turns on only its own work, only unaltered, and never edits a live part", () => {
@@ -53,4 +54,13 @@ test("Mishneh Torah: 83 names, 1,000 Perakim; Sefaria agrees on every Hilchos bu
   assert.equal(Object.keys(w.sefaria.sections).length, 82);
   for (const [name, part] of Object.entries(w.sefaria.sections)) assert.equal(part.chapters.length, w.chabad.sections[name].length, name);
   assert.equal(w.sefaria.sections["Chametz U'Matzah"], undefined);
+});
+
+test("Mishneh Torah headings: the 14 Sefarim in order hold all 83 Hilchos once, and show only with the approval", () => {
+  const groups = sd.activeStructures(S, C, proposed, approve("W0187")).groups.W0187;
+  assert.equal(groups.length, 14);
+  assert.deepEqual(groups.map((g) => g.sections.length), [5, 6, 10, 5, 3, 4, 7, 9, 6, 8, 5, 5, 5, 5]);
+  assert.deepEqual(groups.flatMap((g) => g.sections), Object.keys(proposed.works.W0187.chabad.sections));
+  for (const g of groups) assert.ok(g.he.startsWith("ספר ") && g.latin.startsWith("Sefer "), g.key);
+  assert.deepEqual(sd.activeStructures(S, C, proposed, approve("W0140")).groups, {});
 });
