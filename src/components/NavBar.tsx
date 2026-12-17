@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { libraryNavLabel } from "@/lib/library/copy";
 import { libraryEnabled } from "@/lib/library/release";
 import { learningCenterEnabled } from "@/lib/learning-center/flag";
+import { aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
 import { Link } from "@/i18n/navigation";
 import LocaleSwitcher from "./LocaleSwitcher";
 import LogoutButton from "./LogoutButton";
@@ -38,6 +39,9 @@ export default async function NavBar({
 
   // My Learning Center link: only while the feature is on, and only for members.
   const learningLink = learningCenterEnabled() ? [{ href: "/learning", label: t("myLearning") }] : [];
+  const aiLink = aiChavrusaOffered()
+    ? [{ href: "/ai-chavrusa", label: (await getTranslations("AiChavrusa"))("navLabel") }]
+    : [];
 
   const links: { href: string; label: string; badge?: number }[] = signedIn
     ? [
@@ -45,6 +49,7 @@ export default async function NavBar({
         { href: "/requests", label: t("requests"), badge: unreadMessages },
         ...libraryLink,
         ...learningLink,
+        ...aiLink,
         { href: "/profile", label: t("profile") },
         { href: "/#faq", label: t("faq") },
         ...(isAdmin ? [{ href: "/admin", label: t("admin") }] : []),

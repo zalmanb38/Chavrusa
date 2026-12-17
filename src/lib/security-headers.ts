@@ -29,6 +29,7 @@ export const NOINDEX_SEGMENTS = [
   "confirm-age",
   "email-change",
   "unsubscribe",
+  "ai-chavrusa",
 ];
 
 export const NOINDEX_PATH_PATTERN = `:segment(${NOINDEX_SEGMENTS.join("|")})/:path*`;

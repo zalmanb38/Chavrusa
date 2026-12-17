@@ -1,5 +1,5 @@
 // Supabase-backed usage store. Calls the SECURITY DEFINER functions in
-// docs/ai-chavrusa/ai_chavrusa_proposed.sql (service role only). Until that
+// supabase/migrations/0065_ai_chavrusa.sql (service role only). Until that
 // SQL is applied every call errors, and an error means "unavailable": the
 // feature fails closed instead of running without a spending cap.
 

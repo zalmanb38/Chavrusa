@@ -36,7 +36,7 @@ These are estimates; real usage may vary by about 2x either way. Questions the a
 ## Setup steps (you do these; I never set keys)
 1. Create or sign in to a Claude Console account (console.anthropic.com, separate from claude.ai) and add a small prepaid credit (for example $20).
 2. Create a workspace named for Chavrusa, then create an API key in that workspace. Copy it once.
-3. Approve the four-language copy (`copy-for-approval.md`) and the privacy policy line.
-4. Have your local Claude Code apply the database SQL (`ai_chavrusa_proposed.sql`) as the next numbered migration; I will give you the paste prompt and number when you say go.
+3. Read the four-language wording (`messages/*.json`, `AiChavrusa`); it is in place and appears only once the feature is on.
+4. Have your local Claude Code apply the database SQL (`supabase/migrations/0065_ai_chavrusa.sql`) as the next numbered migration; I will give you the paste prompt and number when you say go.
 5. In Vercel (Production) add: `ANTHROPIC_API_KEY`, `AI_CHAVRUSA_MODEL=claude-haiku-5-5`, `AI_CHAVRUSA_MONTHLY_CAP_USD=20`, `AI_CHAVRUSA_PRICE_IN_PER_MTOK=0.10`, `AI_CHAVRUSA_PRICE_OUT_PER_MTOK=0.50`. Set `AI_CHAVRUSA_ENABLED=true` last. Redeploy.
 6. To stop instantly: set `AI_CHAVRUSA_ENABLED` to anything else and redeploy; the route answers 404.

@@ -1105,5 +1105,33 @@
     "deleteDone": "Your learning data was deleted.",
     "metaTitle": "My Learning Center",
     "metaDescription": "Your private shelf, bookmarks and learning settings."
+  },
+  "AiChavrusa": {
+    "navLabel": "AI Chavrusa",
+    "title": "AI Learning Chavrusa",
+    "notRabbi": "This is an AI study aid, not a rabbi. It can make mistakes and does not give halachic rulings. For any practical question, ask your rabbi.",
+    "intro": "Ask where to find a topic or sefer in the Torah Library, what order to learn it in, or for review questions.",
+    "consentTitle": "Before you start",
+    "consentSend": "Your question is sent to Anthropic, the company that provides the AI model. Your name and profile are not sent with it, so please do not include personal details in your question.",
+    "consentStore": "Chavrusa Link does not save your questions or the answers, and does not use them to train AI. We keep only your agreement, the number of questions, and their processing cost.",
+    "consentAgree": "I agree, continue",
+    "withdraw": "Withdraw my agreement",
+    "questionLabel": "Your question",
+    "placeholder": "For example: Where can I find a shiur on Berachos 2a?",
+    "ask": "Ask",
+    "asking": "Looking through the library…",
+    "sources": "Sources from the Torah Library",
+    "noSources": "I could not find this in the Torah Library. Try naming the sefer, masechta or topic.",
+    "psak": "That sounds like a practical halachic question. Please ask your rabbi.",
+    "selfHarm": "It sounds like you may be going through something very painful. Please do not stay alone with it. Call someone now: in the US call or text 988, in Israel ERAN 1201, in the UK Samaritans 116 123, in France 3114, in Spain 024. If you are in immediate danger, call your local emergency number.",
+    "tooLong": "Please shorten your question to 600 characters or fewer.",
+    "empty": "Please type a question.",
+    "hourly": "You have reached the limit of questions for this hour. Please try again later.",
+    "daily": "You have reached today's limit of questions. Please try again tomorrow.",
+    "monthly": "The AI Chavrusa has reached its limit for this month.",
+    "unavailable": "The AI Chavrusa is not available right now. Please try again later.",
+    "privacyTitle": "AI Learning Chavrusa",
+    "privacyBody": "If you agree to use the AI Learning Chavrusa, the question you type is sent to Anthropic, our AI model provider, to produce an answer. We do not send your name or profile with it. We do not save questions or answers. We keep your agreement, the number of questions and their processing cost, which are deleted with your account. You can withdraw your agreement at any time on the AI Chavrusa page.",
+    "termsBody": "The AI Learning Chavrusa is a study aid. It can be wrong. It is not a rabbi and gives no halachic ruling. Check every answer in the sources and ask your rabbi before acting."
   }
 }
