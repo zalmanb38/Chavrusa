@@ -50,8 +50,8 @@ test("A1: all 54 Parsha primary-text links are untouched", () => {
     assert.equal(r.associations[0].relationship, "text_reference");
     assert.ok(CHUMASH.includes(r.associations[0].workId));
   }
-  assert.equal(cat.resources.length, 2482, "catalogue resource count unchanged");
-  assert.equal(cat.works.length, 258, "catalogue work count unchanged");
+  assert.equal(cat.resources.length, 4033, "catalogue resource count unchanged");
+  assert.equal(cat.works.length, 310, "catalogue work count unchanged");
 });
 
 test("A2: every chapter and every verse of the five Chumashim links; one past each bound is refused", () => {
@@ -217,10 +217,11 @@ test("A5: a verse inside a stored Parsha range gets a Direct link while the Pars
   assert.ok(!v.byRelevance.exact.some((i) => i.resource.id === "R6100"));
   // Genesis 1:1 already has a stored exact Sefaria resource (R0003): no duplicate.
   assert.equal(wv.buildWorkView(cat, w, { ref: "1:1" }, S).derived, null);
-  // Genesis 1 has a stored exact Chabad.org chapter, but no Sefaria one: the Direct link still shows.
+  // Genesis 1 has a stored exact Chabad.org chapter and (since B34) a stored exact Sefaria one: no duplicate Direct link.
   const ch = wv.buildWorkView(cat, w, { ref: "1" }, S);
   assert.ok(ch.byRelevance.exact.some((i) => i.resource.provider === "Chabad.org"));
-  assert.ok(ch.derived);
+  assert.ok(ch.byRelevance.exact.some((i) => i.resource.provider === "Sefaria"));
+  assert.equal(ch.derived, null);
 });
 
 test("approved wording: Direct link in all four locales, nothing else added", () => {
