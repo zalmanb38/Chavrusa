@@ -100,6 +100,7 @@ export default function ReportButton({
         <textarea
           required
           minLength={3}
+          maxLength={2000}
           value={reason}
           placeholder={t("reportReasonPlaceholder")}
           onChange={(e) => setReason(e.target.value)}

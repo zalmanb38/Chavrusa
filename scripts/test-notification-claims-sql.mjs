@@ -48,11 +48,15 @@ before(() => {
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     create function public.is_admin() returns boolean language sql stable as $$ select auth.uid() = '99999999-9999-9999-9999-999999999999'::uuid $$;
     grant execute on function public.is_admin() to authenticated;
+    create table public.connect_requests (id uuid primary key default gen_random_uuid(), requester_id uuid not null, recipient_id uuid not null);
     create table public.reports (id uuid primary key default gen_random_uuid(), reporter_id uuid not null, reported_id uuid not null,
-      reason text not null default 'x', created_at timestamptz not null default now(), check (reporter_id <> reported_id));
+      reason text not null, created_at timestamptz not null default now(),
+      connect_request_id uuid references public.connect_requests(id) on delete set null,
+      status text not null default 'open' check (status in ('open','dismissed')),
+      reviewed_by uuid, reviewed_at timestamptz, check (reporter_id <> reported_id));
     alter table public.reports enable row level security;
     grant usage on schema public, auth to authenticated, service_role;
-    grant insert on public.reports to authenticated; grant all on public.reports to service_role;
+    -- mimic Supabase's default table-wide grants that production shows\n    grant all on public.reports to anon, authenticated, service_role;\n    grant select on public.connect_requests to service_role;
     create policy ins on public.reports for insert to authenticated with check (auth.uid() = reporter_id);
   `;
   execFileSync("/bin/bash", ["-c", `cat > ${dir}/shim.sql <<'EOS'\n${shim}\nEOS`]);
@@ -188,22 +192,22 @@ test("report cap: 10 concurrent reports of 10 different people leave exactly the
   psql("truncate public.reports");
   // 15 concurrent inserts by one member, each against a different person. Cap is 10.
   const results = await Promise.all(Array.from({ length: 15 }, (_, i) =>
-    psqlAsync(asMember(`insert into public.reports (reporter_id, reported_id) values ('${U1}', '${target(i + 1)}')`))));
+    psqlAsync(asMember(`insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(i + 1)}', 'x')`))));
   assert.equal(psql(`select count(*) from public.reports where reporter_id = '${U1}'`), "10", JSON.stringify(results.map((r) => r.err).filter(Boolean).slice(0, 2)));
   assert.equal(results.filter((r) => /report_rate_limited/.test(r.err)).length, 5);
 });
 
 test("report limit holds under RLS: the member cannot read reports, the trigger still counts them", T, () => {
   psql("truncate public.reports");
-  assert.throws(() => psql(asMember("select count(*) from public.reports")), /permission denied/);
-  psql(asMember(`insert into public.reports (reporter_id, reported_id) values ('${U1}', '${target(1)}')`));
-  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id) values ('${U1}', '${target(1)}')`)), /report_rate_limited/);
+  assert.equal(psql(asMember("select count(*) from public.reports")), "0");  // RLS: no select policy for members
+  psql(asMember(`insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(1)}', 'x')`));
+  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(1)}', 'x')`)), /report_rate_limited/);
 });
 
 test("concurrent duplicate reports of the same person: only one gets in", T, async () => {
   psql("truncate public.reports");
   const results = await Promise.all(Array.from({ length: 8 }, () =>
-    psqlAsync(asMember(`insert into public.reports (reporter_id, reported_id) values ('${U1}', '${target(9)}')`))));
+    psqlAsync(asMember(`insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(9)}', 'x')`))));
   assert.equal(psql(`select count(*) from public.reports where reported_id = '${target(9)}'`), "1", JSON.stringify(results.map((r) => r.err)));
 });
 
@@ -214,33 +218,70 @@ test("deterministic race: a second insert waits for the first instead of countin
   // 0.5 s later. Without the per-reporter lock B would not see A's row and
   // both would get in.
   psql("truncate public.reports");
-  psql(`insert into public.reports (reporter_id, reported_id) select '${U1}', ('00000000-0000-0000-0001-' || lpad(g::text, 12, '0'))::uuid from generate_series(1, 9) g`);
-  const a = psqlAsync(`begin; set local role authenticated; set local "request.jwt.claim.sub" = '${U1}'; insert into public.reports (reporter_id, reported_id) values ('${U1}', '${target(100)}'); select pg_sleep(1.5); commit;`);
+  psql(`insert into public.reports (reporter_id, reported_id, reason) select '${U1}', ('00000000-0000-0000-0001-' || lpad(g::text, 12, '0'))::uuid, 'x' from generate_series(1, 9) g`);
+  const a = psqlAsync(`begin; set local role authenticated; set local "request.jwt.claim.sub" = '${U1}'; insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(100)}', 'x'); select pg_sleep(1.5); commit;`);
   await delay(500);
-  const b = await psqlAsync(asMember(`insert into public.reports (reporter_id, reported_id) values ('${U1}', '${target(101)}')`));
+  const b = await psqlAsync(asMember(`insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(101)}', 'x')`));
   await a;
   assert.match(b.err, /report_rate_limited/, "the 11th report must be refused");
   assert.equal(psql(`select count(*) from public.reports where reporter_id = '${U1}'`), "10");
 
   psql("truncate public.reports");
-  const a2 = psqlAsync(`begin; set local role authenticated; set local "request.jwt.claim.sub" = '${U1}'; insert into public.reports (reporter_id, reported_id) values ('${U1}', '${target(7)}'); select pg_sleep(1.5); commit;`);
+  const a2 = psqlAsync(`begin; set local role authenticated; set local "request.jwt.claim.sub" = '${U1}'; insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(7)}', 'x'); select pg_sleep(1.5); commit;`);
   await delay(500);
-  const b2 = await psqlAsync(asMember(`insert into public.reports (reporter_id, reported_id) values ('${U1}', '${target(7)}')`));
+  const b2 = await psqlAsync(asMember(`insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(7)}', 'x')`));
   await a2;
   assert.match(b2.err, /report_rate_limited/, "the second report of the same person must be refused");
   assert.equal(psql(`select count(*) from public.reports where reported_id = '${target(7)}'`), "1");
 });
 
-test("report timestamps are database-owned: back-dated and future-dated values are overwritten", T, () => {
+test("report timestamps are database-owned: members cannot set created_at, and a privileged writer's back-dating is overwritten", T, () => {
   psql("truncate public.reports");
-  psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(1)}', now() - interval '30 days')`));
-  psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(2)}', now() + interval '30 days')`));
+  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, reason, created_at) values ('${U1}', '${target(1)}', 'x', now() - interval '30 days')`)), /permission denied/);
+  // Even a writer that does hold the column (the trigger is the second layer) gets now().
+  psql(`insert into public.reports (reporter_id, reported_id, reason, created_at) values ('${U1}', '${target(1)}', 'x', now() - interval '30 days')`);
+  psql(`insert into public.reports (reporter_id, reported_id, reason, created_at) values ('${U1}', '${target(2)}', 'x', now() + interval '30 days')`);
   assert.equal(psql("select count(*) from public.reports where created_at > now() - interval '1 minute' and created_at <= now()"), "2");
 });
 
-test("back-dating cannot evade the daily cap or the per-target rule", T, () => {
+test("back-dating cannot evade the daily cap or the per-target rule (trigger layer)", T, () => {
   psql("truncate public.reports");
-  for (let i = 1; i <= 10; i++) psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(i)}', now() - interval '3 days')`));
-  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(50)}', now() - interval '3 days')`)), /report_rate_limited/);
-  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(1)}', now() - interval '3 days')`)), /report_rate_limited/);
+  for (let i = 1; i <= 10; i++) psql(`insert into public.reports (reporter_id, reported_id, reason, created_at) values ('${U1}', '${target(i)}', 'x', now() - interval '3 days')`);
+  assert.throws(() => psql(`insert into public.reports (reporter_id, reported_id, reason, created_at) values ('${U1}', '${target(50)}', 'x', now() - interval '3 days')`), /report_rate_limited/);
+  assert.throws(() => psql(`insert into public.reports (reporter_id, reported_id, reason, created_at) values ('${U1}', '${target(1)}', 'x', now() - interval '3 days')`), /report_rate_limited/);
+});
+
+test("members cannot set status, reviewer fields; cannot update or delete reports", T, () => {
+  psql("truncate public.reports");
+  for (const col of ["status", "reviewed_by", "reviewed_at"]) {
+    const val = col === "status" ? "'dismissed'" : col === "reviewed_by" ? `'${U1}'` : "now()";
+    assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, reason, ${col}) values ('${U1}', '${target(1)}', 'x', ${val})`)), /permission denied/, col);
+  }
+  psql(asMember(`insert into public.reports (id, reporter_id, reported_id, reason) values (gen_random_uuid(), '${U1}', '${target(1)}', 'x')`));
+  assert.throws(() => psql(asMember("update public.reports set status = 'dismissed'")), /permission denied/);
+  assert.throws(() => psql(asMember("delete from public.reports")), /permission denied/);
+  assert.equal(psql("select status from public.reports"), "open");
+});
+
+test("trigger forces status open and clears reviewer fields even for a privileged writer", T, () => {
+  psql("truncate public.reports");
+  psql(`insert into public.reports (reporter_id, reported_id, reason, status, reviewed_by, reviewed_at) values ('${U1}', '${target(1)}', 'x', 'dismissed', '${U1}', now())`);
+  assert.equal(psql("select status || coalesce(reviewed_by::text,'-') || coalesce(reviewed_at::text,'-') from public.reports"), "open--");
+});
+
+test("reason must be 1-2000 characters after trimming", T, () => {
+  psql("truncate public.reports");
+  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(1)}', '   ')`)), /report_reason_invalid/);
+  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(1)}', repeat('a', 2001))`)), /report_reason_invalid/);
+  psql(asMember(`insert into public.reports (reporter_id, reported_id, reason) values ('${U1}', '${target(1)}', repeat('a', 2000))`));
+});
+
+test("connect_request_id must be a thread between exactly the reporter and the reported person", T, () => {
+  psql("truncate public.reports; truncate public.connect_requests cascade");
+  const ok = "aaaaaaaa-0000-0000-0000-000000000001", other = "aaaaaaaa-0000-0000-0000-000000000002", rev = "aaaaaaaa-0000-0000-0000-000000000003";
+  psql(`insert into public.connect_requests (id, requester_id, recipient_id) values ('${ok}', '${U1}', '${target(1)}'), ('${other}', '${target(5)}', '${target(6)}'), ('${rev}', '${target(2)}', '${U1}')`);
+  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, reason, connect_request_id) values ('${U1}', '${target(1)}', 'x', '${other}')`)), /report_thread_invalid/);
+  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, reason, connect_request_id) values ('${U1}', '${target(3)}', 'x', '${ok}')`)), /report_thread_invalid/);
+  psql(asMember(`insert into public.reports (reporter_id, reported_id, reason, connect_request_id) values ('${U1}', '${target(1)}', 'x', '${ok}')`));
+  psql(asMember(`insert into public.reports (reporter_id, reported_id, reason, connect_request_id) values ('${U1}', '${target(2)}', 'x', '${rev}')`));
 });
