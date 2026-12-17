@@ -100,13 +100,10 @@ create trigger limit_reports_per_day
   for each row execute function public.limit_reports_per_day();
 
 -- ---------------------------------------------------------------------
--- OPTIONAL, separate owner decision (not part of the above):
--- Policy "Admins can read reported threads" (0022) opens a conversation to
--- admins once ANY report names it, and since 0025 keeps reports forever, so
--- that access never ends. With connect_request_id now validated above, the
--- forged-thread route is closed; narrowing the policy to open reports would
--- also end access after review:
---   alter policy "Admins can read reported threads" on public.connect_requests
---     using (public.is_admin() and exists (select 1 from public.reports r
---            where r.connect_request_id = connect_requests.id and r.status = 'open'));
--- (Check the live policy text first; the messages policy needs the same.)
+-- NOTE (corrected 2026-12-17): an earlier version of this file proposed
+-- narrowing the admin "read reported threads" policy to open reports. A
+-- read-only production check shows the messages policy ALREADY requires
+-- status = 'open' (0025), so dismissal ends admin access to message text.
+-- What was missing is a controlled reopen path and a guard on status changes;
+-- both are in 0056_report_review_controls.sql. The thread-id forgery that could
+-- have opened a chosen thread is closed by the validation above.

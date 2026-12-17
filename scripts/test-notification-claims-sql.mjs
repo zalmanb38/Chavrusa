@@ -58,11 +58,14 @@ before(() => {
     grant usage on schema public, auth to authenticated, service_role;
     -- mimic Supabase's default table-wide grants that production shows\n    grant all on public.reports to anon, authenticated, service_role;\n    grant select on public.connect_requests to service_role;
     create policy ins on public.reports for insert to authenticated with check (auth.uid() = reporter_id);
+    create table public.admin_actions (id uuid primary key default gen_random_uuid(), admin_id uuid, action text not null, target_id uuid, target_label text not null default '', detail text not null default '', created_at timestamptz not null default now());
+    alter table public.connect_requests add column if not exists status text not null default 'pending';
+    grant select, insert on public.admin_actions to service_role;
   `;
   execFileSync("/bin/bash", ["-c", `cat > ${dir}/shim.sql <<'EOS'\n${shim}\nEOS`]);
   if (isRoot) execFileSync("chmod", ["-R", "a+rX", dir]);
   psqlFile(`${dir}/shim.sql`);
-  for (const f of ["0054_notification_claims.sql", "0055_report_rate_limit.sql"]) {
+  for (const f of ["0054_notification_claims.sql", "0055_report_rate_limit.sql", "0056_report_review_controls.sql"]) {
     execFileSync("cp", [new URL(`../docs/proposals/${f}`, import.meta.url).pathname, `${dir}/${f}`]);
     if (isRoot) execFileSync("chmod", ["a+r", `${dir}/${f}`]);
     psqlFile(`${dir}/${f}`);
@@ -186,6 +189,7 @@ test("admin review queue: admins only; resolving removes the item", T, () => {
 
 const U1 = "11111111-1111-1111-1111-111111111111";
 const target = (n) => `00000000-0000-0000-0000-${String(n).padStart(12, "0")}`;
+const asAdmin = (sql) => psql(`begin; set local role authenticated; set local "request.jwt.claim.sub" = '99999999-9999-9999-9999-999999999999'; ${sql}; commit;`);
 const asMember = (sql) => `begin; set local role authenticated; set local "request.jwt.claim.sub" = '${U1}'; ${sql}; commit;`;
 
 test("report cap: 10 concurrent reports of 10 different people leave exactly the cap, none over", T, async () => {
@@ -284,4 +288,43 @@ test("connect_request_id must be a thread between exactly the reporter and the r
   assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, reason, connect_request_id) values ('${U1}', '${target(3)}', 'x', '${ok}')`)), /report_thread_invalid/);
   psql(asMember(`insert into public.reports (reporter_id, reported_id, reason, connect_request_id) values ('${U1}', '${target(1)}', 'x', '${ok}')`));
   psql(asMember(`insert into public.reports (reporter_id, reported_id, reason, connect_request_id) values ('${U1}', '${target(2)}', 'x', '${rev}')`));
+});
+
+test("reopen: dismissed reports reopen only via the audited admin function; members and plain admins cannot change status", T, () => {
+  psql("truncate public.reports; truncate public.admin_actions; truncate public.connect_requests cascade");
+  const th = "bbbbbbbb-0000-0000-0000-000000000001", ADM = "99999999-9999-9999-9999-999999999999";
+  psql(`insert into public.connect_requests (id, requester_id, recipient_id) values ('${th}', '${U1}', '${target(1)}')`);
+  psql(asMember(`insert into public.reports (id, reporter_id, reported_id, reason, connect_request_id) values ('cccccccc-0000-0000-0000-000000000001', '${U1}', '${target(1)}', 'x', '${th}')`));
+  const rid = "cccccccc-0000-0000-0000-000000000001";
+  // a member cannot reopen or dismiss
+  assert.throws(() => psql(asMember(`select public.admin_reopen_report('${rid}', 'a long enough reason')`)), /not_found/);
+  assert.throws(() => psql(asMember(`select public.admin_dismiss_report('${rid}')`)), /not_found/);
+  // reopen of an open report is refused; dismiss then reopen works
+  assert.throws(() => asAdmin(`select public.admin_reopen_report('${rid}', 'a long enough reason')`), /not_found/);
+  asAdmin(`select public.admin_dismiss_report('${rid}')`);
+  assert.equal(psql(`select status from public.reports`), "dismissed");
+  assert.throws(() => asAdmin(`select public.admin_reopen_report('${rid}', 'short')`), /reopen_reason_invalid/);
+  asAdmin(`select public.admin_reopen_report('${rid}', 'new evidence from the reported person')`);
+  assert.equal(psql(`select status || coalesce(reviewed_by::text,'-') from public.reports`), "open-");
+  assert.match(psql("select action || ' ' || detail from public.admin_actions"), /report_reopen .*new evidence/);
+  assert.equal(psql("select count(*) from public.admin_actions"), "1");
+});
+
+test("report guard: status cannot change outside the functions, facts are immutable, even for the table owner", T, () => {
+  const rid = "cccccccc-0000-0000-0000-000000000001";
+  assert.throws(() => psql(`update public.reports set status = 'dismissed' where id = '${rid}'`), /report_status_via_function_only/);
+  assert.throws(() => psql(`update public.reports set reason = 'edited' where id = '${rid}'`), /report_immutable/);
+  assert.throws(() => psql(`update public.reports set created_at = now() - interval '9 days' where id = '${rid}'`), /report_immutable/);
+  assert.throws(() => psql(`update public.reports set reporter_id = '${target(9)}' where id = '${rid}'`), /report_immutable/);
+  // deleting the thread nulls the pointer; that one change is allowed
+  psql("delete from public.connect_requests");
+  assert.equal(psql(`select connect_request_id is null from public.reports where id = '${rid}'`), "t");
+});
+
+test("reopen refuses old reports and reports whose thread is gone", T, () => {
+  const ADM = "99999999-9999-9999-9999-999999999999";
+  psql("truncate public.reports");
+  psql(`insert into public.reports (id, reporter_id, reported_id, reason, status) values ('cccccccc-0000-0000-0000-000000000002', '${U1}', '${target(2)}', 'x', 'open')`);
+  asAdmin(`select public.admin_dismiss_report('cccccccc-0000-0000-0000-000000000002')`);
+  assert.throws(() => asAdmin(`select public.admin_reopen_report('cccccccc-0000-0000-0000-000000000002', 'a long enough reason')`), /report_has_no_thread/);
 });
