@@ -1,8 +1,6 @@
-// Recurring weekly seder: pure schedule arithmetic. DISABLED FOUNDATION.
-//
-// Nothing in the app imports this file and RECURRING_SEDARIM_ENABLED stays
-// false until the design in /mnt/project-files/schedule-qa-01/recurring-sedarim-design.md
-// is accepted. No reminders, no UI, no database writes live here.
+// Recurring weekly seder: pure schedule arithmetic, used by
+// components/RecurringSeder.tsx. Writes go through the security-definer
+// functions of migration 0063; no reminders are sent from here.
 //
 // A series is anchored to ONE IANA zone (the zone its owner chose). Each
 // weekly occurrence is "weekday at HH:mm in that zone", so when the anchor
@@ -12,7 +10,7 @@
 // shifts by the difference (typically one hour); that is inherent to a
 // fixed-wall-time series and is surfaced via `localShiftFor`.
 
-export const RECURRING_SEDARIM_ENABLED = false;
+export const RECURRING_SEDARIM_ENABLED = true;
 
 export interface SederSeries {
   /** IANA zone the wall time is defined in, e.g. "America/New_York". */

@@ -8,6 +8,7 @@ import { PROFILE_DETAIL_FIELDS } from "@/lib/browse-filters";
 import { type ProfileDetailFields } from "@/components/ProfileDetails";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
 import type { StudySession } from "@/lib/sessions";
+import type { SederExceptionRow, SederSeriesRow } from "@/components/RecurringSeder";
 
 export default async function MatchDetailPage({
   params,
@@ -118,6 +119,19 @@ export default async function MatchDetailPage({
     .eq("connect_request_id", id)
     .order("scheduled_at", { ascending: true });
 
+  const { data: seriesRow } = await supabase
+    .from("recurring_sedarim")
+    .select("id, zone, weekday, start_local, minutes, starts_on, paused_until")
+    .eq("connect_request_id", id)
+    .is("ends_on", null)
+    .maybeSingle();
+  const { data: seriesExceptions } = seriesRow
+    ? await supabase
+        .from("recurring_seder_exceptions")
+        .select("local_date, kind, moved_start_at")
+        .eq("series_id", seriesRow.id)
+    : { data: [] };
+
   const sessionRows = (sessions ?? []) as StudySession[];
   const hasConfirmedSession = sessionRows.some((s) => s.status === "confirmed");
 
@@ -143,6 +157,8 @@ export default async function MatchDetailPage({
       partnerPhotoUrl={partnerPhotoUrl}
       messages={(messages ?? []) as unknown as Message[]}
       sessions={sessionRows}
+      recurring={(seriesRow as SederSeriesRow | null) ?? null}
+      recurringExceptions={(seriesExceptions ?? []) as SederExceptionRow[]}
       contacts={contacts}
       hasConfirmedSession={hasConfirmedSession}
       inPersonPossible={inPersonPossible}

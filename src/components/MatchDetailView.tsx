@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import SessionCard from "@/components/SessionCard";
 import ProposeSessionForm from "@/components/ProposeSessionForm";
+import RecurringSeder, { type SederExceptionRow, type SederSeriesRow } from "@/components/RecurringSeder";
 import ReportButton from "@/components/ReportButton";
 import RequestedSubjects from "@/components/RequestedSubjects";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
@@ -38,6 +39,8 @@ export interface MatchDetailViewProps {
   partnerPhotoUrl: string | null;
   messages: Message[];
   sessions: StudySession[];
+  recurring: SederSeriesRow | null;
+  recurringExceptions: SederExceptionRow[];
   /** Null until a session is confirmed — the privacy rule, decided on the server. */
   contacts: MatchContacts | null;
   hasConfirmedSession: boolean;
@@ -87,6 +90,8 @@ export default function MatchDetailView({
   partnerPhotoUrl,
   messages,
   sessions,
+  recurring,
+  recurringExceptions,
   contacts,
   hasConfirmedSession,
   requestedTopics,
@@ -288,6 +293,13 @@ export default function MatchDetailView({
               inPersonPossible={inPersonPossible}
             />
           </section>
+
+          <RecurringSeder
+            key={recurring?.id ?? "none"}
+            connectRequestId={requestId}
+            series={recurring}
+            exceptions={recurringExceptions}
+          />
 
           <MessageThread
             key={`${requestId}:${viewerId}`}
