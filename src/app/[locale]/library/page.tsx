@@ -10,7 +10,7 @@ import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/cop
 import { loadLibrary, workSlug } from "@/lib/library/data";
 import { dafKey } from "@/lib/library/reference";
 import { normalizeTitle, searchWithReference, searchWorks, MAX_QUERY } from "@/lib/library/search";
-import { hostOf, sortSubjects, subjectSlug, workTitles } from "@/lib/library/view";
+import { hostOf, sortSubjects, subjectSlug, workTitles, SUPPLEMENTARY_SUBJECTS } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
 
 // The library is switched off unless it has been released (or is being
@@ -223,7 +223,7 @@ export default async function LibraryHome({ params, searchParams }: Props) {
           </h2>
 <Ornament className="mt-2" />
           <ul dir="rtl" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {categories.map((c) => (
+            {categories.filter((c) => !SUPPLEMENTARY_SUBJECTS.includes(c)).map((c) => (
               <li key={c}>
                 <Link
                   href={`/library/subject/${subjectSlug(c)}`}
@@ -297,6 +297,20 @@ export default async function LibraryHome({ params, searchParams }: Props) {
                     <span className="block text-[15px] text-slate-700">{t(desc)}</span>
                     <span className="block text-[13.5px] text-slate-600">{t("resCount", { count: ways[fmt] })}</span>
                   </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-3 flex flex-wrap gap-3">
+            {categories.filter((c) => SUPPLEMENTARY_SUBJECTS.includes(c)).map((c) => (
+              <li key={c}>
+                <Link
+                  href={`/library/subject/${subjectSlug(c)}`}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[rgba(196,143,42,.42)] bg-white px-5 text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                >
+                  {locale === "he" ? null : <span lang="he" dir="rtl" className="font-serif text-[20px] font-semibold">{libraryCategory("he", c)}</span>}
+                  <span className="font-serif text-[19px]">{catLabel(c)}</span>
+                  <span className="text-[13.5px] text-slate-600">{t("sefCount", { count: counts.get(c) ?? 0 })}</span>
                 </Link>
               </li>
             ))}

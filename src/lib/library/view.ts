@@ -192,6 +192,10 @@ export function groupByCollection(works: Work[]): { collection: string | null; w
 }
 
 /** Subject order approved by the owner for navigation, filters and grouping. Unknown subjects follow in catalogue order. */
+/** Subjects offered with the other learning resources rather than among the main subjects. Their pages, search and addresses are unchanged. */
+export const SUPPLEMENTARY_SUBJECTS: readonly string[] = ["Tefillah"];
+/** Sefarim put forward at the top of a subject page: canonical work ids, in this order. */
+export const KEY_WORKS: Readonly<Record<string, readonly string[]>> = { Halacha: ["W0178", "W0143", "W0179"] };
 export const SUBJECT_ORDER = ["Tanach", "Mishnah", "Tosefta", "Gemara", "Halacha", "Rambam", "Midrash", "Chabad Chassidus", "Chassidus", "Kabbalah", "Mussar and Hashkafa", "Tefillah"];
 
 export function sortSubjects<T extends string>(categories: readonly T[]): T[] {

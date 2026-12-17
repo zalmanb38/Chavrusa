@@ -12,7 +12,7 @@ import BilingualTitle from "@/components/library/BilingualTitle";
 import { libraryCategory, libraryCollection, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary, workSlug } from "@/lib/library/data";
 import { searchWorks, MAX_QUERY } from "@/lib/library/search";
-import { groupByCollection, shortWorkTitles, subjectSlug } from "@/lib/library/view";
+import { KEY_WORKS, groupByCollection, shortWorkTitles, subjectSlug, workTitles } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
 import ChumashEntries from "@/components/library/ChumashEntries";
 import { draftEnabled } from "@/lib/library/draftgate";
@@ -102,6 +102,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const compactOf = (works: unknown[]) => !q && compactGroup(category, works.length);
   const chipBase = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
 
+  // The sefarim a learner most often wants first, shown above the collections; they stay in their collections too.
+  const keyWorks = !q && !colSel && pg.page === 1 ? (KEY_WORKS[category] ?? []).map((id) => inSubject.find((w) => w.id === id)).filter((w): w is NonNullable<typeof w> => Boolean(w)) : [];
+
   const learnEntries = visibleLearning(learning.entries as LearningEntry[], draftEnabled(process.env.LIBRARY_DRAFT_LEARNING));
 
   return (
@@ -160,6 +163,20 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               </Link>
             ))}
           </nav>
+        ) : null}
+        {keyWorks.length > 0 ? (
+          <ul dir="rtl" className="mt-6 grid gap-3 sm:grid-cols-3">
+            {keyWorks.map((w) => {
+              const titles = workTitles(w);
+              return (
+                <li key={w.id}>
+                  <Link href={`/library/${workSlug(w)}`} dir={locale === "he" ? "rtl" : "ltr"} className={`flex h-full min-h-20 flex-col items-center justify-center rounded-2xl border border-[#c48f2a] bg-white px-4 py-3 text-center shadow-[0_6px_18px_rgba(14,36,69,.09)] ${chipBase}`}>
+                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="font-serif text-[22px] font-bold leading-tight text-[#0e2445]" secondaryClass="text-[14.5px] text-[#55657c]" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         ) : null}
         {hasCollections ? (
           <nav aria-label={navLabels.collections} className={prominent ? "mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]" : "mt-6"}>
