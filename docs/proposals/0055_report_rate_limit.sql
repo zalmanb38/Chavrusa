@@ -1,8 +1,9 @@
 -- PROPOSED ONLY. NOT APPLIED. Replaces the earlier draft
 -- (proposed-migration-report-alert-and-rate-limit.sql); the alert stamp it
 -- carried is superseded by notification_claims (0054). Number to be
--- re-checked on main. The daily cap below is a POLICY DECISION for the
--- owner: set the value (default 10) or drop this file entirely.
+-- re-checked on main (numbers are provisional). The daily cap below was APPROVED
+-- by the owner on 2026-12-17: 10 reports per member per rolling 24 hours, keeping
+-- the existing per-target restriction and human moderation review.
 --
 -- Why the earlier draft was wrong, and what this one does:
 --  * Under RLS the filing member has no SELECT policy on public.reports
@@ -24,7 +25,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_cap constant integer := 10;  -- OWNER DECISION
+  v_cap constant integer := 10;  -- approved by the owner 2026-12-17
 begin
   perform pg_advisory_xact_lock(hashtextextended('report:' || new.reporter_id::text, 0));
 
