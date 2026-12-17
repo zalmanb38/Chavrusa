@@ -19,10 +19,11 @@ const lib = load("lib/recurring-seder.ts");
 const plain = (v) => JSON.parse(JSON.stringify(v));
 const base = { zone: "America/New_York", weekday: 1, startLocal: "20:00", minutes: 60, startsOn: "2026-01-01" };
 
-test("the feature flag is off and nothing imports the module", () => {
-  assert.equal(lib.RECURRING_SEDARIM_ENABLED, false);
+test("the feature is on and only the match screen uses the module", () => {
+  assert.equal(lib.RECURRING_SEDARIM_ENABLED, true);
   const grep = (p) => readFileSync(new URL("../src/" + p, import.meta.url), "utf8");
-  for (const f of ["components/SessionCard.tsx", "components/ProposeSessionForm.tsx", "components/MatchDetailView.tsx"]) {
+  assert.match(grep("components/RecurringSeder.tsx"), /recurring-seder/);
+  for (const f of ["components/SessionCard.tsx", "components/ProposeSessionForm.tsx"]) {
     assert.doesNotMatch(grep(f), /recurring-seder/);
   }
 });
