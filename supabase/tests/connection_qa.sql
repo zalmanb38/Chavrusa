@@ -81,13 +81,13 @@ select pg_temp.check('cannot request yourself',
   pg_temp.run(:'C', format($q$insert into public.connect_requests(requester_id,recipient_id) values (%L,%L)$q$, :'C', :'C')), 'denied:23514');
 -- Reverse request while A to B is pending: two live rows for one pair?
 -- Today the database allows it (two live rows for one pair); the client now checks first.
--- Run with -v after_0054=1 once the PROPOSED migration 0054 is applied to expect a refusal.
+-- Run with -v after_0054=1 once the PROPOSED one-live-request-per-pair index is applied to expect a refusal.
 \if :{?after_0054}
 \set reverse_want denied:23505
 \else
 \set reverse_want ok:1
 \endif
-select pg_temp.check('reverse request B to A while A to B pending (refused only after proposed 0054)',
+select pg_temp.check('reverse request B to A while A to B pending (refused only after the proposed index)',
   pg_temp.run(:'B', format($q$insert into public.connect_requests(requester_id,recipient_id) values (%L,%L)$q$, :'B', :'A')), :'reverse_want');
 
 -- ─── responding: who, when, stale ───────────────────────────────────────
@@ -116,6 +116,20 @@ select pg_temp.check('no messages while the request is pending (recipient)',
 select id as ab from public.connect_requests where requester_id = :'A' and recipient_id = :'B' \gset
 select pg_temp.check('A messages B after acceptance',
   pg_temp.do(:'A', format($q$insert into public.messages(connect_request_id,sender_id,body) select id,%L,'shalom' from public.connect_requests where requester_id=%L and recipient_id=%L$q$, :'A', :'A', :'B')), 'ok:1');
+-- Client-chosen message ids (idempotent retries): the id is the message's own.
+select pg_temp.check('A sends with its own message id',
+  pg_temp.do(:'A', format($q$insert into public.messages(id,connect_request_id,sender_id,body) values ('30000000-0000-4000-8000-000000000001',%L,%L,'with id')$q$, :'ab', :'A')), 'ok:1');
+select pg_temp.check('a retry with the same id is a unique violation, not a second message',
+  pg_temp.run(:'A', format($q$insert into public.messages(id,connect_request_id,sender_id,body) values ('30000000-0000-4000-8000-000000000001',%L,%L,'with id')$q$, :'ab', :'A')), 'denied:23505');
+select pg_temp.check('the sender can find the stored message by id (what the route answers with)',
+  pg_temp.val(:'A', format($q$select count(*) from public.messages where id='30000000-0000-4000-8000-000000000001' and connect_request_id=%L and sender_id=%L$q$, :'ab', :'A')), '1');
+select pg_temp.check('B reusing A''s id is refused and cannot read it back as their own send',
+  pg_temp.run(:'B', format($q$insert into public.messages(id,connect_request_id,sender_id,body) values ('30000000-0000-4000-8000-000000000001',%L,%L,'steal')$q$, :'ab', :'B')), 'denied:23505');
+select pg_temp.check('B cannot find A''s message as its own send',
+  pg_temp.val(:'B', format($q$select count(*) from public.messages where id='30000000-0000-4000-8000-000000000001' and sender_id=%L$q$, :'B')), '0');
+select pg_temp.check('an outsider cannot see it by id',
+  pg_temp.val(:'C', $q$select count(*) from public.messages where id='30000000-0000-4000-8000-000000000001'$q$), '0');
+select pg_temp.check('exactly one message exists for that id', (select count(*)::text from public.messages where id='30000000-0000-4000-8000-000000000001'), '1');
 select pg_temp.check('A cannot post as B',
   pg_temp.run(:'A', format($q$insert into public.messages(connect_request_id,sender_id,body) select id,%L,'forged' from public.connect_requests where requester_id=%L and recipient_id=%L$q$, :'B', :'A', :'B')), 'denied:42501');
 select pg_temp.check('empty message refused', pg_temp.run(:'A', format($q$insert into public.messages(connect_request_id,sender_id,body) select id,%L,'   ' from public.connect_requests where requester_id=%L and recipient_id=%L$q$, :'A', :'A', :'B')), 'denied:23514');
@@ -135,12 +149,12 @@ select pg_temp.check('outsider C sees neither request row', pg_temp.val(:'C', fo
 
 -- ─── read receipts and unread counts ────────────────────────────────────
 select pg_temp.check('sender cannot mark their own message read', pg_temp.run(:'A', $q$update public.messages set read_at=now() where sender_id = auth.uid()$q$), 'ok:0');
-select pg_temp.check('B sees 1 unread; A sees 0',
+select pg_temp.check('B sees 2 unread; A sees 0',
   pg_temp.val(:'B', format($q$select count(*) from public.messages where sender_id <> %L and read_at is null$q$, :'B'))
-  || '/' || pg_temp.val(:'A', format($q$select count(*) from public.messages where sender_id <> %L and read_at is null$q$, :'A')), '1/0');
+  || '/' || pg_temp.val(:'A', format($q$select count(*) from public.messages where sender_id <> %L and read_at is null$q$, :'A')), '2/0');
 select pg_temp.check('recipient cannot rewrite the body while marking read',
   pg_temp.val(:'B', $q$with u as (update public.messages set body='tampered', read_at=now() returning body) select body from u$q$), 'shalom');
-select pg_temp.check('B marks read', pg_temp.do(:'B', $q$update public.messages set read_at=now() where read_at is null and sender_id <> auth.uid()$q$), 'ok:1');
+select pg_temp.check('B marks read', pg_temp.do(:'B', $q$update public.messages set read_at=now() where read_at is null and sender_id <> auth.uid()$q$), 'ok:2');
 select pg_temp.check('marking read twice is a no-op', pg_temp.do(:'B', $q$update public.messages set read_at=now() where read_at is null and sender_id <> auth.uid()$q$), 'ok:0');
 
 -- ─── decline and the 7-day cooldown ─────────────────────────────────────
@@ -196,6 +210,17 @@ select pg_temp.check('ending a match cascades its messages',
   (select count(*)::text from public.messages where connect_request_id='20000000-0000-0000-0000-000000000011'), '0');
 select pg_temp.check('after unmatch the ex-partner cannot post',
   pg_temp.run(:'C', format($q$insert into public.messages(connect_request_id,sender_id,body) values ('20000000-0000-0000-0000-000000000011',%L,'x')$q$, :'C')), 'denied:42501');
+
+-- ─── status transitions into a second live row (proposed index only) ────
+\if :{?after_0054}
+set role service_role; select set_config('request.jwt.claim.role', 'service_role', false) as svc;
+insert into public.connect_requests(id, requester_id, recipient_id, status) values
+  ('20000000-0000-0000-0000-0000000000a1', :'D', :'ADM', 'declined'),
+  ('20000000-0000-0000-0000-0000000000a2', :'ADM', :'D', 'pending');
+reset role; select set_config('request.jwt.claim.role', '', false) as unsvc;
+select pg_temp.check('declined row cannot be revived beside a live opposite request',
+  pg_temp.run(:'ADM', $q$update public.connect_requests set status='pending' where id='20000000-0000-0000-0000-0000000000a1'$q$), 'denied:23505');
+\endif
 
 -- ─── report ─────────────────────────────────────────────────────────────
 select case when got = want then 'PASS' else 'FAIL' end as result, label, got, want from results;
