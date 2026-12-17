@@ -18,6 +18,8 @@ import languagesFile from "@/content/library/languages.json";
 import structuresFile from "@/content/library/structures.json";
 import chabadFile from "@/content/library/chabad-structures.json";
 import { applyLanguages } from "./languagedata";
+import { applySections } from "./sectiondata";
+import sectionScopesFile from "@/content/library/section-scopes.json";
 import { applyRoles, usableRoles } from "./roles";
 import { libraryMode, type LibraryMode } from "./release";
 import { buildIndex, type Index } from "./search";
@@ -98,6 +100,7 @@ export function loadLibrary(): LoadedLibrary | null {
     // A Sefer with a verified chapter structure gets the reference boxes, without touching the catalogue.
     const structured: Record<string, unknown> = { ...(chabadFile as { works: Record<string, unknown> }).works, ...(structuresFile as { works: Record<string, unknown> }).works };
     projection = { ...projection, works: projection.works.map((w) => (!w.scheme && Object.hasOwn(structured, w.id) ? { ...w, scheme: "numeric" as const } : w)) };
+    projection = applySections(projection, structuresFile, sectionScopesFile);
   }
   cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works) };
   return cached;

@@ -269,6 +269,11 @@ const SECTION_HEBREW: Record<string, string> = {
   "Iggeres Hateshuvah": "אגרת התשובה",
   Devarim: "דברים",
   "Tractate Shabbata": "מסכתא דשבתא",
+  // Labels approved by the owner, 2026-12-17.
+  "Orach Chaim": "אורח חיים",
+  "Yoreh Deah": "יורה דעה",
+  "Even HaEzer": "אבן העזר",
+  "Choshen Mishpat": "חושן משפט",
 };
 /** Latin form shown beside the Hebrew where it differs from the catalogue key. */
 const SECTION_LATIN: Record<string, string> = { "Tractate Shabbata": "Masechta DeShabbata" };

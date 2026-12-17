@@ -6,13 +6,18 @@ import { readFileSync } from "node:fs";
 const S = JSON.parse(readFileSync(new URL("../src/content/library/structures.json", import.meta.url), "utf8"));
 const sample = process.argv.includes("--sample");
 const jobs = [];
-for (const [id, e] of Object.entries(S.works)) {
+// A sectioned work is checked part by part. A Siman recorded as 0 is absent from the source and is skipped.
+const tables = Object.entries(S.works).flatMap(([id, e]) => (e.kind === "sections" ? Object.values(e.sections).map((p) => [id, { ...p, kind: "sections" }]) : [[id, e]]));
+for (const [id, e] of tables) {
   if (e.kind === "amud") continue;
-  e.chapters.forEach((n, i) => {
-    const c = i + 1;
-    if (sample && ![1, Math.ceil(e.chapters.length / 2), e.chapters.length].includes(c)) return;
-    jobs.push({ id, ref: `${e.slug}.${c}.1`, ok: true }, { id, ref: `${e.slug}.${c}.${n}`, ok: true }, { id, ref: `${e.slug}.${c}.${n + 1}`, ok: false });
-  });
+  const present = e.chapters.map((n, i) => (n ? i + 1 : 0)).filter(Boolean);
+  const picks = [present[0], present[Math.ceil(present.length / 2) - 1], present[present.length - 1]];
+  for (const c of sample ? picks : present) {
+    const n = e.chapters[c - 1];
+    // A one-level part (Tur) has no Se'if to check.
+    if (e.levels === 1) jobs.push({ id, ref: `${e.slug}.${c}`, ok: true });
+    else jobs.push({ id, ref: `${e.slug}.${c}.1`, ok: true }, { id, ref: `${e.slug}.${c}.${n}`, ok: true }, { id, ref: `${e.slug}.${c}.${n + 1}`, ok: false });
+  }
 }
 // Outcome of one request: "text" (primary text returned), "rejected" (Sefaria explicitly says it has no text for this reference:
 // HTTP 404 with an error body, or 200 with an error and no text), or "transient" (429, 5xx, timeout, network, unparsable body).

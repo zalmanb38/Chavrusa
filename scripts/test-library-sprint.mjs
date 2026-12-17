@@ -25,10 +25,10 @@ test("no audio or video resource is given a language (none was verified)", () =>
 test("Chabad.org tables: whole Perakim, Simanim or single-page amudim only, unique", () => {
   const all = Object.values(chabad.works);
   assert.equal(all.filter((e) => e.kind === "chapter").length, 143); // includes Mishnah Berurah
-  assert.equal(all.filter((e) => e.kind === "sections").length, 1);
+  assert.equal(all.filter((e) => e.kind === "sections").length, 5);
   assert.equal(all.filter((e) => e.kind === "amud").length, 37);
   const every = [];
-  for (const e of all) every.push(...(e.sections ? Object.values(e.sections).flat() : Object.values(e.ids)));
+  for (const e of all) every.push(...(e.sections ? Object.values(e.sections).flat().filter((n) => n !== null) : Object.values(e.ids)));
   assert.ok(every.every((n) => Number.isSafeInteger(n) && n > 0));
   assert.equal(new Set(every).size, every.length, "no leaf serves two places");
 });
@@ -104,7 +104,7 @@ test("Bavli: amud links from both providers; an absent or two-page amud is never
 
 test("Every chapter of Tanach and Mishnah resolves on Sefaria, and on Chabad.org where listed", () => {
   for (const [id, e] of Object.entries(S.works)) {
-    if (e.kind === "amud") continue;
+    if (e.kind === "amud" || e.kind === "sections") continue;
     for (let c = 1; c <= e.chapters.length; c++) {
       assert.ok(rl.deriveReferenceLink(id, req(id, c), S, cat.resources), id + " " + c);
       if (chabad.works[id]) assert.ok(deriveChabadLink(id, req(id, c), chabad), "chabad " + id + " " + c);
@@ -184,4 +184,62 @@ test("the sidecar is exactly the union of the reviewable batches, and nothing he
   assert.deepEqual(languages.languages, Object.fromEntries(Object.keys(want).sort().map((k) => [k, want[k]])));
   assert.ok(held.length > 0);
   for (const e of held) assert.equal(languages.languages[e.resourceId], undefined, e.resourceId);
+});
+const { applySections } = await import("../src/lib/library/sectiondata.ts");
+const sectionScopes = json("section-scopes.json");
+const sreq = (workId, parts, section) => ({ workId, scheme: "numeric", parts, ...(section ? { section } : {}) });
+const PARTS = ["Orach Chaim", "Yoreh Deah", "Even HaEzer", "Choshen Mishpat"];
+
+test("sectioned works: every listed Siman resolves inside its own section, and never without one", () => {
+  let chabadLinks = 0, sefariaLinks = 0;
+  for (const id of ["W0178", "W0182", "W0181", "W0143"]) {
+    assert.equal(deriveChabadLink(id, sreq(id, [1]), chabad), null, "no section, no link");
+    assert.equal(rl.deriveReferenceLink(id, sreq(id, [1]), S, cat.resources), null);
+    for (const [name, part] of Object.entries(S.works[id].sections)) {
+      part.chapters.forEach((n, i) => {
+        const c = deriveChabadLink(id, sreq(id, [i + 1], name), chabad);
+        if (!n) return assert.equal(rl.deriveReferenceLink(id, sreq(id, [i + 1], name), S, cat.resources), null);
+        if (c) { chabadLinks++; assert.equal(c.scope.section, name); }
+        const l = rl.deriveReferenceLink(id, sreq(id, [i + 1], name), S, cat.resources);
+        if (l) sefariaLinks++;
+      });
+    }
+  }
+  assert.ok(chabadLinks > 5000, String(chabadLinks));
+  assert.ok(sefariaLinks > 4000, String(sefariaLinks));
+});
+
+test("Se'if: within the verified count only; Tur has Siman only", () => {
+  const n = S.works.W0181.sections["Orach Chaim"].chapters[0];
+  assert.equal(rl.deriveReferenceLink("W0181", sreq("W0181", [1, n], "Orach Chaim"), S, cat.resources).url, `https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim.1.${n}`);
+  assert.equal(rl.deriveReferenceLink("W0181", sreq("W0181", [1, n + 1], "Orach Chaim"), S, cat.resources), null);
+  assert.equal(rl.deriveReferenceLink("W0182", sreq("W0182", [1, 1], "Orach Chaim"), S, cat.resources), null);
+  assert.equal(deriveChabadLink("W0181", sreq("W0181", [1, 1], "Orach Chaim"), chabad), null, "Chabad.org pages are whole Simanim");
+});
+
+test("Shulchan Aruch on Sefaria only where the catalogue itself shows that section's page", () => {
+  assert.ok(rl.deriveReferenceLink("W0178", sreq("W0178", [1, 1], "Orach Chaim"), S, cat.resources));
+  assert.equal(rl.deriveReferenceLink("W0178", sreq("W0178", [1], "Yoreh Deah"), S, cat.resources), null, "no stored Yoreh Deah page");
+  assert.equal(rl.deriveReferenceLink("W0178", sreq("W0178", [1], "Orach Chaim"), S, []), null);
+  assert.ok(deriveChabadLink("W0178", sreq("W0178", [87], "Yoreh Deah"), chabad));
+  assert.equal(deriveChabadLink("W0178", sreq("W0178", [169], "Yoreh Deah"), chabad), null);
+});
+
+test("a withdrawn page blocks only its own section", () => {
+  const gone = { id: "X2", provider: "Chabad.org", url: "https://example.org/x", title: "t", format: "text", order: 0, associations: [{ workId: "W0178", relationship: "text_reference", scope: { scheme: "numeric", from: [1], to: [1], section: "Orach Chaim" } }] };
+  assert.equal(deriveChabadLink("W0178", sreq("W0178", [1], "Orach Chaim"), chabad, [gone]), null);
+  assert.ok(deriveChabadLink("W0178", sreq("W0178", [1], "Yoreh Deah"), chabad, [gone]));
+});
+
+test("stored numbered resources keep their place: section added in memory, at the recorded address only", () => {
+  const out = applySections(cat, S, sectionScopes);
+  const of = (p, id) => p.resources.find((r) => r.id === id).associations.find((a) => a.scope?.scheme === "numeric").scope.section;
+  assert.equal(of(out, "R0338"), "Yoreh Deah");
+  assert.equal(of(out, "R0031"), "Orach Chaim");
+  assert.equal(of(cat, "R0338"), undefined, "input not mutated");
+  assert.deepEqual(out.works.find((w) => w.id === "W0178").sections, PARTS);
+  const moved = applySections({ ...cat, resources: [{ ...byId.get("R0338"), url: "https://example.org/other" }] }, S, sectionScopes);
+  assert.equal(moved.resources[0].associations[0].scope.section, undefined);
+  const numbered = out.resources.filter((r) => r.associations.some((a) => ["W0178", "W0182", "W0181", "W0143"].includes(a.workId) && a.scope?.scheme === "numeric" && !a.scope.section));
+  assert.deepEqual(numbered.map((r) => r.id), [], "no numbered resource is left outside a section");
 });

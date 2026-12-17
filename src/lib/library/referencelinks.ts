@@ -16,7 +16,16 @@
 import type { ReferenceRequest, Resource, ResourceScope } from "./types";
 import { dafKey } from "./reference";
 
+/** One separately numbered part of a work (Orach Chaim ...). 0 marks a Siman the source does not have. */
+export interface SectionStructure {
+  slug: string;
+  /** 1: Siman only. 2: Siman and Se'if. */
+  levels: 1 | 2;
+  chapters: number[];
+}
+
 export type StructureEntry =
+  | { slug: string; kind: "sections"; sections: Record<string, SectionStructure> }
   | { slug: string; kind: "chapter-verse" | "chapter-mishnah" | "chapter-halacha"; chapters: number[] }
   | { slug: string; kind: "amud"; first: [number, "a" | "b"]; last: [number, "a" | "b"]; absent?: string[] };
 
@@ -55,6 +64,10 @@ const isCount = (n: unknown): n is number => typeof n === "number" && Number.isI
 /** A well-formed structure entry: positive integer counts only, a safe slug. Anything else is treated as "no structure". */
 export function validStructure(e: StructureEntry | undefined): e is StructureEntry {
   if (!e || typeof e.slug !== "string" || !SLUG.test(e.slug)) return false;
+  if (e.kind === "sections") {
+    const parts = e.sections && typeof e.sections === "object" ? Object.values(e.sections) : [];
+    return parts.length > 0 && parts.every((p) => Boolean(p) && typeof p.slug === "string" && SLUG.test(p.slug) && (p.levels === 1 || p.levels === 2) && Array.isArray(p.chapters) && p.chapters.length > 0 && p.chapters.every((n) => n === 0 || isCount(n)));
+  }
   if (e.kind === "amud") {
     return isCount(e.first?.[0]) && isCount(e.last?.[0]) && (e.first[1] === "a" || e.first[1] === "b") && (e.last[1] === "a" || e.last[1] === "b");
   }
@@ -87,6 +100,14 @@ export function checkRequest(workId: string, request: ReferenceRequest, s: Struc
   const e = entryOf(s, workId);
   if (!validStructure(e)) return { ok: false, reason: "no-structure" };
   if (!validRequest(request) || request.workId !== workId) return { ok: false, reason: "unsupported" };
+  if (e.kind === "sections") {
+    if (request.scheme !== "numeric" || request.portion !== undefined || !request.section || !Object.hasOwn(e.sections, request.section)) return { ok: false, reason: "unsupported" };
+    const part = e.sections[request.section];
+    const [c, u] = request.parts;
+    if (request.parts.length > part.levels) return { ok: false, reason: "unsupported" };
+    if (c > part.chapters.length || part.chapters[c - 1] === 0 || (u !== undefined && u > part.chapters[c - 1])) return { ok: false, reason: "out-of-range" };
+    return { ok: true };
+  }
   if (request.scheme === "bavli") {
     if (e.kind !== "amud") return { ok: false, reason: "unsupported" };
     const at = request.daf * 2 + (request.amud === "b" ? 1 : 0);
@@ -108,8 +129,16 @@ export function checkRequest(workId: string, request: ReferenceRequest, s: Struc
 export function chapterUnits(s: Structures, workId: string, chapter: number): number | null {
   if (!validStructures(s)) return null;
   const e = entryOf(s, workId);
-  if (!validStructure(e) || e.kind === "amud" || !unit(chapter) || chapter > e.chapters.length) return null;
+  if (!validStructure(e) || e.kind === "amud" || e.kind === "sections" || !unit(chapter) || chapter > e.chapters.length) return null;
   return e.chapters[chapter - 1];
+}
+
+function safeDecode(url: string): string | null {
+  try {
+    return decodeURIComponent(url);
+  } catch {
+    return null;
+  }
 }
 
 /** Slug of the Sefaria landing page of this work among the given (visible) resources, or null. */
@@ -155,8 +184,20 @@ export function deriveReferenceLink(
 ): DerivedLink | null {
   if (!checkRequest(workId, request, s).ok) return null;
   const e = entryOf(s, workId)!;
-  if (sefariaLandingSlug(visible, workId) !== e.slug) return null;
+  const landing = sefariaLandingSlug(visible, workId);
   let link: DerivedLink;
+  if (e.kind === "sections") {
+    const q = request as Extract<ReferenceRequest, { scheme: "numeric" }>;
+    const part = e.sections[q.section!];
+    // The part must be shown by the catalogue itself: a stored Sefaria page of this work at exactly that address, or a part of the
+    // same Sefaria book as the work's landing page ("Tur,_Yoreh_De'ah" under "Tur").
+    const ownPage = visible.some((r) => r.provider === DERIVED_PROVIDER && safeDecode(r.url) === HOST + part.slug && r.associations.some((a) => a.workId === workId));
+    if (!ownPage && !(landing === e.slug && part.slug.startsWith(`${e.slug},_`))) return null;
+    const parts = q.parts;
+    link = { provider: DERIVED_PROVIDER, url: `${HOST}${part.slug}.${parts.join(".")}`, scope: { scheme: "numeric", from: [...parts], to: [...parts], section: q.section }, key: parts.join(":") };
+    return isWithdrawnDestination(link, workId, withdrawn) ? null : link;
+  }
+  if (landing !== e.slug) return null;
   if (request.scheme === "bavli") {
     const key = dafKey(request.daf, request.amud);
     link = { provider: DERIVED_PROVIDER, url: `${HOST}${e.slug}.${key}`, scope: { scheme: "bavli", from: { daf: request.daf, amud: request.amud }, to: { daf: request.daf, amud: request.amud } }, key };

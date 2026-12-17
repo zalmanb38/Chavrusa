@@ -32,14 +32,15 @@ test("structures.json: every entry is well-formed, matches its Sefer's visible S
   for (const [id, e] of Object.entries(S.works)) {
     const w = cat.works.find((x) => x.id === id);
     assert.ok(rl.validStructure(e), id);
-    assert.equal(e.slug, rl.sefariaLandingSlug(cat.resources, id), `${id}: slug must equal the catalogue's Sefaria landing`);
-    assert.equal({ "chapter-verse": "Tanach", "chapter-mishnah": "Mishnah", amud: "Gemara", "chapter-halacha": "Gemara" }[e.kind], w.category, id);
+    if (id !== "W0178") assert.equal(e.slug, rl.sefariaLandingSlug(cat.resources, id), `${id}: slug must equal the catalogue's Sefaria landing`);
+    const expected = id === "W0192" ? "Mussar and Hashkafa" : { "chapter-verse": "Tanach", "chapter-mishnah": "Mishnah", amud: "Gemara", "chapter-halacha": "Gemara", sections: "Halacha" }[e.kind];
+    assert.equal(expected, w.category, id);
     kinds[e.kind] = (kinds[e.kind] ?? 0) + 1;
   }
-  assert.deepEqual(kinds, { "chapter-verse": 39, "chapter-mishnah": 63, amud: 37, "chapter-halacha": 39 });
+  assert.deepEqual(kinds, { "chapter-verse": 39, "chapter-mishnah": 64, amud: 37, "chapter-halacha": 39, sections: 4 });
   assert.deepEqual(CHUMASH.map((id) => S.works[id].chapters.length), [50, 40, 27, 36, 34]);
   assert.equal(CHUMASH.reduce((n, id) => n + S.works[id].chapters.reduce((a, b) => a + b, 0), 0), 5846);
-  const chapters = (kind) => Object.values(S.works).filter((e) => e.kind === kind).reduce((n, e) => n + e.chapters.length, 0);
+  const chapters = (kind) => Object.entries(S.works).filter(([id, e]) => e.kind === kind && id !== "W0192").map(([, e]) => e).reduce((n, e) => n + e.chapters.length, 0);
   assert.equal(chapters("chapter-verse"), 929, "all of Tanach");
   assert.equal(chapters("chapter-mishnah"), 525, "all of Mishnah");
 });

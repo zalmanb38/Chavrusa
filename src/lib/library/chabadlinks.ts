@@ -10,7 +10,7 @@ import type { DerivedLink } from "./referencelinks";
 export interface ChabadTable {
   schema: "chavrusa-library-chabad-1";
   provider: "Chabad.org";
-  works: Record<string, { kind: "chapter"; ids: number[] } | { kind: "amud"; ids: Record<string, number> } | { kind: "sections"; sections: Record<string, number[]> }>;
+  works: Record<string, { kind: "chapter"; ids: number[] } | { kind: "amud"; ids: Record<string, number> } | { kind: "sections"; sections: Record<string, (number | null)[]> }>;
 }
 
 export const CHABAD_PROVIDER = "Chabad.org" as const;
@@ -22,8 +22,10 @@ function validEntry(e: unknown): boolean {
   const x = e as { kind?: unknown; ids?: unknown; sections?: unknown } | null;
   if (x?.kind === "sections") {
     const parts = x.sections && typeof x.sections === "object" ? Object.values(x.sections as Record<string, unknown>) : [];
-    const all = parts.flatMap((p) => (Array.isArray(p) && p.length > 0 ? p : [null]));
-    return parts.length > 0 && all.every(isId) && new Set(all).size === all.length;
+    // null is a Siman with no page: it can never produce a link.
+    if (!parts.every((p) => Array.isArray(p) && p.some(isId) && p.every((n) => n === null || isId(n)))) return false;
+    const all = (parts as (number | null)[][]).flat().filter((n) => n !== null);
+    return parts.length > 0 && new Set(all).size === all.length;
   }
   if (!x || !x.ids || typeof x.ids !== "object") return false;
   if (x.kind === "chapter" ? !Array.isArray(x.ids) : x.kind !== "amud" || Array.isArray(x.ids)) return false;
@@ -39,11 +41,19 @@ export function validChabadTable(t: unknown): t is ChabadTable {
   return Object.entries(x.works).every(([work, e]) => /^W\d{4}$/.test(work) && validEntry(e));
 }
 
+/** A scope without its section and portion: the place as numbers. The section is compared on its own. */
+function bareOf(s: object): string {
+  const rest: Record<string, unknown> = { ...s };
+  delete rest.section;
+  delete rest.portion;
+  return JSON.stringify(rest);
+}
+
 /** The link for exactly the requested Perek, Siman or amud, or null. A withdrawn address is never rebuilt. */
 export function deriveChabadLink(workId: string, request: ReferenceRequest, table: unknown, withdrawn: readonly Resource[] = []): DerivedLink | null {
   if (!validChabadTable(table) || request.workId !== workId || !Object.hasOwn(table.works, workId)) return null;
   const entry = table.works[workId];
-  let id: number | undefined;
+  let id: number | null | undefined;
   let scope: DerivedLink["scope"];
   let key: string;
   if (entry.kind === "amud") {
@@ -55,11 +65,12 @@ export function deriveChabadLink(workId: string, request: ReferenceRequest, tabl
   } else {
     // A work numbered in sections needs the section named; any other work must not be given one.
     if (request.scheme !== "numeric" || request.parts.length !== 1 || request.portion !== undefined) return null;
+    // In a sectioned work the link and the withdrawal check both carry the section.
     if ((entry.kind === "sections") !== Boolean(request.section)) return null;
     const n = request.parts[0];
     const list = entry.kind === "sections" ? (Object.hasOwn(entry.sections, request.section!) ? entry.sections[request.section!] : []) : entry.ids;
     id = Number.isInteger(n) && n >= 1 ? list[n - 1] : undefined;
-    scope = { scheme: "numeric", from: [n], to: [n] };
+    scope = { scheme: "numeric", from: [n], to: [n], ...(request.section ? { section: request.section } : {}) };
     key = String(n);
   }
   if (!id) return null;
@@ -67,11 +78,10 @@ export function deriveChabadLink(workId: string, request: ReferenceRequest, tabl
   // Chabad.org serves one leaf under more than one address (/torah-texts/<id> and /aid/<id>/), and another edition may hold the same
   // place: a withdrawn Chabad.org resource for this leaf, or for exactly this place of this work, is never rebuilt.
   const leaf = new RegExp(`/(?:torah-texts|aid)/${id}(?:[/?#]|$)`);
-  const place = JSON.stringify(scope);
+  const place = bareOf(scope);
   const inSection = (s: { section?: string } | undefined) => !request.scheme || (request.scheme === "numeric" ? (s?.section ?? undefined) === request.section : true);
-  const bare = (s: object) => { const { section: _s, portion: _p, ...rest } = s as { section?: string; portion?: number }; return JSON.stringify(rest); };
   const gone = withdrawn.some(
-    (r) => r.url === url || (r.provider === CHABAD_PROVIDER && (leaf.test(r.url) || r.associations.some((x) => x.workId === workId && x.scope && inSection(x.scope as { section?: string }) && bare(x.scope) === place))),
+    (r) => r.url === url || (r.provider === CHABAD_PROVIDER && (leaf.test(r.url) || r.associations.some((x) => x.workId === workId && x.scope && inSection(x.scope as { section?: string }) && bareOf(x.scope) === place))),
   );
   return gone ? null : { provider: CHABAD_PROVIDER, url, scope, key };
 }
