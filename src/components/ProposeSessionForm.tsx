@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { notify } from "@/lib/notify";
 import ErrorNote from "@/components/ErrorNote";
 import SafetyReminder from "@/components/SafetyReminder";
+import { localInputMax, localInputMin, parseProposedTime } from "@/lib/schedule-time";
 
 /**
  * Suggesting a time.
@@ -37,11 +38,16 @@ export default function ProposeSessionForm({
   const [note, setNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // State updates are async, so a fast double tap or Enter could submit twice.
+  const submitting = useRef(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!scheduledAt) return;
+    if (submitting.current) return;
+    const parsed = parseProposedTime(scheduledAt, new Date());
+    if (!parsed.ok) return;
 
+    submitting.current = true;
     setSaving(true);
     setError(null);
 
@@ -54,12 +60,13 @@ export default function ProposeSessionForm({
       .insert({
         connect_request_id: connectRequestId,
         proposed_by: currentUserId,
-        scheduled_at: new Date(scheduledAt).toISOString(),
+        scheduled_at: parsed.iso,
         note,
       })
       .select("id")
       .single();
 
+    submitting.current = false;
     setSaving(false);
 
     if (insertError) {
@@ -98,6 +105,8 @@ export default function ProposeSessionForm({
           <input
             type="datetime-local"
             required
+            min={localInputMin(new Date())}
+            max={localInputMax(new Date())}
             value={scheduledAt}
             onChange={(e) => setScheduledAt(e.target.value)}
             className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"

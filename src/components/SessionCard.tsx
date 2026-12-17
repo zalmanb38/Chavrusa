@@ -8,6 +8,8 @@ import { notify } from "@/lib/notify";
 import type { StudySession } from "@/lib/sessions";
 import ErrorNote from "@/components/ErrorNote";
 import UserText from "@/components/UserText";
+import { useBrowserTimeZone } from "@/lib/browser-time-zone";
+import { isSessionPast, parseProposedTime, localInputMin, localInputMax } from "@/lib/schedule-time";
 
 export default function SessionCard({
   session,
@@ -21,6 +23,7 @@ export default function SessionCard({
   const t = useTranslations("Schedule");
   const format = useFormatter();
   const router = useRouter();
+  const timeZone = useBrowserTimeZone();
 
   const [showCounter, setShowCounter] = useState(false);
   const [counterTime, setCounterTime] = useState("");
@@ -42,15 +45,31 @@ export default function SessionCard({
     setError(null);
 
     const supabase = createClient();
-    const { error: updateError } = await supabase
+    // Only act on the row as this screen last saw it: still proposed, same
+    // version. If the other person confirmed, withdrew or countered in the
+    // meantime nothing matches, and a stale tap must not overwrite them
+    // (a late "confirm" used to resurrect a withdrawn session). Confirming
+    // or countering is also only for the person who did NOT propose it.
+    let query = supabase
       .from("study_sessions")
       .update(patch)
-      .eq("id", session.id);
+      .eq("id", session.id)
+      .eq("status", "proposed")
+      .eq("updated_at", session.updated_at);
+    if (action !== "cancel") query = query.neq("proposed_by", currentUserId);
+    const { data: changed, error: updateError } = await query.select("id");
 
     setLoading(null);
 
     if (updateError) {
       setError(updateError.message);
+      return;
+    }
+
+    if (!changed || changed.length === 0) {
+      // Out of date: show what it is now, send nothing.
+      setShowCounter(false);
+      router.refresh();
       return;
     }
 
@@ -66,9 +85,10 @@ export default function SessionCard({
 
   async function handleCounterSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!counterTime) return;
+    const parsed = parseProposedTime(counterTime, new Date());
+    if (!parsed.ok) return;
     await updateSession("counter", {
-      scheduled_at: new Date(counterTime).toISOString(),
+      scheduled_at: parsed.iso,
       proposed_by: currentUserId,
       status: "proposed",
     });
@@ -117,6 +137,7 @@ export default function SessionCard({
           {format.dateTime(new Date(session.scheduled_at), {
             dateStyle: "medium",
             timeStyle: "short",
+            timeZone,
           })}
         </span>
         <span className={`text-[13.5px] ${statusClass}`}>{statusLabel}</span>
@@ -135,7 +156,7 @@ export default function SessionCard({
           <button
             type="button"
             onClick={() => updateSession("confirm", { status: "confirmed" })}
-            disabled={loading !== null}
+            disabled={loading !== null || isSessionPast(session.scheduled_at, new Date())}
             className="rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
           >
             {t("confirm")}
@@ -169,6 +190,8 @@ export default function SessionCard({
             <input
               type="datetime-local"
               required
+              min={localInputMin(new Date())}
+              max={localInputMax(new Date())}
               value={counterTime}
               onChange={(e) => setCounterTime(e.target.value)}
               className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
