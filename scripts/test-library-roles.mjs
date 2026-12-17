@@ -72,7 +72,7 @@ test("the real roles table: valid against the catalogue, association-level, cove
   assert.equal(keys.length, 2112);
   const count = {};
   for (const v of Object.values(file.roles)) count[v] = (count[v] ?? 0) + 1;
-  assert.deepEqual(count, { additional: 42, commentary: 2029, main: 1, targum: 40 });
+  assert.deepEqual(count, { additional: 20, commentary: 2051, main: 1, targum: 40 });
   for (const r of cat.resources) for (const a of r.associations) {
     if (a.relationship === "related_material" || a.commentary) assert.ok(file.roles[rl.roleKey(r.id, a.workId)], `${r.id}|${a.workId} needs an explicit role`);
   }
