@@ -18,6 +18,7 @@ import {
   isInvalidSubjectsError,
   offeredSubjects,
 } from "@/lib/connect-subjects";
+import { useBrowserTimeZone } from "@/lib/browser-time-zone";
 import ConnectDialog from "@/components/ConnectDialog";
 import ErrorNote from "@/components/ErrorNote";
 
@@ -54,6 +55,9 @@ export default function ConnectButton({
 }) {
   const t = useTranslations("Browse");
   const format = useFormatter();
+  // The server's zone is what next-intl hands client components; the date
+  // a member can ask again must be in their own.
+  const timeZone = useBrowserTimeZone();
   const router = useRouter();
 
   const [status, setStatus] = useState(initialStatus);
@@ -225,7 +229,7 @@ export default function ConnectButton({
     return retryAfter ? (
       <span className="mt-1 w-fit px-0.5 py-1.5 text-sm text-muted">
         {t("tryAgainAfter", {
-          date: format.dateTime(new Date(retryAfter), { dateStyle: "medium" }),
+          date: format.dateTime(new Date(retryAfter), { dateStyle: "medium", timeZone }),
         })}
       </span>
     ) : null;
