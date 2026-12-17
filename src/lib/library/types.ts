@@ -67,18 +67,8 @@ export interface CommentaryLink {
   evidenceUrl?: string;
 }
 
-/**
- * What a resource is on a Sefer's page, decided per association so the same
- * resource can be commentary on one work and primary text on another (Rambam's
- * Pirush Hamishnayos). Stored only where verified: commentary and targum.
- * Absent means "derive from relationship and format" (see roles.ts).
- */
-export type AssociationRole = "main" | "commentary" | "targum" | "additional";
-
 export interface Association {
   workId: string;
-  /** Verified role of this resource on this work's page. Never inferred from a title. */
-  role?: AssociationRole;
   relationship: Relationship;
   /** Reviewed scope; absent when the association is work-level only. */
   scope?: ResourceScope;
@@ -88,6 +78,8 @@ export interface Association {
   edition?: string;
   /** Present when this resource comments on a passage of another work. */
   commentary?: CommentaryLink;
+  /** Where this association is listed on the Sefer page (TL-UX-10). Per association, never per resource. Absent = derived default. */
+  role?: "main" | "commentary" | "targum" | "additional";
 }
 
 export interface Resource {
@@ -100,6 +92,8 @@ export interface Resource {
   language: string | null;
   /** Verified set of languages at this resource's scoped destination (e.g. Hebrew and English). Resource-level only. */
   languages?: string[];
+  /** Translations covering only part of the text. Display only: never a language of the resource for filters or counts. */
+  partialLanguages?: string[];
   associations: Association[];
   /** A provider or catalogue index that belongs to no single work. */
   standalone?: "discovery";

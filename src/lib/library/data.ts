@@ -13,10 +13,18 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import synthetic from "@/content/library/synthetic.json";
 import withdrawalsFile from "@/content/library/withdrawals.json";
+import rolesFile from "@/content/library/roles.json";
+import languagesFile from "@/content/library/languages.json";
+import languageApprovals from "@/content/library/language-approvals.json";
+import { LIVE } from "./livestructures";
+import { applyLanguages } from "./languagedata";
+import { applySections } from "./sectiondata";
+import sectionScopesFile from "@/content/library/section-scopes.json";
+import { applyRoles, usableRoles } from "./roles";
 import { libraryMode, type LibraryMode } from "./release";
 import { buildIndex, type Index } from "./search";
 import { findWorkBySegment, workSlug } from "./view";
-import type { Projection } from "./types";
+import type { Projection, Resource } from "./types";
 import { validateProjection } from "./validate";
 import { applyWithdrawals, parseWithdrawals } from "./withdraw";
 
@@ -24,6 +32,8 @@ export interface LoadedLibrary {
   mode: Exclude<LibraryMode, "off">;
   source: "synthetic" | "private" | "catalogue";
   projection: Projection;
+  /** Resources individually withdrawn (removed from `projection`): kept only so a derived link can never rebuild their destination. */
+  withdrawn: Resource[];
   index: Index;
 }
 
@@ -64,6 +74,8 @@ export function loadLibrary(): LoadedLibrary | null {
   // Withdrawals come off first, so no later stage can see them. The list is
   // committed (IDs only) and read in every mode.
   const withdrawn = parseWithdrawals(withdrawalsFile);
+  const withdrawnResources = projection.resources.filter((r) => withdrawn.has(r.id));
+  const fullProjection = projection;
   projection = applyWithdrawals(projection, withdrawn);
 
   // Fail closed: a projection that does not validate is never served.
@@ -75,7 +87,22 @@ export function loadLibrary(): LoadedLibrary | null {
   if (errors.length > 0) {
     throw new Error(`Torah Library projection refused: ${errors.slice(0, 3).join("; ")}`);
   }
-  cached = { mode, source, projection, index: buildIndex(projection.works) };
+  // Roles (TL-UX-10) are a sidecar keyed by resource and work. They are checked against the validated projection, fail closed, and
+  // merged in memory afterwards, so they can never alter a destination, a mapping, a binding or a count.
+  if (source === "catalogue") {
+    // Judged against the projection BEFORE individual withdrawals, and never fatal: withdrawing one resource, or a faulty sidecar,
+    // can never take the Library down (a bad key is dropped and reported; the release tests refuse a shipped table with any problem).
+    const { roles, problems } = usableRoles(fullProjection, withdrawn, rolesFile);
+    if (problems.length > 0) console.warn(`Torah Library roles: ${problems.length} entries ignored: ${problems.slice(0, 3).join("; ")}`);
+    projection = applyRoles(projection, { roles });
+    // Learning languages, the same way, and only from batches the release owner has explicitly approved.
+    projection = applyLanguages(projection, languagesFile, languageApprovals);
+    // A Sefer with a verified chapter structure gets the reference boxes, without touching the catalogue.
+    const structured: Record<string, unknown> = { ...LIVE.chabad.works, ...LIVE.structures.works };
+    projection = { ...projection, works: projection.works.map((w) => (!w.scheme && Object.hasOwn(structured, w.id) ? { ...w, scheme: "numeric" as const } : w)) };
+    projection = applySections(projection, LIVE.structures, sectionScopesFile, LIVE.chabad);
+  }
+  cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works) };
   return cached;
 }
 

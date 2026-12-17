@@ -1,0 +1,60 @@
+{
+  "schema": "chavrusa-library-structure-approvals-1",
+  "_note": "Release owner only. Empty: no proposed structure is live. Add {work, digest, approvedBy, approvedOn}; digests come from scripts/structure-proposal-digests.mjs.",
+  "approved": [
+    {
+      "work": "W0141",
+      "digest": "1a145e4728df2e",
+      "approvedBy": "Zalman (owner)",
+      "approvedOn": "2026-12-17"
+    },
+    {
+      "work": "W0142",
+      "digest": "2ff270c51a332",
+      "approvedBy": "Zalman (owner)",
+      "approvedOn": "2026-12-17"
+    },
+    {
+      "work": "W0152",
+      "digest": "1d48dc6e61f2d",
+      "approvedBy": "Zalman (owner)",
+      "approvedOn": "2026-12-17"
+    },
+    {
+      "work": "W0191",
+      "digest": "7566572492d52",
+      "approvedBy": "Zalman (owner)",
+      "approvedOn": "2026-12-17"
+    },
+    {
+      "work": "W0209",
+      "digest": "2ba3defef5525",
+      "approvedBy": "Zalman (owner)",
+      "approvedOn": "2026-12-17"
+    },
+    {
+      "work": "W0198",
+      "digest": "13d3276dfd4de9",
+      "approvedBy": "Zalman (owner)",
+      "approvedOn": "2026-12-17"
+    },
+    {
+      "work": "W0197",
+      "digest": "65295165553dd",
+      "approvedBy": "Zalman (owner)",
+      "approvedOn": "2026-12-17"
+    },
+    {
+      "work": "W0140",
+      "digest": "83fb8fac648c9",
+      "approvedBy": "Zalman (owner)",
+      "approvedOn": "2026-12-17"
+    },
+    {
+      "work": "W0187",
+      "digest": "14cc43bfae0976",
+      "approvedBy": "Zalman (owner)",
+      "approvedOn": "2026-12-17"
+    }
+  ]
+}

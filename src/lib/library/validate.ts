@@ -62,11 +62,14 @@ function hash53(text: string): string {
  * them changes (a replaced URL, a widened scope, a new edition), the binding no
  * longer matches and the release is refused until it is approved afresh.
  */
+/** Order-independent digest of plain data: how an approval is tied to exactly what was reviewed. */
+export function stableHash(v: unknown): string {
+  return hash53(stable(v));
+}
+
 export function bindingOf(r: Resource): string {
   return hash53(stable({ url: r.url, title: r.title, provider: r.provider, format: r.format, language: r.language, languages: r.languages ?? null, associations: r.associations }));
 }
-
-const ROLES: ReadonlySet<string> = new Set(["main", "commentary", "targum", "additional"]);
 
 export function isSafeHttpsUrl(raw: string): boolean {
   try {
@@ -106,7 +109,9 @@ export function validateProjection(
       else if (b[r.id] !== bindingOf(r)) errors.push(`resource ${r.id}: changed since release approval (URL, title or mapping)`);
     }
     const ids = new Set(p.resources.map((r) => r.id));
-    for (const id of Object.keys(b)) if (!ids.has(id)) errors.push(`release manifest lists ${id}, which is not in the projection`);
+    // A deliberately withdrawn resource stays in the manifest (it was approved) and is simply absent from the projection: that is the
+    // point of a withdrawal and must never take the whole Library down. Any other manifest entry without a resource still refuses.
+    for (const id of Object.keys(b)) if (!ids.has(id) && !options.withdrawnIds?.has(id)) errors.push(`release manifest lists ${id}, which is not in the projection`);
   } else if (options.requireRelease) {
     errors.push("public release: manifest carries no resource bindings");
   }
@@ -227,14 +232,6 @@ export function validateProjection(
         }
         if (c.baseWorkId === a.workId && a.scope && a.scope.scheme !== "unparsed") errors.push(`${where}: own scope must not restate the base scope`);
         if (c.evidenceUrl !== undefined && !isSafeHttpsUrl(c.evidenceUrl)) errors.push(`${where}: evidence is not a safe https URL`);
-      }
-      if (a.role !== undefined) {
-        if (!ROLES.has(a.role)) errors.push(`resource ${r.id}: unknown role ${String(a.role)}`);
-        // Commentary and targum are explanations of another text: only reference-free related material or a structured commentary link may carry them, and they never speak for the base text.
-        else if ((a.role === "commentary" || a.role === "targum") && a.relationship !== "related_material" && !a.commentary) {
-          errors.push(`resource ${r.id}: role ${a.role} needs a related_material association or a commentary link`);
-        }
-        if (a.role === "commentary" && a.commentary && a.commentary.baseWorkId !== a.workId) errors.push(`resource ${r.id}: commentary role on a work other than its base`);
       }
       if (!workIds.has(a.workId)) errors.push(`resource ${r.id}: unknown work ${a.workId}`);
       if (!RELATIONSHIPS.has(a.relationship)) {

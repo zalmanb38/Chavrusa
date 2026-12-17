@@ -192,7 +192,9 @@
       "secTar": "Targumim",
       "secAdd": "Additional Learning",
       "supplementaryH": "Supplementary resources",
-      "startHereH": "Start here"
+      "startHereH": "Start here",
+      "directLink": "Direct link",
+      "partialT": "Partial translation: {languages}"
     }
   },
   "he": {
@@ -387,7 +389,9 @@
       "secTar": "תרגומים",
       "secAdd": "לימוד נוסף",
       "supplementaryH": "משאבים נוספים",
-      "startHereH": "התחילו כאן"
+      "startHereH": "התחילו כאן",
+      "directLink": "קישור ישיר",
+      "partialT": "תרגום חלקי: {languages}"
     }
   },
   "fr": {
@@ -582,7 +586,9 @@
       "secTar": "Targoumim",
       "secAdd": "Étude complémentaire",
       "supplementaryH": "Ressources complémentaires",
-      "startHereH": "Commencez ici"
+      "startHereH": "Commencez ici",
+      "directLink": "Lien direct",
+      "partialT": "Traduction partielle : {languages}"
     }
   },
   "es": {
@@ -777,7 +783,9 @@
       "secTar": "Targumim",
       "secAdd": "Estudio adicional",
       "supplementaryH": "Recursos complementarios",
-      "startHereH": "Empiece aquí"
+      "startHereH": "Empiece aquí",
+      "directLink": "Enlace directo",
+      "partialT": "Traducción parcial: {languages}"
     }
   }
 }

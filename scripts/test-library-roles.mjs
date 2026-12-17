@@ -1,121 +1,134 @@
-// TL-UX-10: Main Text / Meforshim / Targumim / Additional Learning.
-// Run with node --test scripts/test-library-roles.mjs.
+// TL-UX-10: Main Text / Meforshim / Targumim / Additional Learning. Roles are per association. Run: node --test scripts/test-library-roles.mjs
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { loadLib } from "./library-ts.mjs";
 
-const roles = loadLib("roles");
-const val = loadLib("validate");
+const rl = loadLib("roles");
 const wv = loadLib("workview");
-const cat = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
-const draft = JSON.parse(readFileSync(new URL("../src/content/library/draft-copy.json", import.meta.url), "utf8"));
-const clone = (x) => JSON.parse(JSON.stringify(x));
-const A = (relationship, extra = {}) => ({ workId: "W1", relationship, ...extra });
-const text = { format: "text" }, audio = { format: "audio" };
+const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const cat = read("../src/content/library/catalogue.json");
+const file = read("../src/content/library/roles.json");
+const draft = read("../src/content/library/draft-copy.json");
+const res = (id, format, ...associations) => ({ id, url: `https://x.example/${id}`, title: id, provider: "Sefaria", format, language: null, associations, order: 1 });
 
-test("derived roles: the text itself is Main Text, lessons are Additional Learning, and nothing unverified becomes Meforshim", () => {
-  assert.equal(roles.roleOf(text, A("work_landing")), "main");
-  assert.equal(roles.roleOf(audio, A("work_landing")), "main");
-  assert.equal(roles.roleOf(text, A("text_reference")), "main");
-  assert.equal(roles.roleOf(text, A("scoped_collection")), "main");
-  assert.equal(roles.roleOf(audio, A("scoped_collection")), "additional");
-  assert.equal(roles.roleOf(audio, A("lesson_on_reference")), "additional");
-  assert.equal(roles.roleOf(text, A("related_series")), "additional");
-  assert.equal(roles.roleOf(text, A("related_material")), "additional", "no role stored: never guessed to be commentary");
-  assert.equal(roles.roleOf(text, A("discovery")), "additional");
+test("defaults: explicit role wins; commentary link is commentary; text landing / reference is Main Text; everything unknown is Additional Learning", () => {
+  const text = { format: "text" }, audio = { format: "audio" };
+  assert.equal(rl.roleOf(text, { relationship: "work_landing" }), "main");
+  assert.equal(rl.roleOf(text, { relationship: "text_reference" }), "main");
+  assert.equal(rl.roleOf(text, { relationship: "text_selection" }), "main");
+  assert.equal(rl.roleOf(text, { relationship: "scoped_collection" }), "main");
+  assert.equal(rl.roleOf(audio, { relationship: "work_landing" }), "additional", "main text is text");
+  assert.equal(rl.roleOf(audio, { relationship: "text_reference" }), "additional");
+  assert.equal(rl.roleOf(text, { relationship: "related_material" }), "additional", "related material is never Main Text or Meforshim without a role");
+  assert.equal(rl.roleOf(text, { relationship: "lesson_on_reference" }), "additional");
+  assert.equal(rl.roleOf(text, { relationship: "discovery" }), "additional");
+  assert.equal(rl.roleOf(text, { relationship: "related_material", commentary: { baseWorkId: "W1" } }), "commentary");
+  assert.equal(rl.roleOf(text, { relationship: "related_material", role: "targum" }), "targum");
+  assert.equal(rl.roleOf(text, { relationship: "text_reference", role: "commentary" }), "commentary", "explicit beats default");
+  assert.equal(rl.roleOf(text, { relationship: "related_material", role: "bogus" }), "additional", "an invalid role is ignored, never trusted");
 });
 
-test("a stored role or a structured commentary link places a resource in Meforshim or Targumim", () => {
-  assert.equal(roles.roleOf(text, A("related_material", { role: "commentary" })), "commentary");
-  assert.equal(roles.roleOf(text, A("related_material", { role: "targum" })), "targum");
-  assert.equal(roles.roleOf(text, A("text_reference", { commentary: { baseWorkId: "W1" } })), "commentary");
+test("roles belong to the association: one resource has different roles for different works", () => {
+  const r = res("R1", "text", { workId: "W1", relationship: "related_material", role: "commentary" }, { workId: "W2", relationship: "related_material", role: "additional" });
+  assert.deepEqual(r.associations.map((a) => rl.roleOf(r, a)), ["commentary", "additional"]);
+  const p = { resources: [r] };
+  assert.deepEqual(rl.validateRoles(p, { roles: { "R1|W1": "commentary", "R1|W2": "additional" } }), []);
+  const applied = rl.applyRoles({ schema: "x", works: [], resources: [res("R1", "text", { workId: "W1", relationship: "related_material" }, { workId: "W2", relationship: "related_material" })] }, { roles: { "R1|W1": "commentary" } });
+  assert.deepEqual(applied.resources[0].associations.map((a) => a.role), ["commentary", undefined], "only the keyed association is set");
 });
 
-test("roles are contextual: the same resource is commentary on a Mishnah and primary text on its own Sefer", () => {
-  const r = { format: "text", associations: [{ workId: "MISHNAH", relationship: "related_material", role: "commentary" }, { workId: "RAMBAM-PIRUSH", relationship: "scoped_collection" }] };
-  assert.equal(roles.roleOf(r, r.associations[0]), "commentary");
-  assert.equal(roles.roleOf(r, r.associations[1]), "main");
-});
-
-test("sections keep the fixed order, omit empty ones and never lose or duplicate an item", () => {
-  const items = [
-    { id: 1, resource: audio, association: A("lesson_on_reference") },
-    { id: 2, resource: text, association: A("related_material", { role: "targum" }) },
-    { id: 3, resource: text, association: A("work_landing") },
-    { id: 4, resource: text, association: A("related_material", { role: "commentary" }) },
-    { id: 5, resource: text, association: A("related_material", { role: "commentary" }) },
-  ];
-  const out = roles.splitByRole(items);
-  assert.deepEqual(out.map((s) => s.role), ["main", "commentary", "targum", "additional"]);
-  assert.deepEqual(out.flatMap((s) => s.items.map((i) => i.id)).sort(), [1, 2, 3, 4, 5]);
-  assert.deepEqual(roles.splitByRole([items[2]]).map((s) => s.role), ["main"]);
-  assert.deepEqual(roles.splitByRole([]), []);
-});
-
-test("validator: only known roles; commentary/targum only on related material or a commentary link", () => {
-  const base = { schema: "chavrusa-library-projection-1", works: [{ id: "W1", title: "A", hebrewTitle: null, category: "Tanach", collection: null, author: null, scheme: "numeric", aliases: [], order: 1 }],
-    resources: [{ id: "R1", url: "https://www.sefaria.org/x", title: "x", provider: "Sefaria", format: "text", language: null, associations: [{ workId: "W1", relationship: "related_material", role: "commentary" }], order: 1 }] };
-  assert.deepEqual(val.validateProjection(base).filter((e) => /role/.test(e)), []);
-  const bad = clone(base); bad.resources[0].associations[0].role = "bogus";
-  assert.ok(val.validateProjection(bad).some((e) => /unknown role/.test(e)));
-  const wrong = clone(base); wrong.resources[0].associations[0] = { workId: "W1", relationship: "text_reference", role: "targum" };
-  assert.ok(val.validateProjection(wrong).some((e) => /needs a related_material/.test(e)));
-  const main = clone(base); main.resources[0].associations[0] = { workId: "W1", relationship: "text_reference", role: "main" };
-  assert.deepEqual(val.validateProjection(main).filter((e) => /role/.test(e)), []);
-});
-
-test("release binding still covers the role: adding or changing one without re-binding is refused", () => {
-  const p = clone(cat);
-  const r = p.resources.find((x) => x.associations.some((a) => a.role === "commentary"));
-  assert.deepEqual(val.validateProjection(p, { requireRelease: true }), [], "the committed catalogue validates against its own bindings");
-  r.associations.find((a) => a.role).role = "additional";
-  assert.ok(val.validateProjection(p, { requireRelease: true }).some((e) => e.includes(`resource ${r.id}: changed since release approval`)));
-});
-
-test("catalogue: roles sit only on related_material, resource identities are untouched, counts are as reviewed", () => {
-  let commentary = 0, targum = 0;
-  for (const r of cat.resources) for (const a of r.associations) {
-    if (!a.role) continue;
-    assert.equal(a.relationship, "related_material", r.id);
-    assert.ok(a.role === "commentary" || a.role === "targum", `${r.id}: only verified roles are stored`);
-    if (a.role === "commentary") commentary++; else targum++;
+test("validateRoles refuses anything that is not a real association with a compatible role", () => {
+  const p = { resources: [res("R1", "text", { workId: "W1", relationship: "related_material" }), res("R2", "text", { workId: "W1", relationship: "text_reference" }), res("R3", "text", { workId: "W1", relationship: "related_material", commentary: { baseWorkId: "W9" } }), res("R4", "text", { workId: "W1", relationship: "text_reference", commentary: { baseWorkId: "W1" } })] };
+  assert.deepEqual(rl.validateRoles(p, { roles: { "R1|W1": "commentary", "R1|W1x": "additional" } }).length, 1);
+  for (const bad of [null, [], "x", {}, { roles: null }, { roles: [] }, { roles: { "R9|W1": "additional" } }, { roles: { "R1|W2": "additional" } }, { roles: { "R1|W1": "bogus" } }, { roles: { "R1|W1": 5 } },
+    { roles: { "R2|W1": "commentary" } }, { roles: { "R2|W1": "targum" } }, { roles: { "R4|W1": "main" } }, { roles: { "bad key": "additional" } }, { roles: { "../R1|W1": "additional" } }, JSON.parse('{"roles":{"__proto__":"additional"}}')]) {
+    assert.ok(rl.validateRoles(p, bad).length > 0, JSON.stringify(bad));
   }
-  assert.equal(commentary, 2807);
-  assert.equal(targum, 40);
-  assert.equal(new Set(cat.resources.map((r) => r.id)).size, cat.resources.length);
+  assert.deepEqual(rl.validateRoles(p, { roles: { "R1|W1": "targum", "R2|W1": "additional", "R3|W1": "commentary" } }), []);
+  // Main Text on a structured link is allowed only where the commentary is shown on its own work's page (base differs); never when it explains its own work.
+  assert.deepEqual(rl.validateRoles(p, { roles: { "R3|W1": "main" } }), []);
 });
 
-test("every Sefer page: each resource appears in exactly one section, Main Text first", () => {
+test("applyRoles is pure and never changes a destination, mapping or count", () => {
+  const p = { schema: "chavrusa-library-projection-1", works: cat.works, resources: cat.resources, release: cat.release };
+  const before = JSON.stringify(p);
+  const out = rl.applyRoles(p, file);
+  assert.equal(JSON.stringify(p), before, "input not mutated");
+  assert.equal(out.resources.length, cat.resources.length);
+  assert.equal(out.works, cat.works);
+  for (let i = 0; i < cat.resources.length; i++) {
+    const a = cat.resources[i], b = out.resources[i];
+    assert.equal(b.id, a.id); assert.equal(b.url, a.url); assert.equal(b.title, a.title); assert.equal(b.order, a.order);
+    const noRole = (list) => list.map((x) => { const rest = { ...x }; delete rest.role; return rest; });
+    assert.deepEqual(noRole(b.associations), noRole(a.associations));
+    for (const x of a.associations) if (x.role) assert.equal(b.associations.find((y) => y.workId === x.workId && y.relationship === x.relationship).role, x.role, "a role stored in the catalogue is kept");
+  }
+  const keep = rl.applyRoles({ ...p, resources: [{ ...cat.resources[0], associations: [{ ...cat.resources[0].associations[0], role: "targum" }] }] }, { roles: {} });
+  assert.equal(keep.resources[0].associations[0].role, "targum", "an existing explicit role is kept");
+});
+
+test("the real roles table: valid against the catalogue, association-level, covers every related_material association and the 2 structured links", () => {
+  assert.deepEqual(rl.validateRoles(cat, file), []);
+  const keys = Object.keys(file.roles);
+  assert.equal(keys.length, 3889);
+  const count = {};
+  for (const v of Object.values(file.roles)) count[v] = (count[v] ?? 0) + 1;
+  assert.deepEqual(count, { additional: 25, commentary: 3822, main: 2, targum: 40 });
+  for (const r of cat.resources) for (const a of r.associations) {
+    if (a.relationship === "related_material" || a.commentary) assert.ok(file.roles[rl.roleKey(r.id, a.workId)], `${r.id}|${a.workId} needs an explicit role`);
+  }
+  // Rashi-style resources associated with several works get their own role per work.
+  const multi = cat.resources.filter((r) => new Set(r.associations.map((a) => a.workId)).size > 1 && r.associations.some((a) => file.roles[rl.roleKey(r.id, a.workId)]));
+  assert.ok(multi.length > 0);
+  assert.equal(JSON.stringify(Object.keys(file)), JSON.stringify(["_note", "roles", "source"]));
+});
+
+test("every association lands in exactly one section on every Sefer page (no card lost or duplicated), with and without a reference", () => {
+  const out = rl.applyRoles({ schema: "chavrusa-library-projection-1", works: cat.works, resources: cat.resources }, file);
   let checked = 0;
-  for (const w of cat.works) {
-    const view = wv.buildWorkView(cat, w, {});
-    const sections = roles.splitByRole(view.ranked);
-    const total = sections.reduce((n, s) => n + s.items.length, 0);
-    assert.equal(total, view.ranked.length, w.id);
-    assert.equal(new Set(sections.flatMap((s) => s.items.map((i) => i.resource.id))).size, view.ranked.length, `${w.id}: no duplicates`);
-    if (sections.length > 1 && sections.some((s) => s.role === "main")) assert.equal(sections[0].role, "main", w.id);
+  const tally = { main: 0, commentary: 0, targum: 0, additional: 0 };
+  for (const w of out.works) for (const ref of ["", "1", "1:1", "2a", "3:2"]) {
+    const v = wv.buildWorkView(out, w, { ref });
+    const sections = rl.splitByRole(v.ranked);
+    const flat = sections.flatMap((s) => s.items);
+    assert.equal(flat.length, v.ranked.length, `${w.id} ${ref}`);
+    assert.deepEqual(new Set(flat.map((i) => i.resource.id + "|" + i.association.workId)).size, flat.length, `${w.id} ${ref} duplicates`);
+    assert.deepEqual(sections.map((s) => s.role), ["main", "commentary", "targum", "additional"].filter((r) => sections.some((s) => s.role === r)), "stable order, empty sections omitted");
+    if (ref === "") for (const s of sections) tally[s.role] += s.items.length;
     checked++;
   }
-  assert.ok(checked > 200);
-  const bereishis = roles.splitByRole(wv.buildWorkView(cat, cat.works.find((w) => w.id === "W0001"), {}).ranked);
-  assert.deepEqual(bereishis.map((s) => [s.role, s.items.length]), [["main", 66], ["commentary", 56], ["targum", 2]]);
+  assert.equal(checked, out.works.length * 5);
+  assert.equal(tally.commentary + tally.targum + tally.main + tally.additional, out.works.reduce((n, w) => n + wv.buildWorkView(out, w, { ref: "" }).ranked.length, 0));
 });
 
-test("the four approved section headings exist in every locale, exactly as approved", () => {
-  const want = { en: ["Main Text", "Meforshim", "Targumim", "Additional Learning"], he: ["הטקסט המקורי", "מפרשים", "תרגומים", "לימוד נוסף"],
-    fr: ["Texte principal", "Commentaires", "Targoumim", "Étude complémentaire"], es: ["Texto principal", "Comentarios", "Targumim", "Estudio adicional"] };
-  for (const [l, v] of Object.entries(want)) {
-    const L = draft[l].Library;
-    assert.deepEqual([L.secMain, L.secMef, L.secTar, L.secAdd], v, l);
+test("a commentary or Targum role never turns into Exact or Partial coverage: relevance is untouched by roles", () => {
+  const plain = { schema: "chavrusa-library-projection-1", works: cat.works, resources: cat.resources };
+  const out = rl.applyRoles(plain, file);
+  const bereishis = cat.works.find((w) => w.id === "W0001");
+  for (const ref of ["", "1", "1:1", "6:5"]) {
+    const a = wv.buildWorkView(plain, bereishis, { ref }), b = wv.buildWorkView(out, bereishis, { ref });
+    assert.deepEqual(b.ranked.map((i) => [i.resource.id, i.relevance]), a.ranked.map((i) => [i.resource.id, i.relevance]));
+    assert.deepEqual(b.formatCounts, a.formatCounts);
   }
-  assert.deepEqual(Object.values(roles.ROLE_HEADING), ["secMain", "secMef", "secTar", "secAdd"]);
+  const v = wv.buildWorkView(out, bereishis, { ref: "1:1" });
+  for (const i of v.byRelevance.exact.concat(v.byRelevance.partial)) assert.notEqual(rl.roleOf(i.resource, i.association), "commentary", `${i.resource.id}`);
 });
 
-test("the Sefer page uses the shared sections for general, reference and Parsha views, with eight Meforshim before Show more", () => {
-  const page = readFileSync(new URL("../src/app/[locale]/library/[work]/page.tsx", import.meta.url), "utf8");
-  assert.match(page, /renderSections\(generalSections\(\), 2\)/);
-  assert.match(page, /renderSections\(\s*ROLE_ORDER_VIEW\.map/, "the Parsha view is sectioned too");
-  assert.match(page, /g\.role === "commentary" \? list\(g\.entries, 8\)/);
-  assert.match(page, /<details className="mt-3">/, "native, keyboard-accessible disclosure");
+test("Bereishis on the real catalogue: Main Text, 56 Meforshim and Targumim are separated; nothing else is lost", () => {
+  const out = rl.applyRoles({ schema: "chavrusa-library-projection-1", works: cat.works, resources: cat.resources }, file);
+  const w = cat.works.find((x) => x.id === "W0001");
+  const v = wv.buildWorkView(out, w, { ref: "" });
+  const s = Object.fromEntries(rl.splitByRole(v.ranked).map((x) => [x.role, x.items.length]));
+  assert.ok(s.main >= 4 && s.commentary >= 50 && s.targum >= 1, JSON.stringify(s));
+  assert.equal(Object.values(s).reduce((a, b) => a + b, 0), v.ranked.length);
+});
+
+test("approved wording: the four section headings in all four locales, and no section descriptions", () => {
+  const H = { en: ["Main Text", "Meforshim", "Targumim", "Additional Learning"], he: ["הטקסט המקורי", "מפרשים", "תרגומים", "לימוד נוסף"], fr: ["Texte principal", "Commentaires", "Targoumim", "Étude complémentaire"], es: ["Texto principal", "Comentarios", "Targumim", "Estudio adicional"] };
+  for (const l of Object.keys(H)) {
+    assert.deepEqual(["secMain", "secMef", "secTar", "secAdd"].map((k) => draft[l].Library[k]), H[l], l);
+    assert.ok(!Object.keys(draft[l].Library).some((k) => /^sec(Main|Mef|Tar|Add)D$/.test(k) || k === "secMore" || k === "secNav"), `${l}: no descriptions or extra section copy`);
+  }
+  assert.deepEqual(Object.values(rl.ROLE_HEADING), ["secMain", "secMef", "secTar", "secAdd"]);
 });

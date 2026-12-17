@@ -1,0 +1,3507 @@
+{
+ "batch": "LANG-06-resolved-holds",
+ "count": 193,
+ "note": "Records PR #162 held, resolved by measured evidence. Not applied to the catalogue; needs acceptance like the other batches.",
+ "entries": [
+  {
+   "resourceId": "R0084",
+   "url": "https://www.sefaria.org/Exodus",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 1202,
+     "segments": 1210
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 1210/1210 segments"
+  },
+  {
+   "resourceId": "R0090",
+   "url": "https://www.sefaria.org/I_Samuel",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 810,
+     "segments": 811
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 811/811 segments"
+  },
+  {
+   "resourceId": "R0116",
+   "url": "https://www.sefaria.org/Esther",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 167/167 segments"
+  },
+  {
+   "resourceId": "R0141",
+   "url": "https://www.sefaria.org/Mishnah_Ta%27anit",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 34/34 segments"
+  },
+  {
+   "resourceId": "R0184",
+   "url": "https://www.sefaria.org/Mishnah_Oktzin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 28/28 segments"
+  },
+  {
+   "resourceId": "R0190",
+   "url": "https://www.sefaria.org/Sukkah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 1361/1361 segments"
+  },
+  {
+   "resourceId": "R0194",
+   "url": "https://www.sefaria.org/Megillah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 1213/1213 segments"
+  },
+  {
+   "resourceId": "R0198",
+   "url": "https://www.sefaria.org/Ketubot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 3038/3038 segments"
+  },
+  {
+   "resourceId": "R0208",
+   "url": "https://www.sefaria.org/Makkot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 709/709 segments"
+  },
+  {
+   "resourceId": "R0123",
+   "url": "https://www.sefaria.org/Mishnah_Peah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 69/69 segments"
+  },
+  {
+   "resourceId": "R0124",
+   "url": "https://www.sefaria.org/Mishnah_Demai",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 52,
+     "segments": 53
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 53/53 segments"
+  },
+  {
+   "resourceId": "R0125",
+   "url": "https://www.sefaria.org/Mishnah_Kilayim",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 77/77 segments"
+  },
+  {
+   "resourceId": "R0126",
+   "url": "https://www.sefaria.org/Mishnah_Sheviit",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 87,
+     "segments": 89
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 89/89 segments"
+  },
+  {
+   "resourceId": "R0127",
+   "url": "https://www.sefaria.org/Mishnah_Terumot",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 101/101 segments"
+  },
+  {
+   "resourceId": "R0128",
+   "url": "https://www.sefaria.org/Mishnah_Maasrot",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 40/40 segments"
+  },
+  {
+   "resourceId": "R0129",
+   "url": "https://www.sefaria.org/Mishnah_Maaser_Sheni",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 7,
+     "segments": 57
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 57/57 segments"
+  },
+  {
+   "resourceId": "R0130",
+   "url": "https://www.sefaria.org/Mishnah_Challah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 38/38 segments"
+  },
+  {
+   "resourceId": "R0131",
+   "url": "https://www.sefaria.org/Mishnah_Orlah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 35/35 segments"
+  },
+  {
+   "resourceId": "R0132",
+   "url": "https://www.sefaria.org/Mishnah_Bikkurim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 34,
+     "segments": 39
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 39/39 segments"
+  },
+  {
+   "resourceId": "R0133",
+   "url": "https://www.sefaria.org/Mishnah_Shabbat",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {
+    "es": {
+     "segmentsWithText": 2,
+     "segments": 139
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 139/139 segments"
+  },
+  {
+   "resourceId": "R0134",
+   "url": "https://www.sefaria.org/Mishnah_Eruvin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 95,
+     "segments": 96
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 96/96 segments"
+  },
+  {
+   "resourceId": "R0135",
+   "url": "https://www.sefaria.org/Mishnah_Pesachim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 83,
+     "segments": 89
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 89/89 segments"
+  },
+  {
+   "resourceId": "R0136",
+   "url": "https://www.sefaria.org/Mishnah_Shekalim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 51,
+     "segments": 52
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 52/52 segments"
+  },
+  {
+   "resourceId": "R0137",
+   "url": "https://www.sefaria.org/Mishnah_Yoma",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 59,
+     "segments": 61
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 61/61 segments"
+  },
+  {
+   "resourceId": "R0138",
+   "url": "https://www.sefaria.org/Mishnah_Sukkah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 53/53 segments"
+  },
+  {
+   "resourceId": "R0139",
+   "url": "https://www.sefaria.org/Mishnah_Beitzah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 41,
+     "segments": 42
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 42/42 segments"
+  },
+  {
+   "resourceId": "R0140",
+   "url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 34,
+     "segments": 35
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 35/35 segments"
+  },
+  {
+   "resourceId": "R0142",
+   "url": "https://www.sefaria.org/Mishnah_Megillah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 31,
+     "segments": 33
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 33/33 segments"
+  },
+  {
+   "resourceId": "R0143",
+   "url": "https://www.sefaria.org/Mishnah_Moed_Katan",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 24/24 segments"
+  },
+  {
+   "resourceId": "R0144",
+   "url": "https://www.sefaria.org/Mishnah_Chagigah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 23/23 segments"
+  },
+  {
+   "resourceId": "R0145",
+   "url": "https://www.sefaria.org/Mishnah_Yevamot",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 128/128 segments"
+  },
+  {
+   "resourceId": "R0146",
+   "url": "https://www.sefaria.org/Mishnah_Ketubot",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 111/111 segments"
+  },
+  {
+   "resourceId": "R0147",
+   "url": "https://www.sefaria.org/Mishnah_Nedarim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 89,
+     "segments": 90
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 90/90 segments"
+  },
+  {
+   "resourceId": "R0148",
+   "url": "https://www.sefaria.org/Mishnah_Nazir",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 58,
+     "segments": 60
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 60/60 segments"
+  },
+  {
+   "resourceId": "R0149",
+   "url": "https://www.sefaria.org/Mishnah_Sotah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 67/67 segments"
+  },
+  {
+   "resourceId": "R0150",
+   "url": "https://www.sefaria.org/Mishnah_Gittin",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 75/75 segments"
+  },
+  {
+   "resourceId": "R0151",
+   "url": "https://www.sefaria.org/Mishnah_Kiddushin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 46,
+     "segments": 47
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 47/47 segments"
+  },
+  {
+   "resourceId": "R0152",
+   "url": "https://www.sefaria.org/Mishnah_Bava_Kamma",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 79/79 segments"
+  },
+  {
+   "resourceId": "R0153",
+   "url": "https://www.sefaria.org/Mishnah_Bava_Metzia",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 101/101 segments"
+  },
+  {
+   "resourceId": "R0154",
+   "url": "https://www.sefaria.org/Mishnah_Bava_Batra",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 84,
+     "segments": 86
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 86/86 segments"
+  },
+  {
+   "resourceId": "R0155",
+   "url": "https://www.sefaria.org/Mishnah_Sanhedrin",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 71/71 segments"
+  },
+  {
+   "resourceId": "R0156",
+   "url": "https://www.sefaria.org/Mishnah_Makkot",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 34/34 segments"
+  },
+  {
+   "resourceId": "R0157",
+   "url": "https://www.sefaria.org/Mishnah_Shevuot",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 62/62 segments"
+  },
+  {
+   "resourceId": "R0158",
+   "url": "https://www.sefaria.org/Mishnah_Eduyot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 74/74 segments"
+  },
+  {
+   "resourceId": "R0159",
+   "url": "https://www.sefaria.org/Mishnah_Avodah_Zarah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 50/50 segments"
+  },
+  {
+   "resourceId": "R0161",
+   "url": "https://www.sefaria.org/Mishnah_Horayot",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 20/20 segments"
+  },
+  {
+   "resourceId": "R0162",
+   "url": "https://www.sefaria.org/Mishnah_Zevachim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 101/101 segments"
+  },
+  {
+   "resourceId": "R0163",
+   "url": "https://www.sefaria.org/Mishnah_Menachot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 93/93 segments"
+  },
+  {
+   "resourceId": "R0164",
+   "url": "https://www.sefaria.org/Mishnah_Chullin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 74/74 segments"
+  },
+  {
+   "resourceId": "R0165",
+   "url": "https://www.sefaria.org/Mishnah_Bekhorot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 73/73 segments"
+  },
+  {
+   "resourceId": "R0166",
+   "url": "https://www.sefaria.org/Mishnah_Arakhin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 50/50 segments"
+  },
+  {
+   "resourceId": "R0167",
+   "url": "https://www.sefaria.org/Mishnah_Temurah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 35/35 segments"
+  },
+  {
+   "resourceId": "R0168",
+   "url": "https://www.sefaria.org/Mishnah_Keritot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 43/43 segments"
+  },
+  {
+   "resourceId": "R0169",
+   "url": "https://www.sefaria.org/Mishnah_Meilah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 38/38 segments"
+  },
+  {
+   "resourceId": "R0170",
+   "url": "https://www.sefaria.org/Mishnah_Tamid",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 34/34 segments"
+  },
+  {
+   "resourceId": "R0171",
+   "url": "https://www.sefaria.org/Mishnah_Middot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 34/34 segments"
+  },
+  {
+   "resourceId": "R0172",
+   "url": "https://www.sefaria.org/Mishnah_Kinnim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 15/15 segments"
+  },
+  {
+   "resourceId": "R0173",
+   "url": "https://www.sefaria.org/Mishnah_Kelim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 254/254 segments"
+  },
+  {
+   "resourceId": "R0174",
+   "url": "https://www.sefaria.org/Mishnah_Oholot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 134/134 segments"
+  },
+  {
+   "resourceId": "R0175",
+   "url": "https://www.sefaria.org/Mishnah_Negaim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 115/115 segments"
+  },
+  {
+   "resourceId": "R0176",
+   "url": "https://www.sefaria.org/Mishnah_Parah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 96/96 segments"
+  },
+  {
+   "resourceId": "R0177",
+   "url": "https://www.sefaria.org/Mishnah_Tahorot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 92/92 segments"
+  },
+  {
+   "resourceId": "R0178",
+   "url": "https://www.sefaria.org/Mishnah_Mikvaot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 71/71 segments"
+  },
+  {
+   "resourceId": "R0179",
+   "url": "https://www.sefaria.org/Mishnah_Niddah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 27,
+     "segments": 79
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 79/79 segments"
+  },
+  {
+   "resourceId": "R0180",
+   "url": "https://www.sefaria.org/Mishnah_Makhshirin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 54/54 segments"
+  },
+  {
+   "resourceId": "R0181",
+   "url": "https://www.sefaria.org/Mishnah_Zavim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 32/32 segments"
+  },
+  {
+   "resourceId": "R0182",
+   "url": "https://www.sefaria.org/Mishnah_Tevul_Yom",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 26/26 segments"
+  },
+  {
+   "resourceId": "R0183",
+   "url": "https://www.sefaria.org/Mishnah_Yadayim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 22/22 segments"
+  },
+  {
+   "resourceId": "R0085",
+   "url": "https://www.sefaria.org/Leviticus",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 856,
+     "segments": 859
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 859/859 segments"
+  },
+  {
+   "resourceId": "R0086",
+   "url": "https://www.sefaria.org/Numbers",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 1286,
+     "segments": 1288
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 1288/1288 segments"
+  },
+  {
+   "resourceId": "R0087",
+   "url": "https://www.sefaria.org/Deuteronomy",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 956/956 segments"
+  },
+  {
+   "resourceId": "R0088",
+   "url": "https://www.sefaria.org/Joshua",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 656,
+     "segments": 658
+    },
+    "yi": {
+     "segmentsWithText": 657,
+     "segments": 658
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 658/658 segments"
+  },
+  {
+   "resourceId": "R0089",
+   "url": "https://www.sefaria.org/Judges",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 603,
+     "segments": 618
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 618/618 segments"
+  },
+  {
+   "resourceId": "R0091",
+   "url": "https://www.sefaria.org/II_Samuel",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 694,
+     "segments": 695
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 695/695 segments"
+  },
+  {
+   "resourceId": "R0092",
+   "url": "https://www.sefaria.org/I_Kings",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 791,
+     "segments": 817
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 817/817 segments"
+  },
+  {
+   "resourceId": "R0093",
+   "url": "https://www.sefaria.org/II_Kings",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 708,
+     "segments": 719
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 719/719 segments"
+  },
+  {
+   "resourceId": "R0094",
+   "url": "https://www.sefaria.org/Isaiah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 1265,
+     "segments": 1291
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 1291/1291 segments"
+  },
+  {
+   "resourceId": "R0095",
+   "url": "https://www.sefaria.org/Jeremiah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 1364/1364 segments"
+  },
+  {
+   "resourceId": "R0096",
+   "url": "https://www.sefaria.org/Ezekiel",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 1273/1273 segments"
+  },
+  {
+   "resourceId": "R0097",
+   "url": "https://www.sefaria.org/Hosea",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 197/197 segments"
+  },
+  {
+   "resourceId": "R0098",
+   "url": "https://www.sefaria.org/Joel",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 73/73 segments"
+  },
+  {
+   "resourceId": "R0099",
+   "url": "https://www.sefaria.org/Amos",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 146/146 segments"
+  },
+  {
+   "resourceId": "R0100",
+   "url": "https://www.sefaria.org/Obadiah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 21/21 segments"
+  },
+  {
+   "resourceId": "R0101",
+   "url": "https://www.sefaria.org/Jonah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 48/48 segments"
+  },
+  {
+   "resourceId": "R0102",
+   "url": "https://www.sefaria.org/Micah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 105/105 segments"
+  },
+  {
+   "resourceId": "R0103",
+   "url": "https://www.sefaria.org/Nahum",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 47/47 segments"
+  },
+  {
+   "resourceId": "R0104",
+   "url": "https://www.sefaria.org/Habakkuk",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 56/56 segments"
+  },
+  {
+   "resourceId": "R0105",
+   "url": "https://www.sefaria.org/Zephaniah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 53/53 segments"
+  },
+  {
+   "resourceId": "R0106",
+   "url": "https://www.sefaria.org/Haggai",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 38/38 segments"
+  },
+  {
+   "resourceId": "R0107",
+   "url": "https://www.sefaria.org/Zechariah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 211/211 segments"
+  },
+  {
+   "resourceId": "R0108",
+   "url": "https://www.sefaria.org/Malachi",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 55/55 segments"
+  },
+  {
+   "resourceId": "R0109",
+   "url": "https://www.sefaria.org/Psalms",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 2527/2527 segments"
+  },
+  {
+   "resourceId": "R0110",
+   "url": "https://www.sefaria.org/Proverbs",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 914,
+     "segments": 915
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 915/915 segments"
+  },
+  {
+   "resourceId": "R0111",
+   "url": "https://www.sefaria.org/Job",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 1070/1070 segments"
+  },
+  {
+   "resourceId": "R0112",
+   "url": "https://www.sefaria.org/Song_of_Songs",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 117/117 segments"
+  },
+  {
+   "resourceId": "R0113",
+   "url": "https://www.sefaria.org/Ruth",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 85/85 segments"
+  },
+  {
+   "resourceId": "R0114",
+   "url": "https://www.sefaria.org/Lamentations",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 154/154 segments"
+  },
+  {
+   "resourceId": "R0115",
+   "url": "https://www.sefaria.org/Ecclesiastes",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 222/222 segments"
+  },
+  {
+   "resourceId": "R0117",
+   "url": "https://www.sefaria.org/Daniel",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 357/357 segments"
+  },
+  {
+   "resourceId": "R0118",
+   "url": "https://www.sefaria.org/Ezra",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 280/280 segments"
+  },
+  {
+   "resourceId": "R0119",
+   "url": "https://www.sefaria.org/Nehemiah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 405/405 segments"
+  },
+  {
+   "resourceId": "R0120",
+   "url": "https://www.sefaria.org/I_Chronicles",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 943/943 segments"
+  },
+  {
+   "resourceId": "R0121",
+   "url": "https://www.sefaria.org/II_Chronicles",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "yi",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "yi": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 822/822 segments"
+  },
+  {
+   "resourceId": "R0245",
+   "url": "https://www.sefaria.org/Mesillat_Yesharim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 872/872 segments"
+  },
+  {
+   "resourceId": "R0079",
+   "url": "https://www.chabad.org/library/article_cdo/aid/144486/jewish/Chapter-II.htm",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "chabad.org page read 2026-12-16: English translation (Sichos in English); no Hebrew text on the page"
+  },
+  {
+   "resourceId": "R0241",
+   "url": "https://www.chabad.org/library/article_cdo/aid/6277697/jewish/Likkutei-Dibburim.htm",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "chabad.org page read 2026-12-16: English translation (Sichos in English); no Hebrew text on the page"
+  },
+  {
+   "resourceId": "R0083",
+   "url": "https://www.sefaria.org/Genesis",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 1531,
+     "segments": 1533
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 1533/1533 segments"
+  },
+  {
+   "resourceId": "R0122",
+   "url": "https://www.sefaria.org/Mishnah_Berakhot",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 57/57 segments"
+  },
+  {
+   "resourceId": "R0160",
+   "url": "https://www.sefaria.org/Pirkei_Avot",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "yi": {
+     "segmentsWithText": 18,
+     "segments": 108
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 108/108 segments"
+  },
+  {
+   "resourceId": "R0185",
+   "url": "https://www.sefaria.org/Berakhot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 2749/2749 segments"
+  },
+  {
+   "resourceId": "R0350",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 642,
+     "segments": 655
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 655/655 segments"
+  },
+  {
+   "resourceId": "R0351",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Peah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 401,
+     "segments": 402
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 402/402 segments"
+  },
+  {
+   "resourceId": "R0352",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Demai",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 298,
+     "segments": 300
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 300/300 segments"
+  },
+  {
+   "resourceId": "R0353",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Kilayim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 320,
+     "segments": 322
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 322/322 segments"
+  },
+  {
+   "resourceId": "R0354",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Sheviit",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 381,
+     "segments": 390
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 390/390 segments"
+  },
+  {
+   "resourceId": "R0355",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Terumot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 389,
+     "segments": 418
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 418/418 segments"
+  },
+  {
+   "resourceId": "R0356",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Maasrot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 140,
+     "segments": 186
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 186/186 segments"
+  },
+  {
+   "resourceId": "R0357",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Maaser_Sheni",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 214,
+     "segments": 241
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 241/241 segments"
+  },
+  {
+   "resourceId": "R0358",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Challah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 159,
+     "segments": 179
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 179/179 segments"
+  },
+  {
+   "resourceId": "R0359",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Orlah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 170,
+     "segments": 176
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 176/176 segments"
+  },
+  {
+   "resourceId": "R0360",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Bikkurim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 140,
+     "segments": 143
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 143/143 segments"
+  },
+  {
+   "resourceId": "R0362",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Eruvin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 390,
+     "segments": 415
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 415/415 segments"
+  },
+  {
+   "resourceId": "R0363",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 455,
+     "segments": 515
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 515/515 segments"
+  },
+  {
+   "resourceId": "R0364",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Shekalim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 182,
+     "segments": 226
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 226/226 segments"
+  },
+  {
+   "resourceId": "R0365",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 336,
+     "segments": 362
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 362/362 segments"
+  },
+  {
+   "resourceId": "R0366",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Sukkah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 180,
+     "segments": 205
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 205/205 segments"
+  },
+  {
+   "resourceId": "R0367",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Beitzah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 156,
+     "segments": 195
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 195/195 segments"
+  },
+  {
+   "resourceId": "R0368",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Rosh_Hashanah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 143,
+     "segments": 160
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 160/160 segments"
+  },
+  {
+   "resourceId": "R0369",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Taanit",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 195,
+     "segments": 245
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 245/245 segments"
+  },
+  {
+   "resourceId": "R0370",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 173,
+     "segments": 232
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 232/232 segments"
+  },
+  {
+   "resourceId": "R0371",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Moed_Katan",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 142,
+     "segments": 161
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 161/161 segments"
+  },
+  {
+   "resourceId": "R0372",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Chagigah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 116,
+     "segments": 149
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 149/149 segments"
+  },
+  {
+   "resourceId": "R0373",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Yevamot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 591,
+     "segments": 638
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 638/638 segments"
+  },
+  {
+   "resourceId": "R0374",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Ketubot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 453,
+     "segments": 516
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 516/516 segments"
+  },
+  {
+   "resourceId": "R0375",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Nedarim",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 300,
+     "segments": 346
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 346/346 segments"
+  },
+  {
+   "resourceId": "R0376",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Nazir",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 259,
+     "segments": 305
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 305/305 segments"
+  },
+  {
+   "resourceId": "R0377",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Sotah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 339,
+     "segments": 381
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 381/381 segments"
+  },
+  {
+   "resourceId": "R0378",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Gittin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 303,
+     "segments": 349
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 349/349 segments"
+  },
+  {
+   "resourceId": "R0379",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Kiddushin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 237,
+     "segments": 329
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 329/329 segments"
+  },
+  {
+   "resourceId": "R0380",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Bava_Kamma",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 262,
+     "segments": 275
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 275/275 segments"
+  },
+  {
+   "resourceId": "R0381",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Bava_Metzia",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 264,
+     "segments": 273
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 273/273 segments"
+  },
+  {
+   "resourceId": "R0382",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Bava_Batra",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 218,
+     "segments": 260
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 260/260 segments"
+  },
+  {
+   "resourceId": "R0384",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Makkot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 61,
+     "segments": 75
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 75/75 segments"
+  },
+  {
+   "resourceId": "R0385",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Shevuot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 207,
+     "segments": 291
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 291/291 segments"
+  },
+  {
+   "resourceId": "R0386",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Avodah_Zarah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 281,
+     "segments": 352
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 352/352 segments"
+  },
+  {
+   "resourceId": "R0387",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Horayot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 90,
+     "segments": 122
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 122/122 segments"
+  },
+  {
+   "resourceId": "R0756",
+   "url": "https://www.sefaria.org/Rambam_on_Pirkei_Avot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 119/119 segments"
+  },
+  {
+   "resourceId": "R1251",
+   "url": "https://www.sefaria.org/Rashi_on_Genesis",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 2017/2017 segments"
+  },
+  {
+   "resourceId": "R1467",
+   "url": "https://www.sefaria.org/Aramaic_Targum_to_Song_of_Songs",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 117/117 segments"
+  },
+  {
+   "resourceId": "R1530",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Transmission_of_the_Oral_Law",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 45/45 segments"
+  },
+  {
+   "resourceId": "R1531",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Positive_Mitzvot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 248/248 segments"
+  },
+  {
+   "resourceId": "R1532",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Negative_Mitzvot",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 370/370 segments"
+  },
+  {
+   "resourceId": "R1533",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Overview_of_Mishneh_Torah_Contents",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 142/142 segments"
+  },
+  {
+   "resourceId": "R1534",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Reading_the_Shema",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 57/57 segments"
+  },
+  {
+   "resourceId": "R1535",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 240/240 segments"
+  },
+  {
+   "resourceId": "R1536",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 146/146 segments"
+  },
+  {
+   "resourceId": "R1537",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Fringes",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 39/39 segments"
+  },
+  {
+   "resourceId": "R1538",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Blessings",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 178/178 segments"
+  },
+  {
+   "resourceId": "R1539",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Circumcision",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 37/37 segments"
+  },
+  {
+   "resourceId": "R1554",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 504/504 segments"
+  },
+  {
+   "resourceId": "R1555",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Foods",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 424/424 segments"
+  },
+  {
+   "resourceId": "R1568",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 88/88 segments"
+  },
+  {
+   "resourceId": "R1569",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 71/71 segments"
+  },
+  {
+   "resourceId": "R1570",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Torah_Study",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 81/81 segments"
+  },
+  {
+   "resourceId": "R1571",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 148/148 segments"
+  },
+  {
+   "resourceId": "R1572",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Repentance",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "es": {
+     "segmentsWithText": 4,
+     "segments": 70
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 70/70 segments"
+  },
+  {
+   "resourceId": "R1578",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Marriage",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 535/535 segments"
+  },
+  {
+   "resourceId": "R1579",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Divorce",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 333/333 segments"
+  },
+  {
+   "resourceId": "R1580",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Levirate_Marriage_and_Release",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 194/194 segments"
+  },
+  {
+   "resourceId": "R1581",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Virgin_Maiden",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 44/44 segments"
+  },
+  {
+   "resourceId": "R1582",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Woman_Suspected_of_Infidelity",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 79/79 segments"
+  },
+  {
+   "resourceId": "R1587",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Murderer_and_the_Preservation_of_Life",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 184/184 segments"
+  },
+  {
+   "resourceId": "R1588",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 254/254 segments"
+  },
+  {
+   "resourceId": "R1592",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 131/131 segments"
+  },
+  {
+   "resourceId": "R1600",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Immersion_Pools",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 157/157 segments"
+  },
+  {
+   "resourceId": "R1601",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Sabbath",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 659/659 segments"
+  },
+  {
+   "resourceId": "R1602",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Eruvin",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 163/163 segments"
+  },
+  {
+   "resourceId": "R1603",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Rest_on_the_Tenth_of_Tishrei",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 28/28 segments"
+  },
+  {
+   "resourceId": "R1604",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 175/175 segments"
+  },
+  {
+   "resourceId": "R1605",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 158/158 segments"
+  },
+  {
+   "resourceId": "R1606",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 130/130 segments"
+  },
+  {
+   "resourceId": "R1607",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Sheqel_Dues",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 47/47 segments"
+  },
+  {
+   "resourceId": "R1608",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Sanctification_of_the_New_Month",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 235/235 segments"
+  },
+  {
+   "resourceId": "R1609",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Fasts",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 84/84 segments"
+  },
+  {
+   "resourceId": "R1610",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 60/60 segments"
+  },
+  {
+   "resourceId": "R1618",
+   "url": "https://www.sefaria.org/Shemot_Rabbah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 464/464 segments"
+  },
+  {
+   "resourceId": "R1619",
+   "url": "https://www.sefaria.org/Vayikra_Rabbah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 330/330 segments"
+  },
+  {
+   "resourceId": "R1620",
+   "url": "https://www.sefaria.org/Bamidbar_Rabbah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 444/444 segments"
+  },
+  {
+   "resourceId": "R1930",
+   "url": "https://www.sefaria.org/Sefer_Yetzirah",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "es"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "es": "translation"
+   },
+   "partial": {
+    "fr": {
+     "segmentsWithText": 4,
+     "segments": 48
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 48/48 segments"
+  },
+  {
+   "resourceId": "R2836",
+   "url": "https://www.sefaria.org/Lekha_Dodi",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 38/38 segments"
+  },
+  {
+   "resourceId": "R2839",
+   "url": "https://www.sefaria.org/Yedid_Nefesh",
+   "language": null,
+   "languages": [
+    "he",
+    "en",
+    "fr"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation",
+    "fr": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 all versions by actualLanguage: 24/24 segments"
+  },
+  {
+   "resourceId": "R2850",
+   "url": "https://www.sefaria.org/Perek_Shirah",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {
+    "es": {
+     "segmentsWithText": 95,
+     "segments": 97
+    }
+   },
+   "evidence": "sefaria-v3 all versions by actualLanguage: 97/97 segments"
+  },
+  {
+   "resourceId": "R7738",
+   "url": "https://www.chabad.org/torah-texts/4631998",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "chabad.org page offers English, Hebrew and English + Hebrew (checked 2026-12-16); the earlier single-language reading was incomplete"
+  }
+ ]
+}

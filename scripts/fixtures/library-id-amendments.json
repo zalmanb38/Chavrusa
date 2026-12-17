@@ -840,6 +840,18 @@
    "from": "8480c7a41257f9a9",
    "to": "13d83c1d94e8af70",
    "reason": "Library release #162 on main added reference data (scheme); title and everything recorded before are unchanged. No member had saved anything: the Learning Center tables did not yet exist in production."
+  },
+  {
+   "id": "W0209",
+   "from": "26f5d834793d461c",
+   "to": "21fd2681b76daa6f",
+   "reason": "Owner-approved spelling Mechilta (title correction only) in the Library release on main."
+  },
+  {
+   "id": "W0210",
+   "from": "3779004be2d7432d",
+   "to": "aff8d457d26f67d2",
+   "reason": "Owner-approved spelling Mechilta (title correction only) in the Library release on main."
   }
  ]
 }

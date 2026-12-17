@@ -1,0 +1,2240 @@
+{
+ "batch": "LANG-07-hebrew-4",
+ "count": 203,
+ "note": "Measured, not approved. Hebrew with no English, French, Spanish or Yiddish text found; other languages were not queried.",
+ "entries": [
+  {
+   "resourceId": "R5113",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 55 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5114",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 45 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5115",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Sheqel_Dues",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 23 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5116",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Sanctification_of_the_New_Month",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 38 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5117",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Fasts",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 32 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5118",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 27 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5119",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Marriage",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 192 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5120",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Divorce",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 111 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5121",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Levirate_Marriage_and_Release",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 50 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5122",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Virgin_Maiden",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 20 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5123",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Woman_Suspected_of_Infidelity",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 46 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5124",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Forbidden_Intercourse",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 203 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5125",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Forbidden_Foods",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 220 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5126",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Ritual_Slaughter",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 93 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5127",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Oaths",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 67 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5128",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Vows",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 101 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5129",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Nazariteship",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 105 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5130",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Appraisals_and_Devoted_Property",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 111 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5131",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Diverse_Species",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 97 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5132",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Gifts_to_the_Poor",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 143 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5133",
+   "url": "https://www.sefaria.org/Tzafnat_Pa%27neach_on_Mishneh_Torah,_Heave_Offerings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 63 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5134",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Human_Dispositions",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5135",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Torah_Study",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5136",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5137",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Repentance",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5138",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5139",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Blessings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5140",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Sabbath",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 12 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5141",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5142",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Sanctification_of_the_New_Month",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5143",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Marriage",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5144",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Virgin_Maiden",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5145",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Woman_Suspected_of_Infidelity",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5146",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Forbidden_Intercourse",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5147",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Forbidden_Foods",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5148",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Oaths",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5149",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Vows",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5150",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Nazariteship",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5151",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Appraisals_and_Devoted_Property",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5152",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Diverse_Species",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5153",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Gifts_to_the_Poor",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5154",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Heave_Offerings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 11 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5155",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Tithes",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5156",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Second_Tithes_and_Fourth_Year%27s_Fruit",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5157",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5158",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Sabbatical_Year_and_the_Jubilee",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 9 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5159",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_The_Chosen_Temple",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 14 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5160",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5161",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Admission_into_the_Sanctuary",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 9 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5162",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5163",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Sacrificial_Procedure",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 13 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5164",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5165",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Sacrifices_Rendered_Unfit",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5166",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5167",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Paschal_Offering",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5168",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Offerings_for_Unintentional_Transgressions",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5169",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Substitution",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5170",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Those_Who_Defile_Bed_or_Seat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5171",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Other_Sources_of_Defilement",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5172",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Murderer_and_the_Preservation_of_Life",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5173",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Inheritances",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5174",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5175",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Rebels",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5176",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Mourning",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 13 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5177",
+   "url": "https://www.sefaria.org/Tziunei_Maharan_on_Mishneh_Torah,_Kings_and_Wars",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 13 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5178",
+   "url": "https://www.sefaria.org/Yad_David_on_Mishneh_Torah,_Blessings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5179",
+   "url": "https://www.sefaria.org/Yad_David_on_Mishneh_Torah,_Sabbath",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5180",
+   "url": "https://www.sefaria.org/Yad_David_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5181",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Foundations_of_the_Torah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5182",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Human_Dispositions",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5183",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Torah_Study",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5184",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 17 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5185",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Repentance",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5186",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5187",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Blessings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5188",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Sabbath",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 27 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5189",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Rest_on_a_Holiday",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5190",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5191",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Fasts",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5192",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Marriage",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5193",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Forbidden_Intercourse",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5194",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Forbidden_Foods",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5195",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Ritual_Slaughter",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5196",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Oaths",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5197",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Vows",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5198",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Nazariteship",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5199",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Appraisals_and_Devoted_Property",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 17 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5200",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Diverse_Species",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5201",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Heave_Offerings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 13 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5202",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Tithes",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5203",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Second_Tithes_and_Fourth_Year%27s_Fruit",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5204",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5205",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Sabbatical_Year_and_the_Jubilee",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5206",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_The_Chosen_Temple",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 15 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5207",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 17 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5208",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Admission_into_the_Sanctuary",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 14 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5209",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5210",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Sacrificial_Procedure",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 22 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5211",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 9 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5212",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Sacrifices_Rendered_Unfit",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 18 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5213",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5214",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Trespass",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5215",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Paschal_Offering",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 11 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5216",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Festival_Offering",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5217",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Firstlings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 9 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5218",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Offerings_for_Unintentional_Transgressions",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5219",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Substitution",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5220",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Those_Who_Defile_Bed_or_Seat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5221",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Other_Sources_of_Defilement",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5222",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Defilement_of_Foods",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5223",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Damages_to_Property",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5224",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Theft",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 9 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5225",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Robbery_and_Lost_Property",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5226",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_One_Who_Injures_a_Person_or_Property",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5227",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Murderer_and_the_Preservation_of_Life",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5228",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Slaves",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5229",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5230",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Rebels",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5231",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Mourning",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5232",
+   "url": "https://www.sefaria.org/Yad_Eitan_on_Mishneh_Torah,_Kings_and_Wars",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 16 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5233",
+   "url": "https://www.sefaria.org/Yekar_Tiferet_on_Mishneh_Torah,_Agents_and_Partners",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 152 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5234",
+   "url": "https://www.sefaria.org/Yekar_Tiferet_on_Mishneh_Torah,_Slaves",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 215 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5235",
+   "url": "https://www.sefaria.org/Yekhahen_Pe%27er_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5236",
+   "url": "https://www.sefaria.org/Yekhahen_Pe%27er_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 25 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5237",
+   "url": "https://www.sefaria.org/Yekhahen_Pe%27er_on_Mishneh_Torah,_Sacrificial_Procedure",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 33 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5238",
+   "url": "https://www.sefaria.org/Yekhahen_Pe%27er_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 15 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5239",
+   "url": "https://www.sefaria.org/Yekhahen_Pe%27er_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5240",
+   "url": "https://www.sefaria.org/Yekhahen_Pe%27er_on_Mishneh_Torah,_Paschal_Offering",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5241",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Foundations_of_the_Torah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5242",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Human_Dispositions",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5243",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Torah_Study",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5244",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 15 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5245",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Repentance",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5246",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Reading_the_Shema",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 25 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5247",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 36 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5248",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 16 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5249",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Fringes",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 18 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5250",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Blessings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 104 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5251",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Circumcision",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 26 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5252",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Sabbath",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 272 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5253",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 18 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5254",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 20 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5255",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Fasts",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5256",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 19 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5257",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Marriage",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 14 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5258",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Divorce",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 11 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5259",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Virgin_Maiden",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5260",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Woman_Suspected_of_Infidelity",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5262",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Forbidden_Foods",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 53 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5263",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Oaths",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5264",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Vows",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5265",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Nazariteship",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5266",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Appraisals_and_Devoted_Property",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5267",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Gifts_to_the_Poor",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 11 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5268",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Heave_Offerings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 70 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5269",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Tithes",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 20 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5270",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Second_Tithes_and_Fourth_Year%27s_Fruit",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5271",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 36 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5272",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Sabbatical_Year_and_the_Jubilee",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5273",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_The_Chosen_Temple",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5274",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 12 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5275",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Admission_into_the_Sanctuary",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 13 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5276",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 10 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5277",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Sacrificial_Procedure",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 24 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5278",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 14 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5279",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5280",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Paschal_Offering",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 14 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5281",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Festival_Offering",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 13 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5282",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Firstlings",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5283",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Offerings_for_Those_with_Incomplete_Atonement",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 3 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5284",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Defilement_by_a_Corpse",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 7 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5285",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Defilement_by_Leprosy",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5286",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Defilement_of_Foods",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 5 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5287",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Immersion_Pools",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5288",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Murderer_and_the_Preservation_of_Life",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 8 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5289",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Slaves",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 18 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5290",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 14 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5291",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Rebels",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 6 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5292",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Mourning",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 13 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5293",
+   "url": "https://www.sefaria.org/Yitzchak_Yeranen_on_Mishneh_Torah,_Kings_and_Wars",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 18 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5300",
+   "url": "https://www.sefaria.org/Be%27er_HaGolah_on_Shulchan_Arukh,_Even_HaEzer",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4248 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5301",
+   "url": "https://www.sefaria.org/Be%27er_HaGolah_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 9889 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5302",
+   "url": "https://www.sefaria.org/Beit_Meir_on_Shulchan_Arukh,_Even_HaEzer",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 1243 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5306",
+   "url": "https://www.sefaria.org/Beur_HaGra_on_Shulchan_Arukh,_Even_HaEzer",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4073 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5307",
+   "url": "https://www.sefaria.org/Beur_HaGra_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 9019 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5308",
+   "url": "https://www.sefaria.org/Chatam_Sofer_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 725 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5312",
+   "url": "https://www.sefaria.org/Chokhmat_Shlomo_on_Shulchan_Arukh,_Even_HaEzer",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 419 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5314",
+   "url": "https://www.sefaria.org/Eshel_Avraham_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 479 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5315",
+   "url": "https://www.sefaria.org/Haggahot_Imrei_Barukh_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 537 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5317",
+   "url": "https://www.sefaria.org/Kessef_HaKodashim_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 527 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5321",
+   "url": "https://www.sefaria.org/Mateh_Yehonatan_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 257 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5325",
+   "url": "https://www.sefaria.org/Netiv_Chayim_on_Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 525 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5326",
+   "url": "https://www.sefaria.org/Netivot_HaMishpat,_Beurim_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 2156 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5327",
+   "url": "https://www.sefaria.org/Netivot_HaMishpat,_Hidushim_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4067 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5328",
+   "url": "https://www.sefaria.org/Peleti_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 637 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5333",
+   "url": "https://www.sefaria.org/Rabbi_Akiva_Eiger_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 1818 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5340",
+   "url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Even_HaEzer",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 1359 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5341",
+   "url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Choshen_Mishpat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 1581 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5342",
+   "url": "https://www.sefaria.org/Urim_VeTumim,_Urim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 4080 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5343",
+   "url": "https://www.sefaria.org/Urim_VeTumim,_Tumim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 1625 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5344",
+   "url": "https://www.sefaria.org/Yad_Avraham_on_Shulchan_Arukh,_Yoreh_Deah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 499 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5345",
+   "url": "https://www.sefaria.org/Yad_Ephraim_on_Shulchan_Arukh,_Yoreh_De%27ah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 366 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  },
+  {
+   "resourceId": "R5354",
+   "url": "https://www.sefaria.org/Ein_Yosef_on_Sefer_HaMitzvot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, 2026-12-17: 831 Hebrew segments in 1 part(s); queried he, en, fr, es, yi"
+  }
+ ]
+}

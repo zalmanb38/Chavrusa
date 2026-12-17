@@ -192,10 +192,11 @@ export function groupByCollection(works: Work[]): { collection: string | null; w
 }
 
 /** Subject order approved by the owner for navigation, filters and grouping. Unknown subjects follow in catalogue order. */
-export const SUBJECT_ORDER = ["Tanach", "Mishnah", "Tosefta", "Gemara", "Halacha", "Rambam", "Midrash", "Chabad Chassidus", "Chassidus", "Kabbalah", "Mussar and Hashkafa", "Tefillah"];
-
-/** Subjects shown in their own "Supplementary resources" group on the library home. Nothing is removed or renamed. */
+/** Subjects offered with the other learning resources rather than among the main subjects. Their pages, search and addresses are unchanged. */
 export const SUPPLEMENTARY_SUBJECTS: readonly string[] = ["Tefillah"];
+/** Sefarim put forward at the top of a subject page: canonical work ids, in this order. */
+export const KEY_WORKS: Readonly<Record<string, readonly string[]>> = { Halacha: ["W0178", "W0143", "W0179"] };
+export const SUBJECT_ORDER = ["Tanach", "Mishnah", "Tosefta", "Gemara", "Halacha", "Rambam", "Midrash", "Chabad Chassidus", "Chassidus", "Kabbalah", "Mussar and Hashkafa", "Tefillah"];
 
 export function sortSubjects<T extends string>(categories: readonly T[]): T[] {
   const rank = (c: string) => {
@@ -268,11 +269,17 @@ const SECTION_HEBREW: Record<string, string> = {
   "Iggeres Hateshuvah": "אגרת התשובה",
   Devarim: "דברים",
   "Tractate Shabbata": "מסכתא דשבתא",
+  // Labels approved by the owner, 2026-12-17.
+  "Orach Chaim": "אורח חיים",
+  "Yoreh Deah": "יורה דעה",
+  "Even HaEzer": "אבן העזר",
+  "Choshen Mishpat": "חושן משפט",
 };
 /** Latin form shown beside the Hebrew where it differs from the catalogue key. */
 const SECTION_LATIN: Record<string, string> = { "Tractate Shabbata": "Masechta DeShabbata" };
-export function sectionLabel(locale: string, section: string): string {
-  const he = SECTION_HEBREW[section];
+export function sectionLabel(locale: string, section: string, approved: Record<string, { he: string; latin: string }> = {}): string {
+  const extra = Object.hasOwn(approved, section) ? approved[section] : undefined;
+  const he = SECTION_HEBREW[section] ?? extra?.he;
   if (!he) return section;
-  return locale === "he" ? he : `${he} — ${SECTION_LATIN[section] ?? section}`;
+  return locale === "he" ? he : `${he} — ${SECTION_LATIN[section] ?? extra?.latin ?? section}`;
 }

@@ -1,3265 +1,1136 @@
 {
-"batch": "LANG-HOLD",
-"count": 271,
-"entries": [
-{
-"resourceId": "R0084",
-"url": "https://www.sefaria.org/Exodus",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0090",
-"url": "https://www.sefaria.org/I_Samuel",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0116",
-"url": "https://www.sefaria.org/Esther",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0141",
-"url": "https://www.sefaria.org/Mishnah_Ta%27anit",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0184",
-"url": "https://www.sefaria.org/Mishnah_Oktzin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0186",
-"url": "https://www.sefaria.org/Shabbat",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0219",
-"url": "https://www.sefaria.org/Meilah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0282",
-"url": "https://www.sefaria.org/Mishnah_Berurah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0290",
-"url": "https://www.sefaria.org/Chafetz_Chaim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0187",
-"url": "https://www.sefaria.org/Eruvin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0188",
-"url": "https://www.sefaria.org/Pesachim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0189",
-"url": "https://www.sefaria.org/Yoma",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0190",
-"url": "https://www.sefaria.org/Sukkah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0191",
-"url": "https://www.sefaria.org/Beitzah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0192",
-"url": "https://www.sefaria.org/Rosh_Hashanah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0193",
-"url": "https://www.sefaria.org/Taanit",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0194",
-"url": "https://www.sefaria.org/Megillah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0195",
-"url": "https://www.sefaria.org/Moed_Katan",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0196",
-"url": "https://www.sefaria.org/Chagigah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0197",
-"url": "https://www.sefaria.org/Yevamot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0198",
-"url": "https://www.sefaria.org/Ketubot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0199",
-"url": "https://www.sefaria.org/Nedarim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0200",
-"url": "https://www.sefaria.org/Nazir",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0201",
-"url": "https://www.sefaria.org/Sotah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0202",
-"url": "https://www.sefaria.org/Gittin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0203",
-"url": "https://www.sefaria.org/Kiddushin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0204",
-"url": "https://www.sefaria.org/Bava_Kamma",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0205",
-"url": "https://www.sefaria.org/Bava_Metzia",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0206",
-"url": "https://www.sefaria.org/Bava_Batra",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0207",
-"url": "https://www.sefaria.org/Sanhedrin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0208",
-"url": "https://www.sefaria.org/Makkot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0209",
-"url": "https://www.sefaria.org/Shevuot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0210",
-"url": "https://www.sefaria.org/Avodah_Zarah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0211",
-"url": "https://www.sefaria.org/Horayot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0212",
-"url": "https://www.sefaria.org/Zevachim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0213",
-"url": "https://www.sefaria.org/Menachot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0214",
-"url": "https://www.sefaria.org/Chullin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0215",
-"url": "https://www.sefaria.org/Bekhorot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0216",
-"url": "https://www.sefaria.org/Arakhin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0217",
-"url": "https://www.sefaria.org/Temurah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0218",
-"url": "https://www.sefaria.org/Keritot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0220",
-"url": "https://www.sefaria.org/Tamid",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0221",
-"url": "https://www.sefaria.org/Niddah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0123",
-"url": "https://www.sefaria.org/Mishnah_Peah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0124",
-"url": "https://www.sefaria.org/Mishnah_Demai",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0125",
-"url": "https://www.sefaria.org/Mishnah_Kilayim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0126",
-"url": "https://www.sefaria.org/Mishnah_Sheviit",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0127",
-"url": "https://www.sefaria.org/Mishnah_Terumot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0128",
-"url": "https://www.sefaria.org/Mishnah_Maasrot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0129",
-"url": "https://www.sefaria.org/Mishnah_Maaser_Sheni",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0130",
-"url": "https://www.sefaria.org/Mishnah_Challah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0131",
-"url": "https://www.sefaria.org/Mishnah_Orlah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0132",
-"url": "https://www.sefaria.org/Mishnah_Bikkurim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0133",
-"url": "https://www.sefaria.org/Mishnah_Shabbat",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0134",
-"url": "https://www.sefaria.org/Mishnah_Eruvin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0135",
-"url": "https://www.sefaria.org/Mishnah_Pesachim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0136",
-"url": "https://www.sefaria.org/Mishnah_Shekalim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0137",
-"url": "https://www.sefaria.org/Mishnah_Yoma",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0138",
-"url": "https://www.sefaria.org/Mishnah_Sukkah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0139",
-"url": "https://www.sefaria.org/Mishnah_Beitzah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0140",
-"url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0142",
-"url": "https://www.sefaria.org/Mishnah_Megillah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0143",
-"url": "https://www.sefaria.org/Mishnah_Moed_Katan",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0144",
-"url": "https://www.sefaria.org/Mishnah_Chagigah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0145",
-"url": "https://www.sefaria.org/Mishnah_Yevamot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0146",
-"url": "https://www.sefaria.org/Mishnah_Ketubot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0147",
-"url": "https://www.sefaria.org/Mishnah_Nedarim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0148",
-"url": "https://www.sefaria.org/Mishnah_Nazir",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0149",
-"url": "https://www.sefaria.org/Mishnah_Sotah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0150",
-"url": "https://www.sefaria.org/Mishnah_Gittin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0151",
-"url": "https://www.sefaria.org/Mishnah_Kiddushin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0152",
-"url": "https://www.sefaria.org/Mishnah_Bava_Kamma",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0153",
-"url": "https://www.sefaria.org/Mishnah_Bava_Metzia",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0154",
-"url": "https://www.sefaria.org/Mishnah_Bava_Batra",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0155",
-"url": "https://www.sefaria.org/Mishnah_Sanhedrin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0156",
-"url": "https://www.sefaria.org/Mishnah_Makkot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0157",
-"url": "https://www.sefaria.org/Mishnah_Shevuot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0158",
-"url": "https://www.sefaria.org/Mishnah_Eduyot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0159",
-"url": "https://www.sefaria.org/Mishnah_Avodah_Zarah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0161",
-"url": "https://www.sefaria.org/Mishnah_Horayot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0162",
-"url": "https://www.sefaria.org/Mishnah_Zevachim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0163",
-"url": "https://www.sefaria.org/Mishnah_Menachot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0164",
-"url": "https://www.sefaria.org/Mishnah_Chullin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0165",
-"url": "https://www.sefaria.org/Mishnah_Bekhorot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0166",
-"url": "https://www.sefaria.org/Mishnah_Arakhin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0167",
-"url": "https://www.sefaria.org/Mishnah_Temurah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0168",
-"url": "https://www.sefaria.org/Mishnah_Keritot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0169",
-"url": "https://www.sefaria.org/Mishnah_Meilah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0170",
-"url": "https://www.sefaria.org/Mishnah_Tamid",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0171",
-"url": "https://www.sefaria.org/Mishnah_Middot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0172",
-"url": "https://www.sefaria.org/Mishnah_Kinnim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0173",
-"url": "https://www.sefaria.org/Mishnah_Kelim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0174",
-"url": "https://www.sefaria.org/Mishnah_Oholot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0175",
-"url": "https://www.sefaria.org/Mishnah_Negaim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0176",
-"url": "https://www.sefaria.org/Mishnah_Parah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0177",
-"url": "https://www.sefaria.org/Mishnah_Tahorot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0178",
-"url": "https://www.sefaria.org/Mishnah_Mikvaot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0179",
-"url": "https://www.sefaria.org/Mishnah_Niddah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0180",
-"url": "https://www.sefaria.org/Mishnah_Makhshirin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0181",
-"url": "https://www.sefaria.org/Mishnah_Zavim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0182",
-"url": "https://www.sefaria.org/Mishnah_Tevul_Yom",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0183",
-"url": "https://www.sefaria.org/Mishnah_Yadayim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0085",
-"url": "https://www.sefaria.org/Leviticus",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0086",
-"url": "https://www.sefaria.org/Numbers",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0087",
-"url": "https://www.sefaria.org/Deuteronomy",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0088",
-"url": "https://www.sefaria.org/Joshua",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0089",
-"url": "https://www.sefaria.org/Judges",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0091",
-"url": "https://www.sefaria.org/II_Samuel",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0092",
-"url": "https://www.sefaria.org/I_Kings",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0093",
-"url": "https://www.sefaria.org/II_Kings",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0094",
-"url": "https://www.sefaria.org/Isaiah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0095",
-"url": "https://www.sefaria.org/Jeremiah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0096",
-"url": "https://www.sefaria.org/Ezekiel",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0097",
-"url": "https://www.sefaria.org/Hosea",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0098",
-"url": "https://www.sefaria.org/Joel",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0099",
-"url": "https://www.sefaria.org/Amos",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0100",
-"url": "https://www.sefaria.org/Obadiah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0101",
-"url": "https://www.sefaria.org/Jonah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0102",
-"url": "https://www.sefaria.org/Micah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0103",
-"url": "https://www.sefaria.org/Nahum",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0104",
-"url": "https://www.sefaria.org/Habakkuk",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0105",
-"url": "https://www.sefaria.org/Zephaniah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0106",
-"url": "https://www.sefaria.org/Haggai",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0107",
-"url": "https://www.sefaria.org/Zechariah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0108",
-"url": "https://www.sefaria.org/Malachi",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0109",
-"url": "https://www.sefaria.org/Psalms",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0110",
-"url": "https://www.sefaria.org/Proverbs",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0111",
-"url": "https://www.sefaria.org/Job",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0112",
-"url": "https://www.sefaria.org/Song_of_Songs",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0113",
-"url": "https://www.sefaria.org/Ruth",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0114",
-"url": "https://www.sefaria.org/Lamentations",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0115",
-"url": "https://www.sefaria.org/Ecclesiastes",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0117",
-"url": "https://www.sefaria.org/Daniel",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0118",
-"url": "https://www.sefaria.org/Ezra",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0119",
-"url": "https://www.sefaria.org/Nehemiah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0120",
-"url": "https://www.sefaria.org/I_Chronicles",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0121",
-"url": "https://www.sefaria.org/II_Chronicles",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0245",
-"url": "https://www.sefaria.org/Mesillat_Yesharim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0249",
-"url": "https://www.sefaria.org/Midrash_Tanchuma",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0283",
-"url": "https://www.sefaria.org/Arukh_HaShulchan",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0284",
-"url": "https://www.sefaria.org/Tur",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0286",
-"url": "https://www.sefaria.org/Magen_Avraham",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0079",
-"url": "https://www.chabad.org/library/article_cdo/aid/144486/jewish/Chapter-II.htm",
-"language": "en",
-"languages": null,
-"roles": {
-"en": "present"
-},
-"partial": {},
-"evidence": "chabadorg-leaf-api-verified",
-"holdReason": "single non-Hebrew language: owner to confirm"
-},
-{
-"resourceId": "R0241",
-"url": "https://www.chabad.org/library/article_cdo/aid/6277697/jewish/Likkutei-Dibburim.htm",
-"language": "en",
-"languages": null,
-"roles": {
-"en": "present"
-},
-"partial": {},
-"evidence": "chabadorg-book-leaf-aggregate",
-"holdReason": "single non-Hebrew language: owner to confirm"
-},
-{
-"resourceId": "R0083",
-"url": "https://www.sefaria.org/Genesis",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0122",
-"url": "https://www.sefaria.org/Mishnah_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0160",
-"url": "https://www.sefaria.org/Pirkei_Avot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0185",
-"url": "https://www.sefaria.org/Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0268",
-"url": "https://www.sefaria.org/Guide_for_the_Perplexed",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original",
-"jrb": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "non-two-letter code"
-},
-{
-"resourceId": "R0285-S1",
-"url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim.235.1.1?with=Tur",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0292-A",
-"url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0292-B",
-"url": "https://www.sefaria.org/Mekhilta_DeRabbi_Shimon_Ben_Yochai",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0350",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0351",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Peah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0352",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Demai",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0353",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Kilayim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0354",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Sheviit",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0355",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Terumot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0356",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Maasrot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0357",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Maaser_Sheni",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0358",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Challah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0359",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Orlah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0360",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Bikkurim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0361",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Shabbat",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0362",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Eruvin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0363",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0364",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Shekalim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0365",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Yoma",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0366",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Sukkah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0367",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Beitzah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0368",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Rosh_Hashanah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0369",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Taanit",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0370",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0371",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Moed_Katan",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0372",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Chagigah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0373",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Yevamot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0374",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Ketubot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0375",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Nedarim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0376",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Nazir",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0377",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Sotah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0378",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Gittin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0379",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Kiddushin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0380",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Bava_Kamma",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0381",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Bava_Metzia",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0382",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Bava_Batra",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0383",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Sanhedrin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0384",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Makkot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0385",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Shevuot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0386",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Avodah_Zarah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0387",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Horayot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0388",
-"url": "https://www.sefaria.org/Jerusalem_Talmud_Niddah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0756",
-"url": "https://www.sefaria.org/Rambam_on_Pirkei_Avot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0929",
-"url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0931",
-"url": "https://www.sefaria.org/Meiri_on_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0932",
-"url": "https://www.sefaria.org/Rashba_on_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0933",
-"url": "https://www.sefaria.org/Rashi_on_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0934",
-"url": "https://www.sefaria.org/Rif_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0935",
-"url": "https://www.sefaria.org/Ritva_on_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0936",
-"url": "https://www.sefaria.org/Rosh_on_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0938",
-"url": "https://www.sefaria.org/Tosafot_on_Berakhot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R0970",
-"url": "https://www.sefaria.org/Tosafot_on_Pesachim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1244",
-"url": "https://www.sefaria.org/Ibn_Ezra_on_Genesis",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1246",
-"url": "https://www.sefaria.org/Malbim_on_Genesis",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1248",
-"url": "https://www.sefaria.org/Or_HaChaim_on_Genesis",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1249",
-"url": "https://www.sefaria.org/Radak_on_Genesis",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1250",
-"url": "https://www.sefaria.org/Ramban_on_Genesis",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1251",
-"url": "https://www.sefaria.org/Rashi_on_Genesis",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1252",
-"url": "https://www.sefaria.org/Sforno_on_Genesis",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1467",
-"url": "https://www.sefaria.org/Aramaic_Targum_to_Song_of_Songs",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1527",
-"url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1530",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Transmission_of_the_Oral_Law",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1531",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Positive_Mitzvot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1532",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Negative_Mitzvot",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1533",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Overview_of_Mishneh_Torah_Contents",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1534",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Reading_the_Shema",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1535",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1536",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1537",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Fringes",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1538",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Blessings",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1539",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Circumcision",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1540",
-"url": "https://www.sefaria.org/Mishneh_Torah,_The_Order_of_Prayer",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1554",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1555",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Foods",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1568",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1569",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1570",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Torah_Study",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1571",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1572",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Repentance",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1578",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Marriage",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1579",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Divorce",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1580",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Levirate_Marriage_and_Release",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1581",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Virgin_Maiden",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1582",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Woman_Suspected_of_Infidelity",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1587",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Murderer_and_the_Preservation_of_Life",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1588",
-"url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1592",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1600",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Immersion_Pools",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1601",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Sabbath",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1602",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Eruvin",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1603",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Rest_on_the_Tenth_of_Tishrei",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1604",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Rest_on_a_Holiday",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1605",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Leavened_and_Unleavened_Bread",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1606",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1607",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Sheqel_Dues",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1608",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Sanctification_of_the_New_Month",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1609",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Fasts",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1610",
-"url": "https://www.sefaria.org/Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1618",
-"url": "https://www.sefaria.org/Shemot_Rabbah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1619",
-"url": "https://www.sefaria.org/Vayikra_Rabbah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1620",
-"url": "https://www.sefaria.org/Bamidbar_Rabbah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R1930",
-"url": "https://www.sefaria.org/Sefer_Yetzirah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2787",
-"url": "https://www.sefaria.org/Siddur_Edot_HaMizrach",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2793",
-"url": "https://www.sefaria.org/Pesach_Haggadah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2794",
-"url": "https://www.sefaria.org/Pesach_Haggadah_Edot_Hamizrah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2836",
-"url": "https://www.sefaria.org/Lekha_Dodi",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2839",
-"url": "https://www.sefaria.org/Yedid_Nefesh",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2850",
-"url": "https://www.sefaria.org/Perek_Shirah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2881",
-"url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Numbers",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2884",
-"url": "https://www.sefaria.org/Minchat_Shai_on_Torah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2931",
-"url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2933",
-"url": "https://www.sefaria.org/Aderet_Eliyahu",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2935",
-"url": "https://www.sefaria.org/Alshekh_on_Torah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2989",
-"url": "https://www.sefaria.org/Chomat_Anakh_on_Torah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2995",
-"url": "https://www.sefaria.org/Nachal_Kedumim_on_Torah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R2998",
-"url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R3003",
-"url": "https://www.sefaria.org/HaKtav_VeHaKabalah",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R3040",
-"url": "https://www.sefaria.org/Mizrachi",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R3051",
-"url": "https://www.sefaria.org/Pardes_Yosef",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R3052",
-"url": "https://www.sefaria.org/Rav_Hirsch_on_Torah",
-"language": null,
-"languages": null,
-"roles": {
-"de": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "non-two-letter code"
-},
-{
-"resourceId": "R3054",
-"url": "https://www.sefaria.org/Shadal_on_Genesis",
-"language": "he",
-"languages": null,
-"roles": {
-"he": "original"
-},
-"partial": {},
-"evidence": "sefaria-title-versions-and-counts",
-"holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state"
-},
-{
-"resourceId": "R7738",
-"url": "https://www.chabad.org/torah-texts/4631998",
-"language": "en",
-"languages": null,
-"roles": {
-"en": "present"
-},
-"partial": {
-"he": {
-"role": "present",
-"leavesWithText": 2,
-"leaves": 3
-}
-},
-"evidence": "chabadorg-book-leaf-aggregate",
-"holdReason": "single non-Hebrew language: owner to confirm"
-}
-]
+ "batch": "LANG-HOLD",
+ "count": 90,
+ "entries": [
+  {
+   "resourceId": "R0186",
+   "url": "https://www.sefaria.org/Shabbat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3755/3778 segments"
+  },
+  {
+   "resourceId": "R0219",
+   "url": "https://www.sefaria.org/Meilah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 509/515 segments"
+  },
+  {
+   "resourceId": "R0282",
+   "url": "https://www.sefaria.org/Mishnah_Berurah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 987/17394 segments"
+  },
+  {
+   "resourceId": "R0290",
+   "url": "https://www.sefaria.org/Chafetz_Chaim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Chafetz Chaim', please pass a more specific ref for this book, and try again. 'Chafetz Chaim' is a 'complex')"
+  },
+  {
+   "resourceId": "R0187",
+   "url": "https://www.sefaria.org/Eruvin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3636/3646 segments"
+  },
+  {
+   "resourceId": "R0188",
+   "url": "https://www.sefaria.org/Pesachim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3509/3519 segments"
+  },
+  {
+   "resourceId": "R0189",
+   "url": "https://www.sefaria.org/Yoma",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 2263/2271 segments"
+  },
+  {
+   "resourceId": "R0191",
+   "url": "https://www.sefaria.org/Beitzah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1146/1151 segments"
+  },
+  {
+   "resourceId": "R0192",
+   "url": "https://www.sefaria.org/Rosh_Hashanah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1021/1025 segments"
+  },
+  {
+   "resourceId": "R0193",
+   "url": "https://www.sefaria.org/Taanit",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 892/895 segments"
+  },
+  {
+   "resourceId": "R0195",
+   "url": "https://www.sefaria.org/Moed_Katan",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1023/1026 segments"
+  },
+  {
+   "resourceId": "R0196",
+   "url": "https://www.sefaria.org/Chagigah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 733/735 segments"
+  },
+  {
+   "resourceId": "R0197",
+   "url": "https://www.sefaria.org/Yevamot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3853/3869 segments"
+  },
+  {
+   "resourceId": "R0199",
+   "url": "https://www.sefaria.org/Nedarim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1498/1509 segments"
+  },
+  {
+   "resourceId": "R0200",
+   "url": "https://www.sefaria.org/Nazir",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1290/1299 segments"
+  },
+  {
+   "resourceId": "R0201",
+   "url": "https://www.sefaria.org/Sotah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1626/1635 segments"
+  },
+  {
+   "resourceId": "R0202",
+   "url": "https://www.sefaria.org/Gittin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 2983/2992 segments"
+  },
+  {
+   "resourceId": "R0203",
+   "url": "https://www.sefaria.org/Kiddushin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 2405/2406 segments"
+  },
+  {
+   "resourceId": "R0204",
+   "url": "https://www.sefaria.org/Bava_Kamma",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 4305/4314 segments"
+  },
+  {
+   "resourceId": "R0205",
+   "url": "https://www.sefaria.org/Bava_Metzia",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3650/3660 segments"
+  },
+  {
+   "resourceId": "R0206",
+   "url": "https://www.sefaria.org/Bava_Batra",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3794/3804 segments"
+  },
+  {
+   "resourceId": "R0207",
+   "url": "https://www.sefaria.org/Sanhedrin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 4160/4171 segments"
+  },
+  {
+   "resourceId": "R0209",
+   "url": "https://www.sefaria.org/Shevuot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1547/1555 segments"
+  },
+  {
+   "resourceId": "R0210",
+   "url": "https://www.sefaria.org/Avodah_Zarah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 2130/2131 segments"
+  },
+  {
+   "resourceId": "R0211",
+   "url": "https://www.sefaria.org/Horayot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 448/451 segments"
+  },
+  {
+   "resourceId": "R0212",
+   "url": "https://www.sefaria.org/Zevachim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3803/3817 segments"
+  },
+  {
+   "resourceId": "R0213",
+   "url": "https://www.sefaria.org/Menachot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3770/3783 segments"
+  },
+  {
+   "resourceId": "R0214",
+   "url": "https://www.sefaria.org/Chullin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 4381/4393 segments"
+  },
+  {
+   "resourceId": "R0215",
+   "url": "https://www.sefaria.org/Bekhorot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1948/1957 segments"
+  },
+  {
+   "resourceId": "R0216",
+   "url": "https://www.sefaria.org/Arakhin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1175/1183 segments"
+  },
+  {
+   "resourceId": "R0217",
+   "url": "https://www.sefaria.org/Temurah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1143/1150 segments"
+  },
+  {
+   "resourceId": "R0218",
+   "url": "https://www.sefaria.org/Keritot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1205/1211 segments"
+  },
+  {
+   "resourceId": "R0220",
+   "url": "https://www.sefaria.org/Tamid",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 200/207 segments"
+  },
+  {
+   "resourceId": "R0221",
+   "url": "https://www.sefaria.org/Niddah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 2655/2665 segments"
+  },
+  {
+   "resourceId": "R0249",
+   "url": "https://www.sefaria.org/Midrash_Tanchuma",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Midrash Tanchuma', please pass a more specific ref for this book, and try again. 'Midrash Tanchuma' is a 'co)"
+  },
+  {
+   "resourceId": "R0283",
+   "url": "https://www.sefaria.org/Arukh_HaShulchan",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Arukh HaShulchan', please pass a more specific ref for this book, and try again. 'Arukh HaShulchan' is a 'co)"
+  },
+  {
+   "resourceId": "R0284",
+   "url": "https://www.sefaria.org/Tur",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Tur', please pass a more specific ref for this book, and try again. 'Tur' is a 'complex' book-level ref. We )"
+  },
+  {
+   "resourceId": "R0286",
+   "url": "https://www.sefaria.org/Magen_Avraham",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 257/6433 segments"
+  },
+  {
+   "resourceId": "R0268",
+   "url": "https://www.sefaria.org/Guide_for_the_Perplexed",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original",
+    "jrb": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "non-two-letter code"
+  },
+  {
+   "resourceId": "R0285-S1",
+   "url": "https://www.sefaria.org/Beit_Yosef,_Orach_Chayim.235.1.1?with=Tur",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (undefined)"
+  },
+  {
+   "resourceId": "R0292-A",
+   "url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Mekhilta DeRabbi Yishmael', please pass a more specific ref for this book, and try again. 'Mekhilta DeRabbi )"
+  },
+  {
+   "resourceId": "R0292-B",
+   "url": "https://www.sefaria.org/Mekhilta_DeRabbi_Shimon_Ben_Yochai",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 25/363 segments"
+  },
+  {
+   "resourceId": "R0361",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Shabbat",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 771/772 segments"
+  },
+  {
+   "resourceId": "R0383",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Sanhedrin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 586/587 segments"
+  },
+  {
+   "resourceId": "R0388",
+   "url": "https://www.sefaria.org/Jerusalem_Talmud_Niddah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 98/104 segments"
+  },
+  {
+   "resourceId": "R0929",
+   "url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 16/697 segments"
+  },
+  {
+   "resourceId": "R0931",
+   "url": "https://www.sefaria.org/Meiri_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3/753 segments"
+  },
+  {
+   "resourceId": "R0932",
+   "url": "https://www.sefaria.org/Rashba_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 2/361 segments"
+  },
+  {
+   "resourceId": "R0933",
+   "url": "https://www.sefaria.org/Rashi_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 147/3135 segments"
+  },
+  {
+   "resourceId": "R0934",
+   "url": "https://www.sefaria.org/Rif_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3/489 segments"
+  },
+  {
+   "resourceId": "R0935",
+   "url": "https://www.sefaria.org/Ritva_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3/634 segments"
+  },
+  {
+   "resourceId": "R0936",
+   "url": "https://www.sefaria.org/Rosh_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 7/311 segments"
+  },
+  {
+   "resourceId": "R0938",
+   "url": "https://www.sefaria.org/Tosafot_on_Berakhot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 181/501 segments"
+  },
+  {
+   "resourceId": "R0970",
+   "url": "https://www.sefaria.org/Tosafot_on_Pesachim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 10/1065 segments"
+  },
+  {
+   "resourceId": "R1244",
+   "url": "https://www.sefaria.org/Ibn_Ezra_on_Genesis",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1255/1257 segments"
+  },
+  {
+   "resourceId": "R1246",
+   "url": "https://www.sefaria.org/Malbim_on_Genesis",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 75/1205 segments"
+  },
+  {
+   "resourceId": "R1248",
+   "url": "https://www.sefaria.org/Or_HaChaim_on_Genesis",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1518/1561 segments"
+  },
+  {
+   "resourceId": "R1249",
+   "url": "https://www.sefaria.org/Radak_on_Genesis",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 2345/2371 segments"
+  },
+  {
+   "resourceId": "R1250",
+   "url": "https://www.sefaria.org/Ramban_on_Genesis",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 683/685 segments"
+  },
+  {
+   "resourceId": "R1252",
+   "url": "https://www.sefaria.org/Sforno_on_Genesis",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 1287/1317 segments"
+  },
+  {
+   "resourceId": "R1527",
+   "url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 3904/4171 segments"
+  },
+  {
+   "resourceId": "R1540",
+   "url": "https://www.sefaria.org/Mishneh_Torah,_The_Order_of_Prayer",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 42/68 segments"
+  },
+  {
+   "resourceId": "R2787",
+   "url": "https://www.sefaria.org/Siddur_Edot_HaMizrach",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Siddur Edot HaMizrach', please pass a more specific ref for this book, and try again. 'Siddur Edot HaMizrach)"
+  },
+  {
+   "resourceId": "R2793",
+   "url": "https://www.sefaria.org/Pesach_Haggadah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Pesach Haggadah', please pass a more specific ref for this book, and try again. 'Pesach Haggadah' is a 'comp)"
+  },
+  {
+   "resourceId": "R2794",
+   "url": "https://www.sefaria.org/Pesach_Haggadah_Edot_Hamizrah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Pesach Haggadah Edot Hamizrah', please pass a more specific ref for this book, and try again. 'Pesach Haggad)"
+  },
+  {
+   "resourceId": "R2881",
+   "url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Numbers",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 12/452 segments"
+  },
+  {
+   "resourceId": "R2884",
+   "url": "https://www.sefaria.org/Minchat_Shai_on_Torah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Minchat Shai on Torah', please pass a more specific ref for this book, and try again. 'Minchat Shai on Torah)"
+  },
+  {
+   "resourceId": "R2931",
+   "url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Toledot Yitzchak on Torah', please pass a more specific ref for this book, and try again. 'Toledot Yitzchak )"
+  },
+  {
+   "resourceId": "R2933",
+   "url": "https://www.sefaria.org/Aderet_Eliyahu",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Aderet Eliyahu', please pass a more specific ref for this book, and try again. 'Aderet Eliyahu' is a 'comple)"
+  },
+  {
+   "resourceId": "R2935",
+   "url": "https://www.sefaria.org/Alshekh_on_Torah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Alshekh on Torah', please pass a more specific ref for this book, and try again. 'Alshekh on Torah' is a 'co)"
+  },
+  {
+   "resourceId": "R2989",
+   "url": "https://www.sefaria.org/Chomat_Anakh_on_Torah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Chomat Anakh on Torah', please pass a more specific ref for this book, and try again. 'Chomat Anakh on Torah)"
+  },
+  {
+   "resourceId": "R2995",
+   "url": "https://www.sefaria.org/Nachal_Kedumim_on_Torah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Nachal Kedumim on Torah', please pass a more specific ref for this book, and try again. 'Nachal Kedumim on T)"
+  },
+  {
+   "resourceId": "R2998",
+   "url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 24/1416 segments"
+  },
+  {
+   "resourceId": "R3003",
+   "url": "https://www.sefaria.org/HaKtav_VeHaKabalah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'HaKtav VeHaKabalah', please pass a more specific ref for this book, and try again. 'HaKtav VeHaKabalah' is a)"
+  },
+  {
+   "resourceId": "R3040",
+   "url": "https://www.sefaria.org/Mizrachi",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Mizrachi', please pass a more specific ref for this book, and try again. 'Mizrachi' is a 'complex' book-leve)"
+  },
+  {
+   "resourceId": "R3051",
+   "url": "https://www.sefaria.org/Pardes_Yosef",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; coverage not measurable (You passed 'Pardes Yosef', please pass a more specific ref for this book, and try again. 'Pardes Yosef' is a 'complex' b)"
+  },
+  {
+   "resourceId": "R3052",
+   "url": "https://www.sefaria.org/Rav_Hirsch_on_Torah",
+   "language": null,
+   "languages": null,
+   "roles": {
+    "de": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "non-two-letter code"
+  },
+  {
+   "resourceId": "R3054",
+   "url": "https://www.sefaria.org/Shadal_on_Genesis",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "English version exists but could not be separated from non-English en-labelled versions; Hebrew-only would under-state; measured English 91/1675 segments"
+  },
+  {
+   "resourceId": "R4177",
+   "url": "https://www.sefaria.org/Dor_Revi%27i_on_Chullin",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-v3 by actualLanguage, measured twice on 2026-12-17: 1772 Hebrew segments",
+   "holdReason": "English version listed but no text matches any Hebrew segment; partial coverage cannot be confirmed"
+  },
+  {
+   "resourceId": "R1630",
+   "url": "https://www.sefaria.org/Chafetz_Chaim_on_Sifra",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "role": "translation",
+     "percent": 2.883597883597884
+    }
+   },
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: too many parts: 279"
+  },
+  {
+   "resourceId": "R2764",
+   "url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "role": "translation",
+     "percent": 0.06451292739814402
+    }
+   },
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: Unterminated string in JSON at position 4406955 (line 1 column 4406956)"
+  },
+  {
+   "resourceId": "R2769",
+   "url": "https://www.sefaria.org/Marpeh_la%27Nefesh",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "role": "translation",
+     "percent": 8.80210298986232
+    }
+   },
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: We have no text for Marpeh la'Nefesh, Ninth Treatise on Abstinence, Introduction."
+  },
+  {
+   "resourceId": "R2770",
+   "url": "https://www.sefaria.org/Tov_haLevanon",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "role": "translation",
+     "percent": 10.720632946736472
+    }
+   },
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: We have no text for Tov haLevanon, Ninth Treatise on Abstinence, Introduction."
+  },
+  {
+   "resourceId": "R2774",
+   "url": "https://www.sefaria.org/Notes_by_Rabbi_Yehoshua_Hartman_on_Gevurot_Hashem",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: Unterminated string in JSON at position 3844281 (line 1 column 3844282)"
+  },
+  {
+   "resourceId": "R2788",
+   "url": "https://www.sefaria.org/Siddur_Sefard",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "role": "translation",
+     "percent": 35.26328184362246
+    }
+   },
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: too many parts: 214"
+  },
+  {
+   "resourceId": "R2790",
+   "url": "https://www.sefaria.org/Shabbat_Siddur_Sefard_Linear",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "role": "translation",
+     "percent": 91.43665184053417
+    }
+   },
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: We have no text for Shabbat Siddur Sefard Linear, Mincha Service for Shabbos and Yom Tov, Pirkei Avo"
+  },
+  {
+   "resourceId": "R2814",
+   "url": "https://www.sefaria.org/Zevach_Pesach_on_Pesach_Haggadah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "role": "translation",
+     "percent": 8.826778676464233
+    }
+   },
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: We have no text for Zevach Pesach on Pesach Haggadah, Nirtzah, Chad Gadya."
+  },
+  {
+   "resourceId": "R2816",
+   "url": "https://www.sefaria.org/Midrash_BeChiddush_on_Pesach_Haggadah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "role": "translation",
+     "percent": 84.42809095860567
+    }
+   },
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: You passed 'Midrash BeChiddush on Pesach Haggadah', please pass a more specific ref for this book, a"
+  },
+  {
+   "resourceId": "R3064",
+   "url": "https://www.sefaria.org/Torah_Temimah_on_Torah",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "role": "translation",
+     "percent": 0.15708552397364636
+    }
+   },
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: You passed 'Torah Temimah on Torah', please pass a more specific ref for this book, and try again. '"
+  },
+  {
+   "resourceId": "R0250",
+   "url": "https://www.sefaria.org/Sifra",
+   "language": null,
+   "languages": [
+    "he",
+    "en"
+   ],
+   "roles": {
+    "he": "original",
+    "en": "translation"
+   },
+   "partial": {},
+   "evidence": "sefaria-title-versions-and-counts",
+   "holdReason": "release check 2026-12-17: could not be measured: too many parts: 278"
+  }
+ ]
 }
