@@ -77,7 +77,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
   return (
     <li dir={he ? "rtl" : "ltr"} className="rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-4 py-3 shadow-[0_2px_8px_rgba(14,36,69,.06)]">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
           <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{entry.kindLabel}</p>
           <h2 className={entry.hebrew || entry.latin ? "mt-0.5 leading-snug" : "sr-only"}>
             {entry.hebrew ? <span lang="he" className="me-2 font-serif text-[21px] font-bold text-[#0e2445]">{entry.hebrew}</span> : null}
