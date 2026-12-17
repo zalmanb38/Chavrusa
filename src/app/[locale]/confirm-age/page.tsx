@@ -7,6 +7,7 @@ import { getSafetyContent } from "@/content/safety";
 import AuthCard from "@/components/AuthCard";
 import AgeConfirmForm from "@/components/AgeConfirmForm";
 import LogoutButton from "@/components/LogoutButton";
+import YourDataLink from "@/components/learning/YourDataLink";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 
 /**
@@ -76,6 +77,8 @@ export default async function ConfirmAgePage({
               {getSafetyContent(locale).title}
             </Link>
           </p>
+          {/* Download and delete need no confirmation; shown only where there can be data (see YourDataLink). */}
+          <YourDataLink />
         </div>
 
         <p className="text-[13px] leading-snug text-muted">{t("under18")}</p>

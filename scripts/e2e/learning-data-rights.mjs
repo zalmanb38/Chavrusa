@@ -139,7 +139,12 @@ for (const l of LOCALES) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   try {
-    await page.goto(`${APP}/${l}/learning/your-data`, { waitUntil: "networkidle0", timeout: 180000 });
+    // Arrive the way a member would: from the confirmation screen, by its link.
+    await page.goto(`${APP}/${l}/confirm-age`, { waitUntil: "networkidle0", timeout: 180000 });
+    const link = await page.evaluate((href) => { const a = document.querySelector(`main a[href="${href}"]`); const text = a?.textContent.trim(); a?.click(); return text; }, `/${l}/learning/your-data`);
+    check(`unconfirmed ${l} browser: the confirmation screen links to the data page`, link === t.yourDataH, link);
+    await page.waitForSelector("#data-h", { timeout: 60000 });
+    await page.waitForNetworkIdle({ idleTime: 500, timeout: 60000 }).catch(() => {});
     const info = await page.evaluate(() => ({ path: location.pathname, dir: document.documentElement.dir, wide: document.documentElement.scrollWidth > innerWidth + 1 }));
     check(`unconfirmed ${l} browser: stays on the page, ${l === "he" ? "right to left" : "left to right"}, no overflow`, info.path === `/${l}/learning/your-data` && info.dir === (l === "he" ? "rtl" : "ltr") && !info.wide, JSON.stringify(info));
     const press = (label) => page.evaluate((label) => { const b = [...document.querySelectorAll("button")].find((x) => x.textContent.trim() === label); b?.click(); return !!b; }, label);
