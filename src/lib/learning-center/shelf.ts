@@ -1,6 +1,6 @@
 // My Shelf: the rules that do not need a database.
 // Kept pure so they are tested without one; the database re-checks the same
-// limits (migration 0054) and is the last line of defence.
+// limits (migration 0063) and is the last line of defence.
 
 export const SHELF_STATUSES = ["saved", "learning", "done"] as const;
 export type ShelfStatus = (typeof SHELF_STATUSES)[number];
@@ -8,7 +8,7 @@ export type ShelfStatus = (typeof SHELF_STATUSES)[number];
 export const SHELF_KINDS = ["work", "resource", "pathway", "ref"] as const;
 export type ShelfKind = (typeof SHELF_KINDS)[number];
 
-/** Kept equal to the trigger and column check in migration 0054. */
+/** Kept equal to the trigger and column check in migration 0063. */
 export const MAX_SHELF_ITEMS = 500;
 export const MAX_NOTE_LENGTH = 500;
 export const SHELF_PAGE_SIZE = 20;

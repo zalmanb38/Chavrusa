@@ -5,7 +5,7 @@ import { KEY_PATTERN } from "@/lib/learning-center/item-key";
 import { isUuid, learningApi, libraryProjection, noStore, readJson, rpcFailure } from "@/lib/learning-center/server";
 
 /**
- * My Shelf writes. They run as the member and go through the database functions of migration 0054 (the gate, the
+ * My Shelf writes. They run as the member and go through the database functions of migration 0063 (the gate, the
  * member's standing, validation and the cap are enforced there); this route adds what the database cannot
  * know: that a key points at something in the Library catalogue today.
  */

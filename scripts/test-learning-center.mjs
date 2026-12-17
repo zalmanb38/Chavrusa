@@ -2,7 +2,7 @@
 //
 // My Learning Center, milestone LC-1/LC-2: item keys, My Shelf rules, private
 // settings, the Library-ID stability contract, four-locale copy, and static
-// checks on migration 0054 and the API routes. The database behaviour itself
+// checks on migration 0063 and the API routes. The database behaviour itself
 // (row-level security, the cap, the cascade) is exercised in
 // scripts/test-learning-center-db.mjs.
 import assert from "node:assert/strict";
@@ -49,7 +49,7 @@ test("malformed keys are refused", () => {
 });
 
 test("the key pattern is byte-for-byte the database check", () => {
-  const sql = read("supabase/migrations/0054_learning_center_foundations.sql");
+  const sql = read("supabase/migrations/0063_learning_center_foundations.sql");
   const m = sql.match(/item_key ~ '([^']+)'/);
   assert.ok(m, "migration has the item_key check");
   assert.equal(m[1], key.KEY_PATTERN.source.replace(/\\\//g, "/").replace(/^\^\(\?:/, "^(").replace(/\)\$$/, ")$"));
@@ -355,7 +355,7 @@ test("statuses, kinds and notes are validated, never coerced", () => {
 });
 
 test("the shelf and the database agree on the limits", () => {
-  const sql = read("supabase/migrations/0054_learning_center_foundations.sql");
+  const sql = read("supabase/migrations/0063_learning_center_foundations.sql");
   assert.match(sql, /char_length\(note\) <= 500/);
   assert.match(sql, />= 500/);
   assert.match(sql, /status in \('saved', 'learning', 'done'\)/);
@@ -461,10 +461,10 @@ test("every translation key the Learning pages use exists", () => {
   assert.deepEqual(missing, []);
 });
 
-// ---------- migration 0054, static checks ----------
+// ---------- migration 0063, static checks ----------
 
-test("migration 0054 keeps learning data owner-only", () => {
-  const sql = read("supabase/migrations/0054_learning_center_foundations.sql");
+test("migration 0063 keeps learning data owner-only", () => {
+  const sql = read("supabase/migrations/0063_learning_center_foundations.sql");
   for (const table of ["learning_settings", "shelf_items"]) {
     assert.match(sql, new RegExp(`alter table public\\.${table} enable row level security`));
     assert.match(sql, new RegExp(`revoke all on public\\.${table} from anon, authenticated`));

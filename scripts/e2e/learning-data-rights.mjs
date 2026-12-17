@@ -148,7 +148,7 @@ for (const confirmed of [true, false]) {
     check(`${who} ${l}: sees the suspension screen, not the data controls`, html.includes(messages[l].Common.suspendedTitle) && !hasCard(html));
   }
   await refusesWrites(who, "token-suspended", ON ? [403] : [404]);
-  // Unchanged by this correction: migration 0054 gives every signed-in owner these two, suspended or not.
+  // Unchanged by this correction: migration 0063 gives every signed-in owner these two, suspended or not.
   const exp = await call("/api/learning/export", { token: "token-suspended" });
   const data = await exp.json();
   check(`${who}: the download route still returns only their own data`, exp.status === 200 && data.shelf.length === 1 && data.shelf[0].note === "note-of-c", exp.status);

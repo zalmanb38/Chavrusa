@@ -18,7 +18,7 @@ import type { Projection, ReferenceRequest, Work } from "../library/types";
 
 export type ItemKind = "work" | "resource" | "pathway" | "ref";
 
-/** Kept equal to the check constraint in migration 0054. */
+/** Kept equal to the check constraint in migration 0063. */
 export const KEY_PATTERN =
   /^(?:work:W[0-9]{4,8}|resource:(?:R[0-9]{4,8}(?:-[A-Z0-9]{1,8})?|I[0-9]{2,6})|pathway:[A-Za-z0-9-]{1,40}|ref:W[0-9]{4,8}@(?:[1-9][0-9]{0,2}[ab]|[1-9][0-9]{0,2}(?::[1-9][0-9]{0,2}){0,2}))$/;
 
