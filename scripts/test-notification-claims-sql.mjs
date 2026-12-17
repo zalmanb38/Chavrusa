@@ -46,6 +46,8 @@ before(() => {
     create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
     create schema auth;
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+    create function public.is_admin() returns boolean language sql stable as $$ select auth.uid() = '99999999-9999-9999-9999-999999999999'::uuid $$;
+    grant execute on function public.is_admin() to authenticated;
     create table public.reports (id uuid primary key default gen_random_uuid(), reporter_id uuid not null, reported_id uuid not null,
       reason text not null default 'x', created_at timestamptz not null default now(), check (reporter_id <> reported_id));
     alter table public.reports enable row level security;
@@ -70,60 +72,112 @@ after(() => {
 
 const T = { skip: have ? false : "no local PostgreSQL" };
 const claim = (key, kind, written, extra = "") =>
-  `select public.claim_notification('${key}', '${kind}', ${written}${extra})`;
+  `select outcome || '|' || coalesce(token::text, '') from public.claim_notification('${key}', '${kind}', ${written}${extra})`;
+const outcome = (sql) => psql(sql).split("|")[0];
+const tokenOf = (sql) => psql(sql).split("|")[1];
+const finish = (key, token, status, detail = "null") => psql(`select public.finish_notification('${key}', '${token}', '${status}', ${detail})`);
+const statusOf = (key) => psql(`select status from public.notification_claims where key = '${key}'`);
+const stale = (key, interval = "5 minutes") => psql(`update public.notification_claims set claimed_at = now() - interval '${interval}' where key = '${key}'`);
+const RETRY = ", interval '10 minutes', interval '2 minutes', true, 3";
 
-test("20 concurrent workers claim the same notification: exactly one wins", T, async () => {
+test("20 concurrent workers claim the same notification: exactly one wins, with a token", T, async () => {
   const sql = claim("connect_request:A:1", "connect_request", "now()");
   const results = await Promise.all(Array.from({ length: 20 }, () => psqlAsync(sql)));
-  const outs = results.map((r) => r.out);
-  assert.equal(outs.filter((o) => o === "claimed").length, 1, JSON.stringify(results));
-  assert.equal(outs.filter((o) => o === "duplicate").length, 19);
+  const outs = results.map((r) => r.out.split("|"));
+  const winners = outs.filter((o) => o[0] === "claimed");
+  assert.equal(winners.length, 1, JSON.stringify(results));
+  assert.match(winners[0][1], /^[0-9a-f-]{36}$/);
+  assert.equal(outs.filter((o) => o[0] === "duplicate").length, 19);
 });
 
 test("a future-dated or stale event never qualifies as fresh", T, () => {
-  assert.equal(psql(claim("k:future", "x", "now() + interval '1 minute'")), "stale");
-  assert.equal(psql(claim("k:old", "x", "now() - interval '11 minutes'")), "stale");
-  assert.equal(psql(claim("k:null", "x", "null")), "stale");
+  assert.equal(outcome(claim("k:future", "x", "now() + interval '1 minute'")), "stale");
+  assert.equal(outcome(claim("k:old", "x", "now() - interval '11 minutes'")), "stale");
+  assert.equal(outcome(claim("k:null", "x", "null")), "stale");
   assert.equal(psql("select count(*) from public.notification_claims where key in ('k:future','k:old','k:null')"), "0");
 });
 
-test("interrupted member send: never resent automatically, recorded as unknown", T, () => {
-  assert.equal(psql(claim("m:1", "connect_request", "now()")), "claimed");
-  assert.equal(psql(claim("m:1", "connect_request", "now()")), "duplicate", "still in progress");
-  psql("update public.notification_claims set claimed_at = now() - interval '5 minutes' where key = 'm:1'");
-  assert.equal(psql(claim("m:1", "connect_request", "now()")), "duplicate", "stale claim is not retaken");
-  assert.equal(psql("select status from public.notification_claims where key = 'm:1'"), "unknown");
-  assert.equal(psql(claim("m:1", "connect_request", "now()")), "duplicate");
+test("interrupted member send: never resent, becomes unknown, appears in the review queue", T, () => {
+  assert.equal(outcome(claim("m:1", "connect_request", "now()")), "claimed");
+  assert.equal(outcome(claim("m:1", "connect_request", "now()")), "duplicate", "still in progress");
+  stale("m:1");
+  assert.equal(outcome(claim("m:1", "connect_request", "now()")), "duplicate", "stale claim is not retaken");
+  assert.equal(statusOf("m:1"), "unknown");
+  assert.equal(psql("select count(*) from public.notification_review_queue where key = 'm:1'"), "1");
 });
 
-test("interrupted admin alert: one re-take, then no more; concurrent re-take has one winner", T, async () => {
-  const retry = ", interval '10 minutes', interval '2 minutes', true, 2";
-  assert.equal(psql(claim("r:1", "report_alert", "now()", retry)), "claimed");
-  psql("update public.notification_claims set claimed_at = now() - interval '5 minutes' where key = 'r:1'");
-  const results = await Promise.all(Array.from({ length: 10 }, () => psqlAsync(claim("r:1", "report_alert", "now()", retry))));
-  assert.equal(results.filter((r) => r.out === "claimed").length, 1, JSON.stringify(results));
+test("attempt tokens: a replaced worker cannot finish or release the newer claim", T, () => {
+  const a = tokenOf(claim("t:1", "report_alert", "now()", RETRY));
+  stale("t:1");
+  const b = tokenOf(claim("t:1", "report_alert", "now()", RETRY));
+  assert.notEqual(a, b);
+  assert.equal(finish("t:1", a, "sent"), "f", "old token cannot finish");
+  assert.equal(finish("t:1", a, "released"), "f", "old token cannot release");
+  assert.equal(statusOf("t:1"), "claimed");
+  assert.equal(finish("t:1", b, "sent"), "t");
+  assert.equal(finish("t:1", b, "failed"), "f", "already final");
+});
+
+test("interrupted admin alert: concurrent re-take has one winner", T, async () => {
+  assert.equal(outcome(claim("r:1", "report_alert", "now()", RETRY)), "claimed");
+  stale("r:1");
+  const results = await Promise.all(Array.from({ length: 10 }, () => psqlAsync(claim("r:1", "report_alert", "now()", RETRY))));
+  assert.equal(results.filter((r) => r.out.startsWith("claimed")).length, 1, JSON.stringify(results));
   assert.equal(psql("select attempts from public.notification_claims where key = 'r:1'"), "2");
-  psql("update public.notification_claims set claimed_at = now() - interval '5 minutes' where key = 'r:1'");
-  assert.equal(psql(claim("r:1", "report_alert", "now()", retry)), "duplicate", "attempts exhausted");
 });
 
-test("finish: sent is final, released allows a fresh claim, bad status refused", T, () => {
-  assert.equal(psql(claim("f:1", "x", "now()")), "claimed");
-  assert.equal(psql("select public.finish_notification('f:1', 'sent', null)"), "t");
-  assert.equal(psql(claim("f:1", "x", "now()")), "duplicate");
-  assert.equal(psql("select public.finish_notification('f:1', 'failed', 'late')"), "f", "already final");
-  assert.equal(psql(claim("f:2", "x", "now()")), "claimed");
-  assert.equal(psql("select public.finish_notification('f:2', 'released', 'no key')"), "t");
-  assert.equal(psql(claim("f:2", "x", "now()")), "claimed", "released row can be claimed again");
-  assert.throws(() => psql("select public.finish_notification('f:2', 'bogus', null)"));
+test("retries are bounded across ALL attempts (released and interrupted together)", T, () => {
+  const t1 = tokenOf(claim("b:1", "report_alert", "now()", RETRY));      // attempt 1
+  assert.equal(finish("b:1", t1, "released"), "t");                       // confirmed not sent
+  const t2 = tokenOf(claim("b:1", "report_alert", "now()", RETRY));      // attempt 2 (released retry)
+  assert.ok(t2);
+  stale("b:1");
+  const t3 = tokenOf(claim("b:1", "report_alert", "now()", RETRY));      // attempt 3 (interrupted re-take)
+  assert.ok(t3);
+  assert.equal(finish("b:1", t3, "released"), "t");
+  assert.equal(outcome(claim("b:1", "report_alert", "now()", RETRY)), "duplicate", "three attempts used, no fourth");
+  assert.equal(statusOf("b:1"), "exhausted");
+  assert.equal(psql("select count(*) from public.notification_review_queue where key = 'b:1'"), "1");
 });
 
-test("claim functions are service-role only; the table has no member access", T, () => {
+test("released (confirmed not sent) may be retried by member kinds, bounded; ambiguous never", T, () => {
+  const t = tokenOf(claim("u:1", "connect_request", "now()"));
+  assert.equal(finish("u:1", t, "unknown", "'timeout'"), "t");
+  assert.equal(outcome(claim("u:1", "connect_request", "now()")), "duplicate", "ambiguous is never resent");
+  assert.equal(psql("select count(*) from public.notification_review_queue where key = 'u:1'"), "1");
+  const t2 = tokenOf(claim("u:2", "connect_request", "now()"));
+  assert.equal(finish("u:2", t2, "released", "'429'"), "t");
+  assert.equal(outcome(claim("u:2", "connect_request", "now()")), "claimed", "confirmed not dispatched: retry allowed");
+});
+
+test("finish: sent is final; refused is final; bad status refused", T, () => {
+  const t = tokenOf(claim("f:1", "x", "now()"));
+  assert.equal(finish("f:1", t, "sent"), "t");
+  assert.equal(outcome(claim("f:1", "x", "now()")), "duplicate");
+  const t2 = tokenOf(claim("f:2", "x", "now()"));
+  assert.equal(finish("f:2", t2, "failed", "'422'"), "t");
+  assert.equal(outcome(claim("f:2", "x", "now()")), "duplicate", "refused is final");
+  const t3 = tokenOf(claim("f:3", "x", "now()"));
+  assert.throws(() => finish("f:3", t3, "bogus"));
+});
+
+test("claim functions are service-role only; the table and queue have no member access", T, () => {
   const as = (role, sql) => psql(`set role ${role}; ${sql}`);
-  assert.throws(() => as("authenticated", "select public.claim_notification('x','x',now())"));
-  assert.throws(() => as("anon", "select public.claim_notification('x','x',now())"));
+  assert.throws(() => as("authenticated", "select * from public.claim_notification('x','x',now())"));
+  assert.throws(() => as("anon", "select * from public.claim_notification('x','x',now())"));
   assert.throws(() => as("authenticated", "select * from public.notification_claims"));
-  assert.equal(as("service_role", "select public.claim_notification('svc:1','x',now())").split("\n").pop(), "claimed");
+  assert.throws(() => as("authenticated", "select * from public.notification_review_queue"));
+  assert.match(as("service_role", "select outcome from public.claim_notification('svc:1','x',now())"), /claimed/);
+});
+
+test("admin review queue: admins only; resolving removes the item", T, () => {
+  const asAdmin = (sql) => psql(`begin; set local role authenticated; set local "request.jwt.claim.sub" = '99999999-9999-9999-9999-999999999999'; ${sql}; commit;`);
+  const asMember = (sql) => psql(`begin; set local role authenticated; set local "request.jwt.claim.sub" = '11111111-1111-1111-1111-111111111111'; ${sql}; commit;`);
+  assert.throws(() => asMember("select * from public.admin_notification_review_queue()"), /not_authorised/);
+  assert.throws(() => asMember("select public.admin_resolve_notification('m:1')"), /not_authorised/);
+  assert.match(asAdmin("select key from public.admin_notification_review_queue()"), /m:1/);
+  assert.match(asAdmin("select public.admin_resolve_notification('m:1', 'checked')"), /t/);
+  assert.doesNotMatch(asAdmin("select key from public.admin_notification_review_queue()"), /m:1/);
 });
 
 const U1 = "11111111-1111-1111-1111-111111111111";
@@ -175,4 +229,18 @@ test("deterministic race: a second insert waits for the first instead of countin
   await a2;
   assert.match(b2.err, /report_rate_limited/, "the second report of the same person must be refused");
   assert.equal(psql(`select count(*) from public.reports where reported_id = '${target(7)}'`), "1");
+});
+
+test("report timestamps are database-owned: back-dated and future-dated values are overwritten", T, () => {
+  psql("truncate public.reports");
+  psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(1)}', now() - interval '30 days')`));
+  psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(2)}', now() + interval '30 days')`));
+  assert.equal(psql("select count(*) from public.reports where created_at > now() - interval '1 minute' and created_at <= now()"), "2");
+});
+
+test("back-dating cannot evade the daily cap or the per-target rule", T, () => {
+  psql("truncate public.reports");
+  for (let i = 1; i <= 10; i++) psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(i)}', now() - interval '3 days')`));
+  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(50)}', now() - interval '3 days')`)), /report_rate_limited/);
+  assert.throws(() => psql(asMember(`insert into public.reports (reporter_id, reported_id, created_at) values ('${U1}', '${target(1)}', now() - interval '3 days')`)), /report_rate_limited/);
 });

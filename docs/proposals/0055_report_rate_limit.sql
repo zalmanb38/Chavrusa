@@ -13,6 +13,11 @@
 --  * Two concurrent inserts could both count 9 and both pass. A
 --    transaction-scoped advisory lock keyed on the reporter serialises the
 --    check and the insert per reporter.
+--  * created_at was client-writable: the insert policy checks only the
+--    reporter, so a member could back-date a report (hiding it from the
+--    24-hour counts and from the freshness check of admin alerts) or
+--    future-date one. The trigger now overwrites it with the database
+--    clock, so report timestamps are database-owned.
 --  * The existing per-target rule (report_rate_clear in the insert policy,
 --    one report per person per 24h) has the same race; the same locked
 --    section re-checks it, so concurrency cannot slip a second report on
@@ -28,6 +33,9 @@ declare
   v_cap constant integer := 10;  -- approved by the owner 2026-12-17
 begin
   perform pg_advisory_xact_lock(hashtextextended('report:' || new.reporter_id::text, 0));
+
+  -- Database-owned timestamp: whatever the client sent is discarded.
+  new.created_at := now();
 
   if (select count(*) from public.reports r
        where r.reporter_id = new.reporter_id
