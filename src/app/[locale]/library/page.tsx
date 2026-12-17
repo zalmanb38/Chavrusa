@@ -10,7 +10,7 @@ import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/cop
 import { loadLibrary, workSlug } from "@/lib/library/data";
 import { dafKey } from "@/lib/library/reference";
 import { normalizeTitle, searchWithReference, searchWorks, MAX_QUERY } from "@/lib/library/search";
-import { hostOf, sortSubjects, subjectSlug, workTitles } from "@/lib/library/view";
+import { SUPPLEMENTARY_SUBJECTS, hostOf, sortSubjects, subjectSlug, workTitles } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
 
 // The library is switched off unless it has been released (or is being
@@ -65,6 +65,8 @@ export default async function LibraryHome({ params, searchParams }: Props) {
   }
 
   const categories = sortSubjects([...new Set(lib.projection.works.map((w) => w.category))]);
+  const primary = categories.filter((c) => !SUPPLEMENTARY_SUBJECTS.includes(c));
+  const supplementary = categories.filter((c) => SUPPLEMENTARY_SUBJECTS.includes(c));
   const counts = new Map<string, number>();
   for (const w of lib.projection.works) counts.set(w.category, (counts.get(w.category) ?? 0) + 1);
 
@@ -89,6 +91,25 @@ export default async function LibraryHome({ params, searchParams }: Props) {
   const catLabel = (c: string) => libraryCategory(locale, c);
   const ways = browseCounts(lib.projection, "all");
   const shelf = (lib.projection.shelf ?? []).map((id) => lib.projection.works.find((w) => w.id === id)).filter((w): w is NonNullable<typeof w> => Boolean(w));
+
+  const subjectCard = (c: (typeof categories)[number]) => (
+              <li key={c}>
+                <Link
+                  href={`/library/subject/${subjectSlug(c)}`}
+                  dir={locale === "he" ? "rtl" : "ltr"}
+                  className="flex h-full min-h-44 flex-col items-center justify-center rounded-t-[80px] rounded-b-2xl border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] px-3 pb-5 pt-8 text-center shadow-[0_8px_22px_rgba(14,36,69,.18)] transition hover:border-[#e8cd8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                >
+                  <FormatIcon format="text" className="mb-2 h-7 w-7 text-[#e8cd8a]" />
+                  {locale === "he" ? null : (
+                    <span lang="he" dir="rtl" className="font-serif text-[26px] font-semibold leading-tight text-white">
+                      {libraryCategory("he", c)}
+                    </span>
+                  )}
+                  <span className={locale === "he" ? "font-serif text-[26px] font-semibold text-white" : "font-serif text-[19px] text-white"}>{catLabel(c)}</span>
+                  <span className="mt-1 text-[13.5px] text-[#e8cd8a]">{t("sefCount", { count: counts.get(c) ?? 0 })}</span>
+                </Link>
+              </li>
+  );
 
   return (
     <div className="bg-[#f7f8fa] pb-16">
@@ -223,26 +244,21 @@ export default async function LibraryHome({ params, searchParams }: Props) {
           </h2>
 <Ornament className="mt-2" />
           <ul dir="rtl" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {categories.map((c) => (
-              <li key={c}>
-                <Link
-                  href={`/library/subject/${subjectSlug(c)}`}
-                  dir={locale === "he" ? "rtl" : "ltr"}
-                  className="flex h-full min-h-44 flex-col items-center justify-center rounded-t-[80px] rounded-b-2xl border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] px-3 pb-5 pt-8 text-center shadow-[0_8px_22px_rgba(14,36,69,.18)] transition hover:border-[#e8cd8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
-                >
-                  <FormatIcon format="text" className="mb-2 h-7 w-7 text-[#e8cd8a]" />
-                  {locale === "he" ? null : (
-                    <span lang="he" dir="rtl" className="font-serif text-[26px] font-semibold leading-tight text-white">
-                      {libraryCategory("he", c)}
-                    </span>
-                  )}
-                  <span className={locale === "he" ? "font-serif text-[26px] font-semibold text-white" : "font-serif text-[19px] text-white"}>{catLabel(c)}</span>
-                  <span className="mt-1 text-[13.5px] text-[#e8cd8a]">{t("sefCount", { count: counts.get(c) ?? 0 })}</span>
-                </Link>
-              </li>
-            ))}
+            {primary.map(subjectCard)}
           </ul>
         </section>
+
+        {supplementary.length > 0 ? (
+          <section className="mt-12" aria-labelledby="supplementary-h">
+            <h2 id="supplementary-h" className="text-center font-serif text-2xl text-[#0e2445]">
+              {t("supplementaryH")}
+            </h2>
+            <Ornament className="mt-2" />
+            <ul dir="rtl" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {supplementary.map(subjectCard)}
+            </ul>
+          </section>
+        ) : null}
 
         {shelf.length > 0 ? (
           <section className="mt-12" aria-labelledby="shelf-h">

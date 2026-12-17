@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdminRequest, logAdminAction } from "@/lib/admin-api";
-import { PHOTO_BUCKET } from "@/lib/photos";
+import { deleteMemberAccount } from "@/lib/account-deletion";
 
 /**
  * The account-level admin actions: the ones that reach the login itself
@@ -48,36 +48,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "not_allowed" }, { status: 403 });
     }
 
-    // Read the file paths before the rows go: deleting the login
-    // cascades profile_photos away, and an unreferenced image left in
-    // the bucket would be a face the site still holds after being told
-    // to forget the person.
-    const { data: photos } = await admin
-      .from("profile_photos")
-      .select("storage_path")
-      .eq("id", userId);
+    const result = await deleteMemberAccount(admin, userId, {
+      // The admin button worked before the cleanup queue (proposed 0054c)
+      // existed; until it is applied, a missing queue table is logged, not
+      // fatal. Remove this once 0054c is live.
+      whenQueueMissing: "log",
+    });
 
-    const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
-
-    if (deleteError) {
-      console.error("Admin account delete failed", deleteError);
-      return NextResponse.json({ error: "delete_failed" }, { status: 500 });
-    }
-
-    const paths = (photos ?? [])
-      .map((photo) => photo.storage_path)
-      .filter((path): path is string => Boolean(path));
-
-    if (paths.length > 0) {
-      const { error: storageError } = await admin.storage
-        .from(PHOTO_BUCKET)
-        .remove(paths);
-
-      // The account is already gone, so this is not a failure to report
-      // back — but a file left behind is worth knowing about.
-      if (storageError) {
-        console.error("Photo cleanup after delete failed", storageError);
-      }
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: 500 });
     }
 
     await logAdminAction(admin, {
@@ -87,7 +66,10 @@ export async function POST(request: Request) {
       targetLabel: target.name ?? "",
     });
 
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({
+      ok: true,
+      photoCleanup: result.leftoverPaths.length > 0 ? "pending" : "done",
+    });
   }
 
   const { data: account, error: accountError } =

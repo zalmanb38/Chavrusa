@@ -1,0 +1,6737 @@
+{
+"batch": "LANG-01-hebrew-2",
+"count": 500,
+"note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
+"entries": [
+{
+"resourceId": "R0951",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0952",
+"url": "https://www.sefaria.org/Meiri_on_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0953",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0954",
+"url": "https://www.sefaria.org/Rashba_on_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0955",
+"url": "https://www.sefaria.org/Rashi_on_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.3413417355914402
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0956",
+"url": "https://www.sefaria.org/Rif_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0957",
+"url": "https://www.sefaria.org/Ritva_on_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0958",
+"url": "https://www.sefaria.org/Rosh_on_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0959",
+"url": "https://www.sefaria.org/Steinsaltz_on_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0960",
+"url": "https://www.sefaria.org/Tosafot_on_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.22207707380796862
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0961",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Eruvin_Second_Recension",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0962",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0963",
+"url": "https://www.sefaria.org/Meiri_on_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.03654970760233918
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0964",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0965",
+"url": "https://www.sefaria.org/Rashi_on_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.15829046299960428
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0966",
+"url": "https://www.sefaria.org/Rif_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.36496350364963503
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0967",
+"url": "https://www.sefaria.org/Ritva_on_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0968",
+"url": "https://www.sefaria.org/Rosh_on_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.072538860103627
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0969",
+"url": "https://www.sefaria.org/Steinsaltz_on_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0971",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0972",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5594405594405595
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0973",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0974",
+"url": "https://www.sefaria.org/Meiri_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.06993006993006994
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0975",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0976",
+"url": "https://www.sefaria.org/Rashi_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5565862708719851
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0977",
+"url": "https://www.sefaria.org/Rif_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0978",
+"url": "https://www.sefaria.org/Ritva_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0979",
+"url": "https://www.sefaria.org/Steinsaltz_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0980",
+"url": "https://www.sefaria.org/Tosafot_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.02421893921046258
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0981",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0982",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0983",
+"url": "https://www.sefaria.org/Meiri_on_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0984",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0985",
+"url": "https://www.sefaria.org/Rashi_on_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 4.288266825491363
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0986",
+"url": "https://www.sefaria.org/Rif_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0987",
+"url": "https://www.sefaria.org/Ritva_on_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8995502248875562
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0988",
+"url": "https://www.sefaria.org/Steinsaltz_on_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0989",
+"url": "https://www.sefaria.org/Tosafot_on_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.3544004725339634
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0990",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0991",
+"url": "https://www.sefaria.org/Meiri_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0992",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.4705882352941176
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0993",
+"url": "https://www.sefaria.org/Rashba_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0994",
+"url": "https://www.sefaria.org/Rashi_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5309063329541145
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0995",
+"url": "https://www.sefaria.org/Rif_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0996",
+"url": "https://www.sefaria.org/Rosh_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0997",
+"url": "https://www.sefaria.org/Steinsaltz_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0998",
+"url": "https://www.sefaria.org/Tosafot_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.049850448654037885
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R0999",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1000",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1001",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1002",
+"url": "https://www.sefaria.org/Meiri_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1003",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1004",
+"url": "https://www.sefaria.org/Rashba_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1005",
+"url": "https://www.sefaria.org/Rashi_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.4899955535793685
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1006",
+"url": "https://www.sefaria.org/Rif_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8695652173913043
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1007",
+"url": "https://www.sefaria.org/Ritva_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1008",
+"url": "https://www.sefaria.org/Steinsaltz_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1009",
+"url": "https://www.sefaria.org/Tosafot_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.30441400304414
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1010",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1011",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 6.3711911357340725
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1012",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1013",
+"url": "https://www.sefaria.org/Meiri_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1014",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1015",
+"url": "https://www.sefaria.org/Rashi_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 4.798099762470309
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1016",
+"url": "https://www.sefaria.org/Rif_Ta%27anit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1017",
+"url": "https://www.sefaria.org/Ritva_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1018",
+"url": "https://www.sefaria.org/Rosh_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1019",
+"url": "https://www.sefaria.org/Steinsaltz_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1020",
+"url": "https://www.sefaria.org/Tosafot_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.06565988181221273
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1021",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.22026431718061676
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1022",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1023",
+"url": "https://www.sefaria.org/Meiri_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1024",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1025",
+"url": "https://www.sefaria.org/Rashba_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1026",
+"url": "https://www.sefaria.org/Rashi_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 11.013719512195122
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1027",
+"url": "https://www.sefaria.org/Rif_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.1367521367521367
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1028",
+"url": "https://www.sefaria.org/Ritva_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5115089514066496
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1029",
+"url": "https://www.sefaria.org/Steinsaltz_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1030",
+"url": "https://www.sefaria.org/Tosafot_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.5771913861085836
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1031",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Megillah_First_Recension",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1032",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Megillah_Second_Recension",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1033",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1034",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1035",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1036",
+"url": "https://www.sefaria.org/Meiri_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1037",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1038",
+"url": "https://www.sefaria.org/Rashi_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1039",
+"url": "https://www.sefaria.org/Rif_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1040",
+"url": "https://www.sefaria.org/Ritva_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1041",
+"url": "https://www.sefaria.org/Steinsaltz_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1042",
+"url": "https://www.sefaria.org/Tosafot_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8655804480651732
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1043",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Moed_Katan",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1044",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 10.652920962199312
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1045",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1046",
+"url": "https://www.sefaria.org/Meiri_on_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1047",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1048",
+"url": "https://www.sefaria.org/Rashi_on_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 3.862660944206009
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1049",
+"url": "https://www.sefaria.org/Steinsaltz_on_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1050",
+"url": "https://www.sefaria.org/Tosafot_on_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5076142131979695
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1051",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Chagigah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1052",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1053",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Yevamot%3B_Alternate_Version",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1054",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1055",
+"url": "https://www.sefaria.org/Meiri_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1056",
+"url": "https://www.sefaria.org/Rashba_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1057",
+"url": "https://www.sefaria.org/Rashi_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.39215686274509803
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1058",
+"url": "https://www.sefaria.org/Rif_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1059",
+"url": "https://www.sefaria.org/Ritva_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1060",
+"url": "https://www.sefaria.org/Rosh_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1061",
+"url": "https://www.sefaria.org/Steinsaltz_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1062",
+"url": "https://www.sefaria.org/Tosafot_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.05101390128810101
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1063",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Yevamot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1064",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.12738853503184713
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1065",
+"url": "https://www.sefaria.org/Meiri_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1066",
+"url": "https://www.sefaria.org/Rashba_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.11862396204033215
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1067",
+"url": "https://www.sefaria.org/Rashi_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.4933946008041357
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1068",
+"url": "https://www.sefaria.org/Rif_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1069",
+"url": "https://www.sefaria.org/Ritva_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1070",
+"url": "https://www.sefaria.org/Rosh_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1071",
+"url": "https://www.sefaria.org/Steinsaltz_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1072",
+"url": "https://www.sefaria.org/Tosafot_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 4.696620062440614
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1073",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1074",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1075",
+"url": "https://www.sefaria.org/Meiri_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1076",
+"url": "https://www.sefaria.org/Ran_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.15713387806411064
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1077",
+"url": "https://www.sefaria.org/Rashba_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1078",
+"url": "https://www.sefaria.org/Rashi_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.26714158504007124
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1079",
+"url": "https://www.sefaria.org/Rif_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1080",
+"url": "https://www.sefaria.org/Ritva_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1081",
+"url": "https://www.sefaria.org/Rosh_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1082",
+"url": "https://www.sefaria.org/Steinsaltz_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1083",
+"url": "https://www.sefaria.org/Tosafot_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.14749262536873156
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1084",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Nedarim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1085",
+"url": "https://www.sefaria.org/Meiri_on_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1086",
+"url": "https://www.sefaria.org/Rashi_on_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 3.153692614770459
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1087",
+"url": "https://www.sefaria.org/Steinsaltz_on_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1088",
+"url": "https://www.sefaria.org/Tosafot_on_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.11741682974559686
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1089",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Nazir",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1090",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.16583747927031509
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1091",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1092",
+"url": "https://www.sefaria.org/Meiri_on_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1093",
+"url": "https://www.sefaria.org/Rashi_on_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.668358714043993
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1094",
+"url": "https://www.sefaria.org/Steinsaltz_on_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1095",
+"url": "https://www.sefaria.org/Tosafot_on_Sotah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.189465706707086
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1096",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1097",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1098",
+"url": "https://www.sefaria.org/Meiri_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1099",
+"url": "https://www.sefaria.org/Rashba_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1100",
+"url": "https://www.sefaria.org/Rashi_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.528977871443625
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1101",
+"url": "https://www.sefaria.org/Rif_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1102",
+"url": "https://www.sefaria.org/Rosh_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1103",
+"url": "https://www.sefaria.org/Steinsaltz_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1104",
+"url": "https://www.sefaria.org/Tosafot_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 7.183793149406904
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1105",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1106",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1107",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1108",
+"url": "https://www.sefaria.org/Meiri_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1109",
+"url": "https://www.sefaria.org/Rashba_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1110",
+"url": "https://www.sefaria.org/Rashi_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.802305802305803
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1111",
+"url": "https://www.sefaria.org/Rif_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.33670033670033667
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1112",
+"url": "https://www.sefaria.org/Ritva_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.1002004008016032
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1113",
+"url": "https://www.sefaria.org/Steinsaltz_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1114",
+"url": "https://www.sefaria.org/Tosafot_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.5471912667727996
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1115",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1116",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1117",
+"url": "https://www.sefaria.org/Meiri_on_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1118",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1119",
+"url": "https://www.sefaria.org/Rashba_on_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1120",
+"url": "https://www.sefaria.org/Rashi_on_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 3.268685988232731
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1121",
+"url": "https://www.sefaria.org/Rif_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1122",
+"url": "https://www.sefaria.org/Rosh_on_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.4149377593360996
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1123",
+"url": "https://www.sefaria.org/Steinsaltz_on_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1124",
+"url": "https://www.sefaria.org/Tosafot_on_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.9568397951719094
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1125",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Bava_Kamma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1126",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8818342151675485
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1127",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1128",
+"url": "https://www.sefaria.org/Meiri_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1129",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1130",
+"url": "https://www.sefaria.org/Rashba_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.6329113924050633
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1131",
+"url": "https://www.sefaria.org/Rashi_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.7905876788459265
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1132",
+"url": "https://www.sefaria.org/Rif_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1133",
+"url": "https://www.sefaria.org/Rosh_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.21097046413502107
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1134",
+"url": "https://www.sefaria.org/Steinsaltz_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.02729257641921397
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1135",
+"url": "https://www.sefaria.org/Tosafot_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.1092985318107667
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1136",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Bava_Metzia",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1137",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1138",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1139",
+"url": "https://www.sefaria.org/Meiri_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1140",
+"url": "https://www.sefaria.org/Rashba_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1141",
+"url": "https://www.sefaria.org/Rashbam_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.19579689335595873
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1142",
+"url": "https://www.sefaria.org/Rashi_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 6.764168190127971
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1143",
+"url": "https://www.sefaria.org/Rif_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.11641443538998836
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1144",
+"url": "https://www.sefaria.org/Rosh_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1145",
+"url": "https://www.sefaria.org/Steinsaltz_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1146",
+"url": "https://www.sefaria.org/Tosafot_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 7.196315486470926
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1147",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Bava_Batra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1148",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.9561752988047808
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1149",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1150",
+"url": "https://www.sefaria.org/Meiri_on_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1151",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1152",
+"url": "https://www.sefaria.org/Rashi_on_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.063013698630137
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1153",
+"url": "https://www.sefaria.org/Rif_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1154",
+"url": "https://www.sefaria.org/Rosh_on_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.5037593984962405
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1155",
+"url": "https://www.sefaria.org/Steinsaltz_on_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1156",
+"url": "https://www.sefaria.org/Tosafot_on_Sanhedrin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.11340835732356278
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1157",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1158",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1159",
+"url": "https://www.sefaria.org/Meiri_on_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1160",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1161",
+"url": "https://www.sefaria.org/Rashi_on_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 4.166666666666666
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1162",
+"url": "https://www.sefaria.org/Rif_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1163",
+"url": "https://www.sefaria.org/Ritva_on_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1164",
+"url": "https://www.sefaria.org/Steinsaltz_on_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1165",
+"url": "https://www.sefaria.org/Tosafot_on_Makkot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.16286644951140067
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1166",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1167",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1168",
+"url": "https://www.sefaria.org/Meiri_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1169",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1170",
+"url": "https://www.sefaria.org/Rashba_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1171",
+"url": "https://www.sefaria.org/Rashi_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.1795930404010617
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1172",
+"url": "https://www.sefaria.org/Rif_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1173",
+"url": "https://www.sefaria.org/Ritva_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1174",
+"url": "https://www.sefaria.org/Rosh_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1175",
+"url": "https://www.sefaria.org/Steinsaltz_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1176",
+"url": "https://www.sefaria.org/Tosafot_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1177",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8450704225352111
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1178",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.5113350125944585
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1179",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.7263922518159807
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1180",
+"url": "https://www.sefaria.org/Meiri_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1181",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1182",
+"url": "https://www.sefaria.org/Rashba_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.21231422505307856
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1183",
+"url": "https://www.sefaria.org/Rashi_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 3.4383954154727796
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1184",
+"url": "https://www.sefaria.org/Rif_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.3508771929824561
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1185",
+"url": "https://www.sefaria.org/Ritva_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.10822510822510822
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1186",
+"url": "https://www.sefaria.org/Rosh_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5102040816326531
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1187",
+"url": "https://www.sefaria.org/Steinsaltz_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1188",
+"url": "https://www.sefaria.org/Tosafot_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.258921791951405
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1189",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Avodah_Zarah_First_Recension",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1190",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Avodah_Zarah_Second_Recension",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1191",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Avodah_Zarah_Third_Recension",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1192",
+"url": "https://www.sefaria.org/Chidushei_Agadot_on_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1193",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1194",
+"url": "https://www.sefaria.org/Meiri_on_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1195",
+"url": "https://www.sefaria.org/Rabbeinu_Chananel_on_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1196",
+"url": "https://www.sefaria.org/Rashi_on_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.20725388601036268
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1197",
+"url": "https://www.sefaria.org/Steinsaltz_on_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1198",
+"url": "https://www.sefaria.org/Tosafot_on_Horayot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1199",
+"url": "https://www.sefaria.org/Rashi_on_Zevachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.2384421777718903
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1200",
+"url": "https://www.sefaria.org/Steinsaltz_on_Zevachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1201",
+"url": "https://www.sefaria.org/Tosafot_on_Zevachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.013540961408259987
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1202",
+"url": "https://www.sefaria.org/Rashi_on_Menachot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.2815819787533598
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1203",
+"url": "https://www.sefaria.org/Rif_Halakhot_Ketanot_%28Menachot%29",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1204",
+"url": "https://www.sefaria.org/Steinsaltz_on_Menachot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1205",
+"url": "https://www.sefaria.org/Tosafot_on_Menachot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.06224712107065049
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1206",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1207",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1208",
+"url": "https://www.sefaria.org/Meiri_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1209",
+"url": "https://www.sefaria.org/Rashba_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1210",
+"url": "https://www.sefaria.org/Rashi_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.1046924090402352
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1211",
+"url": "https://www.sefaria.org/Rif_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1212",
+"url": "https://www.sefaria.org/Ritva_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1213",
+"url": "https://www.sefaria.org/Rosh_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1214",
+"url": "https://www.sefaria.org/Steinsaltz_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1215",
+"url": "https://www.sefaria.org/Tosafot_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.0722739181497877
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1216",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1217",
+"url": "https://www.sefaria.org/Rashi_on_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.04849660523763337
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1218",
+"url": "https://www.sefaria.org/Rosh_on_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1219",
+"url": "https://www.sefaria.org/Steinsaltz_on_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1220",
+"url": "https://www.sefaria.org/Tosafot_on_Bekhorot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.01960015680125441
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1221",
+"url": "https://www.sefaria.org/Rashi_on_Arakhin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.4063388866314506
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1222",
+"url": "https://www.sefaria.org/Steinsaltz_on_Arakhin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1223",
+"url": "https://www.sefaria.org/Tosafot_on_Arakhin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.16605778811026237
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1224",
+"url": "https://www.sefaria.org/Rashi_on_Temurah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1225",
+"url": "https://www.sefaria.org/Steinsaltz_on_Temurah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1226",
+"url": "https://www.sefaria.org/Tosafot_on_Temurah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1227",
+"url": "https://www.sefaria.org/Rashi_on_Keritot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.04035512510088781
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1228",
+"url": "https://www.sefaria.org/Steinsaltz_on_Keritot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1229",
+"url": "https://www.sefaria.org/Tosafot_on_Keritot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1230",
+"url": "https://www.sefaria.org/Rashi_on_Meilah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1231",
+"url": "https://www.sefaria.org/Steinsaltz_on_Meilah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1232",
+"url": "https://www.sefaria.org/Tosafot_on_Meilah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1233",
+"url": "https://www.sefaria.org/Chiddushei_Ramban_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1234",
+"url": "https://www.sefaria.org/Chidushei_Halachot_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1235",
+"url": "https://www.sefaria.org/Meiri_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1236",
+"url": "https://www.sefaria.org/Rashba_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.468384074941452
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1237",
+"url": "https://www.sefaria.org/Rashi_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.19538188277087032
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1238",
+"url": "https://www.sefaria.org/Ritva_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1239",
+"url": "https://www.sefaria.org/Rosh_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1240",
+"url": "https://www.sefaria.org/Steinsaltz_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1241",
+"url": "https://www.sefaria.org/Tosafot_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.13181019332161686
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1242",
+"url": "https://www.sefaria.org/Tosafot_Rid_on_Niddah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1243",
+"url": "https://www.sefaria.org/Haamek_Davar_on_Genesis",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 38.90778533635677
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1245",
+"url": "https://www.sefaria.org/Kli_Yakar_on_Genesis",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 58.87323943661972
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1254",
+"url": "https://www.sefaria.org/Haamek_Davar_on_Exodus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 51.018744906275465
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1255",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Exodus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 71.54612386314422
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1256",
+"url": "https://www.sefaria.org/Kli_Yakar_on_Exodus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 21.63588390501319
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1257",
+"url": "https://www.sefaria.org/Malbim_on_Exodus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.256361017762842
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1259",
+"url": "https://www.sefaria.org/Or_HaChaim_on_Exodus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 42.45742092457421
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1260",
+"url": "https://www.sefaria.org/Ramban_on_Exodus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 59.96503496503497
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1261",
+"url": "https://www.sefaria.org/Rashbam_on_Exodus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 31.148867313915858
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1262",
+"url": "https://www.sefaria.org/Rashi_on_Exodus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 35.585585585585584
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1263",
+"url": "https://www.sefaria.org/Sforno_on_Exodus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 30.484646688864224
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1265",
+"url": "https://www.sefaria.org/Haamek_Davar_on_Leviticus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 51.3109756097561
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1266",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Leviticus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 56.15384615384615
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1267",
+"url": "https://www.sefaria.org/Kli_Yakar_on_Leviticus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 17.622208811104407
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1269",
+"url": "https://www.sefaria.org/Or_HaChaim_on_Leviticus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 37.613918806959404
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1270",
+"url": "https://www.sefaria.org/Ramban_on_Leviticus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 57.49318801089918
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1271",
+"url": "https://www.sefaria.org/Rashbam_on_Leviticus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 15.747188002142476
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1272",
+"url": "https://www.sefaria.org/Rashi_on_Leviticus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 61.62037037037037
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1273",
+"url": "https://www.sefaria.org/Sforno_on_Leviticus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 16.484089723526342
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1275",
+"url": "https://www.sefaria.org/Haamek_Davar_on_Numbers",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 51.860036832412526
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1276",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Numbers",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 37.77626657599456
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1277",
+"url": "https://www.sefaria.org/Kli_Yakar_on_Numbers",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 13.897280966767372
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1278",
+"url": "https://www.sefaria.org/Malbim_on_Numbers",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.11169024571854058
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1280",
+"url": "https://www.sefaria.org/Or_HaChaim_on_Numbers",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 31.778875849289683
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1281",
+"url": "https://www.sefaria.org/Ramban_on_Numbers",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 55.22302706824247
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1282",
+"url": "https://www.sefaria.org/Rashbam_on_Numbers",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 11.567610690067811
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1283",
+"url": "https://www.sefaria.org/Rashi_on_Numbers",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 24.74147836078131
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1284",
+"url": "https://www.sefaria.org/Sforno_on_Numbers",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 17.30506155950752
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1286",
+"url": "https://www.sefaria.org/Haamek_Davar_on_Deuteronomy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 52.062624254473164
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1287",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Deuteronomy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 56.200280767430975
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1288",
+"url": "https://www.sefaria.org/Kli_Yakar_on_Deuteronomy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 20.404984423676012
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1289",
+"url": "https://www.sefaria.org/Malbim_on_Deuteronomy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.36477331943720687
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1291",
+"url": "https://www.sefaria.org/Or_HaChaim_on_Deuteronomy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 33.91969407265774
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1292",
+"url": "https://www.sefaria.org/Ramban_on_Deuteronomy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 59.907120743034056
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1293",
+"url": "https://www.sefaria.org/Rashbam_on_Deuteronomy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 15.69767441860465
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1294",
+"url": "https://www.sefaria.org/Rashi_on_Deuteronomy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 64.74207288215807
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1295",
+"url": "https://www.sefaria.org/Sforno_on_Deuteronomy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 31.149012567324956
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1297",
+"url": "https://www.sefaria.org/Abarbanel_on_Joshua",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1298",
+"url": "https://www.sefaria.org/Malbim_on_Joshua",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 72.64895908111988
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1299",
+"url": "https://www.sefaria.org/Metzudat_David_on_Joshua",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.3577732518669383
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1300",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Joshua",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.07616146230007616
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1301",
+"url": "https://www.sefaria.org/Radak_on_Joshua",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.34965034965034963
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1302",
+"url": "https://www.sefaria.org/Ralbag_on_Joshua",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.09057971014492754
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1303",
+"url": "https://www.sefaria.org/Rashi_on_Joshua",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 25.051903114186853
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1304",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Joshua",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1305",
+"url": "https://www.sefaria.org/Abarbanel_on_Judges",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.0350140056022409
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1306",
+"url": "https://www.sefaria.org/Malbim_on_Judges",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 35.098155859607374
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1307",
+"url": "https://www.sefaria.org/Metzudat_David_on_Judges",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 13.168086754453912
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1308",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Judges",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 7.516105941302792
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1309",
+"url": "https://www.sefaria.org/Radak_on_Judges",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 6.351665375677769
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1310",
+"url": "https://www.sefaria.org/Ralbag_on_Judges",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.07961783439490447
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1311",
+"url": "https://www.sefaria.org/Rashi_on_Judges",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 34.80578827113481
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1312",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Judges",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1313",
+"url": "https://www.sefaria.org/Abarbanel_on_I_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.33482142857142855
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1314",
+"url": "https://www.sefaria.org/Malbim_on_I_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 71.2082262210797
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1315",
+"url": "https://www.sefaria.org/Metzudat_David_on_I_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 6.075635461872288
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1316",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_I_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1317",
+"url": "https://www.sefaria.org/Radak_on_I_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.934195064629847
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1318",
+"url": "https://www.sefaria.org/Ralbag_on_I_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.17152658662092624
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1319",
+"url": "https://www.sefaria.org/Rashi_on_I_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 36.829971181556196
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1321",
+"url": "https://www.sefaria.org/Abarbanel_on_II_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.13879250520471895
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1322",
+"url": "https://www.sefaria.org/Malbim_on_II_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 53.82293762575453
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1323",
+"url": "https://www.sefaria.org/Metzudat_David_on_II_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.49157303370786515
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1324",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_II_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1325",
+"url": "https://www.sefaria.org/Radak_on_II_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.48109965635738833
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1326",
+"url": "https://www.sefaria.org/Ralbag_on_II_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.21216407355021216
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1327",
+"url": "https://www.sefaria.org/Rashi_on_II_Samuel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 30.634715025906733
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1329",
+"url": "https://www.sefaria.org/Abarbanel_on_I_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 15.497769566230566
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1330",
+"url": "https://www.sefaria.org/Malbim_on_I_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 47.519769949676494
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1331",
+"url": "https://www.sefaria.org/Metzudat_David_on_I_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.1142857142857143
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1332",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_I_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.05324813631522897
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1333",
+"url": "https://www.sefaria.org/Radak_on_I_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.17201834862385323
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1334",
+"url": "https://www.sefaria.org/Ralbag_on_I_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.7867435158501441
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1335",
+"url": "https://www.sefaria.org/Rashi_on_I_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 33.018372703412076
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1336",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_I_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1337",
+"url": "https://www.sefaria.org/Abarbanel_on_II_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.05970149253731343
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1338",
+"url": "https://www.sefaria.org/Malbim_on_II_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.2533783783783784
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1339",
+"url": "https://www.sefaria.org/Metzudat_David_on_II_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.428384565075213
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1340",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_II_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.7914267434420987
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1341",
+"url": "https://www.sefaria.org/Radak_on_II_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.46885465505693236
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1342",
+"url": "https://www.sefaria.org/Ralbag_on_II_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.428868841082582
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1343",
+"url": "https://www.sefaria.org/Rashi_on_II_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 32.495164410058024
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1344",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_II_Kings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1345",
+"url": "https://www.sefaria.org/Abarbanel_on_Isaiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.1734258271077908
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1347",
+"url": "https://www.sefaria.org/Malbim_on_Isaiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.3265306122448979
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1348",
+"url": "https://www.sefaria.org/Metzudat_David_on_Isaiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.20642878207018578
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1349",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Isaiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1350",
+"url": "https://www.sefaria.org/Radak_on_Isaiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.12690355329949238
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1351",
+"url": "https://www.sefaria.org/Rashi_on_Isaiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 85.15132408575032
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1353",
+"url": "https://www.sefaria.org/Abarbanel_on_Jeremiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.39390756302521
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1354",
+"url": "https://www.sefaria.org/Malbim_on_Jeremiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.1246485473289598
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1355",
+"url": "https://www.sefaria.org/Metzudat_David_on_Jeremiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.18627755355479667
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1356",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Jeremiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1357",
+"url": "https://www.sefaria.org/Radak_on_Jeremiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.3002001334222815
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1358",
+"url": "https://www.sefaria.org/Rashi_on_Jeremiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 46.12244897959184
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1359",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Jeremiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.932551319648094
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1360",
+"url": "https://www.sefaria.org/Abarbanel_on_Ezekiel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1361",
+"url": "https://www.sefaria.org/Malbim_on_Ezekiel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.23515579071134626
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1362",
+"url": "https://www.sefaria.org/Metzudat_David_on_Ezekiel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.06680026720106881
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1363",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Ezekiel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1364",
+"url": "https://www.sefaria.org/Radak_on_Ezekiel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1365",
+"url": "https://www.sefaria.org/Rashi_on_Ezekiel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 61.618981158408936
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1366",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Ezekiel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.15710919088766695
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1367",
+"url": "https://www.sefaria.org/Abarbanel_on_Hosea",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8173784977908689
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1368",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Hosea",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1369",
+"url": "https://www.sefaria.org/Malbim_on_Hosea",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 93.42105263157895
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1370",
+"url": "https://www.sefaria.org/Metzudat_David_on_Hosea",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.2242152466367713
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1371",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Hosea",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1372",
+"url": "https://www.sefaria.org/Radak_on_Hosea",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1373",
+"url": "https://www.sefaria.org/Rashi_on_Hosea",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 94.53302961275627
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1374",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Hosea",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1375",
+"url": "https://www.sefaria.org/Abarbanel_on_Joel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 13.186813186813188
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1376",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Joel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.7751937984496124
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1377",
+"url": "https://www.sefaria.org/Malbim_on_Joel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 92.6829268292683
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1378",
+"url": "https://www.sefaria.org/Metzudat_David_on_Joel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1379",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Joel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1380",
+"url": "https://www.sefaria.org/Radak_on_Joel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1381",
+"url": "https://www.sefaria.org/Rashi_on_Joel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 70.0
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1382",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Joel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1383",
+"url": "https://www.sefaria.org/Abarbanel_on_Amos",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 12.368421052631579
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1384",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Amos",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1385",
+"url": "https://www.sefaria.org/Malbim_on_Amos",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 88.75
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1386",
+"url": "https://www.sefaria.org/Metzudat_David_on_Amos",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1387",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Amos",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1388",
+"url": "https://www.sefaria.org/Radak_on_Amos",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.9230769230769231
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1389",
+"url": "https://www.sefaria.org/Rashi_on_Amos",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 78.84615384615384
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1390",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Amos",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1391",
+"url": "https://www.sefaria.org/Abarbanel_on_Jonah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 31.932773109243694
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1392",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Jonah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 34.523809523809526
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1394",
+"url": "https://www.sefaria.org/Metzudat_David_on_Jonah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.9047619047619049
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1395",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Jonah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1396",
+"url": "https://www.sefaria.org/Radak_on_Jonah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 23.91304347826087
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1397",
+"url": "https://www.sefaria.org/Rashi_on_Jonah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 57.608695652173914
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1399",
+"url": "https://www.sefaria.org/Abarbanel_on_Micah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1400",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Micah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1401",
+"url": "https://www.sefaria.org/Malbim_on_Micah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 81.53846153846153
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1402",
+"url": "https://www.sefaria.org/Metzudat_David_on_Micah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.7299270072992701
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1403",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Micah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1404",
+"url": "https://www.sefaria.org/Radak_on_Micah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1405",
+"url": "https://www.sefaria.org/Rashi_on_Micah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 71.8875502008032
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1406",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Micah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1407",
+"url": "https://www.sefaria.org/Abarbanel_on_Nahum",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1408",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Nahum",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.8301886792452833
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1410",
+"url": "https://www.sefaria.org/Metzudat_David_on_Nahum",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1411",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Nahum",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1412",
+"url": "https://www.sefaria.org/Radak_on_Nahum",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1415",
+"url": "https://www.sefaria.org/Abarbanel_on_Habakkuk",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1416",
+"url": "https://www.sefaria.org/Malbim_on_Habakkuk",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 90.32258064516128
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1417",
+"url": "https://www.sefaria.org/Metzudat_David_on_Habakkuk",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1418",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Habakkuk",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1419",
+"url": "https://www.sefaria.org/Radak_on_Habakkuk",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1420",
+"url": "https://www.sefaria.org/Rashi_on_Habakkuk",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 94.07894736842105
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1421",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Habakkuk",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1422",
+"url": "https://www.sefaria.org/Abarbanel_on_Zephaniah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1423",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Zephaniah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1425",
+"url": "https://www.sefaria.org/Metzudat_David_on_Zephaniah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8064516129032258
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1426",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Zephaniah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1427",
+"url": "https://www.sefaria.org/Radak_on_Zephaniah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1428",
+"url": "https://www.sefaria.org/Rashi_on_Zephaniah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 71.05263157894737
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1429",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Zephaniah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1430",
+"url": "https://www.sefaria.org/Abarbanel_on_Zechariah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.22271714922048996
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1431",
+"url": "https://www.sefaria.org/Malbim_on_Zechariah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 84.14634146341463
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1432",
+"url": "https://www.sefaria.org/Metzudat_David_on_Zechariah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.7751937984496124
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1433",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Zechariah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.3929273084479371
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1434",
+"url": "https://www.sefaria.org/Radak_on_Zechariah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 10.44776119402985
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1435",
+"url": "https://www.sefaria.org/Rashi_on_Zechariah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 74.1869918699187
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1436",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Zechariah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.47393364928909953
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1437",
+"url": "https://www.sefaria.org/Abarbanel_on_Malachi",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1438",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Malachi",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.9615384615384616
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1440",
+"url": "https://www.sefaria.org/Metzudat_David_on_Malachi",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1441",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Malachi",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.7352941176470588
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1442",
+"url": "https://www.sefaria.org/Radak_on_Malachi",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.4388489208633095
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1443",
+"url": "https://www.sefaria.org/Rashi_on_Malachi",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 74.13793103448276
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1444",
+"url": "https://www.sefaria.org/Targum_Jonathan_on_Malachi",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.454545454545454
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1445",
+"url": "https://www.sefaria.org/Aramaic_Targum_to_Psalms",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 14.48357736446379
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1446",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Psalms",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 51.738732555479295
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1447",
+"url": "https://www.sefaria.org/Malbim_on_Psalms",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.4050769646232784
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1448",
+"url": "https://www.sefaria.org/Metzudat_David_on_Psalms",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5072463768115941
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1449",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Psalms",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.03833620854897451
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1450",
+"url": "https://www.sefaria.org/Radak_on_Psalms",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 13.225343448841501
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1451",
+"url": "https://www.sefaria.org/Rashi_on_Psalms",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 50.01001401962748
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1452",
+"url": "https://www.sefaria.org/Aramaic_Targum_to_Proverbs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1453",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Proverbs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.191765980498375
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1454",
+"url": "https://www.sefaria.org/Malbim_on_Proverbs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 87.12065136935603
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1455",
+"url": "https://www.sefaria.org/Metzudat_David_on_Proverbs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.29784065524944153
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1456",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Proverbs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1457",
+"url": "https://www.sefaria.org/Ralbag_on_Proverbs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1458",
+"url": "https://www.sefaria.org/Rashi_on_Proverbs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 65.2027027027027
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1459",
+"url": "https://www.sefaria.org/Aramaic_Targum_to_Job",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.09345794392523366
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1460",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Job",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1461",
+"url": "https://www.sefaria.org/Malbim_on_Job",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 66.6365280289331
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1462",
+"url": "https://www.sefaria.org/Metzudat_David_on_Job",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1463",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Job",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1464",
+"url": "https://www.sefaria.org/Ralbag_on_Job",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1465",
+"url": "https://www.sefaria.org/Ramban_on_Job",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 50.0
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1466",
+"url": "https://www.sefaria.org/Rashi_on_Job",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 69.84499765147957
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1468",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Song_of_Songs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1470",
+"url": "https://www.sefaria.org/Metzudat_David_on_Song_of_Songs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.5208333333333333
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1471",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Song_of_Songs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1472",
+"url": "https://www.sefaria.org/Ralbag_on_Song_of_Songs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1474",
+"url": "https://www.sefaria.org/Sforno_on_Song_of_Songs",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1476",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Ruth",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.1049723756906076
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1477",
+"url": "https://www.sefaria.org/Malbim_on_Ruth",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 77.77777777777779
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1478",
+"url": "https://www.sefaria.org/Ralbag_Ruth",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1479",
+"url": "https://www.sefaria.org/Rashi_on_Ruth",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 46.36871508379888
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1481",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Lamentations",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 53.86473429951691
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1482",
+"url": "https://www.sefaria.org/Rashi_on_Lamentations",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 63.86554621848739
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1484",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Ecclesiastes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.3048780487804878
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1485",
+"url": "https://www.sefaria.org/Metzudat_David_on_Ecclesiastes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.17889087656529518
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+}
+]
+}

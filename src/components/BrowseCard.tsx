@@ -85,7 +85,7 @@ export default function BrowseCard({
     // The right rail this used to carry put Connect about 700px from the
     // name it belonged to and left the other half of every row empty;
     // the actions now sit under the words they act on.
-    <li className="flex flex-col border-t border-border py-4 transition-colors hover:bg-surface">
+    <li className="royal-card flex flex-col px-6 py-5">
       {/* Photo and words side by side, the words free to wrap in their
           own column: a long name and a column of tags should not drag
           the face away from the line it belongs to. */}

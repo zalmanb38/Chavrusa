@@ -7,4 +7,6 @@ export interface StudySession {
   scheduled_at: string;
   status: SessionStatus;
   note: string;
+  /** Version stamp: lets an action refuse to overwrite a newer state. */
+  updated_at: string;
 }

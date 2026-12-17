@@ -1,0 +1,121 @@
+// Retrieval over the approved Torah Library projection. The assistant is
+// grounded only in catalogue entries (titles, references, providers, links):
+// no publisher text is ever read, stored, indexed or sent. The server, not
+// the model, decides which sources exist and what their links are.
+
+import { normalizeTitle, searchWithReference, searchWorks, type Index } from "../library/search";
+import { workSlug } from "../library/view";
+import type { Projection, Resource, Work } from "../library/types";
+
+export interface Source {
+  /** Short id the model cites ("S1"). */
+  id: string;
+  kind: "work" | "resource";
+  title: string;
+  hebrewTitle: string | null;
+  category: string | null;
+  /** Work sources: internal library path without locale. Resources: https URL. */
+  href: string;
+  provider: string | null;
+  format: string | null;
+  referenceLabel: string | null;
+}
+
+export const MAX_WORKS = 4;
+export const MAX_RESOURCES_PER_WORK = 3;
+export const MAX_SOURCES = 12;
+
+const STOP = new Set(["the", "a", "an", "of", "in", "on", "for", "to", "and", "is", "what", "where", "how", "do", "does", "i", "my", "me", "with", "about", "find", "learn", "study", "explain", "help"]);
+
+/** Candidate title phrases: the whole question, then every 1-4 word window. */
+function phrases(question: string): string[] {
+  const words = normalizeTitle(question).split(" ").filter(Boolean);
+  const out = new Set<string>();
+  if (words.length > 0 && words.length <= 6) out.add(words.join(" "));
+  for (let size = Math.min(4, words.length); size >= 1; size--) {
+    for (let i = 0; i + size <= words.length; i++) {
+      const slice = words.slice(i, i + size);
+      if (slice.every((w) => STOP.has(w))) continue;
+      if (size === 1 && (STOP.has(slice[0]) || slice[0].length < 3)) continue;
+      out.add(slice.join(" "));
+    }
+  }
+  return [...out];
+}
+
+export function retrieveSources(projection: Projection, index: Index, question: string): Source[] {
+  const found = new Map<string, Work>();
+  for (const phrase of phrases(question)) {
+    const result = searchWithReference(index, phrase);
+    const hits = result.reference ? [result.reference.work] : searchWorks(index, phrase).slice(0, 2);
+    for (const work of hits) {
+      if (!found.has(work.id)) found.set(work.id, work);
+      if (found.size >= MAX_WORKS) break;
+    }
+    if (found.size >= MAX_WORKS) break;
+  }
+
+  const byWork = new Map<string, Resource[]>();
+  for (const r of projection.resources) {
+    if (!/^https:\/\//.test(r.url)) continue;
+    for (const a of r.associations) {
+      if (!found.has(a.workId)) continue;
+      const list = byWork.get(a.workId) ?? [];
+      list.push(r);
+      byWork.set(a.workId, list);
+    }
+  }
+
+  const sources: Source[] = [];
+  const push = (s: Omit<Source, "id">) => {
+    if (sources.length < MAX_SOURCES) sources.push({ id: `S${sources.length + 1}`, ...s });
+  };
+  for (const work of found.values()) {
+    push({
+      kind: "work",
+      title: work.title,
+      hebrewTitle: work.hebrewTitle,
+      category: work.category,
+      href: `/library/${workSlug(work)}`,
+      provider: null,
+      format: null,
+      referenceLabel: null,
+    });
+    const list = (byWork.get(work.id) ?? [])
+      .slice()
+      .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
+      .slice(0, MAX_RESOURCES_PER_WORK);
+    for (const r of list) {
+      const assoc = r.associations.find((a) => a.workId === work.id);
+      push({
+        kind: "resource",
+        title: r.title,
+        hebrewTitle: null,
+        category: work.category,
+        href: r.url,
+        provider: r.provider,
+        format: r.format,
+        referenceLabel: assoc?.referenceLabel ?? null,
+      });
+    }
+  }
+  return sources;
+}
+
+/** The sources as the compact block the model sees. Metadata only. */
+export function sourcesBlock(sources: readonly Source[]): string {
+  return sources
+    .map((s) =>
+      [
+        s.id,
+        s.kind,
+        JSON.stringify(s.title),
+        s.hebrewTitle ? JSON.stringify(s.hebrewTitle) : "",
+        s.category ?? "",
+        s.provider ?? "",
+        s.format ?? "",
+        s.referenceLabel ?? "",
+      ].join(" | "),
+    )
+    .join("\n");
+}

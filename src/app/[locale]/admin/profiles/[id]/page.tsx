@@ -110,7 +110,7 @@ export default async function AdminProfileDetailPage({
     supabase
       .from("profiles")
       .select(
-        "id, name, languages, study_languages, topics, topic_other, topic_detail, level, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, city, country, region, neighborhood, meeting_spot, preference, availability, phone, phone_verified, is_active, suspended, is_admin, created_at",
+        "id, name, languages, study_languages, topics, topic_other, topic_detail, level, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, city, country, region, neighborhood, meeting_spot, preference, availability, phone_verified, is_active, suspended, is_admin, created_at",
       )
       .eq("id", id)
       .maybeSingle(),
@@ -156,7 +156,19 @@ export default async function AdminProfileDetailPage({
     notFound();
   }
 
-  const p = profile as FullProfile;
+  // The number is not a column members' sessions can select, and an admin's
+  // is one of those, so it is read with the service role alongside the
+  // account lookup above.
+  const { data: phoneRow } = await createAdminClient()
+    .from("profiles")
+    .select("phone")
+    .eq("id", id)
+    .maybeSingle();
+
+  const p = {
+    ...(profile as Omit<FullProfile, "phone">),
+    phone: (phoneRow as { phone: string | null } | null)?.phone ?? null,
+  } as FullProfile;
   const c = contact as ContactInfo | null;
 
   const status = p.suspended

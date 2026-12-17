@@ -114,7 +114,7 @@ export default async function MatchDetailPage({
 
   const { data: sessions } = await supabase
     .from("study_sessions")
-    .select("id, connect_request_id, proposed_by, scheduled_at, status, note")
+    .select("id, connect_request_id, proposed_by, scheduled_at, status, note, updated_at")
     .eq("connect_request_id", id)
     .order("scheduled_at", { ascending: true });
 

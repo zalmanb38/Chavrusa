@@ -1,0 +1,5897 @@
+{
+"batch": "LANG-01-hebrew-3",
+"count": 500,
+"note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
+"entries": [
+{
+"resourceId": "R1486",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Ecclesiastes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.19455252918287938
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1487",
+"url": "https://www.sefaria.org/Ralbag_on_Ecclesiastes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1489",
+"url": "https://www.sefaria.org/Aramaic_Targum_to_Esther",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.7964071856287425
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1490",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Esther",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.56657223796034
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1491",
+"url": "https://www.sefaria.org/Malbim_on_Esther",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 4.0625
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1492",
+"url": "https://www.sefaria.org/Ralbag_Esther",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.09606147934678194
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1493",
+"url": "https://www.sefaria.org/Rashi_on_Esther",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 41.340782122905026
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1494",
+"url": "https://www.sefaria.org/Targum_Sheni_on_Esther",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 44.516129032258064
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1495",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Daniel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 32.16689098250337
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1496",
+"url": "https://www.sefaria.org/Malbim_on_Daniel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 78.92561983471074
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1497",
+"url": "https://www.sefaria.org/Metzudat_David_on_Daniel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1498",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Daniel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1499",
+"url": "https://www.sefaria.org/Rashi_on_Daniel",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 83.70044052863436
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1500",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Ezra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1501",
+"url": "https://www.sefaria.org/Malbim_on_Ezra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 29.00355871886121
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1502",
+"url": "https://www.sefaria.org/Metzudat_David_on_Ezra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1503",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Ezra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1504",
+"url": "https://www.sefaria.org/Ralbag_on_Ezra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1505",
+"url": "https://www.sefaria.org/Rashi_on_Ezra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 57.543391188251
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1506",
+"url": "https://www.sefaria.org/Ibn_Ezra_on_Nehemiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.12658227848101267
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1507",
+"url": "https://www.sefaria.org/Malbim_on_Nehemiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 28.987341772151897
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1508",
+"url": "https://www.sefaria.org/Metzudat_David_on_Nehemiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.10319917440660474
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1509",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_Nehemiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1510",
+"url": "https://www.sefaria.org/Ralbag_on_Nehemiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1511",
+"url": "https://www.sefaria.org/Rashi_on_Nehemiah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 56.53266331658291
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1512",
+"url": "https://www.sefaria.org/Malbim_on_I_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.053304904051172705
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1513",
+"url": "https://www.sefaria.org/Metzudat_David_on_I_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.05070993914807302
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1514",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_I_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1515",
+"url": "https://www.sefaria.org/Radak_on_I_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 61.03017689906348
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1516",
+"url": "https://www.sefaria.org/Ralbag_on_I_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1517",
+"url": "https://www.sefaria.org/Rashi_on_I_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 32.9430548163917
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1518",
+"url": "https://www.sefaria.org/Targum_of_I_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.302226935312832
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1519",
+"url": "https://www.sefaria.org/Malbim_on_II_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1520",
+"url": "https://www.sefaria.org/Metzudat_David_on_II_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1521",
+"url": "https://www.sefaria.org/Metzudat_Zion_on_II_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.054764512595837894
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1522",
+"url": "https://www.sefaria.org/Radak_on_II_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 16.181914331041778
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1523",
+"url": "https://www.sefaria.org/Ralbag_on_II_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1524",
+"url": "https://www.sefaria.org/Rashi_on_II_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 40.0
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1525",
+"url": "https://www.sefaria.org/Targum_of_II_Chronicles",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1526",
+"url": "https://www.sefaria.org/Shulchan_Arukh,_Introduction",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1529",
+"url": "https://www.sefaria.org/Shulchan_Arukh,_Choshen_Mishpat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 15.624153804494991
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1541",
+"url": "https://www.sefaria.org/Mishneh_Torah,_The_Chosen_Temple",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 54.01459854014598
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1543",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Admission_into_the_Sanctuary",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.7210884353741496
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1547",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Sacrifices_Rendered_Unfit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.4492753623188406
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1549",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Trespass",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.9607843137254901
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1552",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Nazariteship",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 4.3478260869565215
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1556",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Ritual_Slaughter",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 6.093189964157706
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1558",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Ownerless_Property_and_Gifts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 13.24200913242009
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1561",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Slaves",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 85.34482758620689
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1562",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Paschal_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1564",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Firstlings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 7.317073170731707
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1566",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Offerings_for_Those_with_Incomplete_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1577",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Inheritances",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 7.6923076923076925
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1583",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Damages_to_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 20.833333333333336
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1584",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Theft",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 27.480916030534353
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1589",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Testimony",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 13.872832369942195
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1591",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Mourning",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 9.836065573770492
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1593",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Defilement_by_a_Corpse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 3.6585365853658534
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1595",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Defilement_by_Leprosy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 22.413793103448278
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1596",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Those_Who_Defile_Bed_or_Seat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1597",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Other_Sources_of_Defilement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1598",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Defilement_of_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.9305019305019304
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1599",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Vessels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 4.645476772616137
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1611",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Diverse_Species",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 4.395604395604396
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1613",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Heave_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.993690851735016
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1614",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Tithes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 3.571428571428571
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1615",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Second_Tithes_and_Fourth_Year%27s_Fruit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.0309278350515463
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1617",
+"url": "https://www.sefaria.org/Mishneh_Torah,_Sabbatical_Year_and_the_Jubilee",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 13.83399209486166
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1621",
+"url": "https://www.sefaria.org/Devarim_Rabbah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 89.44444444444444
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1622",
+"url": "https://www.sefaria.org/Shir_HaShirim_Rabbah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 86.36363636363636
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1625",
+"url": "https://www.sefaria.org/Kohelet_Rabbah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 76.33802816901408
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1627",
+"url": "https://www.sefaria.org/Ruth_Rabbah_%28Lerner%29",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1628",
+"url": "https://www.sefaria.org/Malbim_on_Leviticus",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.28537250347656623
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1629",
+"url": "https://www.sefaria.org/Sifrei_Aggadah_on_Esther",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1630",
+"url": "https://www.sefaria.org/Chafetz_Chaim_on_Sifra",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.883597883597884
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1815",
+"url": "https://www.sefaria.org/Derashat_Shabbat_HaGadol",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1816",
+"url": "https://www.sefaria.org/Derush_al_HaTorah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1817",
+"url": "https://www.sefaria.org/Gevurot_Hashem",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 3.1062355658198615
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1818",
+"url": "https://www.sefaria.org/Netzach_Yisrael",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 51.70807453416149
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1819",
+"url": "https://www.sefaria.org/Tiferet_Yisrael",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.7396449704142012
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1873",
+"url": "https://www.sefaria.org/Be%27er_HaGolah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1874",
+"url": "https://www.sefaria.org/Ner_Mitzvah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 45.24987629886195
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R1989",
+"url": "https://www.sefaria.org/Talmud_Eser_HaSefirot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 6.8678825241887145
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2054",
+"url": "https://www.sefaria.org/Ba%27er_Hetev_on_Shulchan_Arukh,_Orach_Chayim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.053782717820007174
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2055",
+"url": "https://www.sefaria.org/Ba%27er_Hetev_on_Shulchan_Arukh,_Yoreh_De%27ah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.0423728813559322
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2056",
+"url": "https://www.sefaria.org/Ba%27er_Hetev_on_Shulchan_Arukh,_Even_HaEzer",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2057",
+"url": "https://www.sefaria.org/Ba%27er_Hetev_on_Shulchan_Arukh,_Choshen_Mishpat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.03198464736926275
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2058",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Foundations_of_the_Torah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2059",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Human_Dispositions",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.7194244604316548
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2060",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Torah_Study",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2061",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2062",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Repentance",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.8849557522123894
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2063",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Reading_the_Shema",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2064",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2065",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Blessings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2066",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Sabbath",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2067",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2068",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Rest_on_the_Tenth_of_Tishrei",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2069",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Rest_on_a_Holiday",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2070",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2071",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2072",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Sanctification_of_the_New_Month",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2073",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Fasts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2074",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2075",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Marriage",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2076",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Divorce",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2077",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Levirate_Marriage_and_Release",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2078",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Forbidden_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2079",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Ritual_Slaughter",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2080",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Oaths",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2081",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Vows",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2082",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Nazariteship",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2083",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Appraisals_and_Devoted_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2084",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2085",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2086",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2087",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Sacrifices_Rendered_Unfit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2088",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2089",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Paschal_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2090",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Festival_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2091",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Firstlings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2092",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Offerings_for_Unintentional_Transgressions",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2093",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Offerings_for_Those_with_Incomplete_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2094",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Substitution",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2095",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Damages_to_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2096",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Theft",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2097",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Robbery_and_Lost_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2098",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_One_Who_Injures_a_Person_or_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2099",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Sales",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2100",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Ownerless_Property_and_Gifts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2101",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Neighbors",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2102",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Agents_and_Partners",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2103",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Slaves",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2104",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Hiring",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2105",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Borrowing_and_Deposit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2106",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Creditor_and_Debtor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2107",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Plaintiff_and_Defendant",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2108",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Inheritances",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2109",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2110",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Testimony",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2111",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Rebels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2112",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Mourning",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2113",
+"url": "https://www.sefaria.org/Lechem_Mishneh_on_Mishneh_Torah,_Kings_and_Wars",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2114",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Sabbath",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.1400560224089636
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2115",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2116",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Rest_on_the_Tenth_of_Tishrei",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2117",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Rest_on_a_Holiday",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2118",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2119",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2120",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Fasts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2121",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2122",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Marriage",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2123",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Divorce",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2124",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Levirate_Marriage_and_Release",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2125",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Forbidden_Intercourse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2126",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Forbidden_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2127",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Ritual_Slaughter",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2128",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Damages_to_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2129",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Theft",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2130",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Robbery_and_Lost_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.4166666666666667
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2131",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_One_Who_Injures_a_Person_or_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2132",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Sales",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2133",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Ownerless_Property_and_Gifts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.2631578947368421
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2134",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Neighbors",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2135",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Hiring",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2136",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Borrowing_and_Deposit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2137",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Creditor_and_Debtor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2138",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Plaintiff_and_Defendant",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2139",
+"url": "https://www.sefaria.org/Maggid_Mishneh_on_Mishneh_Torah,_Inheritances",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2140",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Torah_Study",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2141",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2142",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Repentance",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2143",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Fringes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2144",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Blessings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2145",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Sabbath",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2146",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Rest_on_a_Holiday",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2147",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2148",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Marriage",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2149",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Divorce",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2150",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Levirate_Marriage_and_Release",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2151",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Virgin_Maiden",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2152",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Woman_Suspected_of_Infidelity",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2153",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Forbidden_Intercourse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2154",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Forbidden_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2155",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Ritual_Slaughter",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2156",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Oaths",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2157",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Vows",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2158",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Nazariteship",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2159",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Appraisals_and_Devoted_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2160",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Diverse_Species",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2161",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Gifts_to_the_Poor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2162",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Heave_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2163",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Tithes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2164",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Second_Tithes_and_Fourth_Year%27s_Fruit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2165",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2166",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Sabbatical_Year_and_the_Jubilee",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2167",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_The_Chosen_Temple",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2168",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2169",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Admission_into_the_Sanctuary",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2170",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2171",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Sacrificial_Procedure",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2172",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2173",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Sacrifices_Rendered_Unfit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2174",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2175",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Trespass",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2176",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Paschal_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2177",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Festival_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2178",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Firstlings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2179",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Offerings_for_Unintentional_Transgressions",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2180",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Offerings_for_Those_with_Incomplete_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2181",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Substitution",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2182",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Defilement_by_a_Corpse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2183",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Red_Heifer",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2184",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Defilement_by_Leprosy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2185",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Those_Who_Defile_Bed_or_Seat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2186",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Other_Sources_of_Defilement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2187",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Defilement_of_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2188",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Vessels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2189",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Immersion_Pools",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2190",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Theft",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2191",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Robbery_and_Lost_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2192",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_One_Who_Injures_a_Person_or_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2193",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Murderer_and_the_Preservation_of_Life",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2194",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Sales",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2195",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Ownerless_Property_and_Gifts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2196",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Neighbors",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2197",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Agents_and_Partners",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2198",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Slaves",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2199",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Hiring",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2200",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Borrowing_and_Deposit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2201",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Creditor_and_Debtor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2202",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Plaintiff_and_Defendant",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2203",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Inheritances",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2204",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2205",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Testimony",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2206",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Rebels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2207",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Mourning",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2208",
+"url": "https://www.sefaria.org/Mishneh_LaMelech_on_Mishneh_Torah,_Kings_and_Wars",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2284",
+"url": "https://www.sefaria.org/Ran_on_Shabbat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2285",
+"url": "https://www.sefaria.org/Ran_on_Pesachim",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2286",
+"url": "https://www.sefaria.org/Ran_on_Yoma",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2287",
+"url": "https://www.sefaria.org/Ran_on_Sukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2288",
+"url": "https://www.sefaria.org/Ran_on_Beitzah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2289",
+"url": "https://www.sefaria.org/Ran_on_Rosh_Hashanah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2290",
+"url": "https://www.sefaria.org/Ran_on_Taanit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2291",
+"url": "https://www.sefaria.org/Ran_on_Megillah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2292",
+"url": "https://www.sefaria.org/Ran_on_Ketubot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2293",
+"url": "https://www.sefaria.org/Ran_on_Gittin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2294",
+"url": "https://www.sefaria.org/Ran_on_Kiddushin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2295",
+"url": "https://www.sefaria.org/Ran_on_Shevuot",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2296",
+"url": "https://www.sefaria.org/Ran_on_Avodah_Zarah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.273972602739726
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2297",
+"url": "https://www.sefaria.org/Ran_on_Chullin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2380",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Torah_Study",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 5.263157894736842
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2381",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 12.727272727272727
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2382",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Repentance",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 10.236220472440944
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2383",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Reading_the_Shema",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2384",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2385",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2386",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Fringes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2387",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Blessings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2388",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Circumcision",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2389",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Sabbath",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2390",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2391",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Rest_on_a_Holiday",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2392",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2393",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2394",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Sheqel_Dues",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2395",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Fasts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2396",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2397",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Marriage",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2398",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Divorce",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2399",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Levirate_Marriage_and_Release",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2400",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Virgin_Maiden",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2401",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Woman_Suspected_of_Infidelity",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2402",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Forbidden_Intercourse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2403",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Forbidden_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2404",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Ritual_Slaughter",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2405",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Oaths",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2406",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Vows",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2407",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Nazariteship",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2408",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Appraisals_and_Devoted_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2409",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Diverse_Species",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2410",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Gifts_to_the_Poor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2411",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Heave_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2412",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Tithes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2413",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Second_Tithes_and_Fourth_Year%27s_Fruit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2414",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2415",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Sabbatical_Year_and_the_Jubilee",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2416",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_The_Chosen_Temple",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2417",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2418",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Admission_into_the_Sanctuary",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2419",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2420",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Sacrificial_Procedure",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2421",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2422",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Sacrifices_Rendered_Unfit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2423",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Trespass",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2424",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Paschal_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2425",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Festival_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2426",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Firstlings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2427",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Offerings_for_Unintentional_Transgressions",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2428",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Offerings_for_Those_with_Incomplete_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2429",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Substitution",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2430",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Defilement_by_a_Corpse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2431",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Red_Heifer",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2432",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Defilement_by_Leprosy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2433",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Those_Who_Defile_Bed_or_Seat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2434",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Other_Sources_of_Defilement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2435",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Defilement_of_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2436",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Vessels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2437",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Immersion_Pools",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2438",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Damages_to_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2439",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Theft",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2440",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Robbery_and_Lost_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2441",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_One_Who_Injures_a_Person_or_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2442",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Murderer_and_the_Preservation_of_Life",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2443",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Sales",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2444",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Ownerless_Property_and_Gifts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2445",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Neighbors",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2446",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Agents_and_Partners",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2447",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Slaves",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2448",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Hiring",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2449",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Borrowing_and_Deposit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2450",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Creditor_and_Debtor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2451",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Plaintiff_and_Defendant",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2452",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Inheritances",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2453",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2454",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Testimony",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2455",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Rebels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.1627906976744187
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2456",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Mourning",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2457",
+"url": "https://www.sefaria.org/Hasagot_HaRa%27avad_on_Mishneh_Torah,_Kings_and_Wars",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2458",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Foundations_of_the_Torah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2459",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Human_Dispositions",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2460",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Torah_Study",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.2875536480686696
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2461",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.4716981132075472
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2462",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Repentance",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2463",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Reading_the_Shema",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2464",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 1.4705882352941175
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2465",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2466",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Fringes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2467",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Blessings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2468",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Circumcision",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2469",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sabbath",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.0796812749003984
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2470",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Eruvin",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2471",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Rest_on_a_Holiday",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2472",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2473",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2474",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sheqel_Dues",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2475",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Fasts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2476",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Scroll_of_Esther_and_Hanukkah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2477",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Marriage",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2478",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Divorce",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2479",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Levirate_Marriage_and_Release",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2480",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Virgin_Maiden",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2481",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Woman_Suspected_of_Infidelity",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2482",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Forbidden_Intercourse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.10626992561105207
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2483",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Forbidden_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2484",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Ritual_Slaughter",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2485",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Oaths",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2486",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vows",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2487",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Nazariteship",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2488",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Appraisals_and_Devoted_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2489",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Diverse_Species",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2490",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Gifts_to_the_Poor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2491",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Heave_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2492",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Tithes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2493",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Second_Tithes_and_Fourth_Year%27s_Fruit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2494",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2495",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sabbatical_Year_and_the_Jubilee",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2496",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Chosen_Temple",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2497",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2498",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Admission_into_the_Sanctuary",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2499",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2500",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sacrificial_Procedure",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2501",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2502",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sacrifices_Rendered_Unfit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2503",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2504",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Trespass",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2505",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Paschal_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2506",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Festival_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2507",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Firstlings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2508",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Offerings_for_Unintentional_Transgressions",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2509",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Offerings_for_Those_with_Incomplete_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2510",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Substitution",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2511",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Defilement_by_a_Corpse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2512",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Red_Heifer",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2513",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Defilement_by_Leprosy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2514",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Those_Who_Defile_Bed_or_Seat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2515",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Other_Sources_of_Defilement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2516",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Defilement_of_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2517",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Vessels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2518",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Immersion_Pools",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2519",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Damages_to_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2520",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Theft",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2521",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Robbery_and_Lost_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2522",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_One_Who_Injures_a_Person_or_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2523",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Murderer_and_the_Preservation_of_Life",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 0.56657223796034
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2524",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Sales",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2525",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Ownerless_Property_and_Gifts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2526",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Neighbors",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2527",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Agents_and_Partners",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2528",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Slaves",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2529",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Hiring",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2530",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Borrowing_and_Deposit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2531",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Creditor_and_Debtor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2532",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Plaintiff_and_Defendant",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2533",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Inheritances",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2534",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2535",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Testimony",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2536",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Rebels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2537",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Mourning",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2538",
+"url": "https://www.sefaria.org/Kessef_Mishneh_on_Mishneh_Torah,_Kings_and_Wars",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {
+"en": {
+"role": "translation",
+"percent": 2.2304832713754648
+}
+},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2539",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Foundations_of_the_Torah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2540",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Human_Dispositions",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2541",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Torah_Study",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2542",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2543",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Repentance",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2544",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Reading_the_Shema",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2545",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2546",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2547",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Fringes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2548",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Blessings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2549",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Circumcision",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2550",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Sabbath",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2551",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Rest_on_the_Tenth_of_Tishrei",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2552",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Rest_on_a_Holiday",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2553",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Leavened_and_Unleavened_Bread",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2554",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Shofar,_Sukkah_and_Lulav",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2555",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Sheqel_Dues",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2556",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Sanctification_of_the_New_Month",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2557",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Marriage",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2558",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Divorce",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2559",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Levirate_Marriage_and_Release",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2560",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Virgin_Maiden",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2561",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Woman_Suspected_of_Infidelity",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2562",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Forbidden_Intercourse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2563",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Forbidden_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2564",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Ritual_Slaughter",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2565",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Oaths",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2566",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Vows",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2567",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Nazariteship",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2568",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Appraisals_and_Devoted_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2569",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Diverse_Species",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2570",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Gifts_to_the_Poor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2571",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Heave_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2572",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Tithes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2573",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Second_Tithes_and_Fourth_Year%27s_Fruit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2574",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_First_Fruits_and_other_Gifts_to_Priests_Outside_the_Sanctuary",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2575",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Sabbatical_Year_and_the_Jubilee",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2576",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_The_Chosen_Temple",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2577",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Vessels_of_the_Sanctuary_and_Those_who_Serve_Therein",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2578",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Admission_into_the_Sanctuary",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2579",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Things_Forbidden_on_the_Altar",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2580",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Sacrificial_Procedure",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2581",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Daily_Offerings_and_Additional_Offerings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2582",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Sacrifices_Rendered_Unfit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2583",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Service_on_the_Day_of_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2584",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Trespass",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2585",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Paschal_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2586",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Festival_Offering",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2587",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Firstlings",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2588",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Offerings_for_Unintentional_Transgressions",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2589",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Offerings_for_Those_with_Incomplete_Atonement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2590",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Substitution",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2591",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Defilement_by_a_Corpse",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2592",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Red_Heifer",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2593",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Defilement_by_Leprosy",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2594",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Those_Who_Defile_Bed_or_Seat",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2595",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Other_Sources_of_Defilement",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2596",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Defilement_of_Foods",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2597",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Vessels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2598",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Immersion_Pools",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2599",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Damages_to_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2600",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Theft",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2601",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Robbery_and_Lost_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2602",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_One_Who_Injures_a_Person_or_Property",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2603",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Murderer_and_the_Preservation_of_Life",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2604",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Sales",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2605",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Ownerless_Property_and_Gifts",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2606",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Neighbors",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2607",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Agents_and_Partners",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2608",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Slaves",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2609",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Hiring",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2610",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Borrowing_and_Deposit",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2611",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Creditor_and_Debtor",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2612",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Plaintiff_and_Defendant",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2613",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Inheritances",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2614",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_their_Jurisdiction",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2615",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Testimony",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2616",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Rebels",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2617",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Mourning",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2618",
+"url": "https://www.sefaria.org/Kiryat_Sefer_on_Mishneh_Torah,_Kings_and_Wars",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2619",
+"url": "https://www.sefaria.org/Migdal_Oz_on_Mishneh_Torah,_Foundations_of_the_Torah",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2620",
+"url": "https://www.sefaria.org/Migdal_Oz_on_Mishneh_Torah,_Human_Dispositions",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2621",
+"url": "https://www.sefaria.org/Migdal_Oz_on_Mishneh_Torah,_Torah_Study",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2622",
+"url": "https://www.sefaria.org/Migdal_Oz_on_Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2623",
+"url": "https://www.sefaria.org/Migdal_Oz_on_Mishneh_Torah,_Repentance",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2624",
+"url": "https://www.sefaria.org/Migdal_Oz_on_Mishneh_Torah,_Reading_the_Shema",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2625",
+"url": "https://www.sefaria.org/Migdal_Oz_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2626",
+"url": "https://www.sefaria.org/Migdal_Oz_on_Mishneh_Torah,_Tefillin,_Mezuzah_and_the_Torah_Scroll",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+},
+{
+"resourceId": "R2627",
+"url": "https://www.sefaria.org/Migdal_Oz_on_Mishneh_Torah,_Fringes",
+"language": "he",
+"languages": null,
+"roles": {
+"he": "original"
+},
+"partial": {},
+"evidence": "sefaria-title-versions-and-counts"
+}
+]
+}

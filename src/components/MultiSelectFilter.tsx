@@ -92,7 +92,7 @@ export default function MultiSelectFilter({
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen((v) => !v)}
-          className={`flex items-center gap-2 border px-3 py-2 text-start text-[13.5px] whitespace-nowrap focus:outline-none ${
+          className={`flex min-h-[44px] items-center gap-2 border px-3 py-2 text-start text-[13.5px] whitespace-nowrap focus:outline-none ${
             selected.length > 0
               ? "border-primary bg-slate-100 text-slate-600"
               : "border-border hover:bg-surface"

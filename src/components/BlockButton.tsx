@@ -36,7 +36,8 @@ export default function BlockButton({
 
     setBlocking(false);
 
-    if (insertError) {
+    // Already blocked (another tab, or a second tap): the goal is met.
+    if (insertError && insertError.code !== "23505") {
       setError(insertError.message);
       return;
     }

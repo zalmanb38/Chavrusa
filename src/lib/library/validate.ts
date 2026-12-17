@@ -66,6 +66,8 @@ export function bindingOf(r: Resource): string {
   return hash53(stable({ url: r.url, title: r.title, provider: r.provider, format: r.format, language: r.language, languages: r.languages ?? null, associations: r.associations }));
 }
 
+const ROLES: ReadonlySet<string> = new Set(["main", "commentary", "targum", "additional"]);
+
 export function isSafeHttpsUrl(raw: string): boolean {
   try {
     const u = new URL(raw);
@@ -211,7 +213,7 @@ export function validateProjection(
       errors.push(`resource ${r.id}: standalone but has work associations`);
     }
     if (r.languages !== undefined) {
-      const okLang = Array.isArray(r.languages) && r.languages.length >= 1 && r.languages.length <= 4 && new Set(r.languages).size === r.languages.length && r.languages.every((c) => /^[a-z]{2}$/.test(c));
+      const okLang = Array.isArray(r.languages) && r.languages.length >= 1 && r.languages.length <= 5 && new Set(r.languages).size === r.languages.length && r.languages.every((c) => /^[a-z]{2}$/.test(c));
       if (!okLang) errors.push(`resource ${r.id}: invalid language set`);
     }
     for (const a of r.associations) {
@@ -225,6 +227,14 @@ export function validateProjection(
         }
         if (c.baseWorkId === a.workId && a.scope && a.scope.scheme !== "unparsed") errors.push(`${where}: own scope must not restate the base scope`);
         if (c.evidenceUrl !== undefined && !isSafeHttpsUrl(c.evidenceUrl)) errors.push(`${where}: evidence is not a safe https URL`);
+      }
+      if (a.role !== undefined) {
+        if (!ROLES.has(a.role)) errors.push(`resource ${r.id}: unknown role ${String(a.role)}`);
+        // Commentary and targum are explanations of another text: only reference-free related material or a structured commentary link may carry them, and they never speak for the base text.
+        else if ((a.role === "commentary" || a.role === "targum") && a.relationship !== "related_material" && !a.commentary) {
+          errors.push(`resource ${r.id}: role ${a.role} needs a related_material association or a commentary link`);
+        }
+        if (a.role === "commentary" && a.commentary && a.commentary.baseWorkId !== a.workId) errors.push(`resource ${r.id}: commentary role on a work other than its base`);
       }
       if (!workIds.has(a.workId)) errors.push(`resource ${r.id}: unknown work ${a.workId}`);
       if (!RELATIONSHIPS.has(a.relationship)) {

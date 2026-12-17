@@ -63,14 +63,16 @@ test("match page reconciles sends and incoming rows during read writes", {
         }
       } else if (req.method === "POST") {
         insertCount++;
-        result = [sent]; // The next thread GET deliberately lags the insert.
+        const posted = JSON.parse(await new Promise(r => { let b = ""; req.on("data", c => { b += c; }); req.on("end", () => r(b || "{}")); }));
+        sent.id = posted.id ?? sent.id; result = [sent]; // The next thread GET deliberately lags the insert.
       } else if (req.method === "HEAD") {
         let count = rows.filter(r => r.sender_id !== viewer && !r.read_at).length;
         if (params.has("created_at")) count = rateLimited ? 1000 : 0;
         // Suppress the optional notification path inside the test transport.
         if (req.headers.apikey === "synthetic-admin") count = 0;
         res.setHeader("Content-Range", `*/${count}`);
-      } else if (params.has("read_at")) result = rows.filter(r => !r.read_at);
+      } else if (params.has("id")) result = rows.filter(r => r.id === params.get("id").slice(3)); // idempotent-send lookup
+      else if (params.has("read_at")) result = rows.filter(r => !r.read_at);
       else if (params.get("connect_request_id") === "eq." + match) result = rows;
     }
     res.setHeader("Content-Type", "application/json");
@@ -99,7 +101,7 @@ test("match page reconciles sends and incoming rows during read writes", {
   }
   const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN });
   t.after(() => browser.close());
-  const context = await browser.newContext();
+  const context = await browser.newContext({ timezoneId: "Pacific/Auckland", locale: "en-US" });
   const page = await context.newPage();
   const session = { access_token: "synthetic", refresh_token: "synthetic",
     expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: viewer } };
@@ -132,6 +134,9 @@ test("match page reconciles sends and incoming rows during read writes", {
     input.form.requestSubmit();
   });
   const bodies = page.locator("ol li bdi");
+  // Times are shown in the viewer's own zone, not the server's (UTC):
+  // 00:00:01Z on 1 Jan is 1:00 PM in Auckland (NZDT).
+  assert.match(await page.locator("ol li span").first().textContent(), /Jan 1, 2026.*1:00\s?PM/);
   await page.getByText(second.body, { exact: true }).waitFor();
   assert.deepEqual(await bodies.allTextContents(), [first.body, second.body, sent.body]);
   assert.equal(writeCount, 1);

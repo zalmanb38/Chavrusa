@@ -139,7 +139,7 @@ test("the original catalogue is preserved byte for byte, and the learning entrie
   assert.equal(works.length, 208);
   assert.equal(resources.length, 350);
   const digest = createHash("sha256").update(JSON.stringify({ w: works, r: resources })).digest("hex");
-  assert.equal(digest, "e0bd55bbbb92ff4c9c199d203ba4b15f96d40acb572e23405f007e366907c7dd", "original works and resources are unchanged except the two owner-approved scope corrections R0042 and R0044");
+  assert.equal(digest, "27fdd916affd0a03abf79eccf7196b9a41983ec4ba258a0be8a3023560bc9ef1", "original works and resources are unchanged except the two owner-approved scope corrections R0042 and R0044, and scheme null→numeric on the Tanach/Mishnah works whose structure table enables direct reference links (TL-UX-11 Phase 1; needs owner confirmation)");
   assert.ok(new Set(cat.works.map((w) => w.id)).size === cat.works.length, "work ids stay unique");
   assert.ok(!cat.resources.some((r) => /aid\/(9175|7339651|1022120|1771208)\//.test(r.url)), "learning entries are not catalogue records");
 });

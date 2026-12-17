@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { MAX_MESSAGE_LENGTH } from "@/lib/messages";
+import { MAX_MESSAGE_LENGTH, isMessageId } from "@/lib/messages";
 import { deliver } from "@/lib/notifications";
 
 /**
@@ -38,11 +38,28 @@ export async function POST(request: Request) {
     typeof payload?.requestId === "string" ? payload.requestId : "";
   const body = typeof payload?.body === "string" ? payload.body.trim() : "";
 
+  // The browser's own id for this send, kept across retries of the same
+  // text. Optional, so older pages keep working.
+  const clientId = payload?.id === undefined ? null : payload.id;
+  if (clientId !== null && !isMessageId(clientId)) {
+    return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  }
+
   if (!requestId || !body) {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
   if (body.length > MAX_MESSAGE_LENGTH) {
     return NextResponse.json({ error: "too_long" }, { status: 400 });
+  }
+
+  // A retry of a send that did arrive: answer with the stored message and
+  // do nothing else (no second row, no second notification, no rate cost).
+  // Read on the caller's own session, so only their own thread can match.
+  if (clientId) {
+    const stored = await findStoredSend(supabase, clientId, requestId, user.id);
+    if (stored) {
+      return NextResponse.json({ ok: true, id: stored.id, created_at: stored.created_at });
+    }
   }
 
   const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
@@ -69,11 +86,20 @@ export async function POST(request: Request) {
   const { data, error } = await supabase
     .from("messages")
     .insert({
+      ...(clientId ? { id: clientId } : {}),
       connect_request_id: requestId,
       sender_id: user.id,
       body,
     })
     .select("id, created_at");
+
+  if (error && error.code === "23505" && clientId) {
+    // Two copies of the same retry raced: the other one stored it.
+    const stored = await findStoredSend(supabase, clientId, requestId, user.id);
+    if (stored) {
+      return NextResponse.json({ ok: true, id: stored.id, created_at: stored.created_at });
+    }
+  }
 
   if (error) {
     console.error("Message send failed", error);
@@ -93,6 +119,22 @@ export async function POST(request: Request) {
     id: inserted?.id ?? null,
     created_at: inserted?.created_at ?? null,
   });
+}
+
+async function findStoredSend(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  id: string,
+  requestId: string,
+  senderId: string,
+): Promise<{ id: string; created_at: string } | null> {
+  const { data } = await supabase
+    .from("messages")
+    .select("id, created_at")
+    .eq("id", id)
+    .eq("connect_request_id", requestId)
+    .eq("sender_id", senderId)
+    .maybeSingle();
+  return data ?? null;
 }
 
 async function notifyIfFirstUnread(requestId: string, senderId: string) {
