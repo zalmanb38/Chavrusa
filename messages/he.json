@@ -423,6 +423,7 @@
     "statusWaiting": "ממתין/ה ל-{name}",
     "confirm": "אישור",
     "suggestDifferentTime": "הצעת זמן אחר",
+    "counterSaveFailed": "לא הצלחנו לשמור את המועד שהוצע. הפרטים שהוזנו נשמרו בטופס. אפשר לנסות שוב.",
     "cancel": "ביטול",
     "withdraw": "משיכת ההצעה",
     "contactRevealedTitle": "הכל מוכן להתחברות",

@@ -64,10 +64,10 @@ test("lost response and failed re-read: unknown", async () => {
   const db = fakeDb([base()]);
   db.failWrite = "commit-then-throw";
   db.failRead = "throw";
-  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter), "unknown");
+  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter, 0), "unknown");
   db.failRead = "error";
   db.failWrite = "throw";
-  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter), "unknown");
+  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter, 0), "unknown");
 });
 
 test("you cannot confirm or counter your own proposal", async () => {
@@ -101,4 +101,19 @@ test("proposal: saved, error, and lost-response recovery without a duplicate", a
   db.failWrite = "throw";
   assert.equal((await proposeSession(db.client, input)).outcome, "error");
   assert.equal(db.rows.length, 0);
+});
+
+test("a failed re-read is retried before the outcome is unknown", async () => {
+  const db = fakeDb([base()]);
+  db.failWrite = "commit-then-throw";
+  let n = 0;
+  const real = db.client.from;
+  db.client.from = (t) => {
+    const f = real(t);
+    const sel = f.select;
+    f.select = (c) => { if (++n < 3) db.failRead = "throw"; else db.failRead = null; return sel(c); };
+    return f;
+  };
+  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter, 0), "recovered");
+  assert.equal(db.reads, 3);
 });

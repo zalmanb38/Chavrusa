@@ -13,10 +13,10 @@ const { act } = React;
 const { createRoot } = require("react-dom/client");
 const h = React.createElement;
 
-const state = { refreshes: 0, notifications: [], db: null };
+const state = { refreshes: 0, notifications: [], db: null, messages: null };
 const mocks = {
   "next-intl": {
-    useTranslations: (ns) => (key) => `${ns}.${key}`,
+    useTranslations: (ns) => (key) => (state.messages ? state.messages[ns][key] : `${ns}.${key}`),
     useFormatter: () => ({
       // The real provider formats in the SERVER's zone unless told otherwise.
       dateTime: (d, o = {}) =>
@@ -30,6 +30,7 @@ const mocks = {
   "@/components/UserText": { default: ({ children }) => h("span", null, children) },
   "@/components/SafetyReminder": { default: () => null },
 };
+loadTsx("lib/session-actions.ts", mocks).rereadConfig.delayMs = 0;
 const SessionCard = loadTsx("components/SessionCard.tsx", mocks).default;
 const ProposeSessionForm = loadTsx("components/ProposeSessionForm.tsx", mocks).default;
 
@@ -68,7 +69,7 @@ function setup(rows) {
 const card = (r) => h("ul", null, h(SessionCard, { session: { ...r }, currentUserId: "me", otherUserName: "Dovid" }));
 
 async function openCounter(c) {
-  await click(byText(c, "Schedule.suggestDifferentTime"));
+  await click(byText(c, state.messages ? state.messages.Schedule.suggestDifferentTime : "Schedule.suggestDifferentTime"));
   return c.querySelector('input[type="datetime-local"]');
 }
 
@@ -82,7 +83,7 @@ test("failed counter save keeps the editor and the entered time, shows the error
   await submit(c.querySelector("form"));
   await flush();
   assert.equal(c.querySelector('input[type="datetime-local"]')?.value, typed);
-  assert.match(c.querySelector('[role="alert"]').textContent, /Auth\.genericError/);
+  assert.equal(c.querySelector('[role="alert"]').textContent, "Schedule.counterSaveFailed");
   assert.deepEqual(state.notifications, []);
   assert.equal(db.rows[0].status, "proposed");
   await unmount();
@@ -98,7 +99,7 @@ test("a request that fails in flight with the row unchanged is an error and keep
   await submit(c.querySelector("form"));
   await flush();
   assert.equal(c.querySelector('input[type="datetime-local"]').value, typed);
-  assert.ok(c.querySelector('[role="alert"]'));
+  assert.equal(c.querySelector('[role="alert"]').textContent, "Schedule.counterSaveFailed");
   assert.deepEqual(state.notifications, []);
   await unmount();
 });
@@ -148,9 +149,18 @@ test("when even the re-read fails the outcome is unknown: input kept, error show
   await submit(c.querySelector("form"));
   await flush();
   assert.equal(c.querySelector('input[type="datetime-local"]').value, typed);
-  assert.ok(c.querySelector('[role="alert"]'));
+  assert.equal(c.querySelector('[role="alert"]').textContent, "Auth.genericError", "not a definitive failure");
   assert.ok(state.refreshes >= 1);
   assert.deepEqual(state.notifications, []);
+  // Submitting again after an unknown outcome reconciles instead of duplicating.
+  db.failRead = null;
+  await submit(c.querySelector("form"));
+  await flush();
+  assert.equal(c.querySelector('input[type="datetime-local"]'), null, "recovered on resubmit: editor closed");
+  assert.deepEqual(state.notifications, [["session_proposed", "s1"]]);
+  assert.equal(db.log.filter((o) => o === "update").length, 2);
+  assert.equal(db.rows[0].proposed_by, "me");
+  assert.equal(c.querySelector('[role="alert"]'), null, "no error after a successful save");
   await unmount();
 });
 
@@ -300,3 +310,48 @@ test("past and impossible proposals never reach the database", async () => {
   assert.deepEqual(state.notifications, []);
   await unmount();
 });
+
+// ── wording, all four languages ─────────────────────────────────────────
+import { readFileSync } from "node:fs";
+const APPROVED = {
+  en: "Couldn't save your suggested time. What you entered is still here. Please try again.",
+  he: "לא הצלחנו לשמור את המועד שהוצע. הפרטים שהוזנו נשמרו בטופס. אפשר לנסות שוב.",
+  fr: "Impossible d'enregistrer l'horaire proposé. Ce que vous avez saisi est conservé. Veuillez réessayer.",
+  es: "No pudimos guardar el horario que propusiste. Lo que escribiste sigue aquí. Inténtalo de nuevo.",
+};
+const messagesFor = (l) => JSON.parse(readFileSync(new URL(`../messages/${l}.json`, import.meta.url), "utf8"));
+
+test("Schedule.counterSaveFailed is the approved text in en, he, fr and es", () => {
+  for (const [l, text] of Object.entries(APPROVED)) assert.equal(messagesFor(l).Schedule.counterSaveFailed, text, l);
+});
+
+test("the Schedule namespace has identical keys in all four languages", () => {
+  const keys = (l) => Object.keys(messagesFor(l).Schedule).sort().join();
+  for (const l of ["he", "fr", "es"]) assert.equal(keys(l), keys("en"), l);
+});
+
+for (const l of ["en", "he", "fr", "es"]) {
+  test(`failed counterproposal shows the approved message in ${l} and a successful save shows none`, async () => {
+    state.messages = messagesFor(l);
+    try {
+      const db = setup([row()]);
+      const { container: c, unmount } = await mount(card({ ...db.rows[0] }));
+      const input = await openCounter(c);
+      const typed = local(inDays(9));
+      await type(input, typed);
+      db.failWrite = "error";
+      await submit(c.querySelector("form"));
+      await flush();
+      const alert = c.querySelector('[role="alert"]');
+      assert.equal(alert.textContent, APPROVED[l]);
+      assert.equal(c.querySelector('input[type="datetime-local"]').value, typed);
+      // retry succeeds: error gone, editor closed
+      await submit(c.querySelector("form"));
+      await flush();
+      assert.equal(c.querySelector('[role="alert"]'), null);
+      assert.equal(c.querySelector('input[type="datetime-local"]'), null);
+      assert.deepEqual(state.notifications, [["session_proposed", "s1"]]);
+      await unmount();
+    } finally { state.messages = null; }
+  });
+}

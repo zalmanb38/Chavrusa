@@ -63,12 +63,21 @@ export default function SessionCard({
     inFlight.current = false;
     setLoading(null);
 
-    if (outcome === "error" || outcome === "unknown") {
-      // Not saved (or not known to be): leave the editor and what was typed
-      // as they are. After an uncertain answer also refresh, so the page
-      // shows what the database actually holds.
+    if (outcome === "error") {
+      // Definitely not saved: leave the editor and what was typed as they
+      // are. A failed counterproposal has its own message; the other
+      // actions keep the generic one.
+      setError(action === "counter" ? t("counterSaveFailed") : tAuth("genericError"));
+      return false;
+    }
+
+    if (outcome === "unknown") {
+      // Could not tell whether it saved, even after re-reading. Do not claim
+      // a definitive failure: refresh so the page shows what the database
+      // holds, keep the typed time, and say only the generic line. Submitting
+      // again is safe, because it reconciles before it writes.
       setError(tAuth("genericError"));
-      if (outcome === "unknown") router.refresh();
+      router.refresh();
       return false;
     }
 

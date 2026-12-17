@@ -45,6 +45,11 @@ export interface SessionsClient {
   };
 }
 
+const REREAD_ATTEMPTS = 3;
+
+/** Pause between re-read attempts; tests set it to 0. */
+export const rereadConfig = { delayMs: 300 };
+
 const sameInstant = (a: unknown, b: unknown) =>
   new Date(String(a)).getTime() === new Date(String(b)).getTime();
 
@@ -78,6 +83,7 @@ export async function updateSession(
   currentUserId: string,
   action: SessionAction,
   patch: Record<string, unknown>,
+  rereadDelayMs = rereadConfig.delayMs,
 ): Promise<SessionOutcome> {
   // Only act on the row as the screen last saw it: still proposed, same
   // version. Confirming or countering is for the person who did NOT propose.
@@ -99,19 +105,30 @@ export async function updateSession(
     uncertain = true; // the request may or may not have committed
   }
 
-  // Zero rows, or no answer: ask the database what is true now.
+  // Zero rows, or no answer: ask the database what is true now. A failed
+  // re-read is retried a few times before the outcome is called unknown, so
+  // a brief network blip does not push the person into resubmitting.
   let row: SessionRow | null = null;
-  try {
-    const read = await client
-      .from("study_sessions")
-      .select("id, status, proposed_by, scheduled_at, updated_at")
-      .eq("id", session.id)
-      .maybeSingle();
-    if (read.error) return "unknown";
-    row = read.data;
-  } catch {
-    return "unknown";
+  let read = false;
+  for (let attempt = 0; attempt < REREAD_ATTEMPTS && !read; attempt++) {
+    if (attempt > 0 && rereadDelayMs > 0) await new Promise((r) => setTimeout(r, rereadDelayMs * attempt));
+    try {
+      const res = await client
+        .from("study_sessions")
+        .select("id, status, proposed_by, scheduled_at, updated_at")
+        .eq("id", session.id)
+        .maybeSingle();
+      if (!res.error) {
+        row = res.data;
+        read = true;
+      }
+    } catch {
+      /* try again */
+    }
   }
+  // Still not known. A later submit is safe: the guarded write matches no row
+  // if this one committed, and that path reconciles instead of rewriting.
+  if (!read) return "unknown";
 
   if (row && committedByMe(row, session, currentUserId, action, patch)) return "recovered";
   if (uncertain && row && row.updated_at === session.updated_at) return "error";
