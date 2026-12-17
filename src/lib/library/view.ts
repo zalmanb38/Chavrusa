@@ -194,6 +194,9 @@ export function groupByCollection(works: Work[]): { collection: string | null; w
 /** Subject order approved by the owner for navigation, filters and grouping. Unknown subjects follow in catalogue order. */
 export const SUBJECT_ORDER = ["Tanach", "Mishnah", "Tosefta", "Gemara", "Halacha", "Rambam", "Midrash", "Chabad Chassidus", "Chassidus", "Kabbalah", "Mussar and Hashkafa", "Tefillah"];
 
+/** Subjects shown in their own "Supplementary resources" group on the library home. Nothing is removed or renamed. */
+export const SUPPLEMENTARY_SUBJECTS: readonly string[] = ["Tefillah"];
+
 export function sortSubjects<T extends string>(categories: readonly T[]): T[] {
   const rank = (c: string) => {
     const i = SUBJECT_ORDER.indexOf(c);

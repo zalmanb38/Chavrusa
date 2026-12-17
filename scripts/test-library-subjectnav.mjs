@@ -232,3 +232,12 @@ test("Kitzur Shulchan Aruch leads its collection on the Halacha page; other orde
   assert.deepEqual(out.slice(1).map((w) => w.id), halacha.filter((w) => w.id !== "W0179").sort((a, b) => a.order - b.order).map((w) => w.id));
   assert.equal(out.length, halacha.length);
 });
+
+test("Tefillah sits in the supplementary group, nothing is removed; the four-locale headings are the approved strings", () => {
+  const view = loadLib("view");
+  assert.deepEqual([...view.SUPPLEMENTARY_SUBJECTS], ["Tefillah"]);
+  assert.ok(catalogue.works.some((w) => w.category === "Tefillah"));
+  const draft = JSON.parse(readFileSync(new URL("../src/content/library/draft-copy.json", import.meta.url), "utf8"));
+  const want = { en: ["Supplementary resources", "Start here"], he: ["משאבים נוספים", "התחילו כאן"], fr: ["Ressources complémentaires", "Commencez ici"], es: ["Recursos complementarios", "Empiece aquí"] };
+  for (const [l, v] of Object.entries(want)) assert.deepEqual([draft[l].Library.supplementaryH, draft[l].Library.startHereH], v, l);
+});
