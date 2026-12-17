@@ -186,7 +186,11 @@ test("the sidecar is exactly the reviewable batches, with no record twice and no
     const b = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
     if (b.batch === "LANG-HOLD") held = b.entries;
     else {
-      want[b.batch] = Object.fromEntries(b.entries.map((e) => [e.resourceId, [e.url, e.languages ?? [e.language]]]));
+      want[b.batch] = Object.fromEntries(b.entries.map((e) => {
+        const codes = e.languages ?? [e.language];
+        const partial = Object.keys(e.partial ?? {}).filter((c) => !codes.includes(c)).sort();
+        return [e.resourceId, partial.length ? [e.url, codes, partial] : [e.url, codes]];
+      }));
       total += b.entries.length;
     }
   }
@@ -278,4 +282,20 @@ test("publication gate: a withdrawn resource gains nothing", () => {
   const id = Object.keys(sidecar.batches[first])[0];
   const without = { ...cat, resources: cat.resources.filter((r) => r.id !== id) };
   assert.ok(!lang.applyLanguages(without, sidecar, approve([first])).resources.some((r) => r.id === id));
+});
+
+test("partial translations are named apart and never filtered or counted", () => {
+  const out = applyLanguages(cat, sidecar, everything);
+  const view = loadLib("language");
+  const partial = out.resources.filter((r) => r.partialLanguages);
+  assert.ok(partial.length > 0);
+  for (const r of partial) for (const code of r.partialLanguages) {
+    assert.ok(!view.languagesOf(r).includes(code), r.id);
+    assert.equal(view.filterByLanguage([{ resource: r }], [code]).length, 0, r.id);
+  }
+  const facets = view.languageFacets(out.resources);
+  const without = view.languageFacets(out.resources.map(({ partialLanguages: _, ...r }) => r));
+  assert.deepEqual(facets, without);
+  assert.equal(applyLanguages(cat, sidecar, approve([])).resources.filter((r) => r.partialLanguages).length, 0, "nothing without approval");
+  console.log("records with a partial translation:", partial.length);
 });

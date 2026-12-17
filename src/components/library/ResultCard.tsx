@@ -73,6 +73,21 @@ export default function ResultCard({
   const host = hostOf(resource.url);
   const codes = languagesOf(resource);
   const languagePrefix = codes.length === 0 ? null : t(resource.format === "text" ? "textLang" : resource.format === "mixed" ? "avail" : "taught");
+  // A partial translation is named on its own line, so it is never read as one of the languages above.
+  const [partialBefore, partialAfter] = resource.partialLanguages?.length ? t("partialT").split("{languages}") : [null, null];
+  const partialLine =
+    partialBefore === null ? null : (
+      <>
+        {partialBefore}
+        {resource.partialLanguages!.map((c, i) => (
+          <span key={c}>
+            {i > 0 ? " · " : ""}
+            <bdi>{languageName(c)}</bdi>
+          </span>
+        ))}
+        {partialAfter}
+      </>
+    );
 
   if (compact) {
     const he = canonical?.hebrew ?? hebrew;
@@ -107,6 +122,7 @@ export default function ResultCard({
               </span>
             ) : null}
           </p>
+          {partialLine ? <p className="text-[13px] text-[#55657c]">{partialLine}</p> : null}
           {covers ? <p className="mt-1 text-[13.5px] font-semibold text-[#0e2445]"><span aria-hidden="true">▤ </span><bdi>{covers}</bdi></p> : null}
           {relation ? <p className="text-[13px] text-[#55657c]">{relation}</p> : null}
           {note ? <p className="mt-1 text-[13px] font-semibold text-[#35603c]"><span aria-hidden="true">↗ </span>{note}</p> : null}
@@ -225,6 +241,7 @@ export default function ResultCard({
           ))}
         </p>
       ) : null}
+      {partialLine ? <p className={`text-[12.5px] ${muted}`}>{partialLine}</p> : null}
       <span className="sr-only">
         {t("opens")} {host} ({t("sr")})
       </span>

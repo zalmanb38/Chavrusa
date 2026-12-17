@@ -92,6 +92,8 @@ export interface Resource {
   language: string | null;
   /** Verified set of languages at this resource's scoped destination (e.g. Hebrew and English). Resource-level only. */
   languages?: string[];
+  /** Translations covering only part of the text. Display only: never a language of the resource for filters or counts. */
+  partialLanguages?: string[];
   associations: Association[];
   /** A provider or catalogue index that belongs to no single work. */
   standalone?: "discovery";

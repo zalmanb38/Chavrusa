@@ -9,7 +9,11 @@ const dir = new URL("../docs/library-language-batches/", import.meta.url);
 const batches = {};
 for (const f of readdirSync(dir).filter((x) => /^LANG-.*\.json$/.test(x) && x !== "LANG-HOLD.json").sort()) {
   const b = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
-  batches[b.batch] = Object.fromEntries(b.entries.map((e) => [e.resourceId, [e.url, e.languages ?? [e.language]]]).sort((a, c) => a[0].localeCompare(c[0])));
+  batches[b.batch] = Object.fromEntries(b.entries.map((e) => {
+    const codes = e.languages ?? [e.language];
+    const partial = Object.keys(e.partial ?? {}).filter((c) => !codes.includes(c)).sort();
+    return [e.resourceId, partial.length ? [e.url, codes, partial] : [e.url, codes]];
+  }).sort((a, c) => a[0].localeCompare(c[0])));
 }
 const out = {
   schema: "chavrusa-library-languages-2",

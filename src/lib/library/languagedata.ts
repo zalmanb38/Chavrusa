@@ -8,7 +8,8 @@
 import type { Projection } from "./types";
 import { stableHash } from "./validate";
 
-type Entry = [url: string, codes: string[]];
+/** `partial` lists translations that cover only part of the text. They are shown apart and never filtered or counted. */
+type Entry = [url: string, codes: string[], partial?: string[]];
 
 export interface LanguagesFile {
   schema: "chavrusa-library-languages-2";
@@ -63,7 +64,9 @@ export function applyLanguages(p: Projection, file: unknown, approvals: unknown)
       if (!Array.isArray(entry) || entry[0] !== r.url) return r;
       const codes = entry[1];
       if (!Array.isArray(codes) || codes.length === 0 || codes.length > 5 || !codes.every((c) => /^[a-z]{2}$/.test(c))) return r;
-      return codes.length === 1 ? { ...r, language: codes[0] } : { ...r, languages: [...codes] };
+      const partial = entry[2];
+      const extra = Array.isArray(partial) && partial.length > 0 && partial.length <= 5 && partial.every((c) => /^[a-z]{2}$/.test(c) && !codes.includes(c)) ? { partialLanguages: [...partial] } : {};
+      return codes.length === 1 ? { ...r, ...extra, language: codes[0] } : { ...r, ...extra, languages: [...codes] };
     }),
   };
 }
