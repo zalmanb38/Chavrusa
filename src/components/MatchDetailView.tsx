@@ -40,6 +40,7 @@ export interface MatchDetailViewProps {
   messages: Message[];
   sessions: StudySession[];
   recurring: SederSeriesRow | null;
+  recurringAvailable?: boolean;
   recurringExceptions: SederExceptionRow[];
   /** Null until a session is confirmed — the privacy rule, decided on the server. */
   contacts: MatchContacts | null;
@@ -91,6 +92,7 @@ export default function MatchDetailView({
   messages,
   sessions,
   recurring,
+  recurringAvailable = true,
   recurringExceptions,
   contacts,
   hasConfirmedSession,
@@ -294,12 +296,14 @@ export default function MatchDetailView({
             />
           </section>
 
-          <RecurringSeder
-            key={recurring?.id ?? "none"}
-            connectRequestId={requestId}
-            series={recurring}
-            exceptions={recurringExceptions}
-          />
+          {recurringAvailable && (
+            <RecurringSeder
+              key={recurring?.id ?? "none"}
+              connectRequestId={requestId}
+              series={recurring}
+              exceptions={recurringExceptions}
+            />
+          )}
 
           <MessageThread
             key={`${requestId}:${viewerId}`}

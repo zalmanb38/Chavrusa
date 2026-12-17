@@ -119,7 +119,9 @@ export default async function MatchDetailPage({
     .eq("connect_request_id", id)
     .order("scheduled_at", { ascending: true });
 
-  const { data: seriesRow } = await supabase
+  // An error here means the tables are not there yet (migration 0063): the
+  // control is hidden rather than offered and then failing on save.
+  const { data: seriesRow, error: seriesError } = await supabase
     .from("recurring_sedarim")
     .select("id, zone, weekday, start_local, minutes, starts_on, paused_until")
     .eq("connect_request_id", id)
@@ -158,6 +160,7 @@ export default async function MatchDetailPage({
       messages={(messages ?? []) as unknown as Message[]}
       sessions={sessionRows}
       recurring={(seriesRow as SederSeriesRow | null) ?? null}
+      recurringAvailable={!seriesError}
       recurringExceptions={(seriesExceptions ?? []) as SederExceptionRow[]}
       contacts={contacts}
       hasConfirmedSession={hasConfirmedSession}
