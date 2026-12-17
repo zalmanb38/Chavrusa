@@ -12,8 +12,8 @@ export default function LocaleSwitcher() {
   const pathname = usePathname();
   const params = useParams();
 
-  function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    const nextLocale = e.target.value;
+  function switchTo(nextLocale: string) {
+    if (nextLocale === locale) return;
     // Library views are shareable and keep their state (reference, format,
     // language, edition, search) when the language changes. Other pages are
     // unchanged.
@@ -31,21 +31,35 @@ export default function LocaleSwitcher() {
     );
   }
 
+  // The approved design shows the four languages as one pill with short
+  // labels. The full name stays as the accessible name and tooltip.
+  const short: Record<string, string> = { en: "EN", he: "עב", fr: "FR", es: "ES" };
+
   return (
-    <label className="inline-flex items-center gap-1 text-sm">
-      <span className="sr-only">{t("language")}</span>
-      <select
-        value={locale}
-        onChange={handleChange}
-        aria-label={t("language")}
-        className="rounded-sm border border-border bg-transparent px-3 py-1 text-sm text-foreground/80"
-      >
-        {locales.map((l) => (
-          <option key={l} value={l}>
-            {localeNames[l]}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div
+      role="group"
+      aria-label={t("language")}
+      className="inline-flex items-center rounded-full border border-border p-0.5 text-[13px]"
+    >
+      {locales.map((l) => {
+        const current = l === locale;
+        return (
+          <button
+            key={l}
+            type="button"
+            lang={l}
+            title={localeNames[l]}
+            aria-label={localeNames[l]}
+            aria-pressed={current}
+            onClick={() => switchTo(l)}
+            className={`locale-seg inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full px-2.5 font-semibold ${
+              current ? "bg-[#d9b25f] text-[#0a1a31]" : "text-foreground/80 hover:text-brass"
+            }`}
+          >
+            {short[l] ?? l.toUpperCase()}
+          </button>
+        );
+      })}
+    </div>
   );
 }

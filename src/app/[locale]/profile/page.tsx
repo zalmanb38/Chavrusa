@@ -192,7 +192,7 @@ export default async function ProfilePage({
 
           <div className="flex flex-col gap-6">
 
-            <section id="sec-email" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+            <section id="sec-email" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
             <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("email")}</h2>
             {/* The next screen after an OAuth round-trip, so this is
                 where the one-time linking notice lands. */}
@@ -230,7 +230,7 @@ export default async function ProfilePage({
                 wide screen: the second box is about the first, and
                 stacking them put a question and its answer a screen
                 apart. */}
-            <section id="sec-notifications" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+            <section id="sec-notifications" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
             <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("notifications")}</h2>
             <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
             <div id={ANCHORS.phone} className="scroll-mt-20">
@@ -263,7 +263,7 @@ export default async function ProfilePage({
             </div>
             </section>
 
-            <section id="sec-photo" className="flex scroll-mt-24 flex-col gap-5 pb-6">
+            <section id="sec-photo" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
             <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("photo")}</h2>
             <div id={ANCHORS.photo} className="scroll-mt-20">
               <PhotoUpload

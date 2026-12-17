@@ -120,7 +120,9 @@ function SuggestedSection({
     const rtl = getComputedStyle(el).direction === "rtl";
     el.scrollBy({
       left: direction * el.clientWidth * (rtl ? -1 : 1),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
   };
 
@@ -131,7 +133,7 @@ function SuggestedSection({
       {/* Subject heading on a gold rule — the design's one ornament,
           used here because a section break has to be readable at a
           glance while scrolling past four of them. */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t-2 border-brass bg-surface px-3 py-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 rounded-xl border-t-2 border-brass bg-surface px-4 py-2.5">
         <h2 className="text-[19px] leading-tight font-semibold">{subject}</h2>
         <div className="flex items-baseline gap-4">
           <span className="text-[13px] text-muted">
@@ -170,12 +172,12 @@ function SuggestedSection({
       <ul
         ref={trackRef}
         onScroll={measure}
-        className="flex snap-x snap-mandatory gap-x-8 overflow-x-auto scroll-smooth [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-1 flex snap-x snap-mandatory gap-x-5 overflow-x-auto px-1 py-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {group.suggestions.map((suggestion, index) => (
           <SuggestedCard
             key={suggestion.profile.id}
-            className="w-full shrink-0 snap-start lg:w-[calc((100%-2rem)/2)] xl:w-[calc((100%-4rem)/3)]"
+            className="w-full shrink-0 snap-start lg:w-[calc((100%-1.25rem)/2)] xl:w-[calc((100%-2.5rem)/3)]"
             suggestion={suggestion}
             rank={index + 1}
             topic={group.topic}
@@ -218,7 +220,7 @@ function CarouselArrow({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="flex size-7 items-center justify-center border border-border text-slate-600 transition-colors hover:border-brass hover:text-brass disabled:cursor-default disabled:opacity-30 disabled:hover:border-border disabled:hover:text-slate-600"
+      className="flex size-11 items-center justify-center border border-border text-slate-600 transition-colors hover:border-brass hover:text-brass disabled:cursor-default disabled:opacity-30 disabled:hover:border-border disabled:hover:text-slate-600"
     >
       <svg
         viewBox="0 0 16 16"
