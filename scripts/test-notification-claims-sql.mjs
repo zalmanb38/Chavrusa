@@ -2,7 +2,7 @@
 // Real-Postgres tests of the PROPOSED claim and report-limit SQL
 // (docs/proposals/*.sql) with synthetic data in a throwaway cluster:
 // concurrent workers, interrupted sends, future/stale timestamps, RLS.
-// Skipped when no local PostgreSQL binaries are found. Never touches Supabase.
+// Run with RUN_PG_TESTS=1; skipped otherwise or when no PostgreSQL binaries exist. Never touches Supabase.
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, chmodSync, rmSync } from "node:fs";
@@ -13,7 +13,9 @@ import { after, before, test } from "node:test";
 const root = "/usr/lib/postgresql";
 const ver = existsSync(root) ? readdirSync(root).sort().pop() : null;
 const bin = ver ? join(root, ver, "bin") : null;
-const have = bin && existsSync(join(bin, "initdb"));
+// Opt-in (RUN_PG_TESTS=1): needs local PostgreSQL binaries and a free port, so
+// it is not part of the default CI run.
+const have = process.env.RUN_PG_TESTS === "1" && bin && existsSync(join(bin, "initdb"));
 const isRoot = process.getuid?.() === 0;
 const PORT = "5441";
 let dir, owner;
