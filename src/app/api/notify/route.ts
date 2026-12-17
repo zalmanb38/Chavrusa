@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireMayInteract } from "@/lib/age-confirmation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { deliver, type NotificationKind } from "@/lib/notifications";
+import { claimNotification, withinNotifyWindow } from "@/lib/notify-guard";
 import { OTHER_TOPIC, isTopicKey, type TopicKey } from "@/lib/profile-options";
 
 const TYPES = [
@@ -68,13 +69,14 @@ export async function POST(request: Request) {
     const { data: row } = await supabase
       .from("connect_requests")
       .select(
-        "id, status, topics, requester_id, recipient_id, requester:requester_id(name), recipient:recipient_id(name)",
+        "id, status, topics, updated_at, requester_id, recipient_id, requester:requester_id(name), recipient:recipient_id(name)",
       )
       .eq("id", id)
       .maybeSingle();
 
     const req = row as unknown as {
       status: string;
+      updated_at: string;
       topics: string[] | null;
       requester_id: string;
       recipient_id: string;
@@ -84,6 +86,15 @@ export async function POST(request: Request) {
 
     if (!req) {
       return NextResponse.json({ error: "not_found" }, { status: 404 });
+    }
+
+    // A request or acceptance announces itself once, right after it is
+    // written; a stale row (or a replay of one) sends nothing.
+    if (
+      !withinNotifyWindow(req.updated_at) ||
+      !claimNotification(`${type}:${id}:${req.updated_at}`)
+    ) {
+      return NextResponse.json({ error: "not_applicable" }, { status: 409 });
     }
 
     if (type === "connect_request") {
@@ -144,6 +155,13 @@ export async function POST(request: Request) {
         : session.status === "proposed" && session.proposed_by === user.id;
 
     if (!isParticipant || !applicable) {
+      return NextResponse.json({ error: "not_applicable" }, { status: 409 });
+    }
+
+    if (
+      !withinNotifyWindow(session.updated_at) ||
+      !claimNotification(`${type}:${id}:${session.updated_at}`)
+    ) {
       return NextResponse.json({ error: "not_applicable" }, { status: 409 });
     }
 
