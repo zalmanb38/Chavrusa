@@ -86,13 +86,11 @@ test("a stored proposal in the past cannot be confirmed", () => {
 // The components are client code, so their guards are pinned at source level.
 const read = (p) => readFileSync(new URL("../src/" + p, import.meta.url), "utf8");
 
-test("SessionCard refuses stale actions and formats in the viewer's zone", () => {
+test("SessionCard formats in the viewer's zone and uses the guarded write", () => {
   const src = read("components/SessionCard.tsx");
-  assert.match(src, /\.eq\("status", "proposed"\)/);
-  assert.match(src, /\.eq\("updated_at", session\.updated_at\)/);
-  assert.match(src, /\.neq\("proposed_by", currentUserId\)/);
   assert.match(src, /useBrowserTimeZone/);
   assert.match(src, /timeZone,/);
+  assert.match(src, /from "@\/lib\/session-actions"/);
 });
 
 test("ProposeSessionForm validates and guards double submit", () => {

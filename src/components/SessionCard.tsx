@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations, useFormatter } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { updateSession, type SessionsClient } from "@/lib/session-actions";
 import { notify } from "@/lib/notify";
 import type { StudySession } from "@/lib/sessions";
 import ErrorNote from "@/components/ErrorNote";
@@ -21,6 +22,7 @@ export default function SessionCard({
   otherUserName: string;
 }) {
   const t = useTranslations("Schedule");
+  const tAuth = useTranslations("Auth");
   const format = useFormatter();
   const router = useRouter();
   const timeZone = useBrowserTimeZone();
@@ -37,63 +39,68 @@ export default function SessionCard({
   const isWaiting =
     session.status === "proposed" && session.proposed_by === currentUserId;
 
-  async function updateSession(
+  // Taps are async, so a second tap before the first returns would repeat
+  // the write and, on success, the notification.
+  const inFlight = useRef(false);
+
+  async function runUpdate(
     action: "confirm" | "cancel" | "counter",
     patch: Record<string, unknown>,
-  ) {
+  ): Promise<boolean> {
+    if (inFlight.current) return false;
+    inFlight.current = true;
     setLoading(action);
     setError(null);
 
-    const supabase = createClient();
-    // Only act on the row as this screen last saw it: still proposed, same
-    // version. If the other person confirmed, withdrew or countered in the
-    // meantime nothing matches, and a stale tap must not overwrite them
-    // (a late "confirm" used to resurrect a withdrawn session). Confirming
-    // or countering is also only for the person who did NOT propose it.
-    let query = supabase
-      .from("study_sessions")
-      .update(patch)
-      .eq("id", session.id)
-      .eq("status", "proposed")
-      .eq("updated_at", session.updated_at);
-    if (action !== "cancel") query = query.neq("proposed_by", currentUserId);
-    const { data: changed, error: updateError } = await query.select("id");
+    const outcome = await updateSession(
+      createClient() as unknown as SessionsClient,
+      session,
+      currentUserId,
+      action,
+      patch,
+    );
 
+    inFlight.current = false;
     setLoading(null);
 
-    if (updateError) {
-      setError(updateError.message);
-      return;
+    if (outcome === "error") {
+      // Nothing was saved: leave the editor and what was typed as they are.
+      setError(tAuth("genericError"));
+      return false;
     }
 
-    if (!changed || changed.length === 0) {
-      // Out of date: show what it is now, send nothing.
-      setShowCounter(false);
+    if (outcome === "stale") {
+      // Out of date: show what the session is now, send nothing, and do not
+      // report success. What was typed stays until the refreshed card
+      // replaces this editor.
       router.refresh();
-      return;
+      return false;
     }
 
     // Confirming is what unlocks contact details for both sides, so it's
     // the moment the other person most needs to hear about. Countering is
-    // the turn passing back, which is just as invisible without this — it
-    // was the one step in the whole exchange that said nothing.
+    // the turn passing back. Only a confirmed write notifies, once.
     if (patch.status === "confirmed") notify("session_confirmed", session.id);
     if (action === "counter") notify("session_proposed", session.id);
 
     router.refresh();
+    return true;
   }
 
   async function handleCounterSubmit(e: React.FormEvent) {
     e.preventDefault();
     const parsed = parseProposedTime(counterTime, new Date());
     if (!parsed.ok) return;
-    await updateSession("counter", {
+    const ok = await runUpdate("counter", {
       scheduled_at: parsed.iso,
       proposed_by: currentUserId,
       status: "proposed",
     });
-    setShowCounter(false);
-    setCounterTime("");
+    // Close the editor and clear the time only once the save is confirmed.
+    if (ok) {
+      setShowCounter(false);
+      setCounterTime("");
+    }
   }
 
   const statusLabel =
@@ -155,7 +162,7 @@ export default function SessionCard({
         <div className="flex flex-wrap items-center gap-2 pt-0.5">
           <button
             type="button"
-            onClick={() => updateSession("confirm", { status: "confirmed" })}
+            onClick={() => runUpdate("confirm", { status: "confirmed" })}
             disabled={loading !== null || isSessionPast(session.scheduled_at, new Date())}
             className="rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
           >
@@ -171,7 +178,7 @@ export default function SessionCard({
           </button>
           <button
             type="button"
-            onClick={() => updateSession("cancel", { status: "cancelled" })}
+            onClick={() => runUpdate("cancel", { status: "cancelled" })}
             disabled={loading !== null}
             className="rounded-sm px-2 py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
           >
@@ -217,7 +224,7 @@ export default function SessionCard({
       {isWaiting && (
         <button
           type="button"
-          onClick={() => updateSession("cancel", { status: "cancelled" })}
+          onClick={() => runUpdate("cancel", { status: "cancelled" })}
           disabled={loading !== null}
           className="w-fit rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
         >

@@ -31,6 +31,7 @@ export default function ProposeSessionForm({
   inPersonPossible?: boolean;
 }) {
   const t = useTranslations("Schedule");
+  const tAuth = useTranslations("Auth");
   const router = useRouter();
 
   const [open, setOpen] = useState(defaultOpen);
@@ -70,7 +71,7 @@ export default function ProposeSessionForm({
     setSaving(false);
 
     if (insertError) {
-      setError(insertError.message);
+      setError(tAuth("genericError"));
       return;
     }
 
