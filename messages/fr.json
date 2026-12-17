@@ -756,6 +756,23 @@
     "unmatching": "En cours…",
     "unmatchFailed": "Impossible de mettre fin à la mise en relation. Veuillez réessayer."
   },
+  "DeleteAccount": {
+    "title": "Supprimer votre compte",
+    "intro": "Cette action supprime définitivement votre compte et ne peut pas être annulée.",
+    "open": "Supprimer mon compte",
+    "removedHeading": "Ce qui est supprimé",
+    "removed1": "Votre profil, votre photo et vos coordonnées",
+    "removed2": "Vos demandes, vos messages et vos séances planifiées. Les personnes avec qui vous étiez en contact ne les verront plus",
+    "removed3": "Vos réglages de notification et votre numéro de téléphone",
+    "keptHeading": "Ce que nous pouvons conserver",
+    "kept": "Uniquement les enregistrements que nous devons conserver, par exemple ceux nécessaires à l'examen d'un signalement de sécurité, comme indiqué dans notre <privacy>politique de confidentialité</privacy>.",
+    "confirmLabel": "Pour confirmer, saisissez l'adresse e-mail de votre compte : <email></email>",
+    "confirm": "Supprimer définitivement mon compte",
+    "cancel": "Annuler",
+    "errorMismatch": "Cette adresse ne correspond pas à l'e-mail du compte.",
+    "errorNeedsReview": "Nous ne pouvons pas supprimer ce compte pour le moment. Écrivez-nous à {email}.",
+    "errorGeneric": "Un problème est survenu et votre compte n'a pas été supprimé. Veuillez réessayer."
+  },
   "Account": {
     "emailLabel": "E-mail du compte",
     "emailHint": "Privé — vous seul le voyez. C'est aussi l'adresse avec laquelle vous vous connectez.",
@@ -1003,5 +1020,33 @@
     "contact": "Contactez-nous",
     "manage": "Gérer les préférences d'e-mail",
     "unsubscribe": "Se désabonner"
+  },
+  "AiChavrusa": {
+    "navLabel": "Chavrouta IA",
+    "title": "Chavrouta d'étude IA",
+    "notRabbi": "Ceci est une aide à l'étude fondée sur l'IA, pas un rabbin. Elle peut se tromper et ne tranche aucune question de Halakha. Pour toute question pratique, demandez à votre rabbin.",
+    "intro": "Demandez où trouver un sujet ou un sefer dans la bibliothèque de Torah, dans quel ordre l'étudier, ou des questions de révision.",
+    "consentTitle": "Avant de commencer",
+    "consentSend": "Votre question est envoyée à Anthropic, l'entreprise qui fournit le modèle d'IA. Votre nom et votre profil ne sont pas transmis : n'indiquez donc pas de données personnelles dans votre question.",
+    "consentStore": "Chavrusa Link n'enregistre ni vos questions ni les réponses et ne les utilise pas pour entraîner une IA. Nous conservons seulement votre accord, le nombre de questions et leur coût de traitement.",
+    "consentAgree": "J'accepte, continuer",
+    "withdraw": "Retirer mon accord",
+    "questionLabel": "Votre question",
+    "placeholder": "Par exemple : où trouver un chiour sur Berakhot 2a ?",
+    "ask": "Envoyer",
+    "asking": "Recherche dans la bibliothèque…",
+    "sources": "Sources de la bibliothèque de Torah",
+    "noSources": "Je n'ai pas trouvé cela dans la bibliothèque de Torah. Essayez d'indiquer le sefer, le traité ou le sujet.",
+    "psak": "Il semble s'agir d'une question de Halakha pratique. Veuillez la poser à votre rabbin.",
+    "selfHarm": "Il semble que vous traversiez quelque chose de très douloureux. Ne restez pas seul avec cela. Appelez maintenant : en France le 3114, aux États-Unis le 988, en Israël ERAN au 1201, au Royaume-Uni le 116 123, en Espagne le 024. En cas de danger immédiat, appelez le numéro d'urgence local.",
+    "tooLong": "Veuillez raccourcir votre question à 600 caractères au maximum.",
+    "empty": "Veuillez saisir une question.",
+    "hourly": "Vous avez atteint la limite de questions pour cette heure. Veuillez réessayer plus tard.",
+    "daily": "Vous avez atteint la limite de questions pour aujourd'hui. Veuillez réessayer demain.",
+    "monthly": "La Chavrouta IA a atteint sa limite pour ce mois-ci.",
+    "unavailable": "La Chavrouta IA n'est pas disponible pour le moment. Veuillez réessayer plus tard.",
+    "privacyTitle": "Chavrouta d'étude IA",
+    "privacyBody": "Si vous acceptez d'utiliser la Chavrouta d'étude IA, la question que vous saisissez est envoyée à Anthropic, notre fournisseur de modèle d'IA, pour produire une réponse. Nous n'envoyons ni votre nom ni votre profil. Nous n'enregistrons ni les questions ni les réponses. Nous conservons votre accord, le nombre de questions et leur coût de traitement, supprimés avec votre compte. Vous pouvez retirer votre accord à tout moment sur la page Chavrouta IA.",
+    "termsBody": "La Chavrouta d'étude IA est une aide à l'étude. Elle peut se tromper. Elle n'est pas un rabbin et ne tranche aucune question de Halakha. Vérifiez chaque réponse dans les sources et consultez votre rabbin avant d'agir."
   }
 }

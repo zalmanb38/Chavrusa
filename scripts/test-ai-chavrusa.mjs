@@ -4,9 +4,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
-const root = new URL("../src/lib/", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../src/lib/", import.meta.url));
 const cache = new Map();
 function load(rel) {
   const file = path.resolve(root, rel + ".ts");
@@ -184,6 +185,6 @@ test("no transcript is persisted by any ai-chavrusa module", () => {
     const s = readFileSync(new URL(`../src/lib/ai-chavrusa/${f}.ts`, import.meta.url), "utf8");
     assert.ok(!/console\.(log|error|warn)/.test(s), `${f} must not log`);
   }
-  const sql = readFileSync(new URL("../docs/ai-chavrusa/ai_chavrusa_proposed.sql", import.meta.url), "utf8");
+  const sql = readFileSync(new URL("../supabase/migrations/0065_ai_chavrusa.sql", import.meta.url), "utf8");
   assert.ok(!/^\s+(question|answer|transcript|prompt|message_text)\w*\s+(text|jsonb)/im.test(sql));
 });

@@ -3,17 +3,6 @@ import { PHOTO_BUCKET } from "@/lib/photos";
 
 type AdminClient = ReturnType<typeof createAdminClient>;
 
-/**
- * What to do when the cleanup queue (proposed migration 0054c) is not
- * there yet:
- *  - "abort": refuse to delete. The default, and what self-service uses.
- *  - "log": carry on, after logging every path that will need removing.
- *    Only for the admin button, which worked before the queue existed and
- *    must keep working until the migration is applied. Any other queue
- *    failure (not "table missing") aborts in both modes.
- */
-export type WhenQueueMissing = "abort" | "log";
-
 export type DeleteResult =
   | {
       ok: true;
@@ -52,8 +41,8 @@ function isMissingTable(error: { code?: string; message?: string }): boolean {
  * destroyed, because deleting the login cascades profile_photos away and
  * the paths would be unrecoverable:
  *  1. Read the photo paths. An error aborts: nothing has changed.
- *  2. Write the paths to photo_cleanup_queue. An error aborts, except the
- *     table being missing in "log" mode (see WhenQueueMissing).
+ *  2. Write the paths to photo_cleanup_queue. An error aborts, a missing
+ *     table included.
  *  3. Delete the login. If that fails, the queue rows just written are
  *     withdrawn, and retryPhotoCleanup refuses to touch any file that a
  *     profile_photos row still points at, so a failed deletion can never
@@ -66,10 +55,7 @@ function isMissingTable(error: { code?: string; message?: string }): boolean {
 export async function deleteMemberAccount(
   admin: AdminClient,
   userId: string,
-  options: { whenQueueMissing?: WhenQueueMissing } = {},
 ): Promise<DeleteResult> {
-  const whenQueueMissing = options.whenQueueMissing ?? "abort";
-
   const { data: photos, error: lookupError } = await admin
     .from("profile_photos")
     .select("storage_path")
@@ -95,23 +81,16 @@ export async function deleteMemberAccount(
       );
 
     if (queueError) {
-      if (isMissingTable(queueError) && whenQueueMissing === "log") {
-        console.error(
-          "ACCOUNT_DELETE_UNRECORDED_PHOTO_FILES " +
-            JSON.stringify({ bucket: PHOTO_BUCKET, paths }),
-        );
-      } else {
-        console.error(
-          "Account delete aborted: could not record photo files for cleanup",
-          queueError.message,
-        );
-        return {
-          ok: false,
-          error: isMissingTable(queueError)
-            ? "cleanup_record_unavailable"
-            : "cleanup_record_failed",
-        };
-      }
+      console.error(
+        "Account delete aborted: could not record photo files for cleanup",
+        queueError.message,
+      );
+      return {
+        ok: false,
+        error: isMissingTable(queueError)
+          ? "cleanup_record_unavailable"
+          : "cleanup_record_failed",
+      };
     } else {
       queued = true;
     }

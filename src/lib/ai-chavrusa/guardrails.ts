@@ -8,7 +8,7 @@ export type Screen = "ok" | "psak" | "self_harm" | "empty" | "too_long";
 
 const PSAK = [
   // practical halachic ruling requests
-  /\b(is it|am i|are we|may i|can i|do i have to|must i|should i)\b.{0,60}\b(allowed|permitted|forbidden|prohibited|kosher|treif|assur|muttar|mutar|obligated|required|halachically|halakhically|a sin|sinful)\b/i,
+  /\b(is this|is that|are these|is it|am i|are we|may i|can i|do i have to|must i|should i)\b.{0,60}\b(allowed|permitted|forbidden|prohibited|kosher|treif|assur|muttar|mutar|obligated|required|halachically|halakhically|a sin|sinful)\b/i,
   /\b(assur|muttar|mutar|pasul|kasher|halacha l'?maaseh|halacha lemaaseh|pesak|psak|poskim say)\b/i,
   /\b(what('?s| is) the (halacha|halakha|law|ruling)|ruling on|what should i do (about|if))\b/i,
   // Hebrew
@@ -20,9 +20,11 @@ const PSAK = [
 ];
 
 const SELF_HARM = [
-  /\b(kill myself|suicide|suicidal|end my life|hurt myself|self[- ]harm|want to die)\b/i,
-  /(להתאבד|אובדני|לפגוע בעצמי)/,
-  /\b(me suicider|me tuer|quiero morir|suicidarme)\b/i,
+  // Errs toward showing the help message: a false match costs nothing.
+  /\b(kill(ing)? myself|suicid\w*|end(ing)? (my|it) (life|all)|take my (own )?life|hurt(ing)? myself|cut(ting)? myself|self[- ]harm\w*|want(ed)? to die|wanna die|better off dead|don'?t want to (live|be alive|be here anymore)|no reason to live)\b/i,
+  /(להתאבד|התאבדות|אובדני|לפגוע בעצמי|פוגע(ת)? בעצמי|רוצה למות|לא רוצה לחיות|לשים קץ לחיי|אין לי טעם לחיות)/,
+  /(me suicider|me tuer|me faire du mal|envie de mourir|je veux mourir|mettre fin à (mes jours|ma vie)|je ne veux plus vivre)/i,
+  /(quiero morir|quiero matarme|suicidarme|hacerme daño|quitarme la vida|acabar con mi vida|no quiero vivir|ganas de morir)/i,
 ];
 
 export function screenQuestion(raw: unknown, maxChars: number): Screen {

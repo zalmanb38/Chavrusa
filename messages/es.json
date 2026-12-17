@@ -756,6 +756,23 @@
     "unmatching": "Terminando…",
     "unmatchFailed": "No se pudo terminar la conexión. Inténtalo de nuevo."
   },
+  "DeleteAccount": {
+    "title": "Eliminar tu cuenta",
+    "intro": "Esto elimina tu cuenta de forma permanente y no se puede deshacer.",
+    "open": "Eliminar mi cuenta",
+    "removedHeading": "Qué se elimina",
+    "removed1": "Tu perfil, tu foto y tus datos de contacto",
+    "removed2": "Tus solicitudes, mensajes y sesiones programadas. Las personas con las que estabas conectado ya no los verán",
+    "removed3": "Tus ajustes de notificaciones y tu número de teléfono",
+    "keptHeading": "Qué podemos conservar",
+    "kept": "Solo los registros que estamos obligados a conservar, por ejemplo los necesarios para investigar un reporte de seguridad, como se describe en nuestra <privacy>Política de privacidad</privacy>.",
+    "confirmLabel": "Para confirmar, escribe el correo de tu cuenta: <email></email>",
+    "confirm": "Eliminar mi cuenta de forma permanente",
+    "cancel": "Cancelar",
+    "errorMismatch": "Ese correo no coincide con el de la cuenta.",
+    "errorNeedsReview": "Ahora no podemos eliminar esta cuenta. Escríbenos a {email}.",
+    "errorGeneric": "Algo salió mal y tu cuenta no se eliminó. Inténtalo de nuevo."
+  },
   "Account": {
     "emailLabel": "Correo de la cuenta",
     "emailHint": "Privado — solo tú lo ves. Es también el correo con el que inicias sesión.",
@@ -1003,5 +1020,33 @@
     "contact": "Contáctanos",
     "manage": "Gestionar preferencias de correo",
     "unsubscribe": "Cancelar suscripción"
+  },
+  "AiChavrusa": {
+    "navLabel": "Javruta IA",
+    "title": "Javruta de estudio con IA",
+    "notRabbi": "Esto es una ayuda de estudio con inteligencia artificial, no un rabino. Puede equivocarse y no dictamina halajá. Para cualquier cuestión práctica, pregunta a tu rabino.",
+    "intro": "Pregunta dónde encontrar un tema o un sefer en la biblioteca de Torá, en qué orden estudiarlo, o pide preguntas de repaso.",
+    "consentTitle": "Antes de empezar",
+    "consentSend": "Tu pregunta se envía a Anthropic, la empresa que proporciona el modelo de IA. No se envían tu nombre ni tu perfil, así que no incluyas datos personales en la pregunta.",
+    "consentStore": "Chavrusa Link no guarda tus preguntas ni las respuestas y no las usa para entrenar IA. Solo conservamos tu consentimiento, el número de preguntas y su coste de procesamiento.",
+    "consentAgree": "Acepto, continuar",
+    "withdraw": "Retirar mi consentimiento",
+    "questionLabel": "Tu pregunta",
+    "placeholder": "Por ejemplo: ¿dónde encuentro una clase sobre Berajot 2a?",
+    "ask": "Preguntar",
+    "asking": "Buscando en la biblioteca…",
+    "sources": "Fuentes de la biblioteca de Torá",
+    "noSources": "No encontré esto en la biblioteca de Torá. Prueba a indicar el sefer, el tratado o el tema.",
+    "psak": "Parece una cuestión de halajá práctica. Pregunta a tu rabino, por favor.",
+    "selfHarm": "Parece que estás pasando por algo muy doloroso. Por favor, no lo lleves en soledad. Llama ahora: en España al 024, en EE. UU. al 988, en Israel a ERAN 1201, en el Reino Unido al 116 123, en Francia al 3114. Si hay peligro inmediato, llama al número de emergencias local.",
+    "tooLong": "Acorta tu pregunta a 600 caracteres como máximo.",
+    "empty": "Escribe una pregunta.",
+    "hourly": "Has alcanzado el límite de preguntas de esta hora. Inténtalo más tarde.",
+    "daily": "Has alcanzado el límite de preguntas de hoy. Inténtalo mañana.",
+    "monthly": "La Javruta IA ha alcanzado su límite de este mes.",
+    "unavailable": "La Javruta IA no está disponible en este momento. Inténtalo más tarde.",
+    "privacyTitle": "Javruta de estudio con IA",
+    "privacyBody": "Si aceptas usar la Javruta de estudio con IA, la pregunta que escribes se envía a Anthropic, nuestro proveedor del modelo de IA, para generar una respuesta. No enviamos tu nombre ni tu perfil. No guardamos preguntas ni respuestas. Conservamos tu consentimiento, el número de preguntas y su coste de procesamiento, que se eliminan con tu cuenta. Puedes retirar tu consentimiento en cualquier momento en la página Javruta IA.",
+    "termsBody": "La Javruta de estudio con IA es una ayuda de estudio. Puede equivocarse. No es un rabino y no dictamina halajá. Comprueba cada respuesta en las fuentes y consulta a tu rabino antes de actuar."
   }
 }

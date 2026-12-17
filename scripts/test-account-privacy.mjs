@@ -227,26 +227,23 @@ test("if the cleanup record cannot be written, nothing is deleted", async () => 
   assert.equal(admin.log.some((l) => l.startsWith("deleteUser") || l.startsWith("remove")), false);
 });
 
-test("a missing queue table aborts by default and is only tolerated when asked, with the paths logged first", async () => {
-  const missing = { code: "42P01", message: 'relation "photo_cleanup_queue" does not exist' };
-  let { lib } = deletionLib();
-  let admin = fakeAdmin({ queueError: missing });
-  let res = await lib.deleteMemberAccount(admin, "u1");
-  assert.equal(res.error, "cleanup_record_unavailable");
-  assert.equal(admin.log.some((l) => l.startsWith("deleteUser")), false);
+test("a missing queue table aborts the deletion, whatever the failure", async () => {
+  for (const queueError of [
+    { code: "42P01", message: 'relation "photo_cleanup_queue" does not exist' },
+    { code: "57014", message: "timeout" },
+  ]) {
+    const { lib } = deletionLib();
+    const admin = fakeAdmin({ queueError });
+    const res = await lib.deleteMemberAccount(admin, "u1");
+    assert.equal(res.ok, false);
+    assert.ok(res.error.startsWith("cleanup_record_"));
+    assert.equal(admin.log.some((l) => l.startsWith("deleteUser")), false);
+  }
+});
 
-  const second = deletionLib();
-  admin = fakeAdmin({ queueError: missing });
-  res = await second.lib.deleteMemberAccount(admin, "u1", { whenQueueMissing: "log" });
-  assert.equal(res.ok, true);
-  assert.ok(second.errors.some((e) => e.includes("ACCOUNT_DELETE_UNRECORDED_PHOTO_FILES") && e.includes("u1/a.jpg") && e.includes("u1/b.jpg")));
-
-  // "log" never excuses a different queue failure.
-  const third = deletionLib();
-  admin = fakeAdmin({ queueError: { code: "57014", message: "timeout" } });
-  res = await third.lib.deleteMemberAccount(admin, "u1", { whenQueueMissing: "log" });
-  assert.equal(res.ok, false);
-  assert.equal(admin.log.some((l) => l.startsWith("deleteUser")), false);
+test("the admin delete route no longer has a missing-queue escape hatch", () => {
+  const src = readFileSync(new URL("../src/app/api/admin/user/route.ts", import.meta.url), "utf8");
+  assert.equal(/whenQueueMissing/.test(src), false);
 });
 
 test("a deletion with no photo needs no queue and still works", async () => {
@@ -399,4 +396,32 @@ test("every foreign key to a member either cascades or is a known exception", ()
     }
   }
   assert.equal(stray.join("; "), "", "a new member reference would block account deletion");
+});
+
+// ── Self-delete interface ────────────────────────────────────────────────
+test("DeleteAccount strings exist in all four languages with the same keys and placeholders", () => {
+  const locales = ["en", "he", "fr", "es"];
+  const read = (l) => JSON.parse(readFileSync(new URL(`../messages/${l}.json`, import.meta.url), "utf8")).DeleteAccount;
+  const en = read("en");
+  const tags = (v) => (v.match(/<\/?\w+>|\{\w+\}/g) ?? []).sort().join(",");
+  for (const l of locales) {
+    const d = read(l);
+    assert.ok(d, `${l} has DeleteAccount`);
+    assert.equal(Object.keys(d).sort().join(), Object.keys(en).sort().join(), `${l} keys`);
+    for (const k of Object.keys(en)) {
+      assert.ok(d[k].trim().length > 0, `${l}.${k} not empty`);
+      assert.equal(tags(d[k]), tags(en[k]), `${l}.${k} placeholders match en`);
+    }
+  }
+});
+
+test("the delete card is shown only when the flag is on, and never names contact messages or the admin log", () => {
+  const page = readFileSync(new URL("../src/app/[locale]/profile/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /ACCOUNT_SELF_DELETE_ENABLED === "true"[\s\S]{0,80}DeleteAccountCard|ACCOUNT_SELF_DELETE_ENABLED === "true" && user\.email/);
+  const card = readFileSync(new URL("../src/components/DeleteAccountCard.tsx", import.meta.url), "utf8");
+  assert.match(card, /disabled=\{!matches \|\| busy\}/, "the final button needs the typed email");
+  for (const l of ["en", "he", "fr", "es"]) {
+    const text = JSON.stringify(JSON.parse(readFileSync(new URL(`../messages/${l}.json`, import.meta.url), "utf8")).DeleteAccount);
+    assert.equal(/contact form|admin log/i.test(text), false);
+  }
 });
