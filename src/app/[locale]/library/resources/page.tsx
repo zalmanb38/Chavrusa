@@ -152,23 +152,22 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
 
   return (
     <div className="library-parchment pb-16">
-      <section className="library-pattern pb-12 pt-8 text-white">
+      <section className="library-pattern pb-5 pt-3 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
           <nav aria-label="breadcrumb" className="text-[14.5px] text-[#9fc2ee]">
             <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]">
               {t("crumbLib")}
             </Link>
           </nav>
-          <h1 className="mt-4 text-center font-serif text-5xl sm:text-6xl">{t("browseH")}</h1>
-          <Ornament className="mt-4" />
-          {t.has("browseLede") ? <p className="mx-auto mt-3 max-w-2xl text-center text-[17px] text-slate-200">{t("browseLede")}</p> : null}
+          <h1 className="mt-1 text-center font-serif text-3xl sm:text-4xl">{t("browseH")}</h1>
+          <Ornament className="mt-2" />
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
         <Link
           href="/library"
-          className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0e2445] bg-white px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0e2445] bg-white px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
         >
           <span aria-hidden="true" className="rtl:rotate-180">‹</span>
           {t("crumbLib")}

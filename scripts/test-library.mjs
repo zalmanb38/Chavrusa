@@ -1361,8 +1361,12 @@ test("approved unit and relation wording: every locale has every unit (singular 
   assert.equal(d.he.Library.browseStandalone, "מקורות תורניים כלליים");
   assert.equal(d.fr.Library.browseStandalone, "Ressources générales de Torah");
   assert.equal(d.es.Library.browseStandalone, "Recursos generales de Torá");
-  assert.equal(d.en.Library.browseLede, "Every learning resource in the library, whether or not it belongs to a single Sefer.");
-  for (const l of ["en", "he", "fr", "es"]) assert.ok(d[l].Library.browseLede && d[l].Library.browseStandalone, l);
+  const headings = { en: "All Resources", he: "כל המקורות", fr: "Toutes les ressources", es: "Todos los recursos" };
+  for (const l of ["en", "he", "fr", "es"]) {
+    assert.equal(d[l].Library.browseH, headings[l], `${l} All Resources heading`);
+    assert.ok(!Object.hasOwn(d[l].Library, "browseLede"), `${l} obsolete description removed`);
+    assert.ok(d[l].Library.browseStandalone, l);
+  }
 });
 
 test("browse: every approved resource once (350), standalone included, formats partition the catalogue, no association invented", { skip: !real }, () => {
@@ -1493,4 +1497,17 @@ test("canonical card titles: Hebrew and transliterated units always correspond (
     checked++;
   }
   assert.ok(checked > 50, "checked " + checked);
+});
+
+// Owner-approved legacy scope corrections; exercise the actual committed catalogue, not the optional private projection.
+test("R0042 and R0044 keep their destinations but cannot masquerade as unqualified chapter references", () => {
+  const catalogue = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
+  const association = (id) => catalogue.resources.find((r) => r.id === id).associations[0];
+  const chapter = { workId: "W0192", scheme: "numeric", parts: [1] };
+  assert.equal(cls.associationRelevance(association("R0043"), chapter), "exact");
+  assert.equal(cls.associationRelevance(association("R0044"), chapter), "related");
+  const treatise = { workId: "W0191", scheme: "numeric", parts: [1, 4] };
+  assert.equal(cls.associationRelevance(association("R0042"), treatise), "related");
+  assert.equal(cls.associationRelevance(association("R0042"), { ...treatise, section: "First Treatise" }), "related");
+  assert.equal(cls.associationRelevance(association("R0042"), { ...treatise, section: "Tenth Treatise" }), "exact");
 });
