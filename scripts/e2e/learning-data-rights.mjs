@@ -89,6 +89,36 @@ await refusesWrites("unconfirmed", "token-unconfirmed", ON ? [403] : [404]);
   check("unconfirmed: other accounts are untouched", (await countFor(A)) === 2 && (await countFor(S)) === 2);
 }
 
+// ── The link follows the tables, not the switch ──
+const linkPages = [["token-unconfirmed", "confirm-age"], ["token-unconfirmed", "privacy"], ["token-a", "privacy"], ["token-a", "profile"]];
+for (const l of LOCALES) {
+  for (const [token, p] of linkPages) {
+    const who = token === "token-a" ? "confirmed" : "unconfirmed";
+    for (let [mode, tables, shown] of [[undefined, "present", true], ["missing", "missing", false], ["500", "unreadable", true]]) {
+      await seed();
+      if (mode) await ctl("faults", { faults: [{ match: "/rest/v1/shelf_items", mode, times: 1000 }] });
+      const r = await call(`/${l}/${p}`, { token });
+      const html = await r.text();
+      const linked = new RegExp(`href="/${l}/learning/your-data"`).test(html);
+      // The 18+ screen links only once the tables are known to exist, and always offers Contact.
+      if (p === "confirm-age") {
+        shown = tables === "present";
+        check(`${who} ${l} /${p}, tables ${tables}: the Contact link is there`, html.includes(`href="/${l}/contact"`));
+      }
+      check(`${who} ${l} /${p}, tables ${tables}: link ${shown ? "shown" : "hidden"}`, r.status === 200 && linked === shown, `${r.status} linked=${linked}`);
+    }
+  }
+  const help = await call(`/${l}/contact`, { token: "token-unconfirmed" });
+  check(`unconfirmed ${l}: the Contact page opens with its form`, help.status === 200 && /<textarea/.test(await help.text()), help.status);
+  await seed();
+  await ctl("faults", { faults: [{ match: "/rest/v1/shelf_items", mode: "missing", times: 1000 }] });
+  const r = await call(`/${l}/learning/your-data`, { token: "token-unconfirmed" });
+  const html = await r.text();
+  check(`${l}: with the tables missing the page itself is not found`, (r.status === 404 || html.includes("NEXT_HTTP_ERROR_FALLBACK;404")) && !hasCard(html), r.status);
+  const anon = /href="\/[a-z]{2}\/learning\/your-data"/.test(await (await call(`/${l}/privacy`)).text());
+  check(`signed out ${l} /privacy: link ${ON ? "shown" : "hidden"}`, anon === ON, anon);
+}
+
 // ── Signed out ──
 await seed();
 for (const l of LOCALES) {

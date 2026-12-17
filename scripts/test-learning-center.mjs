@@ -631,7 +631,7 @@ test("staging empty-account proof is strict: HTTP 200, empty items and settings 
   ]) assert.equal(stagingMod.emptyExport(bad), false, JSON.stringify(bad));
 });
 
-test("the Your Data link is independent of the feature flag, reuses existing text, and sits on My Profile and the privacy policy", () => {
+test("the Your Data link is independent of the feature flag, reuses existing text, and sits on My Profile, the privacy policy and the 18+ screen", () => {
   const link = read("src/components/learning/YourDataLink.tsx");
   const code = link.replace(/^\s*\/\/.*$/gm, "");
   assert.match(code, /learningStorageState/, "availability comes from the storage, not the flag");
@@ -640,7 +640,7 @@ test("the Your Data link is independent of the feature flag, reuses existing tex
   assert.match(code, /t\("yourDataH"\)/);
   assert.match(code, /href="\/learning\/your-data"/);
   assert.doesNotMatch(code, /<[a-zA-Z][^>]*>\s*[A-Za-z][^<{]*</, "no hardcoded visible text");
-  for (const p of ["src/app/[locale]/profile/page.tsx", "src/app/[locale]/privacy/page.tsx"]) assert.match(read(p), /<YourDataLink/, p);
+  for (const p of ["src/app/[locale]/profile/page.tsx", "src/app/[locale]/privacy/page.tsx", "src/app/[locale]/confirm-age/page.tsx"]) assert.match(read(p), /<YourDataLink/, p);
   const server = read("src/lib/learning-center/server.ts");
   assert.match(server, /PGRST205/);
   assert.match(server, /isMissingStorage\(error\)\) return NextResponse\.json\(\{ error: "not_found" \}/, "functions missing before the migration answer 404, not 500");

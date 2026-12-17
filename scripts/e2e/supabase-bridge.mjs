@@ -50,7 +50,7 @@ const RPC = {
   learning_settings_save: ["p_timezone", "p_location", "p_week_starts_on"], learning_export: [], learning_delete_all: [],
 };
 
-/** Faults a test can switch on: {match: part of "METHOD path", mode: "500" | "drop" | "slow", ms, times}. */
+/** Faults a test can switch on: {match: part of "METHOD path", mode: "500" | "drop" | "slow" | "missing", ms, times}. */
 let faults = [];
 const log = [];
 const body = (req) => new Promise((done) => { let s = ""; req.on("data", (c) => (s += c)); req.on("end", () => done(s ? JSON.parse(s) : {})); });
@@ -89,6 +89,8 @@ http.createServer(async (req, res) => {
     if (fault) {
       fault.times = (fault.times ?? 1) - 1;
       if (fault.mode === "drop") return req.socket.destroy();
+      // What PostgREST answers for a table that does not exist (before the migration).
+      if (fault.mode === "missing") return send(404, { code: "PGRST205", message: "Could not find the table in the schema cache" });
       if (fault.mode === "500") return send(500, { code: "XX000", message: "injected failure" });
       await new Promise((r) => setTimeout(r, fault.ms ?? 1500));
     }

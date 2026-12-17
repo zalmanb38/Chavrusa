@@ -77,8 +77,9 @@ export default async function ConfirmAgePage({
               {getSafetyContent(locale).title}
             </Link>
           </p>
-          {/* Download and delete need no confirmation; shown only where there can be data (see YourDataLink). */}
-          <YourDataLink />
+          {/* Download and delete need no confirmation. Shown only once the tables are known to exist; otherwise
+              the Contact link above is the way to ask. Styled like its neighbours, so it follows the theme. */}
+          <YourDataLink onlyWhenPresent linkClassName={`inline-flex min-h-6 items-center ${linkClass}`} />
         </div>
 
         <p className="text-[13px] leading-snug text-muted">{t("under18")}</p>
