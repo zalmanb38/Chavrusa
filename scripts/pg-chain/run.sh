@@ -35,8 +35,9 @@ q "select pg_get_constraintdef(oid) from pg_constraint where conname='study_sess
 echo "== report lifecycle probe (0055/0056 on the real schema)"; f2 $W/db-probe-report-lifecycle.sql; echo ok
 echo "== account deletion probe (needs 0057/0058)"; f2 $W/db-probe-account-deletion.sql; echo ok
 echo "== stage 2: 0062 hide phone"; f2 $W/m/0062_hide_profile_phone.sql; f2 $W/db-probe-phone-confidentiality.sql; echo ok
+echo "== 0063 recurring sedarim"; f2 $W/m/0063_recurring_sedarim.sql; f2 $W/db-probe-recurring-seder.sql; echo ok
 echo "== idempotence: re-run 0054-0061 where re-runnable"
-for n in 0057 0058 0059 0060 0061; do f2 $W/m/$(ls $W/m | grep "^${n}_"); done; echo ok
+for n in 0057 0058 0059 0060 0061 0063; do f2 $W/m/$(ls $W/m | grep "^${n}_"); done; echo ok
 echo "== rollback rehearsal"
 q "drop index public.study_sessions_one_live_per_time; drop index public.connect_requests_one_live_pair_idx; grant select (phone) on public.profiles to authenticated;" >/dev/null
 q "select has_column_privilege('authenticated','public.profiles','phone','select')"
