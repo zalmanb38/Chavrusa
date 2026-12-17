@@ -81,7 +81,7 @@ test("catalogue: roles sit only on related_material, resource identities are unt
     assert.ok(a.role === "commentary" || a.role === "targum", `${r.id}: only verified roles are stored`);
     if (a.role === "commentary") commentary++; else targum++;
   }
-  assert.equal(commentary, 2049);
+  assert.equal(commentary, 2807);
   assert.equal(targum, 40);
   assert.equal(new Set(cat.resources.map((r) => r.id)).size, cat.resources.length);
 });
