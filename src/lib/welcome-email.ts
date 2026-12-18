@@ -108,7 +108,7 @@ async function send(
     const t = await getTranslations({ locale, namespace: "WelcomeEmail" });
     const copy = {
       heading: t("heading"),
-      paragraphs: [t("p1"), t("p2"), t("p3")],
+      paragraphs: [t("p1"), t("p3")],
       action: t("action"),
       safetyHeading: t("safetyHeading"),
       safetyBody: t("safetyBody"),

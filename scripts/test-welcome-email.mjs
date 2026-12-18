@@ -21,7 +21,7 @@ const msgs = Object.fromEntries(LOCALES.map((l) => [l,
 
 const build = (l, unsub = true) => {
   const t = msgs[l];
-  const copy = { heading: t.heading, paragraphs: [t.p1, t.p2, t.p3], action: t.action,
+  const copy = { heading: t.heading, paragraphs: [t.p1, t.p3], action: t.action,
     safetyHeading: t.safetyHeading, safetyBody: t.safetyBody, safetyLink: t.safetyLink,
     wish: t.wish, team: t.team, questions: t.questions, contact: t.contact,
     manage: t.manage, unsubscribe: t.unsubscribe };
@@ -32,7 +32,7 @@ const build = (l, unsub = true) => {
 };
 
 test("every locale has the full welcome copy", () => {
-  for (const l of LOCALES) for (const k of ["subject","heading","p1","p2","p3","action","safetyHeading","safetyBody","safetyLink","wish","team","questions","contact","manage","unsubscribe"])
+  for (const l of LOCALES) for (const k of ["subject","heading","p1","p3","action","safetyHeading","safetyBody","safetyLink","wish","team","questions","contact","manage","unsubscribe"])
     assert.ok(msgs[l][k], `${l}.${k}`);
 });
 
@@ -57,7 +57,7 @@ test("Hebrew is genuinely RTL with isolated brand names; header stays LTR", () =
 test("non-Hebrew locales are LTR and plain text is complete", () => {
   for (const l of ["en", "fr", "es"]) assert.match(build(l).html, /dir="ltr">\s*<head>/);
   const { text, t } = build("en");
-  for (const k of ["heading","p1","p2","p3","safetyHeading","safetyBody","wish","team"]) assert.ok(text.includes(t[k]));
+  for (const k of ["heading","p1","p3","safetyHeading","safetyBody","wish","team"]) assert.ok(text.includes(t[k]));
 });
 
 test("unsubscribe link omitted only when no token", () => {

@@ -76,15 +76,16 @@ export function renderWelcomeHtml(
     )
     .join("");
 
-  const sep = ` <span style="color:${MUTED};">&nbsp;·&nbsp;</span> `;
-  const bottom = [
+  // Each link stays whole, and the separator belongs to the link before it, so a narrow screen wraps between links and never
+  // leaves a separator stranded at the start of a line.
+  const nw = "white-space:nowrap;";
+  const items = [
     `<a href="${esc(links.manage)}" style="${link}">${esc(copy.manage)}</a>`,
-    links.unsubscribe
-      ? `<a href="${esc(links.unsubscribe)}" style="${link}">${esc(copy.unsubscribe)}</a>`
-      : null,
-  ]
-    .filter(Boolean)
-    .join(sep);
+    links.unsubscribe ? `<a href="${esc(links.unsubscribe)}" style="${link}">${esc(copy.unsubscribe)}</a>` : null,
+  ].filter(Boolean) as string[];
+  const bottom = items
+    .map((it, i) => `<span style="${nw}display:inline-block;margin:0 6px;">${it}${i < items.length - 1 ? `<span style="color:${MUTED};">&nbsp;&nbsp;·</span>` : ""}</span>`)
+    .join(" ");
 
   return `<!doctype html>
 <html lang="${locale}" dir="${dir}">
@@ -114,7 +115,7 @@ export function renderWelcomeHtml(
         </div>
 
         <div dir="${dir}" style="border-top:1px solid ${HAIRLINE};margin-top:26px;padding-top:16px;text-align:center;font-size:14px;line-height:1.9;color:${INK};">
-          <div>${esc(copy.questions)} <a href="${esc(links.contact)}" style="${link}">${esc(copy.contact)}</a></div>
+          <div>${esc(copy.questions)} <a href="${esc(links.contact)}" style="${link}white-space:nowrap;">${esc(copy.contact)}</a></div>
           <div dir="ltr"><a href="${SITE_URL}/${locale}" style="${link}">chavrusalink.com</a></div>
           <div>${bottom}</div>
         </div>
