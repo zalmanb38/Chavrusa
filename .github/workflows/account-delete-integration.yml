@@ -2,7 +2,7 @@ name: Account deletion integration
 
 # A member deleting their own account, end to end: the real route, a production build of
 # the app and the standard local Supabase stack built from this repository's committed
-# migrations (so 0066-0070 are exercised, not copied).
+# migrations (so 0066-0073 are exercised, not copied).
 #
 # Everything stays on the runner: synthetic accounts, no repository secrets, no mail, no SMS.
 # The self-delete switch is turned on ONLY inside this job; production keeps it off.

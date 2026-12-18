@@ -7,7 +7,7 @@
 //     --max N                 refuse to remove more than N accounts in one run (default 25)
 //     --export FILE           write the ledger (ids and timestamps only) to FILE as JSON, then stop
 //
-// The ledger is the private Storage bucket "deleted-account-ledger" (migration 0070). It holds ids and timestamps
+// The ledger is the private Storage bucket "deleted-account-ledger" (migration 0073). It holds ids and timestamps
 // only. This script prints ids and statuses, never names, emails, keys or tokens.
 //
 // Classification of each ledger entry, by looking the id up among the current login accounts:

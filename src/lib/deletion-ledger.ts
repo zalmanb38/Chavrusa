@@ -3,7 +3,7 @@ import type { createAdminClient } from "@/lib/supabase/admin";
 type AdminClient = ReturnType<typeof createAdminClient>;
 
 /**
- * The deleted-account ledger: one tiny file per deleted account in a private Storage bucket (migration 0070).
+ * The deleted-account ledger: one tiny file per deleted account in a private Storage bucket (migration 0073).
  *
  * It exists for one purpose: after a database restore, to know which accounts had been deleted so they can be
  * removed again (scripts/reconcile-deleted-accounts.mjs). It lives in Storage, not in the database, because a

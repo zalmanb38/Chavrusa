@@ -1,4 +1,4 @@
--- 0070: a private Storage bucket that holds the deleted-account ledger.
+-- 0073: a private Storage bucket that holds the deleted-account ledger.
 --
 -- Why Storage and not a table: the ledger exists so that a database restore can never quietly bring a deleted
 -- member back. A table inside the database would be rolled back by the very restore it guards against. Storage
