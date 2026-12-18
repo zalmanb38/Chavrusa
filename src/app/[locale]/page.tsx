@@ -120,7 +120,7 @@ export default async function HomePage({
           <p
             lang="he"
             dir="rtl"
-            className="text-[25px] text-brass-deep dark:text-brass-tint"
+            className="text-[25px] text-brass-deep"
           >
             וּקְנֵה לְךָ חָבֵר
           </p>
@@ -145,7 +145,7 @@ export default async function HomePage({
             </Link>
             <Link
               href="/browse"
-              className="border border-border bg-background/85 px-[22px] py-[11px] text-[15px] hover:bg-surface"
+              className="rounded-full border border-border bg-background/85 px-[22px] py-[11px] text-[15px] hover:bg-surface"
             >
               {t("browseChavrusas")}
             </Link>
