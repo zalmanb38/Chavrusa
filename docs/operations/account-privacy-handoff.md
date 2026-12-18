@@ -21,9 +21,9 @@ Production now: 11 profiles, 5 requests, 0 messages, 0 reports, 3 contact messag
 
 ## Code on this branch
 - `src/app/api/cron/retention-purge/route.ts`: **inactive**. Not in `vercel.json`. Needs `CRON_SECRET`. Even then it only counts (dry run) unless `RETENTION_PURGE_ENABLED=true` AND `?confirm=delete`. Database error: 500, admin email alert, nothing retried, nothing changed (single transaction).
-- Admin evidence view: built on branch `claude/admin-evidence-ui` (English heading "Preserved conversation evidence" approved; he/fr/es headings and the rest of the wording need approval before merge). The admin Reports page also now shows the kept name label when a member has left.
-- Session history screen: concept approved 2026-12-18; to be built once the revised wording (empty state and "former members" clarification, `docs/wording-proposals/session-history-and-privacy-retention.md`, version 2) is approved in all four languages.
-- Privacy Policy section 5: revised wording v2 (backups, 90-day policy not yet automatic, 200-message limit, messages may identify people, exceptions) awaiting approval.
+- Admin evidence view (released 2026-12-18): Admin Reports page shows the kept conversation text under "Preserved conversation evidence" (he: תיעוד שיחות שנשמר כראיה; fr: Éléments de preuve conservés issus des conversations; es: Evidencia conservada de conversaciones) and the saved name label when a member has left. Not browser-tested against real admin data: no synthetic admin session in CI yet.
+- Session history screen (released 2026-12-18): `/[locale]/profile/history`, linked from My Profile only once a preserved entry exists. Title, explanation and empty state approved in four languages; the English, Hebrew, French and Spanish empty states say "someone you studied with" instead of "study partner" because the site's wording test retires that phrase. Browser-tested in CI (empty state, preserved row with no name or note, signed-out redirect, profile link).
+- Privacy Policy section 5 (released 2026-12-18, last-updated date changed to December 18, 2026 in all four languages): deletion "at that time or within 30 days, subject to the retention exceptions"; study history described as free of direct personal identifiers with no guarantee against inference; 90-day policy with the disclosure that scheduled deletion is not yet running; 200-message evidence limit, admin-only, deleted with the report, messages may identify people; exceptions; backups "may remain temporarily ... until those backups expire or are deleted" (no unconditional 90-day promise).
 
 ## Self-delete safety checks (flag `ACCOUNT_SELF_DELETE_ENABLED` stays off in production)
 - [x] No foreign key to `profiles` or `auth.users` blocks a deletion (none is NO ACTION or RESTRICT).
@@ -34,11 +34,12 @@ Production now: 11 profiles, 5 requests, 0 messages, 0 reports, 3 contact messag
 - [x] Admin action log keeps no deleted member's name (0069, decided 2026-12-18).
 - [x] End-to-end run through the real route in a non-production environment: workflow "Account deletion integration" (`.github/workflows/account-delete-integration.yml`, `scripts/check-account-delete-local-stack.mjs`), a local Supabase stack built from the committed migrations, synthetic accounts, self-delete switched on only inside that job. 7 scenarios passed (run 50222741989 on `claude/admin-evidence-ui`): signed-out and wrong-email refusals, admin/suspended refusal, open-report 409 that keeps the conversation, member leaves (login and profile gone, partner keeps one anonymous history row with no name or note), reporter leaves (report survives with a name label, 2 evidence rows with roles only), contact message blanked, two members deleted at once.
 - [x] Full verification on this work: `npm test` 550 pass, 0 fail, 69 skipped; `npm run verify` (typecheck, lint, RSC check, production build) passes.
-- [ ] Privacy Policy section 5 and the delete wording approved in all four languages (proposal v2).
-- [ ] Session history screen built and approved.
-- [ ] Backup retention made true: backups older than 90 days deleted (rule to add to `backup-and-restore.md`), if the "up to 90 days" sentence is approved.
+- [x] Privacy Policy section 5 approved and released in four languages (2026-12-18).
+- [x] Session history screen built, approved and released; browser-tested.
+- [ ] Backup retention policy made operational: policy, inventory, procedure and log are in `backup-and-restore.md`; nothing deleted (Zalman: no deletions on 2026-12-17/18); portable copies must be logged; a ledger of deleted account ids (no personal data) is still needed so a restore cannot revive a self-deleted member.
 - [ ] Purge not scheduled (below), so nothing yet enforces the 90 days; the policy wording says so.
-- [ ] Not tested end to end: the photo-file cleanup against real Storage (only the queue write is exercised locally) and the confirmation dialog in a browser.
+- [x] Photo file removal tested against local Storage (synthetic object removed, queue empty) and the confirmation dialog tested in a real browser (disabled until the exact email, Cancel deletes nothing, confirm deletes and leaves the page): workflow "Account deletion integration", all scenarios and browser checks pass (run 50228877562).
+- [ ] **Delete-dialog wording conflicts with the released policy.** `DeleteAccount.removed2` says the people you were connected with "will no longer see" your sessions, and `DeleteAccount.kept` mentions only safety-report records. Section 5 now discloses preserved study dates and backups. Needs revised wording (four languages) approved before activation. Not changed: copy rule.
 Activation requirement: all boxes ticked, a second full verification right before, and Zalman's explicit go-ahead.
 
 ## Retention purge: activation requirements
@@ -62,10 +63,18 @@ Off. Needs provider, spending limit and key from Zalman; Haiku 5.5 with a $20 mo
 | Migration 0068 (evidence, simultaneous delete, purge hardening) | Claude | Applied and verified 2026-12-18; on main |
 | Migration 0069 (no deleted names in admin log) | Claude | Applied and verified 2026-12-18; on main |
 | Retention purge route | Claude | On main, inactive; awaiting approval to schedule |
-| Admin conversation-evidence view | Claude | Built on `claude/admin-evidence-ui`; merge after he/fr/es heading approval |
-| Session history screen | Claude | Concept approved; build after wording v2 approved |
-| Privacy Policy section 5 rewrite | Claude | Wording v2 proposed in 4 languages; awaiting Zalman |
-| Account deletion end-to-end check (CI, local stack) | Claude | Delivered; 7 of 7 scenarios pass |
-| Self-delete activation | Claude | Off; remaining boxes in the checklist above |
+| Admin conversation-evidence view | Claude | Released 2026-12-18 (headings approved in four languages) |
+| Session history screen | Claude | Released 2026-12-18; browser-tested |
+| Privacy Policy section 5 rewrite | Claude | Released 2026-12-18 in four languages |
+| Account deletion end-to-end check (CI, local stack, real browser, local Storage) | Claude | Delivered; all scenarios and browser checks pass |
+| Self-delete activation | Claude | Off; open: delete-dialog wording, deleted-id ledger, backup retention operational, Zalman's final approval |
 | Weekly digest controlled send | Claude Code Cloud | Assigned by Zalman 2026-12-18; allow-list in #176; send not yet run |
 | AI Chavrusa live calls | Zalman (key, limit) | Off |
+
+| Backup retention policy | Zalman (execution), Claude (documentation) | Documented in `backup-and-restore.md`; not operational; no backups deleted |
+
+## Cross-references (the Master Roadmap and the Completion Register are not in this repository)
+Entries to add there, all referring to this file:
+- Master Roadmap, "Member data rights": account privacy and retention (migrations 0066-0069, session history screen, admin evidence view, Privacy Policy section 5, deletion test in CI) is DELIVERED; "Self-delete activation" and "Automated retention purge activation" remain BLOCKED on the open items above and on Zalman's final approval.
+- Completion Register: 2026-12-18 completed items: 0066, 0067, 0068, 0069, retention purge route (inactive), session history screen, admin evidence view, privacy wording (four languages), account deletion end-to-end and browser checks, backup retention policy (documented).
+- Living Project Handoff: link to `docs/operations/account-privacy-handoff.md` and `docs/operations/backup-and-restore.md`.
