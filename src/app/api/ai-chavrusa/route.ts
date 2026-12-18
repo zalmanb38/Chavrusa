@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const lib = loadLibrary();
   if (!lib) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
-  const payload = (await request.json().catch(() => null)) as { question?: unknown; locale?: unknown } | null;
+  const payload = (await request.json().catch(() => null)) as { question?: unknown; locale?: unknown; mode?: unknown; level?: unknown; scope?: { workId?: unknown; reference?: unknown } | null } | null;
   if (!payload) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
   const { config } = gate;
@@ -48,6 +48,9 @@ export async function POST(request: Request) {
     projection: lib.projection,
     index: lib.index,
     provider,
+    mode: payload.mode,
+    level: payload.level,
+    scope: payload.scope && typeof payload.scope === "object" ? payload.scope : null,
     usage: supabaseUsageStore(createAdminClient()),
   });
 

@@ -8,7 +8,7 @@ import ts from "typescript";
 
 function fixture() {
   const env = { CRON_SECRET: "test", NEW_MEMBER_DIGEST_ENABLED: "true",
-    RESEND_API_KEY: "fake", UNSUBSCRIBE_SECRET: "fixture" };
+    RESEND_API_KEY: "fake", UNSUBSCRIBE_SECRET: "fixture", NEW_MEMBER_DIGEST_UNRESTRICTED: "true" };
   const row = { recipient_id: "synthetic-id", email: "fixture@example.invalid",
     languages: ["en"], shared_topics: ["a"], new_member_count: 1 };
   const edition = { ids: [row.recipient_id], week: "2026-11-29", cutoff: "2026-11-30T15:00:00Z",
@@ -85,6 +85,7 @@ function fixture() {
   state.template = (row, locale) => deps["@/lib/weekly-digest-template"].weeklyDigestTemplateData(row, locale, edition.week);
   state.path = deps["@/lib/weekly-digest-template"].editionBrowsePath;
   deps["@/lib/email"] = load("lib/email");
+  deps["@/lib/digest-recipients"] = load("lib/digest-recipients");
   deps["@/lib/unsubscribe"] = load("lib/unsubscribe");
   deps["@/lib/weekly-digest-email-template"] = load("lib/weekly-digest-email-template");
   deps["@/lib/weekly-digest-email"] = load("lib/weekly-digest-email");
@@ -198,4 +199,57 @@ test("a claim straddling the next Sunday cutoff cannot send the expired edition"
   f.onClaim = () => { f.now += 1000; };
   assert.equal((await f.run()).deferred, "outside_edition");
   assert.equal(f.requests.length, 0);
+});
+
+test("fail closed: with neither an allow-list nor the unrestricted switch nothing is opened or sent", async () => {
+  for (const change of [
+    f => { delete f.env.NEW_MEMBER_DIGEST_UNRESTRICTED; },
+    f => { f.env.NEW_MEMBER_DIGEST_UNRESTRICTED = "yes"; },
+    f => { f.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = ""; delete f.env.NEW_MEMBER_DIGEST_UNRESTRICTED; },
+    f => { f.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = "not-an-address, ;"; },       // malformed list is closed, not open
+    f => { f.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = "  "; delete f.env.NEW_MEMBER_DIGEST_UNRESTRICTED; },
+  ]) {
+    const f = fixture();
+    change(f);
+    const out = await f.run();
+    assert.equal(f.requests.length, 0);
+    assert.equal(out.skipped, "no_recipient_allowlist");
+  }
+});
+
+test("allow-list: only listed addresses are sent (case-insensitive), others are untouched and unclaimed", async () => {
+  const other = fixture();
+  other.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = "owner@example.invalid";
+  const out = await other.run();
+  assert.equal(other.requests.length, 0);
+  assert.equal(out.notAllowlisted, 1);
+  assert.equal(other.claimId, undefined, "an unlisted member's claim is never taken");
+
+  const listed = fixture();
+  listed.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = "Owner@Example.invalid; FIXTURE@example.invalid";
+  const sent = await listed.run();
+  assert.equal(sent.accepted, 1);
+  assert.equal(listed.requests.length, 1);
+  // The allow-list also wins over the unrestricted switch.
+  const both = fixture();
+  both.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = "owner@example.invalid";
+  both.env.NEW_MEMBER_DIGEST_UNRESTRICTED = "true";
+  await both.run();
+  assert.equal(both.requests.length, 0);
+});
+
+test("allow-list run is not repeatable: a second run in the same window sends nothing more", async () => {
+  const f = fixture();
+  f.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = "fixture@example.invalid";
+  assert.equal((await f.run()).accepted, 1);
+  const again = await f.run();
+  assert.equal(again.accepted, 0);
+  assert.equal(f.requests.length, 1);
+});
+
+test("diagnostics never contain an email address", async () => {
+  const f = fixture();
+  f.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = "owner@example.invalid";
+  const out = await f.run();
+  assert.doesNotMatch(JSON.stringify([out, f.logs]), /@/);
 });

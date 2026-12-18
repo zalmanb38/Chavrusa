@@ -4,9 +4,9 @@
 // provider. Nothing here stores the question or the answer.
 
 import { actualMicros, worstCaseMicros, type AiConfig } from "./config";
-import { cleanQuestion, screenQuestion, SYSTEM_PROMPT } from "./guardrails";
+import { cleanQuestion, modeInstructions, parseLevel, parseMode, screenQuestion, SYSTEM_PROMPT, type Level, type Mode } from "./guardrails";
 import type { AiProvider } from "./provider";
-import { retrieveSources, sourcesBlock, type Source } from "./retrieval";
+import { retrieveSources, sourcesBlock, type Scope, type Source } from "./retrieval";
 import type { Index } from "../library/search";
 import type { Projection } from "../library/types";
 
@@ -25,8 +25,19 @@ export interface UsageStore {
   settle(args: { id: string; inputTokens: number; outputTokens: number; costMicros: number; outcome: string }): Promise<void>;
 }
 
+/** `answer` and `citations` come from the sources; `background` and `questions` are AI-written and uncited. */
+export interface OkAnswer {
+  status: "ok";
+  answer: string;
+  background?: string;
+  questions?: string[];
+  citations: Source[];
+  mode: Mode;
+  level: Level;
+}
+
 export type AnswerResult =
-  | { status: "ok"; answer: string; citations: Source[] }
+  | OkAnswer
   | { status: "refused"; reason: "psak" | "self_harm" | "empty" | "too_long" }
   | { status: "no_sources" }
   | { status: "limited"; reason: "member_hourly" | "member_daily" | "monthly_cap" | "no_consent" | "unavailable" }
@@ -43,17 +54,26 @@ export async function answerQuestion(args: {
   index: Index;
   provider: AiProvider;
   usage: UsageStore;
+  mode?: unknown;
+  level?: unknown;
+  /** Optional sefer and free-text reference (chapter, daf) the member is on. */
+  scope?: { workId?: unknown; reference?: unknown } | null;
 }): Promise<AnswerResult> {
   const { config } = args;
   const screen = screenQuestion(args.question, config.maxQuestionChars);
   if (screen !== "ok") return { status: "refused", reason: screen };
 
   const question = cleanQuestion(args.question as string, config.maxQuestionChars);
-  const sources = retrieveSources(args.projection, args.index, question);
+  const mode = parseMode(args.mode);
+  const level = parseLevel(args.level);
+  const scope: Scope = { workId: typeof args.scope?.workId === "string" ? args.scope.workId : undefined };
+  const reference =
+    typeof args.scope?.reference === "string" ? cleanQuestion(args.scope.reference, 60).replace(/[<>]/g, "") : "";
+  const sources = retrieveSources(args.projection, args.index, question, scope);
   if (sources.length === 0) return { status: "no_sources" };
 
   const locale = LOCALES.has(args.locale) ? args.locale : "en";
-  const user = `Language code: ${locale}\nSOURCES (id | kind | title | hebrew title | category | provider | format | reference):\n${sourcesBlock(sources)}\n\n<question>${question}</question>`;
+  const user = `Language code: ${locale}\n${modeInstructions(mode, level)}\n${reference ? `<reference>${reference}</reference>\n` : ""}SOURCES (id | kind | title | hebrew title | category | provider | format | reference):\n${sourcesBlock(sources)}\n\n<question>${question}</question>`;
 
   const inputBound = Math.ceil((SYSTEM_PROMPT.length + user.length) / 2);
   const estimateMicros = worstCaseMicros(config, inputBound);
@@ -76,7 +96,7 @@ export async function answerQuestion(args: {
   }
 
   const cost = Math.min(actualMicros(config, result.inputTokens, result.outputTokens), estimateMicros);
-  const parsed = parseAnswer(result.text, sources);
+  const parsed = parseAnswer(result.text, sources, mode, level);
   await args.usage
     .settle({
       id: reservation.id,
@@ -90,7 +110,7 @@ export async function answerQuestion(args: {
 }
 
 /** Accept only a JSON answer whose every citation is a retrieved source. */
-export function parseAnswer(text: string, sources: readonly Source[]): { status: "ok"; answer: string; citations: Source[] } | null {
+export function parseAnswer(text: string, sources: readonly Source[], mode: Mode = "find", level: Level = "beginner"): OkAnswer | null {
   const body = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   let data: unknown;
   try {
@@ -99,7 +119,7 @@ export function parseAnswer(text: string, sources: readonly Source[]): { status:
     return null;
   }
   if (!data || typeof data !== "object") return null;
-  const { answer, citations } = data as { answer?: unknown; citations?: unknown };
+  const { answer, citations, background, questions } = data as { answer?: unknown; citations?: unknown; background?: unknown; questions?: unknown };
   if (typeof answer !== "string" || !Array.isArray(citations)) return null;
 
   const byId = new Map(sources.map((s) => [s.id, s]));
@@ -111,11 +131,18 @@ export function parseAnswer(text: string, sources: readonly Source[]): { status:
   }
   if (cited.length === 0) return null;
 
-  const clean = answer
-    .replace(/https?:\/\/\S+|www\.\S+/gi, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 2000);
+  const scrub = (text: string, max: number) =>
+    text.replace(/https?:\/\/\S+|www\.\S+/gi, "").replace(/\s+/g, " ").trim().slice(0, max);
+  const clean = scrub(answer, 2000);
   if (!clean) return null;
-  return { status: "ok", answer: clean, citations: cited };
+  const out: OkAnswer = { status: "ok", answer: clean, citations: cited, mode, level };
+  const bg = typeof background === "string" && mode !== "find" ? scrub(background, 600) : "";
+  if (bg) out.background = bg;
+  if (Array.isArray(questions) && mode === "review") {
+    const qs = questions.filter((q): q is string => typeof q === "string").map((q) => scrub(q, 240)).filter(Boolean).slice(0, 6);
+    if (qs.length) out.questions = qs;
+  }
+  // A review request that returned no questions did not do its job.
+  if (mode === "review" && !out.questions) return null;
+  return out;
 }

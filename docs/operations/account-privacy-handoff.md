@@ -43,7 +43,7 @@ Activation requirement: all boxes ticked and Zalman's explicit go-ahead.
 4. Legal holds: set `retention_hold = true` with the service role on a `reports` or `contact_messages` row; evidence is protected with its report. No screen for this yet.
 
 ## Weekly digest: controlled test (owner of the digest code to confirm; no active session found owning it)
-State: `NEW_MEMBER_DIGEST_ENABLED` off; `vercel.json` already calls `/api/cron/new-member-digest` daily and the route returns `skipped: disabled`. GitHub "Digest integration" runs pass on PR branches; no test sends a real email. See `docs/weekly-digest-handoff.md`.
+State (updated 2026-12-18): the route now fails closed. `NEW_MEMBER_DIGEST_ENABLED=true` alone sends nothing: it also needs `NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST` (controlled test: only those addresses can receive) or `NEW_MEMBER_DIGEST_UNRESTRICTED=true` (everyone eligible; ignored while an allow-list is set). Neither set: `skipped: no_recipient_allowlist`, no edition opened. Earlier note: `NEW_MEMBER_DIGEST_ENABLED` off; `vercel.json` already calls `/api/cron/new-member-digest` daily and the route returns `skipped: disabled`. GitHub "Digest integration" runs pass on PR branches; no test sends a real email. See `docs/weekly-digest-handoff.md`.
 Proposed controlled test (needs the digest owner's agreement, nothing done): (1) the owner of the digest code adds a recipient allow-list so a real send can only reach Zalman's own address; (2) run once by hand against production data with the flag on and the allow-list set; (3) confirm one email, one claim row, no second send on re-run; (4) remove the flag. No member is emailed at any step.
 
 ## AI Chavrusa
