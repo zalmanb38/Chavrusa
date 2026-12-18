@@ -7,6 +7,17 @@
  * keeps working unchanged.
  */
 
+/**
+ * Until migration 0071 is applied the view does not exist. The app may deploy
+ * first, and a blank own age range would then be saved back over the real one,
+ * so a missing view falls back to the raw column exactly as before. After 0072
+ * the view always exists, so this path is dead; any other error stays closed.
+ */
+function viewMissing(error: unknown): boolean {
+  const e = error as { code?: string; message?: string } | null;
+  return !!e && (e.code === "42P01" || e.code === "PGRST205" || /profile_age_ranges/.test(e.message ?? ""));
+}
+
 type ViewReader = {
   from: (table: string) => {
     select: (columns: string) => {
@@ -32,10 +43,16 @@ export async function attachAgeRanges(
   const present = rows.filter((r): r is HasId & { id: string } => !!r?.id);
   if (present.length === 0) return;
   const ids = [...new Set(present.map((r) => r.id))];
-  const { data, error } = await (supabase as ViewReader)
+  let { data, error } = await (supabase as ViewReader)
     .from("profile_age_ranges")
     .select("id, age_range")
     .in("id", ids);
+  if (error && viewMissing(error)) {
+    ({ data, error } = await (supabase as ViewReader)
+      .from("profiles")
+      .select("id, age_range")
+      .in("id", ids));
+  }
   if (error) console.error("profile_age_ranges read failed", error);
   const byId = new Map(
     ((data ?? []) as { id: string; age_range: string | null }[]).map((r) => [
@@ -56,10 +73,16 @@ export async function idsWithAgeRange(
   ages: string[],
 ): Promise<string[] | null> {
   if (ages.length === 0) return null;
-  const { data, error } = await (supabase as ViewReader)
+  let { data, error } = await (supabase as ViewReader)
     .from("profile_age_ranges")
     .select("id")
     .in("age_range", ages);
+  if (error && viewMissing(error)) {
+    ({ data, error } = await (supabase as ViewReader)
+      .from("profiles")
+      .select("id")
+      .in("age_range", ages));
+  }
   if (error) {
     console.error("profile_age_ranges filter failed", error);
     return [];

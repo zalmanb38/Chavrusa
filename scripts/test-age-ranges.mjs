@@ -37,3 +37,21 @@ test("idsWithAgeRange returns null without a filter, [] on failure, and ids othe
   assert.equal(JSON.stringify(await m.idsWithAgeRange(client(null, { m: 1 }), ["31-35"])), "[]");
   assert.equal(JSON.stringify(await m.idsWithAgeRange(client([{ id: "x" }]), ["31-35"])), '["x"]');
 });
+
+test("before 0071 exists the raw column is used so an own age range is not blanked and re-saved", async () => {
+  const calls = [];
+  const c = { from(t) { return { select() { return { in() { calls.push(t); return Promise.resolve(t === "profile_age_ranges" ? { data: null, error: { code: "PGRST205" } } : { data: [{ id: "a", age_range: "31-35" }], error: null }); } }; } }; } };
+  const rows = [{ id: "a" }];
+  await m.attachAgeRanges(c, rows);
+  assert.equal(rows[0].age_range, "31-35");
+  assert.equal(calls.join(","), "profile_age_ranges,profiles");
+});
+
+test("any other error stays closed and does not fall back to the raw column", async () => {
+  const calls = [];
+  const c = { from(t) { return { select() { return { in() { calls.push(t); return Promise.resolve({ data: null, error: { code: "42501" } }); } }; } }; } };
+  const rows = [{ id: "a" }];
+  await m.attachAgeRanges(c, rows);
+  assert.equal(rows[0].age_range, "");
+  assert.equal(calls.join(","), "profile_age_ranges");
+});
