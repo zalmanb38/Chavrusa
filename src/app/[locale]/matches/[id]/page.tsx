@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import MatchDetailView from "@/components/MatchDetailView";
 import { MESSAGE_COLUMNS, type Message } from "@/lib/messages";
 import { PROFILE_DETAIL_FIELDS } from "@/lib/browse-filters";
+import { attachAgeRanges } from "@/lib/age-ranges";
 import { type ProfileDetailFields } from "@/components/ProfileDetails";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
 import type { StudySession } from "@/lib/sessions";
@@ -57,6 +58,7 @@ export default async function MatchDetailPage({
   // A select built from a shared constant is not a string literal, so the
   // client cannot infer the row shape from it — the same cast the requests
   // page makes for the same reason.
+  await attachAgeRanges(supabase, [otherProfileRow as { id?: string; age_range?: string } | null]);
   const otherProfile = otherProfileRow as unknown as
     | (ProfileDetailFields & { id: string; name: string; username: string })
     | null;

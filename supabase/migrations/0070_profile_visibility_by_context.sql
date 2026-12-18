@@ -12,7 +12,9 @@
 --                                     looking: a pending or accepted request in either
 --                                     direction, or an admin-resolved one (the Requests page
 --                                     still lists those with the person's name)
--- Declined requests do not keep a profile visible. Blocks always win.
+-- Declined requests do not keep a profile visible. A member who has blocked you never shows
+-- you their profile (blocks win). The reverse stays true on purpose: you can still read the
+-- people YOU blocked, because the Blocked list on the Requests page needs them to unblock.
 -- Security-definer functions (browse previews, digests, admin RPCs) are unaffected.
 begin;
 set local lock_timeout = '5s';
@@ -32,7 +34,23 @@ as $$
   );
 $$;
 
+-- True when the caller has blocked p_other (so the Blocked list can still show them).
+create or replace function private.i_blocked(p_other uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (
+    select 1 from public.blocks b
+    where b.blocker_id = (select auth.uid()) and b.blocked_id = p_other
+  );
+$$;
+
 revoke all on function private.has_connection_with(uuid) from public, anon;
+revoke all on function private.i_blocked(uuid) from public, anon;
+grant execute on function private.i_blocked(uuid) to authenticated;
 grant execute on function private.has_connection_with(uuid) to authenticated;
 
 alter policy "Profiles are viewable by authenticated users" on public.profiles
@@ -43,7 +61,7 @@ alter policy "Profiles are viewable by authenticated users" on public.profiles
       is_active = true
       and suspended = false
       and not private.has_blocked_me(id)
-      and (is_looking = true or private.has_connection_with(id))
+      and (is_looking = true or private.has_connection_with(id) or private.i_blocked(id))
     )
   );
 

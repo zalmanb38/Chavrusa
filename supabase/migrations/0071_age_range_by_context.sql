@@ -1,4 +1,6 @@
 -- Server-side hidden age range (ACCOUNT-PRIVACY-01, item 3). Adds a view; changes nothing existing.
+-- PARTIAL implementation: this only adds the protected path. Age-range privacy is complete
+-- only after the app reads through this view AND 0072 revokes the raw column.
 --
 -- Today "show age range on profile" off hides the value only in the screens; the raw
 -- profiles.age_range is still returned to any member who can read the row. This view
@@ -38,7 +40,7 @@ where p.id = (select auth.uid())
      p.is_active = true
      and p.suspended = false
      and not private.has_blocked_me(p.id)
-     and (p.is_looking = true or private.has_connection_with(p.id))
+     and (p.is_looking = true or private.has_connection_with(p.id) or private.i_blocked(p.id))
    );
 
 revoke all on public.profile_age_ranges from public, anon;

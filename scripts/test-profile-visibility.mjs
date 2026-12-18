@@ -29,3 +29,45 @@ test("the real-Postgres probe ships with the migrations", () => {
   const probe = read("scripts/fixtures/profile-visibility-probe.sql");
   assert.match(probe, /visibility probe passed/);
 });
+
+const revoke = read("supabase/migrations/0072_revoke_raw_age_range.sql");
+
+test("0071 is partial; 0072 completes it and keeps save_profile working", () => {
+  assert.match(view, /PARTIAL implementation/);
+  assert.match(revoke, /revoke select \(age_range\) on public\.profiles from authenticated/);
+  // EXCLUDED.age_range would need SELECT on the revoked column.
+  assert.doesNotMatch(revoke, /= excluded\.age_range/);
+  assert.match(revoke, /age_range = coalesce\(p_profile->>'age_range', ''\)/);
+});
+
+test("the policy keeps the Blocked list readable and blocks win", () => {
+  assert.match(policy, /private\.i_blocked\(id\)/);
+  assert.match(policy, /not private\.has_blocked_me\(id\)/);
+});
+
+test("no app code selects or filters the raw age_range of another member", () => {
+  const files = [
+    "src/lib/browse-filters.ts",
+    "src/app/[locale]/browse/page.tsx",
+    "src/app/[locale]/requests/page.tsx",
+    "src/app/[locale]/matches/[id]/page.tsx",
+    "src/app/[locale]/profile/page.tsx",
+  ];
+  for (const f of files) {
+    const src = read(f);
+    assert.doesNotMatch(src, /\.in\("age_range"/, `${f} filters the raw column`);
+    for (const m of src.matchAll(/select\(\s*"([^"]*)"/g)) {
+      assert.doesNotMatch(m[1], /\bage_range\b/, `${f} selects the raw column: ${m[1].slice(0, 60)}`);
+    }
+  }
+  const browse = read("src/lib/browse-filters.ts");
+  assert.doesNotMatch(browse.slice(browse.indexOf("PROFILE_COLUMNS"), browse.indexOf("export function")), /age_range/);
+});
+
+test("probes cover blocking both ways, browse previews, admin functions and the revoke", () => {
+  const probe = read("scripts/fixtures/profile-visibility-probe.sql");
+  for (const needle of ["recipient blocked viewer", "viewer blocked recipient", "browse_preview_cards", "admin_list_users"]) {
+    assert.ok(probe.includes(needle), needle);
+  }
+  assert.match(read("scripts/fixtures/age-range-revoke-probe.sql"), /age-range revoke probe passed/);
+});

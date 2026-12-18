@@ -28,6 +28,8 @@ const filters = loadSource("lib/browse-filters.ts", {
   "@/lib/city-coords": {},
 });
 
+const ageRanges = loadSource("lib/age-ranges.ts", {});
+
 function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
   const requests = [];
   const connectRequests = [];
@@ -49,6 +51,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
         connectRequests.push(url);
         return Response.json([]);
       }
+      if (url.pathname.endsWith("/profile_age_ranges")) return Response.json([]);
       assert.ok(url.pathname.endsWith("/profiles"));
       if (url.searchParams.get("id") === "eq.viewer") return Response.json([]);
       requests.push({ method: init.method, params: url.searchParams });
@@ -73,6 +76,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/lib/profile-options": profileOptions,
     "@/lib/topic-names": { topicName: key => key },
     "@/lib/browse-filters": filters,
+    "@/lib/age-ranges": ageRanges,
     "@/lib/connect": loadSource("lib/connect.ts", {}),
     "@/lib/photos": { signedPhotoUrls: () => [] },
     "@/lib/verification": { PHONE_VERIFICATION_REQUIRED: false },
