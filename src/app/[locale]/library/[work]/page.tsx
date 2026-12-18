@@ -11,6 +11,8 @@ import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import { ROWS } from "@/lib/library/grid";
 import { orderChoices } from "@/lib/library/providers";
 import type { Classified } from "@/lib/library/classify";
+import orderTable from "@/content/library/commentary-order.json";
+import { orderCommentary } from "@/lib/library/commentaryorder";
 import OpenOnHash from "@/components/library/OpenOnHash";
 import ParshiyosIndex from "@/components/library/ParshiyosIndex";
 import { findParsha, parshaRange, parshiyosOf, scopeWithinParsha } from "@/lib/library/parshiyos";
@@ -668,22 +670,16 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </div>
             ) : null}
 
-            {pageSections.length > 1 ? (
-              <nav aria-label={t("resCount", { count: ranked.length })} className="mt-4 flex flex-wrap gap-2">
-                {pageSections.map((x) => (
-                  <a key={x.role} href={`#sec-${x.role}`} className={chip(false)}>
-                    {t(ROLE_HEADING[x.role])}
-                    {roleCount(x) > 0 ? <span className="ms-2 text-[13px] opacity-75">{roleCount(x)}</span> : null}
-                  </a>
-                ))}
-              </nav>
-            ) : null}
+            {/* The section headers below are the navigation: each is a collapsed header with its count, so a second row of the same names is not repeated. */}
 
             {pageSections.map((x) => {
               // Progressive disclosure: the main text is open; the other sections open on request, when asked for by a link or
               // "Show more", or when they are the only section.
               const openRole = (role: string) =>
                 role === "main" || pageSections.length === 1 || Object.keys(sp).some((k) => k === `n_${role}` || k.startsWith(`n_${role}-`)) ? true : undefined;
+              // Meforshim in the traditional order for this subject; Targumim keep their own order. Same entries, only reordered.
+              const roleEntries = (r: { role: string; entries: Entry[] }) =>
+                r.role === "commentary" ? orderCommentary(r.entries, (e) => e.item.resource.title, work.category, orderTable) : r.entries;
               const card = (e: Entry) => {
                 const item = e.item;
                 const isFeatured = Boolean(req && view.featured?.item.resource.id === item.resource.id && x.role !== "commentary");
@@ -738,8 +734,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     })
                   ) : x.role === "commentary" || x.role === "targum" ? (
                     <>
-                      <ul dir={dir} className={`mt-3 ${ROWS}`}>{page(x.entries, x.role).shown.map(card)}</ul>
-                      {moreLink(x.role, `sec-${x.role}`, page(x.entries, x.role).shown.length, x.entries.length)}
+                      <ul dir={dir} className={`mt-3 ${ROWS}`}>{page(roleEntries(x), x.role).shown.map(card)}</ul>
+                      {moreLink(x.role, `sec-${x.role}`, page(roleEntries(x), x.role).shown.length, x.entries.length)}
                     </>
                   ) : (
                     sectionGroups(x.items, view.sections, view.section).map((g, gi) => (
