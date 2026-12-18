@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import BilingualTitle from "@/components/library/BilingualTitle";
+import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import { FormatIcon } from "@/components/library/ResultCard";
 import { browseCounts } from "@/lib/library/browse";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
@@ -180,7 +181,7 @@ export default async function LibraryHome({ params, searchParams }: Props) {
                         {catLabel(g.category)} <span className="text-[15px] text-slate-600">· {t("sefCount", { count: g.works.length })}</span>
                       </h3>
                     ) : null}
-              <ul dir="rtl" className="mt-3 flex flex-wrap justify-center gap-3 [&>li]:w-full sm:[&>li]:w-[calc((100%-0.75rem)/2)]">
+              <ul dir={TORAH_ORDER_DIR} className="mt-3 flex flex-wrap justify-center gap-3 [&>li]:w-full sm:[&>li]:w-[calc((100%-0.75rem)/2)]">
                 {g.works.map((w) => {
                   const titles = workTitles(w);
                   return (
@@ -241,7 +242,7 @@ export default async function LibraryHome({ params, searchParams }: Props) {
           <h2 id="subjects-h" className="font-serif text-xl text-[#0e2445]">
             {t("subjectsH")}
           </h2>
-          <ul dir={locale === "he" ? "rtl" : "ltr"} className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+          <ul dir={TORAH_ORDER_DIR} className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
             {primary.map(subjectCard)}
           </ul>
         </section>
@@ -252,7 +253,7 @@ export default async function LibraryHome({ params, searchParams }: Props) {
               {t("shelfH")}
             </h2>
             <div className="mt-3 rounded-xl border-b-2 border-[#c48f2a] bg-gradient-to-br from-[#0a1a31] to-[#12305c] p-3 text-white sm:p-4">
-            <ul dir={locale === "he" ? "rtl" : "ltr"} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <ul dir={TORAH_ORDER_DIR} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {shelf.map((w) => {
                 const titles = workTitles(w);
                 return (
@@ -274,7 +275,7 @@ export default async function LibraryHome({ params, searchParams }: Props) {
 
         {supplementary.length > 0 ? (
           <nav aria-label={t("supplementaryH")} className="mt-3">
-            <ul dir={locale === "he" ? "rtl" : "ltr"} className="flex flex-wrap gap-2">
+            <ul dir={TORAH_ORDER_DIR} className="flex flex-wrap gap-2">
               {supplementary.map((c) => (
                 <li key={c}>
                   <Link

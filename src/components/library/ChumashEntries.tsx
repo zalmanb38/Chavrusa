@@ -1,3 +1,4 @@
+import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import BilingualTitle from "@/components/library/BilingualTitle";
 import { Link } from "@/i18n/navigation";
 import { learningTitle, type LearningEntry } from "@/lib/library/learning";
@@ -23,7 +24,7 @@ export default function ChumashEntries({ works, entries, locale, opens, sr }: { 
   const cards = (["shnayimMikra", "haftaros", "learnTrop"] as const).map((k) => entries.find((e) => e.kind === k)).filter((e): e is LearningEntry => Boolean(e));
   return (
     <>
-      <ul dir={locale === "he" ? "rtl" : "ltr"} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <ul dir={TORAH_ORDER_DIR} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {works.map((w) => {
           const titles = shortWorkTitles(w);
           return (
@@ -36,7 +37,7 @@ export default function ChumashEntries({ works, entries, locale, opens, sr }: { 
         })}
       </ul>
       {cards.length > 0 || parsha ? (
-        <ul dir={locale === "he" ? "rtl" : "ltr"} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <ul dir={TORAH_ORDER_DIR} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {parsha ? (
           <li>
             <a href={parsha.url} target="_blank" rel="noopener noreferrer" dir={locale === "he" ? "rtl" : "ltr"} className={ARCH}>

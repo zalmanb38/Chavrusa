@@ -179,12 +179,12 @@ export default async function AdminUsersPage({
                     <UserText>{user.name || t("unnamedUser")}</UserText>
                   </Link>
                   {user.is_admin && (
-                    <span className="rounded-sm border border-primary/50 px-1.5 py-px text-[11px] text-primary">
+                    <span className="rounded-sm border border-primary/50 px-1.5 py-px text-[12px] text-primary">
                       {t("badgeAdmin")}
                     </span>
                   )}
                   {user.report_count > 0 && (
-                    <span className="rounded-sm border border-border px-1.5 py-px text-[11px] text-muted">
+                    <span className="rounded-sm border border-border px-1.5 py-px text-[12px] text-muted">
                       {t("badgeReports", { count: user.report_count })}
                     </span>
                   )}

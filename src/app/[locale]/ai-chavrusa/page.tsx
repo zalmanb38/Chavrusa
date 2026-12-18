@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import AiChavrusa from "@/components/AiChavrusa";
+import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 import { redirect } from "@/i18n/navigation";
 import { mayInteract } from "@/lib/age-confirmation";
 import { aiChavrusaConfigured, aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
@@ -31,15 +32,19 @@ export default async function AiChavrusaPage({ params }: { params: Promise<{ loc
   const t = await getTranslations("AiChavrusa");
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-8">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      {/* Always visible: it is an AI, not a rabbi. */}
-      <p className="mt-3 border-s-4 border-primary ps-3 text-sm">{t("notRabbi")}</p>
-      {error ? (
-        <p role="alert" className="mt-6 text-sm">{t("unavailable")}</p>
-      ) : (
-        <AiChavrusa memberId={user.id} consented={Boolean(consent)} />
-      )}
-    </main>
+    <>
+      <PageMasthead src={MASTHEAD_PHOTOS.profile} width="reading" priority>
+        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">{t("title")}</h1>
+      </PageMasthead>
+      <main className="mx-auto w-full max-w-[940px] px-6 py-8 sm:px-8">
+        {/* Always visible: it is an AI, not a rabbi. */}
+        <p className="border-s-4 border-primary ps-3 text-[15px]">{t("notRabbi")}</p>
+        {error ? (
+          <p role="alert" className="mt-6 text-[15px]">{t("unavailable")}</p>
+        ) : (
+          <AiChavrusa memberId={user.id} consented={Boolean(consent)} />
+        )}
+      </main>
+    </>
   );
 }

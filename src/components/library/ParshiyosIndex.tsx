@@ -1,3 +1,4 @@
+import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import { Link } from "@/i18n/navigation";
 import { parshaRange, type Parsha } from "@/lib/library/parshiyos";
 
@@ -11,7 +12,7 @@ export default function ParshiyosIndex({ parshiyos, base, locale, heading, selec
       <h2 id="parshiyos-h" className="font-serif text-2xl text-[#0e2445]">
         {heading} <span className="text-[16px] text-slate-600">· {parshiyos.length}</span>
       </h2>
-      <ul dir="rtl" className="mt-3 grid grid-cols-2 gap-2 min-[480px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6">
+      <ul dir={TORAH_ORDER_DIR} className="mt-3 grid grid-cols-2 gap-2 min-[480px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6">
         {parshiyos.map((p) => (
           <li key={p.slug}>
             <Link

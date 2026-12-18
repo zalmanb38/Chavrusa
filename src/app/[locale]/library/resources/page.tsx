@@ -7,6 +7,7 @@ import { learningLibraryContext } from "@/lib/learning-center/server";
 import { Link } from "@/i18n/navigation";
 import ResultCard, { FormatIcon } from "@/components/library/ResultCard";
 import { browseAssociation, browseCounts, browseResources, paginate, parseBrowseFormat, parseBrowseScope, sortBySubject, subjectOrder } from "@/lib/library/browse";
+import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import { ROWS } from "@/lib/library/grid";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary } from "@/lib/library/data";
@@ -134,7 +135,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
           ) : null}
   
           {subjects.length > 1 ? (
-            <div dir="rtl" className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t("subjectsH")}>
+            <div dir={TORAH_ORDER_DIR} className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t("subjectsH")}>
               <Link href={`/library/resources${qs({ subject: "" })}`} aria-current={subjectFilter === null ? "true" : undefined} className={chip(subjectFilter === null)}>
                 {t("fAll")}
               </Link>

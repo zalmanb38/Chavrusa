@@ -220,7 +220,7 @@ export default async function BrowseWall({
               ))}
             </div>
           ) : (
-          <ul className="mt-6 grid gap-x-7 gap-y-0 sm:grid-cols-2">
+          <ul className="mt-6 grid gap-x-7 gap-y-4 sm:grid-cols-2">
             {cards.map((card, i) => {
               const topics = (card.topics ?? []).filter(isTopicKey);
 

@@ -183,7 +183,7 @@ export default async function AdminProfileDetailPage({
       ? t("activeStatus")
       : t("inactiveBadge");
 
-  const badgeClass = "rounded-sm border px-1.5 py-px text-[11px]";
+  const badgeClass = "rounded-sm border px-1.5 py-px text-[12px]";
 
   const logEntries = ((actions ?? []) as unknown as AdminActionRow[]).filter(
     (entry) => entry.action in ACTION_LABEL_KEYS,

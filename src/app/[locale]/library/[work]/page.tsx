@@ -7,6 +7,7 @@ import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/cop
 import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
 import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, type LibraryState } from "@/lib/library/view";
 import BackLinks from "@/components/library/BackLinks";
+import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import { ROWS } from "@/lib/library/grid";
 import { orderChoices } from "@/lib/library/providers";
 import type { Classified } from "@/lib/library/classify";
@@ -395,7 +396,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   <span>{t("jumpPerek")}</span>
                   <span className="text-[13px] font-normal text-slate-600">1–{perekChapters} <span aria-hidden="true">▾</span></span>
                 </summary>
-                <div className="flex flex-wrap gap-2 pb-2 pt-1" role="group" aria-label={t("jumpPerek")}>
+                <div dir={TORAH_ORDER_DIR} className="flex flex-wrap gap-2 pb-2 pt-1" role="group" aria-label={t("jumpPerek")}>
                   {Array.from({ length: perekChapters }, (_, i) => i + 1).map((n) => (
                     <Link key={n} href={`${base}${stateQuery(state, { ref: String(n) })}`} aria-current={perekNow === n ? "true" : undefined} className={`${chip(perekNow === n)} min-w-10 justify-center`}>
                       {n}
@@ -409,7 +410,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <div role="status" className="mt-4 rounded-xl border border-dashed border-[#7a5713] bg-[#fbf3df] p-4">
                 <p className="font-semibold text-[#6b4c10]">{t("ambT")}</p>
                 <p className="mt-1 text-[15px] text-[#6b4c10]">{t("ambB", { daf: view.ambiguousDaf })}</p>
-                <div className="mt-3 flex gap-2">
+                <div dir={TORAH_ORDER_DIR} className="mt-3 flex gap-2">
                   {(["a", "b"] as const).map((amud) => (
                     <Link
                       key={amud}
@@ -445,7 +446,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   const total = set.sections.reduce((n, s) => n + (hierCounts.get(s) ?? 0), 0);
                   const chosenHere = view.section !== null && set.sections.includes(view.section);
                   const body = (
-                    <div className="mt-2 flex flex-wrap gap-2">
+                    <div dir={TORAH_ORDER_DIR} className="mt-2 flex flex-wrap gap-2">
                       {set.sections.map((s) => (
                         <Link
                           key={s}
@@ -478,7 +479,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     <p className="text-[14px] font-semibold text-[#0e2445]">
                       <bdi>{sectionLabel(locale, view.section, LIVE.labels)}</bdi> · {t("jumpPerek")}
                     </p>
-                    <div className="mt-2 flex flex-wrap gap-2">
+                    <div dir={TORAH_ORDER_DIR} className="mt-2 flex flex-wrap gap-2">
                       {Array.from({ length: slugsAll.list.find((s) => s.key === view.section)?.chapters ?? 0 }, (_, i) => String(i + 1)).map((n) => (
                         <Link key={n} href={`${base}${stateQuery(state, { ref: n })}`} aria-current={refRaw === n ? "true" : undefined} className={`${chip(refRaw === n)} min-w-10 justify-center`}>
                           {n}

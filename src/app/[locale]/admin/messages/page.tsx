@@ -96,7 +96,7 @@ export default async function AdminMessagesPage({
   } as const;
 
   const badgeClass =
-    "rounded-sm border border-border px-1.5 py-px text-[11px] text-muted";
+    "rounded-sm border border-border px-1.5 py-px text-[12px] text-muted";
 
   return (
     <div className="mx-auto flex w-full max-w-[1240px] flex-col gap-5 px-6 py-7 sm:px-10">
@@ -145,7 +145,7 @@ export default async function AdminMessagesPage({
 
             const topicPill = (
               <span
-                className={`rounded-sm border px-1.5 py-px text-[11px] ${
+                className={`rounded-sm border px-1.5 py-px text-[12px] ${
                   m.topic === "safety"
                     ? "border-clay/40 text-clay"
                     : "border-border text-muted"

@@ -216,7 +216,7 @@ export default async function AdminReportsPage({
                     </span>
                   </p>
                   {row.reported && !row.reported.is_active && (
-                    <span className="rounded-sm border border-border px-1.5 py-px text-[11px] text-muted">
+                    <span className="rounded-sm border border-border px-1.5 py-px text-[12px] text-muted">
                       {t("inactiveBadge")}
                     </span>
                   )}
@@ -240,7 +240,7 @@ export default async function AdminReportsPage({
                     <ol className="mt-2 flex flex-col gap-2">
                       {thread.map((message) => (
                         <li key={message.id} className="text-sm">
-                          <span className="text-[11px] tracking-[0.14em] text-muted uppercase">
+                          <span className="text-[12px] tracking-[0.14em] text-muted uppercase">
                             {nameById.get(message.sender_id) ?? t("unknownUser")}
                             {" · "}
                             {new Date(message.created_at).toLocaleString(locale)}

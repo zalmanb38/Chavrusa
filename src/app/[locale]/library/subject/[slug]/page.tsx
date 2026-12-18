@@ -1,3 +1,4 @@
+import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import { fiveUpRowClass } from "@/lib/library/grid";
 import SectionNavBar, { BarLabel, barFrame, barItem } from "@/components/library/SectionNavBar";
 import BackLinks from "@/components/library/BackLinks";
@@ -151,7 +152,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
           </p>
         ) : null}
         {talmud ? (
-          <nav aria-label={navLabels.talmud} className="mt-6 flex flex-wrap justify-center gap-2">
+          <nav aria-label={navLabels.talmud} dir={TORAH_ORDER_DIR} className="mt-6 flex flex-wrap justify-center gap-2">
             {talmudKinds.map((k) => (
               <Link key={k} href={`/library/subject/${slug}${talmudParam(k) ? `?talmud=${talmudParam(k)}` : ""}`} aria-current={talmud === k ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-5 font-serif text-[18px] ${chipBase} ${talmud === k ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445]"}`}>
                 <span lang="he">{k === "bavli" ? "תלמוד בבלי" : k === "yerushalmi" ? "תלמוד ירושלמי" : libraryCollection("he", KETANOS_COLLECTION)}</span>
@@ -178,7 +179,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             {anchorMode ? (
               <SectionNavBar
                 label={navLabels.collections}
-                dir={locale === "he" ? "rtl" : "ltr"}
+                dir={TORAH_ORDER_DIR}
                 items={navGroups.map((g) => {
                   const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
                   return { key: g.collection ?? "", anchor: planOf.get(g.collection as string)?.anchor ?? subjectSlug(g.collection ?? ""), hebrew: l.hebrew, latin: locale === "he" ? null : l.latin };
@@ -186,7 +187,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               />
             ) : (
               <nav aria-label={navLabels.collections} className={barFrame}>
-                <ul dir={locale === "he" ? "rtl" : "ltr"} className="flex flex-wrap divide-x divide-[#e8dcc0] rtl:divide-x-reverse">
+                <ul dir={TORAH_ORDER_DIR} className="flex flex-wrap divide-x divide-[#e8dcc0] rtl:divide-x-reverse">
                   {navGroups.map((g) => {
                     const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
                     const on = colSel === g.collection;
@@ -228,7 +229,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (
                   <ChumashEntries works={g.works} entries={learnEntries} locale={locale} opens={t("opens")} sr={t("sr")} />
                 ) : (
-                <ul dir={locale === "he" ? "rtl" : "ltr"} className={fiveUpRowClass()}>
+                <ul dir={TORAH_ORDER_DIR} className={fiveUpRowClass()}>
             {g.works.map((w) => {
               const titles = shortWorkTitles(w);
               return (

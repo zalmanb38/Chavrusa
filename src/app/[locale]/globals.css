@@ -765,6 +765,11 @@ header.royal-header a[class*="bg-primary"]:hover {
 }
 :root[data-theme="dark"] [data-library] .text-\[\#35603c\], :root[data-theme="dark"] [data-library] .text-\[\#2a4d30\] { color: #9fd8a8; }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-library] [aria-current="true"].bg-\[\#0e2445\], :root:not([data-theme="light"]) [data-library] [aria-current="true"].bg-\[\#0e2445\].text-white { background-color: #d9b25f; color: #0a1a31; border-color: #e8cd8a; }
+}
+:root[data-theme="dark"] [data-library] [aria-current="true"].bg-\[\#0e2445\], :root[data-theme="dark"] [data-library] [aria-current="true"].bg-\[\#0e2445\].text-white { background-color: #d9b25f; color: #0a1a31; border-color: #e8cd8a; }
+
 /* Touch: a checkbox or radio is only as big as its mark, so the whole label
    row is made a 44px target on touch screens. */
 @media (pointer: coarse) {
