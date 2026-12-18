@@ -17,10 +17,12 @@ export default async function NavBar({
   signedIn,
   isAdmin,
   unreadMessages,
+  userId,
 }: {
   signedIn: boolean;
   isAdmin: boolean;
   unreadMessages: number;
+  userId?: string | null;
 }) {
   const t = await getTranslations("Nav");
   const common = await getTranslations("Common");
@@ -40,7 +42,7 @@ export default async function NavBar({
 
   // My Learning Center link: only while the feature is on, and only for members.
   const learningLink = learningCenterEnabled() ? [{ href: "/learning", label: t("myLearning") }] : [];
-  const aiLink = aiChavrusaOffered()
+  const aiLink = aiChavrusaOffered(userId)
     ? [{ href: "/ai-chavrusa", label: (await getTranslations("AiChavrusa"))("navLabel") }]
     : [];
 

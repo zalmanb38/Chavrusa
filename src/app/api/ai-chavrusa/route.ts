@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireMayInteract } from "@/lib/age-confirmation";
-import { availability } from "@/lib/ai-chavrusa/config";
+import { availability, memberAllowed } from "@/lib/ai-chavrusa/config";
 import { answerQuestion } from "@/lib/ai-chavrusa/answer";
 import { anthropicProvider, mockProvider } from "@/lib/ai-chavrusa/provider";
 import { supabaseUsageStore } from "@/lib/ai-chavrusa/usage-store";
@@ -25,6 +25,8 @@ export async function POST(request: Request) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
+  // Private evaluation allow-list: everyone else gets the same 404 as when off.
+  if (!memberAllowed(gate.config, user.id)) return NextResponse.json({ error: "not_found" }, { status: 404 });
   const blocked = await requireMayInteract(supabase, user.id);
   if (blocked) return blocked;
 
