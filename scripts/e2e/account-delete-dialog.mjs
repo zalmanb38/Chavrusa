@@ -74,18 +74,18 @@ try {
   check("the delete card is on the profile page while the switch is on", (await gone.evaluate(() => document.body.innerText)).includes(D.open));
   check("delete: the first click only opens the explanation (nothing deleted yet)", await clickText(gone, D.open) && (await gone.evaluate((t) => document.body.innerText.includes(t), D.removedHeading)));
   check("delete: the final button starts disabled", (await buttonState(gone, D.confirm)) === "disabled");
-  await gone.type('input[type="email"]', "not-my-email@example.invalid");
+  await gone.type('#sec-delete input[type="email"]', "not-my-email@example.invalid");
   check("delete: a wrong email keeps it disabled", (await buttonState(gone, D.confirm)) === "disabled");
-  await gone.click('input[type="email"]');
+  await gone.click('#sec-delete input[type="email"]');
   await gone.keyboard.down("Control");
   await gone.keyboard.press("KeyA");
   await gone.keyboard.up("Control");
   await gone.keyboard.press("Backspace");
-  await gone.type('input[type="email"]', leaver.email);
+  await gone.type('#sec-delete input[type="email"]', leaver.email);
   check("delete: the exact account email enables it", (await buttonState(gone, D.confirm)) === "enabled");
   check("delete: Cancel closes the form and deletes nothing", await clickText(gone, D.cancel) && (await buttonState(gone, D.confirm)) === "missing" && (await api("/rest/v1/profiles?id=eq." + leaver.id + "&select=id", "GET")).length === 1);
   await clickText(gone, D.open);
-  await gone.type('input[type="email"]', leaver.email);
+  await gone.type('#sec-delete input[type="email"]', leaver.email);
   await clickText(gone, D.confirm);
   for (let i = 0; i < 30; i++) { if (!(await api("/rest/v1/profiles?id=eq." + leaver.id + "&select=id", "GET")).length) break; await sleep(500); }
   check("delete: confirming removes the account and leaves the page", !(await api("/rest/v1/profiles?id=eq." + leaver.id + "&select=id", "GET")).length);
