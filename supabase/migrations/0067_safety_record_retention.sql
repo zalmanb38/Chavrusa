@@ -1,4 +1,4 @@
--- Migration 0067. NOT APPLIED. Recheck the number against main and open PRs immediately before applying.
+-- Migration 0067. APPLIED to production 2026-12-17 (after the verified backup 2026-12-17_221612).
 -- Source: ACCOUNT-PRIVACY-01 follow-up. Implements Zalman's proposed policy (2026-12-17):
 --   safety reports and contact-form messages are kept for 90 days after resolution, with
 --   exceptions for ongoing investigations and required retention, and as little personal

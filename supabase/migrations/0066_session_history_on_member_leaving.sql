@@ -1,4 +1,4 @@
--- Migration 0066. NOT APPLIED. Recheck the number against main and open PRs immediately before applying.
+-- Migration 0066. APPLIED to production 2026-12-17 (after the verified backup 2026-12-17_221612).
 -- Source: ACCOUNT-PRIVACY-01 follow-up, "appointment-history preservation".
 --
 -- Problem: when a member's account is deleted, the shared connection cascades away and
