@@ -44,3 +44,10 @@ test("no canonical container follows the page direction", () => {
 test("the section bar takes its direction from its caller, which passes the constant", () => {
   assert.match(src("src/components/library/SectionNavBar.tsx"), /dir: "ltr" \| "rtl"/);
 });
+
+test("resource card collections flow right to left too (the text of each card keeps its own direction)", () => {
+  assert.match(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{ROWS\}`\}>/);
+  assert.match(src("src/app/[locale]/library/resources/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{ROWS\}`\}>/);
+  assert.doesNotMatch(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{dir\} className=\{`mt-3 \$\{ROWS\}`\}>/);
+  assert.match(src("src/components/library/ResultCard.tsx"), /<li dir=\{locale === "he" \? "rtl" : "ltr"\}/);
+});

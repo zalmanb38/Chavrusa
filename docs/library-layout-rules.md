@@ -6,6 +6,8 @@ Subjects, Sefarim, Chumash / Nevi'im / Kesuvim, Sedarim, Rambam's Sefarim and Hi
 every other canonically ordered run of Torah content read **right to left, first item on the right**, in English, French,
 Spanish and Hebrew alike. Tanach is the rightmost subject; Bereishis is the rightmost Chumash.
 
+Resource card collections (Main Text, Meforshim, Targumim, Additional Learning) also flow right to left, English-only cards included; the text inside each card keeps its own direction.
+
 Everything else follows the page: text, controls, forms and resource rows read left to right in English, French and Spanish, and
 right to left in Hebrew. The whole Hebrew interface is right to left.
 

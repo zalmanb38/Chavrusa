@@ -1,12 +1,96 @@
 {
   "schema": "chavrusa-library-commentary-order-1",
-  "_note": "Editorial ordering of Meforshim on a Sefer page, by subject. A name matches the commentator in a resource title (the words before \" on \"). Classical commentaries listed first, in this order; commentaries not listed follow in their existing order; supplementary and modern study aids come last. Nothing is removed or hidden. Proposed for the owner's review: edit the lists, no code change needed.",
+  "_note": "Editorial ordering of Meforshim on a Sefer page, by subject. A name matches the commentator in a resource title (the words before \" on \"). Classical commentaries listed first, in this order; commentaries not listed follow in their existing order; supplementary and modern study aids come last. Nothing is removed or hidden. Order per the owner's editorial decisions of 2026-12-18 (Chumash, Mishnayos, Bavli, Yerushalmi, Mishneh Torah, Ben Yehoyada); Halacha, Chassidus and the rest are for review: edit the lists, no code change needed.",
   "tiers": {
-    "Tanach": ["Rashi", "Ramban", "Ibn Ezra", "Rashbam", "Sforno", "Or HaChaim", "Kli Yakar", "Ba'al HaTurim", "Kitzur Ba'al HaTurim", "Chizkuni", "Radak", "Ralbag", "Abarbanel", "Metzudat David", "Metzudat Zion", "Bekhor Shor", "Da'at Zekenim", "Hadar Zekenim", "Rosh", "Riva", "Siftei Chakhamim", "Gur Aryeh", "Haamek Davar", "Malbim", "Malbim Beur Hamilot", "Alshekh", "Chatam Sofer", "Shadal", "Minchat Shai", "Chomat Anakh"],
-    "Gemara": ["Rashi", "Tosafot", "Rashbam", "Rashba", "Ritva", "Ran", "Chiddushei Ramban", "Meiri", "Rosh", "Rif", "Rabbeinu Chananel", "Tosafot Rid", "Chidushei Halachot", "Chidushei Agadot", "Penei Moshe", "Korban HaEdah", "Mareh HaPanim"],
-    "Mishnah": ["Rambam", "Bartenura", "Tosafot Yom Tov", "Tosefot Yom Tov", "Ikar Tosafot Yom Tov", "Rash MiShantz", "Yachin", "Boaz"],
-    "Rambam": ["Hasagot HaRa'avad", "Maggid Mishneh", "Migdal Oz", "Kessef Mishneh", "Lechem Mishneh", "Mishneh LaMelech", "Ohr Sameach", "Kiryat Sefer", "Maaseh Rokeach"],
-    "Halacha": ["Turei Zahav", "Siftei Kohen", "Beur HaGra", "Ba'er Hetev", "Pitchei Teshuva", "Be'er HaGolah", "Chelkat Mechokek", "Beit Shmuel", "Rabbi Akiva Eiger", "Chatam Sofer"]
+    "Tanach": [
+      "Rashi",
+      "Ibn Ezra",
+      "Ramban",
+      "Rashbam",
+      "Sforno",
+      "Or HaChaim",
+      "Kli Yakar",
+      "Ba'al HaTurim",
+      "Kitzur Ba'al HaTurim",
+      "Chizkuni",
+      "Radak",
+      "Ralbag",
+      "Abarbanel",
+      "Metzudat David",
+      "Metzudat Zion",
+      "Bekhor Shor",
+      "Da'at Zekenim",
+      "Hadar Zekenim",
+      "Rosh",
+      "Riva",
+      "Siftei Chakhamim",
+      "Gur Aryeh",
+      "Haamek Davar",
+      "Malbim",
+      "Malbim Beur Hamilot",
+      "Alshekh",
+      "Chatam Sofer",
+      "Shadal",
+      "Minchat Shai",
+      "Chomat Anakh"
+    ],
+    "Gemara": [
+      "Penei Moshe",
+      "Korban HaEdah",
+      "Mareh HaPanim",
+      "Rashi",
+      "Tosafot",
+      "Rashbam",
+      "Rashba",
+      "Ritva",
+      "Ran",
+      "Chiddushei Ramban",
+      "Meiri",
+      "Rosh",
+      "Rif",
+      "Rabbeinu Chananel",
+      "Tosafot Rid",
+      "Chidushei Halachot",
+      "Chidushei Agadot",
+      "Ben Yehoyada"
+    ],
+    "Mishnah": [
+      "Bartenura",
+      "Rambam",
+      "Tosafot Yom Tov",
+      "Tosefot Yom Tov",
+      "Ikar Tosafot Yom Tov",
+      "Rash MiShantz",
+      "Yachin",
+      "Boaz"
+    ],
+    "Rambam": [
+      "Hasagot HaRa'avad",
+      "Maggid Mishneh",
+      "Kessef Mishneh",
+      "Lechem Mishneh",
+      "Migdal Oz",
+      "Mishneh LaMelech",
+      "Ohr Sameach",
+      "Kiryat Sefer",
+      "Maaseh Rokeach"
+    ],
+    "Halacha": [
+      "Turei Zahav",
+      "Siftei Kohen",
+      "Beur HaGra",
+      "Ba'er Hetev",
+      "Pitchei Teshuva",
+      "Be'er HaGolah",
+      "Chelkat Mechokek",
+      "Beit Shmuel",
+      "Rabbi Akiva Eiger",
+      "Chatam Sofer"
+    ]
   },
-  "supplementary": ["Steinsaltz", "Kehati", "Torah Temimah"]
+  "supplementary": [
+    "Steinsaltz",
+    "Kehati",
+    "Torah Temimah"
+  ]
 }

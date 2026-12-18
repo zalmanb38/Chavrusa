@@ -600,7 +600,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {parshaItems.length + parshaMefarshim.length === 0 ? (
               <p className="mt-4 text-slate-700">{t("parshaNone")}</p>
             ) : (
-              <ul dir={dir} className={`mt-3 ${ROWS}`}>
+              <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>
                 {orderRows(parshaItems).map((item) => (
                   <ResultCard saveSlot={saveSlot(item.resource)} work={work} locale={locale} compact key={item.resource.id} item={item} t={t} showBadge={false} blockedUntilEdition={view.blocked.has(item.resource.id)} />
                 ))}
@@ -722,7 +722,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                             {t(g.head)} {fullList.length > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: fullList.length })}</span> : null}
                           </h3>
                           <p className="mt-1 text-slate-700">{t(g.desc)}</p>
-                          <ul dir={dir} className={`mt-3 ${ROWS}`}>
+                          <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>
                             {/* Chabad.org is the preferred provider, so its direct link leads; then the stored cards (Chabad.org before Sefaria), then the Sefaria direct link. */}
                             {chabad ? <ResultCard work={work} locale={locale} compact key={chabad.resource.id} item={chabad} t={t} showBadge={false} note={t("directLink")} /> : null}
                             {list.map((item) => card({ item }))}
@@ -734,14 +734,14 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     })
                   ) : x.role === "commentary" || x.role === "targum" ? (
                     <>
-                      <ul dir={dir} className={`mt-3 ${ROWS}`}>{page(roleEntries(x), x.role).shown.map(card)}</ul>
+                      <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(roleEntries(x), x.role).shown.map(card)}</ul>
                       {moreLink(x.role, `sec-${x.role}`, page(roleEntries(x), x.role).shown.length, x.entries.length)}
                     </>
                   ) : (
                     sectionGroups(x.items, view.sections, view.section).map((g, gi) => (
                       <div key={g.section ?? "whole"} className={gi === 0 ? "" : "mt-6"}>
                         {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
-                        <ul dir={dir} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}`).shown.map((item) => card({ item }))}</ul>
+                        <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}`).shown.map((item) => card({ item }))}</ul>
                         {moreLink(`${x.role}-${g.section ?? "whole"}`, `sec-${x.role}`, page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}`).shown.length, g.items.length)}
                       </div>
                     ))

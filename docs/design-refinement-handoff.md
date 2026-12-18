@@ -10,6 +10,10 @@ Last updated 2026-12-18. Rules for Library layout: `docs/library-layout-rules.md
 | `9addb91` | Rambam hierarchies live: Moreh Nevuchim (Chelek Alef/Beis/Gimmel, Perek 1-76/1-48/1-54), Sefer HaMitzvos (14 Shorashim, 248 Aseh, 365 Lo Sa'aseh), Pirush HaMishnayos (63 Masechtos by Seder, Perek level). Owner approved names 2026-12-18 | proposals test, hierarchy test, exact links checked locally and on production |
 | `63890af` | Sefer page: compact Perek picker, collapsible Parshiyos / Meforshim / Targumim / Additional Learning, one sign-in-to-save | 265 library + component tests, no overflow en/fr/es/he at 1440/820/390 |
 
+| (next) | Meforshim in the owner's editorial order (Chumash: Rashi, Ibn Ezra, Ramban, Rashbam; Mishnayos: Bartenura, Rambam, Tosafot Yom Tov; Bavli: Rashi, Tosafot; Yerushalmi: Penei Moshe, Korban HaEdah, Mareh HaPanim; Mishneh Torah: Hasagos HaRa'avad, Maggid Mishneh, Kesef Mishneh, Lechem Mishneh; Ben Yehoyada classical), data in `src/content/library/commentary-order.json`; resource card collections flow RTL | `test-library-commentary-order.mjs`, `test-library-order.mjs` |
+
+Editorial order still for review: Halacha (work and Chelek specific), Chassidus, grouping of supercommentaries, translations and modern editions.
+
 ## Skipped tests (51), and what runs them
 - 27 `test-library.mjs`: need the private catalogue projection (`src/content/library/private/projection.json`, owned by Dot).
 - 23 `test-notification-claims-sql.mjs`: need a local PostgreSQL install and `RUN_PG_TESTS=1`.

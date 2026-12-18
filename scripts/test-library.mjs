@@ -497,7 +497,7 @@ test("exposure: committed library content is synthetic or draft copy only", () =
   const dir = join(root, "src/content/library");
   const files = readdirSync(dir).filter((f) => statSync(join(dir, f)).isFile());
   // The only real content allowed here is the release catalogue, and only with a release manifest that names its authorization.
-  assert.deepEqual(files.filter((f) => f !== "catalogue.json").sort(), ["chabad-structures.json", "draft-copy.json", "language-approvals.json", "languages.json", "learning.json", "proposed-structures.json", "roles.json", "section-scopes.json", "structure-approvals.json", "structures.json", "synthetic.json", "withdrawals.json"]);
+  assert.deepEqual(files.filter((f) => f !== "catalogue.json").sort(), ["chabad-structures.json", "commentary-order.json", "draft-copy.json", "language-approvals.json", "languages.json", "learning.json", "proposed-structures.json", "roles.json", "section-scopes.json", "structure-approvals.json", "structures.json", "synthetic.json", "withdrawals.json"]);
   // learning.json holds the four owner-approved Chumash learning entries, none a catalogue record (ID/URL binding: test-library-ux03b04bc.mjs).
   assert.equal(JSON.parse(readFileSync(join(dir, "learning.json"), "utf8")).entries.length, 4);
   if (files.includes("catalogue.json")) {

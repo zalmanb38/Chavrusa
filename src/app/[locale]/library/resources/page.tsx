@@ -194,7 +194,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             <h3 className="border-b border-[rgba(196,143,42,.42)] pb-1 font-serif text-2xl text-[#0e2445]">
               {g.subject === null ? t("browseStandalone") : libraryCategory(locale, g.subject)}
             </h3>
-            <ul dir={locale === "he" ? "rtl" : "ltr"} className={`mt-3 ${ROWS}`}>
+            <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>
               {g.rows.map(({ resource: r }) => (
                 <ResultCard saveSlot={saveSlot(r)} key={r.id} compact item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
               ))}
