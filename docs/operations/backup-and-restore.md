@@ -48,7 +48,7 @@ Never restore over production for a drill.
 - [ ] Put a weekly reminder on the owner's calendar for the manual export if on the free plan.
 - [ ] Keep the secret-names list and DNS record export somewhere private.
 
-## Backup retention policy (adopted in principle by Zalman 2026-12-18; not yet operational)
+## Backup retention policy (adopted in principle by Zalman 2026-12-18; operational procedure below, enforcement is manual)
 Why: the Privacy Policy tells members that deleted information "may remain temporarily in our secure backups until those backups expire or are deleted". The policy below is what makes "expire or are deleted" true. The Privacy Policy deliberately does NOT promise an unconditional 90-day maximum yet.
 
 ### Inventory of backups that can hold deleted information
@@ -67,7 +67,7 @@ Why: the Privacy Policy tells members that deleted information "may remain tempo
 4. Before deleting, make a newer verified backup if the newest is more than 30 days old.
 
 ### Recovery safeguards
-- A restore must never silently bring a deleted member back. After any restore from a backup, re-delete every account deleted after that backup's date. REMAINING GAP: self-service deletions are not recorded anywhere that survives a restore (admin removals are in `admin_actions`, without names). A small ledger of deleted account ids, with no personal data, should be added before self-delete is activated; until then a restore would need the deletions repeated from memory. Open safeguard.
+- A restore must never silently bring a deleted member back. Every account deletion is recorded in the deleted-account ledger, which lives in Storage and so survives a database restore; after any restore run the reconciliation in `restore-reconciliation.md`. Keep an export of the ledger with each backup.
 - The backup folder is never uploaded to a third party; a restore is run into a disposable database first (see "Restore drill").
 - The passphrase is held only by Zalman, in his password manager.
 
@@ -77,3 +77,18 @@ Why: the Privacy Policy tells members that deleted information "may remain tempo
 | `2026-12-17_170058` (before 0063; no portable copy) | 2026-12-17 | none | 2027-03-17, unless it is the newest verified backup |
 | `2026-12-17_221612` (before 0066-0069; portable copy made) | 2026-12-17 | Zalman to list any second device | 2027-03-17, unless it is the newest verified backup |
 Nothing is to be deleted on 2026-12-17 or 2026-12-18 (Zalman's instruction).
+
+### Operating the policy (monthly, about 5 minutes)
+1. Run the read-only report: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\ops\backup-retention-report.ps1`. It lists each backup's age and says KEEP or "eligible for deletion". It never deletes.
+2. If the newest backup is more than 30 days old, take a fresh verified backup first (`chavrusa-backup.ps1`), and save a ledger export beside it (see `restore-reconciliation.md`).
+3. For each backup the report marks as older than 90 days: decide, delete the folder AND every logged copy of its portable file, and update the log below. Never delete the newest backup.
+4. Confirm in the Supabase dashboard (Database, Backups) that no provider-managed backups or point-in-time recovery were switched on. If they ever are, the Privacy Policy sentence about backups must be re-checked, because Chavrusa Link cannot shorten a provider's retention.
+
+### What remains with the owner (cannot be done from code)
+- Running step 1-3 each month (a calendar reminder is the whole mechanism; nothing deletes automatically).
+- Recording every second place a portable copy is stored (another computer, a cloud drive, a phone). A copy that is not in the log cannot be expired, so a universal 90-day statement cannot be made until the log is complete.
+- Holding the portable-file passphrase; it is not stored anywhere I can read.
+- Approving each deletion of an old backup. Nothing was deleted on 2026-12-17 or 2026-12-18.
+
+### Why the Privacy Policy does not yet say "90 days" for backups
+The policy sentence is: deleted information "may remain temporarily in our secure backups ... until those backups expire or are deleted". It becomes an unconditional 90-day maximum only when (a) the monthly routine above has run for at least one full cycle, (b) the log lists every copy, and (c) the provider-backup check in step 4 is clean. Until then it is deliberately conditional.
