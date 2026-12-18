@@ -1,6 +1,6 @@
 # Rambam hierarchy: section names for approval (W0188, W0189, W0190)
 
-Not live. Each work below is a proposal in `src/content/library/proposed-structures.json`; it switches on only when the owner approves the exact names
+Approved by the owner 2026-12-18 with the corrections Chelek Beis and Chelek Gimmel; Masechta names are exactly those of the Mishnah works. Was: not live. Each work below is a proposal in `src/content/library/proposed-structures.json`; it switches on only when the owner approves the exact names
 and its digest is added to `structure-approvals.json`. Names are Hebrew plus transliteration, as for the approved Mishneh Torah parts.
 
 Structure data comes from Sefaria's published shape of each text (2026-12-18). No text is imported; links are built from the verified table
@@ -9,7 +9,7 @@ have no comment), so a Mishnah-level link would sometimes be dead.
 
 ## W0190 Moreh Nevuchim (3 parts; Perek 1-76, 1-48, 1-54)
 - Part 1: חלק א׳ / Chelek Alef
-- Part 2: חלק ב׳ / Chelek Bet
+- Part 2: חלק ב׳ / Chelek Beis
 - Part 3: חלק ג׳ / Chelek Gimmel
 
 ## W0188 Sefer HaMitzvos (14 Shorashim; 248 Mitzvos Aseh; 365 Mitzvos Lo Sa'aseh)

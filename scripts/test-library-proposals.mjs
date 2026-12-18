@@ -12,7 +12,9 @@ const approve = (...works) => ({ schema: "chavrusa-library-structure-approvals-1
 const all = Object.keys(proposed.works);
 
 // Proposals prepared for the owner's approval of their exact wording. Not live: an approval entry, at the digest, switches each on.
-const PENDING = ["W0188", "W0189", "W0190"];
+const PENDING = [];
+// Approved 2026-12-18 (owner), with Chelek Beis / Gimmel; the next entry in this list is a proposal still waiting.
+const RAMBAM = ["W0188", "W0189", "W0190"];
 
 test("as committed, every proposed work is approved at its exact current digest, and nothing is live without that", () => {
   assert.deepEqual(approvals.approved.map((x) => x.work).sort(), all.filter((w) => !PENDING.includes(w)).sort());
@@ -70,13 +72,13 @@ test("Mishneh Torah headings: the 14 Sefarim in order hold all 83 Hilchos once, 
   assert.deepEqual(sd.activeStructures(S, C, proposed, approve("W0140")).groups, {});
 });
 
-test("pending Rambam proposals: unapproved they change nothing; approved, every stored resource is filed under exactly one part", () => {
+test("Rambam proposals (W0188-W0190), once approved, every stored resource is filed under exactly one part", () => {
   const live = sd.activeStructures(S, C, proposed, approvals);
-  for (const w of PENDING) assert.equal(live.structures.works[w], undefined, w + " must not be live");
-  const on = sd.activeStructures(S, C, proposed, approve(...approvals.approved.map((x) => x.work), ...PENDING));
+  for (const w of RAMBAM) assert.ok(live.structures.works[w], w + " is live after approval");
+  const on = sd.activeStructures(S, C, proposed, approve(...approvals.approved.map((x) => x.work)));
   assert.ok(rl.validStructures(on.structures));
   const h = loadLib("hierarchy");
-  for (const w of PENDING) {
+  for (const w of RAMBAM) {
     const slugs = h.sectionSlugs(on.structures.works[w]);
     assert.ok(slugs, w);
     const mine = cat.resources.filter((r) => r.associations.some((a) => a.workId === w));
