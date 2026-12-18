@@ -6,7 +6,7 @@ export const es: LegalContent = {
 
   privacy: {
     title: "Política de privacidad",
-    lastUpdated: "Última actualización: 4 de diciembre de 2026",
+    lastUpdated: "Última actualización: 18 de diciembre de 2026",
     blocks: [
       {
         type: "p",
@@ -95,7 +95,17 @@ export const es: LegalContent = {
       { type: "h2", text: "5. Conservación de datos" },
       {
         type: "p",
-        text: "Conservamos la información de tu cuenta y tu perfil mientras tu cuenta esté activa. Si eliminas tu cuenta, borraremos la información de tu perfil en un plazo de 30 días, salvo cuando estemos obligados a conservar registros (por ejemplo, para investigar un reporte de seguridad).",
+        text: "Conservamos la información de tu cuenta y tu perfil mientras tu cuenta esté activa. Cuando eliminas tu cuenta, borramos la información de tu perfil en ese momento o en un plazo de 30 días, sujeto a las excepciones de conservación que se describen a continuación. Parte de la información se conserva por un tiempo limitado, como se describe a continuación. Conservamos la menor cantidad posible de información personal.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Historial de estudio.** Si estudiaste con otro miembro, esa persona conserva una entrada con la fecha y la hora de cada sesión pasada confirmada o de cada horario de estudio semanal. La entrada no contiene nombres, datos de contacto, notas, mensajes ni otros identificadores personales directos. Como la otra persona sabe cuándo estudiaron juntos, no podemos garantizar que no pueda deducir a quién corresponde la entrada.",
+          "**Reportes de seguridad y mensajes del formulario de contacto.** Nuestra política es eliminarlos 90 días después de que los resolvemos. Mientras nuestra eliminación programada no esté en funcionamiento, algunos pueden conservarse por más tiempo. Si eliminas tu cuenta, tu nombre permanece en un reporte solo como etiqueta, y tu nombre y tu correo se quitan de tus mensajes de contacto en cuanto los atendemos.",
+          "**Conversaciones reportadas.** Si un reporte trata sobre una conversación, conservamos junto con el reporte una copia de hasta los 200 mensajes más recientes de esa conversación. Solo los administradores pueden verla, y se elimina junto con el reporte. Los mensajes se conservan tal como se escribieron, por lo que un mensaje puede contener por sí mismo información que te identifique a ti o a otra persona.",
+          "**Excepciones.** Conservamos un reporte, o una copia de una conversación, por más tiempo mientras un reporte siga en investigación, cuando la ley lo exija o cuando sea necesario para proteger la seguridad de alguien.",
+          "**Copias de seguridad.** La información que elimines puede permanecer temporalmente en nuestras copias de seguridad seguras de la base de datos hasta que esas copias caduquen o se eliminen. Las copias de seguridad se usan solo para recuperar el servicio tras una falla y no para ningún otro fin.",
+        ],
       },
 
       { type: "h2", text: "6. Tus opciones y derechos" },

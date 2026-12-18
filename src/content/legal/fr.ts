@@ -6,7 +6,7 @@ export const fr: LegalContent = {
 
   privacy: {
     title: "Politique de confidentialité",
-    lastUpdated: "Dernière mise à jour : 4 décembre 2026",
+    lastUpdated: "Dernière mise à jour : 18 décembre 2026",
     blocks: [
       {
         type: "p",
@@ -95,7 +95,17 @@ export const fr: LegalContent = {
       { type: "h2", text: "5. Conservation des données" },
       {
         type: "p",
-        text: "Nous conservons les informations de votre compte et de votre profil tant que votre compte est actif. Si vous supprimez votre compte, nous supprimerons les informations de votre profil sous 30 jours, sauf lorsque nous sommes tenus de conserver certains éléments (par exemple pour instruire un signalement de sécurité).",
+        text: "Nous conservons les informations de votre compte et de votre profil tant que votre compte est actif. Lorsque vous supprimez votre compte, nous supprimons les informations de votre profil à ce moment-là ou dans un délai de 30 jours, sous réserve des exceptions de conservation décrites ci-dessous. Certaines informations sont conservées pour une durée limitée, comme indiqué ci-dessous. Nous conservons le moins de données personnelles possible.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Historique d'étude.** Si vous avez étudié avec un autre membre, celui-ci conserve une entrée indiquant la date et l'heure de chaque séance passée confirmée ou de chaque moment d'étude hebdomadaire. Cette entrée ne contient ni nom, ni coordonnées, ni notes, ni messages, ni autre identifiant personnel direct. Comme l'autre membre sait quand vous avez étudié ensemble, nous ne pouvons pas garantir qu'il ne puisse pas deviner à qui correspond l'entrée.",
+          "**Signalements de sécurité et messages du formulaire de contact.** Notre politique est de les supprimer 90 jours après leur traitement. Tant que notre suppression programmée n'est pas en service, certains peuvent être conservés plus longtemps. Si vous supprimez votre compte, votre nom ne reste sur un signalement que comme simple étiquette, et votre nom et votre adresse e-mail sont retirés de vos messages de contact dès que nous les avons traités.",
+          "**Conversations signalées.** Si un signalement concerne une conversation, nous conservons avec le signalement une copie des 200 derniers messages au maximum de cette conversation. Seuls les administrateurs peuvent la consulter, et elle est supprimée en même temps que le signalement. Les messages sont conservés tels qu'ils ont été écrits ; un message peut donc contenir lui-même des informations qui vous identifient ou identifient quelqu'un d'autre.",
+          "**Exceptions.** Nous conservons plus longtemps un signalement, ou une copie de conversation, tant qu'un signalement est en cours d'examen, lorsque la loi l'exige ou lorsque cela est nécessaire pour protéger la sécurité d'une personne.",
+          "**Sauvegardes.** Les informations que vous supprimez peuvent subsister temporairement dans nos sauvegardes sécurisées de la base de données, jusqu'à ce que ces sauvegardes expirent ou soient supprimées. Les sauvegardes servent uniquement à rétablir le service après une panne et à aucune autre fin.",
+        ],
       },
 
       { type: "h2", text: "6. Vos choix et vos droits" },

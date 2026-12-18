@@ -604,7 +604,7 @@
     "noUnmatches": "Aucune n'a encore pris fin.",
     "endedByAdmin": "terminée par un administrateur",
     "endedByParticipant": "terminée par {name}",
-    "evidenceTitle": "Preuves de conversation conservées",
+    "evidenceTitle": "Éléments de preuve conservés issus des conversations",
     "reportedConversation": "Conversation signalée ({count})",
     "conversationEmpty": "Aucun message dans cette conversation.",
     "previousPage": "Précédent",
@@ -759,6 +759,13 @@
     "unmatchCancel": "Conserver la mise en relation",
     "unmatching": "En cours…",
     "unmatchFailed": "Impossible de mettre fin à la mise en relation. Veuillez réessayer."
+  },
+  "StudyHistory": {
+    "title": "Historique d'étude avec d'anciens membres",
+    "intro": "Ce n'est pas votre historique d'étude complet. Il présente les dates et heures des séances que vous avez eues avec des membres qui ont depuis quitté Chavrusa Link, conservées pour que vous gardiez une trace. Il ne comprend ni nom ni autre détail.",
+    "empty": "Rien de conservé pour le moment. Lorsqu'un partenaire d'étude quitte Chavrusa Link, les dates et heures de vos séances passées ensemble apparaîtront ici.",
+    "session": "Séance d'étude",
+    "recurring": "Moment d'étude hebdomadaire, du {start} au {end}"
   },
   "DeleteAccount": {
     "title": "Supprimer votre compte",

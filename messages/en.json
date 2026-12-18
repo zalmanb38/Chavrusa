@@ -760,6 +760,13 @@
     "unmatching": "Ending…",
     "unmatchFailed": "Couldn't end the match. Please try again."
   },
+  "StudyHistory": {
+    "title": "Study history with former members",
+    "intro": "This is not your full study history. It shows the dates and times of sessions you had with members who have since left Chavrusa Link, preserved so that you keep a record. It includes no names or other details.",
+    "empty": "Nothing preserved yet. When a study partner leaves Chavrusa Link, the dates and times of your past sessions together will appear here.",
+    "session": "Study session",
+    "recurring": "Weekly study time, from {start} to {end}"
+  },
   "DeleteAccount": {
     "title": "Delete your account",
     "intro": "This permanently removes your account and cannot be undone.",

@@ -181,6 +181,28 @@ await scenario("two members deleted at once leave no history and block nothing",
   expect(left.length === 0, `${left.length} history rows remain for deleted members`);
 });
 
+await scenario("a member's photo file is removed from storage with the account (synthetic storage)", async () => {
+  const m = await member("Synthetic Photo Owner");
+  const path = `${m.id}/synthetic.jpg`;
+  const up = await fetch(`${url}/storage/v1/object/profile-photos/${path}`, {
+    method: "POST",
+    headers: { apikey: service, Authorization: "Bearer " + service, "Content-Type": "image/jpeg", "x-upsert": "true" },
+    body: Buffer.from("ffd8ffe000104a46494600010100000100010000ffd9", "hex"),
+  });
+  expect(up.ok, `could not put the synthetic photo in storage: HTTP ${up.status}`);
+  await insert("profile_photos", { id: m.id, storage_path: path, status: "approved" });
+  const present = async () => {
+    const res = await fetch(`${url}/storage/v1/object/info/profile-photos/${path}`, { headers: { apikey: service, Authorization: "Bearer " + service } });
+    return res.status === 200;
+  };
+  expect(await present(), "the synthetic photo is not in storage before the test");
+  const result = await deleteAccount(await cookieFor(m), m.email);
+  expect(result.status === 200 && result.body?.photoCleanup === "done", `expected 200 with photoCleanup done, got ${result.status} ${JSON.stringify(result.body)}`);
+  expect(!(await present()), "the photo file is still in storage after the account was deleted");
+  const queued = await select("photo_cleanup_queue", `storage_path=eq.${encodeURIComponent(path)}&select=storage_path`);
+  expect(queued.length === 0, "the photo is still waiting in the cleanup queue");
+});
+
 const failed = results.filter((r) => !r.ok);
 const summary = `${results.length - failed.length} of ${results.length} scenarios passed`;
 console.log("\n" + summary);

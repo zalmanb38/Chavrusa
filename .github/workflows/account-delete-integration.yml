@@ -17,6 +17,9 @@ on:
       - 'src/app/api/account/**'
       - 'src/lib/account-deletion.ts'
       - 'scripts/check-account-delete-local-stack.mjs'
+      - 'scripts/e2e/account-delete-dialog.mjs'
+      - 'src/app/**/profile/**'
+      - 'src/components/DeleteAccountCard.tsx'
       - '.github/workflows/account-delete-integration.yml'
   workflow_dispatch:
 
@@ -102,6 +105,13 @@ jobs:
       # Each scenario reports its own result.
       - name: Run the account deletion checks
         run: node scripts/check-account-delete-local-stack.mjs < "$RUNNER_TEMP/status.json"
+
+      # The real dialog and the history screen in a browser (Chrome is on the runner; the driver is installed
+      # into a scratch folder, not into the project).
+      - name: Run the browser checks
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pptr" puppeteer-core@24
+          PUPPETEER_DIR="$RUNNER_TEMP/pptr" CHROME_PATH="$(command -v google-chrome || command -v chromium)" node scripts/e2e/account-delete-dialog.mjs < "$RUNNER_TEMP/status.json"
 
       # Only on failure: the tail of what the app and the stack logged, with
       # anything token-shaped removed.

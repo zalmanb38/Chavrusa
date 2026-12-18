@@ -4,6 +4,7 @@ import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import ProfileForm from "@/components/ProfileForm";
 import YourDataLink from "@/components/learning/YourDataLink";
+import StudyHistoryLink from "@/components/StudyHistoryLink";
 import ProfileProgressStrip from "@/components/ProfileProgress";
 import ProfileSectionNav, {
   type NavSection,
@@ -286,6 +287,9 @@ export default async function ProfilePage({
             {/* Account-level link to the member's learning data (download / delete). Renders nothing while the
                 Learning Center is off. */}
             <YourDataLink />
+            <Suspense fallback={null}>
+              <StudyHistoryLink />
+            </Suspense>
             {/* Only while self-service deletion is switched on in the
                 environment; with the flag off the card does not exist. */}
             {process.env.ACCOUNT_SELF_DELETE_ENABLED === "true" && user.email && (

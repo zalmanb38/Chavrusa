@@ -3,7 +3,7 @@ import type { LegalContent } from "@/lib/legal";
 export const en: LegalContent = {
   privacy: {
     title: "Privacy Policy",
-    lastUpdated: "Last updated: December 4, 2026",
+    lastUpdated: "Last updated: December 18, 2026",
     blocks: [
       {
         type: "p",
@@ -92,7 +92,17 @@ export const en: LegalContent = {
       { type: "h2", text: "5. Data Retention" },
       {
         type: "p",
-        text: "We retain your account and profile information for as long as your account is active. If you delete your account, we will delete your profile information within 30 days, except where we're required to retain records (e.g., to investigate a safety report).",
+        text: "We retain your account and profile information for as long as your account is active. When you delete your account, we delete your profile information at that time or within 30 days, subject to the retention exceptions described below. Some information is kept for a limited time, as described below. We keep as little personal information as possible.",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Study history.** If you studied with another member, that member keeps an entry with the date and time of each confirmed past session or weekly study time. The entry contains no names, contact details, notes, messages or other direct personal identifiers. Because the other member knows when you studied together, we cannot guarantee that they could not work out whose entry it is.",
+          "**Safety reports and contact-form messages.** Our policy is to delete these 90 days after we resolve them. Until our scheduled deletion is running, some may be kept for longer. If you delete your account, your name stays on a report only as a label, and your name and email address are removed from your contact messages as soon as we have handled them.",
+          "**Reported conversations.** If a report is about a conversation, we keep a copy of up to the 200 most recent messages of that conversation with the report. Only administrators can see it, and it is deleted together with the report. Messages are kept as written, so a message may itself contain information that identifies you or someone else.",
+          "**Exceptions.** We keep a report, or a copy of a conversation, for longer while a report is still being investigated, where the law requires it, or where it is needed to protect someone's safety.",
+          "**Backups.** Information you delete may remain temporarily in our secure backups of the database until those backups expire or are deleted. Backups are used only to recover the service after a failure and not for any other purpose.",
+        ],
       },
 
       { type: "h2", text: "6. Your Choices and Rights" },
