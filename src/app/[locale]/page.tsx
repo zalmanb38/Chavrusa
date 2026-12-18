@@ -250,7 +250,7 @@ export default async function HomePage({
                   goes there instead, which also keeps every tile the same
                   height — a subject nobody has picked yet used to sit a
                   line shorter than its neighbours. */}
-              <span className="text-[12px] text-muted">
+              <span className="text-[13px] text-muted">
                 {(learnersByTopic.get(subject) ?? 0) > 0
                   ? t("subjectLearners", {
                       count: learnersByTopic.get(subject) ?? 0,

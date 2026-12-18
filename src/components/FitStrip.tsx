@@ -161,11 +161,11 @@ export default function FitStrip({
                   : "border-neutral-300 bg-transparent"
               }`}
             >
-              <dt className="text-[10.5px] tracking-[0.14em] text-muted uppercase">
+              <dt className="text-[13px] tracking-[0.14em] text-muted uppercase">
                 {t(dimensionLabelKey[dimension])}
               </dt>
               <dd
-                className={`${compact ? "text-[12.5px]" : "text-[13.5px]"} leading-snug ${
+                className={`${compact ? "text-[13px]" : "text-[13.5px]"} leading-snug ${
                   shared ? "font-medium text-foreground" : "text-neutral-400"
                 }`}
               >

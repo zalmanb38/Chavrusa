@@ -142,7 +142,7 @@ export default function MultiSelectFilter({
           it — "Label — the only chrome voice" from the Browse design, and
           square corners, so a multi-select doesn't read as a different
           kind of thing from the keyword box next to it. */}
-      <span className="text-[11.5px] tracking-[0.14em] text-muted uppercase">
+      <span className="text-[13px] tracking-[0.14em] text-muted uppercase">
         {label}
       </span>
 

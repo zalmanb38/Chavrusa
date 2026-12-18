@@ -146,7 +146,7 @@ export default function PhoneVerification({
           {/* Not "Verify phone" any more: the step is done, and what the
               box holds from here on is the number itself. */}
           {t("phoneLabel")}
-          <span className="border-s-2 border-accent bg-accent/10 px-2 py-0.5 text-[11px] font-semibold tracking-[0.08em] text-accent uppercase">
+          <span className="border-s-2 border-accent bg-accent/10 px-2 py-0.5 text-[13px] font-semibold tracking-[0.08em] text-accent uppercase">
             {t("verifiedBadge")}
           </span>
         </legend>
@@ -192,7 +192,7 @@ export default function PhoneVerification({
             number is optional — and no "optional" tag either, since on
             this page the absence of a mark is the whole signal. */}
         {PHONE_VERIFICATION_REQUIRED && !verified && (
-          <span className="border-s-2 border-clay bg-clay-tint px-2 py-0.5 text-[11px] font-semibold tracking-[0.08em] text-clay-text uppercase">
+          <span className="border-s-2 border-clay bg-clay-tint px-2 py-0.5 text-[13px] font-semibold tracking-[0.08em] text-clay-text uppercase">
             {t("requiredBadge")}
           </span>
         )}

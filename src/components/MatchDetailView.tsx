@@ -55,7 +55,7 @@ export interface MatchDetailViewProps {
 function ContactLine({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-2">
-      <dt className="text-[11px] tracking-[0.14em] text-muted uppercase">
+      <dt className="text-[13px] tracking-[0.14em] text-muted uppercase">
         {label}
       </dt>
       <dd className="text-[14.5px] break-all" dir="ltr">
@@ -209,7 +209,7 @@ export default function MatchDetailView({
               it is reference material you come back to rather than news. */}
           {hasConfirmedSession && (
             <section className="flex flex-col gap-2 border-t-2 border-brass pt-3">
-              <h2 className="text-[11px] tracking-[0.14em] text-brass-deep uppercase">
+              <h2 className="text-[13px] tracking-[0.14em] text-brass-deep uppercase">
                 {t("contactRevealedTitle")}
               </h2>
               {hasAnyContactInfo ? (
@@ -243,7 +243,7 @@ export default function MatchDetailView({
                       />
                     )}
                   </dl>
-                  <p className="text-[12.5px] text-muted">
+                  <p className="text-[13px] text-muted">
                     {t("contactRevealedHint")}
                   </p>
                 </>
@@ -329,7 +329,7 @@ export default function MatchDetailView({
           the same words in small print at the foot, where standing
           advice belongs.
         */}
-        <p className="max-w-[52em] border-t border-border pt-4 text-[12.5px] text-muted lg:col-span-2">
+        <p className="max-w-[52em] border-t border-border pt-4 text-[13px] text-muted lg:col-span-2">
           {t("subjectTipBody")}{" "}
           <Link href="/profile" className="underline hover:text-brass">
             {t("subjectTipLink")}

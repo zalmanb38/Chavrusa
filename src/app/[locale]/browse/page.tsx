@@ -58,7 +58,7 @@ import {
 
 // "Label — the only chrome voice": 11.5px, wide tracking, uppercase.
 const filterLabelClass =
-  "text-[11.5px] tracking-[0.14em] text-muted uppercase";
+  "text-[13px] tracking-[0.14em] text-muted uppercase";
 
 const selectClass =
   "w-full border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none";
@@ -734,7 +734,7 @@ export default async function BrowsePage({
               </div>
             ) : (
               <>
-                <h2 className="text-[11.5px] tracking-[0.14em] text-muted uppercase">
+                <h2 className="text-[13px] tracking-[0.14em] text-muted uppercase">
                   {tSuggested("heading")}
                 </h2>
                 <SuggestedSections
@@ -751,7 +751,7 @@ export default async function BrowsePage({
             <>
           {filterChips.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[12.5px] text-muted">
+              <span className="text-[13px] text-muted">
                 {t("filteringBy")}
               </span>
               {filterChips.map((chip) => (

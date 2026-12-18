@@ -79,7 +79,7 @@ export default function ImageSlot({
       className={`flex w-full flex-col justify-end gap-1 border border-dashed border-neutral-400 bg-surface p-4 ${className ?? ""}`}
       aria-hidden
     >
-      <span className="text-[11px] tracking-[0.14em] text-muted uppercase">
+      <span className="text-[13px] tracking-[0.14em] text-muted uppercase">
         Photograph
       </span>
       <span className="text-sm text-muted italic">{direction}</span>

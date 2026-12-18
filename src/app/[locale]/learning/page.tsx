@@ -86,7 +86,7 @@ export default async function LearningOverview({ params }: Props) {
   const miniRow = ({ row, e }: { row: ShelfRow; e: ReturnType<typeof entry> }) => (
     <li key={row.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-4 py-2.5">
       <div className="min-w-0">
-        <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{e.kindLabel}</p>
+        <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{e.kindLabel}</p>
         <p className="leading-snug">
           {e.hebrew ? <span lang="he" className="me-2 font-serif text-[18px] font-bold text-[#0e2445]">{e.hebrew}</span> : null}
           {he && e.hebrew ? null : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{e.latin}</bdi>}
