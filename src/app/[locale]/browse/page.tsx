@@ -28,6 +28,7 @@ import {
 import { topicName } from "@/lib/topic-names";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
 import { metaFor } from "@/lib/page-metadata";
+import { attachAgeRanges, idsWithAgeRange } from "@/lib/age-ranges";
 import {
   PROFILE_COLUMNS,
   proximityOptions,
@@ -205,7 +206,7 @@ export default async function BrowsePage({
       // One literal, unsplit: PostgREST infers the row shape from the
       // string itself, and a concatenation hands back GenericStringError.
       .select(
-        "phone_verified, is_looking, country, region, city, neighborhood, topics, level, languages, study_languages, preference, frequency, time_of_day, session_length, age_range, hidden_fields",
+        "phone_verified, is_looking, country, region, city, neighborhood, topics, level, languages, study_languages, preference, frequency, time_of_day, session_length, hidden_fields",
       )
       .eq("id", user.id)
       .maybeSingle(),
@@ -267,6 +268,12 @@ export default async function BrowsePage({
   // way of seeing was narrowed.
   if (!suggestedView) {
     query = applyQueryFilters(query, filters);
+    // Age is filtered through the protected view, so a hidden age cannot be
+    // probed by filtering on it. No match at all gives an impossible id.
+    const ageIds = await idsWithAgeRange(supabase, toValues(filters.age));
+    if (ageIds) {
+      query = query.in("id", ageIds.length ? ageIds : ["00000000-0000-0000-0000-000000000000"]);
+    }
   }
 
   // The server obtains the viewer from verified Auth. Only this trusted path
@@ -302,8 +309,15 @@ export default async function BrowsePage({
 
   // PROFILE_COLUMNS is a runtime constant, so PostgREST can't infer the
   // row shape from it the way it does for a literal select string.
+  // Other members' age ranges come from the protected view, one read for the
+  // whole page, and the viewer's own the same way.
+  const rowList = (rows ?? []) as unknown as (Profile & { age_range: string })[];
+  const viewerWithAge = viewer
+    ? ({ ...viewer, id: user.id, age_range: "" } as typeof viewer & { id: string; age_range: string })
+    : null;
+  await attachAgeRanges(supabase, [...rowList, viewerWithAge]);
   const { profiles, unplaceableExcluded } = applyLocalFilters(
-    (rows ?? []) as unknown as Profile[],
+    rowList as unknown as Profile[],
     suggestedView ? {} : filters,
     viewerCoords,
   );
@@ -354,7 +368,7 @@ export default async function BrowsePage({
   const suggestions =
     suggestedView && viewer
       ? buildSuggestions(
-          { ...(viewer as unknown as Viewer), id: user.id },
+          { ...(viewerWithAge as unknown as Viewer), id: user.id },
           profiles,
         )
       : { groups: [], shown: 0, heldBack: 0 };
