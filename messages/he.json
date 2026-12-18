@@ -604,6 +604,7 @@
     "noUnmatches": "עדיין לא הסתיימו התאמות.",
     "endedByAdmin": "הסתיימה על ידי מנהל",
     "endedByParticipant": "הסתיימה על ידי {name}",
+    "evidenceTitle": "ראיות שיחה שנשמרו",
     "reportedConversation": "השיחה שדווחה ({count})",
     "conversationEmpty": "אין הודעות בשיחה זו.",
     "previousPage": "הקודם",

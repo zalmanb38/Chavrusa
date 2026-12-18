@@ -25,8 +25,21 @@ interface ReportRow {
   reason: string;
   created_at: string;
   connect_request_id: string | null;
+  // Name snapshots kept by migration 0067 for when a member has left.
+  reporter_label: string;
+  reported_label: string;
   reporter: ProfileSummary | null;
   reported: ReportedProfile | null;
+}
+
+// One kept message of a reported conversation (migration 0068). Holds a
+// role, never a member id.
+interface EvidenceRow {
+  id: string;
+  report_id: string;
+  sender_role: "reporter" | "reported" | "other";
+  body: string;
+  sent_at: string;
 }
 
 // Start of the 90-day window in which a dismissed report can be reopened.
@@ -55,7 +68,7 @@ export default async function AdminReportsPage({
   const { data: reports, count } = await supabase
     .from("reports")
     .select(
-      "id, reason, created_at, connect_request_id, reporter:reporter_id(id, name), reported:reported_id(id, name, is_active)",
+      "id, reason, created_at, connect_request_id, reporter_label, reported_label, reporter:reporter_id(id, name), reported:reported_id(id, name, is_active)",
       { count: "exact" },
     )
     .eq("status", "open")
@@ -120,6 +133,25 @@ export default async function AdminReportsPage({
     threadsByRequest.set(message.connect_request_id, list);
   }
 
+  // Conversation text kept when a thread or a member was deleted. Admin-only
+  // by row policy; an empty result simply hides the section.
+  const evidenceByReport = new Map<string, EvidenceRow[]>();
+  if (reportRows.length > 0) {
+    const { data: evidence } = await supabase
+      .from("report_evidence")
+      .select("id, report_id, sender_role, body, sent_at")
+      .in(
+        "report_id",
+        reportRows.map((r) => r.id),
+      )
+      .order("sent_at", { ascending: true });
+    for (const item of (evidence ?? []) as EvidenceRow[]) {
+      const list = evidenceByReport.get(item.report_id) ?? [];
+      list.push(item);
+      evidenceByReport.set(item.report_id, list);
+    }
+  }
+
   const nameById = new Map<string, string>();
   for (const row of reportRows) {
     if (row.reporter) nameById.set(row.reporter.id, row.reporter.name);
@@ -166,7 +198,7 @@ export default async function AdminReportsPage({
                           <UserText>{row.reporter.name || t("unknownUser")}</UserText>
                         </Link>
                       ) : (
-                        t("unknownUser")
+                        <UserText>{row.reporter_label || t("unknownUser")}</UserText>
                       )}
                     </span>{" "}
                     <span className="text-muted">{t("reportedArrow")}</span>{" "}
@@ -179,7 +211,7 @@ export default async function AdminReportsPage({
                           <UserText>{row.reported.name || t("unknownUser")}</UserText>
                         </Link>
                       ) : (
-                        t("unknownUser")
+                        <UserText>{row.reported_label || t("unknownUser")}</UserText>
                       )}
                     </span>
                   </p>
@@ -223,6 +255,32 @@ export default async function AdminReportsPage({
                           {t("conversationEmpty")}
                         </li>
                       )}
+                    </ol>
+                  </details>
+                )}
+
+                {(evidenceByReport.get(row.id) ?? []).length > 0 && (
+                  <details>
+                    <summary className="w-fit cursor-pointer text-[12.5px] text-primary underline select-none">
+                      {t("evidenceTitle")}
+                    </summary>
+                    <ol className="mt-2 flex flex-col gap-2">
+                      {(evidenceByReport.get(row.id) ?? []).map((item) => (
+                        <li key={item.id} className="text-sm">
+                          <span className="text-[11px] tracking-[0.14em] text-muted uppercase">
+                            {(item.sender_role === "reporter"
+                              ? row.reporter?.name || row.reporter_label
+                              : item.sender_role === "reported"
+                                ? row.reported?.name || row.reported_label
+                                : "") || t("unknownUser")}
+                            {" · "}
+                            {new Date(item.sent_at).toLocaleString(locale)}
+                          </span>
+                          <p className="whitespace-pre-wrap">
+                            <UserText>{item.body}</UserText>
+                          </p>
+                        </li>
+                      ))}
                     </ol>
                   </details>
                 )}

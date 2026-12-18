@@ -604,6 +604,7 @@
     "noUnmatches": "Nothing ended yet.",
     "endedByAdmin": "ended by an admin",
     "endedByParticipant": "ended by {name}",
+    "evidenceTitle": "Preserved conversation evidence",
     "reportedConversation": "Reported conversation ({count})",
     "conversationEmpty": "No messages in this conversation.",
     "previousPage": "Previous",

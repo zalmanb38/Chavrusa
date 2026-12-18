@@ -604,6 +604,7 @@
     "noUnmatches": "Aucune n'a encore pris fin.",
     "endedByAdmin": "terminée par un administrateur",
     "endedByParticipant": "terminée par {name}",
+    "evidenceTitle": "Preuves de conversation conservées",
     "reportedConversation": "Conversation signalée ({count})",
     "conversationEmpty": "Aucun message dans cette conversation.",
     "previousPage": "Précédent",
