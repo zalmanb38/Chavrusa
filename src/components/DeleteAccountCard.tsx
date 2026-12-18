@@ -96,34 +96,20 @@ export default function DeleteAccountCard({
         </button>
       ) : (
         <form onSubmit={handleDelete} className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1.5 text-sm">
-            <h3 className="font-semibold">{t("removedHeading")}</h3>
-            <ul className="list-disc ps-5">
-              <li>{t("removed1")}</li>
-              <li>{t("removed2")}</li>
-              <li>{t("removed3")}</li>
-            </ul>
-          </div>
+          <p className="text-sm">{t("former")}</p>
 
-          <div className="flex flex-col gap-1.5 text-sm">
-            <h3 className="font-semibold">{t("keptHeading")}</h3>
-            <p>
-              {t.rich("kept", {
-                privacy: (chunks) => (
-                  <Link href="/privacy" target="_blank" rel="noopener" className="underline underline-offset-4">
-                    {chunks}
-                  </Link>
-                ),
-              })}
-            </p>
-          </div>
+          <p className="text-sm">
+            {t.rich("retained", {
+              privacy: (chunks) => (
+                <Link href="/privacy" target="_blank" rel="noopener" className="underline underline-offset-4">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
 
           <label className="flex flex-col gap-1.5 text-sm">
-            <span>
-              {t.rich("confirmLabel", {
-                email: () => <bdi dir="ltr" className="font-semibold">{email}</bdi>,
-              })}
-            </span>
+            <span>{t("confirmLabel")}</span>
             <input
               type="email"
               dir="ltr"

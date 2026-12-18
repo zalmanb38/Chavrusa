@@ -1,5 +1,10 @@
 import type { createAdminClient } from "@/lib/supabase/admin";
 import { PHOTO_BUCKET } from "@/lib/photos";
+import {
+  markDeletionCompleted,
+  recordDeletionIntent,
+  withdrawDeletionIntent,
+} from "@/lib/deletion-ledger";
 
 type AdminClient = ReturnType<typeof createAdminClient>;
 
@@ -17,6 +22,7 @@ export type DeleteResult =
         | "photo_lookup_failed"
         | "cleanup_record_failed"
         | "cleanup_record_unavailable"
+        | "ledger_unavailable"
         | "delete_failed";
     };
 
@@ -43,11 +49,14 @@ function isMissingTable(error: { code?: string; message?: string }): boolean {
  *  1. Read the photo paths. An error aborts: nothing has changed.
  *  2. Write the paths to photo_cleanup_queue. An error aborts, a missing
  *     table included.
- *  3. Delete the login. If that fails, the queue rows just written are
- *     withdrawn, and retryPhotoCleanup refuses to touch any file that a
+ *  3. Record the deletion in the deleted-account ledger (deletion-ledger.ts).
+ *     An error aborts: no account is ever deleted without a ledger entry, because
+ *     the ledger is what stops a database restore from reviving it.
+ *  4. Delete the login. If that fails, the queue rows just written and the
+ *     ledger entry are withdrawn, and retryPhotoCleanup refuses to touch any file that a
  *     profile_photos row still points at, so a failed deletion can never
  *     lead to a live member's photo being removed.
- *  4. Remove the files (with one retry) and clear the queue rows of the
+ *  5. Mark the ledger entry complete, then remove the files (with one retry) and clear the queue rows of the
  *     ones that went. Whatever is left stays queued and is logged.
  * Every step is idempotent: running the whole thing again, or the retry,
  * converges on the same end state.
@@ -96,10 +105,17 @@ export async function deleteMemberAccount(
     }
   }
 
+  if (!(await recordDeletionIntent(admin, userId))) {
+    console.error("Account delete aborted: could not record the deletion in the ledger");
+    if (queued) await withdrawQueue(admin, paths);
+    return { ok: false, error: "ledger_unavailable" };
+  }
+
   const { error: deleteError } = await admin.auth.admin.deleteUser(userId);
 
   if (deleteError) {
     console.error("Account delete failed", deleteError);
+    await withdrawDeletionIntent(admin, userId);
     if (queued) {
       const { error: withdrawError } = await admin
         .from("photo_cleanup_queue")
@@ -112,6 +128,8 @@ export async function deleteMemberAccount(
     }
     return { ok: false, error: "delete_failed" };
   }
+
+  await markDeletionCompleted(admin, userId);
 
   const leftoverPaths = await removePhotoFiles(admin, paths);
 
@@ -138,6 +156,12 @@ export async function deleteMemberAccount(
   }
 
   return { ok: true, leftoverPaths, queued: queued && leftoverPaths.length > 0 };
+}
+
+/** Withdraws queue rows written for a deletion that did not go ahead. Harmless if it fails (see retryPhotoCleanup). */
+async function withdrawQueue(admin: AdminClient, paths: string[]) {
+  const { error } = await admin.from("photo_cleanup_queue").delete().in("storage_path", paths);
+  if (error) console.error("Could not withdraw cleanup records", error.message);
 }
 
 /** Removes the files, once more on failure. Returns what is still there. */

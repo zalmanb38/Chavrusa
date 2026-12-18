@@ -2,24 +2,45 @@ name: Account deletion integration
 
 # A member deleting their own account, end to end: the real route, a production build of
 # the app and the standard local Supabase stack built from this repository's committed
-# migrations (so 0066-0069 are exercised, not copied).
+# migrations (so 0066-0070 are exercised, not copied).
 #
 # Everything stays on the runner: synthetic accounts, no repository secrets, no mail, no SMS.
 # The self-delete switch is turned on ONLY inside this job; production keeps it off.
 
 on:
+  # Pushes to main run it too (pull requests cannot be opened from every session), so a release is never untested.
   push:
     branches:
-      - claude/admin-evidence-ui
+      - main
+      - claude/deletion-ledger
+    paths:
+      - 'supabase/migrations/**'
+      - 'src/app/api/account/**'
+      - 'src/app/api/admin/user/**'
+      - 'src/lib/account-deletion.ts'
+      - 'src/lib/deletion-ledger.ts'
+      - 'scripts/check-account-delete-local-stack.mjs'
+      - 'scripts/reconcile-deleted-accounts.mjs'
+      - 'scripts/e2e/account-delete-dialog.mjs'
+      - 'src/app/**/profile/**'
+      - 'src/app/**/admin/reports/**'
+      - 'src/components/DeleteAccountCard.tsx'
+      - 'messages/*.json'
+      - '.github/workflows/account-delete-integration.yml'
   pull_request:
     paths:
       - 'supabase/migrations/**'
       - 'src/app/api/account/**'
+      - 'src/app/api/admin/user/**'
       - 'src/lib/account-deletion.ts'
+      - 'src/lib/deletion-ledger.ts'
       - 'scripts/check-account-delete-local-stack.mjs'
+      - 'scripts/reconcile-deleted-accounts.mjs'
       - 'scripts/e2e/account-delete-dialog.mjs'
       - 'src/app/**/profile/**'
+      - 'src/app/**/admin/reports/**'
       - 'src/components/DeleteAccountCard.tsx'
+      - 'messages/*.json'
       - '.github/workflows/account-delete-integration.yml'
   workflow_dispatch:
 

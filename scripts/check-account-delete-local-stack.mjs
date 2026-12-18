@@ -10,6 +10,7 @@ import { createServerClient } from "@supabase/ssr";
 import { randomUUID } from "node:crypto";
 import { appendFileSync, readFileSync } from "node:fs";
 import { isLoopbackUrl, makeRedactor } from "./digest-check-support.mjs";
+import { reconcile } from "./reconcile-deleted-accounts.mjs";
 
 const config = JSON.parse(readFileSync(0, "utf8").replace(/^﻿/, ""));
 const url = config.API_URL;
@@ -201,6 +202,83 @@ await scenario("a member's photo file is removed from storage with the account (
   expect(!(await present()), "the photo file is still in storage after the account was deleted");
   const queued = await select("photo_cleanup_queue", `storage_path=eq.${encodeURIComponent(path)}&select=storage_path`);
   expect(queued.length === 0, "the photo is still waiting in the cleanup queue");
+});
+
+// ── The deleted-account ledger and the restore reconciliation (synthetic accounts, local Storage) ──
+const ledgerUrl = (id) => `${url}/storage/v1/object/deleted-account-ledger/${id}.json`;
+const ledgerHeaders = { apikey: service, Authorization: "Bearer " + service };
+const ledgerRead = async (id) => { const r = await fetch(ledgerUrl(id), { headers: ledgerHeaders }); return r.ok ? await r.json() : null; };
+async function ledgerWrite(id, startedAt, completedAt) {
+  const r = await fetch(ledgerUrl(id), { method: "POST", headers: { ...ledgerHeaders, "Content-Type": "application/json", "x-upsert": "true" }, body: JSON.stringify({ v: 1, id, started_at: startedAt, completed_at: completedAt }) });
+  expect(r.ok, `could not write the synthetic ledger entry: HTTP ${r.status}`);
+}
+const stack = { url, key: service, log: () => {} };
+const byId = (res) => Object.fromEntries(res.entries.map((e) => [e.id, e.status]));
+
+await scenario("a member's own deletion writes a ledger entry with only an id and timestamps", async () => {
+  const m = await member("Synthetic Ledger Subject");
+  const result = await deleteAccount(await cookieFor(m), m.email);
+  expect(result.status === 200, `expected 200, got ${result.status}`);
+  const entry = await ledgerRead(m.id);
+  expect(entry, "no ledger entry was written");
+  expect(JSON.stringify(Object.keys(entry).sort()) === JSON.stringify(["completed_at", "id", "started_at", "v"]), `unexpected fields: ${Object.keys(entry)}`);
+  expect(entry.id === m.id && entry.completed_at && Date.parse(entry.completed_at) >= Date.parse(entry.started_at), "the entry is incomplete");
+  const text = JSON.stringify(entry);
+  expect(!text.includes(m.email) && !text.includes("Ledger Subject"), "the ledger entry holds a name or email");
+});
+
+await scenario("the ledger is closed to members and the public", async () => {
+  const m = await member("Synthetic Curious Member");
+  const other = await member("Synthetic Ledger Target");
+  await ledgerWrite(other.id, new Date(Date.now() + 1000).toISOString(), null);
+  const session = await api("/auth/v1/token?grant_type=password", "POST", { email: m.email, password }, { token: anon, key: anon });
+  for (const [who, token] of [["signed-in member", session.access_token], ["public key", anon]]) {
+    const list = await fetch(`${url}/storage/v1/object/list/deleted-account-ledger`, { method: "POST", headers: { apikey: anon, Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: JSON.stringify({ prefix: "", limit: 100 }) });
+    const listed = list.ok ? await list.json() : [];
+    expect(!list.ok || listed.length === 0, `the ${who} could list ${listed.length} ledger entries`);
+    const read = await fetch(ledgerUrl(other.id), { headers: { apikey: anon, Authorization: "Bearer " + token } });
+    expect(!read.ok, `the ${who} could read a ledger entry`);
+    const write = await fetch(ledgerUrl(m.id), { method: "POST", headers: { apikey: anon, Authorization: "Bearer " + token, "Content-Type": "application/json" }, body: "{}" });
+    expect(!write.ok, `the ${who} could write a ledger entry`);
+  }
+});
+
+await scenario("restore rehearsal: a restored deleted account is removed again; a newer account is never touched", async () => {
+  // A restore brings back an account created before its deletion began: the ledger says deleted, the login exists.
+  const revived = await member("Synthetic Restored Member");
+  await ledgerWrite(revived.id, new Date(Date.now() + 1000).toISOString(), new Date(Date.now() + 2000).toISOString());
+  // A legitimate account created AFTER an entry's start time (an id collision or a bad entry) must be left alone.
+  const fresh = await member("Synthetic Newly Registered");
+  await ledgerWrite(fresh.id, new Date(Date.now() - 3600000).toISOString(), new Date(Date.now() - 3500000).toISOString());
+  const dry = await reconcile({ ...stack });
+  expect(byId(dry)[revived.id] === "revived" && byId(dry)[fresh.id] === "newer_account_kept", `dry run classified: ${JSON.stringify([byId(dry)[revived.id], byId(dry)[fresh.id]])}`);
+  expect(await exists(revived.id) && await loginExists(revived.id), "the dry run removed an account");
+  const applied = await reconcile({ ...stack, apply: true });
+  expect(!applied.refused && applied.removed.includes(revived.id) && !applied.removed.includes(fresh.id), `removed: ${JSON.stringify(applied.removed)}`);
+  expect(!(await exists(revived.id)) && !(await loginExists(revived.id)), "the restored account is still there");
+  expect(await exists(fresh.id) && await loginExists(fresh.id), "a legitimate newer account was removed");
+  const again = await reconcile({ ...stack });
+  expect(byId(again)[revived.id] === "absent", "a second run still finds the account");
+});
+
+await scenario("an interrupted deletion is reported, and only finished when the operator asks", async () => {
+  const m = await member("Synthetic Interrupted Member");
+  await ledgerWrite(m.id, new Date(Date.now() + 1000).toISOString(), null);
+  const first = await reconcile({ ...stack, apply: true });
+  expect(byId(first)[m.id] === "interrupted" && await loginExists(m.id), "an interrupted deletion was finished without the flag");
+  const second = await reconcile({ ...stack, apply: true, completeInterrupted: true });
+  expect(second.removed.includes(m.id) && !(await loginExists(m.id)), "the interrupted deletion was not finished with the flag");
+  expect((await ledgerRead(m.id))?.completed_at, "the entry was not marked complete");
+});
+
+await scenario("the reconciliation refuses a run that would remove more accounts than the limit", async () => {
+  const a = await member("Synthetic Limit A");
+  const b = await member("Synthetic Limit B");
+  for (const m of [a, b]) await ledgerWrite(m.id, new Date(Date.now() + 1000).toISOString(), new Date(Date.now() + 2000).toISOString());
+  const res = await reconcile({ ...stack, apply: true, max: 1 });
+  expect(res.refused && res.removed.length === 0 && await loginExists(a.id) && await loginExists(b.id), "the limit did not hold");
+  const ok = await reconcile({ ...stack, apply: true, max: 5 });
+  expect(!(await loginExists(a.id)) && !(await loginExists(b.id)) && !ok.refused, "the removal did not run once the limit allowed it");
 });
 
 const failed = results.filter((r) => !r.ok);

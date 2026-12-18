@@ -187,9 +187,15 @@ function fakeAdmin({
   };
   return admin;
 }
-function deletionLib() {
+// The ledger library has its own tests (test-deletion-ledger.mjs); here it is a stub that records into `ledgerLog`.
+function deletionLib({ ledgerOk = true, ledgerLog = [] } = {}) {
   const errors = [];
-  const lib = load("../src/lib/account-deletion.ts", { "@/lib/photos": { PHOTO_BUCKET: "profile-photos" } }, {
+  const ledger = {
+    recordDeletionIntent: async (_a, id) => (ledgerLog.push("intent:" + id), ledgerOk),
+    markDeletionCompleted: async (_a, id) => (ledgerLog.push("completed:" + id), true),
+    withdrawDeletionIntent: async (_a, id) => (ledgerLog.push("withdrawn:" + id), true),
+  };
+  const lib = load("../src/lib/account-deletion.ts", { "@/lib/photos": { PHOTO_BUCKET: "profile-photos" }, "@/lib/deletion-ledger": ledger }, {
     console: { error: (...a) => errors.push(a.join(" ")) },
   });
   return { lib, errors };
@@ -424,4 +430,32 @@ test("the delete card is shown only when the flag is on, and never names contact
     const text = JSON.stringify(JSON.parse(readFileSync(new URL(`../messages/${l}.json`, import.meta.url), "utf8")).DeleteAccount);
     assert.equal(/contact form|admin log/i.test(text), false);
   }
+});
+
+test("no account is deleted unless the ledger entry was written first; a ledger failure stops it cleanly", async () => {
+  const ledgerLog = [];
+  const { lib } = deletionLib({ ledgerOk: false, ledgerLog });
+  const admin = fakeAdmin();
+  const res = await lib.deleteMemberAccount(admin, "u1");
+  assert.equal(res.ok, false);
+  assert.equal(res.error, "ledger_unavailable");
+  assert.equal(admin.log.some((l) => l.startsWith("deleteUser:")), false, "the login must not be deleted");
+  assert.equal(admin.log.some((l) => l.startsWith("remove:")), false, "no photo file may be removed");
+});
+
+test("the ledger entry is written before the login is deleted and completed after", async () => {
+  const ledgerLog = [];
+  const { lib } = deletionLib({ ledgerLog });
+  const admin = fakeAdmin();
+  assert.equal((await lib.deleteMemberAccount(admin, "u1")).ok, true);
+  assert.equal(JSON.stringify(ledgerLog), JSON.stringify(["intent:u1", "completed:u1"]));
+});
+
+test("a failed login deletion withdraws the ledger entry and never marks it complete", async () => {
+  const ledgerLog = [];
+  const { lib } = deletionLib({ ledgerLog });
+  const admin = fakeAdmin({ deleteError: { message: "boom" } });
+  const res = await lib.deleteMemberAccount(admin, "u1");
+  assert.equal(res.ok, false);
+  assert.equal(JSON.stringify(ledgerLog), JSON.stringify(["intent:u1", "withdrawn:u1"]));
 });
