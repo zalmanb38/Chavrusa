@@ -34,3 +34,15 @@ export function digestRecipientAllowed(delivery: DigestDelivery, email: string |
   if (delivery.mode === "closed") return false;
   return !!email && delivery.addresses.has(email.trim().toLowerCase());
 }
+
+/**
+ * Owner-only controlled test: lets an allow-listed run happen on a day the
+ * Shabbos/Yom Tov calendar would defer it, so the test can be done at a time
+ * the owner chooses. It has no effect in unrestricted mode or when closed.
+ */
+export function digestTestIgnoresCalendar(
+  env: Record<string, string | undefined>,
+  delivery: DigestDelivery,
+): boolean {
+  return delivery.mode === "allowlist" && env.NEW_MEMBER_DIGEST_TEST_IGNORE_CALENDAR === "true";
+}
