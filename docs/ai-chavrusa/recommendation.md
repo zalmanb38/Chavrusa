@@ -69,3 +69,11 @@ Neither vendor publishes a Torah or Hebrew accuracy score, so the choice cannot 
 3. Vercel, Production, add: `ANTHROPIC_API_KEY`, `AI_CHAVRUSA_MODEL=claude-haiku-5-5`, `AI_CHAVRUSA_MONTHLY_CAP_USD=20`, `AI_CHAVRUSA_PRICE_IN_PER_MTOK=0.10`, `AI_CHAVRUSA_PRICE_OUT_PER_MTOK=0.50`.
 4. Run the evaluation set in a Preview deployment first (same variables plus the flag).
 5. Add `AI_CHAVRUSA_ENABLED=true` last and redeploy. To stop: remove or change it and redeploy (the route answers 404).
+
+### Pre-activation verification (2026-12-18)
+- **$20 ceiling, all members, concurrent and in-flight:** `HARD_CEILING_USD = 20` in code (env can only lower it). The database function `ai_chavrusa_reserve` takes one global advisory lock, then adds every row of the month (reserved and unsettled included, at its worst-case estimate) before allowing a new call; an unsettled or crashed call keeps its full reservation. Verified on a throwaway Postgres: `sql-checks.sql` passes, and `concurrency-check.sh` fires 40 simultaneous members against a 10,000 micro-USD cap: exactly 10 granted, ledger total exactly the cap. Note the real Anthropic Console prepaid balance is the second, outside layer.
+- **Links never fabricated:** the model sees only server-chosen catalogue entries with ids; it may only return those ids; one unknown id voids the whole answer; URLs in model text are stripped; the screen links only `/library/...` paths or `https://` catalogue URLs.
+- **AI vs sources:** the answer, background and review questions are labelled as AI-written; only "Sources from the Torah Library" holds verified links; the model's `background` is uncited and kept separate.
+- **Not a Rav:** the page always shows "This is an AI study aid, not a rabbi ... ask your rabbi"; the prompt forbids rulings and impersonating a rabbi or the Rebbe; rulings and self-harm questions are refused before any provider call.
+- **Layout:** previews in four languages, desktop and mobile, Hebrew RTL and dark mode in `/mnt/project-files/ai-chavrusa/learning-screen-previews/`.
+- **Privacy:** the question and reference are sent to Anthropic with the language and level only (no name, no profile, no email); nothing is stored except consent, counts and cost; privacy and terms lines appear only while the feature is on.

@@ -56,7 +56,7 @@ test("disabled unless every requirement is present", () => {
   assert.equal(cfg.availability({ ...GOOD, AI_CHAVRUSA_PROVIDER: "mock", NODE_ENV: "production" }).reason, "mock_in_production");
   const ok = cfg.availability(GOOD);
   assert.equal(ok.enabled, true);
-  assert.equal(ok.config.monthlyCapMicros, 50_000_000);
+  assert.equal(ok.config.monthlyCapMicros, 20_000_000);
   assert.equal(ok.config.memberHourly, 10);
 });
 
@@ -233,4 +233,12 @@ test("the system prompt keeps source and AI-written material apart and bans fabr
   assert.match(guard.SYSTEM_PROMPT, /Never invent a reference/);
   assert.match(guard.SYSTEM_PROMPT, /'background'/);
   assert.match(guard.SYSTEM_PROMPT, /<reference>/);
+});
+
+test("the $20 ceiling is fixed in code and removing the flag disables everything", () => {
+  assert.equal(cfg.availability({ ...GOOD, AI_CHAVRUSA_MONTHLY_CAP_USD: "500" }).config.monthlyCapMicros, 20_000_000);
+  assert.equal(cfg.availability({ ...GOOD, AI_CHAVRUSA_MONTHLY_CAP_USD: "5" }).config.monthlyCapMicros, 5_000_000);
+  for (const flag of [undefined, "", "false", "TRUE", "1"]) {
+    assert.equal(cfg.availability({ ...GOOD, AI_CHAVRUSA_ENABLED: flag }).enabled, false, String(flag));
+  }
 });

@@ -6,12 +6,15 @@
 //   AI_CHAVRUSA_PROVIDER       "anthropic" (default) or "mock" (tests only)
 //   ANTHROPIC_API_KEY          required for "anthropic"
 //   AI_CHAVRUSA_MODEL          model id, required for "anthropic"
-//   AI_CHAVRUSA_MONTHLY_CAP_USD  hard monthly ceiling, required, > 0
+//   AI_CHAVRUSA_MONTHLY_CAP_USD  monthly cap, required, > 0; never above HARD_CEILING_USD ($20)
 //   AI_CHAVRUSA_PRICE_IN_PER_MTOK / _OUT_PER_MTOK  USD per million tokens,
 //                              required; used to reserve and settle cost
 //   AI_CHAVRUSA_MEMBER_HOURLY / _DAILY  per-member request limits
 //   AI_CHAVRUSA_MAX_OUTPUT_TOKENS       default 1200 (thinking tokens count)
 //   AI_CHAVRUSA_EFFORT                  low (default) | medium | high
+
+/** Absolute monthly ceiling in USD, set in code: the env cap can lower it, never raise it. Raising needs an approved code change. */
+export const HARD_CEILING_USD = 20;
 
 export type EnvLike = Record<string, string | undefined>;
 
@@ -68,7 +71,7 @@ export function availability(env: EnvLike): Availability {
       provider,
       apiKey,
       model,
-      monthlyCapMicros: Math.round(capUsd * 1_000_000),
+      monthlyCapMicros: Math.round(Math.min(capUsd, HARD_CEILING_USD) * 1_000_000),
       priceInMicrosPerMtok: Math.round(priceIn * 1_000_000),
       priceOutMicrosPerMtok: Math.round(priceOut * 1_000_000),
       memberHourly: wholePositive(env.AI_CHAVRUSA_MEMBER_HOURLY, 10),

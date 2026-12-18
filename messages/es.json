@@ -70,7 +70,7 @@
     "faq": "Preguntas frecuentes",
     "about": "Acerca de",
     "unreadMessages": "{count, plural, one {# mensaje sin leer} other {# mensajes sin leer}}",
-    "menu": "Menú",
+    "menu": "Menú",
     "myLearning": "Mi aprendizaje",
     "themeToDark": "Cambiar a modo oscuro",
     "themeToLight": "Cambiar a modo claro"
@@ -1112,7 +1112,7 @@
     "navLabel": "Javruta IA",
     "title": "Javruta de estudio con IA",
     "notRabbi": "Esto es una ayuda de estudio con inteligencia artificial, no un rabino. Puede equivocarse y no dictamina halajá. Para cualquier cuestión práctica, pregunta a tu rabino.",
-    "intro": "Pregunta dónde encontrar un tema o un sefer en la biblioteca de Torá, en qué orden estudiarlo, o pide preguntas de repaso.",
+    "intro": "Pregunta dónde encontrar un tema o un sefer, obtén un plan de estudio o una orientación, o pide preguntas de repaso para tu chavrusa.",
     "consentTitle": "Antes de empezar",
     "consentSend": "Tu pregunta se envía a Anthropic, la empresa que proporciona el modelo de IA. No se envían tu nombre ni tu perfil, así que no incluyas datos personales en la pregunta.",
     "consentStore": "Chavrusa Link no guarda tus preguntas ni las respuestas y no las usa para entrenar IA. Solo conservamos tu consentimiento, el número de preguntas y su coste de procesamiento.",
@@ -1134,6 +1134,21 @@
     "unavailable": "La Javruta IA no está disponible en este momento. Inténtalo más tarde.",
     "privacyTitle": "Javruta de estudio con IA",
     "privacyBody": "Si aceptas usar la Javruta de estudio con IA, la pregunta que escribes se envía a Anthropic, nuestro proveedor del modelo de IA, para generar una respuesta. No enviamos tu nombre ni tu perfil. No guardamos preguntas ni respuestas. Conservamos tu consentimiento, el número de preguntas y su coste de procesamiento, que se eliminan con tu cuenta. Puedes retirar tu consentimiento en cualquier momento en la página Javruta IA.",
-    "termsBody": "La Javruta de estudio con IA es una ayuda de estudio. Puede equivocarse. No es un rabino y no dictamina halajá. Comprueba cada respuesta en las fuentes y consulta a tu rabino antes de actuar."
+    "termsBody": "La Javruta de estudio con IA es una ayuda de estudio. Puede equivocarse. No es un rabino y no dictamina halajá. Comprueba cada respuesta en las fuentes y consulta a tu rabino antes de actuar.",
+    "modeLabel": "¿Qué quieres hacer?",
+    "modeFind": "Encuentra fuentes de Torá",
+    "modePlan": "Crea un plan de estudio",
+    "modeExplain": "Entiende un tema",
+    "modeReview": "Repasa y practica",
+    "levelLabel": "Nivel de estudio",
+    "levelBeginner": "Principiante",
+    "levelIntermediate": "Intermedio",
+    "levelAdvanced": "Avanzado",
+    "referenceLabel": "Capítulo o referencia (opcional)",
+    "referencePlaceholder": "Por ejemplo: Perek 2, o 2a",
+    "answerTitle": "Guía escrita por la IA",
+    "backgroundTitle": "Contexto general (escrito por la IA, no proviene de las fuentes)",
+    "questionsTitle": "Preguntas de repaso (escritas por la IA)",
+    "reminder": "Estudia en las fuentes originales y coméntalas con tu chavrusa."
   }
 }
