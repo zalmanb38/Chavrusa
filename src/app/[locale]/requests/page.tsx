@@ -7,6 +7,7 @@ import RemoveResolvedRequestButton from "@/components/RemoveResolvedRequestButto
 import UnmatchButton from "@/components/UnmatchButton";
 import { MESSAGE_COLUMNS, unreadCount, type Message } from "@/lib/messages";
 import { PROFILE_DETAIL_FIELDS } from "@/lib/browse-filters";
+import { attachAgeRanges } from "@/lib/age-ranges";
 import RequestSectionIcon from "@/components/RequestSectionIcon";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 import CardMenu from "@/components/CardMenu";
@@ -270,6 +271,13 @@ export default async function RequestsPage({
   const blockedRows = ((blocked ?? []) as unknown as BlockedRow[]).filter(
     (row) => row.blocked,
   );
+
+  // Age ranges come from the protected view (see src/lib/age-ranges.ts).
+  await attachAgeRanges(supabase, [
+    ...incomingRows.map((r) => r.requester),
+    ...outgoingRows.map((r) => r.recipient),
+    ...blockedRows.map((r) => r.blocked),
+  ]);
 
   // Unread counts per match. One query for every thread rather than one
   // per row: a handful of chavrusas shouldn't cost a handful of round trips.

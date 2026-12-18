@@ -73,10 +73,22 @@ Off. Needs provider, spending limit and key from Zalman; Haiku 5.5 with a $20 mo
 
 | Backup retention policy | Zalman (execution), Claude (documentation) | Documented in `backup-and-restore.md`; not operational; no backups deleted |
 
+## Profile visibility and age-range privacy (migrations 0070-0072, released together, order matters)
+Why: the Privacy Policy says a profile is visible while the member is looking; the database allowed any signed-in member to read not-looking members and the raw `age_range` of members who hid it.
+- **0070** (database only): profiles read policy = yourself, admins, or (active, not suspended, has not blocked you, and looking OR you have a pending/accepted/admin-resolved request with them OR you blocked them, so the Blocked list still works). Declined requests do not keep a profile visible. Blocking: blocker -> blocked is readable (to unblock), blocked -> blocker is not; requests and messages are refused across a block either way (`blocked_either_way`, probed).
+- **0071** (PARTIAL by itself): adds view `profile_age_ranges` (real value for self, admins, accepted chavrusas and unhidden; blank for strangers who hid it). It does NOT protect the raw column; age-range privacy is complete only when the app release reading the view is live AND 0072 is applied.
+- **App release** (this PR): every read of another member's age range goes through `src/lib/age-ranges.ts` (Browse, Browse age filter, Requests, match page, own profile, suggestions); the admin member page reads the raw value with the service role.
+- **0072**: revokes SELECT on `profiles.age_range` from members/anon and redefines `save_profile` (same text as 0046, but without `EXCLUDED.age_range`, which needs SELECT on the column; found by the probe, it would have broken every profile save). Apply ONLY after the app release is deployed.
+- Audit result: security-definer functions callable by members return no member rows except admin-gated ones (return nothing for non-admins, probed) and `browse_preview_cards` (looking members only, no ids or names); digests and `weekly_digest_browse` are service-role only and return counts or run for the recipient; Browse, Map and Suggested all filter `is_looking` in the query.
+- Probes (throwaway Postgres from the full chain): `scripts/fixtures/profile-visibility-probe.sql`, `scripts/fixtures/age-range-revoke-probe.sql`; node guards `scripts/test-profile-visibility.mjs`, `scripts/test-age-ranges.mjs`.
+- Production steps: merge PR #181 and let it deploy (nothing is applied by merging), Local confirms a fresh verified backup, apply 0070 and 0071, verify, apply 0072, verify. Prompt: `/mnt/project-files/account-privacy-01/visibility/paste-prompt.md`.
+- Known unrelated finding: the live `profiles_age_range_check` allows `18-22, 23-25, 26-30, 31-35, 36-40, 41-50...` while the app lists `beis_medrash`, `kollel`, `18-20, 21-23...`; the form cannot save the app-only values. Not changed here.
+
 ## Cross-references (the Master Roadmap and the Completion Register are not in this repository)
 Entries to add there, all referring to this file:
 - Master Roadmap, "Member data rights": account privacy and retention (migrations 0066-0069, session history screen, admin evidence view, Privacy Policy section 5, deletion test in CI) is DELIVERED; "Self-delete activation" and "Automated retention purge activation" remain BLOCKED on the open items above and on Zalman's final approval.
 - Completion Register: 2026-12-18 completed items: 0066, 0067, 0068, 0069, retention purge route (inactive), session history screen, admin evidence view, privacy wording (four languages), account deletion end-to-end and browser checks, backup retention policy (documented).
+- Completion Register (pending, after Zalman applies): 0070 profile visibility by context, 0071 age-range view (partial), 0072 raw age-range revoke + save_profile fix, age-range app release, post-application verification.
 - Living Project Handoff: link to `docs/operations/account-privacy-handoff.md` and `docs/operations/backup-and-restore.md`.
 
 ## Update 2026-12-18 (late): deleted-account ledger, dialog wording, backup procedure

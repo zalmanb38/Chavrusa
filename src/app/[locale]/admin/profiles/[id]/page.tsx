@@ -110,7 +110,7 @@ export default async function AdminProfileDetailPage({
     supabase
       .from("profiles")
       .select(
-        "id, name, languages, study_languages, topics, topic_other, topic_detail, level, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, city, country, region, neighborhood, meeting_spot, preference, availability, phone_verified, is_active, suspended, is_admin, created_at",
+        "id, name, languages, study_languages, topics, topic_other, topic_detail, level, frequency, time_of_day, session_length, blurb, hidden_fields, city, country, region, neighborhood, meeting_spot, preference, availability, phone_verified, is_active, suspended, is_admin, created_at",
       )
       .eq("id", id)
       .maybeSingle(),
@@ -156,7 +156,7 @@ export default async function AdminProfileDetailPage({
     notFound();
   }
 
-  // The number is not a column members' sessions can select, and an admin's
+  // Neither the number nor the raw age range is a column members' sessions can select, and an admin's
   // is one of those, so it is read with the service role alongside the
   // account lookup above.
   const { data: phoneRow } = await createAdminClient()
@@ -164,10 +164,16 @@ export default async function AdminProfileDetailPage({
     .select("phone")
     .eq("id", id)
     .maybeSingle();
+  const { data: ageRow } = await createAdminClient()
+    .from("profiles")
+    .select("age_range")
+    .eq("id", id)
+    .maybeSingle();
 
   const p = {
-    ...(profile as Omit<FullProfile, "phone">),
+    ...(profile as unknown as Omit<FullProfile, "phone">),
     phone: (phoneRow as { phone: string | null } | null)?.phone ?? null,
+    age_range: (ageRow as { age_range: string | null } | null)?.age_range ?? "",
   } as FullProfile;
   const c = contact as ContactInfo | null;
 

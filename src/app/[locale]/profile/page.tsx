@@ -25,6 +25,7 @@ import type { NotificationChannel as Channel } from "@/lib/notifications";
 import { isTopicKey, type Profile } from "@/lib/profile-options";
 import type { ProfileContacts } from "@/lib/contacts";
 import { ANCHORS, profileProgress } from "@/lib/profile-progress";
+import { attachAgeRanges } from "@/lib/age-ranges";
 import { readOwnPhone, type PhoneReader } from "@/lib/own-phone";
 
 export default async function ProfilePage({
@@ -55,7 +56,7 @@ export default async function ProfilePage({
   const { data: profile } = await supabase
     .from("profiles")
     .select(
-      "id, name, username, languages, study_languages, topics, topic_other, topic_detail, level, city, country, region, neighborhood, meeting_spot, preference, availability, age_range, frequency, time_of_day, session_length, blurb, hidden_fields, display_name_set, is_active, is_looking, match_count, photo_public, phone_verified",
+      "id, name, username, languages, study_languages, topics, topic_other, topic_detail, level, city, country, region, neighborhood, meeting_spot, preference, availability, frequency, time_of_day, session_length, blurb, hidden_fields, display_name_set, is_active, is_looking, match_count, photo_public, phone_verified",
     )
     .eq("id", user.id)
     .maybeSingle();
@@ -110,7 +111,11 @@ export default async function ProfilePage({
     .maybeSingle();
 
   const contactRow = contacts as ProfileContacts | null;
-  const profileRow = profile as Profile | null;
+  // The member's own age range, through the protected view (the raw column is
+  // not selectable by member sessions).
+  const profileWithAge = profile ? ({ ...profile, age_range: "" } as typeof profile & { age_range: string }) : null;
+  await attachAgeRanges(supabase, [profileWithAge]);
+  const profileRow = profileWithAge as unknown as Profile | null;
 
   // Measured on what is saved, not on what is typed: the meter answers
   // "is my profile working?", and until Save has run the answer is

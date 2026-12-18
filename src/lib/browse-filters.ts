@@ -127,7 +127,7 @@ export function quoteFilterValue(value: string): string {
 export const PROFILE_COLUMNS =
   "id, name, username, languages, study_languages, topics, topic_other, topic_detail, level, city, " +
   "country, region, neighborhood, meeting_spot, preference, availability, " +
-  "age_range, frequency, time_of_day, session_length, blurb, hidden_fields, " +
+  "frequency, time_of_day, session_length, blurb, hidden_fields, " +
   "is_active, is_looking, match_count, photo_public";
 
 /**
@@ -142,7 +142,7 @@ export const PROFILE_COLUMNS =
 export const PROFILE_DETAIL_FIELDS =
   "id, name, username, city, country, region, neighborhood, languages, " +
   "study_languages, " +
-  "topics, topic_other, topic_detail, level, preference, availability, age_range, " +
+  "topics, topic_other, topic_detail, level, preference, availability, " +
   "frequency, time_of_day, session_length, blurb, hidden_fields";
 
 /**
@@ -203,10 +203,8 @@ export function applyQueryFilters<T extends FilterableQuery<T>>(
 
   // A hidden field must not be filterable: matching on a value someone
   // chose to hide would answer the very question the toggle refused.
-  const ages = toValues(filters.age);
-  if (ages.length > 0) {
-    q = q.in("age_range", ages).not("hidden_fields", "cs", "{age_range}");
-  }
+  // The age filter is resolved in the Browse page through `profile_age_ranges`
+  // (see src/lib/age-ranges.ts): the raw column is not selectable by members.
 
   // Scalar columns: one column, several acceptable values.
   const frequencies = toValues(filters.frequency);
