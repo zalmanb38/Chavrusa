@@ -11,6 +11,8 @@
 //                              required; used to reserve and settle cost
 //   AI_CHAVRUSA_MEMBER_HOURLY / _DAILY  per-member request limits
 //   AI_CHAVRUSA_MAX_OUTPUT_TOKENS       default 1200 (thinking tokens count)
+//   AI_CHAVRUSA_ALLOWED_MEMBER_IDS  optional comma-separated member ids; when set, ONLY those
+//                              members can see or use the feature (private evaluation)
 //   AI_CHAVRUSA_EFFORT                  low (default) | medium | high
 
 /** Absolute monthly ceiling in USD, set in code: the env cap can lower it, never raise it. Raising needs an approved code change. */
@@ -30,6 +32,8 @@ export interface AiConfig {
   maxOutputTokens: number;
   effort: "low" | "medium" | "high";
   maxQuestionChars: number;
+  /** Private-evaluation allow-list; null means every consenting member. */
+  allowedMemberIds: ReadonlySet<string> | null;
 }
 
 export type Availability =
@@ -45,6 +49,23 @@ function positive(value: string | undefined): number | null {
 function wholePositive(value: string | undefined, fallback: number): number {
   const n = positive(value);
   return n !== null && Number.isInteger(n) ? n : fallback;
+}
+
+/** A set variable that names no valid id yields an empty set: nobody is allowed (fails closed). */
+function parseAllowList(value: string | undefined): ReadonlySet<string> | null {
+  if (value === undefined || value.trim() === "") return null;
+  return new Set(
+    value
+      .split(",")
+      .map((v) => v.trim().toLowerCase())
+      .filter((v) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v)),
+  );
+}
+
+/** True when the member may use the feature under the (optional) allow-list. */
+export function memberAllowed(config: AiConfig, memberId: string | null | undefined): boolean {
+  if (!config.allowedMemberIds) return true;
+  return Boolean(memberId) && config.allowedMemberIds.has(String(memberId).toLowerCase());
 }
 
 export function availability(env: EnvLike): Availability {
@@ -79,6 +100,7 @@ export function availability(env: EnvLike): Availability {
       maxOutputTokens: Math.min(wholePositive(env.AI_CHAVRUSA_MAX_OUTPUT_TOKENS, 1200), 2500),
       effort: env.AI_CHAVRUSA_EFFORT === "medium" || env.AI_CHAVRUSA_EFFORT === "high" ? env.AI_CHAVRUSA_EFFORT : "low",
       maxQuestionChars: 600,
+      allowedMemberIds: parseAllowList(env.AI_CHAVRUSA_ALLOWED_MEMBER_IDS),
     },
   };
 }

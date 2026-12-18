@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import AiChavrusa from "@/components/AiChavrusa";
 import { redirect } from "@/i18n/navigation";
 import { mayInteract } from "@/lib/age-confirmation";
-import { aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
+import { aiChavrusaConfigured, aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -12,13 +12,15 @@ export const dynamic = "force-dynamic";
 export default async function AiChavrusaPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  if (!aiChavrusaOffered()) notFound();
+  if (!aiChavrusaConfigured()) notFound();
 
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return redirect({ href: "/login", locale });
+  // Private evaluation: anyone not on the allow-list sees a plain 404.
+  if (!aiChavrusaOffered(user.id)) notFound();
   if (!(await mayInteract(supabase, user.id))) return redirect({ href: "/confirm-age", locale });
 
   const { data: consent, error } = await supabase

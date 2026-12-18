@@ -242,3 +242,20 @@ test("the $20 ceiling is fixed in code and removing the flag disables everything
     assert.equal(cfg.availability({ ...GOOD, AI_CHAVRUSA_ENABLED: flag }).enabled, false, String(flag));
   }
 });
+
+test("private-evaluation allow-list: unset means everyone, set means only those ids, bad value means nobody", () => {
+  const A = "11111111-1111-4111-8111-111111111111";
+  const B = "22222222-2222-4222-8222-222222222222";
+  const open = cfg.availability(GOOD).config;
+  assert.equal(open.allowedMemberIds, null);
+  assert.equal(cfg.memberAllowed(open, A), true);
+  const one = cfg.availability({ ...GOOD, AI_CHAVRUSA_ALLOWED_MEMBER_IDS: ` ${A.toUpperCase()} ` }).config;
+  assert.equal(cfg.memberAllowed(one, A), true);
+  assert.equal(cfg.memberAllowed(one, B), false);
+  assert.equal(cfg.memberAllowed(one, null), false);
+  const junk = cfg.availability({ ...GOOD, AI_CHAVRUSA_ALLOWED_MEMBER_IDS: "not-an-id, ,x" }).config;
+  assert.equal(cfg.memberAllowed(junk, A), false, "an unreadable list fails closed");
+  const src = readFileSync(new URL("../src/app/api/ai-chavrusa/route.ts", import.meta.url), "utf8");
+  assert.ok(src.indexOf("memberAllowed(gate.config, user.id)") > src.indexOf("auth.getUser()"));
+  assert.ok(src.indexOf("memberAllowed(gate.config, user.id)") < src.indexOf("request.json"));
+});

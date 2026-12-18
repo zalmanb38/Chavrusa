@@ -48,7 +48,7 @@ const LEVELS = [
 ] as const;
 
 const pill =
-  "flex cursor-pointer items-center rounded-full border border-border px-4 py-2 text-sm transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-white has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/40";
+  "flex cursor-pointer items-center rounded-full border border-border px-4 py-2 text-sm transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary/40";
 
 function Choice<T extends string>({
   legend, name, options, value, onChange, t,
@@ -75,7 +75,7 @@ function Choice<T extends string>({
   );
 }
 
-const button = "rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white disabled:opacity-50";
+const button = "rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50";
 
 export default function AiChavrusa({ memberId, consented }: { memberId: string; consented: boolean }) {
   const t = useTranslations("AiChavrusa");

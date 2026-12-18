@@ -165,6 +165,7 @@ export default async function LocaleLayout({
             signedIn={Boolean(user)}
             isAdmin={isAdmin}
             unreadMessages={unreadMessages}
+            userId={user?.id ?? null}
           />
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             {suspended ? (
