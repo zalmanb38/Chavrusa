@@ -11,7 +11,7 @@ import { buildWeeklyDigestEmail } from "@/lib/weekly-digest-email";
 import { TOPIC_KEYS } from "@/lib/profile-options";
 import { routing } from "@/i18n/routing";
 import { unsubscribeToken } from "@/lib/unsubscribe";
-import { digestDelivery, digestRecipientAllowed } from "@/lib/digest-recipients";
+import { digestDelivery, digestRecipientAllowed, digestTestIgnoresCalendar } from "@/lib/digest-recipients";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +57,9 @@ export async function GET(request: Request) {
     return NextResponse.json({ skipped: "no_recipient_allowlist" });
   }
 
+  const calendarGate = (at: Date) =>
+    digestTestIgnoresCalendar(process.env, delivery) ? "allowed" : digestCalendarGate(at);
+
   let admin;
   try {
     admin = createAdminClient();
@@ -73,7 +76,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "edition_unavailable" }, { status: 503 });
   }
 
-  const calendar = digestCalendarGate(new Date());
+  const calendar = calendarGate(new Date());
   if (calendar !== "allowed") {
     return NextResponse.json({ deferred: calendar, candidates: edition.candidates });
   }
@@ -148,7 +151,7 @@ export async function GET(request: Request) {
         continue;
       }
       const dispatch = new Date();
-      const gate = digestCalendarGate(dispatch);
+      const gate = calendarGate(dispatch);
       const inEdition = +dispatch >= scheduled && +dispatch < scheduled + 7 * 86400000;
       if (gate !== "allowed" || !inEdition) {
         // A previous attempt may already have reached Resend. Preserve its
