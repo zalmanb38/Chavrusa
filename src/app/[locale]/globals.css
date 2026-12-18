@@ -170,7 +170,7 @@
    handoff: the same palette inverted onto a slate ground, with the two
    accents stepped lighter so they clear contrast on it. */
 @media (prefers-color-scheme: dark) {
-  :root {
+:root:not([data-theme="light"]) {
     --color-bg: #14191f;
     --color-surface: #1c232b;
     --card: #1c232b;
@@ -206,6 +206,42 @@
     --muted: var(--color-neutral-400);
   }
 }
+/* The same rules, for a visitor who chose dark with the toggle. */
+:root[data-theme="dark"] {
+    --color-bg: #14191f;
+    --color-surface: #1c232b;
+    --card: #1c232b;
+    --ivory: #1c232b;
+    --brass-deep: #e8cd8a;
+    --brass-tint: #4a3a14;
+    --color-accent-100: #1f2d44;
+    --color-accent-200: #2a3c5a;
+    --color-neutral-100: #222a33;
+    --color-neutral-200: #2c3540;
+    --color-neutral-300: #3b4654;
+    --color-neutral-600: #b4bdcb;
+    --color-neutral-700: #c4ccd8;
+    --color-neutral-800: #dde2ea;
+    --color-neutral-900: #f1eee6;
+    --color-accent-600: #9dbdea;
+    --color-accent-700: #b6d0f0;
+    --color-neutral-400: #a4aebe;
+    --color-neutral-500: #8d98aa;
+    --heading: #f1eee6;
+    --color-text: #f1eee6;
+    --color-divider: color-mix(in srgb, #f1eee6 18%, transparent);
+
+    --primary: var(--color-accent-400);
+    --primary-foreground: #0a1a31;
+    --accent: #e8cd8a;
+    --accent-foreground: #14191f;
+
+    /* Stepped lighter so the done colour clears contrast on slate, the
+       same way the two accents are. */
+    --sage: #7fb188;
+    --sage-deep: #a6cfac;
+    --muted: var(--color-neutral-400);
+  }
 
 @theme inline {
   --color-background: var(--background);
@@ -450,8 +486,7 @@ header.royal-header .text-foreground,
 header.royal-header .text-slate-700 {
   color: #e9edf5;
 }
-header.royal-header a[aria-current="page"],
-header.royal-header a[href$="/library"] {
+header.royal-header a[aria-current="page"] {
   color: #e8cd8a;
 }
 header.royal-header select {
@@ -623,7 +658,7 @@ header.royal-header .locale-seg[aria-pressed="true"] {
    neutral ramps as fixed colours, so it keeps the light-mode ramps even
    when the rest of the site is in dark mode. */
 @media (prefers-color-scheme: dark) {
-  [data-library] {
+:root:not([data-theme="light"]) [data-library] {
     --color-accent-100: #eaf1fb;
     --color-accent-200: #cfe0f6;
     --color-accent-600: #173d75;
@@ -637,6 +672,20 @@ header.royal-header .locale-seg[aria-pressed="true"] {
     --color-neutral-900: #1b2538;
   }
 }
+/* The same rules, for a visitor who chose dark with the toggle. */
+:root[data-theme="dark"] [data-library] {
+    --color-accent-100: #eaf1fb;
+    --color-accent-200: #cfe0f6;
+    --color-accent-600: #173d75;
+    --color-accent-700: #12305c;
+    --color-neutral-100: #f3f5f8;
+    --color-neutral-200: #e4e8ee;
+    --color-neutral-300: #ccd3de;
+    --color-neutral-600: #5f6b7e;
+    --color-neutral-700: #465267;
+    --color-neutral-800: #2f3a4e;
+    --color-neutral-900: #1b2538;
+  }
 
 /* Touch: a checkbox or radio is only as big as its mark, so the whole label
    row is made a 44px target on touch screens. */
@@ -660,6 +709,29 @@ header.royal-header .locale-seg[aria-pressed="true"] {
 .cl-hero { border-bottom: 1px solid color-mix(in srgb, var(--brass) 45%, transparent); }
 
 @media (prefers-color-scheme: dark) {
-  .cl-hero .cl-hero-photo { filter: grayscale(0.7) sepia(0.3) brightness(0.55) blur(3px); }
+:root:not([data-theme="light"]) .cl-hero .cl-hero-photo { filter: grayscale(0.7) sepia(0.3) brightness(0.55) blur(3px); }
+}
+/* The same rules, for a visitor who chose dark with the toggle. */
+:root[data-theme="dark"] .cl-hero .cl-hero-photo { filter: grayscale(0.7) sepia(0.3) brightness(0.55) blur(3px); }
+
+
+/* On a phone the menu panel hangs under the bar; give it the bar's navy so the light-on-navy controls inside stay legible. */
+@media (max-width: 639px) {
+  header.royal-header details > div { background: #0a1a31; }
 }
 
+/* The one-row bar runs out of room between 1280 and 1535px in French and Spanish: there the globe stands for the word
+   (the control keeps its accessible name), and the word returns at 1536px and in the menu. */
+@media (min-width: 1280px) and (max-width: 1535px) {
+  header.royal-header .nav-bar-row .locale-label { font-size: 0; gap: 0; }
+  header.royal-header .nav-bar-row { gap: 0.75rem; }
+  header.royal-header .nav-bar-row a:not([class*="bg-primary"]),
+  header.royal-header .nav-bar-row .library-logout { font-size: 13px; }
+  header.royal-header .nav-bar-row .locale-seg { min-width: 38px; padding-inline: 0.4rem; }
+}
+
+/* Theme toggle in the header: same quiet pill as the language control, gold only on hover and focus. */
+header.royal-header .theme-toggle { color: #e9edf5; background: transparent; border-color: rgba(233, 237, 245, 0.35); }
+header.royal-header .theme-toggle:hover { color: #e8cd8a; border-color: #e8cd8a; }
+/* Language control label: a globe and the word, ahead of the four choices. */
+header.royal-header .locale-label { color: #e9edf5; }

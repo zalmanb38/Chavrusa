@@ -71,7 +71,9 @@
     "about": "אודות",
     "unreadMessages": "{count, plural, one {הודעה אחת שלא נקראה} two {# הודעות שלא נקראו} other {# הודעות שלא נקראו}}",
     "menu": "תפריט",
-    "myLearning": "הלמידה שלי"
+    "myLearning": "הלמידה שלי",
+    "themeToDark": "מעבר למצב כהה",
+    "themeToLight": "מעבר למצב בהיר"
   },
   "Auth": {
     "loginTitle": "ברוכים הבאים",

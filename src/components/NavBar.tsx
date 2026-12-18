@@ -9,6 +9,7 @@ import LogoutButton from "./LogoutButton";
 import NavMenu from "./NavMenu";
 import Logo from "./Logo";
 import NavLink from "./NavLink";
+import ThemeToggle from "./ThemeToggle";
 
 // Auth state is resolved once in the locale layout and passed down, so the
 // nav doesn't repeat the same profile query on every page render.
@@ -24,7 +25,7 @@ export default async function NavBar({
   const t = await getTranslations("Nav");
   const common = await getTranslations("Common");
 
-  const linkClass = "text-[14.5px] hover:text-slate-600 hover:underline";
+  const linkClass = "whitespace-nowrap text-[14.5px] hover:text-slate-600 hover:underline";
 
   /**
    * The links, written once and rendered twice — inline on a wide screen,
@@ -71,7 +72,7 @@ export default async function NavBar({
    * sitting in the bar rather than as loose text under the wordmark.
    */
   const chipClass =
-    "bg-slate-100 px-3 py-1.5 text-[14.5px] text-slate-700 hover:bg-slate-200 focus-visible:bg-slate-200 active:bg-slate-200";
+    "whitespace-nowrap bg-slate-100 px-3 py-1.5 text-[14.5px] text-slate-700 hover:bg-slate-200 focus-visible:bg-slate-200 active:bg-slate-200";
 
   const renderLinks = (variant: "bar" | "menu" = "bar") =>
     links.map((link) => (
@@ -96,7 +97,7 @@ export default async function NavBar({
     // A hairline, not a shadow or a tinted bar: the design uses elevation
     // only for the modal layer.
     <header className="royal-header royal-lattice sticky top-0 z-20 border-b border-border bg-background">
-      <nav className="relative mx-auto flex max-w-[1240px] items-center gap-8 px-6 py-3 sm:px-14 xl:py-3.5">
+      <nav className="relative mx-auto flex max-w-[1240px] items-center gap-6 px-6 py-3 sm:px-14 xl:gap-5 xl:px-8 xl:py-3.5 2xl:gap-6 2xl:px-14">
         {/* Wordmark pushed left, everything else trailing it. */}
         <Link
           href="/"
@@ -107,19 +108,20 @@ export default async function NavBar({
         </Link>
 
         {/* ── Wide screens: everything on the one row ──────────────── */}
-        <div className="hidden items-center gap-6 xl:flex">
+        <div className="nav-bar-row hidden items-center gap-4 xl:flex 2xl:gap-5">
           {renderLinks()}
           {signedIn ? (
             <LogoutButton />
           ) : (
             <Link
               href="/signup"
-              className="bg-primary px-5 py-2 text-[14.5px] font-semibold text-primary-foreground hover:bg-slate-600"
+              className="whitespace-nowrap bg-primary px-5 py-2 text-[14.5px] font-semibold text-primary-foreground hover:bg-slate-600"
             >
               {t("signup")}
             </Link>
           )}
           <LocaleSwitcher />
+          <ThemeToggle />
         </div>
 
         {/*
@@ -163,7 +165,10 @@ export default async function NavBar({
             </Link>
           )}
 
-          <LocaleSwitcher />
+          <div className="flex flex-wrap items-center gap-3">
+            <LocaleSwitcher />
+            <ThemeToggle />
+          </div>
         </NavMenu>
       </nav>
     </header>

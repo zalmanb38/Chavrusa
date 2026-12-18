@@ -5,7 +5,9 @@ import { notFound } from "next/navigation";
 import "./globals.css";
 import { getTranslations } from "next-intl/server";
 import { routing, isRtl, type Locale } from "@/i18n/routing";
-import { Link } from "@/i18n/navigation";
+import ContactForm from "@/components/ContactForm";
+import YourDataCard from "@/components/learning/YourDataCard";
+import { learningStorageState } from "@/lib/learning-center/server";
 import MessageScreen from "@/components/MessageScreen";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
@@ -124,6 +126,10 @@ export default async function LocaleLayout({
   }
 
   const t = await getTranslations("Common");
+  const tContact = await getTranslations("Contact");
+  // A suspended member can still take or erase their own saved learning data.
+  // Skipped where the learning tables do not exist, so no dead controls show.
+  const showData = suspended && (await learningStorageState()) !== "absent";
   const tNav = await getTranslations("Nav");
 
   return (
@@ -131,8 +137,17 @@ export default async function LocaleLayout({
       lang={locale}
       dir={isRtl(locale) ? "rtl" : "ltr"}
       className="h-full antialiased"
+      suppressHydrationWarning
     >
       <head>
+        {/* Applies a saved light/dark choice before first paint. With no
+            saved choice the system preference decides, through CSS. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{var t=localStorage.getItem("cl-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}',
+          }}
+        />
         <link
           rel="preload"
           as="font"
@@ -153,18 +168,33 @@ export default async function LocaleLayout({
           />
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             {suspended ? (
-              <MessageScreen
-                title={t("suspendedTitle")}
-                body={t("suspendedBody")}
-                actions={
-                  <Link
-                    href="/contact"
-                    className="rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
-                  >
-                    {t("suspendedContact")}
-                  </Link>
-                }
-              />
+              <>
+                <MessageScreen
+                  title={t("suspendedTitle")}
+                  body={t("suspendedBody")}
+                  actions={
+                    <a
+                      href="#suspended-contact"
+                      className="rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+                    >
+                      {t("suspendedContact")}
+                    </a>
+                  }
+                />
+                {/* Suspension replaces every page, so the two things a
+                    suspended member is still owed sit on this screen: a way
+                    to reach support, and their own data. Neither gives
+                    access to anything else. */}
+                <div className="mx-auto grid w-full max-w-2xl gap-10 px-4 pb-16">
+                  <section id="suspended-contact" aria-labelledby="suspended-contact-h" className="scroll-mt-24">
+                    <h2 id="suspended-contact-h" className="mb-4 text-[1.375rem] font-semibold">
+                      {tContact("title")}
+                    </h2>
+                    <ContactForm />
+                  </section>
+                  {showData && <YourDataCard headingId="suspended-data-h" />}
+                </div>
+              </>
             ) : (
               children
             )}

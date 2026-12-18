@@ -64,6 +64,10 @@ export default async function HomePage({
   // security-definer function because this page is public and profiles
   // are not — it returns counts and nothing else.
   const supabase = await createClient();
+  const {
+    data: { user: homeUser },
+  } = await supabase.auth.getUser();
+  const signedIn = Boolean(homeUser);
   const { data: counts, error: countsError } = await supabase.rpc(
     "subject_counts",
   );
@@ -137,21 +141,32 @@ export default async function HomePage({
               column: two full-width blocks stacked read as a form to work
               through rather than as a choice between two ways in. */}
           <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-            <Link
-              href="/signup"
-              className="bg-primary px-[22px] py-[11px] text-[15px] font-semibold text-primary-foreground hover:bg-slate-600"
-            >
-              {t("getStarted")}
-            </Link>
-            <Link
-              href="/browse"
-              className="rounded-full border border-border bg-background/85 px-[22px] py-[11px] text-[15px] hover:bg-surface"
-            >
-              {t("browseChavrusas")}
-            </Link>
+            {signedIn ? (
+              <Link
+                href="/browse"
+                className="bg-primary px-[22px] py-[11px] text-[15px] font-semibold text-primary-foreground hover:bg-slate-600"
+              >
+                {t("browseChavrusas")}
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/signup"
+                  className="bg-primary px-[22px] py-[11px] text-[15px] font-semibold text-primary-foreground hover:bg-slate-600"
+                >
+                  {t("getStarted")}
+                </Link>
+                <Link
+                  href="/browse"
+                  className="rounded-full border border-border bg-background/85 px-[22px] py-[11px] text-[15px] hover:bg-surface"
+                >
+                  {t("browseChavrusas")}
+                </Link>
+              </>
+            )}
           </div>
 
-          <p className="text-[13px] text-muted">{t("heroReassurance")}</p>
+          {!signedIn && <p className="text-[13px] text-muted">{t("heroReassurance")}</p>}
           </div>
         </div>
       </section>
@@ -273,6 +288,14 @@ export default async function HomePage({
               JavaScript. Flows below the text now rather than sitting in
               its own column, since that column is the stats card's.
             */}
+            {signedIn ? (
+              <Link
+                href="/browse"
+                className="mt-1.5 inline-flex min-h-[44px] w-fit items-center rounded-full bg-brass px-6 text-[15px] font-semibold whitespace-nowrap text-slate-900 hover:bg-[#e8cd8a]"
+              >
+                {t("browseChavrusas")}
+              </Link>
+            ) : (
             <form
               action={`/${locale}/signup`}
               className="mt-1.5 flex max-w-[460px] flex-col gap-2.5 sm:flex-row"
@@ -294,9 +317,10 @@ export default async function HomePage({
                 {t("getStarted")}
               </button>
             </form>
+            )}
           </div>
 
-          <LaunchStatsCard />
+          <LaunchStatsCard signedIn={signedIn} />
         </div>
 
         {/* Below the sign-up rather than beside it: passing the site on is

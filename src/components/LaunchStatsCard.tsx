@@ -19,7 +19,9 @@ import { getLaunchProgress } from "@/lib/launch-progress";
  * stops rendering rather than inviting people to a milestone already
  * passed.
  */
-export default async function LaunchStatsCard() {
+export default async function LaunchStatsCard({ signedIn = false }: { signedIn?: boolean }) {
+  // An invitation to join means nothing to someone who already has.
+  if (signedIn) return null;
   const progress = await getLaunchProgress();
   if (!progress) return null;
 

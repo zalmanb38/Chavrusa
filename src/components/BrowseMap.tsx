@@ -17,7 +17,19 @@ const DARK_SCHEME = "(prefers-color-scheme: dark)";
 function subscribeToColorScheme(onChange: () => void) {
   const query = window.matchMedia(DARK_SCHEME);
   query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => {
+    query.removeEventListener("change", onChange);
+    observer.disconnect();
+  };
+}
+
+function prefersDark() {
+  const chosen = document.documentElement.dataset.theme;
+  if (chosen === "dark") return true;
+  if (chosen === "light") return false;
+  return window.matchMedia(DARK_SCHEME).matches;
 }
 
 const ZOOM_FOR: Record<Cluster["kind"], number> = {
@@ -69,7 +81,7 @@ export default function BrowseMap({
   // follow the same signal rather than needing a setting of its own.
   const dark = useSyncExternalStore(
     subscribeToColorScheme,
-    () => window.matchMedia(DARK_SCHEME).matches,
+    prefersDark,
     () => false,
   );
 

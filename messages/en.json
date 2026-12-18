@@ -71,7 +71,9 @@
     "about": "About",
     "unreadMessages": "{count, plural, =1 {# unread message} other {# unread messages}}",
     "menu": "Menu",
-    "myLearning": "My Learning"
+    "myLearning": "My Learning",
+    "themeToDark": "Switch to dark mode",
+    "themeToLight": "Switch to light mode"
   },
   "Auth": {
     "loginTitle": "Welcome back",

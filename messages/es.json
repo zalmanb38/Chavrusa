@@ -71,7 +71,9 @@
     "about": "Acerca de",
     "unreadMessages": "{count, plural, one {# mensaje sin leer} other {# mensajes sin leer}}",
     "menu": "Menú",
-    "myLearning": "Mi aprendizaje"
+    "myLearning": "Mi aprendizaje",
+    "themeToDark": "Cambiar a modo oscuro",
+    "themeToLight": "Cambiar a modo claro"
   },
   "Auth": {
     "loginTitle": "Bienvenido de nuevo",
