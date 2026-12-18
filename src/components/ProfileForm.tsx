@@ -158,6 +158,18 @@ export default function ProfileForm({
 
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
+  // Unsaved edits, and whether the form's own Save (at its foot) is on screen: the floating Save shows only while there are
+  // pending edits and the foot is out of view, so it never covers a field it is not needed for.
+  const [dirty, setDirty] = useState(false);
+  const [footVisible, setFootVisible] = useState(true);
+  const footRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = footRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setFootVisible(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const [error, setError] = useState<string | null>(null);
   const errorRef = useRef<HTMLDivElement>(null);
 
@@ -288,11 +300,18 @@ export default function ProfileForm({
     }
 
     setSuccess(true);
+    setDirty(false);
     router.refresh();
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <form
+      onSubmit={handleSubmit}
+      onChangeCapture={() => { setDirty(true); setSuccess(false); }}
+      onInputCapture={() => setDirty(true)}
+      onClickCapture={(e) => { if ((e.target as HTMLElement).closest("[aria-pressed], [role='checkbox'], [role='radio'], [role='switch']")) setDirty(true); }}
+      className="flex flex-col gap-5"
+    >
       {/* The page puts this in its masthead, over the photograph; it is
           still rendered here wherever the form is used without one. */}
       {!titleInMasthead && (
@@ -764,16 +783,26 @@ export default function ProfileForm({
         the viewport, on the page's own ground so the fields do not show
         through it.
       */}
-      <div className="sticky bottom-3 z-10 flex items-center gap-4 rounded-2xl border-t-2 border-brass bg-[#0a1a31] px-5 py-3 shadow-lg">
+      <div ref={footRef} className="flex items-center gap-4">
         <button
           type="submit"
           disabled={saving}
-          className="w-fit rounded-full bg-[#d9b25f] px-6 py-2.5 text-sm font-semibold text-[#0a1a31] disabled:opacity-50"
+          className="w-fit rounded-full bg-[#d9b25f] px-6 py-2.5 text-sm font-semibold text-[#0a1a31] shadow-sm disabled:opacity-50"
         >
           {tCommon("save")}
         </button>
-        {success && <p className="text-sm text-[#e8cd8a]">{t("saveSuccess")}</p>}
+        {success && <p role="status" className="text-sm text-[#7a5a14]">{t("saveSuccess")}</p>}
       </div>
+      {dirty && !footVisible ? (
+        <button
+          type="submit"
+          disabled={saving}
+          className="fixed bottom-4 end-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#d9b25f] px-5 text-sm font-semibold text-[#0a1a31] shadow-lg ring-1 ring-[#0a1a31]/20 disabled:opacity-50"
+        >
+          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#0a1a31]" />
+          {tCommon("save")}
+        </button>
+      ) : null}
     </form>
   );
 }
