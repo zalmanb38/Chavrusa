@@ -40,3 +40,32 @@ These are estimates; real usage may vary by about 2x either way. Questions the a
 4. Have your local Claude Code apply the database SQL (`supabase/migrations/0065_ai_chavrusa.sql`) as the next numbered migration; I will give you the paste prompt and number when you say go.
 5. In Vercel (Production) add: `ANTHROPIC_API_KEY`, `AI_CHAVRUSA_MODEL=claude-haiku-5-5`, `AI_CHAVRUSA_MONTHLY_CAP_USD=20`, `AI_CHAVRUSA_PRICE_IN_PER_MTOK=0.10`, `AI_CHAVRUSA_PRICE_OUT_PER_MTOK=0.50`. Set `AI_CHAVRUSA_ENABLED=true` last. Redeploy.
 6. To stop instantly: set `AI_CHAVRUSA_ENABLED` to anything else and redeploy; the route answers 404.
+
+## Update 2026-12-18: provider comparison and activation checklist
+
+Prices below come from third-party price guides found by web search (Finout, verified by them 2026-10-20; others for OpenAI). They are NOT from the vendors' own pages: confirm both before setting the price variables.
+
+| Option | Input / output per MTok | Note |
+|---|---|---|
+| Anthropic Haiku 5.5 | $0.10 / $0.50 | Recommended start. Already built in. |
+| Anthropic Sonnet 5.5 | $2 / $10 | Fallback if the evaluation shows weak Hebrew or review questions. |
+| OpenAI GPT-6 Luna (smallest tier) | $0.10 / $0.50 | Same price as Haiku 5.5; no adapter exists, so choosing it means a small code change. |
+| OpenAI GPT-6.1 Terra (mid tier) | $1 / $5 | About 10x Haiku. |
+
+Neither vendor publishes a Torah or Hebrew accuracy score, so the choice cannot be settled on paper. The model only points to catalogue entries and writes review questions, and the server checks every citation, so the cheapest tier is a sound start. Before turning it on, run the evaluation set (20 questions per language in English, Hebrew, French and Spanish: finding a daf, a plan, an orientation, review questions, plus rulings and injection attempts) and read the answers. If Hebrew or review quality is weak, switch only `AI_CHAVRUSA_MODEL` and the two prices to Sonnet 5.5.
+
+**Recommendation:** Anthropic, `claude-haiku-5-5`, effort low, monthly cap $20 (about 40,000 questions at estimated cost; the cap also bounds any mistake), member limits 10/hour and 30/day.
+
+### What the assistant can do now (server side)
+- Four modes chosen by the server (member text cannot change them): `find`, `plan` (3 to 6 step learning path), `explain` (orientation to a sefer or topic), `review` (3 to 6 questions to discuss with the chavrusa).
+- Three levels: beginner, intermediate, advanced.
+- Optional scope: a library `workId` (validated against the catalogue and always retrieved first) and a short free-text reference such as "Perek 2" or "2a", fenced as untrusted.
+- Source versus AI: `answer` may state only what the catalogue shows and every statement cites a server-resolved source; `background` (explain/plan, at most 3 sentences) and `questions` (review only) are AI-written and uncited, so the screen must label them as AI-written. Any invented citation voids the whole answer. URLs are stripped from all text.
+- Request body: `{question, locale, mode, level, scope: {workId, reference}}`.
+
+### Exact activation steps (Zalman only)
+1. Back up the database, then have your local Claude Code apply `supabase/migrations/0065_ai_chavrusa.sql` (check it is not already applied; if it is, skip). 
+2. Console.anthropic.com: new workspace "Chavrusa", prepaid credit $20, auto-reload off, create a key.
+3. Vercel, Production, add: `ANTHROPIC_API_KEY`, `AI_CHAVRUSA_MODEL=claude-haiku-5-5`, `AI_CHAVRUSA_MONTHLY_CAP_USD=20`, `AI_CHAVRUSA_PRICE_IN_PER_MTOK=0.10`, `AI_CHAVRUSA_PRICE_OUT_PER_MTOK=0.50`.
+4. Run the evaluation set in a Preview deployment first (same variables plus the flag).
+5. Add `AI_CHAVRUSA_ENABLED=true` last and redeploy. To stop: remove or change it and redeploy (the route answers 404).
