@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -42,6 +42,7 @@ export default function ProposeSessionForm({
   const [error, setError] = useState<string | null>(null);
   // State updates are async, so a fast double tap or Enter could submit twice.
   const submitting = useRef(false);
+  const [refreshing, startTransition] = useTransition();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -63,10 +64,9 @@ export default function ProposeSessionForm({
       note,
     });
 
-    submitting.current = false;
-    setSaving(false);
-
     if (result.outcome === "error") {
+      submitting.current = false;
+      setSaving(false);
       // Nothing saved: keep the typed time and note.
       setError(tAuth("genericError"));
       return;
@@ -76,7 +76,10 @@ export default function ProposeSessionForm({
 
     setScheduledAt("");
     setNote("");
-    router.refresh();
+    // Stay "saving" until the refreshed page is in place, so the button cannot be pressed again while the list is catching up.
+    startTransition(() => router.refresh());
+    submitting.current = false;
+    setSaving(false);
   }
 
   if (!open) {
@@ -128,7 +131,7 @@ export default function ProposeSessionForm({
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || refreshing}
           className="w-fit rounded-sm bg-primary px-4 py-1.5 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
         >
           {t("proposeSubmit")}

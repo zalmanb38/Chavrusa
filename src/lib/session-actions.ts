@@ -155,11 +155,18 @@ export async function proposeSession(
       })
       .select("id")
       .single();
-    if (error || !data) return { outcome: "error" };
-    return { outcome: "ok", id: data.id };
+    if (data && !error) return { outcome: "ok", id: data.id };
+    // A duplicate (the same proposal already saved, e.g. a second click while the page was still catching up) is not a
+    // failure: show it as saved rather than as an error.
+    if (error && ((error as { code?: string }).code === "23505" || (error as { status?: number }).status === 409)) return await findOwn();
+    return { outcome: "error" };
   } catch {
     // The request failed in flight: it may have committed. Look for our row
     // rather than let a retry create a second identical proposal.
+    return await findOwn();
+  }
+
+  async function findOwn(): Promise<ProposeResult> {
     try {
       const { data } = await client
         .from("study_sessions")
