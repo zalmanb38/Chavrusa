@@ -763,7 +763,7 @@
   "StudyHistory": {
     "title": "Study history with former members",
     "intro": "This is not your full study history. It shows the dates and times of sessions you had with members who have since left Chavrusa Link, preserved so that you keep a record. It includes no names or other details.",
-    "empty": "Nothing preserved yet. When a study partner leaves Chavrusa Link, the dates and times of your past sessions together will appear here.",
+    "empty": "Nothing preserved yet. When someone you studied with leaves Chavrusa Link, the dates and times of your past sessions together will appear here.",
     "session": "Study session",
     "recurring": "Weekly study time, from {start} to {end}"
   },
