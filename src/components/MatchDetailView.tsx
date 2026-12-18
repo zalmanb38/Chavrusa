@@ -19,7 +19,7 @@ import ProfileDetails, {
 import BlockButton from "@/components/BlockButton";
 import type { StudySession } from "@/lib/sessions";
 import UserText from "@/components/UserText";
-import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
+import PageMasthead from "@/components/PageMasthead";
 
 export interface MatchContacts {
   whatsapp: string | null;
@@ -123,7 +123,7 @@ export default function MatchDetailView({
         photograph, their name, and the way back to the list they came
         from.
       */}
-      <PageMasthead src={MASTHEAD_PHOTOS.match} width="profile" priority>
+      <PageMasthead width="profile" priority>
         <div className="flex flex-col gap-3">
           {/* The way back. A chavrusa page is always arrived at from the
               list of them, and until now it was a dead end you left with

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useTranslations, useFormatter } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -33,6 +33,7 @@ export default function SessionCard({
     "confirm" | "cancel" | "counter" | null
   >(null);
   const [error, setError] = useState<string | null>(null);
+  const [refreshing, startTransition] = useTransition();
 
   const isMyTurn =
     session.status === "proposed" && session.proposed_by !== currentUserId;
@@ -98,7 +99,7 @@ export default function SessionCard({
     if (patch.status === "confirmed") notify("session_confirmed", session.id);
     if (action === "counter") notify("session_proposed", session.id);
 
-    router.refresh();
+    startTransition(() => router.refresh());
     return true;
   }
 
@@ -178,7 +179,7 @@ export default function SessionCard({
           <button
             type="button"
             onClick={() => runUpdate("confirm", { status: "confirmed" })}
-            disabled={loading !== null || isSessionPast(session.scheduled_at, new Date())}
+            disabled={loading !== null || refreshing || isSessionPast(session.scheduled_at, new Date())}
             className="rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
           >
             {t("confirm")}
@@ -186,7 +187,7 @@ export default function SessionCard({
           <button
             type="button"
             onClick={() => setShowCounter(true)}
-            disabled={loading !== null}
+            disabled={loading !== null || refreshing}
             className="rounded-sm border border-border px-3 py-1 text-[13.5px] font-medium hover:bg-foreground/5 disabled:opacity-50"
           >
             {t("suggestDifferentTime")}
@@ -194,7 +195,7 @@ export default function SessionCard({
           <button
             type="button"
             onClick={() => runUpdate("cancel", { status: "cancelled" })}
-            disabled={loading !== null}
+            disabled={loading !== null || refreshing}
             className="rounded-sm px-2 py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
           >
             {t("cancel")}
@@ -221,7 +222,7 @@ export default function SessionCard({
           </label>
           <button
             type="submit"
-            disabled={loading !== null}
+            disabled={loading !== null || refreshing}
             className="rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
           >
             {t("proposeSubmit")}
@@ -240,7 +241,7 @@ export default function SessionCard({
         <button
           type="button"
           onClick={() => runUpdate("cancel", { status: "cancelled" })}
-          disabled={loading !== null}
+          disabled={loading !== null || refreshing}
           className="w-fit rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
         >
           {t("withdraw")}

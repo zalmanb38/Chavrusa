@@ -30,7 +30,8 @@ export default function PageMasthead({
   priority = false,
 }: {
   /** Photograph for this page. Each page has its own. */
-  src: string;
+  /** Omit for a clean background with no photograph. */
+  src?: string;
   children: React.ReactNode;
   className?: string;
   /**
@@ -88,7 +89,7 @@ export default function PageMasthead({
           page title would be noise before the only thing up here that
           carries meaning. */}
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-        <Image
+        {src && <Image
           src={src}
           alt=""
           fill
@@ -97,7 +98,7 @@ export default function PageMasthead({
           sizes="100vw"
           priority={priority}
           className="object-cover object-center opacity-[0.55] saturate-[0.45] contrast-[0.95]"
-        />
+        />}
         {/* Paper over the photograph, weighted to wherever the text is. */}
         <div
           className={`absolute inset-0 ${centred ? centreWash : edgeWash}`}

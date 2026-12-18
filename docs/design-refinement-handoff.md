@@ -34,3 +34,10 @@ Editorial order still for review: Halacha (work and Chelek specific), Chassidus,
 
 ## Signed-in production testing (owned by this session)
 Migrations 0070-0072 and 0074 are applied. No test-account flag exists in production, and no public profile link exists. Owner chose Option A (2026-12-18): two synthetic accounts, Looking off, notifications off; Test B turns Looking on only for the shortest time needed to receive Test A's request, then off again, even if the test fails. Waits for CCC and Dot to confirm the weekly digest test and the cleanup of its temporary settings. No real members contacted; no deletes; no digest run.
+
+## Deferred to the next refinement cycle (owner-approved 2026-12-18; also for the Master Roadmap)
+1. **Individual Chavrusa page redesign.** Compact Royal navy-and-gold member header (name, photo, subjects, learning preferences together); remove redundant subject lines and empty space; distinct sections for Sessions, Weekly Seder, Messages and contact details; two columns on desktop, stacked on mobile. The banner photograph (fabricated Hebrew) is already removed; the page now has a clean background. Never use imagery containing fabricated Hebrew or Torah text; photography must be authentic.
+2. **Requests page.** More prominence for established Chavrusas; better card spacing, subject presentation and hierarchy; activity indicators from real data ("1 new message", "Session awaiting your response", "Upcoming session"); replace the "Open" label with "Open Chavrusa".
+3. **In-app notification system (core requirement).** Discreet navigation bell with unread count and actionable updates for messages, requests, session proposals, counterproposals and confirmations; each links to its action; independent of optional email/SMS; no fabricated counts, duplicates or pop-ups. First assess the existing unread-message and pending-action functionality.
+4. Date-and-time field ignoring typed input in the test browser: change only if reproduced in a normal browser.
+5. After a session or seder action the page refreshes in about 3 seconds; buttons now stay disabled until it does. A faster optimistic update is optional.
