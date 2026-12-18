@@ -48,8 +48,10 @@ const results = [];
 const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ? "PASS" : "FAIL"} ${name}${ok ? "" : "  [" + redact(String(detail)).slice(0, 200) + "]"}`); if (!ok) console.log(`::error::${name} [${redact(String(detail)).slice(0, 300).replace(/\n/g, " ")}]`); };
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox"] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Each person gets their own browser context so one sign-in never leaks into another page.
 async function pageFor(m) {
-  const page = await browser.newPage();
+  const context = await browser.createBrowserContext();
+  const page = await context.newPage();
   await page.setViewport({ width: 1100, height: 900 });
   await page.setCookie(...(await cookiesFor(m)));
   return page;
@@ -74,7 +76,11 @@ try {
   check("delete: the final button starts disabled", (await buttonState(gone, D.confirm)) === "disabled");
   await gone.type('input[type="email"]', "not-my-email@example.invalid");
   check("delete: a wrong email keeps it disabled", (await buttonState(gone, D.confirm)) === "disabled");
-  await gone.click('input[type="email"]', { clickCount: 3 });
+  await gone.click('input[type="email"]');
+  await gone.keyboard.down("Control");
+  await gone.keyboard.press("KeyA");
+  await gone.keyboard.up("Control");
+  await gone.keyboard.press("Backspace");
   await gone.type('input[type="email"]', leaver.email);
   check("delete: the exact account email enables it", (await buttonState(gone, D.confirm)) === "enabled");
   check("delete: Cancel closes the form and deletes nothing", await clickText(gone, D.cancel) && (await buttonState(gone, D.confirm)) === "missing" && (await api("/rest/v1/profiles?id=eq." + leaver.id + "&select=id", "GET")).length === 1);
@@ -93,7 +99,7 @@ try {
   const link = await empty.evaluate((t) => [...document.querySelectorAll("a")].some((a) => a.textContent.trim() === t), H.title);
   check("the profile page now links to the history screen", link);
 
-  const anonPage = await browser.newPage();
+  const anonPage = await (await browser.createBrowserContext()).newPage();
   const res = await anonPage.goto(app + "/en/profile/history", { waitUntil: "networkidle0" });
   check("history screen, signed out: goes to sign-in", anonPage.url().includes("/login"), anonPage.url() + " " + res?.status());
 } catch (e) {
