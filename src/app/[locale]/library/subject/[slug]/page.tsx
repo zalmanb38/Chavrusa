@@ -1,14 +1,15 @@
-import { Ornament } from "@/components/library/Ornament";
-import { fiveUpRowClass, fourUpRowClass, seferRowClass } from "@/lib/library/grid";
+import { fiveUpRowClass } from "@/lib/library/grid";
+import SectionNavBar, { BarLabel, barFrame, barItem } from "@/components/library/SectionNavBar";
 import BackLinks from "@/components/library/BackLinks";
 import { paginate } from "@/lib/library/browse";
-import { LEAD_WORK_IDS, PROMINENT_NAV_SUBJECTS, leadFirst, compactGroup, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
+import { LEAD_WORK_IDS, PROMINENT_NAV_SUBJECTS, leadFirst, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
 import { subjectNavLabels } from "@/lib/library/navlabels";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import BilingualTitle from "@/components/library/BilingualTitle";
+import { FormatIcon } from "@/components/library/ResultCard";
 import { libraryCategory, libraryCollection, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary, workSlug } from "@/lib/library/data";
 import { searchWorks, MAX_QUERY } from "@/lib/library/search";
@@ -99,28 +100,26 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const shownCount = anchorMode ? groups.reduce((n, g) => n + g.works.length, 0) : list.length;
   const talmudQuery = talmudParam(talmud) ? `?talmud=${talmudParam(talmud)}` : "";
   const prominent = PROMINENT_NAV_SUBJECTS.includes(category);
-  const compactOf = (works: unknown[]) => !q && compactGroup(category, works.length);
   const chipBase = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
 
   const learnEntries = visibleLearning(learning.entries as LearningEntry[], draftEnabled(process.env.LIBRARY_DRAFT_LEARNING));
 
   return (
     <div className="library-parchment pb-16" data-anchor-nav>
-      <section className="library-pattern pb-8 pt-10 text-white">
+      <section className="library-pattern pb-4 pt-3 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-          <h1 className="text-center font-serif">
+          <h1 className="flex flex-wrap items-baseline justify-center gap-x-4 text-center font-serif">
             {locale === "he" ? (
-              <span className="block text-5xl sm:text-6xl">{subject}</span>
+              <span className="block text-4xl sm:text-5xl">{subject}</span>
             ) : (
               <>
-                <span lang="he" dir="rtl" className="block text-5xl sm:text-6xl">{libraryCategory("he", category)}</span>
-                <span className="mt-1 block text-[26px] text-[#e8cd8a]">{subject}</span>
+                <span lang="he" dir="rtl" className="block text-4xl sm:text-5xl">{libraryCategory("he", category)}</span>
+                <span className="block text-[20px] text-[#e8cd8a]">{subject}</span>
               </>
             )}
           </h1>
-          <Ornament className="mt-4" />
-          <p className="mt-3 text-center text-[#e8cd8a]">{t("sefCount", { count: inSubject.length })}</p>
-          <form action={`/${locale}/library/subject/${slug}`} method="get" role="search" className="mx-auto mt-6 flex max-w-xl gap-2">
+          <p className="mt-1 text-center text-[14px] text-[#e8cd8a]">{t("sefCount", { count: inSubject.length })}</p>
+          <form action={`/${locale}/library/subject/${slug}`} method="get" role="search" className="mx-auto mt-2 flex max-w-xl gap-2">
             <label htmlFor="subject-q" className="sr-only">
               {t("subjSearch", { subject })}
             </label>
@@ -131,16 +130,16 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               maxLength={MAX_QUERY}
               defaultValue={q}
               placeholder={t("subjSearch", { subject })}
-              className="min-h-12 w-full rounded-full border border-[#d9b25f] bg-white px-5 text-[16px] text-[#1b2430] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]"
+              className="min-h-11 w-full rounded-full border border-[#d9b25f] bg-white px-5 text-[16px] text-[#1b2430] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]"
             />
             <button
               type="submit"
-              className="min-h-12 shrink-0 rounded-full bg-[#c48f2a] px-6 font-semibold text-[#0a1a31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="min-h-11 shrink-0 rounded-full bg-[#c48f2a] px-6 font-semibold text-[#0a1a31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {t("searchGo")}
             </button>
           </form>
-          <BackLinks tone="dark" align="center" label="breadcrumb" className="mt-5" items={[{ href: "/library", label: t("crumbLib") }]} />
+          <BackLinks tone="dark" align="center" label="breadcrumb" className="mt-2" items={[{ href: "/library", label: t("crumbLib") }]} />
         </div>
       </section>
 
@@ -175,59 +174,61 @@ export default async function SubjectPage({ params, searchParams }: Props) {
           );
         })() : null}
         {hasCollections ? (
-          <nav aria-label={navLabels.collections} className={prominent ? "mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]" : "mt-6"}>
-            <ul dir="rtl" className="flex flex-wrap justify-center gap-2">
-              {navGroups.map((g) => {
-                const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
-                const on = colSel === g.collection;
-                const anchor = planOf.get(g.collection as string)?.anchor ?? subjectSlug(g.collection ?? "");
-                const chipClass = `flex flex-col items-center justify-center border text-center ${chipBase} ${prominent ? "min-h-14 rounded-xl px-4 py-1.5" : "min-h-11 rounded-full px-4 py-1"} ${on ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445] hover:bg-[#fdf8ec]"}`;
-                const inner = (
-                  <>
-                    <span lang="he" className={`font-serif font-bold leading-tight ${prominent ? "text-[19px]" : "text-[17px]"}`}>{l.hebrew}</span>
-                    {l.latin ? <bdi className={`text-[13px] ${on ? "text-[#e8cd8a]" : "text-[#55657c]"}`}>{l.latin}</bdi> : null}
-                  </>
-                );
-                return (
-                  <li key={g.collection}>
-                    {anchorMode ? (
-                      // A plain in-page anchor: no reload, the other collections stay, back/forward move between sections.
-                      <a href={`#${anchor}`} className={chipClass}>{inner}</a>
-                    ) : (
-                      <Link href={`/library/subject/${slug}${talmudQuery}#${anchor}`} aria-current={on ? "true" : undefined} className={chipClass}>{inner}</Link>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
+          <>
+            {anchorMode ? (
+              <SectionNavBar
+                label={navLabels.collections}
+                dir={locale === "he" ? "rtl" : "ltr"}
+                items={navGroups.map((g) => {
+                  const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
+                  return { key: g.collection ?? "", anchor: planOf.get(g.collection as string)?.anchor ?? subjectSlug(g.collection ?? ""), hebrew: l.hebrew, latin: locale === "he" ? null : l.latin };
+                })}
+              />
+            ) : (
+              <nav aria-label={navLabels.collections} className={barFrame}>
+                <ul dir={locale === "he" ? "rtl" : "ltr"} className="flex flex-wrap divide-x divide-[#e8dcc0] rtl:divide-x-reverse">
+                  {navGroups.map((g) => {
+                    const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
+                    const on = colSel === g.collection;
+                    const anchor = planOf.get(g.collection as string)?.anchor ?? subjectSlug(g.collection ?? "");
+                    return (
+                      <li key={g.collection} className="flex flex-1">
+                        <Link href={`/library/subject/${slug}${talmudQuery}#${anchor}`} aria-current={on ? "true" : undefined} className={barItem(on)}>
+                          <BarLabel item={{ key: g.collection ?? "", anchor, hebrew: l.hebrew, latin: locale === "he" ? null : l.latin }} on={on} prominent={prominent} />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            )}
             {colSel ? (
-              <p className="mt-3 text-center">
+              <p className="mt-3">
                 <Link href={`/library/subject/${slug}${talmudQuery}`} className={`inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-5 font-semibold text-[#0e2445] ${chipBase}`}>
                   {t("fAll")} · {t("sefCount", { count: matched.length })}
                 </Link>
               </p>
             ) : null}
-          </nav>
+          </>
         ) : null}
         {list.length === 0 ? (
           <p className="mt-10 text-slate-700">{t("noWorks")}</p>
         ) : (
-          <div className="mt-6">
+          <div className="mt-4">
             {groups.map((g, gi) => (
-              <section key={g.collection ?? gi} id={g.collection ? planOf.get(g.collection)?.anchor : undefined} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={`scroll-mt-24 ${gi === 0 ? "" : "mt-10"}`}>
+              <section key={g.collection ?? gi} id={g.collection ? planOf.get(g.collection)?.anchor : undefined} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={`scroll-mt-24 ${gi === 0 ? "" : "mt-6"}`}>
                 {g.collection ? (
-                  <div className="mb-5">
-                    <h2 id={`coll-${gi}`} className="font-serif text-3xl text-[#0e2445]">
+                  <div className="mb-3 border-b border-[rgba(196,143,42,.42)] pb-1">
+                    <h2 id={`coll-${gi}`} className="font-serif text-2xl text-[#0e2445]">
                       <span lang="he">{splitLabel(libraryCollection(locale, g.collection)).hebrew}</span>
                       {splitLabel(libraryCollection(locale, g.collection)).latin ? <bdi className="ms-3 text-[20px] text-[#55657c]">{splitLabel(libraryCollection(locale, g.collection)).latin}</bdi> : null}
                     </h2>
-                    <Ornament variant="rule" className="mt-2" />
                   </div>
                 ) : null}
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (
                   <ChumashEntries works={g.works} entries={learnEntries} locale={locale} opens={t("opens")} sr={t("sr")} />
                 ) : (
-                <ul dir="rtl" className={g.collection === "Neviim" || g.collection === "Kesuvim" ? fourUpRowClass() : compactOf(g.works) ? fiveUpRowClass() : seferRowClass(g.works.length)}>
+                <ul dir={locale === "he" ? "rtl" : "ltr"} className={fiveUpRowClass()}>
             {g.works.map((w) => {
               const titles = shortWorkTitles(w);
               return (
@@ -235,9 +236,10 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                   <Link
                     href={`/library/${workSlug(w)}`}
                     dir={locale === "he" ? "rtl" : "ltr"}
-                    className={`flex h-full flex-col items-center justify-center border-[1.5px] border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] text-center shadow-[0_8px_22px_rgba(14,36,69,.18)] transition hover:border-[#e8cd8a] hover:shadow-[0_10px_26px_rgba(14,36,69,.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${compactOf(g.works) && g.collection !== "Neviim" && g.collection !== "Kesuvim" ? "min-h-28 rounded-t-[44px] rounded-b-xl px-2 pb-4 pt-6 sm:px-2.5" : "min-h-40 rounded-t-[64px] rounded-b-2xl px-4 pb-6 pt-9"}`}
+                    className={`flex h-full flex-col items-center justify-center border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] text-center shadow-[0_3px_10px_rgba(14,36,69,.16)] transition hover:border-[#e8cd8a] hover:shadow-[0_6px_16px_rgba(14,36,69,.26)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] min-h-[112px] rounded-t-[48px] rounded-b-xl px-2 pb-3 pt-5 sm:px-2.5`}
                   >
-                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass={compactOf(g.works) && g.collection !== "Neviim" && g.collection !== "Kesuvim" ? "break-words font-serif text-[19px] font-bold leading-tight text-white sm:text-[22px]" : "font-serif text-[28px] font-bold leading-tight text-white"} secondaryClass={compactOf(g.works) && g.collection !== "Neviim" && g.collection !== "Kesuvim" ? "break-words text-[13px] text-[#e8cd8a] sm:text-[13.5px]" : "text-[15px] text-[#e8cd8a]"} />
+                    <FormatIcon format="text" className="mb-1 h-4 w-4 text-[#e8cd8a]" />
+                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="break-words font-serif text-[19px] font-bold leading-tight text-white sm:text-[21px]" secondaryClass="break-words text-[13px] leading-tight text-[#e8cd8a]" />
                   </Link>
                 </li>
               );

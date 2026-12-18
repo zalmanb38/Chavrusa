@@ -21,8 +21,8 @@ test("Nevi'im and Kesuvim: four per row from lg, phones one or two, a short row 
 test("Gemara and Mishnayos: compact cards, five per row on wide desktops, centred rows", () => {
   const c = g.fiveUpRowClass();
   assert.ok(c.includes("justify-center") && c.includes("flex-wrap"));
-  assert.ok(c.includes("[&>li]:xl:w-[calc((100%-4rem)/5)]"));
-  assert.ok(c.includes("[&>li]:lg:w-[calc((100%-3rem)/4)]") && c.includes("[&>li]:sm:w-[calc((100%-2rem)/3)]"));
+  assert.ok(c.includes("[&>li]:lg:w-[calc((100%-4rem)/5)]"), "five per row on wide desktops");
+  assert.ok(c.includes("[&>li]:md:w-[calc((100%-3rem)/4)]") && c.includes("[&>li]:sm:w-[calc((100%-2rem)/3)]"));
   assert.ok(c.includes("[&>li]:w-[calc((100%-1rem)/2)]"), "two columns on phones");
 });
 

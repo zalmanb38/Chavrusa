@@ -59,12 +59,13 @@ test("anchors never collide with each other or with ids the page already uses", 
 });
 
 test("the subject page: chips are in-page anchors, sections carry the anchors, and nothing reloads", () => {
-  assert.match(subject, /<a href=\{`#\$\{anchor\}`\}/, "chips are plain in-page anchors");
+  assert.match(src("src/components/library/SectionNavBar.tsx"), /<a href=\{`#\$\{it\.anchor\}`\}/, "the section bar entries are plain in-page anchors");
+  assert.match(subject, /<SectionNavBar/, "the subject page uses the section navigation bar");
   assert.match(subject, /id=\{g\.collection \? planOf\.get\(g\.collection\)\?\.anchor : undefined\}/, "each collection section carries its anchor");
   assert.match(subject, /scroll-mt-24/, "sections stop below the sticky header");
   assert.match(subject, /anchorMode\s+\? navGroups\.map/, "all collections render, none are hidden");
   assert.match(subject, /anchorMode && g\.collection && planOf\.get\(g\.collection\)\?\.truncated/, "a capped section offers its own paged view");
-  assert.match(subject, /colSel \? \(\s*<p className="mt-3 text-center">/, "the All link appears only on a scoped view");
+  assert.match(subject, /colSel \? \(\s*<p className="mt-3">/, "the All link appears only on a scoped view");
   // Bavli / Yerushalmi remains a real filter.
   assert.match(subject, /\?talmud=\$\{talmudParam\(/);
   assert.match(subject, /selectTalmudKind\(talmudKinds, first\(sp\.talmud\)\)/);

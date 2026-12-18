@@ -587,20 +587,45 @@ header.royal-header .library-logout:hover {
   }
 }
 
-/* Language switcher inside the navy header: segmented pill, gold current. */
-header.royal-header [role="group"] {
+/* Language dropdown inside the navy header: one quiet pill (globe, current language, chevron); the list is navy with a gold edge. */
+header.royal-header .locale-trigger {
+  color: #e9edf5;
+  background: transparent;
+  border-color: rgba(232, 205, 138, 0.55);
+}
+header.royal-header .locale-trigger:hover,
+header.royal-header .locale-trigger[aria-expanded="true"] {
+  color: #e8cd8a;
+  border-color: #e8cd8a;
+}
+header.royal-header .locale-list {
+  background: #0e2445;
   border-color: rgba(232, 205, 138, 0.6);
 }
 header.royal-header .locale-seg {
   color: #e9edf5;
-  min-height: 44px;
-  min-width: 44px;
-  justify-content: center;
 }
-header.royal-header .locale-seg:hover {
-  color: #e8cd8a;
+header.royal-header .locale-seg:hover,
+header.royal-header .locale-seg:focus-visible {
+  color: #0a1a31;
+  background: #e8cd8a;
 }
 header.royal-header .locale-seg[aria-pressed="true"] {
+  color: #e8cd8a;
+}
+header.royal-header .locale-seg[aria-pressed="true"]:hover {
+  color: #0a1a31;
+}
+/* The Sign up call to action: a restrained gold outline that fills on hover, not a large gold block. */
+header.royal-header a[class*="bg-primary"] {
+  background: transparent;
+  color: #e8cd8a;
+  border: 1px solid #d9b25f;
+  min-height: 40px;
+  padding-inline: 1.1rem;
+  font-weight: 600;
+}
+header.royal-header a[class*="bg-primary"]:hover {
   background: #d9b25f;
   color: #0a1a31;
 }
@@ -687,6 +712,43 @@ header.royal-header .locale-seg[aria-pressed="true"] {
     --color-neutral-900: #1b2538;
   }
 
+/* Library and Learning Center in dark: a deep-navy parchment with gold lines, light text and navy-and-gold controls, following the
+   theme toggle and the system preference alike. The arches and navy bands are already dark and are left as they are. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-library] .library-parchment, :root:not([data-theme="light"]) [data-library] .library-parchment { background-color: #0a1a31; }
+  :root:not([data-theme="light"]) [data-library] .library-parchment::before { background: radial-gradient(ellipse 900px 340px at 50% 0, rgba(217,178,95,.10), transparent 70%), linear-gradient(#0d2040 0, #0a1a31 420px); }
+  :root:not([data-theme="light"]) [data-library] .bg-white, :root:not([data-theme="light"]) [data-library] .bg-\[\#f7f8fa\], :root:not([data-theme="light"]) [data-library] .bg-\[\#fdf8ec\], :root:not([data-theme="light"]) [data-library] .from-white { background-color: #12294d; --tw-gradient-from: #12294d; --tw-gradient-to: #12294d; }
+  :root:not([data-theme="light"]) [data-library].bg-\[\#f7f8fa\], :root:not([data-theme="light"]) [data-library] .bg-\[\#f7f8fa\] { background-color: #0a1a31; }
+  :root:not([data-theme="light"]) [data-library] .bg-\[\#fbf3df\], :root:not([data-theme="light"]) [data-library] .bg-\[\#f4f6fa\] { background-color: #1b2f52; }
+  :root:not([data-theme="light"]) [data-library] .to-\[\#fdf8ec\] { --tw-gradient-to: #12294d; }
+  :root:not([data-theme="light"]) [data-library] .text-\[\#0e2445\], :root:not([data-theme="light"]) [data-library] .text-\[\#1b2430\] { color: #f1e6c4; }
+  :root:not([data-theme="light"]) [data-library] .text-slate-600, :root:not([data-theme="light"]) [data-library] .text-slate-700, :root:not([data-theme="light"]) [data-library] .text-\[\#55657c\], :root:not([data-theme="light"]) [data-library] .text-\[\#6b4c10\], :root:not([data-theme="light"]) [data-library] .text-\[\#7a5713\] { color: #b9c4d9; }
+  :root:not([data-theme="light"]) [data-library] .text-\[\#1c4b8f\] { color: #9fc2ee; }
+  :root:not([data-theme="light"]) [data-library] .border-\[\#e1e5ec\], :root:not([data-theme="light"]) [data-library] .border-\[\#d9dee6\], :root:not([data-theme="light"]) [data-library] .border-\[\#e8dcc0\], :root:not([data-theme="light"]) [data-library] .divide-\[\#e8dcc0\] > * { border-color: rgba(232,205,138,.28); }
+  :root:not([data-theme="light"]) [data-library] .border-\[\#0e2445\] { border-color: #d9b25f; }
+  :root:not([data-theme="light"]) [data-library] .bg-\[\#0e2445\].text-white { background-color: #1c3a6b; }
+  :root:not([data-theme="light"]) [data-library] .hover\:bg-\[\#fdf8ec\]:hover { background-color: #1b3560; }
+  :root:not([data-theme="light"]) [data-library] .shadow-\[0_6px_18px_rgba\(14\,36\,69\,\.09\)\] { box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  :root:not([data-theme="light"]) [data-library] input, :root:not([data-theme="light"]) [data-library] textarea, :root:not([data-theme="light"]) [data-library] select { background-color: #f3f5f8; color: #1b2430; }
+  :root:not([data-theme="light"]) [data-library] a:focus-visible, :root:not([data-theme="light"]) [data-library] button:focus-visible, :root:not([data-theme="light"]) [data-library] summary:focus-visible { outline-color: #e8cd8a; }
+}
+:root[data-theme="dark"] [data-library] .library-parchment, :root[data-theme="dark"] [data-library] .library-parchment { background-color: #0a1a31; }
+:root[data-theme="dark"] [data-library] .library-parchment::before { background: radial-gradient(ellipse 900px 340px at 50% 0, rgba(217,178,95,.10), transparent 70%), linear-gradient(#0d2040 0, #0a1a31 420px); }
+:root[data-theme="dark"] [data-library] .bg-white, :root[data-theme="dark"] [data-library] .bg-\[\#f7f8fa\], :root[data-theme="dark"] [data-library] .bg-\[\#fdf8ec\], :root[data-theme="dark"] [data-library] .from-white { background-color: #12294d; --tw-gradient-from: #12294d; --tw-gradient-to: #12294d; }
+:root[data-theme="dark"] [data-library].bg-\[\#f7f8fa\], :root[data-theme="dark"] [data-library] .bg-\[\#f7f8fa\] { background-color: #0a1a31; }
+:root[data-theme="dark"] [data-library] .bg-\[\#fbf3df\], :root[data-theme="dark"] [data-library] .bg-\[\#f4f6fa\] { background-color: #1b2f52; }
+:root[data-theme="dark"] [data-library] .to-\[\#fdf8ec\] { --tw-gradient-to: #12294d; }
+:root[data-theme="dark"] [data-library] .text-\[\#0e2445\], :root[data-theme="dark"] [data-library] .text-\[\#1b2430\] { color: #f1e6c4; }
+:root[data-theme="dark"] [data-library] .text-slate-600, :root[data-theme="dark"] [data-library] .text-slate-700, :root[data-theme="dark"] [data-library] .text-\[\#55657c\], :root[data-theme="dark"] [data-library] .text-\[\#6b4c10\], :root[data-theme="dark"] [data-library] .text-\[\#7a5713\] { color: #b9c4d9; }
+:root[data-theme="dark"] [data-library] .text-\[\#1c4b8f\] { color: #9fc2ee; }
+:root[data-theme="dark"] [data-library] .border-\[\#e1e5ec\], :root[data-theme="dark"] [data-library] .border-\[\#d9dee6\], :root[data-theme="dark"] [data-library] .border-\[\#e8dcc0\], :root[data-theme="dark"] [data-library] .divide-\[\#e8dcc0\] > * { border-color: rgba(232,205,138,.28); }
+:root[data-theme="dark"] [data-library] .border-\[\#0e2445\] { border-color: #d9b25f; }
+:root[data-theme="dark"] [data-library] .bg-\[\#0e2445\].text-white { background-color: #1c3a6b; }
+:root[data-theme="dark"] [data-library] .hover\:bg-\[\#fdf8ec\]:hover { background-color: #1b3560; }
+:root[data-theme="dark"] [data-library] .shadow-\[0_6px_18px_rgba\(14\,36\,69\,\.09\)\] { box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+:root[data-theme="dark"] [data-library] input, :root[data-theme="dark"] [data-library] textarea, :root[data-theme="dark"] [data-library] select { background-color: #f3f5f8; color: #1b2430; }
+:root[data-theme="dark"] [data-library] a:focus-visible, :root[data-theme="dark"] [data-library] button:focus-visible, :root[data-theme="dark"] [data-library] summary:focus-visible { outline-color: #e8cd8a; }
+
 /* Touch: a checkbox or radio is only as big as its mark, so the whole label
    row is made a 44px target on touch screens. */
 @media (pointer: coarse) {
@@ -720,14 +782,12 @@ header.royal-header .locale-seg[aria-pressed="true"] {
   header.royal-header details > div { background: #0a1a31; }
 }
 
-/* The one-row bar runs out of room between 1280 and 1535px in French and Spanish: there the globe stands for the word
-   (the control keeps its accessible name), and the word returns at 1536px and in the menu. */
+/* Between 1280 and 1535px French and Spanish are the tightest: a little less gap, the text stays 14px and above. */
 @media (min-width: 1280px) and (max-width: 1535px) {
-  header.royal-header .nav-bar-row .locale-label { font-size: 0; gap: 0; }
-  header.royal-header .nav-bar-row { gap: 0.75rem; }
+  header.royal-header .nav-bar-row { gap: 0.9rem; }
   header.royal-header .nav-bar-row a:not([class*="bg-primary"]),
-  header.royal-header .nav-bar-row .library-logout { font-size: 13px; }
-  header.royal-header .nav-bar-row .locale-seg { min-width: 38px; padding-inline: 0.4rem; }
+  header.royal-header .nav-bar-row .library-logout { font-size: 14px; }
+  header.royal-header .nav-bar-row .locale-trigger { padding-inline: 0.7rem; font-size: 14px; }
 }
 
 /* Theme toggle in the header: same quiet pill as the language control, gold only on hover and focus. */

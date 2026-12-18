@@ -4,7 +4,6 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import BilingualTitle from "@/components/library/BilingualTitle";
 import { FormatIcon } from "@/components/library/ResultCard";
-import { Ornament } from "@/components/library/Ornament";
 import { browseCounts } from "@/lib/library/browse";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary, workSlug } from "@/lib/library/data";
@@ -97,28 +96,28 @@ export default async function LibraryHome({ params, searchParams }: Props) {
                 <Link
                   href={`/library/subject/${subjectSlug(c)}`}
                   dir={locale === "he" ? "rtl" : "ltr"}
-                  className="flex h-full min-h-44 flex-col items-center justify-center rounded-t-[80px] rounded-b-2xl border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] px-3 pb-5 pt-8 text-center shadow-[0_8px_22px_rgba(14,36,69,.18)] transition hover:border-[#e8cd8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                  className="flex h-full min-h-[124px] flex-col items-center justify-center rounded-t-[56px] rounded-b-xl border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] px-3 pb-3 pt-5 text-center shadow-[0_4px_12px_rgba(14,36,69,.16)] transition hover:border-[#e8cd8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                 >
-                  <FormatIcon format="text" className="mb-2 h-7 w-7 text-[#e8cd8a]" />
+                  <FormatIcon format="text" className="mb-1 h-5 w-5 text-[#e8cd8a]" />
                   {locale === "he" ? null : (
-                    <span lang="he" dir="rtl" className="font-serif text-[26px] font-semibold leading-tight text-white">
+                    <span lang="he" dir="rtl" className="font-serif text-[21px] font-semibold leading-tight text-white">
                       {libraryCategory("he", c)}
                     </span>
                   )}
-                  <span className={locale === "he" ? "font-serif text-[26px] font-semibold text-white" : "font-serif text-[19px] text-white"}>{catLabel(c)}</span>
-                  <span className="mt-1 text-[13.5px] text-[#e8cd8a]">{t("sefCount", { count: counts.get(c) ?? 0 })}</span>
+                  <span className={locale === "he" ? "font-serif text-[21px] font-semibold leading-tight text-white" : "font-serif text-[16px] leading-tight text-white"}>{catLabel(c)}</span>
+                  <span className="text-[12.5px] text-[#e8cd8a]">{t("sefCount", { count: counts.get(c) ?? 0 })}</span>
                 </Link>
               </li>
   );
 
   return (
     <div className="bg-[#f7f8fa] pb-16">
-      <section className="bg-[#0e2445] px-5 py-8 text-white">
+      <section className="bg-[#0e2445] px-5 py-4 text-white sm:py-5">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#e8cd8a]">{t("eyebrow")}</p>
-          <h1 className="mt-1 font-serif text-3xl sm:text-5xl">{t("h1")}</h1>
-          <p className="mx-auto mt-2 max-w-2xl text-[16px] text-slate-200">{t("lede")}</p>
-          <form action={`/${locale}/library`} method="get" role="search" className="mx-auto mt-5 flex max-w-2xl flex-col gap-2 sm:flex-row">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e8cd8a]">{t("eyebrow")}</p>
+          <h1 className="font-serif text-3xl sm:text-4xl">{t("h1")}</h1>
+          <p className="mx-auto mt-1 max-w-2xl text-[15px] text-slate-200">{t("lede")}</p>
+          <form action={`/${locale}/library`} method="get" role="search" className="mx-auto mt-3 flex max-w-2xl flex-col gap-2 sm:flex-row">
             <label htmlFor="library-q" className="sr-only">
               {t("searchLabel")}
             </label>
@@ -133,11 +132,11 @@ export default async function LibraryHome({ params, searchParams }: Props) {
               defaultValue={q}
               placeholder={t("searchPh")}
               aria-describedby="library-q-hint"
-              className="min-h-12 w-full rounded-full border border-[#d9b25f] bg-white px-5 text-[16px] text-[#1b2430] max-sm:placeholder:text-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]"
+              className="min-h-11 w-full rounded-full border border-[#d9b25f] bg-white px-5 text-[16px] text-[#1b2430] max-sm:placeholder:text-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]"
             />
             <button
               type="submit"
-              className="min-h-12 shrink-0 rounded-full bg-[#c48f2a] px-8 font-semibold text-[#0a1a31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="min-h-11 shrink-0 rounded-full bg-[#c48f2a] px-8 font-semibold text-[#0a1a31] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {t("searchGo")}
             </button>
@@ -238,36 +237,22 @@ export default async function LibraryHome({ params, searchParams }: Props) {
           </section>
         ) : null}
 
-        <section className="mt-12" aria-labelledby="subjects-h">
-          <h2 id="subjects-h" className="text-center font-serif text-2xl text-[#0e2445]">
+        <section className="mt-6" aria-labelledby="subjects-h">
+          <h2 id="subjects-h" className="font-serif text-xl text-[#0e2445]">
             {t("subjectsH")}
           </h2>
-<Ornament className="mt-2" />
-          <ul dir="rtl" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <ul dir={locale === "he" ? "rtl" : "ltr"} className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
             {primary.map(subjectCard)}
           </ul>
         </section>
 
-        {supplementary.length > 0 ? (
-          <section className="mt-12" aria-labelledby="supplementary-h">
-            <h2 id="supplementary-h" className="text-center font-serif text-2xl text-[#0e2445]">
-              {t("supplementaryH")}
-            </h2>
-            <Ornament className="mt-2" />
-            <ul dir="rtl" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-              {supplementary.map(subjectCard)}
-            </ul>
-          </section>
-        ) : null}
-
         {shelf.length > 0 ? (
-          <section className="mt-12" aria-labelledby="shelf-h">
-            <h2 id="shelf-h" className="text-center font-serif text-2xl text-[#0e2445]">
+          <section className="mt-6" aria-labelledby="shelf-h">
+            <h2 id="shelf-h" className="font-serif text-xl text-[#0e2445]">
               {t("shelfH")}
             </h2>
-            <Ornament className="mt-2" />
-            <div className="mt-5 rounded-2xl border-b-4 border-[#c48f2a] bg-gradient-to-br from-[#0a1a31] to-[#12305c] p-5 text-white sm:p-6">
-            <ul dir="rtl" className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:grid-cols-4">
+            <div className="mt-3 rounded-xl border-b-2 border-[#c48f2a] bg-gradient-to-br from-[#0a1a31] to-[#12305c] p-3 text-white sm:p-4">
+            <ul dir={locale === "he" ? "rtl" : "ltr"} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {shelf.map((w) => {
                 const titles = workTitles(w);
                 return (
@@ -275,9 +260,9 @@ export default async function LibraryHome({ params, searchParams }: Props) {
                     <Link
                       href={`/library/${workSlug(w)}`}
                       dir={locale === "he" ? "rtl" : "ltr"}
-                      className="block h-full rounded-md border border-[#d9b25f] bg-white/5 px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]"
+                      className="block h-full rounded-md border border-[#d9b25f] bg-white/5 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]"
                     >
-                      <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="font-serif text-[24px] font-semibold leading-tight" secondaryClass="text-[14.5px] text-[#e8cd8a]" />
+                      <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="font-serif text-[19px] font-semibold leading-tight" secondaryClass="text-[13.5px] text-[#e8cd8a]" />
                     </Link>
                   </li>
                 );
@@ -287,12 +272,30 @@ export default async function LibraryHome({ params, searchParams }: Props) {
           </section>
         ) : null}
 
-        <section className="mt-12" aria-labelledby="ways-h">
-          <h2 id="ways-h" className="text-center font-serif text-2xl text-[#0e2445]">
+        {supplementary.length > 0 ? (
+          <nav aria-label={t("supplementaryH")} className="mt-3">
+            <ul dir={locale === "he" ? "rtl" : "ltr"} className="flex flex-wrap gap-2">
+              {supplementary.map((c) => (
+                <li key={c}>
+                  <Link
+                    href={`/library/subject/${subjectSlug(c)}`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#c48f2a] bg-white px-4 text-[#0e2445] hover:bg-[#fdf8ec] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                  >
+                    {locale === "he" ? null : <span lang="he" dir="rtl" className="font-serif text-[17px] font-semibold">{libraryCategory("he", c)}</span>}
+                    <span className={locale === "he" ? "font-serif text-[17px] font-semibold" : "text-[14.5px]"}>{catLabel(c)}</span>
+                    <span className="text-[13px] text-slate-600">· {t("sefCount", { count: counts.get(c) ?? 0 })}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
+
+        <section className="mt-6" aria-labelledby="ways-h">
+          <h2 id="ways-h" className="font-serif text-xl text-[#0e2445]">
             {t("waysH")}
           </h2>
-<Ornament className="mt-2" />
-          <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-3 grid gap-2.5 sm:grid-cols-3">
             {(
               [
                 ["text", "fRead", "waysReadD"],
@@ -303,14 +306,14 @@ export default async function LibraryHome({ params, searchParams }: Props) {
               <li key={fmt}>
                 <Link
                   href={`/library/resources?format=${fmt}`}
-                  className="flex h-full items-center gap-4 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-5 shadow-[0_6px_18px_rgba(14,36,69,.09)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                  className="flex h-full items-center gap-3 rounded-xl border border-[rgba(196,143,42,.42)] bg-white px-4 py-3 shadow-[0_2px_8px_rgba(14,36,69,.07)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                 >
-                  <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0e2445] text-[#e8cd8a]">
-                    <FormatIcon format={fmt} className="h-6 w-6" />
+                  <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0e2445] text-[#e8cd8a]">
+                    <FormatIcon format={fmt} className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block font-serif text-[21px] text-[#0e2445]">{t(label)}</span>
-                    <span className="block text-[15px] text-slate-700">{t(desc)}</span>
+                    <span className="block font-serif text-[19px] leading-tight text-[#0e2445]">{t(label)}</span>
+                    <span className="block text-[14px] leading-snug text-slate-700">{t(desc)}</span>
                     <span className="block text-[13.5px] text-slate-600">{t("resCount", { count: ways[fmt] })}</span>
                   </span>
                 </Link>
@@ -320,17 +323,16 @@ export default async function LibraryHome({ params, searchParams }: Props) {
         </section>
 
         {lib.projection.pathways && lib.projection.pathways.length > 0 ? (
-          <section className="mt-12" aria-labelledby="pathways-h">
-            <h2 id="pathways-h" className="text-center font-serif text-2xl text-[#0e2445]">
+          <section className="mt-6" aria-labelledby="pathways-h">
+            <h2 id="pathways-h" className="font-serif text-xl text-[#0e2445]">
               {t("pathwaysH")}
             </h2>
-<Ornament className="mt-2" />
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {lib.projection.pathways.map((pw) => (
                 <li key={pw.id}>
                   <Link
                     href={`/library/pathway/${pw.id}`}
-                    className="block min-h-11 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-5 font-serif text-[22px] text-[#0e2445] shadow-[0_6px_18px_rgba(14,36,69,.09)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                    className="block min-h-11 rounded-xl border border-[rgba(196,143,42,.42)] bg-white px-4 py-3 font-serif text-[19px] text-[#0e2445] shadow-[0_2px_8px_rgba(14,36,69,.07)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                   >
                     <bdi>{locale === "he" && pw.hebrewTitle ? pw.hebrewTitle : pw.title}</bdi>
                   </Link>
@@ -342,12 +344,12 @@ export default async function LibraryHome({ params, searchParams }: Props) {
 
         <Link
           href="/library/resources"
-          className="mt-8 inline-flex min-h-12 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+          className="mt-5 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
         >
           {t("browseH")}
         </Link>
 
-        <p className="mt-12 border-t border-[rgba(196,143,42,.42)] pt-5 text-[14px] text-slate-600">{t("disc")}</p>
+        <p className="mt-8 border-t border-[rgba(196,143,42,.42)] pt-4 text-[14px] text-slate-600">{t("disc")}</p>
       </div>
     </div>
   );

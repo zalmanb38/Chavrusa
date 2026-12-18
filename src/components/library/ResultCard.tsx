@@ -96,24 +96,24 @@ export default function ResultCard({
     const he = canonical?.hebrew ?? hebrew;
     const latin = canonical ? canonical.latin : hebrew ? resource.title : null;
     const original = (canonical && (locale === "he" || resource.title.trim().toLowerCase() !== canonical.latin.toLowerCase())) || (hebrew && locale === "he") ? resource.title : null;
-    const frameC = "block rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-4 py-2.5 shadow-[0_2px_8px_rgba(14,36,69,.06)]";
+    const frameC = "block rounded-lg border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-3 py-1.5 shadow-[0_1px_4px_rgba(14,36,69,.05)]";
     const rowBody = (
       <div className="flex items-center gap-3">
-        <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0e2445] text-white">
-          <FormatIcon format={resource.format} className="h-4 w-4" />
+        <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0e2445] text-white">
+          <FormatIcon format={resource.format} className="h-3.5 w-3.5" />
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="leading-snug">
             {he ? (
               <>
-                <span lang="he" className="me-2 font-serif text-[19px] font-bold text-[#0e2445]">{he}</span>
-                {locale === "he" || !latin ? null : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{latin}</bdi>}
+                <span lang="he" className="me-2 font-serif text-[17px] font-bold text-[#0e2445]">{he}</span>
+                {locale === "he" || !latin ? null : <bdi className="text-[15px] font-semibold text-[#1b2430]">{latin}</bdi>}
               </>
             ) : (
-              <bdi className="text-[16px] font-semibold text-[#1b2430]">{resource.title}</bdi>
+              <bdi className="text-[15px] font-semibold text-[#1b2430]">{resource.title}</bdi>
             )}
           </h3>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[13px] text-[#55657c]">
+          <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-[#55657c]">
             <span className="font-semibold">{resource.provider}</span>
             {original ? <bdi>{original}</bdi> : null}
             {association.edition && (canonical || !association.referenceLabel) ? <bdi>{association.edition}</bdi> : null}

@@ -25,7 +25,7 @@ export default async function NavBar({
   const t = await getTranslations("Nav");
   const common = await getTranslations("Common");
 
-  const linkClass = "whitespace-nowrap text-[14.5px] hover:text-slate-600 hover:underline";
+  const linkClass = "whitespace-nowrap text-[15px] hover:text-slate-600 hover:underline underline-offset-4";
 
   /**
    * The links, written once and rendered twice — inline on a wide screen,
@@ -108,14 +108,14 @@ export default async function NavBar({
         </Link>
 
         {/* ── Wide screens: everything on the one row ──────────────── */}
-        <div className="nav-bar-row hidden items-center gap-4 xl:flex 2xl:gap-5">
+        <div className="nav-bar-row hidden items-center gap-5 xl:flex 2xl:gap-6">
           {renderLinks()}
           {signedIn ? (
             <LogoutButton />
           ) : (
             <Link
               href="/signup"
-              className="whitespace-nowrap bg-primary px-5 py-2 text-[14.5px] font-semibold text-primary-foreground hover:bg-slate-600"
+              className="whitespace-nowrap bg-primary px-4 py-1.5 text-[14.5px] font-semibold text-primary-foreground hover:bg-slate-600"
             >
               {t("signup")}
             </Link>

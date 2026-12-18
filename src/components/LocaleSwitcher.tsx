@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -31,44 +32,74 @@ export default function LocaleSwitcher() {
     );
   }
 
-  // The approved design shows the four languages as one pill with short
-  // labels. The full name stays as the accessible name and tooltip.
-  const short: Record<string, string> = { en: "EN", he: "עב", fr: "FR", es: "ES" };
+  // One control: a globe and the current language written out in full. Choosing opens a short list of the four languages, each in
+  // its own name; the current one is marked. Escape or a click elsewhere closes it, and focus returns to the control.
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => {
+      if (root.current && !root.current.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", away);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("mousedown", away);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
 
   return (
-    <div className="inline-flex items-center gap-2">
-    <span className="locale-label inline-flex items-center gap-1.5 text-[13px] font-medium">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" />
-      </svg>
-      {t("language")}
-    </span>
-    <div
-      role="group"
-      aria-label={t("language")}
-      className="inline-flex items-center rounded-full border border-border p-0.5 text-[13px]"
-    >
-      {locales.map((l) => {
-        const current = l === locale;
-        return (
-          <button
-            key={l}
-            type="button"
-            lang={l}
-            title={localeNames[l]}
-            aria-label={localeNames[l]}
-            aria-pressed={current}
-            onClick={() => switchTo(l)}
-            className={`locale-seg inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full px-2.5 font-semibold ${
-              current ? "bg-[#d9b25f] text-[#0a1a31]" : "text-foreground/80 hover:text-brass"
-            }`}
-          >
-            {short[l] ?? l.toUpperCase()}
-          </button>
-        );
-      })}
-    </div>
+    <div ref={root} className="locale-dropdown relative inline-flex">
+      <button
+        ref={trigger}
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-label={`${t("language")}: ${localeNames[locale as keyof typeof localeNames] ?? locale}`}
+        onClick={() => setOpen((o) => !o)}
+        className="locale-trigger inline-flex min-h-[44px] items-center gap-2 rounded-full border border-border px-3.5 text-[14.5px] font-medium"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" />
+        </svg>
+        <span lang={locale}>{localeNames[locale as keyof typeof localeNames] ?? locale}</span>
+        <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={open ? "rotate-180" : ""}>
+          <path d="M2 4l4 4 4-4" />
+        </svg>
+      </button>
+      {open ? (
+        <ul role="group" aria-label={t("language")} className="locale-list absolute end-0 top-full z-40 mt-2 min-w-[11rem] overflow-hidden rounded-xl border p-1 shadow-lg">
+          {locales.map((l) => {
+            const current = l === locale;
+            return (
+              <li key={l}>
+                <button
+                  type="button"
+                  lang={l}
+                  aria-pressed={current}
+                  onClick={() => {
+                    setOpen(false);
+                    switchTo(l);
+                  }}
+                  className={`locale-seg flex min-h-[44px] w-full items-center justify-between gap-3 rounded-lg px-3 text-start text-[15px] ${current ? "font-semibold" : ""}`}
+                >
+                  {localeNames[l]}
+                  {current ? <span aria-hidden="true">✓</span> : null}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
     </div>
   );
 }

@@ -61,7 +61,7 @@ export default function NavMenu({
    */
   function handleClick(event: React.MouseEvent<HTMLDivElement>) {
     const target = event.target;
-    if (target instanceof Element && target.closest("a, button")) {
+    if (target instanceof Element && target.closest("a, button:not(.locale-trigger)")) {
       if (ref.current) ref.current.open = false;
     }
   }
