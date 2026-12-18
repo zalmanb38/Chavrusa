@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import LearningHeader from "@/components/learning/LearningHeader";
-import { Ornament } from "@/components/library/Ornament";
 import { describeRow } from "@/lib/learning-center/display";
 import { browseHrefForTopic, topicForWork } from "@/lib/learning-center/matching";
 import { requireMember } from "@/lib/learning-center/page";
@@ -115,20 +114,18 @@ export default async function LearningOverview({ params }: Props) {
           <span aria-hidden="true">🔒 </span>{t("privateNote")}
         </p>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[1.45fr_1fr]">
-          <div className="grid content-start gap-8">
+        <div className="mt-5 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
+          <div className="grid content-start gap-5">
             <section aria-labelledby="continue-h">
-              <h2 id="continue-h" className="font-serif text-3xl text-[#0e2445]">{t("continueH")}</h2>
-              <Ornament variant="rule" className="mt-2" />
-              {resuming.length ? <ul className="mt-4 grid gap-2">{resuming.map(miniRow)}</ul> : <p className="mt-4 text-[16px] text-[#55657c]">{t("continueEmpty")}</p>}
+              <h2 id="continue-h" className="font-serif text-2xl text-[#0e2445]">{t("continueH")}</h2>
+              {resuming.length ? <ul className="mt-2 grid gap-2">{resuming.map(miniRow)}</ul> : <p className="mt-4 text-[16px] text-[#55657c]">{t("continueEmpty")}</p>}
             </section>
 
             <section aria-labelledby="shelf-h">
-              <h2 id="shelf-h" className="font-serif text-3xl text-[#0e2445]">{t("shelfH")}</h2>
-              <Ornament variant="rule" className="mt-2" />
+              <h2 id="shelf-h" className="font-serif text-2xl text-[#0e2445]">{t("shelfH")}</h2>
               {latest.length ? (
                 <>
-                  <ul className="mt-4 grid gap-2">{latest.map(miniRow)}</ul>
+                  <ul className="mt-2 grid gap-2">{latest.map(miniRow)}</ul>
                   <p className="mt-4"><Link href="/learning/shelf" className={`${pill} bg-[#0e2445] text-white hover:bg-[#143765]`}>{t("shelfViewAll")}</Link></p>
                 </>
               ) : (
@@ -141,8 +138,7 @@ export default async function LearningOverview({ params }: Props) {
           </div>
 
           <aside aria-labelledby="chav-h" className={`${card} content-start self-start`}>
-            <h2 id="chav-h" className="font-serif text-3xl text-[#0e2445]">{t("chavrusaH")}</h2>
-            <Ornament variant="rule" className="mt-2" />
+            <h2 id="chav-h" className="font-serif text-2xl text-[#0e2445]">{t("chavrusaH")}</h2>
             <h3 className="mt-4 text-[14px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{t("upcomingH")}</h3>
             {sessions.length ? (
               <ul className="mt-2 grid gap-2">

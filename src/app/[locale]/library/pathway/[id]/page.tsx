@@ -47,13 +47,13 @@ export default async function PathwayPage({ params }: Props) {
 
   return (
     <div className="library-parchment pb-16">
-      <section className="library-pattern px-5 pb-12 pt-8 text-white">
+      <section className="library-pattern px-5 pb-6 pt-3 text-white">
         <div className="mx-auto max-w-4xl">
           <Link href="/library" className="inline-flex min-h-11 items-center text-[14px] text-slate-300 underline-offset-2 hover:underline">
             {t("crumbLib")}
           </Link>
           <p className="mt-2 text-[13px] font-semibold uppercase tracking-[0.2em] text-[#e8cd8a]">{t("pathwaysH")}</p>
-          <h1 className="mt-2 font-serif text-4xl sm:text-6xl" dir="auto">
+          <h1 className="mt-1 font-serif text-3xl sm:text-5xl" dir="auto">
             {locale === "he" && pathway.hebrewTitle ? pathway.hebrewTitle : pathway.title}
           </h1>
           <p className="mt-3 text-slate-200">{t("pathwayLede")}</p>

@@ -81,15 +81,17 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
 
   const he = locale === "he";
   return (
-    <li dir={he ? "rtl" : "ltr"} className="rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-4 py-3 shadow-[0_2px_8px_rgba(14,36,69,.06)]">
+    <li dir={he ? "rtl" : "ltr"} className="rounded-lg border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-3.5 py-2 shadow-[0_1px_4px_rgba(14,36,69,.05)]">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
-          <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{entry.kindLabel}</p>
-          <h2 className={entry.hebrew || entry.latin ? "mt-0.5 leading-snug" : "sr-only"}>
-            {entry.hebrew ? <span lang="he" className="me-2 font-serif text-[21px] font-bold text-[#0e2445]">{entry.hebrew}</span> : null}
-            {he && entry.hebrew ? null : <bdi className="text-[16.5px] font-semibold text-[#1b2430]">{entry.latin}</bdi>}
+          <h2 className={entry.hebrew || entry.latin ? "leading-snug" : "sr-only"}>
+            {entry.hebrew ? <span lang="he" className="me-2 font-serif text-[19px] font-bold text-[#0e2445]">{entry.hebrew}</span> : null}
+            {he && entry.hebrew ? null : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{entry.latin}</bdi>}
           </h2>
-          {entry.detail ? <p className="mt-0.5 text-[14px] text-[#55657c]"><bdi>{entry.detail}</bdi></p> : null}
+          <p className="text-[13.5px] text-[#55657c]">
+            <span className="font-semibold uppercase tracking-[0.1em] text-[#7a5713]">{entry.kindLabel}</span>
+            {entry.detail ? <> · <bdi>{entry.detail}</bdi></> : null}
+          </p>
           {entry.available ? null : <p className="mt-1 inline-block rounded border border-dashed border-[#7a5713] px-2 py-0.5 text-[13.5px] text-[#6b4c10]">{labels.unavailable}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -99,7 +101,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
             value={status}
             aria-disabled={busy}
             onChange={(e) => { if (busy) return; const v = e.target.value as ShelfStatus; setStatus(v); void patch({ status: v }, ""); }}
-            className={`min-h-11 rounded-full border px-4 text-[14.5px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${STATUS_STYLE[status]}`}
+            className={`min-h-10 rounded-full border px-3 text-[14px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${STATUS_STYLE[status]}`}
           >
             {(Object.keys(labels.statuses) as ShelfStatus[]).map((s) => (
               <option key={s} value={s}>{labels.statuses[s]}</option>
@@ -107,16 +109,17 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
           </select>
           {entry.available && entry.href ? (
             entry.external ? (
-              <a href={entry.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-full bg-[#0e2445] px-5 text-[14.5px] font-semibold text-white hover:bg-[#143765] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.open}<span className="sr-only"> ↗</span></a>
+              <a href={entry.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center rounded-full bg-[#0e2445] px-4 text-[14px] font-semibold text-white hover:bg-[#143765] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.open}<span className="sr-only"> ↗</span></a>
             ) : (
-              <a href={`/${locale}${entry.href}`} className="inline-flex min-h-11 items-center rounded-full bg-[#0e2445] px-5 text-[14.5px] font-semibold text-white hover:bg-[#143765] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.open}</a>
+              <a href={`/${locale}${entry.href}`} className="inline-flex min-h-10 items-center rounded-full bg-[#0e2445] px-4 text-[14px] font-semibold text-white hover:bg-[#143765] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.open}</a>
             )
           ) : null}
-          <button type="button" onClick={remove} aria-disabled={busy} className="inline-flex min-h-11 items-center rounded-full border border-[#d9dee6] bg-white px-4 text-[14.5px] text-[#55657c] hover:border-[#9b2c2c] hover:text-[#9b2c2c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.remove}</button>
+          <button type="button" onClick={remove} aria-disabled={busy} className="inline-flex min-h-10 items-center rounded-full border border-[#d9dee6] bg-white px-3 text-[14px] text-[#55657c] hover:border-[#9b2c2c] hover:text-[#9b2c2c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.remove}</button>
         </div>
       </div>
-      <details className="mt-2" open={note.length > 0 ? true : undefined}>
-        <summary className="inline-flex min-h-11 cursor-pointer items-center text-[14.5px] font-semibold text-[#0e2445] underline-offset-2 hover:underline">{labels.noteLabel}</summary>
+      <div className="flex flex-wrap items-center gap-x-5">
+      <details className="open:basis-full">
+        <summary className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-[14px] font-semibold text-[#0e2445] underline-offset-2 hover:underline">{labels.noteLabel}{entry.note ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#c48f2a]" /> : null}</summary>
         <div className="pb-1">
           <textarea
             value={note}
@@ -131,8 +134,9 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
         </div>
       </details>
       {entry.chavrusaHref ? (
-        <p className="mt-1"><a href={`/${locale}${entry.chavrusaHref}`} className="inline-flex min-h-11 items-center text-[14.5px] font-semibold text-[#1c4b8f] underline underline-offset-2">{labels.findChavrusa}</a></p>
+        <a href={`/${locale}${entry.chavrusaHref}`} className="inline-flex min-h-10 items-center text-[14px] font-semibold text-[#1c4b8f] underline underline-offset-2">{labels.findChavrusa}</a>
       ) : null}
+      </div>
       <p role="status" aria-live="polite" className={feedback ? "text-[13.5px] text-[#55657c]" : "sr-only"}>{feedback}</p>
     </li>
   );
@@ -140,7 +144,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
 
 export default function ShelfList({ entries, labels, locale }: { entries: ShelfEntry[]; labels: ShelfLabels; locale: string }) {
   return (
-    <ul className="grid gap-3">
+    <ul className="grid gap-2">
       {entries.map((e) => (
         <Row key={e.id} entry={e} labels={labels} locale={locale} />
       ))}

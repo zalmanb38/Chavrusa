@@ -40,7 +40,7 @@ export function fourUpRowClass(): string {
  * desktops (xl), a short last row centred.
  */
 export function fiveUpRowClass(): string {
-  return `${ROW} [&>li]:w-[calc((100%-1rem)/2)] [&>li]:sm:w-[calc((100%-2rem)/3)] [&>li]:lg:w-[calc((100%-3rem)/4)] [&>li]:xl:w-[calc((100%-4rem)/5)]`;
+  return `${ROW} [&>li]:w-[calc((100%-1rem)/2)] [&>li]:sm:w-[calc((100%-2rem)/3)] [&>li]:md:w-[calc((100%-3rem)/4)] [&>li]:lg:w-[calc((100%-4rem)/5)]`;
 }
 
 /** Resource rows: 1 column on phones, up to 2 (small) and 3 (large). */
@@ -49,4 +49,4 @@ export function resourceRowClass(n: number): string {
 }
 
 /** Compact resource rows: one column on phones and tablets, two on wide screens. The list keeps its own `dir`, so rows start on the correct side. */
-export const ROWS = "grid gap-2 lg:grid-cols-2";
+export const ROWS = "grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-[repeat(2,minmax(0,1fr))]";

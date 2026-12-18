@@ -1,4 +1,3 @@
-import { Ornament } from "@/components/library/Ornament";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -160,7 +159,6 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             </Link>
           </nav>
           <h1 className="mt-1 text-center font-serif text-3xl sm:text-4xl">{t("browseH")}</h1>
-          <Ornament className="mt-2" />
         </div>
       </section>
 
@@ -192,11 +190,10 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
         <h2 className="font-serif text-2xl text-[#0e2445]">{t("resCount", { count: matched.length })}</h2>
         {groups.map((g, gi) => (
           <section key={g.subject ?? "general"} className={gi === 0 ? "mt-4" : "mt-10"}>
-            <h3 className="font-serif text-3xl text-[#0e2445]">
+            <h3 className="border-b border-[rgba(196,143,42,.42)] pb-1 font-serif text-2xl text-[#0e2445]">
               {g.subject === null ? t("browseStandalone") : libraryCategory(locale, g.subject)}
             </h3>
-            <Ornament variant="rule" className="mt-2" />
-            <ul dir="rtl" className={`mt-4 ${ROWS}`}>
+            <ul dir={locale === "he" ? "rtl" : "ltr"} className={`mt-3 ${ROWS}`}>
               {g.rows.map(({ resource: r }) => (
                 <ResultCard saveSlot={saveSlot(r)} key={r.id} compact item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
               ))}

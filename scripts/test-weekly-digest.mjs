@@ -253,3 +253,28 @@ test("diagnostics never contain an email address", async () => {
   const out = await f.run();
   assert.doesNotMatch(JSON.stringify([out, f.logs]), /@/);
 });
+
+test("owner test may ignore the calendar only in allow-list mode, never otherwise", async () => {
+  const restricted = () => { const f = fixture(); f.now = Date.parse("2026-12-05T15:00:00Z"); return f; };
+  // Restricted day, allow-list + override: sent.
+  const a = restricted();
+  a.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = "fixture@example.invalid";
+  a.env.NEW_MEMBER_DIGEST_TEST_IGNORE_CALENDAR = "true";
+  assert.equal((await a.run()).accepted, 1);
+  // Restricted day, allow-list without override: deferred.
+  const b = restricted();
+  b.env.NEW_MEMBER_DIGEST_RECIPIENT_ALLOWLIST = "fixture@example.invalid";
+  assert.equal((await b.run()).deferred !== undefined, true);
+  assert.equal(b.requests.length, 0);
+  // Override with unrestricted mode: ignored, still deferred.
+  const c = restricted();
+  c.env.NEW_MEMBER_DIGEST_TEST_IGNORE_CALENDAR = "true";
+  await c.run();
+  assert.equal(c.requests.length, 0);
+  // Override alone (closed): nothing.
+  const d = restricted();
+  delete d.env.NEW_MEMBER_DIGEST_UNRESTRICTED;
+  d.env.NEW_MEMBER_DIGEST_TEST_IGNORE_CALENDAR = "true";
+  await d.run();
+  assert.equal(d.requests.length, 0);
+});

@@ -6,7 +6,6 @@ import { Link } from "@/i18n/navigation";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
 import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, type LibraryState } from "@/lib/library/view";
-import { Ornament } from "@/components/library/Ornament";
 import BackLinks from "@/components/library/BackLinks";
 import { ROWS } from "@/lib/library/grid";
 import { orderChoices } from "@/lib/library/providers";
@@ -26,6 +25,7 @@ import { refScopeFor, refKey, resourceKey, workKey } from "@/lib/learning-center
 import { learningLibraryContext } from "@/lib/learning-center/server";
 import { ROLE_HEADING } from "@/lib/library/roles";
 import { buildSections, type SectionEntry } from "@/lib/library/sections";
+import { bounded, bucketBySection, sectionOfUrl, sectionSlugs } from "@/lib/library/hierarchy";
 import { LIVE } from "@/lib/library/livestructures";
 import type { SectionGroup } from "@/lib/library/structuredata";
 import type { Structures } from "@/lib/library/referencelinks";
@@ -52,7 +52,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const name = work.hebrewTitle && locale === "he" ? work.hebrewTitle : work.title;
   const rawRef = (first(sp.ref) ?? "").slice(0, 40).trim().replace(/\s+/g, " ");
   const ref = refLabel(work.scheme === "bavli" ? rawRef.toLowerCase().replace(/\s+/g, "") : rawRef, locale, work.scheme);
-  const transient = Boolean(ref || first(sp.format) || many(sp.lang).length || first(sp.ed));
+  const transient = Boolean(ref || first(sp.format) || many(sp.lang).length || first(sp.ed) || first(sp.sec) || Object.keys(sp).some((k) => k.startsWith("n_")));
   const base = { locale, path: `/library/${workSlug(work)}`, noindex: transient };
   return ref
     ? pageMetadata({
@@ -95,6 +95,9 @@ function sectionGroups(items: readonly Classified[], sections: string[] | null, 
   return out;
 }
 
+/** Resources shown at first in any one list; "Show more" reveals the next page of the same size. Every resource stays reachable. */
+const PAGE = 20;
+
 const headingId = (key: string) => `group-${key.replace(/[^A-Za-z]+/g, "-")}`;
 
 /** The section buttons under their headings, where the work has them; a part under no heading stays in a last, unheaded set. */
@@ -129,6 +132,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const saveLabels = lt
     ? { save: lt("save"), saved: lt("saved"), saveAria: lt("saveAria", { title: "{title}" }), savedAria: lt("savedAria", { title: "{title}" }), bookmark: lt("bookmark"), bookmarked: lt("bookmarked"), signIn: lt("signInToSave"), failed: lt("failed"), shelfFull: lt("shelfFull") }
     : null;
+  const dir = locale === "he" ? "rtl" : "ltr";
   const hero = heroTitles(work);
   const parent = work.parentWorkId ? (lib.projection.works.find((w) => w.id === work.parentWorkId) ?? null) : null;
   const base = `/library/${workSlug(work)}`;
@@ -144,6 +148,19 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const sec = (first(sp.sec) ?? "").slice(0, 80);
   const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const state: LibraryState = { ref: refRaw || undefined, format, lang, ed: ed || undefined, sec: sec || undefined };
+
+  // Bounded lists: ?n_<list>=2 shows two pages of that list, and so on. Other parameters are kept.
+  const pagesOf = (key: string) => Math.min(60, Math.max(1, Math.floor(Number(first(sp[`n_${key}`])) || 1)));
+  const hrefWith = (changes: Record<string, string | undefined>) => {
+    const p = new URLSearchParams();
+    for (const [k, v] of Object.entries(sp)) for (const x of many(v)) p.append(k, x);
+    for (const [k, v] of Object.entries(changes)) {
+      p.delete(k);
+      if (v !== undefined) p.set(k, v);
+    }
+    const s = p.toString();
+    return `${base}${s ? `?${s}` : ""}`;
+  };
 
   const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec }, LIVE.structures as unknown as Structures, lib.withdrawn, LIVE.chabad);
   const req = view.request;
@@ -162,11 +179,11 @@ export default async function WorkPage({ params, searchParams }: Props) {
         : null;
 
   const chip = (active: boolean) =>
-    `inline-flex min-h-11 items-center rounded-full border px-4 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
+    `inline-flex min-h-10 items-center rounded-full border px-3.5 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
       active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"
     }`;
   const filterChips = (
-    <div className="mt-5 flex flex-wrap items-center gap-2" role="group" aria-label={t("filters")}>
+    <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t("filters")}>
       {(
         [
           ["all", "fAll"],
@@ -245,31 +262,58 @@ export default async function WorkPage({ params, searchParams }: Props) {
     relation: (m) => t(`rel.${m.covers}`, { unit }),
     directLink: view.derived !== null || view.derivedChabad !== null,
   });
+  // Large sectioned works (Mishneh Torah): resources are filed under the Hilchos their own address names. With no Hilchos chosen the
+  // lists show what is filed under none; choosing a Hilchos shows that Hilchos. Counts below come from the same rule, so every
+  // resource is in exactly one place.
+  const slugsAll = sectionSlugs(LIVE.structures.works[work.id] as never);
+  const hier = !req ? slugsAll : null;
+  const inScope = (url: string) => !hier || (view.section ? sectionOfUrl(url, hier) === view.section : sectionOfUrl(url, hier) === null);
+  const hierCounts = new Map<string, number>();
+  if (slugsAll) {
+    const seen = new Set<string>();
+    const all = sectionsOnPage.flatMap((x) => x.entries.map((e) => e.item.resource)).filter((r) => !seen.has(r.id) && seen.add(r.id));
+    for (const [k, list] of bucketBySection(all, (r) => r.url, slugsAll).bySection) hierCounts.set(k, list.length);
+  }
+  const pageSections = hier
+    ? sectionsOnPage
+        .map((x) => ({ ...x, items: x.items.filter((i) => inScope(i.resource.url)), entries: x.entries.filter((e) => inScope(e.item.resource.url)) }))
+        .filter((x) => x.entries.length > 0 || (x.role === "main" && (view.derived !== null || view.derivedChabad !== null)))
+    : sectionsOnPage;
   const roleCount = (x: { items: Classified[] }) => x.items.length;
+  const moreLink = (key: string, anchor: string, shown: number, total: number) =>
+    total > shown ? (
+      <p className="mt-3 flex flex-wrap items-center gap-3 text-[14px] text-slate-600">
+        {t("showing", { shown, total })}
+        <Link href={`${hrefWith({ [`n_${key}`]: String(pagesOf(key) + 1) })}#${anchor}`} scroll={false} className={chip(false)}>
+          {t("more")}
+        </Link>
+      </p>
+    ) : null;
+  const page = <T,>(list: readonly T[], key: string) => bounded(list, PAGE, pagesOf(key));
 
   return (
     <div className="library-parchment pb-16">
-      <section className="library-pattern pb-14 pt-10 text-white">
+      <section className="library-pattern pb-9 pt-3 text-white sm:pb-10">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
           {hero.kicker && locale !== "he" ? (
-            <p className="text-center text-[13px] font-semibold uppercase tracking-[0.2em] text-[#e8cd8a]">
+            <p className="text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-[#e8cd8a]">
               <bdi>{hero.kicker.en}</bdi>
               {" · "}
               <bdi dir="rtl">{hero.kicker.he}</bdi>
             </p>
           ) : null}
-          <div className="mt-2 flex flex-col items-center gap-y-1 text-center">
-            <h1 className="font-serif text-6xl leading-tight sm:text-8xl" dir={locale === "he" ? "rtl" : "ltr"}>
+          <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-0 text-center">
+            <h1 className="font-serif text-4xl leading-tight sm:text-5xl" dir={locale === "he" ? "rtl" : "ltr"}>
               <bdi>{hero.primary}</bdi>
             </h1>
             {hero.secondary && locale !== "he" ? (
-              <p className="text-[26px] text-[#e8cd8a]">
+              <p className="text-[20px] text-[#e8cd8a]">
                 <bdi>{hero.secondary}</bdi>
               </p>
             ) : null}
           </div>
           {refLine ? (
-            <p className="mt-3 text-center text-[17px] text-[#e8cd8a]">
+            <p className="text-center text-[15px] text-[#e8cd8a]">
               <bdi>{refLine.latin}</bdi>
               {refLine.hebrew ? (
                 <>
@@ -279,9 +323,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
               ) : null}
             </p>
           ) : null}
-          <Ornament className="mt-5" />
           {lc && saveLabels ? (
-            <div className="mt-5 flex flex-wrap items-start justify-center gap-3">
+            <div className="mt-2 flex flex-wrap items-start justify-center gap-2">
               <SaveControl variant="hero" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
               {bookmarkScope ? (
                 <SaveControl variant="hero" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
@@ -296,7 +339,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
           <form
             action={`/${locale}${base}`}
             method="get"
-            className="-mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]"
+            className="-mt-5 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)] sm:p-4"
           >
             {format !== "all" ? <input type="hidden" name="format" value={format} /> : null}
             {view.section ? <input type="hidden" name="sec" value={view.section} /> : null}
@@ -378,13 +421,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 ) : (
                   <p className="text-[14px] font-semibold text-[#0e2445]">{t("secT")}</p>
                 )}
-                {sectionSets(view.sections, Object.hasOwn(LIVE.groups, work.id) ? LIVE.groups[work.id] : []).map((set) => (
-                  <div key={set.group?.key ?? ""} dir="rtl" role={set.group ? "group" : undefined} aria-labelledby={set.group ? headingId(set.group.key) : undefined}>
-                    {set.group ? (
-                      <h3 id={headingId(set.group.key)} className="mt-4 font-serif text-[17px] text-[#0e2445]">
-                        <bdi>{sectionLabel(locale, set.group.key, { [set.group.key]: set.group })}</bdi>
-                      </h3>
-                    ) : null}
+                {sectionSets(view.sections, Object.hasOwn(LIVE.groups, work.id) ? LIVE.groups[work.id] : []).map((set) => {
+                  const total = set.sections.reduce((n, s) => n + (hierCounts.get(s) ?? 0), 0);
+                  const chosenHere = view.section !== null && set.sections.includes(view.section);
+                  const body = (
                     <div className="mt-2 flex flex-wrap gap-2">
                       {set.sections.map((s) => (
                         <Link
@@ -394,11 +434,39 @@ export default async function WorkPage({ params, searchParams }: Props) {
                           className={chip(view.section === s)}
                         >
                           <bdi>{sectionLabel(locale, s, LIVE.labels)}</bdi>
+                          {hierCounts.get(s) ? <span className="ms-2 text-[13px] opacity-75">{hierCounts.get(s)}</span> : null}
+                        </Link>
+                      ))}
+                    </div>
+                  );
+                  return set.group ? (
+                    <details key={set.group.key} dir={dir} open={chosenHere} className="mt-2 rounded-xl border border-[#e1e5ec] px-3 py-1.5">
+                      <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                        <h3 id={headingId(set.group.key)} className="font-serif text-[17px] text-[#0e2445]">
+                          <bdi>{sectionLabel(locale, set.group.key, { [set.group.key]: set.group })}</bdi>
+                        </h3>
+                        <span className="text-[13px] text-slate-600">{total > 0 ? total : null} <span aria-hidden="true">▾</span></span>
+                      </summary>
+                      <div className="pb-2">{body}</div>
+                    </details>
+                  ) : (
+                    <div key="" dir={dir}>{body}</div>
+                  );
+                })}
+                {view.section && slugsAll && t.has("jumpPerek") ? (
+                  <div className="mt-3" role="group" aria-label={t("jumpPerek")}>
+                    <p className="text-[14px] font-semibold text-[#0e2445]">
+                      <bdi>{sectionLabel(locale, view.section, LIVE.labels)}</bdi> · {t("jumpPerek")}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {Array.from({ length: slugsAll.list.find((s) => s.key === view.section)?.chapters ?? 0 }, (_, i) => String(i + 1)).map((n) => (
+                        <Link key={n} href={`${base}${stateQuery(state, { ref: n })}`} aria-current={refRaw === n ? "true" : undefined} className={`${chip(refRaw === n)} min-w-10 justify-center`}>
+                          {n}
                         </Link>
                       ))}
                     </div>
                   </div>
-                ))}
+                ) : null}
               </div>
             ) : null}
             {view.refStatus === "out-of-range" ? (
@@ -500,7 +568,6 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <span className="ms-3 text-[16px] text-slate-600"><bdi dir="ltr">{parshaRange(parshaSel)}</bdi></span>
               <span className="ms-3 text-[16px] text-slate-600">· <bdi>{t("resCount", { count: parshaCount })}</bdi></span>
             </h2>
-            <Ornament variant="rule" className="mt-2" />
             <Link href={base} className="mt-3 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
               <span aria-hidden="true" className="me-2 rtl:rotate-180">‹</span>
               {t("parshaBack")}
@@ -508,7 +575,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {parshaItems.length + parshaMefarshim.length === 0 ? (
               <p className="mt-4 text-slate-700">{t("parshaNone")}</p>
             ) : (
-              <ul dir="rtl" className={`mt-4 ${ROWS}`}>
+              <ul dir={dir} className={`mt-3 ${ROWS}`}>
                 {orderRows(parshaItems).map((item) => (
                   <ResultCard saveSlot={saveSlot(item.resource)} work={work} locale={locale} compact key={item.resource.id} item={item} t={t} showBadge={false} blockedUntilEdition={view.blocked.has(item.resource.id)} />
                 ))}
@@ -578,9 +645,9 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </div>
             ) : null}
 
-            {sectionsOnPage.length > 1 ? (
-              <nav aria-label={t("resCount", { count: ranked.length })} className="mt-6 flex flex-wrap gap-2">
-                {sectionsOnPage.map((x) => (
+            {pageSections.length > 1 ? (
+              <nav aria-label={t("resCount", { count: ranked.length })} className="mt-4 flex flex-wrap gap-2">
+                {pageSections.map((x) => (
                   <a key={x.role} href={`#sec-${x.role}`} className={chip(false)}>
                     {t(ROLE_HEADING[x.role])}
                     {roleCount(x) > 0 ? <span className="ms-2 text-[13px] opacity-75">{roleCount(x)}</span> : null}
@@ -589,7 +656,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </nav>
             ) : null}
 
-            {sectionsOnPage.map((x) => {
+            {pageSections.map((x) => {
               const card = (e: Entry) => {
                 const item = e.item;
                 const isFeatured = Boolean(req && view.featured?.item.resource.id === item.resource.id && x.role !== "commentary");
@@ -610,14 +677,15 @@ export default async function WorkPage({ params, searchParams }: Props) {
               };
               const byRelevance = req && (x.role === "main" || x.role === "additional");
               return (
-                <section key={x.role} id={`sec-${x.role}`} className="mt-9 scroll-mt-6" aria-labelledby={`sec-${x.role}-h`}>
-                  <h2 id={`sec-${x.role}-h`} className="font-serif text-2xl text-[#0e2445]">
+                <section key={x.role} id={`sec-${x.role}`} className="mt-6 scroll-mt-6" aria-labelledby={`sec-${x.role}-h`}>
+                  <h2 id={`sec-${x.role}-h`} className="border-b border-[rgba(196,143,42,.42)] pb-1 font-serif text-xl text-[#0e2445]">
                     {t(ROLE_HEADING[x.role])} {roleCount(x) > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: roleCount(x) })}</span> : null}
                   </h2>
-                  <Ornament variant="rule" className="mt-2" />
                   {byRelevance ? (
                     GROUPS.map((g) => {
-                      const list = orderRows(x.items.filter((i) => i.relevance === g.relevance));
+                      const fullList = orderRows(x.items.filter((i) => i.relevance === g.relevance));
+                      const gk = `${x.role}-${g.relevance}`;
+                      const { shown: list } = page(fullList, gk);
                       const direct = x.role === "main" && g.relevance === "exact" ? view.derived : null;
                       const chabad = x.role === "main" && g.relevance === "exact" ? view.derivedChabad : null;
                       if (list.length === 0 && !direct && !chabad) return null;
@@ -625,25 +693,30 @@ export default async function WorkPage({ params, searchParams }: Props) {
                         <div key={g.relevance} className="mt-6" id={`g-${x.role}-${g.relevance}`}>
                           <h3 className="font-serif text-xl text-[#0e2445]">
                             <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
-                            {t(g.head)} {list.length > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: list.length })}</span> : null}
+                            {t(g.head)} {fullList.length > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: fullList.length })}</span> : null}
                           </h3>
                           <p className="mt-1 text-slate-700">{t(g.desc)}</p>
-                          <ul dir="rtl" className={`mt-4 ${ROWS}`}>
+                          <ul dir={dir} className={`mt-3 ${ROWS}`}>
                             {/* Chabad.org is the preferred provider, so its direct link leads; then the stored cards (Chabad.org before Sefaria), then the Sefaria direct link. */}
                             {chabad ? <ResultCard work={work} locale={locale} compact key={chabad.resource.id} item={chabad} t={t} showBadge={false} note={t("directLink")} /> : null}
                             {list.map((item) => card({ item }))}
                             {direct ? <ResultCard work={work} locale={locale} compact key={direct.resource.id} item={direct} t={t} showBadge={false} note={t("directLink")} /> : null}
                           </ul>
+                          {moreLink(gk, `g-${x.role}-${g.relevance}`, list.length, fullList.length)}
                         </div>
                       );
                     })
                   ) : x.role === "commentary" || x.role === "targum" ? (
-                    <ul dir="rtl" className={`mt-4 ${ROWS}`}>{x.entries.map(card)}</ul>
+                    <>
+                      <ul dir={dir} className={`mt-3 ${ROWS}`}>{page(x.entries, x.role).shown.map(card)}</ul>
+                      {moreLink(x.role, `sec-${x.role}`, page(x.entries, x.role).shown.length, x.entries.length)}
+                    </>
                   ) : (
                     sectionGroups(x.items, view.sections, view.section).map((g, gi) => (
                       <div key={g.section ?? "whole"} className={gi === 0 ? "" : "mt-6"}>
                         {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
-                        <ul dir="rtl" className={`mt-4 ${ROWS}`}>{orderRows(g.items).map((item) => card({ item }))}</ul>
+                        <ul dir={dir} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}`).shown.map((item) => card({ item }))}</ul>
+                        {moreLink(`${x.role}-${g.section ?? "whole"}`, `sec-${x.role}`, page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}`).shown.length, g.items.length)}
                       </div>
                     ))
                   )}
