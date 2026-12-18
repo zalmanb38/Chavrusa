@@ -47,3 +47,33 @@ Never restore over production for a drill.
 - [ ] Do one manual export plus one restore drill.
 - [ ] Put a weekly reminder on the owner's calendar for the manual export if on the free plan.
 - [ ] Keep the secret-names list and DNS record export somewhere private.
+
+## Backup retention policy (adopted in principle by Zalman 2026-12-18; not yet operational)
+Why: the Privacy Policy tells members that deleted information "may remain temporarily in our secure backups until those backups expire or are deleted". The policy below is what makes "expire or are deleted" true. The Privacy Policy deliberately does NOT promise an unconditional 90-day maximum yet.
+
+### Inventory of backups that can hold deleted information
+| Kind | Where | Can the 90-day rule be applied? |
+|---|---|---|
+| Verified manual backup (`chavrusa-backup.ps1`) | `C:\Users\zalma\ChavrusaBackups\<timestamp>`, Windows-encrypted to Zalman's account | Yes: a person deletes the folder |
+| Portable passphrase-locked copy (`chavrusa-portable.tar.aes`) | In the same folder, and any second device or cloud drive Zalman copies it to | Only for copies Zalman records. Copies he makes must be listed in the log below, or the rule cannot be promised |
+| Off-site copy | None known | Not applicable until one exists; add it to the log when it does |
+| Provider-managed (Supabase) | The free plan has no downloadable daily backups or point-in-time recovery (confirm in the dashboard: Database, Backups). A paid plan would add provider backups with the provider's own retention, which Chavrusa Link cannot shorten | Not controllable. If a paid plan is ever used, the policy wording must say so |
+| Storage photo files | Not in any backup | Not applicable |
+
+### Procedure (owner: Zalman; Claude prepares the commands and the reminders)
+1. Keep a log of every backup and every copy: date, folder, who holds the passphrase, each place the portable file was copied. (Start it by listing the two existing folders below.)
+2. Every month, list backups with their age (read-only): `Get-ChildItem C:\Users\zalma\ChavrusaBackups -Directory | Select Name,LastWriteTime`.
+3. A backup older than 90 days is deleted together with every logged copy of its portable file, EXCEPT the newest verified backup, which is always kept so a recovery is possible. Deleting the folder is a destructive action: Zalman does it, or approves it first, each time. Nothing is deleted automatically.
+4. Before deleting, make a newer verified backup if the newest is more than 30 days old.
+
+### Recovery safeguards
+- A restore must never silently bring a deleted member back. After any restore from a backup, re-delete every account deleted after that backup's date. REMAINING GAP: self-service deletions are not recorded anywhere that survives a restore (admin removals are in `admin_actions`, without names). A small ledger of deleted account ids, with no personal data, should be added before self-delete is activated; until then a restore would need the deletions repeated from memory. Open safeguard.
+- The backup folder is never uploaded to a third party; a restore is run into a disposable database first (see "Restore drill").
+- The passphrase is held only by Zalman, in his password manager.
+
+### Log (to maintain)
+| Backup | Taken | Copies of the portable file | Delete on or after |
+|---|---|---|---|
+| `2026-12-17_170058` (before 0063; no portable copy) | 2026-12-17 | none | 2027-03-17, unless it is the newest verified backup |
+| `2026-12-17_221612` (before 0066-0069; portable copy made) | 2026-12-17 | Zalman to list any second device | 2027-03-17, unless it is the newest verified backup |
+Nothing is to be deleted on 2026-12-17 or 2026-12-18 (Zalman's instruction).
