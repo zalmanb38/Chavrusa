@@ -1,5 +1,6 @@
 -- Synthetic probe for 0068 (throwaway Postgres only; rolled back). Run after 0066, 0067 and 0068.
 \set ON_ERROR_STOP on
+begin;
 insert into auth.users(id,email) values
  ('00000000-0000-0000-0000-0000000008a1','a@example.test'),
  ('00000000-0000-0000-0000-0000000008b1','b@example.test'),
