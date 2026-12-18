@@ -43,8 +43,16 @@ function phrases(question: string): string[] {
   return [...out];
 }
 
-export function retrieveSources(projection: Projection, index: Index, question: string): Source[] {
+export interface Scope {
+  /** A library work the member is studying (validated against the catalogue). */
+  workId?: string;
+}
+
+export function retrieveSources(projection: Projection, index: Index, question: string, scope?: Scope): Source[] {
   const found = new Map<string, Work>();
+  // A chosen sefer always comes first and is never guessed from the text.
+  const chosen = scope?.workId ? index.entries.find((e) => e.work.id === scope.workId)?.work : undefined;
+  if (chosen) found.set(chosen.id, chosen);
   for (const phrase of phrases(question)) {
     const result = searchWithReference(index, phrase);
     const hits = result.reference ? [result.reference.work] : searchWorks(index, phrase).slice(0, 2);
