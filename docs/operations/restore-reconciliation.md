@@ -35,12 +35,29 @@
 5. Run the report again: every entry should now say `absent`.
 6. Then follow the normal "If production data is damaged" steps in `backup-and-restore.md`.
 
-## Keeping a copy of the ledger outside Supabase
-The ledger survives a database restore but not the loss of the whole Supabase project. With every manual backup, also save an export (ids and timestamps only, no personal data):
+## Two different losses, two protections
+| What was lost | What protects you | How |
+|---|---|---|
+| The database is restored from an older backup (Storage is untouched) | The ledger bucket, which the restore cannot roll back | Procedure above |
+| The ledger bucket is lost or rebuilt (a new project, a deleted bucket) | A saved copy of the ledger | `--import` (below) |
+Both copies exist: (1) the JSON export saved with each backup, and (2) the object listing inside every database backup itself: the backup includes the `storage` schema, so `storage.objects` holds each entry's file name (the account id) with its created and updated times, even though the file contents are not in it.
+
+### Saving the export (with every backup)
 ```powershell
 node scripts/reconcile-deleted-accounts.mjs --export "$env:USERPROFILE\ChavrusaBackups\<backup folder>\deleted-account-ledger.json"
 ```
-If the whole project is ever rebuilt from a backup, re-create the bucket (migration 0073) and upload the entries from the export before running the procedure above. (A helper for that is not built; it is a small addition if it is ever needed.)
+(Needs the two environment values from step 2 above. Ids and timestamps only, no personal data.) If you cannot run it, the listing inside the database backup is the fallback.
+
+### Rebuilding a lost bucket
+1. Make sure the bucket exists (apply migration 0073 if the project is new).
+2. From the export: `node scripts/reconcile-deleted-accounts.mjs --import "<path>\deleted-account-ledger.json"`
+3. From a database backup instead: restore it into a scratch database, run `select name || '|' || created_at || '|' || updated_at from storage.objects where bucket_id = 'deleted-account-ledger';` into a text file, and pass that file to `--import`.
+4. Import only creates MISSING entries and never overwrites an existing one, so running it twice is harmless. Then run the normal report; every restored account shows as `revived` or `interrupted`.
+
+### Interrupted or completed?
+- A **completed** deletion has `completed_at` set. If the login exists again after a restore, the report says `revived`.
+- An **interrupted** deletion has no `completed_at`: the account was being deleted when something failed or crashed. The report says `interrupted` if the login still exists, and nothing is removed without `--complete-interrupted`. A failed deletion that the app knows failed withdraws its own entry, so a lingering interrupted entry means the process stopped abruptly: check with the member (or the admin log) before completing it.
+- In a database listing (no file contents) an entry whose updated time equals its created time was never rewritten, which means interrupted; a later updated time means completed. When in doubt the import reads it as interrupted, the safe side (reported, never removed automatically).
 
 ## Protections, and what is not covered
 - **Interrupted deletions:** the `started_at` entry is written first; a crash leaves it without `completed_at`, which the report shows as `interrupted`. A deletion that definitely failed withdraws its own entry.

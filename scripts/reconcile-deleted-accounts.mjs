@@ -6,6 +6,8 @@
 //     --complete-interrupted  with --apply, also finish deletions that were started but never completed
 //     --max N                 refuse to remove more than N accounts in one run (default 25)
 //     --export FILE           write the ledger (ids and timestamps only) to FILE as JSON, then stop
+//     --import FILE           rebuild MISSING ledger entries from an export (JSON) or from the database listing
+//                             "name|created_at|updated_at" lines taken from a backup; never overwrites an entry
 //
 // The ledger is the private Storage bucket "deleted-account-ledger" (migration 0073). It holds ids and timestamps
 // only. This script prints ids and statuses, never names, emails, keys or tokens.
@@ -25,6 +27,56 @@ import { writeFileSync } from "node:fs";
 const BUCKET = "deleted-account-ledger";
 const PHOTOS = "profile-photos";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** An ISO time from a JSON value or a psql timestamp such as "2026-12-18 06:06:05.123456+00". Null if unusable. */
+export function toIso(value) {
+  if (typeof value !== "string") return null;
+  let v = value.trim().replace(" ", "T");
+  if (/[+-]\d\d$/.test(v)) v += ":00";
+  const t = Date.parse(v);
+  return Number.isNaN(t) ? null : new Date(t).toISOString();
+}
+
+/** Parses an export (JSON) or database-listing lines into ledger entries. Entries that cannot be trusted are dropped. */
+export function parseLedgerSource(text) {
+  const entries = [];
+  const trimmed = text.replace(/^\uFEFF/, "").trim();
+  if (trimmed.startsWith("{")) {
+    for (const e of JSON.parse(trimmed).entries ?? []) {
+      const started = toIso(e.started_at);
+      if (UUID.test(e.id ?? "") && started) entries.push({ v: 1, id: e.id.toLowerCase(), started_at: started, completed_at: e.completed_at ? toIso(e.completed_at) : null });
+    }
+    return entries;
+  }
+  for (const line of trimmed.split(/\r?\n/)) {
+    const [name, created, updated] = line.split("|");
+    const id = (name ?? "").replace(/\.json$/, "").toLowerCase();
+    const started = toIso(created), touched = toIso(updated);
+    if (!UUID.test(id) || !started) continue;
+    // An entry is written once (created) and rewritten when the deletion completes (updated later). If it was never
+    // rewritten it is treated as interrupted, which is the safe reading: it is reported and never removed automatically.
+    entries.push({ v: 1, id, started_at: started, completed_at: touched && Date.parse(touched) > Date.parse(started) ? touched : null });
+  }
+  return entries;
+}
+
+/** Re-creates ledger entries that are missing from the bucket (after the bucket was lost or rebuilt). */
+export async function importLedger({ url, key, text, log = console.log }) {
+  const entries = parseLedgerSource(text);
+  let created = 0, kept = 0;
+  for (const e of entries) {
+    const res = await fetch(`${url}/storage/v1/object/${BUCKET}/${e.id}.json`, {
+      method: "POST", redirect: "error", signal: AbortSignal.timeout(30000),
+      headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+      body: JSON.stringify(e),
+    });
+    if (res.ok) created++;
+    else if (res.status === 409 || res.status === 400) kept++; // already there: never overwritten
+    else throw new Error(`could not import ${e.id}: HTTP ${res.status}`);
+  }
+  log(`import: ${entries.length} usable entries, ${created} created, ${kept} already present`);
+  return { created, kept, total: entries.length };
+}
 
 export async function reconcile({ url, key, apply = false, completeInterrupted = false, max = 25, log = console.log }) {
   const call = async (path, init = {}) => {
@@ -120,11 +172,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const max = Number(val("--max", 25));
   if (!Number.isInteger(max) || max < 0) { console.error("--max must be a whole number."); process.exit(2); }
   try {
-    if (flag("--export")) {
+    if (flag("--import")) {
+      const { readFileSync } = await import("node:fs");
+      await importLedger({ url, key, text: readFileSync(val("--import"), "utf8") });
+    } else if (flag("--export")) {
       const file = val("--export");
       const rows = [];
       const res = await reconcile({ url, key, apply: false, log: () => {} });
-      for (const e of res.entries) rows.push({ id: e.id, started_at: e.started_at ?? null, completed_at: e.completed_at ?? null });
+      for (const e of res.entries.filter((x) => x.status !== "invalid_entry")) rows.push({ id: e.id, started_at: e.started_at ?? null, completed_at: e.completed_at ?? null });
       writeFileSync(file, JSON.stringify({ exported_at: new Date().toISOString(), entries: rows }, null, 1));
       console.log(`exported ${rows.length} ledger entries (ids and timestamps only) to ${file}`);
     } else {

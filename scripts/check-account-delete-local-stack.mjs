@@ -10,7 +10,7 @@ import { createServerClient } from "@supabase/ssr";
 import { randomUUID } from "node:crypto";
 import { appendFileSync, readFileSync } from "node:fs";
 import { isLoopbackUrl, makeRedactor } from "./digest-check-support.mjs";
-import { reconcile } from "./reconcile-deleted-accounts.mjs";
+import { reconcile, importLedger } from "./reconcile-deleted-accounts.mjs";
 
 const config = JSON.parse(readFileSync(0, "utf8").replace(/^﻿/, ""));
 const url = config.API_URL;
@@ -279,6 +279,30 @@ await scenario("the reconciliation refuses a run that would remove more accounts
   expect(res.refused && res.removed.length === 0 && await loginExists(a.id) && await loginExists(b.id), "the limit did not hold");
   const ok = await reconcile({ ...stack, apply: true, max: 5 });
   expect(!(await loginExists(a.id)) && !(await loginExists(b.id)) && !ok.refused, "the removal did not run once the limit allowed it");
+});
+
+await scenario("a lost or rebuilt ledger bucket is restored from an export, and interrupted stays distinct from completed", async () => {
+  const done = await member("Synthetic Rebuild Done");
+  const half = await member("Synthetic Rebuild Half");
+  const t0 = new Date(Date.now() + 1000).toISOString();
+  await ledgerWrite(done.id, t0, new Date(Date.now() + 2000).toISOString());
+  await ledgerWrite(half.id, t0, null);
+  // The export is what the monthly routine saves outside Supabase.
+  const exported = JSON.stringify({ entries: [done, half].map((m) => ({ id: m.id, started_at: t0, completed_at: m.id === done.id ? new Date(Date.now() + 2000).toISOString() : null })) });
+  // The bucket entries are lost.
+  for (const m of [done, half]) {
+    const r = await fetch(ledgerUrl(m.id), { method: "DELETE", headers: ledgerHeaders });
+    expect(r.ok, `could not remove the synthetic ledger entry: HTTP ${r.status}`);
+  }
+  const lost = await reconcile({ ...stack });
+  expect(!(done.id in byId(lost)) && !(half.id in byId(lost)), "the entries were not really lost");
+  const res = await importLedger({ ...stack, text: exported });
+  expect(res.created === 2, `imported ${res.created} of 2`);
+  const after = await reconcile({ ...stack });
+  expect(byId(after)[done.id] === "revived" && byId(after)[half.id] === "interrupted", `after rebuild: ${byId(after)[done.id]}, ${byId(after)[half.id]}`);
+  const again = await importLedger({ ...stack, text: exported });
+  expect(again.created === 0 && again.kept === 2, "a second import overwrote or duplicated entries");
+  await reconcile({ ...stack, apply: true, completeInterrupted: true }); // clean up the synthetic accounts
 });
 
 const failed = results.filter((r) => !r.ok);

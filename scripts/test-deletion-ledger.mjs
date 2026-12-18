@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { load } from "./test-account-privacy.mjs";
-import { reconcile } from "./reconcile-deleted-accounts.mjs";
+import { reconcile, parseLedgerSource, importLedger, toIso } from "./reconcile-deleted-accounts.mjs";
 
 const ID = "11111111-2222-4333-8444-555555555555";
 
@@ -179,5 +179,45 @@ test("an unexpected answer from the account lookup stops the run instead of gues
   };
   try {
     await assert.rejects(reconcile({ url: "http://127.0.0.1:1", key: "k", apply: true, log: () => {} }), /HTTP 503/);
+  } finally { globalThis.fetch = original; }
+});
+
+test("an export and a database listing both rebuild entries; interrupted and completed stay distinguishable", () => {
+  const fromJson = parseLedgerSource(JSON.stringify({ entries: [
+    { id: A, started_at: "2026-12-10T00:00:00Z", completed_at: "2026-12-10T00:00:05Z" },
+    { id: B, started_at: "2026-12-10T00:00:00Z", completed_at: null },
+    { id: "not-a-uuid", started_at: "2026-12-10T00:00:00Z", completed_at: null },
+  ] }));
+  assert.equal(fromJson.length, 2);
+  assert.ok(fromJson[0].completed_at && fromJson[1].completed_at === null);
+  const fromDb = parseLedgerSource([
+    `${A}.json|2026-12-10 00:00:00.100000+00|2026-12-10 00:00:05.300000+00`,
+    `${B}.json|2026-12-10 00:00:00.100000+00|2026-12-10 00:00:00.100000+00`,
+    "junk|x|y",
+  ].join("\n"));
+  assert.equal(fromDb.length, 2);
+  assert.ok(fromDb[0].completed_at, "rewritten entry reads as completed");
+  assert.equal(fromDb[1].completed_at, null, "never-rewritten entry reads as interrupted");
+  assert.equal(toIso("2026-12-10 00:00:00+00"), "2026-12-10T00:00:00.000Z");
+});
+
+test("import creates missing entries and never overwrites an existing one", async () => {
+  const stored = new Map([[`${B}.json`, "existing"]]);
+  const original = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const name = decodeURIComponent(new URL(url).pathname.split("/").pop());
+    if (stored.has(name)) return new Response("{}", { status: 409 });
+    stored.set(name, init.body);
+    return new Response("{}", { status: 200 });
+  };
+  try {
+    const text = JSON.stringify({ entries: [
+      { id: A, started_at: "2026-12-10T00:00:00Z", completed_at: "2026-12-10T00:00:05Z" },
+      { id: B, started_at: "2026-12-10T00:00:00Z", completed_at: null },
+    ] });
+    const res = await importLedger({ url: "http://127.0.0.1:1", key: "k", text, log: () => {} });
+    assert.deepEqual([res.created, res.kept], [1, 1]);
+    assert.equal(stored.get(`${B}.json`), "existing");
+    assert.ok(JSON.parse(stored.get(`${A}.json`)).completed_at);
   } finally { globalThis.fetch = original; }
 });
