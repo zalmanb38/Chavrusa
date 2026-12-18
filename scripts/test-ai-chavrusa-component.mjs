@@ -52,9 +52,23 @@ test("consent, question, sources, refusal and withdrawal", async () => {
     { id: "S2", title: "Shiur", href: "javascript:alert(1)", provider: null, referenceLabel: null },
   ] };
   await submit();
-  assert.deepEqual(sent[0], ["/api/ai-chavrusa", { question: "Berachos 2a", locale: "en" }]);
+  assert.deepEqual(sent[0], ["/api/ai-chavrusa", { question: "Berachos 2a", locale: "en", mode: "find", level: "beginner" }]);
   const links = [...c.querySelectorAll("a")].map((a) => a.getAttribute("href"));
   assert.deepEqual(links, ["/en/library/berachos"], "only safe links");
+
+  // Choose a mode, level and reference; AI-written parts render apart from sources.
+  await click(c.querySelector('input[value="review"]'));
+  await click(c.querySelector('input[value="advanced"]'));
+  const ref = c.querySelector("#ai-reference");
+  const setIn = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+  await act(async () => { setIn.call(ref, "Perek 2"); ref.dispatchEvent(new window.Event("input", { bubbles: true })); });
+  reply = { status: "ok", answer: "A.", background: "Context.", questions: ["Q one?", "Q two?"], citations: [{ id: "S1", title: "Berachos", href: "/library/berachos", provider: null, referenceLabel: null }] };
+  await submit();
+  assert.deepEqual(sent[1][1], { question: "Berachos 2a", locale: "en", mode: "review", level: "advanced", scope: { reference: "Perek 2" } });
+  const heads = [...c.querySelectorAll("h2")].map((h) => h.textContent);
+  assert.deepEqual(heads, ["answerTitle", "questionsTitle", "backgroundTitle", "sources"]);
+  assert.equal(c.querySelectorAll("ol li").length, 2);
+  assert.ok(c.textContent.includes("reminder"));
 
   reply = { status: "refused", reason: "self_harm" };
   await submit();
