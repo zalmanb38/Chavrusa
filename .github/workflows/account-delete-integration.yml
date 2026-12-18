@@ -8,6 +8,9 @@ name: Account deletion integration
 # The self-delete switch is turned on ONLY inside this job; production keeps it off.
 
 on:
+  push:
+    branches:
+      - claude/admin-evidence-ui
   pull_request:
     paths:
       - 'supabase/migrations/**'
