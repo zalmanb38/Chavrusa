@@ -82,7 +82,7 @@ Why: the Privacy Policy says a profile is visible while the member is looking; t
 - Audit result: security-definer functions callable by members return no member rows except admin-gated ones (return nothing for non-admins, probed) and `browse_preview_cards` (looking members only, no ids or names); digests and `weekly_digest_browse` are service-role only and return counts or run for the recipient; Browse, Map and Suggested all filter `is_looking` in the query.
 - Probes (throwaway Postgres from the full chain): `scripts/fixtures/profile-visibility-probe.sql`, `scripts/fixtures/age-range-revoke-probe.sql`; node guards `scripts/test-profile-visibility.mjs`, `scripts/test-age-ranges.mjs`.
 - Production steps: merge PR #181 and let it deploy (nothing is applied by merging), Local confirms a fresh verified backup, apply 0070 and 0071, verify, apply 0072, verify. Prompt: `/mnt/project-files/account-privacy-01/visibility/paste-prompt.md`.
-- Known unrelated finding: the live `profiles_age_range_check` allows `18-22, 23-25, 26-30, 31-35, 36-40, 41-50...` while the app lists `beis_medrash`, `kollel`, `18-20, 21-23...`; the form cannot save the app-only values. Not changed here.
+- Age-range options mismatch (live constraint rejected beis_medrash, kollel, 18-20, 21-23, 24-26): corrected by migration 0074 (PR #182, constraint widened to the union of old and new values, no data or privacy objects touched; independent of 0072). Not applied until Zalman's go; prompt `/mnt/project-files/account-privacy-01/visibility/paste-prompt-0074-age-range-options.md`.
 
 ## Cross-references (the Master Roadmap and the Completion Register are not in this repository)
 Entries to add there, all referring to this file:
