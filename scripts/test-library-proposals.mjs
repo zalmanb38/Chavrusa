@@ -11,8 +11,12 @@ const S = json("structures.json"), C = json("chabad-structures.json"), proposed 
 const approve = (...works) => ({ schema: "chavrusa-library-structure-approvals-1", approved: works.map((work) => ({ work, digest: sd.proposalDigest(proposed.works[work]), approvedBy: "test", approvedOn: "2026-12-17" })) });
 const all = Object.keys(proposed.works);
 
+// Proposals prepared for the owner's approval of their exact wording. Not live: an approval entry, at the digest, switches each on.
+const PENDING = ["W0188", "W0189", "W0190"];
+
 test("as committed, every proposed work is approved at its exact current digest, and nothing is live without that", () => {
-  assert.deepEqual(approvals.approved.map((x) => x.work).sort(), [...all].sort());
+  assert.deepEqual(approvals.approved.map((x) => x.work).sort(), all.filter((w) => !PENDING.includes(w)).sort());
+  for (const w of PENDING) assert.ok(!approvals.approved.some((x) => x.work === w), w + " is pending, so it must not be approved here");
   for (const x of approvals.approved) assert.equal(x.digest, sd.proposalDigest(proposed.works[x.work]), x.work);
   const none = sd.activeStructures(S, C, proposed, { ...approvals, approved: [] });
   assert.deepEqual(none.structures, S);
@@ -64,4 +68,26 @@ test("Mishneh Torah headings: the 14 Sefarim in order hold all 83 Hilchos once, 
   assert.deepEqual(groups.flatMap((g) => g.sections), Object.keys(proposed.works.W0187.chabad.sections));
   for (const g of groups) assert.ok(g.he.startsWith("ספר ") && g.latin.startsWith("Sefer "), g.key);
   assert.deepEqual(sd.activeStructures(S, C, proposed, approve("W0140")).groups, {});
+});
+
+test("pending Rambam proposals: unapproved they change nothing; approved, every stored resource is filed under exactly one part", () => {
+  const live = sd.activeStructures(S, C, proposed, approvals);
+  for (const w of PENDING) assert.equal(live.structures.works[w], undefined, w + " must not be live");
+  const on = sd.activeStructures(S, C, proposed, approve(...approvals.approved.map((x) => x.work), ...PENDING));
+  assert.ok(rl.validStructures(on.structures));
+  const h = loadLib("hierarchy");
+  for (const w of PENDING) {
+    const slugs = h.sectionSlugs(on.structures.works[w]);
+    assert.ok(slugs, w);
+    const mine = cat.resources.filter((r) => r.associations.some((a) => a.workId === w));
+    const { bySection, rest: unfiled } = h.bucketBySection(mine, (r) => r.url, slugs);
+    const filed = [...bySection.values()].reduce((n, l) => n + l.length, 0);
+    assert.equal(filed + unfiled.length, mine.length, w + ": every resource in exactly one bucket");
+    if (w === "W0189") assert.equal(unfiled.length, 1, "only the general Pirush HaMishnayos landing page stays unfiled");
+  }
+  const counts = (w) => Object.fromEntries(Object.entries(on.structures.works[w].sections).map(([k, v]) => [k, v.chapters.length]));
+  assert.deepEqual(counts("W0190"), { "Part 1": 76, "Part 2": 48, "Part 3": 54 });
+  assert.deepEqual(counts("W0188"), { Shorashim: 14, "Positive Commandments": 248, "Negative Commandments": 365 });
+  assert.equal(Object.keys(on.structures.works.W0189.sections).length, 63);
+  assert.deepEqual(on.groups.W0189.map((g) => g.sections.length), [11, 12, 7, 10, 11, 12]);
 });
