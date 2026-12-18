@@ -11,6 +11,7 @@ import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import { ROWS } from "@/lib/library/grid";
 import { orderChoices } from "@/lib/library/providers";
 import type { Classified } from "@/lib/library/classify";
+import OpenOnHash from "@/components/library/OpenOnHash";
 import ParshiyosIndex from "@/components/library/ParshiyosIndex";
 import { findParsha, parshaRange, parshiyosOf, scopeWithinParsha } from "@/lib/library/parshiyos";
 import { unitCopyKey, unitOf } from "@/lib/library/units";
@@ -151,7 +152,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const entryNow = LIVE.structures.works[work.id] as { kind?: string; chapters?: number[] } | undefined;
   const perekChapters = (perekFields || work.category === "Mishnah") && t.has("jumpPerek") && entryNow && entryNow.kind !== "amud" && entryNow.kind !== "sections" && Array.isArray(entryNow.chapters) ? entryNow.chapters.length : 0;
   const perekNow = /^[0-9]{1,3}/.test(refRaw) ? Number.parseInt(refRaw, 10) : null;
-  const perekOpen = perekNow !== null ? true : undefined;
+  // The Perek picker stays closed (compact); the chosen Perek is shown in its summary and highlighted inside it.
+  const perekOpen = undefined;
   const state: LibraryState = { ref: refRaw || undefined, format, lang, ed: ed || undefined, sec: sec || undefined };
 
   // Bounded lists: ?n_<list>=2 shows two pages of that list, and so on. Other parameters are kept.
@@ -331,7 +333,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
           {lc && saveLabels ? (
             <div className="mt-2 flex flex-wrap items-start justify-center gap-2">
               <SaveControl variant="hero" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
-              {bookmarkScope ? (
+              {bookmarkScope && lc.signedIn ? (
                 <SaveControl variant="hero" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
               ) : null}
             </div>
@@ -394,7 +396,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5" open={perekOpen}>
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
                   <span>{t("jumpPerek")}</span>
-                  <span className="text-[13px] font-normal text-slate-600">1–{perekChapters} <span aria-hidden="true">▾</span></span>
+                  <span className="text-[13px] font-normal text-slate-600">{perekNow !== null && perekNow >= 1 && perekNow <= perekChapters ? <><bdi className="font-semibold text-[#0e2445]">{perekNow}</bdi>{" · "}</> : null}1–{perekChapters} <span aria-hidden="true">▾</span></span>
                 </summary>
                 <div dir={TORAH_ORDER_DIR} className="flex flex-wrap gap-2 pb-2 pt-1" role="group" aria-label={t("jumpPerek")}>
                   {Array.from({ length: perekChapters }, (_, i) => i + 1).map((n) => (
@@ -678,6 +680,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
             ) : null}
 
             {pageSections.map((x) => {
+              // Progressive disclosure: the main text is open; the other sections open on request, when asked for by a link or
+              // "Show more", or when they are the only section.
+              const openRole = (role: string) =>
+                role === "main" || pageSections.length === 1 || Object.keys(sp).some((k) => k === `n_${role}` || k.startsWith(`n_${role}-`)) ? true : undefined;
               const card = (e: Entry) => {
                 const item = e.item;
                 const isFeatured = Boolean(req && view.featured?.item.resource.id === item.resource.id && x.role !== "commentary");
@@ -698,10 +704,13 @@ export default async function WorkPage({ params, searchParams }: Props) {
               };
               const byRelevance = req && (x.role === "main" || x.role === "additional");
               return (
-                <section key={x.role} id={`sec-${x.role}`} className="mt-6 scroll-mt-6" aria-labelledby={`sec-${x.role}-h`}>
-                  <h2 id={`sec-${x.role}-h`} className="border-b border-[rgba(196,143,42,.42)] pb-1 font-serif text-xl text-[#0e2445]">
-                    {t(ROLE_HEADING[x.role])} {roleCount(x) > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: roleCount(x) })}</span> : null}
-                  </h2>
+                <details key={x.role} id={`sec-${x.role}`} open={openRole(x.role)} className="group mt-6 scroll-mt-6">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-[rgba(196,143,42,.42)] pb-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                    <h2 id={`sec-${x.role}-h`} className="font-serif text-xl text-[#0e2445]">
+                      {t(ROLE_HEADING[x.role])} {roleCount(x) > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: roleCount(x) })}</span> : null}
+                    </h2>
+                    <span aria-hidden="true" className="text-[14px] text-slate-600 transition-transform group-open:rotate-180">▾</span>
+                  </summary>
                   {byRelevance ? (
                     GROUPS.map((g) => {
                       const fullList = orderRows(x.items.filter((i) => i.relevance === g.relevance));
@@ -741,9 +750,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       </div>
                     ))
                   )}
-                </section>
+                </details>
               );
             })}
+            <OpenOnHash />
           </>
         ) : null}
 

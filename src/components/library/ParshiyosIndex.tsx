@@ -8,10 +8,13 @@ import { parshaRange, type Parsha } from "@/lib/library/parshiyos";
  */
 export default function ParshiyosIndex({ parshiyos, base, locale, heading, selected }: { parshiyos: Parsha[]; base: string; locale: string; heading: string; selected: string | null }) {
   return (
-    <section aria-labelledby="parshiyos-h" className="mt-8">
-      <h2 id="parshiyos-h" className="font-serif text-2xl text-[#0e2445]">
-        {heading} <span className="text-[16px] text-slate-600">· {parshiyos.length}</span>
-      </h2>
+    <details open={selected ? true : undefined} aria-labelledby="parshiyos-h" className="mt-6 rounded-2xl border border-[#e1e5ec] bg-white px-4 py-1">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+        <h2 id="parshiyos-h" className="font-serif text-2xl text-[#0e2445]">
+          {heading} <span className="text-[16px] text-slate-600">· {parshiyos.length}</span>
+        </h2>
+        <span aria-hidden="true" className="text-[14px] text-slate-600">▾</span>
+      </summary>
       <ul dir={TORAH_ORDER_DIR} className="mt-3 grid grid-cols-2 gap-2 min-[480px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-6">
         {parshiyos.map((p) => (
           <li key={p.slug}>
@@ -29,6 +32,7 @@ export default function ParshiyosIndex({ parshiyos, base, locale, heading, selec
           </li>
         ))}
       </ul>
-    </section>
+      <div className="pb-3" />
+    </details>
   );
 }
