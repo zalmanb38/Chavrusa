@@ -647,3 +647,19 @@ header.royal-header .locale-seg[aria-pressed="true"] {
     align-items: center;
   }
 }
+
+/* Homepage hero, approved Option B (Royal): the photograph runs the full width under a soft wash. */
+.cl-hero-wash { background: linear-gradient(to right, var(--background) 30%, color-mix(in srgb, var(--background) 85%, transparent) 50%, color-mix(in srgb, var(--background) 25%, transparent)); }
+[dir="rtl"] .cl-hero-wash { transform: scaleX(-1); }
+/* On mid-width screens the text reaches further across the picture, so the paper side reaches further too. */
+@media (max-width: 1023px) { .cl-hero-wash { background: linear-gradient(to right, var(--background) 45%, color-mix(in srgb, var(--background) 90%, transparent) 70%, color-mix(in srgb, var(--background) 45%, transparent)); } }
+
+/* Quieter and warmer than the original: muted, lightly sepia, under a champagne-and-gold veil. */
+.cl-hero .cl-hero-photo { filter: grayscale(0.7) sepia(0.28) contrast(0.96) blur(2.5px); }
+.cl-hero .cl-hero-tint { background: linear-gradient(120deg, rgba(185, 138, 46, 0.1), rgba(18, 40, 79, 0.16)); }
+.cl-hero { border-bottom: 1px solid color-mix(in srgb, var(--brass) 45%, transparent); }
+
+@media (prefers-color-scheme: dark) {
+  .cl-hero .cl-hero-photo { filter: grayscale(0.7) sepia(0.3) brightness(0.55) blur(3px); }
+}
+

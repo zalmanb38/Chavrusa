@@ -99,41 +99,17 @@ export default async function HomePage({
           and would otherwise leave the frame feathered.
           Take the blur off only when a real photograph replaces this
           file, not when someone decides the hero looks soft. */}
-      <div className="relative h-[230px] w-full overflow-hidden sm:hidden">
-        <Image
-          src="/photos/p1-gemara-shtender.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          priority
-          aria-hidden
-          className="halftone scale-105 object-cover object-[60%_45%] blur-[2.5px]"
-        />
+      <div className="cl-hero relative h-[230px] w-full overflow-hidden sm:hidden">
+        <Image src="/photos/p1-gemara-shtender.jpg" alt="" fill sizes="100vw" priority aria-hidden className="cl-hero-photo scale-105 object-cover object-[60%_45%]" />
+        <div className="cl-hero-tint absolute inset-0" />
       </div>
 
-      <section className="royal-hero relative isolate overflow-hidden border-b-2 border-brass bg-[#0a1a31] text-white">
-        <Image
-          src="/photos/p1-gemara-shtender.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          aria-hidden
-          className="-z-10 hidden scale-105 object-cover object-[70%_40%] blur-[3px] sm:block"
-        />
-        {/* Paper over the reading side, photograph over the far side.
-            Mirrored for Hebrew, where the reading side is the right. */}
-        <div className="absolute inset-0 -z-10 hidden bg-linear-to-r from-[#0a1a31] from-35% via-[#0a1a31]/85 to-[#0e2445]/45 sm:block rtl:bg-linear-to-l" />
-        {/* The band is only as tall as what is in it. It carried 112px
-            of padding top and bottom, which on a wide screen put a
-            screen's worth of empty paper above the verse and below the
-            free line, and pushed the section under it off the fold for
-            no one's benefit. */}
+      <section className="cl-hero relative isolate overflow-hidden">
+        <Image src="/photos/p1-gemara-shtender.jpg" alt="" fill sizes="100vw" aria-hidden className="cl-hero-photo -z-20 hidden scale-105 object-cover object-[70%_40%] sm:block" />
+        <div className="cl-hero-tint absolute inset-0 -z-10 hidden sm:block" />
+        {/* Paper over the reading side, photograph over the far side. Mirrored for Hebrew. */}
+        <div className="cl-hero-wash absolute inset-0 -z-10 hidden sm:block" />
         <div className="mx-auto w-full max-w-[1240px] px-6 pt-9 pb-10 sm:px-14 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
-          {/* Wide enough for the headline to hold one line in every
-              language. The measure that matters for reading is on the
-              lead paragraph, which keeps its own; capping the whole
-              column at it was what broke the headline in two and left
-              the right half of the band empty. */}
           <div className="flex max-w-[44em] flex-col items-start gap-4">
           {/*
             Pirkei Avos 1:6. The nikud is part of the text and must not be
@@ -144,7 +120,7 @@ export default async function HomePage({
           <p
             lang="he"
             dir="rtl"
-            className="text-[25px] text-[#e8cd8a]"
+            className="text-[25px] text-brass-deep dark:text-brass-tint"
           >
             וּקְנֵה לְךָ חָבֵר
           </p>
@@ -163,21 +139,20 @@ export default async function HomePage({
           <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
             <Link
               href="/signup"
-              className="rounded-full bg-[#d9b25f] px-[22px] py-[11px] text-[15px] font-semibold text-[#0a1a31] hover:bg-[#e8cd8a]"
+              className="bg-primary px-[22px] py-[11px] text-[15px] font-semibold text-primary-foreground hover:bg-slate-600"
             >
               {t("getStarted")}
             </Link>
             <Link
               href="/browse"
-              className="rounded-full border border-brass-tint/70 px-[22px] py-[11px] text-[15px] text-white hover:bg-white/10"
+              className="border border-border bg-background/85 px-[22px] py-[11px] text-[15px] hover:bg-surface"
             >
               {t("browseChavrusas")}
             </Link>
           </div>
 
-          <p className="text-[13px] text-[#e8cd8a]">{t("heroReassurance")}</p>
-        </div>
-
+          <p className="text-[13px] text-muted">{t("heroReassurance")}</p>
+          </div>
         </div>
       </section>
 
