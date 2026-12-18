@@ -22,12 +22,15 @@ Editorial order still for review: Halacha (work and Chelek specific), Chassidus,
 ## Outstanding roadmap requirement
 - **Today's Learning**: not built, nothing in the code or copy. Remains an open Master Roadmap requirement; do not drop it.
 
-## Deferred to a future cycle (not started)
-- Mishnah-level exact links for Pirush HaMishnayos (needs a gap-aware structure: Sefaria has Mishnayos with no comment).
-- Standardized subject section navigation across every subject; compact dropdowns for Daf, Parsha and long reference lists beyond the Perek picker.
-- Grouping alternate editions and language versions; advanced-filters panel; simplifying single-resource Sefer pages and duplicate breadcrumbs.
-- Mobile Browse filter overflow, crowded signed-in navigation, Requests layout, Learning Center overview duplication, recurring seder form, profile form organization, page titles.
-- Signed-in production verification (needs two synthetic accounts, see below).
+## Remaining Library and site improvements (preserved for the next cycle; none started)
+- Editorial ordering: Halacha (work- and Chelek-specific), Chassidus (author- and Sefer-specific), grouping of supercommentaries, translations and modern editions (the lists are in `commentary-order.json`).
+- Compact filters panel (format, language, edition, active filters shown); compact Daf and Amud selectors (approved); standardized subject section navigation; compact dropdowns for Parsha and long reference lists.
+- Reference-specific Meforshim where verified mappings exist, without implying exact coverage where unavailable.
+- Resource counts that mislead, and ambiguous resource titles, corrected without deleting resources.
+- Grouping alternate editions and language versions; simplifying single-resource Sefer pages and duplicate breadcrumbs.
+- Mishnah-level exact links for Pirush HaMishnayos (needs a gap-aware structure).
+- Mobile Browse filter overflow (needs a signed-in view with member data), crowded signed-in navigation, Requests layout, Learning Center overview duplication, recurring seder form, profile form organization, page titles.
+- **Today's Learning** (open Master Roadmap requirement, not built).
 
 ## Signed-in production testing (owned by this session)
-Migrations 0070-0072 and 0074 are applied. There is no test-account flag in production. A public profile link does not exist, and a member with Looking off cannot be found by a stranger (0070), so two Looking-off accounts cannot start a connection through the site. Needs an owner decision (see the report); no accounts have been created, the digest is untouched.
+Migrations 0070-0072 and 0074 are applied. No test-account flag exists in production, and no public profile link exists. Owner chose Option A (2026-12-18): two synthetic accounts, Looking off, notifications off; Test B turns Looking on only for the shortest time needed to receive Test A's request, then off again, even if the test fails. Waits for CCC and Dot to confirm the weekly digest test and the cleanup of its temporary settings. No real members contacted; no deletes; no digest run.
