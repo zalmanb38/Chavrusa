@@ -11,6 +11,7 @@ import { buildWeeklyDigestEmail } from "@/lib/weekly-digest-email";
 import { TOPIC_KEYS } from "@/lib/profile-options";
 import { routing } from "@/i18n/routing";
 import { unsubscribeToken } from "@/lib/unsubscribe";
+import { digestDelivery, digestRecipientAllowed } from "@/lib/digest-recipients";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +50,13 @@ export async function GET(request: Request) {
     return NextResponse.json({ skipped: "disabled" });
   }
 
+  // Fail closed: without an explicit recipient allow-list (controlled test) or
+  // the explicit unrestricted switch, nothing is opened and nobody is emailed.
+  const delivery = digestDelivery(process.env);
+  if (delivery.mode === "closed") {
+    return NextResponse.json({ skipped: "no_recipient_allowlist" });
+  }
+
   let admin;
   try {
     admin = createAdminClient();
@@ -77,6 +85,7 @@ export async function GET(request: Request) {
     overflow: Math.max(0, edition.pending - edition.ids.length),
     lateMinutes: Math.max(0, Math.floor((Date.now() - scheduled) / 60000)),
     skipped: edition.candidates - edition.pending,
+    notAllowlisted: 0,
     accepted: 0,
     failed: 0,
     uncertain: 0,
@@ -101,6 +110,12 @@ export async function GET(request: Request) {
       }
       if (row.recipient_id !== id || !row.email || !(row.new_member_count > 0)) {
         totals.skipped++;
+        continue;
+      }
+      // Not on the allow-list: leave the claim untouched so a later, wider run
+      // can still send it. Counted without naming anyone.
+      if (!digestRecipientAllowed(delivery, row.email)) {
+        totals.notAllowlisted++;
         continue;
       }
       const locale = preferredLocale(row.languages);
