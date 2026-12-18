@@ -45,7 +45,7 @@ async function cookiesFor(m) {
 }
 
 const results = [];
-const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ? "PASS" : "FAIL"} ${name}${ok ? "" : "  [" + redact(String(detail)).slice(0, 200) + "]"}`); };
+const check = (name, ok, detail = "") => { results.push(ok); console.log(`${ok ? "PASS" : "FAIL"} ${name}${ok ? "" : "  [" + redact(String(detail)).slice(0, 200) + "]"}`); if (!ok) console.log(`::error::${name} [${redact(String(detail)).slice(0, 300).replace(/\n/g, " ")}]`); };
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox"] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function pageFor(m) {
