@@ -3,6 +3,7 @@ import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
 import { permanentDefaultRedirect } from "./lib/locale-redirect";
+import { countryDefaultLocale, hasLocalePrefix, LOCALE_COOKIE } from "./lib/geo-locale";
 import { AGE_GATE_PATH, AGE_OK_COOKIE, ageGateApplies } from "./lib/age-gate";
 
 const handleI18nRouting = createIntlMiddleware(routing);
@@ -11,6 +12,15 @@ export async function proxy(request: NextRequest) {
   // The OAuth/email-confirmation callback is a locale-agnostic route
   // handler; skip locale rewriting so the `code` query param survives.
   const isAuthCallback = request.nextUrl.pathname.startsWith("/auth/");
+  // First visit to a bare path with no remembered language: choose by country (Israel Hebrew, France French, otherwise English).
+  // An explicit language in the URL and a saved choice are never overridden, so nobody is bounced after picking a language.
+  if (
+    !isAuthCallback &&
+    !hasLocalePrefix(request.nextUrl.pathname, routing.locales) &&
+    !request.cookies.get(LOCALE_COOKIE)
+  ) {
+    request.cookies.set(LOCALE_COOKIE, countryDefaultLocale(request.headers.get("x-vercel-ip-country")));
+  }
   const response = isAuthCallback
     ? NextResponse.next()
     : permanentDefaultRedirect(request, handleI18nRouting(request));

@@ -110,18 +110,9 @@ export default async function NavBar({
         </Link>
 
         {/* ── Wide screens: everything on the one row ──────────────── */}
-        <div className="nav-bar-row hidden items-center gap-5 xl:flex 2xl:gap-6">
+        <div className="nav-bar-row hidden items-center gap-6 xl:flex 2xl:gap-8">
           {renderLinks()}
-          {signedIn ? (
-            <LogoutButton />
-          ) : (
-            <Link
-              href="/signup"
-              className="whitespace-nowrap bg-primary px-4 py-1.5 text-[14.5px] font-semibold text-primary-foreground hover:bg-slate-600"
-            >
-              {t("signup")}
-            </Link>
-          )}
+          {signedIn ? <LogoutButton /> : null}
           <LocaleSwitcher />
           <ThemeToggle />
         </div>
@@ -154,18 +145,6 @@ export default async function NavBar({
             {renderLinks("menu")}
             {signedIn && <LogoutButton className={chipClass} />}
           </div>
-
-          {signedIn ? null : (
-            /* Full width on a phone, where it's the one line of the menu
-               that should carry weight; in the bar it sits in the row
-               with everything else. */
-            <Link
-              href="/signup"
-              className="w-full bg-primary px-5 py-1.5 text-center text-[14.5px] font-semibold text-primary-foreground hover:bg-slate-600 sm:w-auto"
-            >
-              {t("signup")}
-            </Link>
-          )}
 
           <div className="flex flex-wrap items-center gap-3">
             <LocaleSwitcher />
