@@ -162,7 +162,7 @@ export default function MessageThread({
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1 border-t-2 border-border pt-3">
         <h2 className="text-[17px] font-semibold">{t("title")}</h2>
-        <p className="text-[12.5px] text-muted">{t("hint")}</p>
+        <p className="text-[13px] text-muted">{t("hint")}</p>
       </div>
 
       {messages.length === 0 ? (
@@ -190,7 +190,7 @@ export default function MessageThread({
                       interface keeps its own punctuation at its own end. */}
                   <UserText>{message.body}</UserText>
                 </div>
-                <span className="text-[11px] text-muted">
+                <span className="text-[13px] text-muted">
                   {format.dateTime(new Date(message.created_at), {
                     dateStyle: "medium",
                     timeStyle: "short",
@@ -221,7 +221,7 @@ export default function MessageThread({
           className="border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:outline-none"
         />
         <div className="flex items-center justify-between gap-3">
-          <span className="text-[11px] text-muted">
+          <span className="text-[13px] text-muted">
             {body.length}/{MAX_MESSAGE_LENGTH}
           </span>
           <button

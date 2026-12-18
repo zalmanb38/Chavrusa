@@ -14,7 +14,7 @@ const selectClass =
   "w-full border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none";
 
 // Matches the label voice used by the rest of the filter bar.
-const labelClass = "text-[11.5px] tracking-[0.14em] text-muted uppercase";
+const labelClass = "text-[13px] tracking-[0.14em] text-muted uppercase";
 
 /**
  * The Browse-side cascade. Filters only on country, region and city — the

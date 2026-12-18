@@ -45,7 +45,7 @@ export default function SafetyReminder({
           href="/safety"
           target="_blank"
           rel="noopener"
-          className="mt-1 inline-block text-[12.5px] text-primary underline underline-offset-[3px] hover:text-accent"
+          className="mt-1 inline-block text-[13px] text-primary underline underline-offset-[3px] hover:text-accent"
         >
           {t("link")}
         </Link>

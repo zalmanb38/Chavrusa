@@ -70,7 +70,7 @@
     "faq": "FAQ",
     "about": "À propos",
     "unreadMessages": "{count, plural, one {# message non lu} other {# messages non lus}}",
-    "menu": "Menu",
+    "menu": "Menu",
     "myLearning": "Mon apprentissage",
     "themeToDark": "Passer au mode sombre",
     "themeToLight": "Passer au mode clair"
@@ -1120,7 +1120,7 @@
     "navLabel": "Chavrouta IA",
     "title": "Chavrouta d'étude IA",
     "notRabbi": "Ceci est une aide à l'étude fondée sur l'IA, pas un rabbin. Elle peut se tromper et ne tranche aucune question de Halakha. Pour toute question pratique, demandez à votre rabbin.",
-    "intro": "Demandez où trouver un sujet ou un sefer dans la bibliothèque de Torah, dans quel ordre l'étudier, ou des questions de révision.",
+    "intro": "Demandez où trouver un sujet ou un sefer, obtenez un plan d'étude ou une présentation du sujet, ou des questions de révision pour votre chavrusa.",
     "consentTitle": "Avant de commencer",
     "consentSend": "Votre question est envoyée à Anthropic, l'entreprise qui fournit le modèle d'IA. Votre nom et votre profil ne sont pas transmis : n'indiquez donc pas de données personnelles dans votre question.",
     "consentStore": "Chavrusa Link n'enregistre ni vos questions ni les réponses et ne les utilise pas pour entraîner une IA. Nous conservons seulement votre accord, le nombre de questions et leur coût de traitement.",
@@ -1142,6 +1142,21 @@
     "unavailable": "La Chavrouta IA n'est pas disponible pour le moment. Veuillez réessayer plus tard.",
     "privacyTitle": "Chavrouta d'étude IA",
     "privacyBody": "Si vous acceptez d'utiliser la Chavrouta d'étude IA, la question que vous saisissez est envoyée à Anthropic, notre fournisseur de modèle d'IA, pour produire une réponse. Nous n'envoyons ni votre nom ni votre profil. Nous n'enregistrons ni les questions ni les réponses. Nous conservons votre accord, le nombre de questions et leur coût de traitement, supprimés avec votre compte. Vous pouvez retirer votre accord à tout moment sur la page Chavrouta IA.",
-    "termsBody": "La Chavrouta d'étude IA est une aide à l'étude. Elle peut se tromper. Elle n'est pas un rabbin et ne tranche aucune question de Halakha. Vérifiez chaque réponse dans les sources et consultez votre rabbin avant d'agir."
+    "termsBody": "La Chavrouta d'étude IA est une aide à l'étude. Elle peut se tromper. Elle n'est pas un rabbin et ne tranche aucune question de Halakha. Vérifiez chaque réponse dans les sources et consultez votre rabbin avant d'agir.",
+    "modeLabel": "Que souhaitez-vous faire ?",
+    "modeFind": "Trouvez des sources de Torah",
+    "modePlan": "Créez un plan d'étude",
+    "modeExplain": "Comprenez un sujet",
+    "modeReview": "Révisez et pratiquez",
+    "levelLabel": "Niveau d'étude",
+    "levelBeginner": "Débutant",
+    "levelIntermediate": "Intermédiaire",
+    "levelAdvanced": "Avancé",
+    "referenceLabel": "Chapitre ou référence (facultatif)",
+    "referencePlaceholder": "Par exemple : Perek 2, ou 2a",
+    "answerTitle": "Guide rédigé par l'IA",
+    "backgroundTitle": "Contexte général (rédigé par l'IA, ne provient pas des sources)",
+    "questionsTitle": "Questions de révision (rédigées par l'IA)",
+    "reminder": "Étudiez dans les sources originales et discutez-en avec votre chavrusa."
   }
 }

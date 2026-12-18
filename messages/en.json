@@ -70,7 +70,7 @@
     "faq": "FAQ",
     "about": "About",
     "unreadMessages": "{count, plural, =1 {# unread message} other {# unread messages}}",
-    "menu": "Menu",
+    "menu": "Menu",
     "myLearning": "My Learning",
     "themeToDark": "Switch to dark mode",
     "themeToLight": "Switch to light mode"
@@ -1120,7 +1120,7 @@
     "navLabel": "AI Chavrusa",
     "title": "AI Learning Chavrusa",
     "notRabbi": "This is an AI study aid, not a rabbi. It can make mistakes and does not give halachic rulings. For any practical question, ask your rabbi.",
-    "intro": "Ask where to find a topic or sefer in the Torah Library, what order to learn it in, or for review questions.",
+    "intro": "Ask where to find a topic or sefer, get a learning plan or an orientation, or get review questions for your chavrusa.",
     "consentTitle": "Before you start",
     "consentSend": "Your question is sent to Anthropic, the company that provides the AI model. Your name and profile are not sent with it, so please do not include personal details in your question.",
     "consentStore": "Chavrusa Link does not save your questions or the answers, and does not use them to train AI. We keep only your agreement, the number of questions, and their processing cost.",
@@ -1142,6 +1142,21 @@
     "unavailable": "The AI Chavrusa is not available right now. Please try again later.",
     "privacyTitle": "AI Learning Chavrusa",
     "privacyBody": "If you agree to use the AI Learning Chavrusa, the question you type is sent to Anthropic, our AI model provider, to produce an answer. We do not send your name or profile with it. We do not save questions or answers. We keep your agreement, the number of questions and their processing cost, which are deleted with your account. You can withdraw your agreement at any time on the AI Chavrusa page.",
-    "termsBody": "The AI Learning Chavrusa is a study aid. It can be wrong. It is not a rabbi and gives no halachic ruling. Check every answer in the sources and ask your rabbi before acting."
+    "termsBody": "The AI Learning Chavrusa is a study aid. It can be wrong. It is not a rabbi and gives no halachic ruling. Check every answer in the sources and ask your rabbi before acting.",
+    "modeLabel": "What would you like to do?",
+    "modeFind": "Find Torah sources",
+    "modePlan": "Create a learning plan",
+    "modeExplain": "Understand a topic",
+    "modeReview": "Review and practice",
+    "levelLabel": "Learning level",
+    "levelBeginner": "Beginner",
+    "levelIntermediate": "Intermediate",
+    "levelAdvanced": "Advanced",
+    "referenceLabel": "Chapter or reference (optional)",
+    "referencePlaceholder": "For example: Perek 2, or 2a",
+    "answerTitle": "AI-written guide",
+    "backgroundTitle": "General background (written by the AI, not from the sources)",
+    "questionsTitle": "Review questions (written by the AI)",
+    "reminder": "Learn from the original sources, and talk it through with your chavrusa."
   }
 }

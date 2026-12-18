@@ -14,7 +14,7 @@ export default async function LearningHeader({ active, title, intro, bare = fals
   return (
     <section className="library-pattern pb-5 pt-4 text-white">
       <div className="mx-auto max-w-6xl px-6 text-center sm:px-10 lg:px-14">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#e8cd8a]">{t("kicker")}</p>
+        <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-[#e8cd8a]">{t("kicker")}</p>
         <h1 className="font-serif text-3xl leading-tight sm:text-4xl">{title}</h1>
         {intro ? <p className="mx-auto mt-1 max-w-2xl text-[15px] leading-snug text-slate-200">{intro}</p> : null}
         {bare ? null : <nav aria-label={t("tabsLabel")} className="mt-3 flex flex-wrap justify-center gap-2">

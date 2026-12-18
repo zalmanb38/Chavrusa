@@ -116,7 +116,7 @@ function Dial({
       </svg>
       <span
         aria-hidden="true"
-        className={`absolute inset-0 flex items-center justify-center text-[10.5px] font-semibold ${
+        className={`absolute inset-0 flex items-center justify-center text-[13px] font-semibold ${
           complete ? "text-sage-deep" : ""
         }`}
       >

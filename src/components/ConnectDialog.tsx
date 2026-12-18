@@ -131,7 +131,7 @@ export default function ConnectDialog({
   }
 
   const heading =
-    "mb-1 mt-4 border-s-[3px] ps-2.5 text-[12.5px] tracking-[0.08em] uppercase rtl:text-sm rtl:tracking-normal rtl:normal-case";
+    "mb-1 mt-4 border-s-[3px] ps-2.5 text-[13px] tracking-[0.08em] uppercase rtl:text-sm rtl:tracking-normal rtl:normal-case";
 
   const dialog = (
     <dialog

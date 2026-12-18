@@ -147,6 +147,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const ed = (first(sp.ed) ?? "").slice(0, 80);
   const sec = (first(sp.sec) ?? "").slice(0, 80);
   const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
+  const entryNow = LIVE.structures.works[work.id] as { kind?: string; chapters?: number[] } | undefined;
+  const perekChapters = (perekFields || work.category === "Mishnah") && t.has("jumpPerek") && entryNow && entryNow.kind !== "amud" && entryNow.kind !== "sections" && Array.isArray(entryNow.chapters) ? entryNow.chapters.length : 0;
+  const perekNow = /^[0-9]{1,3}/.test(refRaw) ? Number.parseInt(refRaw, 10) : null;
+  const perekOpen = perekNow !== null ? true : undefined;
   const state: LibraryState = { ref: refRaw || undefined, format, lang, ed: ed || undefined, sec: sec || undefined };
 
   // Bounded lists: ?n_<list>=2 shows two pages of that list, and so on. Other parameters are kept.
@@ -384,6 +388,22 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 {t("jumpGo")}
               </button>
             </div>
+
+            {perekChapters > 1 ? (
+              <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5" open={perekOpen}>
+                <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                  <span>{t("jumpPerek")}</span>
+                  <span className="text-[13px] font-normal text-slate-600">1–{perekChapters} <span aria-hidden="true">▾</span></span>
+                </summary>
+                <div className="flex flex-wrap gap-2 pb-2 pt-1" role="group" aria-label={t("jumpPerek")}>
+                  {Array.from({ length: perekChapters }, (_, i) => i + 1).map((n) => (
+                    <Link key={n} href={`${base}${stateQuery(state, { ref: String(n) })}`} aria-current={perekNow === n ? "true" : undefined} className={`${chip(perekNow === n)} min-w-10 justify-center`}>
+                      {n}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ) : null}
 
             {view.refStatus === "ambiguous-daf" && view.ambiguousDaf ? (
               <div role="status" className="mt-4 rounded-xl border border-dashed border-[#7a5713] bg-[#fbf3df] p-4">

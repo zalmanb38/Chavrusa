@@ -216,7 +216,7 @@ export default async function ProfilePage({
                 signed up with, and it is only ever your own, never
                 anyone else's, at any match status. */}
             <section className="flex flex-col gap-1 border-t border-border pt-5">
-              <h2 className="text-[11.5px] tracking-[0.14em] text-muted uppercase">
+              <h2 className="text-[13px] tracking-[0.14em] text-muted uppercase">
                 {tAccount("emailLabel")}
               </h2>
               <p dir="ltr" className="text-[15px]">

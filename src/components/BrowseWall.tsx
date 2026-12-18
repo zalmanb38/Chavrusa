@@ -33,7 +33,7 @@ export type PreviewCard = {
 
 // "Label — the only chrome voice": 11px here, matching ProfileDetails'
 // own field labels rather than the page's section labels.
-const labelClass = "text-[11px] tracking-[0.14em] text-muted uppercase";
+const labelClass = "text-[13px] tracking-[0.14em] text-muted uppercase";
 
 /**
  * What a signed-out visitor gets at /browse.
@@ -213,7 +213,7 @@ export default async function BrowseWall({
                   <span className="text-[17px] leading-tight">
                     {topicNameEn(topic)}
                   </span>
-                  <span className="mt-1.5 text-[12.5px] text-muted">
+                  <span className="mt-1.5 text-[13px] text-muted">
                     {t("previewLearners", { count: learners })}
                   </span>
                 </div>

@@ -110,7 +110,7 @@ export default function ProfileDialog({
   }, [onClose]);
 
   // "Label — the only chrome voice": small, wide tracking, uppercase.
-  const labelClass = "text-[11px] tracking-[0.14em] text-muted uppercase";
+  const labelClass = "text-[13px] tracking-[0.14em] text-muted uppercase";
   // Reused rather than a new string: the profile form already calls an
   // unanswered question this, in all four languages.
   const unanswered = tProfile("levelUnset");

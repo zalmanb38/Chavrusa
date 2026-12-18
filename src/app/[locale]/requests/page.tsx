@@ -161,9 +161,9 @@ function EmptyState({
  */
 function QuietHead({ title, count }: { title: string; count: number }) {
   return (
-    <h2 className="flex items-baseline gap-2 text-[12.5px] font-semibold tracking-[0.08em] text-muted uppercase">
+    <h2 className="flex items-baseline gap-2 text-[13px] font-semibold tracking-[0.08em] text-muted uppercase">
       {title}
-      <span className="text-[12px] font-normal tracking-normal text-neutral-400 normal-case">
+      <span className="text-[13px] font-normal tracking-normal text-neutral-400 normal-case">
         · {count}
       </span>
     </h2>
@@ -414,7 +414,7 @@ export default async function RequestsPage({
                         <span className="text-[13px] text-muted">
                           <ProfileLocation profile={row.requester} />
                         </span>
-                        <span className="text-[12.5px] text-neutral-400">
+                        <span className="text-[13px] text-neutral-400">
                           {t(asked.key, { count: asked.count })}
                         </span>
                       </div>
@@ -503,7 +503,7 @@ export default async function RequestsPage({
                             column: unread messages are a fact about the
                             person, not a third button. */}
                         {unread > 0 && (
-                          <span className="bg-brass-tint px-2 py-0.5 text-[12px] font-semibold text-brass-deep">
+                          <span className="bg-brass-tint px-2 py-0.5 text-[13px] font-semibold text-brass-deep">
                             {t("unreadCount", { count: unread })}
                           </span>
                         )}

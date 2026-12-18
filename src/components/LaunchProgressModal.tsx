@@ -194,7 +194,7 @@ export default function LaunchProgressModal({
               >
                 {t("heading")}
               </h2>
-              <div className="mt-2 flex flex-col gap-2 text-[12.5px] leading-normal">
+              <div className="mt-2 flex flex-col gap-2 text-[13px] leading-normal">
                 <p className="text-muted">{t("body1")}</p>
                 <p className="font-semibold text-brass-deep">{t("body2")}</p>
                 <p className="text-muted">{t("body3")}</p>
@@ -203,7 +203,7 @@ export default function LaunchProgressModal({
 
             <div className="flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="flex items-center gap-1 text-[12px]">
+                <span className="flex items-center gap-1 text-[13px]">
                   <MemberIcon className="size-[12px] text-brass-deep" />
                   {t("joinedCount", { count })}
                 </span>
@@ -229,7 +229,7 @@ export default function LaunchProgressModal({
                 />
               </div>
 
-              <p className="text-[11.5px] text-muted">
+              <p className="text-[13px] text-muted">
                 {t("toGo", { remaining })}
               </p>
             </div>
@@ -244,7 +244,7 @@ export default function LaunchProgressModal({
               <ShareButton
                 tone="ink"
                 label={t("shareButton")}
-                className="justify-center text-[12.5px]"
+                className="justify-center text-[13px]"
               />
             </div>
           </div>

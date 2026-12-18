@@ -93,7 +93,7 @@ function Tag({
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-      <span className="text-[11px] tracking-[0.14em] text-muted uppercase">
+      <span className="text-[13px] tracking-[0.14em] text-muted uppercase">
         {label}
       </span>
       <span className="text-[14.5px] text-muted">
