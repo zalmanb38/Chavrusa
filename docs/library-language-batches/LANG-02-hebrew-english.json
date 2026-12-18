@@ -1,6 +1,6 @@
 {
  "batch": "LANG-02-hebrew-english",
- "count": 387,
+ "count": 388,
  "note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
  "entries": [
   {
@@ -17,6 +17,22 @@
    },
    "partial": {},
    "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 339 Hebrew segments in 1 part(s)"
+  },
+  {
+   "resourceId": "R0250",
+   "url": "https://www.sefaria.org/Sifra",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2742,
+     "segments": 2765
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 2765 Hebrew segments in 278 part(s)"
   },
   {
    "resourceId": "R0294",

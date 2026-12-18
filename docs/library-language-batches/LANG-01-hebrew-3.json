@@ -1,6 +1,6 @@
 {
  "batch": "LANG-01-hebrew-3",
- "count": 499,
+ "count": 500,
  "note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
  "entries": [
   {
@@ -1076,6 +1076,22 @@
    },
    "partial": {},
    "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 197 Hebrew segments in 3 part(s)"
+  },
+  {
+   "resourceId": "R1630",
+   "url": "https://www.sefaria.org/Chafetz_Chaim_on_Sifra",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 10,
+     "segments": 9069
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 9069 Hebrew segments in 279 part(s)"
   },
   {
    "resourceId": "R1815",

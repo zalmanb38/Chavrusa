@@ -1,6 +1,6 @@
 {
  "batch": "LANG-01-hebrew-4",
- "count": 382,
+ "count": 386,
  "note": "Verified language evidence only (Sefaria API/Chabad.org measured). Applying changes bindingOf(): re-bind per release process. Not applied.",
  "entries": [
   {
@@ -1589,6 +1589,38 @@
    "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 4933 Hebrew segments in 22 part(s)"
   },
   {
+   "resourceId": "R2769",
+   "url": "https://www.sefaria.org/Marpeh_la%27Nefesh",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 387,
+     "segments": 2666
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 2666 Hebrew segments in 22 part(s)"
+  },
+  {
+   "resourceId": "R2770",
+   "url": "https://www.sefaria.org/Tov_haLevanon",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 440,
+     "segments": 4029
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 4029 Hebrew segments in 21 part(s)"
+  },
+  {
    "resourceId": "R2771",
    "url": "https://www.sefaria.org/Notes_by_Rabbi_Yehoshua_Hartman_on_Be%27er_HaGolah",
    "language": "he",
@@ -1739,6 +1771,38 @@
     }
    },
    "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 61 Hebrew segments in 1 part(s)"
+  },
+  {
+   "resourceId": "R2788",
+   "url": "https://www.sefaria.org/Siddur_Sefard",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 2487,
+     "segments": 6799
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 6799 Hebrew segments in 214 part(s)"
+  },
+  {
+   "resourceId": "R2790",
+   "url": "https://www.sefaria.org/Shabbat_Siddur_Sefard_Linear",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {
+    "en": {
+     "segmentsWithText": 14600,
+     "segments": 14818
+    }
+   },
+   "evidence": "sefaria-v3 by actualLanguage, release check 2026-12-17: 14818 Hebrew segments in 139 part(s)"
   },
   {
    "resourceId": "R2795",

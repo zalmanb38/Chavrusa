@@ -1,6 +1,6 @@
 {
  "batch": "LANG-HOLD",
- "count": 90,
+ "count": 84,
  "entries": [
   {
    "resourceId": "R0186",
@@ -952,23 +952,6 @@
    "holdReason": "English version listed but no text matches any Hebrew segment; partial coverage cannot be confirmed"
   },
   {
-   "resourceId": "R1630",
-   "url": "https://www.sefaria.org/Chafetz_Chaim_on_Sifra",
-   "language": "he",
-   "languages": null,
-   "roles": {
-    "he": "original"
-   },
-   "partial": {
-    "en": {
-     "role": "translation",
-     "percent": 2.883597883597884
-    }
-   },
-   "evidence": "sefaria-title-versions-and-counts",
-   "holdReason": "release check 2026-12-17: could not be measured: too many parts: 279"
-  },
-  {
    "resourceId": "R2764",
    "url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar",
    "language": "he",
@@ -986,40 +969,6 @@
    "holdReason": "release check 2026-12-17: could not be measured: Unterminated string in JSON at position 4406955 (line 1 column 4406956)"
   },
   {
-   "resourceId": "R2769",
-   "url": "https://www.sefaria.org/Marpeh_la%27Nefesh",
-   "language": "he",
-   "languages": null,
-   "roles": {
-    "he": "original"
-   },
-   "partial": {
-    "en": {
-     "role": "translation",
-     "percent": 8.80210298986232
-    }
-   },
-   "evidence": "sefaria-title-versions-and-counts",
-   "holdReason": "release check 2026-12-17: could not be measured: We have no text for Marpeh la'Nefesh, Ninth Treatise on Abstinence, Introduction."
-  },
-  {
-   "resourceId": "R2770",
-   "url": "https://www.sefaria.org/Tov_haLevanon",
-   "language": "he",
-   "languages": null,
-   "roles": {
-    "he": "original"
-   },
-   "partial": {
-    "en": {
-     "role": "translation",
-     "percent": 10.720632946736472
-    }
-   },
-   "evidence": "sefaria-title-versions-and-counts",
-   "holdReason": "release check 2026-12-17: could not be measured: We have no text for Tov haLevanon, Ninth Treatise on Abstinence, Introduction."
-  },
-  {
    "resourceId": "R2774",
    "url": "https://www.sefaria.org/Notes_by_Rabbi_Yehoshua_Hartman_on_Gevurot_Hashem",
    "language": "he",
@@ -1030,40 +979,6 @@
    "partial": {},
    "evidence": "sefaria-title-versions-and-counts",
    "holdReason": "release check 2026-12-17: could not be measured: Unterminated string in JSON at position 3844281 (line 1 column 3844282)"
-  },
-  {
-   "resourceId": "R2788",
-   "url": "https://www.sefaria.org/Siddur_Sefard",
-   "language": "he",
-   "languages": null,
-   "roles": {
-    "he": "original"
-   },
-   "partial": {
-    "en": {
-     "role": "translation",
-     "percent": 35.26328184362246
-    }
-   },
-   "evidence": "sefaria-title-versions-and-counts",
-   "holdReason": "release check 2026-12-17: could not be measured: too many parts: 214"
-  },
-  {
-   "resourceId": "R2790",
-   "url": "https://www.sefaria.org/Shabbat_Siddur_Sefard_Linear",
-   "language": "he",
-   "languages": null,
-   "roles": {
-    "he": "original"
-   },
-   "partial": {
-    "en": {
-     "role": "translation",
-     "percent": 91.43665184053417
-    }
-   },
-   "evidence": "sefaria-title-versions-and-counts",
-   "holdReason": "release check 2026-12-17: could not be measured: We have no text for Shabbat Siddur Sefard Linear, Mincha Service for Shabbos and Yom Tov, Pirkei Avo"
   },
   {
    "resourceId": "R2814",
@@ -1115,22 +1030,6 @@
    },
    "evidence": "sefaria-title-versions-and-counts",
    "holdReason": "release check 2026-12-17: could not be measured: You passed 'Torah Temimah on Torah', please pass a more specific ref for this book, and try again. '"
-  },
-  {
-   "resourceId": "R0250",
-   "url": "https://www.sefaria.org/Sifra",
-   "language": null,
-   "languages": [
-    "he",
-    "en"
-   ],
-   "roles": {
-    "he": "original",
-    "en": "translation"
-   },
-   "partial": {},
-   "evidence": "sefaria-title-versions-and-counts",
-   "holdReason": "release check 2026-12-17: could not be measured: too many parts: 278"
   }
  ]
 }
