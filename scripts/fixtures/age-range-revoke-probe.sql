@@ -26,6 +26,16 @@ begin
   if (select age_range from public.profile_age_ranges where id='00000000-0000-0000-0000-000000000202') <> '41-50' then
     raise exception 'own age range not readable through the view after save';
   end if;
+  -- every option the site offers saves through save_profile with the raw column revoked (0072 + 0074)
+  declare v text;
+  begin
+    foreach v in array array['beis_medrash','kollel','18-20','21-23','24-26','27-30','31-35'] loop
+      perform public.save_profile(('{"name":"B2","age_range":"' || v || '","languages":["en"],"topics":["gemara"]}')::jsonb, '', '{}'::jsonb);
+      if (select age_range from public.profile_age_ranges where id='00000000-0000-0000-0000-000000000202') <> v then
+        raise exception 'age range % did not save', v;
+      end if;
+    end loop;
+  end;
 end $$;
 rollback;
 select 'age-range revoke probe passed' as result;
