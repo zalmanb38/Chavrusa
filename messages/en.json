@@ -95,6 +95,7 @@
     "signupEmailAlreadySent": "A confirmation email is already on its way. Check your inbox, and if it hasn't arrived, try again in a minute.",
     "googleRecoveryError": "We couldn’t sign you in with Google. Please try again.",
     "confirmationRecoveryError": "This confirmation link may have expired, already been used, or become invalid. You can request a new confirmation email.",
+    "confirmationSignInIncomplete": "We couldn't complete automatic sign-in. Your email may already be confirmed. Please try logging in. If needed, request a new confirmation email.",
     "resendConfirmationButton": "Request a new confirmation email",
     "resendConfirmationAcknowledgment": "If there’s an account waiting for confirmation at that address, you’ll receive a new email. Check your inbox and spam folder.",
     "genericError": "Something went wrong. Please try again.",
@@ -138,6 +139,8 @@
     "availability": "Additional information",
     "availabilityPlaceholder": "Post any additional information that's important for a potential Chavrusa to see",
     "saveSuccess": "Profile saved.",
+    "saveChanges": "Save changes",
+    "unsavedChanges": "Unsaved changes",
     "completeYourProfile": "Complete your profile so others can find you.",
     "requiredLegend": "marks a required field.",
     "topicsRequired": "Choose at least one subject so people can find you.",
@@ -217,7 +220,6 @@
     "lookingToggle": "I'm looking for a Chavrusa",
     "lookingHint": "Leave this checked while you're open to learning with someone new — it's what puts you in Browse and on the map. Turn it off and your profile is hidden.",
     "lookingMatchedNote": "If you're already learning with someone, you can leave this on to find a Chavrusa for a different subject.",
-    "topicsMatchedHint": "Select the subjects you're currently looking for a Chavrusa to learn.",
     "topicsUncheckHint": "Already found a Chavrusa for a subject? Please uncheck that subject unless you're looking for an additional Chavrusa for that subject."
   },
   "ProfileSections": {

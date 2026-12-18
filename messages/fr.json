@@ -95,6 +95,7 @@
     "signupEmailAlreadySent": "Un e-mail de confirmation est déjà en route. Vérifiez votre boîte de réception et, s'il n'arrive pas, réessayez dans une minute.",
     "googleRecoveryError": "La connexion avec Google a échoué. Veuillez réessayer.",
     "confirmationRecoveryError": "Ce lien de confirmation a peut-être expiré, a déjà été utilisé ou n’est plus valide. Vous pouvez demander un nouvel e-mail de confirmation.",
+    "confirmationSignInIncomplete": "Nous n'avons pas pu terminer la connexion automatique. Votre adresse e-mail est peut-être déjà confirmée. Essayez de vous connecter. Au besoin, demandez un nouvel e-mail de confirmation.",
     "resendConfirmationButton": "Demander un nouvel e-mail de confirmation",
     "resendConfirmationAcknowledgment": "Si un compte associé à cette adresse est en attente de confirmation, vous recevrez un nouvel e-mail. Vérifiez votre boîte de réception et vos courriers indésirables.",
     "genericError": "Une erreur s'est produite. Veuillez réessayer.",
@@ -138,6 +139,8 @@
     "availability": "Informations complémentaires",
     "availabilityPlaceholder": "Toute information supplémentaire qu'un chavrusa potentiel devrait voir",
     "saveSuccess": "Profil enregistré.",
+    "saveChanges": "Enregistrer les modifications",
+    "unsavedChanges": "Modifications non enregistrées",
     "completeYourProfile": "Complétez votre profil pour que d'autres puissent vous trouver.",
     "requiredLegend": "indique un champ obligatoire.",
     "topicsRequired": "Choisissez au moins un sujet pour que les autres puissent vous trouver.",
@@ -217,7 +220,6 @@
     "lookingToggle": "Je cherche un chavrusa",
     "lookingHint": "Laissez cette case cochée tant que vous êtes ouvert à étudier avec quelqu'un de nouveau — c'est elle qui vous fait apparaître dans la recherche et sur la carte. Désactivez-la et votre profil n'est plus visible.",
     "lookingMatchedNote": "Si vous étudiez déjà avec quelqu'un, vous pouvez laisser cette option activée pour trouver un chavrusa pour un autre sujet.",
-    "topicsMatchedHint": "Cochez les sujets pour lesquels vous cherchez actuellement un chavrusa.",
     "topicsUncheckHint": "Vous avez déjà trouvé un chavrusa pour un sujet ? Décochez ce sujet, sauf si vous cherchez un autre chavrusa pour le même sujet."
   },
   "ProfileSections": {

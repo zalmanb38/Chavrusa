@@ -156,7 +156,6 @@ export default async function ProfilePage({
     { id: "sec-subjects", key: "subjects", status: markFor("subjects") },
     { id: "sec-more", key: "more", status: markFor("location") },
     { id: "sec-contact", key: "contact", status: markFor("contact") },
-    { id: "sec-email", key: "email", status: "none" },
     { id: "sec-notifications", key: "notifications", status: markFor("phone") },
     { id: "sec-photo", key: "photo", status: markFor("photo") },
   ];
@@ -206,46 +205,20 @@ export default async function ProfilePage({
 
           <div className="flex flex-col gap-6">
 
-            <section id="sec-email" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
-            <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("email")}</h2>
-            {/* The next screen after an OAuth round-trip, so this is
-                where the one-time linking notice lands. */}
-            <Suspense fallback={null}>
-              <AccountLinkedBanner />
-            </Suspense>
-
-            {/* The address is the account's identity, so changing it is
-                an auth operation, not a profile edit — it lives in
-                auth.users and moves only after the confirmation link is
-                clicked. Shown because people forget which address they
-                signed up with, and it is only ever your own, never
-                anyone else's, at any match status. */}
-            <section className="flex flex-col gap-1 border-t border-border pt-5">
-              <h2 className="text-[13px] tracking-[0.14em] text-muted uppercase">
-                {tAccount("emailLabel")}
-              </h2>
-              <p dir="ltr" className="text-[15px]">
-                {user.email}
-              </p>
-              <p className="text-xs text-muted">{tAccount("emailHint")}</p>
-              <ChangeEmailForm locale={locale} />
-            </section>
-
-            {/* Directly under the address it is sent to, which is the
-                question anybody reading a mail setting asks first. */}
-            <EmailPreferences
-              initialEnabled={preferenceRow?.new_member_emails ?? true}
-              initialActivityEnabled={preferenceRow?.activity_emails ?? true}
-            />
-
-            </section>
-
             {/* The number and what we do with it, side by side on a
                 wide screen: the second box is about the first, and
                 stacking them put a question and its answer a screen
                 apart. */}
             <section id="sec-notifications" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
             <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("notifications")}</h2>
+            <div id="sec-email" className="scroll-mt-24">
+            {/* Email preferences first; the text-message options follow. */}
+            <EmailPreferences
+              initialEnabled={preferenceRow?.new_member_emails ?? true}
+              initialActivityEnabled={preferenceRow?.activity_emails ?? true}
+            />
+
+            </div>
             <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
             <div id={ANCHORS.phone} className="scroll-mt-20">
               <PhoneVerification
@@ -287,6 +260,29 @@ export default async function ProfilePage({
                 initialPublic={profile?.photo_public ?? false}
               />
             </div>
+            </section>
+
+            {/* The next screen after an OAuth round-trip, so this is
+                where the one-time linking notice lands. */}
+            <Suspense fallback={null}>
+              <AccountLinkedBanner />
+            </Suspense>
+
+            {/* The address is the account's identity, so changing it is
+                an auth operation, not a profile edit — it lives in
+                auth.users and moves only after the confirmation link is
+                clicked. Shown because people forget which address they
+                signed up with, and it is only ever your own, never
+                anyone else's, at any match status. */}
+            <section id="sec-account" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-1 p-6">
+              <h2 className="text-[13px] tracking-[0.14em] text-muted uppercase">
+                {tAccount("emailLabel")}
+              </h2>
+              <p dir="ltr" className="text-[15px]">
+                {user.email}
+              </p>
+              <p className="text-xs text-muted">{tAccount("emailHint")}</p>
+              <ChangeEmailForm locale={locale} />
             </section>
 
             {/* Account-level link to the member's learning data (download / delete). Renders nothing while the

@@ -15,6 +15,7 @@ import { maybeSendWelcomeEmail } from "@/lib/welcome-email";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
+  let exchangeFailedWithCode = false;
   const next = searchParams.get("next");
   const locale = authLocale(searchParams.get("locale"));
   const flow = searchParams.get("flow");
@@ -43,8 +44,10 @@ export async function GET(request: Request) {
         if (linked) destination.searchParams.set("linked", "1");
         return NextResponse.redirect(destination);
       }
+      exchangeFailedWithCode = true;
     } catch {
       // Use the same recovery screen if the exchange cannot reach Auth.
+      exchangeFailedWithCode = true;
     }
   }
 
@@ -64,6 +67,9 @@ export async function GET(request: Request) {
   const recovery = new URL(localizedAuthPath("/login", recoveryLocale), origin);
   recovery.searchParams.set("error", "auth_callback_failed");
   if (flow === "google" || flow === "confirmation") recovery.searchParams.set("flow", flow);
+  // A confirmation link that reached us with a code was verified by Auth; only the automatic sign-in here failed (typically the
+  // link was opened in a different browser from the one that signed up). Without a code the link itself was bad or expired.
+  if (flow === "confirmation" && exchangeFailedWithCode) recovery.searchParams.set("verified", "maybe");
   if (next) recovery.searchParams.set("next", authReturnPath(next));
   // An expired link may send its error in a fragment. Explicitly replace
   // that fragment so provider details do not carry over to the login page.

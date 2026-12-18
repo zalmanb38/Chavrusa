@@ -33,7 +33,7 @@ export default function LoginPage() {
   const flow = searchParams.get("flow");
   const callbackMessage = callbackFailed && !callbackDismissed
     ? t(flow === "google" ? "googleRecoveryError"
-      : flow === "confirmation" ? "confirmationRecoveryError" : "genericError")
+      : flow === "confirmation" ? (searchParams.get("verified") === "maybe" ? "confirmationSignInIncomplete" : "confirmationRecoveryError") : "genericError")
     : null;
 
   async function resendConfirmation(e: React.FormEvent<HTMLFormElement>) {

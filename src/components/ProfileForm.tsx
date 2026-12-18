@@ -137,8 +137,13 @@ export default function ProfileForm({
   const [contactPhone, setContactPhone] = useState(
     initialContacts?.contact_phone ?? "",
   );
+  // First-time setup only: with no contact detail of any kind saved yet, the verified sign-up address is filled in so the
+  // required contact field is not an obstacle. It is still only a form value: contact details are shared only with a
+  // confirmed chavrusa, never shown while browsing, and nothing is saved until the member saves. Anything already saved
+  // (including a deliberately different or emptied email next to another detail) is left exactly as it is.
+  const hasSavedContact = [initialContacts?.whatsapp, initialContacts?.contact_phone, initialContacts?.contact_email, initialContacts?.zoom_link].some((v) => (v ?? "").trim() !== "");
   const [contactEmail, setContactEmail] = useState(
-    initialContacts?.contact_email ?? "",
+    initialContacts?.contact_email ?? (hasSavedContact ? "" : accountEmail),
   );
   // No longer offered, and never sent back: a Zoom link saved while the
   // field existed stays in the database and keeps being shown to a
@@ -502,7 +507,6 @@ export default function ProfileForm({
             read before the boxes, not after a match. (Zalman,
             2 Dec 2026.) */}
         <p className="rounded-[3px] border border-border border-s-4 border-s-primary bg-ivory px-[1.35rem] py-[1.15rem] text-[15px] leading-[1.55] text-foreground">
-          {t("topicsMatchedHint")}
           <strong className="mt-2 block font-semibold">{t("topicsUncheckHint")}</strong>
         </p>
         {/* Columns sized to the longest pair of names rather than to a
@@ -752,9 +756,8 @@ export default function ProfileForm({
           />
         </label>
         </div>
-        {/* Offered, never filled in by itself: an address that appeared
-            in a shared field on its own would be a privacy surprise
-            however it was labelled. */}
+        {/* Pre-filled only on first setup (see above); afterwards it is
+            offered, never filled in by itself. */}
         {accountEmail && contactEmail.trim() !== accountEmail && (
           <button
             type="button"
@@ -789,9 +792,11 @@ export default function ProfileForm({
           disabled={saving}
           className="w-fit rounded-full bg-[#d9b25f] px-6 py-2.5 text-sm font-semibold text-[#0a1a31] shadow-sm disabled:opacity-50"
         >
-          {tCommon("save")}
+          {t("saveChanges")}
         </button>
-        {success && <p role="status" className="text-sm text-[#7a5a14]">{t("saveSuccess")}</p>}
+        <p role="status" aria-live="polite" className="text-sm text-[#7a5a14]">
+          {dirty ? <span className="inline-flex items-center gap-2"><span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#d9b25f]" />{t("unsavedChanges")}</span> : success ? t("saveSuccess") : null}
+        </p>
       </div>
       {dirty && !footVisible ? (
         <button
@@ -800,7 +805,7 @@ export default function ProfileForm({
           className="fixed bottom-4 end-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#d9b25f] px-5 text-sm font-semibold text-[#0a1a31] shadow-lg ring-1 ring-[#0a1a31]/20 disabled:opacity-50"
         >
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#0a1a31]" />
-          {tCommon("save")}
+          {t("saveChanges")}
         </button>
       ) : null}
     </form>

@@ -95,6 +95,7 @@
     "signupEmailAlreadySent": "Ya hay un correo de confirmación en camino. Revisa tu bandeja de entrada y, si no llega, inténtalo de nuevo en un minuto.",
     "googleRecoveryError": "No pudimos iniciar sesión con Google. Inténtalo de nuevo.",
     "confirmationRecoveryError": "Es posible que este enlace de confirmación haya caducado, ya se haya usado o no sea válido. Puedes solicitar un nuevo correo de confirmación.",
+    "confirmationSignInIncomplete": "No pudimos completar el inicio de sesión automático. Es posible que tu correo ya esté confirmado. Intenta iniciar sesión. Si es necesario, solicita un nuevo correo de confirmación.",
     "resendConfirmationButton": "Solicitar un nuevo correo de confirmación",
     "resendConfirmationAcknowledgment": "Si hay una cuenta pendiente de confirmación con esa dirección, recibirás un nuevo correo. Revisa tu bandeja de entrada y la carpeta de correo no deseado.",
     "genericError": "Algo salió mal. Inténtalo de nuevo.",
@@ -138,6 +139,8 @@
     "availability": "Información adicional",
     "availabilityPlaceholder": "Cualquier información adicional que un chavrusa potencial deba ver",
     "saveSuccess": "Perfil guardado.",
+    "saveChanges": "Guardar cambios",
+    "unsavedChanges": "Cambios sin guardar",
     "completeYourProfile": "Completa tu perfil para que otros puedan encontrarte.",
     "requiredLegend": "indica un campo obligatorio.",
     "topicsRequired": "Elige al menos un tema para que los demás puedan encontrarte.",
@@ -217,7 +220,6 @@
     "lookingToggle": "Estoy buscando un chavrusa",
     "lookingHint": "Deja esta casilla marcada mientras estés abierto a estudiar con alguien nuevo: es lo que te hace aparecer al explorar y en el mapa. Si lo desactivas, tu perfil deja de verse.",
     "lookingMatchedNote": "Si ya estás estudiando con alguien, puedes dejar esto activado para encontrar un chavrusa para otro tema.",
-    "topicsMatchedHint": "Marca los temas para los que buscas un chavrusa en este momento.",
     "topicsUncheckHint": "¿Ya encontraste un chavrusa para un tema? Desmarca ese tema, a menos que busques otro chavrusa para el mismo tema."
   },
   "ProfileSections": {
