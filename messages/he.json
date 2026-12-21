@@ -387,6 +387,7 @@
     "send": "שליחת הבקשה"
   },
   "Requests": {
+    "loadFailed": "לא הצלחנו לטעון את החלק הזה.",
     "title": "החברותות שלך",
     "incomingTitle": "מחכות לתשובה שלך",
     "outgoingTitle": "בקשות ששלחת",

@@ -387,6 +387,7 @@
     "send": "Send request"
   },
   "Requests": {
+    "loadFailed": "We couldn't load this section.",
     "title": "Your chavrusas",
     "incomingTitle": "Waiting for your answer",
     "outgoingTitle": "Requests you've sent",
