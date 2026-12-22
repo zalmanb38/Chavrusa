@@ -1191,6 +1191,10 @@
     "hiddenBar": "El estudio de hoy está oculto",
     "prefsSaved": "Guardado",
     "prefsFailed": "No se pudo guardar. Inténtalo de nuevo.",
-    "noneSelected": "No hay programas seleccionados."
+    "noneSelected": "No hay programas seleccionados.",
+    "dayNav": "Cambiar de día",
+    "prevDay": "Día anterior",
+    "nextDay": "Día siguiente",
+    "backToToday": "Volver a hoy"
   }
 }

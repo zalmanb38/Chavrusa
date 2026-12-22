@@ -1191,6 +1191,10 @@
     "hiddenBar": "L'étude du jour est masquée",
     "prefsSaved": "Enregistré",
     "prefsFailed": "Échec de l'enregistrement. Réessayez.",
-    "noneSelected": "Aucun programme sélectionné."
+    "noneSelected": "Aucun programme sélectionné.",
+    "dayNav": "Changer de jour",
+    "prevDay": "Jour précédent",
+    "nextDay": "Jour suivant",
+    "backToToday": "Revenir à aujourd'hui"
   }
 }

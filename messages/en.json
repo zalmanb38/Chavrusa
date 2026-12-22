@@ -1191,6 +1191,10 @@
     "hiddenBar": "Today's Learning is hidden",
     "prefsSaved": "Saved",
     "prefsFailed": "Could not save. Try again.",
-    "noneSelected": "No programs selected."
+    "noneSelected": "No programs selected.",
+    "dayNav": "Change day",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "backToToday": "Back to today"
   }
 }

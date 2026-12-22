@@ -11,7 +11,7 @@ import {
   type TodaySchedule,
 } from "@/lib/today-learning/schedule";
 
-type Props = { schedule: TodaySchedule; locale: string; changeHref: string; links: ProgramLinks; prefs: ProgramPrefs };
+type Props = { schedule: TodaySchedule; locale: string; changeHref: string; links: ProgramLinks; prefs: ProgramPrefs; nav: { prev: string | null; next: string | null; today: string | null } };
 type T = (key: string, values?: Record<string, string | number>) => string;
 
 /** A name in the page's language: Hebrew alone on the Hebrew site, otherwise the transliteration with the Hebrew beside it. */
@@ -22,6 +22,20 @@ function NameLine({ name, locale }: { name: Named; locale: string }) {
       <bdi className="font-semibold text-[#1b2430]">{name.latin}</bdi>
       {name.hebrew ? <span lang="he" dir="rtl" className="ml-3 inline-block align-baseline font-serif text-[15px] text-[#55657c]">{name.hebrew}</span> : null}
     </>
+  );
+}
+
+/** A 44px chevron button for the previous or next day; the chevron points the way the page reads (flipped in RTL). */
+function DayStep({ href, label, dir }: { href: string | null; label: string; dir: "prev" | "next" }) {
+  const icon = (
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="rtl:-scale-x-100">
+      <path d={dir === "prev" ? "M9 2 4 7l5 5" : "M5 2l5 5-5 5"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+  const base = "inline-flex h-11 w-11 items-center justify-center rounded-full";
+  if (!href) return <span aria-hidden="true" className={`${base} text-[#c5cbd6]`}>{icon}</span>;
+  return (
+    <Link href={href} scroll={false} aria-label={label} title={label} className={`${base} text-[#1c4b8f] hover:bg-[#eef2f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]`}>{icon}</Link>
   );
 }
 
@@ -59,7 +73,7 @@ function makeNum(he: boolean) {
 }
 
 /** Today's Learning for one civil date. The schedule is computed by the page (server side) and handed in as plain data. */
-export default async function TodayLearning({ schedule: s, locale, changeHref, links, prefs }: Props) {
+export default async function TodayLearning({ schedule: s, locale, changeHref, links, prefs, nav }: Props) {
   const tx = (await getTranslations("TodayLearning")) as unknown as T;
   const tt = await getTranslations("Topics");
   const tLearn = await getTranslations("Learning");
@@ -117,6 +131,11 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
             <span aria-hidden="true"> · </span>
             <span lang={he ? "he" : undefined}>{hebrewText}</span>
           </p>
+          <nav aria-label={tx("dayNav")} className="flex flex-wrap items-center gap-x-1">
+            <DayStep href={nav.prev} label={tx("prevDay")} dir="prev" />
+            <DayStep href={nav.next} label={tx("nextDay")} dir="next" />
+            {nav.today ? <Link href={nav.today} scroll={false} className="inline-flex min-h-11 items-center ps-1 text-[14px] font-semibold text-[#1c4b8f] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{tx("backToToday")}</Link> : null}
+          </nav>
         </div>
         <p className="text-[14px] text-[#55657c]">
           {where}

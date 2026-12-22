@@ -15,7 +15,7 @@ import TodayLearning from "@/components/learning/TodayLearning";
 import TodayZone from "@/components/learning/TodayZone";
 import { calendarProvider } from "@/lib/today-learning/provider";
 import { civilDateIn, type TodaySchedule } from "@/lib/today-learning/schedule";
-import { parseDateParam } from "@/lib/today-learning/zone";
+import { dayNav, parseAnyDate, sameDay } from "@/lib/today-learning/zone";
 import { programLinks, type ProgramLinks } from "@/lib/today-learning/links";
 import { loadLibrary } from "@/lib/library/data";
 import { LIVE } from "@/lib/library/livestructures";
@@ -76,11 +76,23 @@ export default async function LearningOverview({ params, searchParams }: Props) 
 
   // Today's Learning. A saved time zone decides the date; without one the browser's date arrives as ?d= (see TodayZoneSync).
   const settingsSaved = Boolean(settingsRow.data);
-  const browserDate = settingsSaved ? null : parseDateParam(Array.isArray(dParam) ? dParam[0] : dParam);
-  const needsZoneSync = !settingsSaved && !browserDate;
+  // ?d= names the day being viewed. The saved time zone still decides what "today" is, and a member with no saved zone
+  // gets the browser's date once through TodayZone; nothing here changes a saved zone or the Israel/Diaspora choice.
+  const viewParam = parseAnyDate(Array.isArray(dParam) ? dParam[0] : dParam);
+  const needsZoneSync = !settingsSaved && !viewParam;
+  const todayCivil = civilDateIn(new Date(nowIso), settingsSaved ? settings.timezone : "UTC");
+  const viewed = viewParam ?? todayCivil;
+  const nav = dayNav(viewed, todayCivil, settingsSaved);
+  // A saved zone knows today, so stepping onto it drops the parameter; with no saved zone the browser date is added by TodayZone.
+  const dayHref = (iso: string | null) => {
+    if (!iso) return null;
+    const c = parseAnyDate(iso);
+    return c && settingsSaved && sameDay(c, todayCivil) ? "/learning" : `/learning?d=${iso}`;
+  };
+  const dayNavProps = { prev: dayHref(nav.prev), next: dayHref(nav.next), today: nav.away ? "/learning" : null };
   let today: TodaySchedule | null = null;
   try {
-    today = calendarProvider.scheduleFor(browserDate ?? civilDateIn(new Date(nowIso), settingsSaved ? settings.timezone : "UTC"), settings.location);
+    today = calendarProvider.scheduleFor(viewed, settings.location);
   } catch (error) {
     console.error("today's learning failed", error instanceof Error ? error.message : "unknown");
   }
@@ -152,7 +164,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
         ) : null}
         <div className="mt-5">
           {today ? (
-            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" links={links} prefs={programPrefs} />
+            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" links={links} prefs={programPrefs} nav={dayNavProps} />
           ) : (
             <p className={card}>{tz("unavailable")}</p>
           )}

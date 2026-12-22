@@ -1192,6 +1192,10 @@
     "hiddenBar": "הלימוד היומי מוסתר",
     "prefsSaved": "נשמר",
     "prefsFailed": "השמירה נכשלה. נסו שוב.",
-    "noneSelected": "לא נבחרו תוכניות."
+    "noneSelected": "לא נבחרו תוכניות.",
+    "dayNav": "החלפת יום",
+    "prevDay": "היום הקודם",
+    "nextDay": "היום הבא",
+    "backToToday": "חזרה להיום"
   }
 }
