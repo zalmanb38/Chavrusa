@@ -1,6 +1,9 @@
 # Weekly seder changes by agreement (migration 0079)
 
-Status: **not applied.** Needs an independent security review, then Zalman's explicit approval.
+Status: **applied in production on 22 December 2026** (ledger row `20261222185509`), after an independent security review and
+Zalman's approval. Backup taken before it: `2026-12-22_135306`. A read-only check afterwards found all seven function bodies
+identical to the file, and the table, policy, constraints and grants as written. No weekly sedarim existed at the time. The comment
+at the top of the migration file still says "not applied"; the file is left exactly as reviewed. Do not run it again.
 
 ## Rule (Zalman, 22 December 2026)
 Either member can skip, pause or end alone. Changing an agreed learning time needs both.
@@ -30,9 +33,9 @@ for the other member. No email or text is sent.
 ## Order
 The site can be deployed before or after the migration. Without the table it saves directly, as it does today; a page left open
 from before the migration still works, and what it saves becomes a suggestion. 0079 does not need 0076, 0077 or 0078 (0078 is reserved for the AI Chavrusa policy fix). With 0077 its
-notices follow by themselves (tested); without it, a skip or ending is visible on the page but not announced. Two of its notices are
-imprecise and are left to notifications V2: accepting a suggestion reads as the accepting member having changed the time, and
-restoring a skipped week that had been moved reads as "moved".
+notices follow by themselves (tested); without it, a skip or ending is visible on the page but not announced. The notices for a new,
+changed or moved weekly time say that the other member agreed or confirmed (PR #208), because after 0079 none of these happens
+without both. The wording is wrong without 0079, so roll it back together with the migration.
 
 ## Tests
 `RUN_PG_TESTS=1 node --test scripts/test-weekly-seder-agreement-db.mjs` on a throwaway Postgres: rules before and after, members
@@ -44,7 +47,8 @@ Not run: calls through the real API layer (PostgREST could not be downloaded her
 2. Apply `supabase/migrations/0079_weekly_seder_agreement.sql` from the repository file, unedited.
 3. Check: the table exists with row security on and one policy; `authenticated` can only select from it; `anon` cannot execute any
    `recurring_seder_*` function; `private.seder_lock` and `private.seder_active` are not executable by `authenticated`; row counts of
-   `recurring_sedarim` and `recurring_seder_exceptions` are unchanged.
+   `recurring_sedarim` and `recurring_seder_exceptions` are unchanged; `recurring_seder_exceptions` has the constraint
+   `recurring_seder_exceptions_moved_time` and no longer has `recurring_seder_exceptions_check`.
 
 ## Roll back
 `docs/operations/rollbacks/0079-rollback.sql`. Agreed sedarim are kept; open suggestions are deleted.
