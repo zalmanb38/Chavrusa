@@ -4,9 +4,9 @@
 // provider. Nothing here stores the question or the answer.
 
 import { actualMicros, worstCaseMicros, type AiConfig } from "./config";
-import { cleanQuestion, modeInstructions, parseLevel, parseMode, screenQuestion, SYSTEM_PROMPT, type Level, type Mode } from "./guardrails";
+import { cleanQuestion, GENERAL_START, modeInstructions, parseLevel, parseMode, screenQuestion, SYSTEM_PROMPT, type Level, type Mode } from "./guardrails";
 import type { AiProvider } from "./provider";
-import { retrieveSources, sourcesBlock, type Scope, type Source } from "./retrieval";
+import { offersStarters, retrieveSources, sourcesBlock, type Scope, type Source } from "./retrieval";
 import type { Index } from "../library/search";
 import type { Projection } from "../library/types";
 
@@ -67,14 +67,14 @@ export async function answerQuestion(args: {
   const question = cleanQuestion(args.question as string, config.maxQuestionChars);
   const mode = parseMode(args.mode);
   const level = parseLevel(args.level);
-  const scope: Scope = { workId: typeof args.scope?.workId === "string" ? args.scope.workId : undefined };
   const reference =
     typeof args.scope?.reference === "string" ? cleanQuestion(args.scope.reference, 60).replace(/[<>]/g, "") : "";
+  const scope: Scope = { workId: typeof args.scope?.workId === "string" ? args.scope.workId : undefined, reference };
   const sources = retrieveSources(args.projection, args.index, question, scope, args.locale);
   if (sources.length === 0) return { status: "no_sources" };
 
   const locale = LOCALES.has(args.locale) ? args.locale : "en";
-  const user = `Language code: ${locale}\n${modeInstructions(mode, level)}\n${reference ? `<reference>${reference}</reference>\n` : ""}SOURCES (id | kind | title | hebrew title | category | provider | format | reference | language | role):\n${sourcesBlock(sources)}\n\n<question>${question}</question>`;
+  const user = `Language code: ${locale}\n${modeInstructions(mode, level)}\n${offersStarters(args.index, question, scope) ? `${GENERAL_START}\n` : ""}${reference ? `<reference>${reference}</reference>\n` : ""}SOURCES (id | kind | title | hebrew title | category | provider | format | reference | language | role):\n${sourcesBlock(sources)}\n\n<question>${question}</question>`;
 
   const inputBound = Math.ceil((SYSTEM_PROMPT.length + user.length) / 2);
   const estimateMicros = worstCaseMicros(config, inputBound);

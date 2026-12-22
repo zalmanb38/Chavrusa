@@ -96,3 +96,22 @@ test("the demo consent text replaces the provider disclosure only in demo mode",
     await act(async () => root.unmount());
   }
 });
+
+test("switching the shelf item updates text the picker filled in, never the member's own words", async () => {
+  const c = document.createElement("div");
+  document.body.appendChild(c);
+  const root = createRoot(c);
+  const choices = [{ key: "a", workId: "W1", reference: "2", title: "First 2" }, { key: "b", workId: "W2", reference: null, title: "Second" }];
+  await act(async () => root.render(React.createElement(AiChavrusa, { memberId: "m1", consented: true, choices })));
+  const pick = async (v) => { const s = c.querySelector("#ai-shelf"); await act(async () => { Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(s, v); s.dispatchEvent(new window.Event("change", { bubbles: true })); }); };
+  const box = () => c.querySelector("#ai-question");
+  await pick("a");
+  assert.equal(box().value, "First 2");
+  await pick("b");
+  assert.equal(box().value, "Second");
+  assert.equal(c.querySelector("#ai-reference").value, "");
+  await act(async () => { Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set.call(box(), "My own question"); box().dispatchEvent(new window.Event("input", { bubbles: true })); });
+  await pick("a");
+  assert.equal(box().value, "My own question");
+  await act(async () => root.unmount());
+});

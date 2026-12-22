@@ -179,9 +179,11 @@ export default function AiChavrusa({
               value={choices.find((c) => c.workId === workId && (c.reference ?? "") === reference)?.key ?? ""}
               onChange={(e) => {
                 const c = choices.find((x) => x.key === e.target.value);
+                // Replace only text the picker itself filled in, never the member's own words.
+                const prefilled = !question.trim() || choices.some((x) => x.title === question);
                 setWorkId(c?.workId);
                 setReference(c?.reference ?? "");
-                if (c && !question.trim()) setQuestion(c.title);
+                if (prefilled) setQuestion(c?.title ?? "");
               }}
               className="w-full rounded-lg border border-border bg-transparent p-2.5 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none sm:max-w-md"
             >

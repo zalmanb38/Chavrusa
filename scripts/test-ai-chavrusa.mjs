@@ -322,3 +322,39 @@ test("My Shelf choices: learning first, only items that resolve to a Sefer, no d
   assert.equal(out[0].reference, null);
   assert.deepEqual(sc.shelfChoices(rows, null), []);
 });
+
+test("a beginner who names no sefer gets starting points, never a stray title match or 'not found'", async () => {
+  const retrieval = load("ai-chavrusa/retrieval");
+  const real = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
+  const idx = search.buildIndex(real.works);
+  for (const id of retrieval.STARTER_WORK_IDS) assert.ok(real.works.some((w) => w.id === id), id);
+  const ids = (q, scope) => retrieval.retrieveSources(real, idx, q, scope, "en").filter((s) => s.kind === "work").map((s) => /W\d+/.exec(s.href)[0]);
+  for (const q of [
+    "How do I begin learning Torah?", "how to begin", "Where should I start?", "I'm new to learning, what should I learn first?",
+    "I have no background. How can I start?", "איך מתחילים ללמוד תורה?", "Comment commencer à étudier la Torah ?", "¿Cómo empiezo a estudiar Torá?",
+  ]) assert.deepEqual(ids(q), retrieval.STARTER_WORK_IDS, q);
+  // Anything the member does name still wins.
+  assert.equal(ids("How do I begin learning Torah Or?")[0], "W0141");
+  assert.equal(ids("How do I start learning Tanya?")[0], "W0140");
+  assert.equal(ids("How do I begin?", { workId: "W0002" })[0], "W0002");
+  assert.deepEqual(ids("zzqx weather xqzz"), [], "off-topic questions still find nothing");
+  // The model is told these are starting points, only in that case.
+  const seen = [];
+  const provider = { complete: async (r) => { seen.push(r.user); return { text: JSON.stringify({ answer: "x", citations: ["S1"] }), inputTokens: 1, outputTokens: 1 }; } };
+  const ask = (question) => answer.answerQuestion({ ...base(provider, memoryStore(), question), projection: real, index: idx });
+  assert.equal((await ask("How do I begin learning Torah?")).status, "ok");
+  await ask("Where is Tanya?");
+  assert.match(seen[0], /GENERAL START/);
+  assert.doesNotMatch(seen[1], /GENERAL START/);
+});
+
+test("a chapter or daf the member names decides which resources come first", () => {
+  const retrieval = load("ai-chavrusa/retrieval");
+  const real = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
+  const idx = search.buildIndex(real.works);
+  const first = (q, scope) => retrieval.retrieveSources(real, idx, q, scope, "en").find((s) => s.kind === "resource");
+  assert.match(first("Bereishis 2", { workId: "W0001", reference: "2" }).referenceLabel, /\b2\b/);
+  assert.match(first("Berachos 2a").referenceLabel, /\b2/);
+  // Nothing is catalogued at 5a: whole-sefer resources are offered, never another daf.
+  assert.equal(first("Berachos 5a").referenceLabel, null);
+});
