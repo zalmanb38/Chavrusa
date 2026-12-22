@@ -8,9 +8,9 @@ All verified programs on by default; each program independent (Rambam 1 chapter,
 ## Design decisions
 1. **Hidden list, not a chosen list.** `hidden_programs text[]` stores what the member hid. New programs therefore appear automatically and nobody's existing choices change. A gated program never shows, whatever is stored.
 2. **A sibling table, `learning_programs`, not columns on `learning_settings`.** A `learning_settings` row means a time zone was saved, and the page treats it as authoritative (the browser zone is offered only when there is no row). Saving a program choice through `learning_settings_save()` would create a UTC row and quietly switch that offer off. The sibling table follows the same architecture and avoids that. If you prefer columns, they would need `timezone` to become nullable or a separate "saved" marker; I advise against it.
-3. **Provisional number 0075.** Main is at 0074 and no open PR (#183 to #186, #33) adds a migration. Codex must confirm before this is applied (coordinator asked).
+3. **Provisional number 0077.** Main is at 0074. Order agreed with the coordinator: the confirmed-session security fix first (PR #187 is 0076_confirmed_session_guard), then this migration (0077), then notifications V2. Re-check main and open PRs before applying; the number may change. Never applied.
 
-## What the migration does (`supabase/migrations/0075_learning_program_choices.sql`)
+## What the migration does (`supabase/migrations/0077_learning_program_choices.sql`)
 - `private.learning_program_keys_ok(text[])`: pure list check (known keys, no duplicates, at most 10). Executable by `authenticated` and `service_role` only because a CHECK runs with the writer's rights.
 - `public.learning_programs(id → profiles on delete cascade, hidden_programs, today_visible, timestamps)` with the CHECK and the shared `set_updated_at` trigger.
 - `learning_programs_save(text[], boolean)`: SECURITY DEFINER, empty `search_path`, checks signed in → gate open → `may_interact()` → values, takes the same per-member advisory lock as every other Learning Center write, upserts in canonical order.
@@ -32,4 +32,4 @@ All verified programs on by default; each program independent (Rambam 1 chapter,
 
 ## Tests
 - `scripts/test-learning-programs.mjs` (always runs): validation, defaults on a missing or damaged row, gated programs never show, a newly verified program shows unless hidden, keys in step with `PROGRAM_STATUS` and the migration.
-- `scripts/test-learning-programs-db.mjs` (runs 0064 + 0075 for real in PGlite when `PGLITE_DIR` is set; it skips otherwise, like the existing database tests): 9 tests covering re-run, gate/anon/suspended/unconfirmed, database-side validation, independent choices, restore defaults, no settings row created, no direct writes, owner-only reads, service-role CHECK, export, delete-all and cascade. All 9 pass. Writing the test found a real bug (the CHECK called a function the writers could not execute), now fixed.
+- `scripts/test-learning-programs-db.mjs` (runs 0064 + 0077 for real in PGlite when `PGLITE_DIR` is set; it skips otherwise, like the existing database tests): 9 tests covering re-run, gate/anon/suspended/unconfirmed, database-side validation, independent choices, restore defaults, no settings row created, no direct writes, owner-only reads, service-role CHECK, export, delete-all and cascade. All 9 pass. Writing the test found a real bug (the CHECK called a function the writers could not execute), now fixed.

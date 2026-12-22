@@ -1,4 +1,4 @@
--- 0075 (number provisional: confirm against main and open PRs before applying) — Today's Learning: which programs a
+-- 0077 (number provisional: confirm against main and open PRs before applying) — Today's Learning: which programs a
 -- member wants to see. PROPOSED, NOT APPLIED. Do not run without Zalman's approval.
 --
 -- Why a table of its own and not columns on learning_settings

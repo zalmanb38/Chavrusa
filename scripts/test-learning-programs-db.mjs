@@ -1,6 +1,6 @@
 // Run with: PGLITE_DIR=<folder containing node_modules/@electric-sql/pglite> node --test scripts/test-learning-programs-db.mjs
 //
-// Runs migrations 0064 and 0075 for real in an in-memory Postgres (same Supabase stand-ins as test-learning-center-db.mjs)
+// Runs migrations 0064 and 0077 for real in an in-memory Postgres (same Supabase stand-ins as test-learning-center-db.mjs)
 // and checks the program-choice table: gate, validation, owner-only access, no direct writes, export, delete-all, cascade,
 // and that saving a choice never creates a learning_settings row (which would switch off the time-zone offer).
 // PGlite is not a project dependency: without PGLITE_DIR these tests skip.
@@ -20,7 +20,7 @@ if (dir) {
 const skip = PGlite ? false : "set PGLITE_DIR to run the database tests";
 
 const M64 = readFileSync(new URL("../supabase/migrations/0064_learning_center_foundations.sql", import.meta.url), "utf8");
-const M75 = readFileSync(new URL("../supabase/migrations/0075_learning_program_choices.sql", import.meta.url), "utf8");
+const M77 = readFileSync(new URL("../supabase/migrations/0077_learning_program_choices.sql", import.meta.url), "utf8");
 const A = "00000000-0000-0000-0000-00000000000a";
 const B = "00000000-0000-0000-0000-00000000000b";
 const S = "00000000-0000-0000-0000-00000000000c"; // suspended
@@ -69,13 +69,13 @@ before(async () => {
   db = new PGlite();
   await db.exec(STUBS);
   await db.exec(M64);
-  await db.exec(M75);
+  await db.exec(M77);
 });
 after(async () => { if (db) await db.close(); });
 
-test("0075 re-runs cleanly", { skip }, async () => {
+test("0077 re-runs cleanly", { skip }, async () => {
   await as(null);
-  await db.exec(M75);
+  await db.exec(M77);
   assert.equal(await count("select count(*)::int as n from pg_policies where tablename = 'learning_programs'"), 2);
 });
 
