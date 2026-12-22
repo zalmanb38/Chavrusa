@@ -1,3 +1,4 @@
+import { learningCenterEnabled } from "@/lib/learning-center/flag";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
@@ -15,9 +16,9 @@ export default async function LearningHeader({ active, title, intro, bare = fals
     <section className="library-pattern pb-2.5 pt-2 text-white">
       <div className="mx-auto max-w-6xl px-6 text-center sm:px-10 lg:px-14">
         <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#e8cd8a]">{t("kicker")}</p>
-        <h1 className="font-serif text-[26px] leading-tight">{title}</h1>
+        <h1 id={bare ? "owner-data-title" : undefined} className="font-serif text-[26px] leading-tight">{title}</h1>
         {intro ? <p className="mx-auto hidden max-w-2xl text-[14px] leading-snug text-slate-200 sm:block">{intro}</p> : null}
-        {bare ? null : <nav aria-label={t("tabsLabel")} className="mt-1.5 flex flex-wrap justify-center gap-2">
+        {bare && !learningCenterEnabled() ? null : <nav aria-label={t("tabsLabel")} className="mt-1.5 flex flex-wrap justify-center gap-2">
           {tabs.map((tab) => (
             <Link
               key={tab.id}

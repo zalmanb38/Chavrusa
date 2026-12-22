@@ -97,9 +97,8 @@ export default async function LibraryHome({ params, searchParams }: Props) {
                 <Link
                   href={`/library/subject/${subjectSlug(c)}`}
                   dir={locale === "he" ? "rtl" : "ltr"}
-                  className="flex h-full min-h-[124px] flex-col items-center justify-center rounded-t-[56px] rounded-b-xl border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] px-3 pb-3 pt-5 text-center shadow-[0_4px_12px_rgba(14,36,69,.16)] transition hover:border-[#e8cd8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                  className="flex h-full min-h-[92px] flex-col items-center justify-center rounded-t-[44px] rounded-b-xl border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] px-3 pb-2 pt-3 text-center shadow-[0_4px_12px_rgba(14,36,69,.16)] transition hover:border-[#e8cd8a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                 >
-                  <FormatIcon format="text" className="mb-1 h-5 w-5 text-[#e8cd8a]" />
                   {locale === "he" ? null : (
                     <span lang="he" dir="rtl" className="font-serif text-[21px] font-semibold leading-tight text-white">
                       {libraryCategory("he", c)}
@@ -113,10 +112,10 @@ export default async function LibraryHome({ params, searchParams }: Props) {
 
   return (
     <div className="bg-[#f7f8fa] pb-16">
-      <section className="bg-[#0e2445] px-5 py-4 text-white sm:py-5">
+      <section className="border-b-2 border-[#c48f2a] bg-[#0e2445] px-5 py-3 text-white">
         <div className="mx-auto max-w-4xl text-center">
           <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[#e8cd8a]">{t("eyebrow")}</p>
-          <h1 className="font-serif text-3xl sm:text-4xl">{t("h1")}</h1>
+          <h1 className="font-serif text-3xl">{t("h1")}</h1>
           <p className="mx-auto mt-1 max-w-2xl text-[15px] text-slate-200">{t("lede")}</p>
           <form action={`/${locale}/library`} method="get" role="search" className="mx-auto mt-3 flex max-w-2xl flex-col gap-2 sm:flex-row">
             <label htmlFor="library-q" className="sr-only">

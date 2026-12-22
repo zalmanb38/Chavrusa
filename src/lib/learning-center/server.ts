@@ -120,6 +120,11 @@ export async function loadShelf(supabase: SupabaseClient, userId: string): Promi
 }
 
 export async function loadSettings(supabase: SupabaseClient, userId: string): Promise<LearningSettings> {
+  return (await readSettings(supabase, userId)).settings;
+}
+
+/** Settings, and whether the member has never saved any (so a device time zone may be offered). */
+export async function readSettings(supabase: SupabaseClient, userId: string) {
   const { data, error } = await supabase
     .from("learning_settings")
     .select("timezone, location, week_starts_on")
@@ -129,7 +134,7 @@ export async function loadSettings(supabase: SupabaseClient, userId: string): Pr
     logFailure("settings read", error);
     throw new LearningDataError(error.code ?? "unknown");
   }
-  return { ...DEFAULT_SETTINGS, ...(data ?? {}) } as LearningSettings;
+  return { unset: data === null, settings: { ...DEFAULT_SETTINGS, ...(data ?? {}) } as LearningSettings };
 }
 
 /** The member's Today's Learning choices. A missing row (or a failed read of it) means the defaults: every verified program shows. */

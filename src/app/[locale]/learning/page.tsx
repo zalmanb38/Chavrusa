@@ -105,7 +105,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
   const statuses = { saved: t("statusSaved"), learning: t("statusLearning"), done: t("statusDone") };
   const entry = (row: ShelfRow) => describeRow(row, projection, locale, t);
   const resuming = continueLearning(shelf).map((r) => ({ row: r, e: entry(r) }));
-  const latest = recentFirst(shelf).slice(0, 5).map((r) => ({ row: r, e: entry(r) }));
+  const latest = recentFirst(shelf).filter((r) => !resuming.some((x) => x.row.id === r.id)).slice(0, 5).map((r) => ({ row: r, e: entry(r) }));
 
   // A subject to offer a chavrusa search for: the first shelf item that maps to one.
   let suggestedTopic: string | null = null;
@@ -117,10 +117,11 @@ export default async function LearningOverview({ params, searchParams }: Props) 
     }
   }
 
-  const pending = pendingRes.count ?? 0;
-  const unread = unreadRes.count ?? 0;
+  // A read that failed is shown as unknown, never as "none".
+  const pending = pendingRes.error ? null : (pendingRes.count ?? 0);
+  const unread = unreadRes.error ? null : (unreadRes.count ?? 0);
   const he = locale === "he";
-  const card = "rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-5 shadow-[0_6px_18px_rgba(14,36,69,.07)]";
+  const card = "rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.07)]";
   const pill = "inline-flex min-h-11 items-center rounded-full px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
 
   const miniRow = ({ row, e }: { row: ShelfRow; e: ReturnType<typeof entry> }) => (
@@ -150,7 +151,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
     <div className="library-parchment pb-16">
       <LearningHeader active="overview" title={t("title")} intro={t("intro")} />
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-        <p className="-mt-5 rounded-xl border border-[rgba(196,143,42,.42)] bg-[#fbf3df] px-4 py-3 text-center text-[14.5px] text-[#6b4c10] shadow-[0_6px_18px_rgba(14,36,69,.09)]">
+        <p className="mt-3 text-center text-[13.5px] text-[#55657c]">
           <span aria-hidden="true">🔒 </span>{t("privateNote")}
         </p>
 
@@ -162,7 +163,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
             labels={{ prompt: tz("zonePrompt", { zone: "{zone}" }), save: tz("zoneSave"), notNow: tz("zoneNotNow"), failed: tz("zoneFailed") }}
           />
         ) : null}
-        <div className="mt-5">
+        <div className="mt-3">
           {today ? (
             <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" links={links} prefs={programPrefs} nav={dayNavProps} />
           ) : (
@@ -170,31 +171,33 @@ export default async function LearningOverview({ params, searchParams }: Props) 
           )}
         </div>
 
-        <div className="mt-5 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
-          <div className="grid content-start gap-5">
-            <section aria-labelledby="continue-h">
-              <h2 id="continue-h" className="font-serif text-2xl text-[#0e2445]">{t("continueH")}</h2>
-              {resuming.length ? <ul className="mt-2 grid gap-2">{resuming.map(miniRow)}</ul> : <p className="mt-4 text-[16px] text-[#55657c]">{t("continueEmpty")}</p>}
-            </section>
+        <div className="mt-3 grid gap-3 lg:grid-cols-[1.45fr_1fr]">
+          <div className="grid content-start gap-3">
+            {resuming.length ? (
+              <section aria-labelledby="continue-h">
+                <h2 id="continue-h" className="font-serif text-xl text-[#0e2445]">{t("continueH")}</h2>
+                <ul className="mt-2 grid gap-2">{resuming.map(miniRow)}</ul>
+              </section>
+            ) : null}
 
             <section aria-labelledby="shelf-h">
-              <h2 id="shelf-h" className="font-serif text-2xl text-[#0e2445]">{t("shelfH")}</h2>
-              {latest.length ? (
+              <h2 id="shelf-h" className="font-serif text-xl text-[#0e2445]">{t("shelfH")}</h2>
+              {shelf.length ? (
                 <>
                   <ul className="mt-2 grid gap-2">{latest.map(miniRow)}</ul>
                   <p className="mt-4"><Link href="/learning/shelf" className={`${pill} bg-[#0e2445] text-white hover:bg-[#143765]`}>{t("shelfViewAll")}</Link></p>
                 </>
               ) : (
-                <div className="mt-4">
-                  <p className="text-[16px] text-[#55657c]">{t("shelfEmpty")}</p>
-                  <p className="mt-3"><Link href="/library" className={`${pill} bg-[#0e2445] text-white hover:bg-[#143765]`}>{t("browseLibrary")}</Link></p>
+                <div className="mt-2">
+                  <p className="text-[15px] text-[#55657c]">{t("shelfEmpty")}</p>
+                  <p className="mt-2 flex flex-wrap gap-2"><Link href="/learning/shelf" className={`${pill} border border-[#0e2445] text-[#0e2445] hover:bg-[#eef1f6]`}>{t("tabShelf")}</Link><Link href="/library" className={`${pill} bg-[#0e2445] text-white hover:bg-[#143765]`}>{t("browseLibrary")}</Link></p>
                 </div>
               )}
             </section>
           </div>
 
           <aside aria-labelledby="chav-h" className={`${card} content-start self-start`}>
-            <h2 id="chav-h" className="font-serif text-2xl text-[#0e2445]">{t("chavrusaH")}</h2>
+            <h2 id="chav-h" className="font-serif text-xl text-[#0e2445]">{t("chavrusaH")}</h2>
             <h3 className="mt-4 text-[14px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{t("upcomingH")}</h3>
             {sessions.length ? (
               <ul className="mt-2 grid gap-2">
@@ -210,11 +213,11 @@ export default async function LearningOverview({ params, searchParams }: Props) 
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-[15.5px] text-[#55657c]">{t("noUpcoming")}</p>
+              <p className="mt-2 text-[15.5px] text-[#55657c]">{sessionsRes.error ? "—" : t("noUpcoming")}</p>
             )}
             <ul className="mt-5 grid gap-1 text-[15.5px] text-[#1b2430]">
-              <li>{t("pendingRequests", { count: pending })}</li>
-              <li>{t("unreadMessages", { count: unread })}</li>
+              <li>{pending === null ? `${t("openRequests")}: —` : t("pendingRequests", { count: pending })}</li>
+              {unread === null ? null : <li>{t("unreadMessages", { count: unread })}</li>}
             </ul>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href="/requests" className={`${pill} border border-[#0e2445] text-[#0e2445] hover:bg-[#eef1f6]`}>{t("openRequests")}</Link>
