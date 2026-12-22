@@ -185,7 +185,8 @@
         "Chabad Tefillah": "תפילת חב״ד — Chabad Tefillah",
         "Other Tefillos": "תפילות נוספות — Other Tefillos",
         "Maharal": "מהר״ל — Maharal",
-        "Masechtos Ketanos": "מסכתות קטנות — Masechtos Ketanos"
+        "Masechtos Ketanos": "מסכתות קטנות — Masechtos Ketanos",
+        "Practical Halacha": "הלכה למעשה — Practical Halacha"
       },
       "secMain": "Main Text",
       "secMef": "Meforshim",
@@ -382,7 +383,8 @@
         "Chabad Tefillah": "תפילת חב״ד",
         "Other Tefillos": "תפילות נוספות",
         "Maharal": "מהר״ל",
-        "Masechtos Ketanos": "מסכתות קטנות"
+        "Masechtos Ketanos": "מסכתות קטנות",
+        "Practical Halacha": "הלכה למעשה"
       },
       "secMain": "הטקסט המקורי",
       "secMef": "מפרשים",
@@ -579,7 +581,8 @@
         "Chabad Tefillah": "תפילת חב״ד — Prière Habad",
         "Other Tefillos": "תפילות נוספות — Autres prières",
         "Maharal": "מהר״ל — Maharal",
-        "Masechtos Ketanos": "מסכתות קטנות — Massekhtot Ketanot"
+        "Masechtos Ketanos": "מסכתות קטנות — Massekhtot Ketanot",
+        "Practical Halacha": "הלכה למעשה — Practical Halacha"
       },
       "secMain": "Texte principal",
       "secMef": "Commentaires",
@@ -776,7 +779,8 @@
         "Chabad Tefillah": "תפילת חב״ד — Tefilá Jabad",
         "Other Tefillos": "תפילות נוספות — Otras tefilot",
         "Maharal": "מהר״ל — Maharal",
-        "Masechtos Ketanos": "מסכתות קטנות — Masejtot Ketanot"
+        "Masechtos Ketanos": "מסכתות קטנות — Masejtot Ketanot",
+        "Practical Halacha": "הלכה למעשה — Practical Halacha"
       },
       "secMain": "Texto principal",
       "secMef": "Comentarios",

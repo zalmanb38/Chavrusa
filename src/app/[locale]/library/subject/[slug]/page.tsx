@@ -10,7 +10,6 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import BilingualTitle from "@/components/library/BilingualTitle";
-import { FormatIcon } from "@/components/library/ResultCard";
 import { libraryCategory, libraryCollection, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary, workSlug } from "@/lib/library/data";
 import { searchWorks, MAX_QUERY } from "@/lib/library/search";
@@ -107,14 +106,14 @@ export default async function SubjectPage({ params, searchParams }: Props) {
 
   return (
     <div className="library-parchment pb-16" data-anchor-nav>
-      <section className="library-pattern pb-4 pt-3 text-white">
+      <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
           <h1 className="flex flex-wrap items-baseline justify-center gap-x-4 text-center font-serif">
             {locale === "he" ? (
-              <span className="block text-4xl sm:text-5xl">{subject}</span>
+              <span className="block text-3xl">{subject}</span>
             ) : (
               <>
-                <span lang="he" dir="rtl" className="block text-4xl sm:text-5xl">{libraryCategory("he", category)}</span>
+                <span lang="he" dir="rtl" className="block text-3xl">{libraryCategory("he", category)}</span>
                 <span className="block text-[20px] text-[#e8cd8a]">{subject}</span>
               </>
             )}
@@ -165,9 +164,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
           const lead = inSubject.find((w) => LEAD_WORK_IDS.includes(w.id));
           if (!lead) return null;
           return (
-            <section aria-labelledby="start-here-h" className="mt-6 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4">
-              <h2 id="start-here-h" className="font-serif text-xl text-[#0e2445]">{t("startHereH")}</h2>
-              <Link href={`/library/${workSlug(lead)}`} className="mt-2 inline-flex min-h-11 items-center gap-3 rounded-full border border-[#0e2445] px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+            <section aria-labelledby="start-here-h" className="mt-3 flex flex-wrap items-center gap-x-4 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4">
+              <h2 id="start-here-h" className="font-serif text-[15px] text-[#55657c]">{t("startHereH")}</h2>
+              <Link href={`/library/${workSlug(lead)}`} className="inline-flex min-h-11 items-center gap-3 rounded-full border border-[#0e2445] px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
                 <span lang="he" dir="rtl" className="font-serif text-[19px]">{lead.hebrewTitle ?? lead.title}</span>
                 {locale === "he" ? null : <bdi className="text-[15px] opacity-80">{lead.title}</bdi>}
               </Link>
@@ -219,11 +218,10 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             {groups.map((g, gi) => (
               <section key={g.collection ?? gi} id={g.collection ? planOf.get(g.collection)?.anchor : undefined} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={`scroll-mt-24 ${gi === 0 ? "" : "mt-6"}`}>
                 {g.collection ? (
-                  <div className="mb-3 border-b border-[rgba(196,143,42,.42)] pb-1">
-                    <h2 id={`coll-${gi}`} className="font-serif text-2xl text-[#0e2445]">
-                      <span lang="he">{splitLabel(libraryCollection(locale, g.collection)).hebrew}</span>
-                      {splitLabel(libraryCollection(locale, g.collection)).latin ? <bdi className="ms-3 text-[20px] text-[#55657c]">{splitLabel(libraryCollection(locale, g.collection)).latin}</bdi> : null}
-                    </h2>
+                  <div dir="rtl" className="mb-2 flex items-center gap-3">
+                    <h2 id={`coll-${gi}`} lang="he" className="font-serif text-[21px] font-bold text-[#0e2445]">{splitLabel(libraryCollection(locale, g.collection)).hebrew}</h2>
+                    <span aria-hidden="true" className="h-px flex-1 bg-[rgba(196,143,42,.55)]" />
+                    {locale !== "he" && splitLabel(libraryCollection(locale, g.collection)).latin ? <bdi dir="ltr" className="text-[15px] text-[#55657c]">{splitLabel(libraryCollection(locale, g.collection)).latin}</bdi> : null}
                   </div>
                 ) : null}
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (
@@ -237,10 +235,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                   <Link
                     href={`/library/${workSlug(w)}`}
                     dir={locale === "he" ? "rtl" : "ltr"}
-                    className={`flex h-full flex-col items-center justify-center border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] text-center shadow-[0_3px_10px_rgba(14,36,69,.16)] transition hover:border-[#e8cd8a] hover:shadow-[0_6px_16px_rgba(14,36,69,.26)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] min-h-[112px] rounded-t-[48px] rounded-b-xl px-2 pb-3 pt-5 sm:px-2.5`}
+                    className={`flex h-full flex-col items-center justify-center border border-[#c48f2a] bg-gradient-to-b from-[#12305c] to-[#0a1a31] text-center shadow-[0_3px_10px_rgba(14,36,69,.16)] transition hover:border-[#e8cd8a] hover:shadow-[0_6px_16px_rgba(14,36,69,.26)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] min-h-[76px] rounded-t-[40px] rounded-b-xl px-2 pb-2 pt-3`}
                   >
-                    <FormatIcon format="text" className="mb-1 h-4 w-4 text-[#e8cd8a]" />
-                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="break-words font-serif text-[19px] font-bold leading-tight text-white sm:text-[21px]" secondaryClass="break-words text-[13px] leading-tight text-[#e8cd8a]" />
+                    <BilingualTitle hebrewOnly={locale === "he"} primary={titles.primary} secondary={titles.secondary} primaryClass="break-words font-serif text-[17px] font-bold leading-tight text-white sm:text-[18px]" secondaryClass="break-words text-[13px] leading-tight text-[#e8cd8a]" />
                   </Link>
                 </li>
               );

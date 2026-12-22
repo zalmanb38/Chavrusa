@@ -12,7 +12,7 @@ export interface SectionNavItem {
 }
 
 export const barItem = (on: boolean) =>
-  `flex min-h-[3.25rem] min-w-[6.5rem] flex-1 flex-col items-center justify-center border-b-[3px] px-3 py-1.5 text-center transition focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#1c4b8f] ${
+  `flex min-h-[2.9rem] min-w-[6.5rem] flex-1 whitespace-nowrap flex-col items-center justify-center border-b-[3px] px-3 py-1.5 text-center transition focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#1c4b8f] ${
     on ? "border-[#c48f2a] bg-[#0e2445] text-white" : "border-transparent bg-white text-[#0e2445] hover:bg-[#fdf8ec]"
   }`;
 export const barFrame = "mt-4 overflow-hidden rounded-xl border border-[#c48f2a] bg-white shadow-[0_3px_10px_rgba(14,36,69,.10)]";
@@ -46,8 +46,8 @@ export default function SectionNavBar({ items, label, dir }: { items: SectionNav
     };
   }, [items]);
   return (
-    <nav aria-label={label} className={barFrame}>
-      <ul dir={dir} className="flex flex-wrap divide-x divide-[#e8dcc0] rtl:divide-x-reverse">
+    <nav aria-label={label} className={`${barFrame} sticky top-[3.6rem] z-10`}>
+      <ul dir={dir} className="flex overflow-x-auto divide-x divide-[#e8dcc0] rtl:divide-x-reverse">
         {items.map((it) => {
           const on = active === it.anchor;
           return (
