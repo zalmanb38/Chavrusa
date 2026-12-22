@@ -7052,17 +7052,125 @@
    "fp": "13dbbc1acd23588a",
    "label": "Mosdos Boston: Yerushalmi Niddah with the Bostoner Rebbe"
   },
+  "R10349": {
+   "fp": "7612ad516806162e",
+   "label": "Chassidus In Depth: Derech Chaim with Rabbi Moshe Levin (opening lesson of the series)"
+  },
   "R1035": {
    "fp": "8dc3ca1242bf9e64",
    "label": "Sefaria: Chidushei Halachot on Bavli Moed Katan"
+  },
+  "R10350": {
+   "fp": "9ae8018220c32c5f",
+   "label": "Chassidus In Depth: Derech Chaim, the introduction, with the commentary of Rabbi Hillel of Paritch, with Rabbi Moshe Levin (opening lesson of the series)"
+  },
+  "R10351": {
+   "fp": "9b167fa4ec735ed0",
+   "label": "Chassidus In Depth: Sichos and maamarim of the Rebbe with Rabbi Moshe Levin"
+  },
+  "R10352": {
+   "fp": "4a77d292ea684012",
+   "label": "Apple Podcasts: Kuntres Haavodah with Rabbi Asher Farkash (opening lesson of the series)"
+  },
+  "R10353": {
+   "fp": "f88517e3e1ad032e",
+   "label": "Maayon Yisroel: Hemshech Ayin Beis with Rabbi Reuven Wolf (The Elokus Podcast)"
+  },
+  "R10354": {
+   "fp": "7b78ae6d1b5df170",
+   "label": "ICJS Torah: Pirkei DeRabbi Eliezer with Rabbi Kalman Worch (opening lesson of the series)"
+  },
+  "R10355": {
+   "fp": "8db4921278fb7417",
+   "label": "ICJS Torah: Toldos Yaakov Yosef with Rabbi Kalman Worch (opening lesson of the series)"
+  },
+  "R10356": {
+   "fp": "664542eade5eaff4",
+   "label": "ICJS Torah: Maor VaShemesh with Rabbi Kalman Worch (opening lesson of the series)"
+  },
+  "R10357": {
+   "fp": "078b1b8e2473a56e",
+   "label": "ICJS Torah: Me'or Einayim with Rabbi Kalman Worch (opening lesson of the series)"
+  },
+  "R10358": {
+   "fp": "6f11255538b6208a",
+   "label": "ICJS Torah: Sefas Emes with Rabbi Kalman Worch (opening lesson of the series)"
+  },
+  "R10359": {
+   "fp": "333b67cc22513d1e",
+   "label": "ICJS Torah: Koheles with Rabbi Kalman Worch (opening lesson of the series)"
   },
   "R1036": {
    "fp": "cca8e2462f12a8d0",
    "label": "Sefaria: Meiri on Bavli Moed Katan"
   },
+  "R10360": {
+   "fp": "356e4d89f9a53da9",
+   "label": "ICJS Torah: Daniel with Rabbi Kalman Worch (opening lesson of the series)"
+  },
+  "R10361": {
+   "fp": "963bd304c88f13f1",
+   "label": "ICJS Torah: The Rambam's introduction to the Mishnah with Rabbi Kalman Worch (opening lesson of the series)"
+  },
+  "R10362": {
+   "fp": "b82d3c469c02b6cf",
+   "label": "ICJS Torah: Shemonah Perakim of the Rambam with Rabbi Kalman Worch (opening lesson of the series)"
+  },
+  "R10363": {
+   "fp": "a390bb16c8576e33",
+   "label": "Apple Podcasts: Esh Kodesh with Rabbi Moshe Weinberger (opening lesson of the series)"
+  },
+  "R10364": {
+   "fp": "57622271bfae4e06",
+   "label": "Apple Podcasts: Sippurei Maasiyos with Rabbi Moshe Weinberger (opening lesson of the series)"
+  },
+  "R10365": {
+   "fp": "5154ef0dc7c2a427",
+   "label": "JewishPodcasts.fm: Kabbolas Shabbos and Lecha Dodi with Rabbi Gershon Schaffel (opening lesson of the series)"
+  },
+  "R10366": {
+   "fp": "f89ed4e0ffe75ca8",
+   "label": "Apple Podcasts: Tikkun HaKlali with Meir Elkabas (opening lesson of the series)"
+  },
+  "R10367": {
+   "fp": "2a13d5e59bc37386",
+   "label": "Apple Podcasts: Sefer Yetzirah with Rav Dovber Pinson (opening lesson of the series)"
+  },
+  "R10368": {
+   "fp": "7d854035fce014fe",
+   "label": "Apple Podcasts: Sippurei Maasiyos with Rav Itamar Eldar (Yeshivat Orot Shaul)"
+  },
+  "R10369": {
+   "fp": "e457296490bc126c",
+   "label": "Apple Podcasts: Mishnah Berurah, daily, with Aryeh Rabinowitz"
+  },
   "R1037": {
    "fp": "7be6cc41446a4834",
    "label": "Sefaria: Rabbeinu Chananel on Bavli Moed Katan"
+  },
+  "R10370": {
+   "fp": "1d7835dad2743230",
+   "label": "Apple Podcasts: Mishnah Berurah with Rabbi Nachum Meth"
+  },
+  "R10371": {
+   "fp": "320801f95548702a",
+   "label": "Apple Podcasts: Mishnah Berurah in Yiddish, daily, with Moshe Perl"
+  },
+  "R10372": {
+   "fp": "ef0db09e705e09d3",
+   "label": "Apple Podcasts: Ein Yaakov with Yisroel Clapman"
+  },
+  "R10373": {
+   "fp": "434eb42b695d82fd",
+   "label": "TorahAnytime: Toldos Yaakov Yosef with Rabbi Yussie Zakutinsky"
+  },
+  "R10374": {
+   "fp": "b20c0c2eca2c51e0",
+   "label": "TorahAnytime: Tur, Laws of Chanukah, with Rabbi Daniel Cohen"
+  },
+  "R10375": {
+   "fp": "6fd07d27daf53c34",
+   "label": "TorahAnytime: Mishnah Berurah, Hilchos Shabbos, with Rabbi Dovid Aron Gross"
   },
   "R1038": {
    "fp": "267e4bff747cc77d",

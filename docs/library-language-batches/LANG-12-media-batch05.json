@@ -1,0 +1,40 @@
+{
+ "batch": "LANG-12-media-batch05",
+ "count": 3,
+ "note": "Verified language evidence only: the publisher's own language label. Excluded: feed labels combined with titles, titles/descriptions, and statements that material is translated.",
+ "entries": [
+  {
+   "resourceId": "R10373",
+   "url": "https://torahanytime.com/series/78",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 05 (Claude Code Local, 2026-12-22): TorahAnytime's own language label for the series"
+  },
+  {
+   "resourceId": "R10374",
+   "url": "https://torahanytime.com/series/49",
+   "language": "ru",
+   "languages": null,
+   "roles": {
+    "ru": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 05 (Claude Code Local, 2026-12-22): TorahAnytime's own language label for the series"
+  },
+  {
+   "resourceId": "R10375",
+   "url": "https://torahanytime.com/series/1325",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 05 (Claude Code Local, 2026-12-22): TorahAnytime's own language label for the series"
+  }
+ ]
+}
