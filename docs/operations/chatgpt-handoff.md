@@ -130,3 +130,14 @@ Last updated: 2026-12-22 (afternoon ET).
 - DONE: 0080 applied to staging (`chavrusa-preview`) and its check is all ok. ATTRIBUTION_START is set in Vercel for Preview, for this branch only. Production has neither.
 - WAITING FOR ZALMAN: staging tests need a Vercel sign-in, because Preview is protected.
 - Windows test task above: scripts/test-zone-name.mjs (from #209) has the same fault.
+
+### Advertising & Referrals - update 22 Dec (4), from Local. Replaces the "NEEDS" and "WAITING" lines above
+- DEFERRED by Zalman until after launch: migration 0080 on production and the staging registration test. Not launch-critical; no further work for now.
+- LIVE but OFF: the site code (PR 216) and the approved Privacy Policy wording. Checked 22 Dec: the live attribution addresses answer 404, and production has no attribution tables or functions.
+- KEPT for later: the branch, 0080 on staging, the Preview setting, the runbook and the smoke tests.
+- REMAINING, in order: (1) staging email sign-up by Zalman; (2) fresh verified backup; (3) 0080 on production and its read-only check; (4) Zalman's final activation approval, then `ATTRIBUTION_START` for Production and a redeploy; (5) smoke tests, including real Google. Details: "Resuming after launch" in docs/operations/visitor-attribution.md.
+- STILL OPEN: the European browser-storage question. No European advertising until a professional answers it.
+
+### Migration 0081 (Today's Learning, four more programs) - 22 Dec, from Local
+- APPLIED in production before 0080, by Zalman's decision; the two are independent. Ledger 20261222224948, backup 2026-12-22_161824 (verified, 0 differences). All checks passed; advisors show nothing new. Latest verified backup, and the first to include 0081: 2026-12-22_175033.
+- PR 217 (the site code for it) is not merged. The migration no longer holds it up.
