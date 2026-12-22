@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
 import { metaFor } from "@/lib/page-metadata";
 import { homeStructuredData } from "@/lib/seo";
+import { publicSubjectCounts } from "@/lib/public-counts";
 
 /**
  * The homepage, rebuilt to the Broadsheet handoff.
@@ -68,9 +69,7 @@ export default async function HomePage({
     data: { user: homeUser },
   } = await supabase.auth.getUser();
   const signedIn = Boolean(homeUser);
-  const { data: counts, error: countsError } = await supabase.rpc(
-    "subject_counts",
-  );
+  const { data: counts, error: countsError } = await publicSubjectCounts();
   if (countsError) console.error("Subject counts unavailable", countsError);
 
   const learnersByTopic = new Map(
