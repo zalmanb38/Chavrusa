@@ -25,3 +25,7 @@ non-text code — only visible copy.
 ## AI collaboration
 
 Follow [AI_COLLABORATION.md](./AI_COLLABORATION.md) for task ownership, approval boundaries, GitHub handoffs, and review. All existing project instructions remain in force.
+
+## Design and development standards
+
+Follow [docs/STANDARDS.md](./docs/STANDARDS.md) for visual tokens, patterns, terminology, four-language, RTL and dark-mode requirements, the link-only resource policy, and the checklist for adding a Sefer or resource.
