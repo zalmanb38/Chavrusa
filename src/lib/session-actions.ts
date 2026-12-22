@@ -79,19 +79,20 @@ export function committedByMe(
 
 export async function updateSession(
   client: SessionsClient,
-  session: { id: string; updated_at: string; proposed_by: string; scheduled_at: string },
+  session: { id: string; status: string; updated_at: string; proposed_by: string; scheduled_at: string },
   currentUserId: string,
   action: SessionAction,
   patch: Record<string, unknown>,
   rereadDelayMs = rereadConfig.delayMs,
 ): Promise<SessionOutcome> {
-  // Only act on the row as the screen last saw it: still proposed, same
-  // version. Confirming or countering is for the person who did NOT propose.
+  // Only act on the row as the screen last saw it: same status, same version.
+  // Confirming or countering needs an open proposal and is for the person who
+  // did NOT propose it; either person may also cancel a confirmed session.
   let query = client
     .from("study_sessions")
     .update(patch)
     .eq("id", session.id)
-    .eq("status", "proposed")
+    .eq("status", action === "cancel" && session.status === "confirmed" ? "confirmed" : "proposed")
     .eq("updated_at", session.updated_at);
   if (action !== "cancel") query = query.neq("proposed_by", currentUserId);
 

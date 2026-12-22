@@ -445,3 +445,71 @@ test("an agreed move reads as one session; a declined one leaves the original; a
   assert.deepEqual(ids([o("confirmed"), m("confirmed")]), ["s1", "s2"], "agreed after the original took place");
   assert.deepEqual(ids([row()]), ["s1"]);
 });
+
+// ─── cancelling a confirmed session ─────────────────────────────────────
+const CANCEL = "Schedule.cancel", YES = "Schedule.cancelSessionYes", KEEP = "Schedule.cancelSessionKeep";
+
+test("either person can cancel a confirmed session, and is asked first", async () => {
+  for (const proposed_by of ["me", "other"]) {
+    const db = setup([confirmed({ proposed_by })]);
+    const { container: c, unmount } = await mount(list(db.rows));
+    await click(byText(c, CANCEL));
+    assert.equal(db.rows[0].status, "confirmed", "asking changes nothing");
+    assert.match(c.textContent, /Schedule\.cancelSessionQuestion/);
+    await click(byText(c, YES));
+    assert.equal(db.rows[0].status, "cancelled");
+    assert.equal(state.refreshes, 1);
+    assert.deepEqual(state.notifications, [], "no email or text: the in-app notice comes from the database (0077)");
+    await unmount();
+  }
+});
+
+test("keeping the session changes nothing and puts the buttons back", async () => {
+  const db = setup([confirmed()]);
+  const { container: c, unmount } = await mount(list(db.rows));
+  await click(byText(c, CANCEL));
+  assert.equal(document.activeElement.textContent, KEEP, "Enter or Space keeps the session");
+  await click(byText(c, KEEP));
+  assert.ok(byText(c, CANCEL) && byText(c, MOVE)); assert.equal(byText(c, YES), undefined);
+  assert.ok(!db.log.includes("update"));
+  await unmount();
+});
+
+test("cancelling is offered for a confirmed session that has not begun, also while a move is open or without 0075", async () => {
+  const offered = async (rows) => {
+    setup(rows);
+    const { container: c, unmount } = await mount(list(rows));
+    const n = [...c.querySelectorAll("li")[0].querySelectorAll("button")].filter((b) => b.textContent === CANCEL).length;
+    await unmount();
+    return n;
+  };
+  assert.equal(await offered([confirmed()]), 1);
+  assert.equal(await offered([row({ status: "confirmed" })]), 1, "database without 0075");
+  assert.equal(await offered([confirmed(), row({ id: "s2", proposed_by: "me", replaces_session_id: "s1" })]), 1, "a move is open");
+  assert.equal(await offered([confirmed({ scheduled_at: inDays(-2).toISOString() })]), 0, "already happened");
+  assert.equal(await offered([confirmed({ status: "cancelled" })]), 0, "already cancelled");
+});
+
+test("a failed cancellation says so and leaves the session confirmed", async () => {
+  const db = setup([confirmed()]);
+  const { container: c, unmount } = await mount(list(db.rows));
+  await click(byText(c, CANCEL));
+  db.failWrite = "error";
+  await click(byText(c, YES));
+  assert.equal(db.rows[0].status, "confirmed");
+  assert.equal(c.querySelector('[role="alert"]').textContent, "Auth.genericError");
+  await unmount();
+});
+
+test("the approved cancelling wording is in every language", () => {
+  const want = {
+    en: ["Cancel", "Cancel this session?", "Yes, cancel", "Keep session"],
+    he: ["ביטול", "לבטל את המפגש?", "כן, לבטל", "להשאיר את המפגש"],
+    fr: ["Annuler", "Annuler cette séance ?", "Oui, annuler", "Garder la séance"],
+    es: ["Cancelar", "¿Cancelar esta sesión?", "Sí, cancelar", "Mantener la sesión"],
+  };
+  for (const [l, w] of Object.entries(want)) {
+    const s = messagesFor(l).Schedule;
+    assert.deepEqual([s.cancel, s.cancelSessionQuestion, s.cancelSessionYes, s.cancelSessionKeep], w, l);
+  }
+});

@@ -53,8 +53,8 @@ const base = () => ({
   connect_requests: undefined, // set per query below via the two shapes
 });
 /** connect_requests serves two queries (connections, pending); tell them apart by their filters. */
-function tablesFor({ conns = [], pending = [], proposed = [], confirmed = [], series = [], exceptions = [], blocks = [] }) {
-  return { _conns: conns, _pending: pending, _proposed: proposed, _confirmed: confirmed, _series: series, _exceptions: exceptions, _blocks: blocks };
+function tablesFor({ conns = [], pending = [], proposed = [], confirmed = [], series = [], exceptions = [], suggested = [], blocks = [] }) {
+  return { _conns: conns, _pending: pending, _proposed: proposed, _confirmed: confirmed, _series: series, _exceptions: exceptions, _suggested: suggested, _blocks: blocks };
 }
 function make(spec, opts) {
   const t = tablesFor(spec);
@@ -70,6 +70,7 @@ function make(spec, opts) {
       if (table === "study_sessions") key = rec.filters.some((f) => f[0] === "eq" && f[2] === "confirmed") ? "_confirmed" : "_proposed";
       if (table === "recurring_sedarim") key = "_series";
       if (table === "recurring_seder_exceptions") key = "_exceptions";
+      if (table === "recurring_seder_suggestions") key = "_suggested";
       if (table === "blocks") key = "_blocks";
       const fail = opts?.fail?.[key];
       if (fail) return res({ data: null, error: fail });
@@ -214,4 +215,23 @@ test("ICU plurals format in every locale, Hebrew one/two/other", () => {
   const he = JSON.parse(readFileSync(new URL("../messages/he.json", import.meta.url), "utf8")).InAppNotifications;
   assert.match(new IntlMessageFormat(he.messageRow, "he").format({ count: 2, name: "X" }), /שתי הודעות/);
   assert.match(new IntlMessageFormat(he.messageRow, "he").format({ count: 1, name: "X" }), /אחת/);
+});
+
+test("needs: a weekly-seder time waiting for the viewer counts; one that has passed, or from someone blocked, does not", async () => {
+  const connection = conn("c1", ME_, DOVID);
+  const row = (id, over = {}) => ({ id, connect_request_id: "c1", moved_start_at: null, created_at: "2026-12-22T11:00:00Z", connection, ...over });
+  const suggested = [row("w1"), row("w2", { moved_start_at: "2026-12-24T20:00:00Z" }), row("w3", { moved_start_at: "2026-12-22T11:00:00Z" })];
+  const c = make({ suggested });
+  const out = await lib.loadNotifications(c, ME, NOW);
+  assert.deepEqual([...out.needs].map((n) => [n.kind, n.key, n.at]), [["session", "w:w1", undefined], ["session", "w:w2", "2026-12-24T20:00:00Z"]]);
+  assert.equal((await lib.loadNeedsCount(make({ suggested }), ME, NOW)).count, 2);
+  const q = c.calls.find((x) => x.table === "recurring_seder_suggestions").filters;
+  assert.ok(q.some((f) => f[0] === "neq" && f[1] === "suggested_by" && f[2] === ME), "never the viewer's own");
+  assert.ok(q.some((f) => f[0] === "or" && f[1].includes(ME) && f[2]?.referencedTable === "connection"), "only the viewer's own connections");
+  assert.equal((await lib.loadNeedsCount(make({ suggested, blocks: [{ blocked_id: OTHER }] }), ME, NOW)).count, 0);
+});
+
+test("needs: before migration 0079 the missing table means nothing to answer; any other failure is unavailable", async () => {
+  for (const code of ["PGRST205", "PGRST200", "42P01"]) assert.equal((await lib.loadNeedsCount(make({}, { fail: { _suggested: { code } } }), ME, NOW)).count, 0, code);
+  assert.equal((await lib.loadNeedsCount(make({}, { fail: { _suggested: { code: "500" } } }), ME, NOW)).count, null);
 });

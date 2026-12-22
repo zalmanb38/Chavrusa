@@ -117,3 +117,21 @@ test("a failed re-read is retried before the outcome is unknown", async () => {
   assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter, 0), "recovered");
   assert.equal(db.reads, 3);
 });
+
+test("a confirmed session can be cancelled, but never confirmed again or countered in place", async () => {
+  const agreed = { ...base(), status: "confirmed" };
+  let db = fakeDb([{ ...agreed }]);
+  assert.equal(await updateSession(db.client, seen(db), "me", "cancel", { status: "cancelled" }), "ok");
+  assert.equal(db.rows[0].status, "cancelled");
+  db = fakeDb([{ ...agreed }]);
+  assert.equal(await updateSession(db.client, seen(db), "me", "counter", counter), "stale");
+  assert.deepEqual(db.rows[0], agreed);
+});
+
+test("withdrawing a proposal that was confirmed meanwhile does not cancel the agreed session", async () => {
+  const db = fakeDb([{ ...base(), proposed_by: "me" }]);
+  const shown = seen(db);
+  Object.assign(db.rows[0], { status: "confirmed", updated_at: "2026-12-17T11:30:00.000Z" });
+  assert.equal(await updateSession(db.client, shown, "me", "cancel", { status: "cancelled" }), "stale");
+  assert.equal(db.rows[0].status, "confirmed");
+});
