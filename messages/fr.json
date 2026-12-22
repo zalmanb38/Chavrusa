@@ -407,6 +407,9 @@
     "notLookingTitle": "Votre profil n'apparaît pas dans la recherche",
     "notLookingBody": "Vous avez désactivé la recherche d'un chavrusa, donc personne ne peut vous trouver ici. Vos mises en relation, vos séances et vos messages ne sont pas affectés.",
     "notLookingFix": "Réactiver",
+    "incompleteName": "Ajoutez votre nom pour que les autres membres puissent vous trouver.",
+    "incompleteCity": "Ajoutez votre ville pour apparaître sur la carte.",
+    "incompleteFix": "Compléter le profil",
     "suggestedView": "Suggestions",
     "moreInfo": "Plus d'infos",
     "closeDetails": "Fermer"
