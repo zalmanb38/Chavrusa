@@ -1,7 +1,7 @@
 # Confirmed sessions change only by agreement (migration 0075)
 
-Status: **not applied anywhere, not merged.** Applying the migration, merging and deploying each need Zalman's approval.
-Supersedes draft PR #187, which fixed part of the same problem.
+Status: **applied to production 22 December 2026** by Zalman's local Claude Code after a verified backup. The three functions in
+production match this file byte for byte. Site change: PR #191. Supersedes PR #187, which fixed part of the same problem.
 
 ## The defect (live since migration 0025)
 
@@ -26,7 +26,8 @@ until the other member confirms the new time; both changes then happen in one tr
 the original as it was. Only one such suggestion can be open per session. Cancelling the original withdraws it.
 An original that has already started is never altered.
 
-Not changed: weekly sedarim (0063). Either member can still skip, move, pause or end one alone, as designed.
+Not changed: weekly sedarim (0063). Either member can still skip, move, pause or end one alone. Zalman wants a changed time to
+need both; that is separate work with its own migration.
 
 ## Order and compatibility
 
