@@ -189,9 +189,14 @@ export function deriveReferenceLink(
   if (e.kind === "sections") {
     const q = request as Extract<ReferenceRequest, { scheme: "numeric" }>;
     const part = e.sections[q.section!];
-    // The part must be shown by the catalogue itself: a stored Sefaria page of this work at exactly that address, or a part of the
+    // The part must be shown by the catalogue itself: a stored Sefaria page of this work at or inside that address, or a part of the
     // same Sefaria book as the work's landing page ("Tur,_Yoreh_De'ah" under "Tur").
-    const ownPage = visible.some((r) => r.provider === DERIVED_PROVIDER && safeDecode(r.url) === HOST + part.slug && r.associations.some((a) => a.workId === workId));
+    const page = HOST + part.slug;
+    const ownPage = visible.some((r) => {
+      const u = r.provider === DERIVED_PROVIDER ? safeDecode(r.url) : null;
+      // The part's own address, or a numbered page inside it ("Bereshit_Rabbah.1").
+      return (u === page || u?.startsWith(`${page}.`) === true) && r.associations.some((a) => a.workId === workId);
+    });
     if (!ownPage && !(landing === e.slug && part.slug.startsWith(`${e.slug},_`))) return null;
     const parts = q.parts;
     link = { provider: DERIVED_PROVIDER, url: `${HOST}${part.slug}.${parts.join(".")}`, scope: { scheme: "numeric", from: [...parts], to: [...parts], section: q.section }, key: parts.join(":") };

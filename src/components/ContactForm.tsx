@@ -84,7 +84,7 @@ export default function ContactForm() {
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5 text-sm">
           <span>
-            {t("nameLabel")} <RequiredMark />
+            <RequiredMark /> {t("nameLabel")}
           </span>
           <input
             type="text"
@@ -99,7 +99,7 @@ export default function ContactForm() {
 
         <label className="flex flex-col gap-1.5 text-sm">
           <span>
-            {t("emailLabel")} <RequiredMark />
+            <RequiredMark /> {t("emailLabel")}
           </span>
           <input
             type="email"
@@ -132,7 +132,7 @@ export default function ContactForm() {
 
       <label className="flex flex-col gap-1.5 text-sm">
         <span>
-          {t("messageLabel")} <RequiredMark />
+          <RequiredMark /> {t("messageLabel")}
         </span>
         <textarea
           required

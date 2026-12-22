@@ -1,0 +1,44 @@
+# Production usability and design refinement (owner assignment, 22 December 2026)
+
+Single tracker for this assignment. Release in small batches to `main`; an item is done only once confirmed on chavrusalink.com.
+Release authorization is standing for routine design, wording and usability work. Database migrations, sensitive
+permissions, external communications, AI activation and spending still need separate approval. Preserve the Royal
+navy-and-gold identity, existing functionality and the link-only policy.
+
+## Scope
+
+1. Recover every previously approved change (nothing should need repeating by the owner); reconcile each walkthrough
+   observation and screenshot against this list.
+2. Global design, homepage (shorter hero, compact How to Find a Chavrusa and FAQ), gold outlines, self-explanatory theme control.
+3. Profile; explain members listed on Browse without subjects or location.
+4. Browse, Suggested, List cards, More Info, Map, Requests.
+5. Shared Library design: compact banners (English left, Hebrew right), back link upper-left, section dividers, centred
+   headings, equal card sizes, right-to-left Sefer order, compact Save to My Shelf, clear resource cards, no repeated
+   publisher names.
+6. Structured navigation per work (Tanach, Mishnayos, Gemara Daf and Perek, Halacha, Rambam, Midrash, searchable
+   dropdowns for large works). Never present an unverified link as verified.
+7. All Resources filters; audit the "Other formats" resources; compact My Shelf.
+8. Verified optional daily learning programs, added through Customize.
+9. Curated Torah Learning Websites & Apps directory, reachable from the Library and subject pages: websites, apps,
+   teachers, mashpiim, shiurim, structured programs, collaborating organizations (for example Rabbi Yossi Paltiel, Rabbi YY
+   Jacobson, Inside Chassidus, TheYeshiva.net, All Daf, All Mishnah, Dirshu, TorahAnytime, Shas Chabura). Mark confirmed
+   partnerships apart from ordinary external resources; link only; no duplicates.
+10. Permanent, reusable design and development standards so new features, Sefarim and resources follow them.
+11. Independent final audit: every public, signed-in and admin page, all journeys, the whole Library; desktop and mobile,
+    light and dark, four languages and RTL; organized screenshots. Fix routine issues directly.
+
+## Decisions
+
+- Owner approved "Option A" for the English interface and the Sefer-oriented approach for Hebrew (22 December).
+  The Hebrew headings follow the brief (גוף הספר, מפרשים, שיעורים). The English Option A text is not in this repository;
+  confirm it before changing English headings.
+
+## Released
+
+- Batch 1: the Profile refinements that had never been merged (compact layout, separate Email / Text / weekly choices,
+  language menus on phones, copy); Shulchan Aruch HaRav and Aruch HaShulchan no longer offer Simanim with no text
+  (`node scripts/audit-structure-gaps.mjs`), labelled Siman and Se'if; Midrash Rabbah direct link for Bereishis Rabbah.
+
+## Waiting on the owner
+
+- Four, five and six times a week (frequency) needs a database constraint change.

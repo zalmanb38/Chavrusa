@@ -168,6 +168,7 @@
     "city": "Ville / quartier",
     "cityPlaceholder": "ex. Paris",
     "learningPreference": "Préférence d'apprentissage",
+    "formLearningPreference": "Préférence d'apprentissage",
     "prefRemote": "À distance",
     "prefInPerson": "En personne",
     "prefBoth": "Les deux",
@@ -178,6 +179,7 @@
     "unsavedChanges": "Modifications non enregistrées",
     "completeYourProfile": "Complétez votre profil pour que d'autres puissent vous trouver.",
     "requiredLegend": "indique un champ obligatoire.",
+    "formRequiredLegend": "indique un champ obligatoire.",
     "topicsRequired": "Choisissez au moins un sujet pour que les autres puissent vous trouver.",
     "contactRequired": "Veuillez indiquer au moins un moyen de contact — WhatsApp, un numéro de téléphone ou une adresse e-mail.",
     "contactEmail": "Adresse e-mail",
@@ -962,6 +964,8 @@
     "dismiss": "Fermer"
   },
   "Notifications": {
+    "fallbackNote": "Un e-mail est actuellement envoyé si le SMS ne peut pas être envoyé.",
+    "stoppedNote": "Les SMS sont désactivés suite à votre réponse STOP.",
     "title": "Comment vous prévenir",
     "hint": "Les avis concernant les demandes, les messages et les sessions.",
     "channelEmail": "E-mail",
