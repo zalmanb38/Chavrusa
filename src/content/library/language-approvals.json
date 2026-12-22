@@ -1,115 +1,121 @@
 {
-  "schema": "chavrusa-library-language-approvals-1",
-  "_note": "Release owner only. A batch is published only while its name and digest match; digests come from scripts/build-language-sidecar.mjs.",
-  "approved": [
-    {
-      "batch": "LANG-01-hebrew-1",
-      "digest": "66518a376921f",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-01-hebrew-2",
-      "digest": "e123377c2e703",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-01-hebrew-3",
-      "digest": "1cf8fff74568d5",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-01-hebrew-4",
-      "digest": "1ec8e7b7cce38d",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-02-hebrew-english",
-      "digest": "d26d5c958ed89",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-03-hebrew-english-french",
-      "digest": "2cce2e48a9e58",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-04-hebrew-english-french-spanish",
-      "digest": "1dca32933ccf40",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-05-multi-he-en-yi-es",
-      "digest": "4abf66190ee91",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-05-multi-he-en-yi-fr-es-1",
-      "digest": "1db27be801a4ae",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-05-multi-he-en-yi-fr-es-2",
-      "digest": "f853c7d0e2c6e",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-05-multi-he-en-yi-fr",
-      "digest": "1e37c047f674a9",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-06-resolved-holds",
-      "digest": "fdb3821a55a11",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-07-hebrew-1",
-      "digest": "11038f255fffea",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-07-hebrew-2",
-      "digest": "452d0c68bf524",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-07-hebrew-3",
-      "digest": "158a7b80b291ee",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-07-hebrew-4",
-      "digest": "15d5146ce848ff",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-08-hebrew-english",
-      "digest": "30d818cb40e0a",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    },
-    {
-      "batch": "LANG-09-hebrew-partial-translation",
-      "digest": "165d0c80e50d38",
-      "approvedBy": "Zalman (owner)",
-      "approvedOn": "2026-12-17"
-    }
-  ],
-  "rejected": []
+ "schema": "chavrusa-library-language-approvals-1",
+ "_note": "Release owner only. A batch is published only while its name and digest match; digests come from scripts/build-language-sidecar.mjs.",
+ "approved": [
+  {
+   "batch": "LANG-01-hebrew-1",
+   "digest": "66518a376921f",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-01-hebrew-2",
+   "digest": "e123377c2e703",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-01-hebrew-3",
+   "digest": "1cf8fff74568d5",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-01-hebrew-4",
+   "digest": "1ec8e7b7cce38d",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-02-hebrew-english",
+   "digest": "d26d5c958ed89",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-03-hebrew-english-french",
+   "digest": "2cce2e48a9e58",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-04-hebrew-english-french-spanish",
+   "digest": "1dca32933ccf40",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-05-multi-he-en-yi-es",
+   "digest": "4abf66190ee91",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-05-multi-he-en-yi-fr-es-1",
+   "digest": "1db27be801a4ae",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-05-multi-he-en-yi-fr-es-2",
+   "digest": "f853c7d0e2c6e",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-05-multi-he-en-yi-fr",
+   "digest": "1e37c047f674a9",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-06-resolved-holds",
+   "digest": "fdb3821a55a11",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-07-hebrew-1",
+   "digest": "11038f255fffea",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-07-hebrew-2",
+   "digest": "452d0c68bf524",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-07-hebrew-3",
+   "digest": "158a7b80b291ee",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-07-hebrew-4",
+   "digest": "15d5146ce848ff",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-08-hebrew-english",
+   "digest": "30d818cb40e0a",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-09-hebrew-partial-translation",
+   "digest": "165d0c80e50d38",
+   "approvedBy": "Zalman (owner)",
+   "approvedOn": "2026-12-17"
+  },
+  {
+   "batch": "LANG-10-media-verified",
+   "digest": "13130f501785c9",
+   "approvedBy": "Zalman (owner), standing catalogue authorization and 2026-12-22 go-ahead for the language metadata batch",
+   "approvedOn": "2026-12-22"
+  }
+ ],
+ "rejected": []
 }
