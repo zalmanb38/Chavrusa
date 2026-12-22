@@ -64,6 +64,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "react/jsx-runtime": jsx,
     "next/navigation": { redirect(path) { throw Error(path); }, notFound() { throw Error("not found"); } },
     "@/lib/supabase/admin": { createAdminClient: () => db },
+    "@/lib/public-counts": { publicLearnerCount: async () => ({ data: 0, error: null }), publicSubjectCounts: async () => ({ data: [], error: null }), publicPreviewCards: async () => ({ data: [], error: null }) },
     "@/lib/weekly-digest-template": loadSource("lib/weekly-digest-template.ts", {
       "@/lib/profile-options":profileOptions, "@/i18n/routing":{routing:{locales:["en","he","fr","es"]}},
     }),

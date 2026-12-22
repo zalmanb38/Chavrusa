@@ -29,6 +29,7 @@ import { topicName } from "@/lib/topic-names";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
 import { metaFor } from "@/lib/page-metadata";
 import { attachAgeRanges, idsWithAgeRange } from "@/lib/age-ranges";
+import { publicLearnerCount, publicPreviewCards, publicSubjectCounts } from "@/lib/public-counts";
 import {
   PROFILE_COLUMNS,
   proximityOptions,
@@ -154,16 +155,16 @@ export default async function BrowsePage({
       { data: counts, error: countsError },
       { data: previewCards, error: cardsError },
     ] = await Promise.all([
-      supabase.rpc("discoverable_learner_count"),
+      publicLearnerCount(),
       // The preview's cards are real subjects with real numbers, read the
       // same way and for the same reason: it is the only anonymous slice
       // of Browse a signed-out visitor may see.
-      supabase.rpc("subject_counts"),
+      publicSubjectCounts(),
       // Four nameless rows, so the preview shows what a Browse card
       // looks like rather than repeating the homepage's subject grid.
       // The function decides what may leave the database (migration
       // 0044); nothing is filtered down to safety here.
-      supabase.rpc("browse_preview_cards", { wanted: 4 }),
+      publicPreviewCards(),
     ]);
     if (countError) console.error("Browse wall count failed", countError);
     if (countsError) console.error("Browse wall subjects failed", countsError);
