@@ -4,6 +4,7 @@ import {
   chabadDailyStudyUrl,
   type LearningLocation,
   type Named,
+  PROGRAM_STATUS,
   type TodaySchedule,
 } from "@/lib/today-learning/schedule";
 
@@ -109,14 +110,16 @@ export default async function TodayLearning({ schedule: s, locale, changeHref }:
             )}
           </Row>
           <Row label={tx("tehillimMonthly")}>{psalms(tx, s.tehillimMonthly)}</Row>
-          <Row label={tx("tehillimWeekly")}>{psalms(tx, s.tehillimWeekly)}</Row>
+          {PROGRAM_STATUS.tehillimWeekly === "verified" ? <Row label={tx("tehillimWeekly")}>{psalms(tx, s.tehillimWeekly)}</Row> : null}
           <Row label={tt("tanya")}>
             <NameLine name={s.tanya.book} locale={locale} />
             {s.tanya.chapter !== null ? <span className="text-[#55657c]">, {tx("chapterOne", { n: s.tanya.chapter })}</span> : null}
           </Row>
-          <Row label={tx("hayomYom")}>
-            <span lang={he ? "he" : undefined}>{s.hayomYom.day} {he ? s.hayomYom.month.hebrew : s.hayomYom.month.latin}</span>
-          </Row>
+          {PROGRAM_STATUS.hayomYom === "verified" ? (
+            <Row label={tx("hayomYom")}>
+              <span lang={he ? "he" : undefined}>{s.hayomYom.day} {he ? s.hayomYom.month.hebrew : s.hayomYom.month.latin}</span>
+            </Row>
+          ) : null}
         </Group>
 
         <Group title={tt("rambam")} link={chabadLink}>

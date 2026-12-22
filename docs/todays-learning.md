@@ -53,8 +53,7 @@ Ten years of civil days (3,653 x 2 locations) produce a complete schedule with n
 
 - Chabad.org was behind a Cloudflare check again on 2026-12-22 (Tishrei 5788 pages); not bypassed. Still unverified: Tishrei/Sukkos/Simchas Torah weeks, Israel toggle on Chabad.org, 1 Adar II, a plain-year Adar, Tehillim weekly, Chumash verses.
 - The Hebcal 3-chapter restart days are labelled "Transmission of the Oral Law 1-21, 22-33, 34-45" and "Positive Mitzvot 1-83, ..."; Chabad.org calls them Introduction / Positive Commandments, Parts 1-3. Same days, different labels.
-- Licence: `@hebcal/core` is GPL-2.0-or-later (`@hebcal/learning` and `@hebcal/leyning` BSD-2). Serving results from a server is not distribution, but the code must never ship to browsers. Zalman approved Hebcal on 2026-12-22; a licence review is still sensible before launch.
-- `@hebcal/leyning` is installed but unused; remove it if nobody wants it.
+- Licence and dependency recommendation: see the next section.
 
 ## Proposed database requirements (nothing applied, nothing drafted as a migration)
 
@@ -64,3 +63,28 @@ needing Zalman's approval and the next free migration number from main:
 - `learning_settings.programs text[]`: which programs a member sees (today all are shown).
 - `learning_settings.day_turns_at_nightfall boolean`: optional Hebrew-day turn at nightfall for Hebrew-date programs.
 - Per-day Library links need verified exact-reference mappings from the Torah Library work, not a database change.
+
+## Hebcal: licence and dependency recommendation
+
+Installed: `@hebcal/core` 6.17.2 and `@hebcal/hdate` 0.23.3 (both **GPL-2.0-or-later**), `@hebcal/learning` 6.13.2 (BSD-2-Clause, but it imports the GPL packages). Their only extra dependencies are `quick-lru`, `@hebcal/noaa` and `temporal-polyfill` (MIT). The repo's own calendar code (`scheduled-mail-calendar.ts`) uses only the built-in `Intl` Hebrew calendar and has no calendar dependency.
+
+| Option | Licence exposure | Correctness risk | Effort |
+|---|---|---|---|
+| A. Hebcal, server-side only (built) | GPLv2 is triggered by *distributing* the code, not by serving pages (it is not AGPL). Safe while Hebcal runs only on the server and the app is never shipped as a distributed package. Hebcal's code never reaches a browser: the engine is a server-only module and the panel is a server component | Lowest: maintained, covers every cycle, our 29 tests pin its output to Chabad.org's | Done |
+| B. Built-in `Intl` Hebrew calendar + our own cycle code | None | Medium: Intl gives Hebrew dates and month lengths, but Daf/Mishnah/Rambam/Sefer Hamitzvos/Tanya need data tables (Tanya differs by year type) that would be re-derived | Several days plus a verification pass |
+| C. `@hebcal/learning` data copied under BSD-2 + own date maths | Low (BSD data, attribution kept) | Medium: the tables are copied, the sedra/year-type logic is ours | 1-2 days |
+
+**Recommendation: keep A.** The GPL only matters if the code is distributed, and it is not. Conditions, all already true or cheap to keep true: (1) the import stays in server-only modules (a lint or review rule: no `@hebcal/*` import from a `"use client"` file); (2) versions are pinned by `package-lock.json`; (3) `scripts/test-today-learning.mjs` stays the safety net, so a later swap to B or C can be proven identical date by date; (4) if the project is ever distributed (open-sourced, an app bundle, a customer deployment), re-check. This is an engineering reading, not legal advice; a short counsel check is reasonable before the public launch of the panel.
+
+## Chabad.org checks for Dot and Claude Code Local
+
+Chabad.org's Daily Study page (`https://www.chabad.org/dailystudy/default.asp?tdate=MM/DD/YYYY`) is behind a Cloudflare check for scripted access (blocked again 2026-12-22), so each check needs a person's browser. For each, record: date, what Chabad.org shows, what `scheduleFor` returns (run `node` against `src/lib/today-learning/schedule.ts` or compare with the panel), match yes/no. Programs flip from gated to verified in `PROGRAM_STATUS`.
+
+1. **Chumash, Yom Tov and Tishrei:** Rosh Hashana 1-2 Tishrei 5788 (2-3 Oct 2027), Yom Kippur (11 Oct), Sukkos 15-16, Shemini Atzeres/Simchas Torah 22-23 (23-24 Oct), Pesach 15 Nisan 5787 (22 Apr 2027), Shavuos. What does the Chumash with Rashi section show on those days and on the days between them? Today the panel shows no portion on Yom Tov, and the next regular parsha on weekdays whose Shabbos is a festival.
+2. **Chumash verse ranges:** for one full ordinary week and one combined-parsha week (Vayakhel-Pekudei 5787, 30 Adar II-7 Nisan, 12-20 Mar 2027), list the seven verse ranges. If Chabad.org's division is a fixed table by parsha, capture it once so verses can be shown.
+3. **Israel:** the Israel setting on Chabad.org (Chumash 12 and 19 Jun 2027; any Yom Tov day that differs, e.g. 22-23 Tishrei 5788).
+4. **Tehillim:** days 25 and 26 (Psalm 119 split, e.g. 3-4 Shevat 5787... use the 25th/26th of any month), 1 Adar II 5787 (9 Mar 2027), 30 Adar I (7 Mar 2027); and whether Chabad.org publishes a weekly cycle anywhere (gated until yes).
+5. **Hayom Yom:** a plain-year Adar (5788, from 1 Adar, about 28 Feb 2028) and a year with a 30-day Cheshvan or Kislev. Which entry does Chabad.org serve on 30 Cheshvan, 30 Kislev, and on Adar in a plain year? Then Hayom Yom can be un-gated.
+6. **Rambam, Sefer Hamitzvos:** the 3-chapter and Sefer Hamitzvos restart on 8 Jan 2027 (already seen); also the 1-chapter cycle wrap (about 20 Oct 2029; next restart date from Chabad.org's schedule PDFs) and the Sefer Hamitzvos days that carry an editions note (days 140, 161, 258, 259).
+7. **Daf Yomi cycle 15:** a published start date (this build assumes Berachos 2 on 8 Jun 2027, from Hebcal's continuous cycle; the old source showed no data after Niddah).
+8. **Nightfall:** whether any Chabad.org section turns to the next Hebrew day at sunset when loaded after dark in another time zone.

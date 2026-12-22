@@ -60,6 +60,23 @@ export interface TodaySchedule {
   mishnahYomiUrl: string;
 }
 
+/**
+ * Which programs the panel shows. "gated" programs are still computed (so the tests keep them honest) but hidden until
+ * someone has checked them against Chabad.org: flip one entry here, nothing else. See docs/todays-learning.md.
+ */
+export const PROGRAM_STATUS: Record<"chumash" | "tehillimMonthly" | "tehillimWeekly" | "tanya" | "hayomYom" | "rambam1" | "rambam3" | "seferHamitzvos" | "dafYomi" | "mishnahYomi", "verified" | "gated"> = {
+  chumash: "verified",
+  tehillimMonthly: "verified",
+  tehillimWeekly: "gated", // the standard division, but Chabad.org's page shows only the monthly cycle
+  tanya: "verified",
+  hayomYom: "gated", // plain-year Adar and 30-day Cheshvan/Kislev entries are unverified
+  rambam1: "verified",
+  rambam3: "verified",
+  seferHamitzvos: "verified",
+  dafYomi: "verified",
+  mishnahYomi: "verified",
+};
+
 const TEHILLIM_WEEKLY: readonly (readonly [number, number])[] = [
   [1, 29], // Sunday
   [30, 50], // Monday

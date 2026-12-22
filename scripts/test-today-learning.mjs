@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { scheduleFor, civilDateIn, chabadDailyStudyUrl, hdateOf, isCivilDate } from "../src/lib/today-learning/schedule.ts";
+import { PROGRAM_STATUS, scheduleFor, civilDateIn, chabadDailyStudyUrl, hdateOf, isCivilDate } from "../src/lib/today-learning/schedule.ts";
 
 const tehillimTables = JSON.parse(readFileSync(new URL("./fixtures/today-learning-tehillim.json", import.meta.url), "utf8"));
 
@@ -251,4 +251,9 @@ test("Today's Learning wording exists in all four languages and every key the co
   // Placeholders must match across languages.
   const holes = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join();
   for (const k of enKeys) for (const l of ["he", "fr", "es"]) assert.equal(holes(cat[l][k]), holes(cat.en[k]), `${l}.${k}`);
+});
+
+test("unverified programs stay gated until someone flips them on purpose", () => {
+  const gated = Object.entries(PROGRAM_STATUS).filter(([, v]) => v === "gated").map(([k]) => k).sort();
+  assert.deepEqual(gated, ["hayomYom", "tehillimWeekly"]);
 });

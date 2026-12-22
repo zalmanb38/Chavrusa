@@ -14,7 +14,6 @@
   "dependencies": {
     "@hebcal/core": "^6.17.2",
     "@hebcal/learning": "^6.13.2",
-    "@hebcal/leyning": "^10.1.1",
     "@supabase/ssr": "^0.12.4",
     "@supabase/supabase-js": "^2.112.0",
     "leaflet": "^1.9.4",
