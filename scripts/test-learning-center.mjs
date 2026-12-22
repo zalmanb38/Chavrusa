@@ -502,12 +502,12 @@ test("every Learning API route goes through the guard and never uses the service
     }
   };
   walk(dir);
-  assert.equal(routes.length, 4);
+  assert.equal(routes.length, 5);
   for (const r of routes) {
     const src = read(r);
     assert.match(src, /learningApi\(request, (true|false)(, \{ ownerRights: true \})?\)/, r);
     assert.doesNotMatch(src, /console\.error\([^)]*\.message/, `${r} never logs database messages (they can echo a member's text)`);
-    assert.doesNotMatch(src, /\.from\("(shelf_items|learning_settings)"\)\s*\.(insert|upsert|update)/, `${r} writes only through the database functions`);
+    assert.doesNotMatch(src, /\.from\("(shelf_items|learning_settings|learning_programs)"\)\s*\.(insert|upsert|update)/, `${r} writes only through the database functions`);
     if (!r.endsWith("shelf/route.ts")) assert.match(src, /\.rpc\("learning_/, `${r} uses a database function`);
     assert.doesNotMatch(src, /supabase\/admin|createAdminClient/, `${r} runs as the member`);
     for (const m of src.matchAll(/export async function (POST|PUT|PATCH|DELETE)[\s\S]*?learningApi\(request, (true|false)/g)) {

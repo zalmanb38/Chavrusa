@@ -9,6 +9,7 @@ import { loadLibrary } from "@/lib/library/data";
 import { learningCenterEnabled } from "./flag";
 import { sameOrigin } from "./request-guard";
 import type { ShelfRow } from "./shelf";
+import { DEFAULT_PROGRAM_PREFS, programPrefsFromRow, type ProgramPrefs } from "./programs";
 import { DEFAULT_SETTINGS, type LearningSettings } from "./settings";
 
 export const SHELF_COLUMNS = "id, item_key, kind, status, note, created_at, updated_at";
@@ -134,6 +135,17 @@ export async function readSettings(supabase: SupabaseClient, userId: string) {
     throw new LearningDataError(error.code ?? "unknown");
   }
   return { unset: data === null, settings: { ...DEFAULT_SETTINGS, ...(data ?? {}) } as LearningSettings };
+}
+
+/** The member's Today's Learning choices. A missing row (or a failed read of it) means the defaults: every verified program shows. */
+export async function loadProgramPrefs(supabase: SupabaseClient, userId: string): Promise<ProgramPrefs> {
+  const { data, error } = await supabase.from("learning_programs").select("hidden_programs, today_visible").eq("id", userId).maybeSingle();
+  if (error) {
+    // Until the migration is applied the table does not exist (42P01 / PGRST205): defaults, no log noise.
+    if (error.code !== "42P01" && error.code !== "PGRST205") logFailure("programs read", error);
+    return DEFAULT_PROGRAM_PREFS;
+  }
+  return programPrefsFromRow(data);
 }
 
 export function libraryProjection() {

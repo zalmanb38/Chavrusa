@@ -1,0 +1,185 @@
+{
+ "source": "standard monthly division; days 1-24, 27-30 confirmed against Chabad.org on 10 of 30 days (2026-12-17), day 29 of a 29-day month is 140-150",
+ "monthly": {
+  "1": [
+   1,
+   9,
+   null,
+   null
+  ],
+  "2": [
+   10,
+   17,
+   null,
+   null
+  ],
+  "3": [
+   18,
+   22,
+   null,
+   null
+  ],
+  "4": [
+   23,
+   28,
+   null,
+   null
+  ],
+  "5": [
+   29,
+   34,
+   null,
+   null
+  ],
+  "6": [
+   35,
+   38,
+   null,
+   null
+  ],
+  "7": [
+   39,
+   43,
+   null,
+   null
+  ],
+  "8": [
+   44,
+   48,
+   null,
+   null
+  ],
+  "9": [
+   49,
+   54,
+   null,
+   null
+  ],
+  "10": [
+   55,
+   59,
+   null,
+   null
+  ],
+  "11": [
+   60,
+   65,
+   null,
+   null
+  ],
+  "12": [
+   66,
+   68,
+   null,
+   null
+  ],
+  "13": [
+   69,
+   71,
+   null,
+   null
+  ],
+  "14": [
+   72,
+   76,
+   null,
+   null
+  ],
+  "15": [
+   77,
+   78,
+   null,
+   null
+  ],
+  "16": [
+   79,
+   82,
+   null,
+   null
+  ],
+  "17": [
+   83,
+   87,
+   null,
+   null
+  ],
+  "18": [
+   88,
+   89,
+   null,
+   null
+  ],
+  "19": [
+   90,
+   96,
+   null,
+   null
+  ],
+  "20": [
+   97,
+   103,
+   null,
+   null
+  ],
+  "21": [
+   104,
+   105,
+   null,
+   null
+  ],
+  "22": [
+   106,
+   107,
+   null,
+   null
+  ],
+  "23": [
+   108,
+   112,
+   null,
+   null
+  ],
+  "24": [
+   113,
+   118,
+   null,
+   null
+  ],
+  "25": [
+   119,
+   119,
+   1,
+   96
+  ],
+  "26": [
+   119,
+   119,
+   97,
+   176
+  ],
+  "27": [
+   120,
+   134,
+   null,
+   null
+  ],
+  "28": [
+   135,
+   139,
+   null,
+   null
+  ],
+  "29": [
+   140,
+   144,
+   null,
+   null
+  ],
+  "30": [
+   145,
+   150,
+   null,
+   null
+  ]
+ }
+}

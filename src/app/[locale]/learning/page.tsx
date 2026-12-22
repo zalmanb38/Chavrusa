@@ -5,14 +5,22 @@ import LearningHeader from "@/components/learning/LearningHeader";
 import { describeRow } from "@/lib/learning-center/display";
 import { browseHrefForTopic, topicForWork } from "@/lib/learning-center/matching";
 import { requireMember } from "@/lib/learning-center/page";
-import { libraryProjection, loadSettings, loadShelf } from "@/lib/learning-center/server";
+import { libraryProjection, loadProgramPrefs, loadSettings, loadShelf } from "@/lib/learning-center/server";
 import { continueLearning, recentFirst, type ShelfRow } from "@/lib/learning-center/shelf";
 import { resolveKey } from "@/lib/learning-center/item-key";
 import { pageMetadata } from "@/lib/seo";
 import { topicName } from "@/lib/topic-names";
 import { isTopicKey } from "@/lib/profile-options";
+import TodayLearning from "@/components/learning/TodayLearning";
+import TodayZone from "@/components/learning/TodayZone";
+import { calendarProvider } from "@/lib/today-learning/provider";
+import { civilDateIn, type TodaySchedule } from "@/lib/today-learning/schedule";
+import { dayNav, parseAnyDate, sameDay } from "@/lib/today-learning/zone";
+import { programLinks, type ProgramLinks } from "@/lib/today-learning/links";
+import { loadLibrary } from "@/lib/library/data";
+import { LIVE } from "@/lib/library/livestructures";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: string }>; searchParams?: Promise<{ d?: string | string[] }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -32,17 +40,21 @@ function formatSession(locale: string, timeZone: string, iso: string): string {
 
 interface UpcomingSession { id: string; scheduled_at: string; connect_request_id: string }
 
-export default async function LearningOverview({ params }: Props) {
+export default async function LearningOverview({ params, searchParams }: Props) {
   const { locale } = await params;
+  const { d: dParam } = (await searchParams) ?? {};
   setRequestLocale(locale);
   const { supabase, user } = await requireMember(locale, "/learning");
   const t = await getTranslations("Learning");
+  const tz = await getTranslations("TodayLearning");
   const projection = libraryProjection();
 
   const nowIso = new Date().toISOString();
-  const [shelf, settings, sessionsRes, pendingRes, unreadRes] = await Promise.all([
+  const [shelf, settings, programPrefs, settingsRow, sessionsRes, pendingRes, unreadRes] = await Promise.all([
     loadShelf(supabase, user.id),
     loadSettings(supabase, user.id),
+    loadProgramPrefs(supabase, user.id),
+    supabase.from("learning_settings").select("id").eq("id", user.id).maybeSingle(),
     supabase.from("study_sessions").select("id, scheduled_at, connect_request_id").eq("status", "confirmed").gte("scheduled_at", nowIso).order("scheduled_at", { ascending: true }).limit(3),
     supabase.from("connect_requests").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).eq("status", "pending"),
     supabase.from("messages").select("id", { count: "exact", head: true }).neq("sender_id", user.id).is("read_at", null),
@@ -61,6 +73,34 @@ export default async function LearningOverview({ params }: Props) {
     const names = new Map(((people ?? []) as { id: string; name: string }[]).map((p) => [p.id, p.name]));
     for (const [reqId, otherId] of otherIds) partnerName.set(reqId, names.get(otherId) ?? "");
   }
+
+  // Today's Learning. A saved time zone decides the date; without one the browser's date arrives as ?d= (see TodayZoneSync).
+  const settingsSaved = Boolean(settingsRow.data);
+  // ?d= names the day being viewed. The saved time zone still decides what "today" is, and a member with no saved zone
+  // gets the browser's date once through TodayZone; nothing here changes a saved zone or the Israel/Diaspora choice.
+  const viewParam = parseAnyDate(Array.isArray(dParam) ? dParam[0] : dParam);
+  const needsZoneSync = !settingsSaved && !viewParam;
+  const todayCivil = civilDateIn(new Date(nowIso), settingsSaved ? settings.timezone : "UTC");
+  const viewed = viewParam ?? todayCivil;
+  const nav = dayNav(viewed, todayCivil, settingsSaved);
+  // A saved zone knows today, so stepping onto it drops the parameter; with no saved zone the browser date is added by TodayZone.
+  const dayHref = (iso: string | null) => {
+    if (!iso) return null;
+    const c = parseAnyDate(iso);
+    return c && settingsSaved && sameDay(c, todayCivil) ? "/learning" : `/learning?d=${iso}`;
+  };
+  const dayNavProps = { prev: dayHref(nav.prev), next: dayHref(nav.next), today: nav.away ? "/learning" : null };
+  let today: TodaySchedule | null = null;
+  try {
+    today = calendarProvider.scheduleFor(viewed, settings.location);
+  } catch (error) {
+    console.error("today's learning failed", error instanceof Error ? error.message : "unknown");
+  }
+
+  // Exact Chabad.org destinations from the Library's verified tables; anything not in them falls back to the publisher's page.
+  const noLinks: ProgramLinks = { tehillimMonthly: null, tehillimWeekly: null, tanya: null, dafYomi: null, mishnahYomi: null };
+  const lib = loadLibrary();
+  const links = today && lib ? programLinks({ works: lib.projection.works, chabad: LIVE.chabad, withdrawn: lib.withdrawn }, today) : noLinks;
 
   const statuses = { saved: t("statusSaved"), learning: t("statusLearning"), done: t("statusDone") };
   const entry = (row: ShelfRow) => describeRow(row, projection, locale, t);
@@ -114,6 +154,22 @@ export default async function LearningOverview({ params }: Props) {
         <p className="mt-3 text-center text-[13.5px] text-[#55657c]">
           <span aria-hidden="true">🔒 </span>{t("privateNote")}
         </p>
+
+        {!settingsSaved ? (
+          <TodayZone
+            needsDate={needsZoneSync}
+            location={settings.location}
+            weekStartsOn={settings.week_starts_on}
+            labels={{ prompt: tz("zonePrompt", { zone: "{zone}" }), save: tz("zoneSave"), notNow: tz("zoneNotNow"), failed: tz("zoneFailed") }}
+          />
+        ) : null}
+        <div className="mt-3">
+          {today ? (
+            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" links={links} prefs={programPrefs} nav={dayNavProps} />
+          ) : (
+            <p className={card}>{tz("unavailable")}</p>
+          )}
+        </div>
 
         <div className="mt-3 grid gap-3 lg:grid-cols-[1.45fr_1fr]">
           <div className="grid content-start gap-3">

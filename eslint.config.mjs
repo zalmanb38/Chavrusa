@@ -13,6 +13,17 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Hebcal (GPL-2.0-or-later) is a development-time test oracle only (scripts/oracle/, scripts/test-own-provider.mjs).
+  // Nothing under src/ may import it. See docs/hebcal-licensing-assessment.md.
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: [{ group: ["@hebcal/*"], message: "Hebcal is GPL-2.0-or-later and a test oracle only. Use src/lib/today-learning/provider.ts." }] },
+      ],
+    },
+  },
 ]);
 
 export default eslintConfig;
