@@ -132,17 +132,19 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
             <span aria-hidden="true"> · </span>
             <span lang={he ? "he" : undefined}>{hebrewText}</span>
           </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-3">
           <nav aria-label={tx("dayNav")} className="flex flex-wrap items-center gap-x-1">
             <DayStep href={nav.prev} label={tx("prevDay")} dir="prev" />
             <DayStep href={nav.next} label={tx("nextDay")} dir="next" />
             {nav.today ? <Link href={nav.today} scroll={false} className="inline-flex min-h-11 items-center ps-1 text-[14px] font-semibold text-[#1c4b8f] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{tx("backToToday")}</Link> : null}
           </nav>
+          <p className="text-[14px] text-[#55657c]">
+            {where}
+            <span aria-hidden="true"> · </span>
+            <Link href={changeHref} className="inline-flex min-h-11 items-center font-semibold text-[#1c4b8f] underline underline-offset-2">{tLearn("tabSettings")}</Link>
+          </p>
         </div>
-        <p className="text-[14px] text-[#55657c]">
-          {where}
-          <span aria-hidden="true"> · </span>
-          <Link href={changeHref} className="inline-flex min-h-11 items-center font-semibold text-[#1c4b8f] underline underline-offset-2">{tLearn("tabSettings")}</Link>
-        </p>
         <TodayPrefs initial={prefs} programs={choices} labels={labels} />
       </div>
 
