@@ -247,7 +247,7 @@ export async function loadNotifications(supabase: Client, userId: string, nowMs 
   return { status: "ok", needs, upcoming: unique };
 }
 
-/** Where a row leads. Anchors: #request-<id> (PR #188; until it merges the link still opens the Requests page), #sessions and #messages on the match page. */
+/** Where a row leads. Anchors: #request-<id> (PR #189; until it merges the link still opens the Requests page), #sessions and #messages on the match page. */
 export function notificationHref(item: Pick<NotificationItem, "kind" | "requestId">): string {
   switch (item.kind) {
     case "request": return `/requests#request-${item.requestId}`;
