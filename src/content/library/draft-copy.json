@@ -10,7 +10,9 @@
       "referenceTitle": "{reference}: learning resources",
       "referenceDescription": "Explore learning resources related to {reference}, with links to other websites.",
       "subjectTitle": "{subject} in the Torah Library",
-      "subjectDescription": "Explore Sefarim in the category {subject} and find links to learning resources on other websites."
+      "subjectDescription": "Explore Sefarim in the category {subject} and find links to learning resources on other websites.",
+      "directoryTitle": "Learning websites and apps",
+      "directoryDescription": "Websites, apps, teachers and programs for learning Torah. Links open on the publisher's own site."
     },
     "Library": {
       "eyebrow": "Explore & learn",
@@ -192,7 +194,7 @@
       "secMain": "Main Text",
       "secMef": "Meforshim",
       "secTar": "Targumim",
-      "secAdd": "Additional Learning",
+      "secAdd": "Additional Resources",
       "supplementaryH": "Supplementary resources",
       "startHereH": "Start here",
       "directLink": "Direct link",
@@ -204,7 +206,14 @@
       "textParts": "Chapters and sections",
       "jumpMishnah": "Mishnah",
       "jumpMitzvah": "Mitzvah",
-      "jumpShoresh": "Shoresh"
+      "jumpShoresh": "Shoresh",
+      "dirH": "Learning websites and apps",
+      "dirKwebsite": "Websites",
+      "dirKapp": "Apps",
+      "dirKteacher": "Teachers",
+      "dirKprogram": "Learning programs",
+      "dirKorganization": "Organizations",
+      "dirPartner": "Partner"
     }
   },
   "he": {
@@ -217,7 +226,9 @@
       "referenceTitle": "{reference}: מקורות ללימוד",
       "referenceDescription": "{reference}: מקורות לימוד קשורים וקישורים לאתרים אחרים.",
       "subjectTitle": "{subject} בספריית התורה",
-      "subjectDescription": "עיינו בספרים בנושא {subject} וגלו קישורים למקורות לימוד באתרים אחרים."
+      "subjectDescription": "עיינו בספרים בנושא {subject} וגלו קישורים למקורות לימוד באתרים אחרים.",
+      "directoryTitle": "אתרים ואפליקציות ללימוד",
+      "directoryDescription": "אתרים, אפליקציות, מרצים ותוכניות ללימוד תורה. הקישורים נפתחים באתר המפרסם."
     },
     "Library": {
       "eyebrow": "לגלות וללמוד",
@@ -396,10 +407,10 @@
         "Mitzvos": "ספרי המצוות",
         "Practical Halacha": "הלכה למעשה"
       },
-      "secMain": "הטקסט המקורי",
+      "secMain": "גוף הספר",
       "secMef": "מפרשים",
       "secTar": "תרגומים",
-      "secAdd": "לימוד נוסף",
+      "secAdd": "מקורות נוספים",
       "supplementaryH": "משאבים נוספים",
       "startHereH": "התחילו כאן",
       "directLink": "קישור ישיר",
@@ -411,7 +422,14 @@
       "textParts": "פרקים וחלקים",
       "jumpMishnah": "משנה",
       "jumpMitzvah": "מצוה",
-      "jumpShoresh": "שורש"
+      "jumpShoresh": "שורש",
+      "dirH": "אתרים ואפליקציות ללימוד",
+      "dirKwebsite": "אתרים",
+      "dirKapp": "אפליקציות",
+      "dirKteacher": "מרצים",
+      "dirKprogram": "תוכניות לימוד",
+      "dirKorganization": "ארגונים",
+      "dirPartner": "שותף"
     }
   },
   "fr": {
@@ -424,7 +442,9 @@
       "referenceTitle": "{reference} : ressources d’étude",
       "referenceDescription": "Découvrez des ressources d’étude liées à {reference}, avec des liens vers d’autres sites.",
       "subjectTitle": "{subject} dans la Bibliothèque de Torah",
-      "subjectDescription": "Explorez les Sefarim de la catégorie « {subject} » et découvrez des liens vers des ressources d’étude sur d’autres sites."
+      "subjectDescription": "Explorez les Sefarim de la catégorie « {subject} » et découvrez des liens vers des ressources d’étude sur d’autres sites.",
+      "directoryTitle": "Sites et applications d'étude",
+      "directoryDescription": "Sites, applications, enseignants et programmes pour étudier la Torah. Les liens s'ouvrent sur le site de l'éditeur."
     },
     "Library": {
       "eyebrow": "Explorer et étudier",
@@ -618,7 +638,14 @@
       "textParts": "Chapitres et sections",
       "jumpMishnah": "Michna",
       "jumpMitzvah": "Mitsva",
-      "jumpShoresh": "Choresh"
+      "jumpShoresh": "Choresh",
+      "dirH": "Sites et applications d'étude",
+      "dirKwebsite": "Sites web",
+      "dirKapp": "Applications",
+      "dirKteacher": "Enseignants",
+      "dirKprogram": "Programmes d'étude",
+      "dirKorganization": "Organisations",
+      "dirPartner": "Partenaire"
     }
   },
   "es": {
@@ -631,7 +658,9 @@
       "referenceTitle": "{reference}: recursos de estudio",
       "referenceDescription": "Explora recursos de estudio relacionados con {reference}, con enlaces a otros sitios web.",
       "subjectTitle": "{subject} en la Biblioteca de Torá",
-      "subjectDescription": "Explora los Sefarim de la categoría «{subject}» y descubre enlaces a recursos de estudio en otros sitios web."
+      "subjectDescription": "Explora los Sefarim de la categoría «{subject}» y descubre enlaces a recursos de estudio en otros sitios web.",
+      "directoryTitle": "Sitios web y apps de estudio",
+      "directoryDescription": "Sitios web, apps, maestros y programas para estudiar Torá. Los enlaces se abren en el sitio del editor."
     },
     "Library": {
       "eyebrow": "Explora y estudia",
@@ -825,7 +854,14 @@
       "textParts": "Capítulos y secciones",
       "jumpMishnah": "Mishná",
       "jumpMitzvah": "Mitzvá",
-      "jumpShoresh": "Shóresh"
+      "jumpShoresh": "Shóresh",
+      "dirH": "Sitios web y apps de estudio",
+      "dirKwebsite": "Sitios web",
+      "dirKapp": "Apps",
+      "dirKteacher": "Maestros",
+      "dirKprogram": "Programas de estudio",
+      "dirKorganization": "Organizaciones",
+      "dirPartner": "Socio"
     }
   }
 }

@@ -456,7 +456,7 @@
     "askedWeeks": "{count, plural, =1 {demandé la semaine dernière} other {demandé il y a # semaines}}",
     "askedMonths": "{count, plural, =1 {demandé le mois dernier} other {demandé il y a # mois}}",
     "chavrusaSince": "chavrusas depuis {month}",
-    "open": "Ouvrir"
+    "open": "Ouvrir la havrouta"
   },
   "Schedule": {
     "proposeTitle": "Proposer un horaire",

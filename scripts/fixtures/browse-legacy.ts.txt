@@ -13,7 +13,7 @@ export function parseBrowseFormat(v: string | undefined): BrowseFormat {
 }
 
 function matchesBrowseFormat(format: Resource["format"], filter: BrowseFormat): boolean {
-  if (filter === "other") return format !== "text" && format !== "audio" && format !== "video";
+  if (filter === "other") return format === "mixed" || format === "catalogue"; // 2026-12-22: media series are found under Listen and Watch
   return matchesFormat(format, filter);
 }
 
