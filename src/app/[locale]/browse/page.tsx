@@ -29,6 +29,7 @@ import { topicName } from "@/lib/topic-names";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
 import { metaFor } from "@/lib/page-metadata";
 import { attachAgeRanges, idsWithAgeRange } from "@/lib/age-ranges";
+import { BROWSE_PAGE_SIZE, fetchEveryRow, shownCount } from "@/lib/browse-filters";
 import { publicLearnerCount, publicPreviewCards, publicSubjectCounts } from "@/lib/public-counts";
 import {
   PROFILE_COLUMNS,
@@ -118,8 +119,9 @@ export default async function BrowsePage({
   const suggestedView = !editionPath && filters.view === "suggested";
   // Everything except the view itself, so each toggle link carries the
   // current filters rather than resetting them.
-  const { view: _view, ...filterQuery } = filters;
+  const { view: _view, shown: _shown, ...filterQuery } = filters;
   void _view;
+  void _shown;
   const advancedFilterCount = countAdvancedFilters(filters);
   // What the Place button shows on its face: the three inputs behind it
   // count as one filter each, the same way a chip does.
@@ -242,9 +244,16 @@ export default async function BrowsePage({
   // role) or an admin — the profiles trigger reverts a user's own write
   // to it — so this can't be self-granted. It is off until launch, so
   // anybody named and looking is listed; see src/lib/verification.ts.
+  // The plain list is paged in the database: only the people on screen
+  // are read, and the exact total comes back with them. Map, Suggested,
+  // a distance filter and the weekly edition work over the whole result
+  // set, so they read it a thousand rows at a time instead — the API's
+  // row limit must never silently cut membership off.
+  const pagedList = !editionPath && !suggestedView && !mapView && !filters.near;
+  const shown = shownCount(filters.shown);
   let query = supabase
     .from("profiles")
-    .select(PROFILE_COLUMNS)
+    .select(PROFILE_COLUMNS, pagedList ? { count: "estimated" } : undefined)
     .neq("id", user.id)
     .eq("is_active", true)
     // The person's own switch, and not negotiable from the filter panel:
@@ -286,8 +295,34 @@ export default async function BrowsePage({
         p_topic: filters.editionTopic ?? null,
       }).select(PROFILE_COLUMNS + ", created_at") as unknown as typeof query, filters)
     : query;
-  const newestFirst = resultsQuery.order("created_at", { ascending: false });
-  const { data: rows, error: rowsError } = await (editionPath ? newestFirst.order("id") : newestFirst);
+  const ordered = resultsQuery.order("created_at", { ascending: false }).order("id") as typeof query;
+
+  let rows: unknown[] | null;
+  let rowsError: unknown = null;
+  let listTotal: number | null = null;
+  let hasMore = false;
+  if (pagedList) {
+    const counted = ordered as unknown as {
+      range(a: number, b: number): PromiseLike<{ data: unknown[] | null; error: unknown; count: number | null }>;
+    };
+    // One more than will show, so "Show more" appears only when there is
+    // someone to show. The total is exact while the result is small and
+    // the database's own estimate once it is large: an exact count has to
+    // test every member against the visibility rules on every page load,
+    // which is the cost this paging exists to remove.
+    const res = await (ordered as unknown as typeof counted).range(0, shown);
+    hasMore = (res.data?.length ?? 0) > shown;
+    rows = res.data ? res.data.slice(0, shown) : res.data;
+    rowsError = res.error;
+    listTotal = res.count ?? null;
+  } else {
+    const all = await fetchEveryRow<unknown>((from, to) =>
+      ordered.range(from, to) as unknown as PromiseLike<{ data: unknown[] | null; error: unknown }>,
+    );
+    rows = all.data;
+    rowsError = all.error;
+    if (all.truncated) console.error("Browse: result set exceeded the read ceiling");
+  }
 
   for (const [label, queryError] of [
     ["blocks", blocksError],
@@ -336,6 +371,9 @@ export default async function BrowsePage({
   // The design's empty state quantifies the way out — "widening the
   // search finds N learners" — which needs the unfiltered total, not just
   // the knowledge that this query found nothing.
+  const resultTotal = pagedList
+    ? Math.max(listTotal ?? 0, profiles.length + (hasMore ? 1 : 0))
+    : profiles.length;
   let totalDiscoverable = profiles.length;
   if (profiles.length === 0 && !editionPath) {
     let totalQuery = supabase
@@ -430,7 +468,7 @@ export default async function BrowsePage({
           <p className="max-w-[44em] text-[14.5px]">
             {suggestedView
               ? tSuggested("intro")
-              : t("resultCount", { count: profiles.length })}
+              : t("resultCount", { count: resultTotal })}
           </p>
         </div>
 
@@ -857,7 +895,20 @@ export default async function BrowsePage({
                   ))}
                 </ul>
               )}
-
+              {pagedList && hasMore && (
+                <div className="mt-8 flex justify-center">
+                  <Link
+                    href={{
+                      pathname: "/browse",
+                      query: { ...filterQuery, shown: String(shown + BROWSE_PAGE_SIZE) },
+                    }}
+                    scroll={false}
+                    className="inline-flex min-h-[44px] items-center border border-slate-800 bg-background px-6 py-2 text-sm font-semibold hover:bg-surface"
+                  >
+                    {t("showMore")}
+                  </Link>
+                </div>
+              )}
             </>
           )}
             </>

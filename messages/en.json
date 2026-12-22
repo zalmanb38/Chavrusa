@@ -358,6 +358,7 @@
     "nearExcluded": "{count, plural, =1 {# learner was left out of this distance search} other {# learners were left out of this distance search}} because their city isn't one we can place on the map.",
     "withinMiles": "Within {miles} mi",
     "nSelected": "{count, plural, =1 {# selected} other {# selected}}",
+    "showMore": "Show more",
     "resultCount": "{count, plural, =1 {# person fits your filters} other {# people fit your filters}}",
     "filteringBy": "Filtering by",
     "removeFilter": "Remove this filter",

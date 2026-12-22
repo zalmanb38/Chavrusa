@@ -358,6 +358,7 @@
     "nearExcluded": "{count, plural, one {לומד אחד לא נכלל בחיפוש לפי מרחק} two {# לומדים לא נכללו בחיפוש לפי מרחק} other {# לומדים לא נכללו בחיפוש לפי מרחק}} מכיוון שהעיר שלהם אינה עיר שניתן למקם על המפה.",
     "withinMiles": "עד {miles} מייל",
     "nSelected": "{count, plural, one {נבחר #} two {נבחרו #} other {נבחרו #}}",
+    "showMore": "הצג עוד",
     "resultCount": "{count, plural, one {אדם אחד מתאים לסינון} two {# אנשים מתאימים לסינון} other {# אנשים מתאימים לסינון}}",
     "filteringBy": "מסננים לפי",
     "removeFilter": "הסרת המסנן",
