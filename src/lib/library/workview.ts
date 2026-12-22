@@ -15,6 +15,7 @@ import {
 import type { Format, Projection, ReferenceRequest, Relevance, Resource, Work } from "./types";
 import { matchesFormat, type FormatFilter } from "./view";
 import { roleOf } from "./roles";
+import { splitSectionInput, stripUnitWord } from "./reference";
 import { chapterUnits, checkRequest, deriveReferenceLink, derivedId, type DerivedLink, type Structures } from "./referencelinks";
 import { deriveChabadLink } from "./chabadlinks";
 import { perakimOf, perekAt, perekByNumber, type Perek, type PerakimTable } from "./perakim";
@@ -153,8 +154,17 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
   let request: ReferenceRequest | null = null;
   let ambiguousDaf: number | null = null;
   const sections = work.sections && work.sections.length > 0 ? work.sections : null;
-  const section = sections && q.sec && sections.includes(q.sec) ? q.sec : null;
-  const raw = (q.ref ?? "").trim();
+  let section = sections && q.sec && sections.includes(q.sec) ? q.sec : null;
+  let raw = (q.ref ?? "").trim();
+  // "Orach Chaim 25", "YD 1", "Bereishis 1": a section named in the box chooses that section and leaves the number.
+  if (raw && box === "numeric" && sections) {
+    const named = splitSectionInput(raw, sections);
+    if (named) {
+      section = named.section;
+      raw = named.rest;
+    }
+  }
+  if (raw && box === "numeric") raw = stripUnitWord(raw);
   if (raw && box === "bavli") {
     const parsed = parseReferenceInput(raw);
     if (parsed.kind === "daf") {
@@ -249,9 +259,16 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
   const all = items.map((i) => i.resource);
   const facets = languageFacets(all);
   const unknownPresent = hasUnknownLanguage(all);
+  // An edition is a real choice only when it names an edition: a label that just repeats the provider ("Sefaria", "Chabad.org") is
+  // two sources, not two editions, and printings of one edition differing only by year ("Divrei Shalom edition, 5777 / 5785") are one choice.
+  const editionOf = (i: Classified): string | undefined => {
+    const e = i.association.edition;
+    return e && e.trim().toLowerCase() !== i.resource.provider.trim().toLowerCase() ? e : undefined;
+  };
+  const familyOf = (e: string): string => e.replace(/,?\s*(?:5\d{3}|(?:19|20)\d{2})$/, "");
   const editions = [
     ...new Set(
-      items.filter((i) => i.resource.format === "text" && i.association.edition).map((i) => i.association.edition!),
+      items.filter((i) => i.resource.format === "text" && editionOf(i)).map((i) => familyOf(editionOf(i)!)),
     ),
   ];
   const editionMatters = editions.length > 1;
@@ -262,9 +279,10 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
   // 4. Narrow by the learner's choices.
   let shown = items.filter((i) => matchesFormat(i.resource.format as Format, q.format ?? "all"));
   shown = filterByLanguage(shown, q.lang ?? []);
-  const edValid = editionMatters && editions.includes(ed) ? ed : "";
+  // An older link naming one printing ("…, 5777") still resolves to its edition.
+  const edValid = editionMatters && editions.includes(familyOf(ed)) ? familyOf(ed) : "";
   if (edValid) {
-    shown = shown.filter((i) => i.resource.format !== "text" || !i.association.edition || i.association.edition === edValid);
+    shown = shown.filter((i) => i.resource.format !== "text" || !editionOf(i) || familyOf(editionOf(i)!) === edValid);
   }
   const prefs = { languages: [] as string[], format: q.format && q.format !== "all" ? (q.format as Format) : null };
   const ranked = request ? rankResults(shown, prefs) : [...shown].sort((a, b) => a.resource.order - b.resource.order);
@@ -274,9 +292,10 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
   for (const i of ranked) byRelevance[i.relevance].push(i);
 
   const blocked = new Set<string>();
-  if (editionMatters && !edValid) {
+  if (editionMatters && !edValid && request) {
+    // Only a requested place needs an edition first; the plain list of a work is never held back.
     for (const i of ranked) {
-      if (i.resource.format === "text" && i.association.edition) blocked.add(i.resource.id);
+      if (i.resource.format === "text" && editionOf(i)) blocked.add(i.resource.id);
     }
   }
 

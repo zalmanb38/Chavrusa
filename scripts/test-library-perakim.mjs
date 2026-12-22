@@ -36,3 +36,15 @@ test("perekAt finds the Perek that starts at a shared amud", async () => {
   assert.equal(m.perekByNumber("W0041", 10), null);
   assert.equal(m.perekByNumber("W0041", 9).n, 9);
 });
+
+test("section names typed into the reference box choose the section; unit words are ignored", () => {
+  const r = loadLib("reference");
+  const S = ["Orach Chaim", "Yoreh Deah", "Choshen Mishpat"];
+  assert.deepEqual(r.splitSectionInput("Yoreh Deah 1", S), { section: "Yoreh Deah", rest: "1" });
+  assert.deepEqual(r.splitSectionInput("YD 12", S), { section: "Yoreh Deah", rest: "12" });
+  assert.deepEqual(r.splitSectionInput("orach chayim siman 25", S), { section: "Orach Chaim", rest: "25" });
+  assert.deepEqual(r.splitSectionInput("Yoreh Deah", S), { section: "Yoreh Deah", rest: "" });
+  assert.equal(r.splitSectionInput("25", S), null);
+  assert.deepEqual(r.splitSectionInput("Bereshit 1", ["Bereishis", "Shemos"]), { section: "Bereishis", rest: "1" });
+  assert.equal(r.stripUnitWord("Siman 3"), "3");
+});
