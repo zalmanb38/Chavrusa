@@ -1,4 +1,5 @@
 import RequestLoadError from "@/components/RequestLoadError";
+import RequestHighlight from "@/components/RequestHighlight";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -337,6 +338,7 @@ export default async function RequestsPage({
   // and the thing you do about it at opposite ends of the screen.
   return (
     <>
+      <RequestHighlight />
       <PageMasthead
         src={MASTHEAD_PHOTOS.requests}
         width="wide"
