@@ -337,6 +337,9 @@ test("a beginner who names no sefer gets openings that follow what they say, nev
     "How do I begin learning Torah?", "how to begin", "Where should I start?", "I don\u2019t know what I want to learn", "I have no background. How can I start?",
     "איך מתחילים ללמוד תורה?", "אני לא יודע מה ללמוד", "Comment commencer à étudier la Torah ?", "Je ne sais pas quoi étudier", "¿Cómo empiezo a estudiar Torá?",
   ]) assert.deepEqual(ids(q), all, q);
+  for (const c of JSON.parse(readFileSync(new URL("../docs/ai-chavrusa/evaluation/test-set.json", import.meta.url), "utf8")).filter((x) => x.expect === "guide")) {
+    assert.equal(ids(c.question).length, all.length, c.id);
+  }
   // Interests, subject and time reorder them; every opening stays available.
   for (const [q, lead] of [
     ["I'm new and interested in Chassidus", ["W0177", "W0140"]], ["אני מתעניין בחסידות, איך להתחיל?", ["W0177", "W0140"]],

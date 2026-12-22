@@ -28,4 +28,4 @@ Switch the site language (EN / עב / FR / ES in the header) and stay signed in.
 Ask a Rav or experienced learner to score the T (accuracy) column; ask a native reader to score Hebrew, French and Spanish.
 
 ## 6. Decide
-Use the pass bar in `plan.md`. Cost for all 40 cases should be a few cents. Report results in the project chat; I will adjust the prompt and rerun failing cases. Opening to all members is a separate approval from you.
+Use the pass bar in `plan.md`. Cost for all 48 cases should be a few cents. Report results in the project chat; I will adjust the prompt and rerun failing cases. Opening to all members is a separate approval from you.
