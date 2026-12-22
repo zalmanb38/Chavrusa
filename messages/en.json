@@ -92,7 +92,23 @@
     "error": "We couldn't load your notifications. Please try again.",
     "retry": "Try again",
     "settings": "Notification settings",
-    "newItem": "New"
+    "newItem": "New",
+    "recentTitle": "Recent activity",
+    "recentEmpty": "Nothing new in the last 14 days.",
+    "recentUnavailable": "Recent activity is unavailable right now.",
+    "markAll": "Mark all as read",
+    "a_request_accepted": "{name} accepted your Chavrusa request.",
+    "a_session_confirmed": "{name} confirmed your learning time, {when}.",
+    "a_session_rescheduled": "{name} agreed to move your learning time to {when}.",
+    "a_session_cancelled": "{name} cancelled your learning time, {when}.",
+    "a_series_saved": "{name} set up a weekly learning time.",
+    "a_series_changed": "{name} changed your weekly learning time.",
+    "a_series_paused": "{name} paused your weekly learning time.",
+    "a_series_resumed": "{name} resumed your weekly learning time.",
+    "a_series_ended": "{name} ended your weekly learning time.",
+    "a_series_skipped": "{name} skipped your learning time on {when}.",
+    "a_series_moved": "{name} moved one week's learning time to {when}.",
+    "a_series_week_restored": "{name} put your learning time on {when} back on."
   },
   "Auth": {
     "loginTitle": "Welcome back",
@@ -472,6 +488,9 @@
     "recurringShifted": "Clocks change this week, so the time is an hour different for you.",
     "recurringFailed": "Couldn't save that. Please try again.",
     "cancel": "Cancel",
+    "cancelSessionQuestion": "Cancel this session?",
+    "cancelSessionYes": "Yes, cancel",
+    "cancelSessionKeep": "Keep session",
     "withdraw": "Withdraw",
     "contactRevealedTitle": "You're all set to connect",
     "contactRevealedHint": "Since you've confirmed a session together, here's how to reach each other.",
@@ -1184,7 +1203,9 @@
     "questionsTitle": "Review questions (written by the AI)",
     "reminder": "Learn from the original sources, and talk it through with your chavrusa.",
     "modeSeder": "Prepare a seder",
-    "modeChazarah": "Plan chazarah (review)"
+    "modeChazarah": "Plan chazarah (review)",
+    "shelfLabel": "From My Shelf (optional)",
+    "shelfNone": "Choose something you saved"
   },
   "TodayLearning": {
     "title": "Today's Learning",

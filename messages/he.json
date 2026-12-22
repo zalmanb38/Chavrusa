@@ -92,7 +92,23 @@
     "error": "לא הצלחנו לטעון את ההתראות. נסו שוב.",
     "retry": "ניסיון חוזר",
     "settings": "הגדרות התראות",
-    "newItem": "חדש"
+    "newItem": "חדש",
+    "recentTitle": "פעילות אחרונה",
+    "recentEmpty": "אין חדש ב־14 הימים האחרונים.",
+    "recentUnavailable": "הפעילות האחרונה אינה זמינה כרגע.",
+    "markAll": "סימון הכול כנקרא",
+    "a_request_accepted": "בקשת החברותא שלכם אושרה על ידי {name}.",
+    "a_session_confirmed": "זמן הלימוד אושר על ידי {name}, {when}.",
+    "a_session_rescheduled": "זמן הלימוד הועבר ל־{when} בהסכמת {name}.",
+    "a_session_cancelled": "זמן הלימוד ב־{when} בוטל על ידי {name}.",
+    "a_series_saved": "נקבע זמן לימוד שבועי על ידי {name}.",
+    "a_series_changed": "זמן הלימוד השבועי שונה על ידי {name}.",
+    "a_series_paused": "זמן הלימוד השבועי הושהה על ידי {name}.",
+    "a_series_resumed": "זמן הלימוד השבועי חודש על ידי {name}.",
+    "a_series_ended": "זמן הלימוד השבועי הופסק על ידי {name}.",
+    "a_series_skipped": "הלימוד ב־{when} לא יתקיים, לפי עדכון של {name}.",
+    "a_series_moved": "הלימוד השבועי הועבר ל־{when} על ידי {name}.",
+    "a_series_week_restored": "הלימוד ב־{when} חזר להתקיים, לפי עדכון של {name}."
   },
   "Auth": {
     "loginTitle": "ברוכים הבאים",
@@ -472,6 +488,9 @@
     "recurringShifted": "השעון משתנה השבוע, ולכן השעה שונה אצלכם בשעה.",
     "recurringFailed": "לא הצלחנו לשמור. אפשר לנסות שוב.",
     "cancel": "ביטול",
+    "cancelSessionQuestion": "לבטל את המפגש?",
+    "cancelSessionYes": "כן, לבטל",
+    "cancelSessionKeep": "להשאיר את המפגש",
     "withdraw": "משיכת ההצעה",
     "contactRevealedTitle": "הכל מוכן להתחברות",
     "contactRevealedHint": "מכיוון שאישרתם מפגש משותף, כך תוכלו ליצור קשר.",
@@ -1185,7 +1204,9 @@
     "questionsTitle": "שאלות חזרה (נכתבו על ידי הבינה המלאכותית)",
     "reminder": "למדו מן המקורות עצמם, ודברו עליהם עם החברותא שלכם.",
     "modeSeder": "התכוננות לסדר",
-    "modeChazarah": "תוכנית חזרה"
+    "modeChazarah": "תוכנית חזרה",
+    "shelfLabel": "מהמדף שלי (לא חובה)",
+    "shelfNone": "בחרו משהו ששמרתם"
   },
   "TodayLearning": {
     "title": "לימוד יומי",

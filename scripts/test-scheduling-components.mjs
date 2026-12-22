@@ -359,3 +359,157 @@ for (const l of ["en", "he", "fr", "es"]) {
     } finally { state.messages = null; }
   });
 }
+
+// ─── moving a confirmed session (migration 0075) ────────────────────────
+const { arrangeSessions } = loadTsx("lib/sessions.ts", mocks);
+const confirmed = (over = {}) => row({ status: "confirmed", replaces_session_id: null, ...over });
+const list = (rows) => h("ul", null, arrangeSessions(rows).map(({ session, move }) =>
+  h(SessionCard, { key: session.id, session: { ...session }, move, currentUserId: "me", otherUserName: "Dovid" })));
+const MOVE = "Schedule.suggestDifferentTime";
+
+test("suggesting a different time for a confirmed session adds a proposal and leaves the session alone", async () => {
+  const db = setup([confirmed({ note: "Perek 3" })]);
+  const before = { ...db.rows[0] };
+  const { container: c, unmount } = await mount(list(db.rows));
+  await click(byText(c, MOVE));
+  const when = inDays(9);
+  await type(c.querySelector('input[type="datetime-local"]'), local(when));
+  await submit(c.querySelector("form"));
+  await flush();
+  assert.deepEqual(db.rows[0], before);
+  assert.equal(db.rows.length, 2);
+  assert.equal(db.rows[1].replaces_session_id, "s1");
+  assert.equal(db.rows[1].proposed_by, "me");
+  assert.equal(db.rows[1].note, "Perek 3");
+  assert.equal(db.rows[1].scheduled_at, when.toISOString());
+  assert.deepEqual(state.notifications, [["session_proposed", "new-2"]]);
+  assert.ok(!db.log.includes("update"));
+  await unmount();
+});
+
+test("a refused move keeps the typed time; one that lost the race refreshes instead", async () => {
+  const db = setup([confirmed()]);
+  const { container: c, unmount } = await mount(list(db.rows));
+  await click(byText(c, MOVE));
+  const typed = local(inDays(9));
+  await type(c.querySelector('input[type="datetime-local"]'), typed);
+  db.failWrite = "error";
+  await submit(c.querySelector("form"));
+  await flush();
+  assert.equal(c.querySelector('[role="alert"]').textContent, "Schedule.counterSaveFailed");
+  assert.equal(c.querySelector('input[type="datetime-local"]').value, typed);
+  const real = db.client.from;
+  db.client.from = (t) => ({ ...real(t), insert: () => ({ select: () => ({ single: async () => ({ data: null, error: { code: "42501" } }) }) }) });
+  await submit(c.querySelector("form"));
+  await flush();
+  assert.equal(c.querySelector('[role="alert"]'), null);
+  assert.equal(state.refreshes, 1);
+  assert.deepEqual(state.notifications, []);
+  await unmount();
+});
+
+test("the button is offered only when a move is possible", async () => {
+  const offered = async (rows) => {
+    setup(rows);
+    const { container: c, unmount } = await mount(list(rows));
+    const n = [...c.querySelectorAll("button")].filter((b) => b.textContent === MOVE).length;
+    await unmount();
+    return n;
+  };
+  assert.equal(await offered([confirmed()]), 1);
+  assert.equal(await offered([row({ status: "confirmed" })]), 0, "database without 0075");
+  assert.equal(await offered([confirmed({ scheduled_at: inDays(-2).toISOString() })]), 0, "already happened");
+  assert.equal(await offered([confirmed({ status: "cancelled" })]), 0, "cancelled");
+  assert.equal(await offered([confirmed(), row({ id: "s2", proposed_by: "me", replaces_session_id: "s1" })]), 0, "one is already open");
+});
+
+test("the person answering sees which time they would be giving up", async () => {
+  const rows = [confirmed(), row({ id: "s2", scheduled_at: inDays(9).toISOString(), replaces_session_id: "s1" })];
+  setup(rows);
+  const { container: c, unmount } = await mount(list(rows));
+  const dels = c.querySelectorAll("del");
+  assert.equal(dels.length, 1);
+  assert.equal(dels[0].textContent, c.querySelector("li span").textContent, "the original's own time");
+  assert.ok(byText(c, "Schedule.confirm"));
+  await unmount();
+});
+
+test("an agreed move reads as one session; a declined one leaves the original; a cancelled session stays listed", () => {
+  const ids = (rows) => arrangeSessions(rows).map(({ session, move }) => session.id + (move.from ? "*" : ""));
+  const o = (status) => confirmed({ status });
+  const m = (status, over = {}) => row({ id: "s2", status, replaces_session_id: "s1", scheduled_at: inDays(9).toISOString(), ...over });
+  assert.deepEqual(ids([o("cancelled"), m("confirmed")]), ["s2*"]);
+  assert.deepEqual(ids([o("confirmed"), m("cancelled")]), ["s1", "s2"]);
+  assert.deepEqual(ids([o("cancelled"), m("cancelled")]), ["s1", "s2"]);
+  assert.deepEqual(ids([o("cancelled"), m("cancelled"), m("confirmed", { id: "s3", replaces_session_id: "s2" })]), ["s3*"]);
+  assert.deepEqual(ids([o("confirmed"), m("confirmed")]), ["s1", "s2"], "agreed after the original took place");
+  assert.deepEqual(ids([row()]), ["s1"]);
+});
+
+// ─── cancelling a confirmed session ─────────────────────────────────────
+const CANCEL = "Schedule.cancel", YES = "Schedule.cancelSessionYes", KEEP = "Schedule.cancelSessionKeep";
+
+test("either person can cancel a confirmed session, and is asked first", async () => {
+  for (const proposed_by of ["me", "other"]) {
+    const db = setup([confirmed({ proposed_by })]);
+    const { container: c, unmount } = await mount(list(db.rows));
+    await click(byText(c, CANCEL));
+    assert.equal(db.rows[0].status, "confirmed", "asking changes nothing");
+    assert.match(c.textContent, /Schedule\.cancelSessionQuestion/);
+    await click(byText(c, YES));
+    assert.equal(db.rows[0].status, "cancelled");
+    assert.equal(state.refreshes, 1);
+    assert.deepEqual(state.notifications, [], "no email or text: the in-app notice comes from the database (0077)");
+    await unmount();
+  }
+});
+
+test("keeping the session changes nothing and puts the buttons back", async () => {
+  const db = setup([confirmed()]);
+  const { container: c, unmount } = await mount(list(db.rows));
+  await click(byText(c, CANCEL));
+  assert.equal(document.activeElement.textContent, KEEP, "Enter or Space keeps the session");
+  await click(byText(c, KEEP));
+  assert.ok(byText(c, CANCEL) && byText(c, MOVE)); assert.equal(byText(c, YES), undefined);
+  assert.ok(!db.log.includes("update"));
+  await unmount();
+});
+
+test("cancelling is offered for a confirmed session that has not begun, also while a move is open or without 0075", async () => {
+  const offered = async (rows) => {
+    setup(rows);
+    const { container: c, unmount } = await mount(list(rows));
+    const n = [...c.querySelectorAll("li")[0].querySelectorAll("button")].filter((b) => b.textContent === CANCEL).length;
+    await unmount();
+    return n;
+  };
+  assert.equal(await offered([confirmed()]), 1);
+  assert.equal(await offered([row({ status: "confirmed" })]), 1, "database without 0075");
+  assert.equal(await offered([confirmed(), row({ id: "s2", proposed_by: "me", replaces_session_id: "s1" })]), 1, "a move is open");
+  assert.equal(await offered([confirmed({ scheduled_at: inDays(-2).toISOString() })]), 0, "already happened");
+  assert.equal(await offered([confirmed({ status: "cancelled" })]), 0, "already cancelled");
+});
+
+test("a failed cancellation says so and leaves the session confirmed", async () => {
+  const db = setup([confirmed()]);
+  const { container: c, unmount } = await mount(list(db.rows));
+  await click(byText(c, CANCEL));
+  db.failWrite = "error";
+  await click(byText(c, YES));
+  assert.equal(db.rows[0].status, "confirmed");
+  assert.equal(c.querySelector('[role="alert"]').textContent, "Auth.genericError");
+  await unmount();
+});
+
+test("the approved cancelling wording is in every language", () => {
+  const want = {
+    en: ["Cancel", "Cancel this session?", "Yes, cancel", "Keep session"],
+    he: ["ביטול", "לבטל את המפגש?", "כן, לבטל", "להשאיר את המפגש"],
+    fr: ["Annuler", "Annuler cette séance ?", "Oui, annuler", "Garder la séance"],
+    es: ["Cancelar", "¿Cancelar esta sesión?", "Sí, cancelar", "Mantener la sesión"],
+  };
+  for (const [l, w] of Object.entries(want)) {
+    const s = messagesFor(l).Schedule;
+    assert.deepEqual([s.cancel, s.cancelSessionQuestion, s.cancelSessionYes, s.cancelSessionKeep], w, l);
+  }
+});

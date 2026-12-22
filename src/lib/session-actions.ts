@@ -79,19 +79,20 @@ export function committedByMe(
 
 export async function updateSession(
   client: SessionsClient,
-  session: { id: string; updated_at: string; proposed_by: string; scheduled_at: string },
+  session: { id: string; status: string; updated_at: string; proposed_by: string; scheduled_at: string },
   currentUserId: string,
   action: SessionAction,
   patch: Record<string, unknown>,
   rereadDelayMs = rereadConfig.delayMs,
 ): Promise<SessionOutcome> {
-  // Only act on the row as the screen last saw it: still proposed, same
-  // version. Confirming or countering is for the person who did NOT propose.
+  // Only act on the row as the screen last saw it: same status, same version.
+  // Confirming or countering needs an open proposal and is for the person who
+  // did NOT propose it; either person may also cancel a confirmed session.
   let query = client
     .from("study_sessions")
     .update(patch)
     .eq("id", session.id)
-    .eq("status", "proposed")
+    .eq("status", action === "cancel" && session.status === "confirmed" ? "confirmed" : "proposed")
     .eq("updated_at", session.updated_at);
   if (action !== "cancel") query = query.neq("proposed_by", currentUserId);
 
@@ -136,13 +137,21 @@ export async function updateSession(
 }
 
 export interface ProposeResult {
-  outcome: "ok" | "recovered" | "error";
+  /** "stale" only when moving a session: it changed, or a move is already open. */
+  outcome: "ok" | "recovered" | "stale" | "error";
   id?: string;
 }
 
 export async function proposeSession(
   client: SessionsClient,
-  input: { connectRequestId: string; currentUserId: string; iso: string; note: string },
+  input: {
+    connectRequestId: string;
+    currentUserId: string;
+    iso: string;
+    note: string;
+    /** The confirmed session this would move. It stays as it is until the other person confirms. */
+    replacesSessionId?: string;
+  },
 ): Promise<ProposeResult> {
   try {
     const { data, error } = await client
@@ -152,13 +161,21 @@ export async function proposeSession(
         proposed_by: input.currentUserId,
         scheduled_at: input.iso,
         note: input.note,
+        // Left out entirely for an ordinary suggestion, so that one still
+        // saves on a database without the column.
+        ...(input.replacesSessionId ? { replaces_session_id: input.replacesSessionId } : {}),
       })
       .select("id")
       .single();
     if (data && !error) return { outcome: "ok", id: data.id };
     // A duplicate (the same proposal already saved, e.g. a second click while the page was still catching up) is not a
     // failure: show it as saved rather than as an error.
-    if (error && ((error as { code?: string }).code === "23505" || (error as { status?: number }).status === 409)) return await findOwn();
+    if (error && ((error as { code?: string }).code === "23505" || (error as { status?: number }).status === 409)) {
+      const own = await findOwn();
+      return own.outcome === "error" && input.replacesSessionId ? { outcome: "stale" } : own;
+    }
+    // Refused: the session being moved is no longer confirmed or has begun.
+    if (input.replacesSessionId && error && (error as { code?: string }).code === "42501") return { outcome: "stale" };
     return { outcome: "error" };
   } catch {
     // The request failed in flight: it may have committed. Look for our row
@@ -168,13 +185,15 @@ export async function proposeSession(
 
   async function findOwn(): Promise<ProposeResult> {
     try {
-      const { data } = await client
+      let query = client
         .from("study_sessions")
         .select("id")
         .eq("connect_request_id", input.connectRequestId)
         .eq("proposed_by", input.currentUserId)
         .eq("scheduled_at", input.iso)
-        .eq("status", "proposed")
+        .eq("status", "proposed");
+      if (input.replacesSessionId) query = query.eq("replaces_session_id", input.replacesSessionId);
+      const { data } = await query
         .order("created_at", { ascending: false })
         .limit(1)
         .maybeSingle();

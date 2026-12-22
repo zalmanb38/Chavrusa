@@ -8,6 +8,8 @@ import {
 } from "@/lib/in-app-notifications";
 import LocalDateTime from "@/components/LocalDateTime";
 import NotificationIcon from "@/components/NotificationIcon";
+import { loadRecentActivity, MAX_ACTIVITY, type ActivityItem } from "@/lib/recent-activity";
+import { markActivityRead } from "./actions";
 
 export async function generateMetadata() {
   const t = await getTranslations("InAppNotifications");
@@ -55,6 +57,29 @@ function Row({ item, newLabel, children }: { item: NotificationItem; newLabel: s
   );
 }
 
+const DATE_ONLY_KINDS = new Set(["series_skipped", "series_week_restored"]);
+const TIMED_KINDS = new Set(["session_confirmed", "session_rescheduled", "session_cancelled", "series_moved"]);
+
+function ActivityText({ item, line, locale }: { item: ActivityItem; line: string; locale: string }) {
+  const [before, after = ""] = line.split(TIME_SLOT);
+  let when: React.ReactNode = null;
+  if (TIMED_KINDS.has(item.kind) && item.detailAt) {
+    when = <bdi><LocalDateTime iso={item.detailAt} locale={locale} weekday /></bdi>;
+  } else if (DATE_ONLY_KINDS.has(item.kind) && item.detailDate) {
+    // A calendar date, not an instant: always read in UTC so it never slips a day.
+    const text = new Intl.DateTimeFormat(locale, { weekday: "short", year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })
+      .format(new Date(`${item.detailDate}T00:00:00Z`));
+    when = <bdi>{text}</bdi>;
+  }
+  return (
+    <>
+      {before}
+      {when}
+      {after}
+    </>
+  );
+}
+
 export default async function NotificationsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -64,7 +89,10 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect({ href: "/login", locale });
 
-  const result = await loadNotifications(supabase, user!.id);
+  const [result, activity] = await Promise.all([
+    loadNotifications(supabase, user!.id),
+    loadRecentActivity(supabase, user!.id),
+  ]);
 
   return (
     <main className="mx-auto flex w-full max-w-[46rem] flex-col gap-6 px-6 py-6 sm:px-14">
@@ -98,7 +126,10 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
                       {item.kind === "session" && (
                         <>
                           {t("sessionRow", { name })}
-                          <bdi className="block text-[13px] text-muted"><LocalDateTime iso={item.at!} locale={locale} weekday /></bdi>
+                          {/* A weekly time has no single date to show. */}
+                          {item.at && (
+                            <bdi className="block text-[13px] text-muted"><LocalDateTime iso={item.at} locale={locale} weekday /></bdi>
+                          )}
                         </>
                       )}
                     </Row>
@@ -124,6 +155,56 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
               </ul>
             )}
           </section>
+
+          {activity.status !== "off" && (
+            <section aria-labelledby="recent-h" className="flex flex-col gap-1">
+              <div className="flex items-baseline justify-between gap-4 border-t-2 border-border pt-3">
+                <h2 id="recent-h" className="text-[17px] font-semibold">{t("recentTitle")}</h2>
+                {activity.status === "ok" && activity.items.some((i) => i.unread) && (
+                  <form action={markActivityRead}>
+                    {activity.items.filter((i) => i.unread).slice(0, MAX_ACTIVITY).map((i) => (
+                      <input key={i.id} type="hidden" name="id" value={i.id} />
+                    ))}
+                    <button type="submit" className="text-[14px] underline underline-offset-4">{t("markAll")}</button>
+                  </form>
+                )}
+              </div>
+              {activity.status === "unavailable" ? (
+                <p role="alert" className="py-2 text-[15px] text-muted">{t("recentUnavailable")}</p>
+              ) : activity.items.length === 0 ? (
+                <p className="py-2 text-[15px] text-muted">{t("recentEmpty")}</p>
+              ) : (
+                <ul>
+                  {activity.items.map((item) => (
+                    <li key={item.id}>
+                      <Link
+                        href={`/matches/${item.connectionId}#sessions`}
+                        className="flex items-center gap-3 border-b border-border px-1 py-3 hover:bg-slate-100 focus-visible:bg-slate-100"
+                      >
+                        <span className="relative shrink-0">
+                          <NotificationIcon kind="upcoming" className="size-5 text-brass" />
+                          {item.unread && (
+                            <>
+                              <span aria-hidden="true" className="absolute -end-1 -top-1 size-2 rounded-full bg-brass ring-2 ring-background" />
+                              <span className="sr-only">{t("newItem")}. </span>
+                            </>
+                          )}
+                        </span>
+                        <span className="min-w-0 flex-1 text-[15px]">
+                          <ActivityText
+                            item={item}
+                            locale={locale}
+                            line={t(`a_${item.kind}`, { name: isolate(item.name), when: TIME_SLOT })}
+                          />
+                        </span>
+                        <span aria-hidden="true" className="text-muted rtl:rotate-180">›</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
 
           <p className="text-[14px]">
             <Link href="/profile#sec-notifications" className="underline underline-offset-4">{t("settings")}</Link>

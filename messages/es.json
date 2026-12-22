@@ -92,7 +92,23 @@
     "error": "No pudimos cargar tus notificaciones. Inténtalo de nuevo.",
     "retry": "Volver a intentar",
     "settings": "Ajustes de notificaciones",
-    "newItem": "Nuevo"
+    "newItem": "Nuevo",
+    "recentTitle": "Actividad reciente",
+    "recentEmpty": "Nada nuevo en los últimos 14 días.",
+    "recentUnavailable": "La actividad reciente no está disponible por ahora.",
+    "markAll": "Marcar todo como leído",
+    "a_request_accepted": "{name} aceptó tu solicitud de chavrusa.",
+    "a_session_confirmed": "{name} confirmó tu horario de estudio, {when}.",
+    "a_session_rescheduled": "{name} aceptó mover tu horario de estudio a {when}.",
+    "a_session_cancelled": "{name} canceló tu horario de estudio, {when}.",
+    "a_series_saved": "{name} fijó un horario de estudio semanal.",
+    "a_series_changed": "{name} cambió tu horario de estudio semanal.",
+    "a_series_paused": "{name} pausó tu horario de estudio semanal.",
+    "a_series_resumed": "{name} reanudó tu horario de estudio semanal.",
+    "a_series_ended": "{name} terminó tu horario de estudio semanal.",
+    "a_series_skipped": "{name} omitió tu horario de estudio del {when}.",
+    "a_series_moved": "{name} movió el horario de estudio de una semana a {when}.",
+    "a_series_week_restored": "{name} restableció tu horario de estudio del {when}."
   },
   "Auth": {
     "loginTitle": "Bienvenido de nuevo",
@@ -472,6 +488,9 @@
     "recurringShifted": "Esta semana cambia la hora, así que el horario difiere una hora para ti.",
     "recurringFailed": "No se pudo guardar. Inténtalo de nuevo.",
     "cancel": "Cancelar",
+    "cancelSessionQuestion": "¿Cancelar esta sesión?",
+    "cancelSessionYes": "Sí, cancelar",
+    "cancelSessionKeep": "Mantener la sesión",
     "withdraw": "Retirar",
     "contactRevealedTitle": "Todo listo para conectarse",
     "contactRevealedHint": "Como ya confirmaron una sesión juntos, así pueden contactarse.",
@@ -1184,7 +1203,9 @@
     "questionsTitle": "Preguntas de repaso (escritas por la IA)",
     "reminder": "Estudia en las fuentes originales y coméntalas con tu chavrusa.",
     "modeSeder": "Preparar un séder",
-    "modeChazarah": "Planificar el repaso (jazará)"
+    "modeChazarah": "Planificar el repaso (jazará)",
+    "shelfLabel": "Desde Mi estante (opcional)",
+    "shelfNone": "Elige algo que guardaste"
   },
   "TodayLearning": {
     "title": "El estudio de hoy",

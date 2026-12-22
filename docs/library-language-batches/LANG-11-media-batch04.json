@@ -1,0 +1,744 @@
+{
+ "batch": "LANG-11-media-batch04",
+ "count": 67,
+ "note": "Verified language evidence only: the publisher's own language tag or page data, or captions seen while playing. Excluded: show titles/descriptions (Apple Podcasts) and menu statements not confirmed by listening.",
+ "entries": [
+  {
+   "resourceId": "R10245",
+   "url": "https://shiurim.aishdas.org/category/zohar-peshat-rygb/",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): English captions seen while playing"
+  },
+  {
+   "resourceId": "R10246",
+   "url": "https://uriel.org.il/s/saadia",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10247",
+   "url": "https://uriel.org.il/s/chovot",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10248",
+   "url": "https://uriel.org.il/s/rambam",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10249",
+   "url": "https://uriel.org.il/s/rambam-2",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10250",
+   "url": "https://uriel.org.il/s/moreh-sheni",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10251",
+   "url": "https://uriel.org.il/s/ikarim",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10252",
+   "url": "https://uriel.org.il/s/maharal",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10253",
+   "url": "https://uriel.org.il/s/maharal-2",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10254",
+   "url": "https://uriel.org.il/s/ramchal-3",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10255",
+   "url": "https://uriel.org.il/s/ramchal-4",
+   "language": "he",
+   "languages": null,
+   "roles": {
+    "he": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's page data states Hebrew"
+  },
+  {
+   "resourceId": "R10256",
+   "url": "https://torahanytime.com/series/629",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10257",
+   "url": "https://torahanytime.com/series/658",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10258",
+   "url": "https://torahanytime.com/series/1069",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10259",
+   "url": "https://torahanytime.com/series/308",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10260",
+   "url": "https://torahanytime.com/series/13",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10261",
+   "url": "https://torahanytime.com/series/1088",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10262",
+   "url": "https://torahanytime.com/series/677",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10263",
+   "url": "https://torahanytime.com/series/563",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10264",
+   "url": "https://torahanytime.com/series/1215",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10265",
+   "url": "https://torahanytime.com/series/477",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10266",
+   "url": "https://torahanytime.com/series/544",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10267",
+   "url": "https://torahanytime.com/series/394",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10268",
+   "url": "https://torahanytime.com/series/583",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10269",
+   "url": "https://torahanytime.com/series/497",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10270",
+   "url": "https://torahanytime.com/series/609",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10271",
+   "url": "https://torahanytime.com/series/528",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10272",
+   "url": "https://torahanytime.com/series/364",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10273",
+   "url": "https://torahanytime.com/series/373",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10274",
+   "url": "https://torahanytime.com/series/333",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10275",
+   "url": "https://torahanytime.com/series/341",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10276",
+   "url": "https://torahanytime.com/series/472",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10277",
+   "url": "https://torahanytime.com/series/863",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10278",
+   "url": "https://torahanytime.com/series/862",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10279",
+   "url": "https://torahanytime.com/series/404",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10280",
+   "url": "https://torahanytime.com/series/468",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10281",
+   "url": "https://torahanytime.com/series/996",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10282",
+   "url": "https://torahanytime.com/series/551",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10283",
+   "url": "https://torahanytime.com/series/702",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10284",
+   "url": "https://torahanytime.com/series/1067",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10285",
+   "url": "https://torahanytime.com/series/866",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10286",
+   "url": "https://torahanytime.com/series/209",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10287",
+   "url": "https://torahanytime.com/series/389",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10288",
+   "url": "https://torahanytime.com/series/1201",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10289",
+   "url": "https://torahanytime.com/series/552",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10290",
+   "url": "https://torahanytime.com/series/421",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10291",
+   "url": "https://torahanytime.com/series/112",
+   "language": "ru",
+   "languages": null,
+   "roles": {
+    "ru": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: Russian"
+  },
+  {
+   "resourceId": "R10292",
+   "url": "https://torahanytime.com/series/1210",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10293",
+   "url": "https://torahanytime.com/series/1132",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10294",
+   "url": "https://torahanytime.com/series/529",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10295",
+   "url": "https://torahanytime.com/series/754",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10296",
+   "url": "https://torahanytime.com/series/758",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10297",
+   "url": "https://torahanytime.com/series/1267",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10298",
+   "url": "https://torahanytime.com/series/1226",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10299",
+   "url": "https://torahanytime.com/series/407",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10300",
+   "url": "https://torahanytime.com/series/318",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10301",
+   "url": "https://torahanytime.com/series/345",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10302",
+   "url": "https://torahanytime.com/series/770",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10303",
+   "url": "https://torahanytime.com/series/755",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10304",
+   "url": "https://torahanytime.com/series/825",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10305",
+   "url": "https://torahanytime.com/series/835",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: Yiddish"
+  },
+  {
+   "resourceId": "R10306",
+   "url": "https://torahanytime.com/series/877",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: Yiddish"
+  },
+  {
+   "resourceId": "R10307",
+   "url": "https://torahanytime.com/series/1191",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: Yiddish"
+  },
+  {
+   "resourceId": "R10308",
+   "url": "https://torahanytime.com/series/535",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10309",
+   "url": "https://torahanytime.com/series/1035",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  },
+  {
+   "resourceId": "R10310",
+   "url": "https://torahanytime.com/series/818",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: Yiddish"
+  },
+  {
+   "resourceId": "R10311",
+   "url": "https://torahanytime.com/series/673",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 04 (Claude Code Local, 2026-12-22): the publisher's language tag on the first class and the newest class: English"
+  }
+ ]
+}

@@ -92,7 +92,23 @@
     "error": "Nous n'avons pas pu charger vos notifications. Réessayez.",
     "retry": "Réessayer",
     "settings": "Réglages des notifications",
-    "newItem": "Nouveau"
+    "newItem": "Nouveau",
+    "recentTitle": "Activité récente",
+    "recentEmpty": "Rien de nouveau ces 14 derniers jours.",
+    "recentUnavailable": "L'activité récente est indisponible pour le moment.",
+    "markAll": "Tout marquer comme lu",
+    "a_request_accepted": "{name} a accepté votre demande de chavrusa.",
+    "a_session_confirmed": "{name} a confirmé votre moment d'étude, {when}.",
+    "a_session_rescheduled": "{name} a accepté de déplacer votre moment d'étude au {when}.",
+    "a_session_cancelled": "{name} a annulé votre moment d'étude, {when}.",
+    "a_series_saved": "{name} a fixé un moment d'étude hebdomadaire.",
+    "a_series_changed": "{name} a modifié votre moment d'étude hebdomadaire.",
+    "a_series_paused": "{name} a mis en pause votre moment d'étude hebdomadaire.",
+    "a_series_resumed": "{name} a repris votre moment d'étude hebdomadaire.",
+    "a_series_ended": "{name} a mis fin à votre moment d'étude hebdomadaire.",
+    "a_series_skipped": "{name} a sauté votre moment d'étude du {when}.",
+    "a_series_moved": "{name} a déplacé le moment d'étude d'une semaine au {when}.",
+    "a_series_week_restored": "{name} a rétabli votre moment d'étude du {when}."
   },
   "Auth": {
     "loginTitle": "Content de vous revoir",
@@ -472,6 +488,9 @@
     "recurringShifted": "Changement d'heure cette semaine : l'horaire diffère d'une heure pour vous.",
     "recurringFailed": "Impossible d'enregistrer. Veuillez réessayer.",
     "cancel": "Annuler",
+    "cancelSessionQuestion": "Annuler cette séance ?",
+    "cancelSessionYes": "Oui, annuler",
+    "cancelSessionKeep": "Garder la séance",
     "withdraw": "Retirer",
     "contactRevealedTitle": "Tout est prêt pour vous connecter",
     "contactRevealedHint": "Puisque vous avez confirmé une séance ensemble, voici comment vous joindre.",
@@ -1184,7 +1203,9 @@
     "questionsTitle": "Questions de révision (rédigées par l'IA)",
     "reminder": "Étudiez dans les sources originales et discutez-en avec votre chavrusa.",
     "modeSeder": "Préparer un séder",
-    "modeChazarah": "Planifier la révision (chazarah)"
+    "modeChazarah": "Planifier la révision (chazarah)",
+    "shelfLabel": "Depuis Mon étagère (facultatif)",
+    "shelfNone": "Choisissez un élément enregistré"
   },
   "TodayLearning": {
     "title": "L'étude du jour",

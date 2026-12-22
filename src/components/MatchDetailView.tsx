@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import SessionCard from "@/components/SessionCard";
 import ProposeSessionForm from "@/components/ProposeSessionForm";
-import RecurringSeder, { type SederExceptionRow, type SederSeriesRow } from "@/components/RecurringSeder";
+import RecurringSeder, { type SederExceptionRow, type SederSeriesRow, type SederSuggestionRow } from "@/components/RecurringSeder";
 import ReportButton from "@/components/ReportButton";
 import RequestedSubjects from "@/components/RequestedSubjects";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
@@ -17,7 +17,7 @@ import ProfileDetails, {
   type ProfileDetailFields,
 } from "@/components/ProfileDetails";
 import BlockButton from "@/components/BlockButton";
-import type { StudySession } from "@/lib/sessions";
+import { arrangeSessions, type StudySession } from "@/lib/sessions";
 import UserText from "@/components/UserText";
 import PageMasthead from "@/components/PageMasthead";
 
@@ -42,6 +42,8 @@ export interface MatchDetailViewProps {
   recurring: SederSeriesRow | null;
   recurringAvailable?: boolean;
   recurringExceptions: SederExceptionRow[];
+  /** null before migration 0079. */
+  recurringSuggestions: SederSuggestionRow[] | null;
   /** Null until a session is confirmed — the privacy rule, decided on the server. */
   contacts: MatchContacts | null;
   hasConfirmedSession: boolean;
@@ -94,6 +96,7 @@ export default function MatchDetailView({
   recurring,
   recurringAvailable = true,
   recurringExceptions,
+  recurringSuggestions,
   contacts,
   hasConfirmedSession,
   requestedTopics,
@@ -274,10 +277,11 @@ export default function MatchDetailView({
               <p className="py-2 text-[13.5px] text-muted">{t("noSessions")}</p>
             ) : (
               <ul className="flex flex-col">
-                {sessions.map((session) => (
+                {arrangeSessions(sessions).map(({ session, move }) => (
                   <SessionCard
                     key={session.id}
                     session={session}
+                    move={move}
                     currentUserId={viewerId}
                     otherUserName={otherName}
                   />
@@ -298,10 +302,14 @@ export default function MatchDetailView({
 
           {recurringAvailable && (
             <RecurringSeder
-              key={recurring?.id ?? "none"}
+              // A new suggestion or a changed weekly time closes a form left open on the old one.
+              key={[recurring?.id, recurring?.weekday, recurring?.start_local, recurring?.minutes, recurringSuggestions?.find((s) => s.local_date === null)?.id].join()}
               connectRequestId={requestId}
               series={recurring}
               exceptions={recurringExceptions}
+              suggestions={recurringSuggestions}
+              currentUserId={viewerId}
+              otherUserName={otherName}
             />
           )}
 

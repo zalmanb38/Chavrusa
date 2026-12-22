@@ -9,7 +9,7 @@ import { attachAgeRanges } from "@/lib/age-ranges";
 import { type ProfileDetailFields } from "@/components/ProfileDetails";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
 import type { StudySession } from "@/lib/sessions";
-import type { SederExceptionRow, SederSeriesRow } from "@/components/RecurringSeder";
+import type { SederExceptionRow, SederSeriesRow, SederSuggestionRow } from "@/components/RecurringSeder";
 
 export default async function MatchDetailPage({
   params,
@@ -112,9 +112,11 @@ export default async function MatchDetailPage({
 
   if (messagesError) console.error("Message thread query failed", messagesError);
 
+  // Every column, not a list: replaces_session_id arrives with migration 0075,
+  // and naming it before then would fail the whole read.
   const { data: sessions } = await supabase
     .from("study_sessions")
-    .select("id, connect_request_id, proposed_by, scheduled_at, status, note, updated_at")
+    .select("*")
     .eq("connect_request_id", id)
     .order("scheduled_at", { ascending: true });
 
@@ -132,6 +134,16 @@ export default async function MatchDetailPage({
         .select("local_date, kind, moved_start_at")
         .eq("series_id", seriesRow.id)
     : { data: [] };
+  // null only when migration 0079 is not there yet: changes then save at once, as before.
+  const { data: suggestionRows, error: suggestionsError } = seriesError
+    ? { data: null, error: null }
+    : await supabase
+        .from("recurring_seder_suggestions")
+        .select("id, suggested_by, local_date, zone, weekday, start_local, minutes, starts_on, moved_start_at")
+        .eq("connect_request_id", id);
+  const notMigrated = seriesError || ["42P01", "PGRST205"].includes(suggestionsError?.code ?? "");
+  if (suggestionsError && !notMigrated) console.error("Seder suggestions query failed", suggestionsError.code);
+  const seriesSuggestions = notMigrated ? null : (suggestionRows ?? []);
 
   const sessionRows = (sessions ?? []) as StudySession[];
   const hasConfirmedSession = sessionRows.some((s) => s.status === "confirmed");
@@ -161,6 +173,7 @@ export default async function MatchDetailPage({
       recurring={(seriesRow as SederSeriesRow | null) ?? null}
       recurringAvailable={!seriesError}
       recurringExceptions={(seriesExceptions ?? []) as SederExceptionRow[]}
+      recurringSuggestions={seriesSuggestions as SederSuggestionRow[] | null}
       contacts={contacts}
       hasConfirmedSession={hasConfirmedSession}
       inPersonPossible={inPersonPossible}
