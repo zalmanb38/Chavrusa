@@ -93,3 +93,13 @@ Last updated: 2026-12-22 (afternoon ET).
 - CORRECTION: the /profile/history weekly-seder crash is already fixed and LIVE (PR 193).
 
 - 2026-12-22 18:31 UTC: LIVE PR 206 (session suggestion date picker now uses the member's own clock; west-of-UTC members can pick the next few hours). Tested in a New York-time browser locally; not tried signed in on production. Discrepancy 3 above is closed.
+
+### Advertising & Referrals (visitor attribution) - update 22 Dec, from Local
+- ACCEPTED by Zalman: Minimalist Royal sharing image, LIVE.
+- BUILT and TESTED, not merged, OFF: branch claude/visitor-attribution, one commit. Aggregate monthly totals of advertising visits and completed registrations by source. No cookies, no visitor ids, source never stored with a member. Design accepted in principle; all requested refinements are in.
+- PROPOSED: migration 0080_visitor_attribution.sql, not applied. Ready for the next approved batch: hash, prompt for Local, read-only check, rollback and smoke tests are in docs/operations/visitor-attribution.md on the branch. Needs nothing from 0076 to 0079. Next free number after it: 0081.
+- PRIVACY: finished months only; figures rounded down to fives; a month's registrations are withheld when fewer than 5 came from outside the largest source; no totals leave the database, so subtraction reveals nothing.
+- NEEDS ZALMAN, in order: (1) privacy wording in four languages (docs/wording-proposals/visitor-attribution-privacy.md on the branch; fluent reader for he/fr/es); (2) apply 0080 after a verified backup; (3) merge; (4) set ATTRIBUTION_START; (5) email and Google smoke tests.
+- Separate from the main website launch, which does not wait for it. Existing advertising URLs and QR codes unchanged. No paid service.
+- CORRECTION to sections 1, 2 and 5: 0076 and 0079 are both APPLIED (22 Dec, see migrations-0075-0077-records.md). 0078 stays reserved for the AI Chavrusa policy fix.
+- NOTE: scripts/test-hebcal-boundary, test-own-provider and test-today-learning cannot start on Windows (they build a "C:\C:\" path). They pass on Linux.
