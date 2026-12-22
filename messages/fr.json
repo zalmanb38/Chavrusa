@@ -1151,6 +1151,8 @@
     "settingsSaved": "Réglages enregistrés",
     "yourDataH": "Vos données d’étude",
     "yourDataBody": "Votre étagère et vos réglages sont conservés de façon privée et visibles de vous seul. Vous pouvez les télécharger ou les supprimer à tout moment.",
+    "printRecord": "Imprimer ou enregistrer en PDF",
+    "recordHeading": "Mon relevé d’étude",
     "exportBtn": "Télécharger mes données d’étude",
     "deleteBtn": "Supprimer mes données d’étude",
     "deleteConfirm": "Supprimer toute votre étagère et vos réglages ? Cette action est irréversible.",

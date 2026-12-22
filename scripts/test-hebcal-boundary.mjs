@@ -1,12 +1,13 @@
 // Guards the licensing boundary for Today's Learning: Hebcal (@hebcal/core and @hebcal/hdate are GPL-2.0-or-later) is a
 // no longer a dependency of any kind (its results are frozen as hashes in scripts/fixtures/). These tests fail if anything
 // under src/ imports it, if it returns to package.json or the lockfile, or if client code reaches the calendar files.
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const src = path.join(root, "src");
 
 function walk(dir, out = []) {
@@ -19,7 +20,7 @@ function walk(dir, out = []) {
 }
 const files = walk(src);
 const text = new Map(files.map((f) => [f, readFileSync(f, "utf8")]));
-const rel = (f) => path.relative(root, f);
+const rel = (f) => path.relative(root, f).split(path.sep).join("/");
 
 function importsOf(code) {
   const out = [];

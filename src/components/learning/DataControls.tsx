@@ -1,9 +1,11 @@
 "use client";
 
+import { printRecord, type Labels } from "./printRecord";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 export interface DataLabels {
+  print: { action: string; locale: string; labels: Labels };
   exportBtn: string; deleteBtn: string; confirm: string; yes: string; cancel: string; done: string; failed: string;
 }
 
@@ -26,6 +28,19 @@ export default function DataControls({ labels }: { labels: DataLabels }) {
     else if (wasAsking.current) deleteRef.current?.focus();
     wasAsking.current = asking;
   }, [asking]);
+
+  async function print() {
+    if (busy) return;
+    setBusy(true);
+    setMsg("");
+    try {
+      await printRecord(labels.print.labels, labels.print.locale);
+    } catch {
+      setMsg(labels.failed);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function download() {
     if (busy) return;
@@ -69,6 +84,7 @@ export default function DataControls({ labels }: { labels: DataLabels }) {
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap gap-3">
+        <button type="button" onClick={print} aria-disabled={busy} className={`${pill} border-[#0e2445] bg-[#0e2445] text-white`}>{labels.print.action}</button>
         <button type="button" onClick={download} aria-disabled={busy} className={`${pill} border-[#0e2445] text-[#0e2445] hover:bg-[#eef1f6]`}>{labels.exportBtn}</button>
         {asking ? null : (
           <button ref={deleteRef} type="button" onClick={() => { setAsking(true); setMsg(""); }} className={`${pill} border-[#9b2c2c] text-[#9b2c2c] hover:bg-[#fbeeee]`}>{labels.deleteBtn}</button>

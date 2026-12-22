@@ -1151,6 +1151,8 @@
     "settingsSaved": "Ajustes guardados",
     "yourDataH": "Tus datos de estudio",
     "yourDataBody": "Tu estante y tus ajustes se guardan de forma privada y solo tú puedes verlos. Puedes descargarlos o eliminarlos en cualquier momento.",
+    "printRecord": "Imprimir o guardar como PDF",
+    "recordHeading": "Mi registro de estudio",
     "exportBtn": "Descargar mis datos de estudio",
     "deleteBtn": "Eliminar mis datos de estudio",
     "deleteConfirm": "¿Eliminar todo tu estante y tus ajustes? No se puede deshacer.",

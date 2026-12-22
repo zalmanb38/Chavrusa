@@ -1151,6 +1151,8 @@
     "settingsSaved": "Settings saved",
     "yourDataH": "Your learning data",
     "yourDataBody": "Your shelf and settings are stored privately and are visible only to you. You can download or delete them at any time.",
+    "printRecord": "Print or save as PDF",
+    "recordHeading": "Personal Learning Record",
     "exportBtn": "Download my learning data",
     "deleteBtn": "Delete my learning data",
     "deleteConfirm": "Delete your whole shelf and settings? This cannot be undone.",

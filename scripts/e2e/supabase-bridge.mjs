@@ -29,6 +29,8 @@ const STUBS = testSrc.match(/const STUBS = `([\s\S]*?)`;/)[1].replace(/\$\{([ABS
 const db = new PGlite();
 await db.exec(STUBS);
 await db.exec(MIGRATION);
+// Today's Learning choices (0076), which My Learning reads.
+await db.exec(readFileSync(new URL("supabase/migrations/0076_learning_program_choices.sql", root), "utf8"));
 await db.exec("update private.feature_flags set enabled = true where name = 'learning_center'");
 
 let queue = Promise.resolve();
@@ -43,10 +45,12 @@ const run = (uid, sql, params) => serial(async () => {
 
 const COLUMNS = {
   shelf_items: ["id", "user_id", "item_key", "kind", "status", "note", "created_at", "updated_at"],
+  learning_programs: ["id", "hidden_programs", "today_visible", "created_at", "updated_at"],
   learning_settings: ["id", "timezone", "location", "week_starts_on", "created_at", "updated_at"],
 };
 const RPC = {
   learning_shelf_add: ["p_key", "p_status", "p_note"], learning_shelf_update: ["p_id", "p_status", "p_note"],
+  learning_programs_save: ["p_hidden", "p_visible"],
   learning_settings_save: ["p_timezone", "p_location", "p_week_starts_on"], learning_export: [], learning_delete_all: [],
 };
 
@@ -72,6 +76,7 @@ http.createServer(async (req, res) => {
       faults = []; log.length = 0;
       await run(null, "delete from public.shelf_items");
       await run(null, "delete from public.learning_settings");
+      await run(null, "delete from public.learning_programs");
       await run(null, "update private.feature_flags set enabled = true");
       return send(200, {});
     }

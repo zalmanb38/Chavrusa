@@ -1,6 +1,7 @@
 // Today's Learning calendar tests. Run with `npm test` (Node 22+, runs the .ts module directly).
 // Golden rows are what Chabad.org's Daily Study page showed (read in a real browser on 2026-12-17, see
 // docs/todays-learning.md); everything else checks structure and the edge cases the cycles are known to have.
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,8 +9,8 @@ import ts from "typescript";
 import { loadLib } from "./library-ts.mjs";
 import { loadTs } from "./ts-modules.mjs";
 
-const { PROGRAM_STATUS, scheduleFor, civilDateIn, chabadDailyStudyUrl, chabadHayomYomUrl, hebrewDateOf, isCivilDate } = loadTs(new URL("../src/lib/today-learning/schedule.ts", import.meta.url).pathname);
-const cal = loadTs(new URL("../src/lib/today-learning/own/hebrew-calendar.ts", import.meta.url).pathname);
+const { PROGRAM_STATUS, scheduleFor, civilDateIn, chabadDailyStudyUrl, chabadHayomYomUrl, hebrewDateOf, isCivilDate } = loadTs(fileURLToPath(new URL("../src/lib/today-learning/schedule.ts", import.meta.url)));
+const cal = loadTs(fileURLToPath(new URL("../src/lib/today-learning/own/hebrew-calendar.ts", import.meta.url)));
 
 const tehillimTables = JSON.parse(readFileSync(new URL("./fixtures/today-learning-tehillim.json", import.meta.url), "utf8"));
 

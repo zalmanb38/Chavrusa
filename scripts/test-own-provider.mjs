@@ -2,13 +2,14 @@
 // 1984 to 31 December 2200 in Israel and the diaspora, exactly the answers that Hebcal gave when it was the engine
 // (frozen as SHA-256 hashes in scripts/fixtures/own-provider-frozen-from-hebcal.json: no Hebcal code or data is
 // needed or stored), and that the Hebrew calendar and the weekly Torah reading obey rules that do not depend on Hebcal.
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { loadTs } from "./ts-modules.mjs";
 
-const dir = new URL("../src/lib/today-learning/", import.meta.url).pathname;
+const dir = fileURLToPath(new URL("../src/lib/today-learning/", import.meta.url));
 const own = loadTs(`${dir}schedule.ts`);
 const cal = loadTs(`${dir}own/hebrew-calendar.ts`);
 const nums = loadTs(`${dir}own/numerals.ts`);
