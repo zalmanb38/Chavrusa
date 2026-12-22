@@ -51,3 +51,9 @@ navy-and-gold identity, existing functionality and the link-only policy.
 - Local: Profile, navigation dead ends, homepage and global design, Browse cards, search and filters, shared Library
   design, My Shelf, verification of everything live, and the final audit.
 - Before starting an item, fetch and check `main` and recent `origin/claude/*` branches for overlap.
+
+## Release blocker (22 December, about 18:00)
+
+Vercel reports "Deployment rate limited — retry in 24 hours". Production is still at 32e8dff; everything merged after it is
+on `main` but **not live**. Until deployments succeed again: batch work instead of merging many small commits, avoid
+pushing branches that only build previews, and do not mark anything live. Upgrading the Vercel plan is the owner's decision.
