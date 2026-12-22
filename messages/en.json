@@ -407,6 +407,9 @@
     "notLookingTitle": "Your profile is hidden from Browse",
     "notLookingBody": "You've turned off looking for a Chavrusa, so nobody can find you here. Your matches, sessions and messages are unaffected.",
     "notLookingFix": "Turn it back on",
+    "incompleteName": "Add your name so other members can find you.",
+    "incompleteCity": "Add your city so you can appear on the map.",
+    "incompleteFix": "Complete your profile",
     "suggestedView": "Suggested",
     "moreInfo": "More info",
     "closeDetails": "Close"

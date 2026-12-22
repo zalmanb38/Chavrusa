@@ -206,7 +206,7 @@ export default async function BrowsePage({
       // One literal, unsplit: PostgREST infers the row shape from the
       // string itself, and a concatenation hands back GenericStringError.
       .select(
-        "phone_verified, is_looking, country, region, city, neighborhood, topics, level, languages, study_languages, preference, frequency, time_of_day, session_length, hidden_fields",
+        "name, phone_verified, is_looking, country, region, city, neighborhood, topics, level, languages, study_languages, preference, frequency, time_of_day, session_length, hidden_fields",
       )
       .eq("id", user.id)
       .maybeSingle(),
@@ -225,6 +225,16 @@ export default async function BrowsePage({
   // the switch is on another page and its effect shows up here as silence.
   // Say it where the silence is.
   const viewerLooking = viewer?.is_looking ?? true;
+
+  // Browse hides anyone without a name, and the map can only place
+  // someone with a country and city. Say so to the person it affects.
+  const viewerIncomplete: "name" | "city" | null = !viewer
+    ? null
+    : !(viewer.name ?? "").trim()
+      ? "name"
+      : !viewer.country || !viewer.city
+        ? "city"
+        : null;
 
   // "Near me" is measured from the viewer's own city. Without one there's
   // no origin to measure from, so the option is offered but explained.
@@ -529,6 +539,20 @@ export default async function BrowsePage({
             className="w-fit bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-slate-600"
           >
             {t("notLookingFix")}
+          </Link>
+        </div>
+      )}
+
+      {viewerIncomplete && (
+        <div className="mb-6 flex flex-col gap-2 border-s-2 border-brass bg-surface p-4">
+          <p className="font-semibold">
+            {t(viewerIncomplete === "name" ? "incompleteName" : "incompleteCity")}
+          </p>
+          <Link
+            href="/profile"
+            className="w-fit bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-slate-600"
+          >
+            {t("incompleteFix")}
           </Link>
         </div>
       )}

@@ -407,6 +407,9 @@
     "notLookingTitle": "Tu perfil está oculto al explorar",
     "notLookingBody": "Has desactivado la búsqueda de chavrusa, así que nadie puede encontrarte aquí. Tus conexiones, tus sesiones y tus mensajes no se ven afectados.",
     "notLookingFix": "Volver a activarlo",
+    "incompleteName": "Añade tu nombre para que otros miembros puedan encontrarte.",
+    "incompleteCity": "Añade tu ciudad para aparecer en el mapa.",
+    "incompleteFix": "Completar el perfil",
     "suggestedView": "Sugerencias",
     "moreInfo": "Más información",
     "closeDetails": "Cerrar"
