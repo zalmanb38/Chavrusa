@@ -384,3 +384,11 @@ test("a chapter or daf the member names decides which resources come first", () 
   // Nothing is catalogued at 5a: whole-sefer resources are offered, never another daf.
   assert.equal(first("Berachos 5a").referenceLabel, null);
 });
+
+test("the spending reservation is a true upper bound, for Hebrew too", () => {
+  assert.ok(cfg.inputTokenBound("a".repeat(100)) >= 100);
+  // Hebrew letters and nikud can each cost a token or more.
+  const he = "בְּרֵאשִׁית ".repeat(50);
+  assert.ok(cfg.inputTokenBound(he) >= he.length * 1.5);
+  assert.match(readFileSync(new URL("../src/lib/ai-chavrusa/answer.ts", import.meta.url), "utf8"), /inputTokenBound\(SYSTEM_PROMPT \+ user\)/);
+});

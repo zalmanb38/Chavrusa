@@ -3,7 +3,7 @@
 // -> validate. A question that is refused or has no sources never reaches the
 // provider. Nothing here stores the question or the answer.
 
-import { actualMicros, worstCaseMicros, type AiConfig } from "./config";
+import { actualMicros, inputTokenBound, worstCaseMicros, type AiConfig } from "./config";
 import { cleanQuestion, generalStart, modeInstructions, parseLevel, parseMode, screenQuestion, SYSTEM_PROMPT, type Level, type Mode } from "./guardrails";
 import { STARTERS } from "./beginners";
 import type { AiProvider } from "./provider";
@@ -77,7 +77,7 @@ export async function answerQuestion(args: {
   const locale = LOCALES.has(args.locale) ? args.locale : "en";
   const user = `Language code: ${locale}\n${modeInstructions(mode, level)}\n${offersStarters(args.index, question, scope) ? `${generalStart(starterNotes(sources))}\n` : ""}${reference ? `<reference>${reference}</reference>\n` : ""}SOURCES (id | kind | title | hebrew title | category | provider | format | reference | language | role):\n${sourcesBlock(sources)}\n\n<question>${question}</question>`;
 
-  const inputBound = Math.ceil((SYSTEM_PROMPT.length + user.length) / 2);
+  const inputBound = inputTokenBound(SYSTEM_PROMPT + user);
   const estimateMicros = worstCaseMicros(config, inputBound);
   const reservation = await args.usage.reserve({
     memberId: args.memberId,

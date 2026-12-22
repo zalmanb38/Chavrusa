@@ -109,6 +109,16 @@ export function availability(env: EnvLike): Availability {
   };
 }
 
+/**
+ * No tokenizer produces more tokens than the text has UTF-8 bytes, so this holds
+ * for Hebrew with nikud as well as English. The ledger never records more than
+ * was reserved, so a low guess here would undercount spending. The constant
+ * covers the message framing the provider adds.
+ */
+export function inputTokenBound(text: string): number {
+  return new TextEncoder().encode(text).length + 100;
+}
+
 /** Upper bound of one call's cost in micro-USD, reserved before the call. */
 export function worstCaseMicros(config: AiConfig, inputTokenBound: number): number {
   return Math.ceil(
