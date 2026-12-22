@@ -373,3 +373,37 @@ test("Hayom Yom: the book covers every Hebrew date except 30 Cheshvan and 30 Kis
   assert.deepEqual([...uncovered].sort(), ["30 Cheshvan", "30 Kislev"]);
   assert.equal(PROGRAM_STATUS.hayomYom, "gated", "stays gated until Chabad.org's rule for these three cases is recorded");
 });
+
+// ─── Previous day, next day, back to today ───────────────────────────────────────────────────────────────────────────
+import { parseAnyDate, shiftDay, isoOf, dayNav } from "../src/lib/today-learning/zone.ts";
+
+test("day navigation: any real date in range is accepted, anything else is not", () => {
+  assert.deepEqual(parseAnyDate("2027-06-08"), { y: 2027, m: 6, d: 8 });
+  assert.deepEqual(parseAnyDate("1984-04-29"), { y: 1984, m: 4, d: 29 }, "the first day every program exists");
+  for (const bad of ["2027-02-30", "2027-13-01", "27-06-08", "1984-04-28", "2201-01-01", "", null, undefined, 20270608, "2027-06-08x"]) assert.equal(parseAnyDate(bad), null, String(bad));
+});
+
+test("day navigation: previous and next cross month, year and leap-day boundaries", () => {
+  assert.equal(isoOf(shiftDay({ y: 2027, m: 3, d: 1 }, -1)), "2027-02-28");
+  assert.equal(isoOf(shiftDay({ y: 2028, m: 3, d: 1 }, -1)), "2028-02-29");
+  assert.equal(isoOf(shiftDay({ y: 2026, m: 12, d: 31 }, 1)), "2027-01-01");
+  assert.equal(isoOf(shiftDay({ y: 2027, m: 1, d: 1 }, -1)), "2026-12-31");
+});
+
+test("day navigation: the edges of the supported range have no previous or next, and 'away' follows the saved zone", () => {
+  assert.equal(dayNav({ y: 1984, m: 4, d: 29 }, { y: 2026, m: 12, d: 22 }, true).prev, null);
+  assert.equal(dayNav({ y: 2200, m: 12, d: 31 }, { y: 2026, m: 12, d: 22 }, true).next, null);
+  const today = { y: 2026, m: 12, d: 22 };
+  assert.equal(dayNav(today, today, true).away, false);
+  assert.equal(dayNav({ y: 2026, m: 12, d: 23 }, today, true).away, true, "saved zone: one day off is away");
+  assert.equal(dayNav({ y: 2026, m: 12, d: 23 }, today, false).away, false, "no saved zone: within a day of UTC may be the member's own today");
+  assert.equal(dayNav({ y: 2026, m: 12, d: 25 }, today, false).away, true);
+});
+
+test("day navigation: every day it can reach has a full schedule (Daf cycle roll and a leap-year Adar II included)", () => {
+  for (const iso of ["2027-06-07", "2027-06-08", "2028-03-15", "1984-04-29", "2200-12-31"]) {
+    const c = parseAnyDate(iso);
+    assert.ok(scheduleFor(c, "diaspora").dafYomi.tractate.latin, iso);
+    assert.ok(scheduleFor(c, "israel").tehillimMonthly.from >= 1, iso);
+  }
+});
