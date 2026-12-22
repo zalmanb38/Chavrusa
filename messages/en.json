@@ -454,7 +454,7 @@
     "askedWeeks": "{count, plural, =1 {asked last week} other {asked # weeks ago}}",
     "askedMonths": "{count, plural, =1 {asked last month} other {asked # months ago}}",
     "chavrusaSince": "chavrusas since {month}",
-    "open": "Open"
+    "open": "Open Chavrusa"
   },
   "Schedule": {
     "proposeTitle": "Suggest a time",
