@@ -75,6 +75,25 @@
     "themeToDark": "Cambiar a modo oscuro",
     "themeToLight": "Cambiar a modo claro"
   },
+  "InAppNotifications": {
+    "bell": "Notificaciones",
+    "bellWithCount": "Notificaciones, {count, plural, one {# requiere tu atención} other {# requieren tu atención}}",
+    "bellUnavailable": "Notificaciones no disponibles",
+    "title": "Notificaciones",
+    "needsTitle": "Requiere tu atención",
+    "requestRow": "{name} te ha enviado una solicitud de Chavrusa.",
+    "messageRow": "{count, plural, one {1 mensaje nuevo de {name}} other {# mensajes nuevos de {name}}}",
+    "sessionRow": "{name} ha propuesto un horario de estudio.",
+    "upcomingTitle": "Sesiones próximas",
+    "upcomingRow": "Estudio con {name}, {time}",
+    "caughtUp": "Estás al día.",
+    "browse": "Buscar un Chavrusa",
+    "noUpcoming": "No hay sesiones de estudio en los próximos siete días.",
+    "error": "No pudimos cargar tus notificaciones. Inténtalo de nuevo.",
+    "retry": "Volver a intentar",
+    "settings": "Ajustes de notificaciones",
+    "newItem": "Nuevo"
+  },
   "Auth": {
     "loginTitle": "Bienvenido de nuevo",
     "signupTitle": "Crea tu cuenta",
@@ -358,7 +377,9 @@
     "nearExcluded": "{count, plural, one {# persona quedó fuera de esta búsqueda por distancia} other {# personas quedaron fuera de esta búsqueda por distancia}} porque su ciudad no se puede ubicar en el mapa.",
     "withinMiles": "A menos de {miles} mi",
     "nSelected": "{count, plural, one {# seleccionado} other {# seleccionados}}",
+    "showMore": "Mostrar más",
     "resultCount": "{count, plural, one {# persona coincide con tus filtros} other {# personas coinciden con tus filtros}}",
+    "resultCountApprox": "Unas {count, number} personas coinciden con tus filtros",
     "filteringBy": "Filtrando por",
     "removeFilter": "Quitar este filtro",
     "clearAll": "Borrar todo",
@@ -387,6 +408,7 @@
     "send": "Enviar solicitud"
   },
   "Requests": {
+    "loadFailed": "No pudimos cargar esta sección.",
     "title": "Tus chavrusas",
     "incomingTitle": "Esperando tu respuesta",
     "outgoingTitle": "Solicitudes enviadas",
@@ -479,6 +501,8 @@
     "reportRateLimited": "Reportaste a este usuario hace poco. Espera un poco antes de enviar otro reporte sobre este usuario."
   },
   "Admin": {
+    "queueLoadFailed": "No pudimos cargar algunos recuentos de las colas.",
+    "unavailable": "No disponible",
     "reportsTitle": "Reportes",
     "noReports": "No hay reportes.",
     "unknownUser": "Usuario desconocido",

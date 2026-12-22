@@ -1,8 +1,7 @@
 // Run with node --test scripts/test-seo.mjs.
 //
 // The sitemap, the metadata every public page builds, the home page's
-// structured data and the conditional permanent redirect from the bare
-// domain. Synthetic requests only; nothing here touches a network.
+// structured data and proxy ordering. See check-seo-http.mjs for redirects.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -67,7 +66,16 @@ test("page metadata: canonical, hreflang, share card and title pattern", () => {
   assert.equal(m.openGraph.url, `${SITE}/fr/about`);
   assert.equal(m.openGraph.locale, "fr_FR");
   assert.equal([...m.openGraph.alternateLocale].sort().join(), "en_US,es_ES,he_IL");
-  assert.equal(m.openGraph.images[0].url, "/og-image.png");
+  const card = m.openGraph.images[0];
+  assert.match(card.url, /^\/og-image\.png\?v=\d+$/);
+  assert.match(card.alt, /Find a Chavrusa/);
+  assert.equal(m.twitter.images[0].url, card.url);
+  assert.equal(m.twitter.images[0].alt, card.alt);
+  // The declared size is the real one (PNG header: width at 16, height at 20),
+  // and the file stays small enough for WhatsApp to fetch.
+  const png = readFileSync(new URL("../public/og-image.png", import.meta.url));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [card.width, card.height]);
+  assert.ok(png.length < 300 * 1024, "share card under 300 KB");
   assert.equal(m.twitter.description, "D");
   assert.equal(m.robots, undefined);
   const home = seo.pageMetadata({ locale: "en", path: "", title: "Whole", description: "D", fullTitle: true });
@@ -104,52 +112,8 @@ test("structured data: Organization and WebSite, nothing invented", () => {
   assert.equal(data["@graph"][1].inLanguage, "he");
 });
 
-// ── the conditional permanent redirect ────────────────────────────────────
-function fakeNext() {
-  class Res {
-    constructor(status, headers) { this.status = status; this.headers = new Headers(headers); }
-    static redirect(location, status = 307) { return new Res(status, { location }); }
-  }
-  return { NextResponse: Res };
-}
-const { NextResponse } = fakeNext();
-const { permanentDefaultRedirect } = load("lib/locale-redirect", { "next/server": { NextResponse } });
-const req = (headers = {}, cookies = [], method = "GET") => ({
-  method, headers: new Headers(headers), cookies: { has: (n) => cookies.includes(n) } });
-const i18n = (location = "/en", extra = {}) => new NextResponse(307, { location, ...extra });
-
-test("no language signal: 308, same Location, query kept, uncacheable", () => {
-  const out = permanentDefaultRedirect(req(), i18n("/en?utm_source=x&ref=1"));
-  assert.equal(out.status, 308);
-  assert.equal(out.headers.get("location"), "/en?utm_source=x&ref=1");
-  assert.equal(out.headers.get("cache-control"), "private, no-store");
-  assert.match(out.headers.get("vary"), /Accept-Language/);
-});
-
-test("any language signal keeps the temporary redirect", () => {
-  const he = i18n("/he");
-  assert.equal(permanentDefaultRedirect(req({ "accept-language": "he" }), he), he);
-  const withCookie = i18n("/fr");
-  assert.equal(permanentDefaultRedirect(req({}, ["NEXT_LOCALE"]), withCookie), withCookie);
-});
-
-test("everything that is not a plain redirect passes through untouched", () => {
-  const ok = new NextResponse(200, {});
-  assert.equal(permanentDefaultRedirect(req(), ok), ok);
-  const post = i18n("/en");
-  assert.equal(permanentDefaultRedirect(req({}, [], "POST"), post), post);
-  const noLocation = new NextResponse(307, {});
-  assert.equal(permanentDefaultRedirect(req(), noLocation), noLocation);
-});
-
-test("cookies set by the original redirect are carried over", () => {
-  const out = permanentDefaultRedirect(req(), i18n("/en", { "set-cookie": "NEXT_LOCALE=en; Path=/" }));
-  assert.equal(out.status, 308);
-  assert.match(out.headers.get("set-cookie"), /NEXT_LOCALE=en/);
-});
-
 test("the proxy keeps the auth-callback bypass and runs the age gate after the redirect", () => {
   const src = readFileSync(new URL("../src/proxy.ts", import.meta.url), "utf8");
-  assert.match(src, /startsWith\("\/auth\/"\)\s*\n?\s*const response = isAuthCallback|isAuthCallback\s*\n\s*\? NextResponse\.next\(\)\s*\n\s*: permanentDefaultRedirect\(request, handleI18nRouting\(request\)\)/);
-  assert.ok(src.indexOf("permanentDefaultRedirect(request") < src.indexOf("age_confirmations"));
+  assert.match(src, /isAuthCallback\s*\? NextResponse\.next\(\)\s*: handleI18nRouting\(request\)/);
+  assert.ok(src.indexOf("handleI18nRouting(request") < src.indexOf("age_confirmations"));
 });

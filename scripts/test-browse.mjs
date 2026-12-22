@@ -73,6 +73,12 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/lib/supabase/server": { createClient: () => ({
       from: db.from.bind(db), auth: { getUser: () => ({ data: { user: anonymous ? null : { id: "viewer" } } }) },
     }) },
+    "@/lib/supabase/request-auth": { getRequestAuth: async () => {
+      const client = {
+        from: db.from.bind(db), auth: { getUser: () => ({ data: { user: anonymous ? null : { id: "viewer" } } }) },
+      };
+      return { supabase: client, user: anonymous ? null : { id: "viewer" } };
+    } },
     "@/i18n/navigation": { Link: "a" },
     "@/lib/profile-options": profileOptions,
     "@/lib/topic-names": { topicName: key => key },
@@ -128,4 +134,40 @@ test("edition sign-in continuation is rebuilt from allowlisted fields only", asy
   }
   await assert.rejects(render({edition:"invalid"}), /not found/);
   assert.equal(requests.length,0);
+});
+
+test("Browse list length is clamped to whole pages", () => {
+  const { shownCount, BROWSE_PAGE_SIZE, BROWSE_MAX_SHOWN } = filters;
+  assert.equal(shownCount(undefined), BROWSE_PAGE_SIZE);
+  assert.equal(shownCount("abc"), BROWSE_PAGE_SIZE);
+  assert.equal(shownCount("-5"), BROWSE_PAGE_SIZE);
+  assert.equal(shownCount("49"), 72);
+  assert.equal(shownCount(["48", "9"]), 48);
+  assert.equal(shownCount("99999999"), BROWSE_MAX_SHOWN);
+});
+
+test("fetchEveryRow reads past the API row limit and never silently truncates", async () => {
+  const { fetchEveryRow } = filters;
+  const total = 2500;
+  const calls = [];
+  const page = async (from, to) => {
+    calls.push([from, to]);
+    const data = [];
+    // The server's own limit: never more than 1,000 rows a request.
+    for (let i = from; i <= Math.min(to, from + 999, total - 1); i++) data.push(i);
+    return { data, error: null };
+  };
+  const all = await fetchEveryRow(page);
+  assert.equal(all.data.length, total);
+  assert.equal(all.truncated, false);
+  assert.equal(calls.length, 3);
+  // A result of exactly one page costs one extra empty read, not a loss.
+  const exact = await fetchEveryRow(async (from, to) => ({ data: from === 0 ? Array.from({ length: 1000 }, (_, i) => i) : [], error: null }));
+  assert.equal(exact.data.length, 1000);
+  // An error mid-way is reported, not swallowed.
+  const failing = await fetchEveryRow(async (from) => from === 0 ? { data: Array(1000).fill(0), error: null } : { data: null, error: "boom" });
+  assert.equal(failing.error, "boom");
+  // Hitting the safety ceiling is reported as truncation.
+  const capped = await fetchEveryRow(async () => ({ data: Array(1000).fill(0), error: null }), 1000, 3000);
+  assert.equal(capped.truncated, true);
 });

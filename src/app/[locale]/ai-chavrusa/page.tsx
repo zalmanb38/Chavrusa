@@ -5,7 +5,7 @@ import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 import { redirect } from "@/i18n/navigation";
 import { mayInteract } from "@/lib/age-confirmation";
 import { aiChavrusaConfigured, aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -15,10 +15,7 @@ export default async function AiChavrusaPage({ params }: { params: Promise<{ loc
   setRequestLocale(locale);
   if (!aiChavrusaConfigured()) notFound();
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuth();
   if (!user) return redirect({ href: "/login", locale });
   // Private evaluation: anyone not on the allow-list sees a plain 404.
   if (!aiChavrusaOffered(user.id)) notFound();

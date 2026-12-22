@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 import ShareButton from "@/components/ShareButton";
 import HomeFaq from "@/components/HomeFaq";
 import LaunchStatsCard from "@/components/LaunchStatsCard";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
 import { metaFor } from "@/lib/page-metadata";
 import { homeStructuredData } from "@/lib/seo";
@@ -64,10 +64,7 @@ export default async function HomePage({
   // Real counts, not the design's sample figures. Comes from a
   // security-definer function because this page is public and profiles
   // are not — it returns counts and nothing else.
-  const supabase = await createClient();
-  const {
-    data: { user: homeUser },
-  } = await supabase.auth.getUser();
+  const { supabase, user: homeUser } = await getRequestAuth();
   const signedIn = Boolean(homeUser);
   const { data: counts, error: countsError } = await publicSubjectCounts();
   if (countsError) console.error("Subject counts unavailable", countsError);

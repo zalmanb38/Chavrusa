@@ -5520,101 +5520,1065 @@
    "fp": "b017ed61e019d7c0",
    "label": "Sefaria: Chidushei Agadot on Bavli Rosh Hashanah"
   },
+  "R10000": {
+   "fp": "86f95b083de1e179",
+   "label": "All Daf: Yerushalmi Taanis 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R10001": {
+   "fp": "625138271a924a2d",
+   "label": "All Daf: Yerushalmi Taanis 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R10002": {
+   "fp": "5e3eeae0a31fca5c",
+   "label": "All Daf: Yerushalmi Taanis 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R10003": {
+   "fp": "b5f11e676d351f7f",
+   "label": "All Daf: Yerushalmi Taanis 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R10004": {
+   "fp": "2c16e8254bf4cf21",
+   "label": "All Daf: Yerushalmi Taanis 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R10005": {
+   "fp": "9e5dd2d7a0e38c26",
+   "label": "All Daf: Yerushalmi Megillah 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R10006": {
+   "fp": "ffcb45721a70b940",
+   "label": "All Daf: Yerushalmi Megillah 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R10007": {
+   "fp": "5cc33f3546c3f63b",
+   "label": "All Daf: Yerushalmi Megillah 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R10008": {
+   "fp": "61a9fe9c36b2178f",
+   "label": "All Daf: Yerushalmi Megillah 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R10009": {
+   "fp": "9fa263075b1c43c9",
+   "label": "All Daf: Yerushalmi Megillah 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
   "R1001": {
    "fp": "881cd3db1985b2c6",
    "label": "Sefaria: Chidushei Halachot on Bavli Rosh Hashanah"
+  },
+  "R10010": {
+   "fp": "0157211cc5ecbe8e",
+   "label": "All Daf: Yerushalmi Chagigah 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R10011": {
+   "fp": "220301c95e62f832",
+   "label": "All Daf: Yerushalmi Chagigah 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R10012": {
+   "fp": "2e760cf319490b1f",
+   "label": "All Daf: Yerushalmi Chagigah 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R10013": {
+   "fp": "5bf8d3ac4905677c",
+   "label": "All Daf: Yerushalmi Chagigah 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R10014": {
+   "fp": "e2f73bca30e6851f",
+   "label": "All Daf: Yerushalmi Moed Katan 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R10015": {
+   "fp": "97b4fac0f84d4dfa",
+   "label": "All Daf: Yerushalmi Moed Katan 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R10016": {
+   "fp": "664ae7c81c2a07c4",
+   "label": "All Daf: Yerushalmi Moed Katan 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R10017": {
+   "fp": "b97648649edb6a0e",
+   "label": "All Daf: Yerushalmi Moed Katan 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R10018": {
+   "fp": "56a627dc1eae8f13",
+   "label": "All Daf: Yerushalmi Yevamos 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R10019": {
+   "fp": "3a3ab86850d0d38a",
+   "label": "All Daf: Yerushalmi Yevamos 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
   },
   "R1002": {
    "fp": "9fd88d98ad93293a",
    "label": "Sefaria: Meiri on Bavli Rosh Hashanah"
   },
+  "R10020": {
+   "fp": "b23901ed5eb3ed53",
+   "label": "All Daf: Yerushalmi Yevamos 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R10021": {
+   "fp": "e1bdd6050ddf9250",
+   "label": "All Daf: Yerushalmi Yevamos 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R10022": {
+   "fp": "95e1fd8e70fbadc1",
+   "label": "All Daf: Yerushalmi Yevamos 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R10023": {
+   "fp": "ec438d8edefdb379",
+   "label": "All Daf: Yerushalmi Kesubos 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R10024": {
+   "fp": "fb082ef5d593305b",
+   "label": "All Daf: Yerushalmi Kesubos 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R10025": {
+   "fp": "1b35d0948cf73338",
+   "label": "All Daf: Yerushalmi Kesubos 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R10026": {
+   "fp": "3591aa1b5dd22f30",
+   "label": "All Daf: Yerushalmi Kesubos 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R10027": {
+   "fp": "dfcd15d475d23d42",
+   "label": "TheYeshiva.net: Siddur Im Dach with Rabbi YY Jacobson"
+  },
+  "R10028": {
+   "fp": "df3c6662ca48a7ee",
+   "label": "TheYeshiva.net: Kesser Shem Tov with Rabbi YY Jacobson"
+  },
+  "R10029": {
+   "fp": "9ff625e8369298ea",
+   "label": "TheYeshiva.net: Ohr Hatorah, Chayav Inish with Rabbi YY Jacobson"
+  },
   "R1003": {
    "fp": "ec9ecf5328fda05b",
    "label": "Sefaria: Rabbeinu Chananel on Bavli Rosh Hashanah"
+  },
+  "R10030": {
+   "fp": "158e048dac847c24",
+   "label": "TheYeshiva.net: Hemshech Samech Vov with Rabbi YY Jacobson"
+  },
+  "R10031": {
+   "fp": "83746bcc706979e9",
+   "label": "TheYeshiva.net: Hemshech Ayin Beis with Rabbi YY Jacobson"
+  },
+  "R10032": {
+   "fp": "a43219deb5cb4a6b",
+   "label": "TheYeshiva.net: Derech Mitzvosecha, Ahavas Yisroel with Rabbi YY Jacobson"
+  },
+  "R10033": {
+   "fp": "470569a452993949",
+   "label": "TheYeshiva.net: Derech Mitzvosecha, Kohen Baal Mum with Rabbi YY Jacobson"
+  },
+  "R10034": {
+   "fp": "e565197bf9b65fde",
+   "label": "TheYeshiva.net: Torah Ohr, Bereishis with Rabbi YY Jacobson"
+  },
+  "R10035": {
+   "fp": "53c3479bbd1e4190",
+   "label": "TheYeshiva.net: Torah Ohr, Noach with Rabbi YY Jacobson"
+  },
+  "R10036": {
+   "fp": "c77b4e253f673dd5",
+   "label": "TheYeshiva.net: Torah Ohr, Lech Lecha with Rabbi YY Jacobson"
+  },
+  "R10037": {
+   "fp": "92f64d22e520cb62",
+   "label": "TheYeshiva.net: Torah Ohr, Vayeira with Rabbi YY Jacobson"
+  },
+  "R10038": {
+   "fp": "fcbb57c7258afc97",
+   "label": "TheYeshiva.net: Torah Ohr, Chayei Sarah with Rabbi YY Jacobson"
+  },
+  "R10039": {
+   "fp": "616ba6614aa174eb",
+   "label": "TheYeshiva.net: Torah Ohr, Miketz with Rabbi YY Jacobson"
   },
   "R1004": {
    "fp": "ec97932696981c8a",
    "label": "Sefaria: Rashba on Bavli Rosh Hashanah"
   },
+  "R10040": {
+   "fp": "8122210e9ac76130",
+   "label": "TheYeshiva.net: Torah Ohr, Toldos with Rabbi YY Jacobson"
+  },
+  "R10041": {
+   "fp": "8b20de59801bcce9",
+   "label": "TheYeshiva.net: Torah Ohr, Vayechi with Rabbi YY Jacobson"
+  },
+  "R10042": {
+   "fp": "3488901cde3114f9",
+   "label": "TheYeshiva.net: Torah Ohr, Vayeshev with Rabbi YY Jacobson"
+  },
+  "R10043": {
+   "fp": "c98d224c70c6258e",
+   "label": "TheYeshiva.net: Torah Ohr, Vayeitzei with Rabbi YY Jacobson"
+  },
+  "R10044": {
+   "fp": "944b86bc2ea8beca",
+   "label": "TheYeshiva.net: Torah Ohr, Vayigash with Rabbi YY Jacobson"
+  },
+  "R10045": {
+   "fp": "2887dcdfaa1f9425",
+   "label": "TheYeshiva.net: Torah Ohr, Vayishlach with Rabbi YY Jacobson"
+  },
+  "R10046": {
+   "fp": "4e28a4e5713a658b",
+   "label": "TheYeshiva.net: Torah Ohr, Beshalach with Rabbi YY Jacobson"
+  },
+  "R10047": {
+   "fp": "a51422eac4fbc2c2",
+   "label": "TheYeshiva.net: Torah Ohr, Bo with Rabbi YY Jacobson"
+  },
+  "R10048": {
+   "fp": "7009ae4794eb02df",
+   "label": "TheYeshiva.net: Torah Ohr, Ki Sisa with Rabbi YY Jacobson"
+  },
+  "R10049": {
+   "fp": "742d97700161fa28",
+   "label": "TheYeshiva.net: Torah Ohr, Mishpatim with Rabbi YY Jacobson"
+  },
   "R1005": {
    "fp": "9976cea52c1d5677",
    "label": "Sefaria: Rashi on Bavli Rosh Hashanah"
+  },
+  "R10050": {
+   "fp": "4c9149a56d4128b7",
+   "label": "TheYeshiva.net: Torah Ohr, Shemos with Rabbi YY Jacobson"
+  },
+  "R10051": {
+   "fp": "32d5f618b39db7f2",
+   "label": "TheYeshiva.net: Torah Ohr, Terumah with Rabbi YY Jacobson"
+  },
+  "R10052": {
+   "fp": "92ba3bb5851e99d0",
+   "label": "TheYeshiva.net: Torah Ohr, Tetzaveh with Rabbi YY Jacobson"
+  },
+  "R10053": {
+   "fp": "0891bfc3ee6f98d1",
+   "label": "TheYeshiva.net: Torah Ohr, Va'eira with Rabbi YY Jacobson"
+  },
+  "R10054": {
+   "fp": "594d984345662746",
+   "label": "TheYeshiva.net: Torah Ohr, Vayakhel with Rabbi YY Jacobson"
+  },
+  "R10055": {
+   "fp": "d545663d1a1c31ec",
+   "label": "TheYeshiva.net: Torah Ohr, Yisro with Rabbi YY Jacobson"
+  },
+  "R10056": {
+   "fp": "1ad63f533da07d84",
+   "label": "TheYeshiva.net: Likkutei Torah, Acharei Mos with Rabbi YY Jacobson"
+  },
+  "R10057": {
+   "fp": "f38bc0a6960da0ca",
+   "label": "TheYeshiva.net: Likkutei Torah, Bechukosai with Rabbi YY Jacobson"
+  },
+  "R10058": {
+   "fp": "4b0fbb2ebd024b59",
+   "label": "TheYeshiva.net: Likkutei Torah, Behar with Rabbi YY Jacobson"
+  },
+  "R10059": {
+   "fp": "139bdc2a76ffbbcd",
+   "label": "TheYeshiva.net: Likkutei Torah, Emor with Rabbi YY Jacobson"
   },
   "R1006": {
    "fp": "6287941e5b3bd376",
    "label": "Sefaria: Rif Rosh Hashanah"
   },
+  "R10060": {
+   "fp": "6d3f3ec8eb3a70f4",
+   "label": "TheYeshiva.net: Likkutei Torah, Kedoshim with Rabbi YY Jacobson"
+  },
+  "R10061": {
+   "fp": "7a3f456e2dee7ed4",
+   "label": "TheYeshiva.net: Likkutei Torah, Shemini with Rabbi YY Jacobson"
+  },
+  "R10062": {
+   "fp": "3bc9d7df1af9ad99",
+   "label": "TheYeshiva.net: Likkutei Torah, Tazria with Rabbi YY Jacobson"
+  },
+  "R10063": {
+   "fp": "88293239bc9d48f8",
+   "label": "TheYeshiva.net: Likkutei Torah, Tzav with Rabbi YY Jacobson"
+  },
+  "R10064": {
+   "fp": "896f912b70955907",
+   "label": "TheYeshiva.net: Likkutei Torah, Vayikra with Rabbi YY Jacobson"
+  },
+  "R10065": {
+   "fp": "eb3a4df9a4ab4302",
+   "label": "TheYeshiva.net: Likkutei Torah, Balak with Rabbi YY Jacobson"
+  },
+  "R10066": {
+   "fp": "bfc750c78283122a",
+   "label": "TheYeshiva.net: Likkutei Torah, Bamidbar with Rabbi YY Jacobson"
+  },
+  "R10067": {
+   "fp": "1ab2583285fca61a",
+   "label": "TheYeshiva.net: Likkutei Torah, Behaaloscha with Rabbi YY Jacobson"
+  },
+  "R10068": {
+   "fp": "119f5297bad29d46",
+   "label": "TheYeshiva.net: Likkutei Torah, Chukas with Rabbi YY Jacobson"
+  },
+  "R10069": {
+   "fp": "904a8e1acfe212bd",
+   "label": "TheYeshiva.net: Likkutei Torah, Korach with Rabbi YY Jacobson"
+  },
   "R1007": {
    "fp": "8c752781c9f2e4a4",
    "label": "Sefaria: Ritva on Bavli Rosh Hashanah"
+  },
+  "R10070": {
+   "fp": "057273d12e7bb3d7",
+   "label": "TheYeshiva.net: Likkutei Torah, Masei with Rabbi YY Jacobson"
+  },
+  "R10071": {
+   "fp": "853dd7128b2ba0a3",
+   "label": "TheYeshiva.net: Likkutei Torah, Matos with Rabbi YY Jacobson"
+  },
+  "R10072": {
+   "fp": "8059ef4933e6b97c",
+   "label": "TheYeshiva.net: Likkutei Torah, Pinchas with Rabbi YY Jacobson"
+  },
+  "R10073": {
+   "fp": "0fc767ad9d2f822f",
+   "label": "TheYeshiva.net: Likkutei Torah, Shlach with Rabbi YY Jacobson"
+  },
+  "R10074": {
+   "fp": "56cff3523bedbbe0",
+   "label": "TheYeshiva.net: Likkutei Torah, Eikev with Rabbi YY Jacobson"
+  },
+  "R10075": {
+   "fp": "65fc848cabb141fb",
+   "label": "TheYeshiva.net: Likkutei Torah, Haazinu with Rabbi YY Jacobson"
+  },
+  "R10076": {
+   "fp": "3b9261b4ece4ea99",
+   "label": "TheYeshiva.net: Likkutei Torah, Ki Savo with Rabbi YY Jacobson"
+  },
+  "R10077": {
+   "fp": "61dffd53211d37a5",
+   "label": "TheYeshiva.net: Likkutei Torah, Ki Seitzei with Rabbi YY Jacobson"
+  },
+  "R10078": {
+   "fp": "632c00b7823f944f",
+   "label": "TheYeshiva.net: Likkutei Torah, Nitzavim with Rabbi YY Jacobson"
+  },
+  "R10079": {
+   "fp": "a9694adb96806ac5",
+   "label": "TheYeshiva.net: Likkutei Torah, Re'eh with Rabbi YY Jacobson"
   },
   "R1008": {
    "fp": "764ed98a720a0068",
    "label": "Sefaria: Steinsaltz on Bavli Rosh Hashanah"
   },
+  "R10080": {
+   "fp": "393137ee3f01ffa8",
+   "label": "TheYeshiva.net: Likkutei Torah, Vaetchanan with Rabbi YY Jacobson"
+  },
+  "R10081": {
+   "fp": "f1728d3d13937978",
+   "label": "TheYeshiva.net: Likkutei Torah, Vezos Haberachah with Rabbi YY Jacobson"
+  },
+  "R10082": {
+   "fp": "d10c4b7f05c390d2",
+   "label": "TheYeshiva.net: Vekibel Hayehudim 5687 with Rabbi YY Jacobson"
+  },
+  "R10083": {
+   "fp": "0cd4ac24483f63ca",
+   "label": "TheYeshiva.net: Maamarei Admur Hazaken with Rabbi YY Jacobson"
+  },
+  "R10084": {
+   "fp": "0883e0d08e5e2cd4",
+   "label": "TheYeshiva.net: Basi LeGani 5710 with Rabbi YY Jacobson"
+  },
+  "R10085": {
+   "fp": "07ac70c3f9335fe6",
+   "label": "TheYeshiva.net: Igros Kodesh with Rabbi YY Jacobson"
+  },
+  "R10086": {
+   "fp": "1dfe71173ec588ba",
+   "label": "TorahRecordings.com: The Rebbe's Haggadah with Rabbi Chaim Wolosow"
+  },
+  "R10087": {
+   "fp": "0fbe64685a66ea86",
+   "label": "TorahRecordings.com: Igros Kodesh with Rabbi Chaim Wolosow"
+  },
+  "R10088": {
+   "fp": "9158bfdd859781b4",
+   "label": "TorahRecordings.com: Likkutei Torah with Rabbi Chaim Wolosow"
+  },
+  "R10089": {
+   "fp": "88b6a2fc45e30257",
+   "label": "TorahRecordings.com: Sefer Hamaamarim Melukat with Rabbi Chaim Wolosow"
+  },
   "R1009": {
    "fp": "adb89276ca0d9611",
    "label": "Sefaria: Tosafot on Bavli Rosh Hashanah"
+  },
+  "R10090": {
+   "fp": "a1995a51a72fb750",
+   "label": "TorahRecordings.com: Likkutei Sichos with Rabbi Chaim Wolosow"
+  },
+  "R10091": {
+   "fp": "d41fe97b1001e0df",
+   "label": "TorahRecordings.com: Torah Or with Rabbi Chaim Wolosow"
+  },
+  "R10092": {
+   "fp": "d513b10848dbe95c",
+   "label": "TorahRecordings.com: Hayom Yom with Rabbi Chaim Wolosow"
+  },
+  "R10093": {
+   "fp": "4a96a529210fdbb9",
+   "label": "TorahRecordings.com: Kitzur Shulchan Aruch with Rabbi Chaim Wolosow"
+  },
+  "R10094": {
+   "fp": "3582e9406cdf2528",
+   "label": "TorahRecordings.com: Shulchan Aruch Harav with Rabbi Chaim Wolosow"
+  },
+  "R10095": {
+   "fp": "e9b0afbbb68cc9bd",
+   "label": "TorahRecordings.com: Mishneh Torah with Rabbi Chaim Wolosow"
+  },
+  "R10096": {
+   "fp": "0f7a4c4ba1f61463",
+   "label": "TorahRecordings.com: Sefer Hamitzvos with Rabbi Chaim Wolosow"
+  },
+  "R10097": {
+   "fp": "961695516682d946",
+   "label": "TorahRecordings.com: Yehoshua with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10098": {
+   "fp": "d94f6b941d72440f",
+   "label": "TorahRecordings.com: Shmuel I with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10099": {
+   "fp": "e2c0da7ebb2e5766",
+   "label": "TorahRecordings.com: Shmuel II with Rashi, taught by Rabbi Chaim Wolosow"
   },
   "R1010": {
    "fp": "9678f8271e839541",
    "label": "Sefaria: Tosafot Rid on Bavli Rosh Hashanah"
   },
+  "R10100": {
+   "fp": "61c481cb0aafdc59",
+   "label": "TorahRecordings.com: Melachim I with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10101": {
+   "fp": "a8410dda1fea9528",
+   "label": "TorahRecordings.com: Melachim II with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10102": {
+   "fp": "7673eb00e668cc7e",
+   "label": "TorahRecordings.com: Yeshayahu with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10103": {
+   "fp": "41c277a18ad2a621",
+   "label": "TorahRecordings.com: Tehillim with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10104": {
+   "fp": "ac8affd56fa7294b",
+   "label": "TorahRecordings.com: Rus with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10105": {
+   "fp": "6dfe35d522aa4b95",
+   "label": "TorahRecordings.com: Eichah with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10106": {
+   "fp": "0f8a247ee491fab0",
+   "label": "TorahRecordings.com: Esther with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10107": {
+   "fp": "d0b95ed972f8683a",
+   "label": "TorahRecordings.com: Bereishis with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10108": {
+   "fp": "7b36809f7407f587",
+   "label": "TorahRecordings.com: Shemos with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10109": {
+   "fp": "6ce1eb49b7b54cfa",
+   "label": "TorahRecordings.com: Vayikra with Rashi, taught by Rabbi Chaim Wolosow"
+  },
   "R1011": {
    "fp": "59f2f1591a5dc034",
    "label": "Sefaria: Chidushei Agadot on Bavli Taanis"
+  },
+  "R10110": {
+   "fp": "c29f48f6e7551acd",
+   "label": "TorahRecordings.com: Bamidbar with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10111": {
+   "fp": "ceea882595f5d082",
+   "label": "TorahRecordings.com: Devarim with Rashi, taught by Rabbi Chaim Wolosow"
+  },
+  "R10112": {
+   "fp": "807b3a903cc34dfb",
+   "label": "TorahRecordings.com: Yerushalmi Shekalim with Rabbi Chaim Wolosow"
+  },
+  "R10113": {
+   "fp": "422d63f0286cf53a",
+   "label": "TorahRecordings.com: Tamid with Rabbi Chaim Wolosow"
+  },
+  "R10114": {
+   "fp": "8d959bfcbe38fce3",
+   "label": "OU Torah: Hoshea, perek 1, with Rebecca Belizon (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10115": {
+   "fp": "e26ea346526fa201",
+   "label": "OU Torah: Hoshea, perek 1, with Batyah Brander (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10116": {
+   "fp": "37690f298ac9cad0",
+   "label": "OU Torah: Yechezkel, perek 1, with Dr. Esther Shkop (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10117": {
+   "fp": "87e1f3b753736474",
+   "label": "OU Torah: Yechezkel, perek 1, with Rachel Besser (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10118": {
+   "fp": "877dc6457745fe2b",
+   "label": "OU Torah: Yirmiyahu, perek 1, with Leah Feinberg (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10119": {
+   "fp": "4107f417b6ea90f6",
+   "label": "OU Torah: Yirmiyahu, perek 1, with Dr. Esther Shkop (Torat Imecha Nach Yomi, opening lesson of the series)"
   },
   "R1012": {
    "fp": "67795ca07a8f19d6",
    "label": "Sefaria: Chidushei Halachot on Bavli Taanis"
   },
+  "R10120": {
+   "fp": "c0aa5bb52aa0b514",
+   "label": "OU Torah: Yeshayahu, perek 1, with Shalvie Friedman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10121": {
+   "fp": "a798ffb72f7e3f07",
+   "label": "OU Torah: Yeshayahu, perek 1, with Shira Hochheimer (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10122": {
+   "fp": "180d8b4c9b7d161b",
+   "label": "OU Torah: Melachim II, perek 1, with Lynn Kraft (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10123": {
+   "fp": "6d3dc9b7c096f7e3",
+   "label": "OU Torah: Melachim II, perek 1, with Sara Malka Winter (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10124": {
+   "fp": "28e9ac0fa2d652d4",
+   "label": "OU Torah: Melachim I, perek 1, with Michal Horowitz (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10125": {
+   "fp": "4183311ac1193eca",
+   "label": "OU Torah: Melachim I, perek 1, with Rebbetzin Liat Mayerfeld (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10126": {
+   "fp": "ef41819c4f55f07a",
+   "label": "OU Torah: Shmuel II, perek 1, with Hyndi Mendelowitz (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10127": {
+   "fp": "1b1bcefe9b97e997",
+   "label": "OU Torah: Shmuel II, perek 1, with Chana Leah Rapoport (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10128": {
+   "fp": "784b27da457c3dd2",
+   "label": "OU Torah: Shmuel I, perek 1, with Elana Glatt (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10129": {
+   "fp": "75ca39b4d348611b",
+   "label": "OU Torah: Shmuel I, perek 1, with Leah Feinberg (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
   "R1013": {
    "fp": "ae28889a392c7444",
    "label": "Sefaria: Meiri on Bavli Taanis"
+  },
+  "R10130": {
+   "fp": "f39e16866a99f973",
+   "label": "OU Torah: Divrei Hayamim II, perek 1, with Elana Flaumenhaft (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10131": {
+   "fp": "ff221d49d1bff63a",
+   "label": "OU Torah: Divrei Hayamim II, perek 1, with Pamela Rivka Simonsson (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10132": {
+   "fp": "58c1bdc0cc244a3e",
+   "label": "OU Torah: Divrei Hayamim I, perek 1, with Chaya Rapp (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10133": {
+   "fp": "13c0c46b66328dd7",
+   "label": "OU Torah: Divrei Hayamim I, perek 1, with Sarah Lipman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10134": {
+   "fp": "3c2b62a2e5a222d9",
+   "label": "OU Torah: Nechemiah, perek 1, with Stacey Nechama Goldman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10135": {
+   "fp": "30c1df0cf363fd98",
+   "label": "OU Torah: Nechemiah, perek 1, with Adina Blaustein (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10136": {
+   "fp": "aa288275e8c991a4",
+   "label": "OU Torah: Ezra, perek 1, with Rochel Gans (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10137": {
+   "fp": "688b68fb8d23f004",
+   "label": "OU Torah: Ezra, perek 1, with Racheli Luftglass (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10138": {
+   "fp": "912417e9fff6dc23",
+   "label": "OU Torah: Daniel, perek 1, with Dr. Michelle Levine (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10139": {
+   "fp": "64a80c82ac092ab8",
+   "label": "OU Torah: Daniel, perek 1, with Stacey Nechama Goldman (Torat Imecha Nach Yomi, opening lesson of the series)"
   },
   "R1014": {
    "fp": "d2a751e21adee416",
    "label": "Sefaria: Rabbeinu Chananel on Bavli Taanis"
   },
+  "R10140": {
+   "fp": "1ed1e264b2d252fa",
+   "label": "OU Torah: Esther, perek 1, with Rachel Kosowsky (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10141": {
+   "fp": "9c2ce170c3bea945",
+   "label": "OU Torah: Esther, perek 1, with Esther Wein (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10142": {
+   "fp": "22d83d965f13e13b",
+   "label": "OU Torah: Koheles, perek 1, with Reena Fohrman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10143": {
+   "fp": "fa5ea555688053ec",
+   "label": "OU Torah: Koheles, perek 1, with Ruhama Welcher (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10144": {
+   "fp": "6a3e6d443866a72b",
+   "label": "OU Torah: Eichah, perek 1, with Aviva Feiner (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10145": {
+   "fp": "86f5323c72a0b0d4",
+   "label": "OU Torah: Eichah, perek 1, with Lynn Kraft (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10146": {
+   "fp": "0bb7940161562246",
+   "label": "OU Torah: Rus, perek 1, with Rivka Alter (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10147": {
+   "fp": "71b5f7c001759ca0",
+   "label": "OU Torah: Rus, perek 1, with Sara Malka Reichman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10148": {
+   "fp": "583469fa9b36fa1d",
+   "label": "OU Torah: Shir Hashirim, perek 1, with Rebecca Belizon (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10149": {
+   "fp": "d41fdd627d898361",
+   "label": "OU Torah: Shir Hashirim, perek 1, with Shira Schiowitz (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
   "R1015": {
    "fp": "a489f24111422a0c",
    "label": "Sefaria: Rashi on Bavli Taanis"
+  },
+  "R10150": {
+   "fp": "4c01e6571875ae82",
+   "label": "OU Torah: Iyov, perek 1, with Shalvie Friedman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10151": {
+   "fp": "06a32e3db0192f97",
+   "label": "OU Torah: Iyov, perek 1, with Dr. Esther Shkop (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10152": {
+   "fp": "5a70b40c04b617da",
+   "label": "OU Torah: Mishlei, perek 1, with Ruhama Welcher (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10153": {
+   "fp": "399501b104b25d11",
+   "label": "OU Torah: Mishlei, perek 1, with Michal Horowitz (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10154": {
+   "fp": "51bc601b2882ddad",
+   "label": "OU Torah: Tehillim, perek 1, with Rivka Segal (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10155": {
+   "fp": "f34127ad73eecd75",
+   "label": "OU Torah: Tehillim, perek 1, with Michal Horowitz (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10156": {
+   "fp": "f2e7406a1d21d7a0",
+   "label": "OU Torah: Malachi, perek 1, with Shira Schiowitz (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10157": {
+   "fp": "ae0f73318a60a951",
+   "label": "OU Torah: Malachi, perek 1, with Shalvie Friedman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10158": {
+   "fp": "81f6e5e8e0027382",
+   "label": "OU Torah: Zechariah, perek 1, with Shira Schiowitz (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10159": {
+   "fp": "e00f407cf6e9396e",
+   "label": "OU Torah: Zechariah, perek 1, with Rivi Frankel (Torat Imecha Nach Yomi, opening lesson of the series)"
   },
   "R1016": {
    "fp": "de284822c7efd8b0",
    "label": "Sefaria: Rif Ta'anit"
   },
+  "R10160": {
+   "fp": "4773542772108dbc",
+   "label": "OU Torah: Chaggai, perek 1, with Shira Schiowitz (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10161": {
+   "fp": "2f2d5ab1d05ca4d0",
+   "label": "OU Torah: Chaggai, perek 1, with Batyah Brander (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10162": {
+   "fp": "85fa9d57fc2450e6",
+   "label": "OU Torah: Tzefaniah, perek 1, with Sara Malka Reichman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10163": {
+   "fp": "af5c13ba32c50c5b",
+   "label": "OU Torah: Tzefaniah, perek 1, with Dr. Chana Ringel (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10164": {
+   "fp": "4825195c5c8f7667",
+   "label": "OU Torah: Chavakuk, perek 1, with Adina Blaustein (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10165": {
+   "fp": "731729e8652f30ce",
+   "label": "OU Torah: Chavakuk, perek 1, with Adina Broder (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10166": {
+   "fp": "27f44231e5d901aa",
+   "label": "OU Torah: Nachum, perek 1, with Dr. Emmy Leah Zitter (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10167": {
+   "fp": "ab12b771c71d5cbd",
+   "label": "OU Torah: Nachum, perek 1, with Sorah Shaffren (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10168": {
+   "fp": "5b13aa5750958a38",
+   "label": "OU Torah: Michah, perek 1, with Tzivi Zuckerman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10169": {
+   "fp": "4a5a52440a3d83ac",
+   "label": "OU Torah: Michah, perek 1, with Norma Mintz (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
   "R1017": {
    "fp": "cdc881166eb85f5a",
    "label": "Sefaria: Ritva on Bavli Taanis"
+  },
+  "R10170": {
+   "fp": "eb618bf85e049b73",
+   "label": "OU Torah: Yonah, perek 1, with Adina Broder (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10171": {
+   "fp": "065d27e4ee439abe",
+   "label": "OU Torah: Yonah, perek 1, with Professor Shoshana Schechter (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10172": {
+   "fp": "d7d586e12301ab56",
+   "label": "OU Torah: Ovadiah, perek 1, with Dr. Chassia Boczko (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10173": {
+   "fp": "277272a4345952d2",
+   "label": "OU Torah: Ovadiah, perek 1, with Rebbetzin Dr. Adina Shmidman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10174": {
+   "fp": "877c92385b6c60d1",
+   "label": "OU Torah: Yoel, perek 1, with Elisheva Shmidman (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10175": {
+   "fp": "302dd170d59bcd3e",
+   "label": "OU Torah: Yoel, perek 1, with Rebbetzin Liat Mayerfeld (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10176": {
+   "fp": "589a4751dd769557",
+   "label": "OU Torah: Amos, perek 1, with Chavi Swidler Eisenberg (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10177": {
+   "fp": "1baee5448cd39475",
+   "label": "OU Torah: Amos, perek 1, with Leah Herzog (Torat Imecha Nach Yomi, opening lesson of the series)"
+  },
+  "R10178": {
+   "fp": "c27f2a259b6b380a",
+   "label": "Apple Podcasts: Kuntres Hahispaalus with Rav Shagar"
+  },
+  "R10179": {
+   "fp": "783cb6b03992e9a4",
+   "label": "Apple Podcasts: Hachodesh 5666 with Rabbi Meir Shlomo Kaplan (Seder Dach 770)"
   },
   "R1018": {
    "fp": "8ca302f1d1109c85",
    "label": "Sefaria: Rosh on Bavli Taanis"
   },
+  "R10180": {
+   "fp": "aadb7233b0a811a1",
+   "label": "Apple Podcasts: Hemshech Ayin Beis with Rabbi Michoel Golomb (Seder Dach 770)"
+  },
+  "R10181": {
+   "fp": "93a94e80cd8cc793",
+   "label": "Apple Podcasts: Inyana Shel Toras HaChassidus with Rabbi Meir Shlomo Kaplan (Seder Dach 770)"
+  },
+  "R10182": {
+   "fp": "17e8c3bd8d1f1f9f",
+   "label": "Apple Podcasts: Sefer Hasichos 5749 with Rabbi Shmuel Avtzon (Seder Dach 770)"
+  },
+  "R10183": {
+   "fp": "9340d32b4885cffe",
+   "label": "Apple Podcasts: The Rebbe's Maamarim in Depth (Seder Dach 770)"
+  },
+  "R10184": {
+   "fp": "783de1178e58ad6b",
+   "label": "Apple Podcasts: Hemshech Samech Vov with Rabbi Dovid Faiden"
+  },
+  "R10185": {
+   "fp": "1ec145b8b6806e04",
+   "label": "Apple Podcasts: Sefer Hasichos 5751-5752 with Rabbi Mendel Lipskier"
+  },
+  "R10186": {
+   "fp": "61831f4052053236",
+   "label": "Apple Podcasts: Dvar Malchus (Tut Altz)"
+  },
+  "R10187": {
+   "fp": "89ff53ef44e89c31",
+   "label": "Apple Podcasts: Igros Kodesh, Letter by Letter, with Levi Gelb"
+  },
+  "R10188": {
+   "fp": "6eadf5b904a1494a",
+   "label": "Apple Podcasts: The Rebbe's Letters with Yechiel Krisch"
+  },
+  "R10189": {
+   "fp": "4a3e8d277650e87e",
+   "label": "Apple Podcasts: Rebbe Letters with Rabbi Shais Taub"
+  },
   "R1019": {
    "fp": "0c872ff6fab9d5f0",
    "label": "Sefaria: Steinsaltz on Bavli Taanis"
+  },
+  "R10190": {
+   "fp": "1ab7c23e02904654",
+   "label": "Apple Podcasts: Hayom Yom with Rabbi Manis Friedman"
+  },
+  "R10191": {
+   "fp": "7712e9070e76395d",
+   "label": "Apple Podcasts: Hayom Yom with Rabbi Mendel Krasnianski"
+  },
+  "R10192": {
+   "fp": "0f01f3c20e6ba764",
+   "label": "Apple Podcasts: Insights on Hayom Yom with Rabbi Michoel Seligson"
+  },
+  "R10193": {
+   "fp": "c25d3ab0a6dfc9a9",
+   "label": "Apple Podcasts: Hayom Yom in Hebrew"
+  },
+  "R10194": {
+   "fp": "6dae565d8073d72e",
+   "label": "Apple Podcasts: Hayom Yom with Rabbi Shmuel Raskin"
+  },
+  "R10195": {
+   "fp": "e10700a9b09d5e5b",
+   "label": "Apple Podcasts: Torah Ohr and Likkutei Torah with Rabbi Lipsker"
+  },
+  "R10196": {
+   "fp": "cb77eba0c2e9357d",
+   "label": "Apple Podcasts: Likkutei Torah on Shir Hashirim with Rabbi Choni Friedman"
+  },
+  "R10197": {
+   "fp": "bf1d913a50b46e0e",
+   "label": "Apple Podcasts: Torah Ohr and Likkutei Torah with Rabbi Shlomo Kaplan"
+  },
+  "R10198": {
+   "fp": "e0bf74228b3fd0cc",
+   "label": "Apple Podcasts: Project Likkutei Torah: Detailed Daf Overview"
+  },
+  "R10199": {
+   "fp": "035ea225b0a75f63",
+   "label": "Apple Podcasts: Mitzvas Haamanas Elokus with Rabbi Yitzchok Kaufmann"
   },
   "R1020": {
    "fp": "b6a693ebd958d425",
    "label": "Sefaria: Tosafot on Bavli Taanis"
   },
+  "R10200": {
+   "fp": "7ae5652f1f533f98",
+   "label": "Apple Podcasts: Likkutei Moharan with Rav Shagar"
+  },
+  "R10201": {
+   "fp": "35cc093766ae43fd",
+   "label": "Apple Podcasts: Likkutei Moharan with Rabbi Nasan Maimon"
+  },
+  "R10202": {
+   "fp": "46816664b2895031",
+   "label": "Apple Podcasts: Likkutei Moharan Amud Yomi with Rabbi Yaakov Klein"
+  },
+  "R10203": {
+   "fp": "0d0a7566a6b1e15a",
+   "label": "Apple Podcasts: Sippurei Maasiyos with Rav Shagar"
+  },
+  "R10204": {
+   "fp": "553772c0159eca8b",
+   "label": "Apple Podcasts: Mei HaShiloach with Rav Shagar"
+  },
+  "R10205": {
+   "fp": "e424d0efbd05ccaf",
+   "label": "Apple Podcasts: Moreh Nevuchim with Rabbi Aaron Lopiansky"
+  },
+  "R10206": {
+   "fp": "0b28682c921a4d6d",
+   "label": "Apple Podcasts: Moreh Nevuchim with Rabbi Yossi Michalowicz"
+  },
+  "R10207": {
+   "fp": "c8b0ed8b3975df54",
+   "label": "Apple Podcasts: Moreh Nevuchim with Rav Shagar"
+  },
+  "R10208": {
+   "fp": "5900a9012a21158f",
+   "label": "Apple Podcasts: Kuzari with Rabbi Yitzchak Dei"
+  },
+  "R10209": {
+   "fp": "6711e57fc6f7bd55",
+   "label": "Apple Podcasts: Kuzari with Rabbi Ben Zion Uriel"
+  },
   "R1021": {
    "fp": "dff0dd9c20d5c529",
    "label": "Sefaria: Chidushei Agadot on Bavli Megillah"
+  },
+  "R10210": {
+   "fp": "13a1a4d54d4d41aa",
+   "label": "Apple Podcasts: Kuzari with Rabbi Hillel Odem"
+  },
+  "R10211": {
+   "fp": "74f650e30cee60ce",
+   "label": "Apple Podcasts: Kuzari with Rav Shagar"
+  },
+  "R10212": {
+   "fp": "23f53144e6c61c1f",
+   "label": "Apple Podcasts: Nefesh HaChaim with Rabbi Aaron Lopiansky"
+  },
+  "R10213": {
+   "fp": "6fa70b24008234ec",
+   "label": "Apple Podcasts: Nefesh HaChaim with Rabbi Meir Bulman"
+  },
+  "R10214": {
+   "fp": "f51b6a87c44113b1",
+   "label": "Apple Podcasts: Derech Hashem with Rabbi Moshe Chaim Blate"
+  },
+  "R10215": {
+   "fp": "4035343db04a97e0",
+   "label": "Apple Podcasts: Derech Hashem with Rabbi Eliezer Lachman"
+  },
+  "R10216": {
+   "fp": "a89f87d746c0546c",
+   "label": "Apple Podcasts: Daas Tevunos with Rabbi Eliezer Lachman"
+  },
+  "R10217": {
+   "fp": "6a4c2a3dc73bb881",
+   "label": "Apple Podcasts: Daas Tevunos with Rabbi Yosef Gavriel Bechhofer"
+  },
+  "R10218": {
+   "fp": "35119c23f824d4a5",
+   "label": "Apple Podcasts: Daas Tevunos with Rabbi Ben Zion Uriel"
+  },
+  "R10219": {
+   "fp": "b688d23471deda73",
+   "label": "Apple Podcasts: Daas Tevunos with Rav Shagar"
   },
   "R1022": {
    "fp": "c0d2d4e806b9b531",
    "label": "Sefaria: Chidushei Halachot on Bavli Megillah"
   },
+  "R10220": {
+   "fp": "71d73a803dfcffe7",
+   "label": "Apple Podcasts: Daas Tevunos: Knowing G-d's Plan"
+  },
+  "R10221": {
+   "fp": "046e8fcd361a6ed1",
+   "label": "Apple Podcasts: Orchos Tzaddikim with Rabbi Aryeh Wolbe"
+  },
+  "R10222": {
+   "fp": "e1cf2673a4a6d4f0",
+   "label": "Apple Podcasts: Chofetz Chaim with Rabbi Elchonon Kuritsky"
+  },
+  "R10223": {
+   "fp": "bd9da89a0cd82b7e",
+   "label": "Apple Podcasts: Noam Elimelech with Yitzi Grunhut"
+  },
+  "R10224": {
+   "fp": "724abb2bcd3474a1",
+   "label": "Apple Podcasts: Noam Elimelech with Rav Shlomo Katz"
+  },
+  "R10225": {
+   "fp": "beefc933de52e838",
+   "label": "Apple Podcasts: Kedushas Levi on the Parsha with Rabbi Yussie Zakutinsky"
+  },
+  "R10226": {
+   "fp": "8d9f7f1968193582",
+   "label": "Apple Podcasts: Sefas Emes on the Parsha with Rabbi Jonah Steinmetz"
+  },
+  "R10227": {
+   "fp": "3ed9ed3aba5c57b3",
+   "label": "Apple Podcasts: Nesivos Olam with Rabbi Ariel Sharshevsky"
+  },
+  "R10228": {
+   "fp": "c868b914fc46e87f",
+   "label": "Apple Podcasts: Nesivos Olam and Tiferes Yisrael with Rav Shagar"
+  },
+  "R10229": {
+   "fp": "e30a406327f04fbb",
+   "label": "Apple Podcasts: Netzach Yisrael with Rabbi Ben Zion Uriel"
+  },
   "R1023": {
    "fp": "48bb16cfb3e0cb4c",
    "label": "Sefaria: Meiri on Bavli Megillah"
   },
+  "R10230": {
+   "fp": "850207bb87966e10",
+   "label": "Apple Podcasts: Netzach Yisrael with Rabbi Avner Zoldan"
+  },
+  "R10231": {
+   "fp": "837c2a235cb02cac",
+   "label": "Apple Podcasts: Emunos VeDeos with Rabbi Daniel Korobkin"
+  },
+  "R10232": {
+   "fp": "0c63ce47a13c698b",
+   "label": "Apple Podcasts: Pele Yoetz (JewishPodcasts.fm)"
+  },
+  "R10233": {
+   "fp": "8fae0523e1da8de0",
+   "label": "Apple Podcasts: Pele Yoetz with Rabbi Eli Eisemann"
+  },
+  "R10234": {
+   "fp": "12d471a42a90b163",
+   "label": "Apple Podcasts: Ein Yaakov with Rabbi Chaim Fogelman"
+  },
+  "R10235": {
+   "fp": "d6cecd819c03edd7",
+   "label": "Apple Podcasts: Ein Yaakov (K'hal Mevakshei Hashem)"
+  },
+  "R10236": {
+   "fp": "37eaf014ca3cd074",
+   "label": "Apple Podcasts: Iggeres HaRamban with Rabbi Efrem Goldberg"
+  },
+  "R10237": {
+   "fp": "c9395a3b1c6b23ac",
+   "label": "Apple Podcasts: Aruch Hashulchan Yomi (AishDas)"
+  },
+  "R10238": {
+   "fp": "ce470bfd09fa56b5",
+   "label": "Apple Podcasts: Shaar Habitachon with Rabbi Mendel Kaplan"
+  },
+  "R10239": {
+   "fp": "3614ae33c8929770",
+   "label": "Apple Podcasts: Yechezkel with Rabbi Harry Amdurer"
+  },
   "R1024": {
    "fp": "4dc0d2c06971ed51",
    "label": "Sefaria: Rabbeinu Chananel on Bavli Megillah"
+  },
+  "R10240": {
+   "fp": "493c2ad0dc0ccd59",
+   "label": "Apple Podcasts: Padah Beshalom from Shaarei Teshuvah with Rabbi Shmuel Wagner"
   },
   "R1025": {
    "fp": "46743ba2d6112a6a",
@@ -26855,6 +27819,2386 @@
   "R9301": {
    "fp": "a1152c8703a10e6d",
    "label": "Sefaria: Zohar (Sefaria)"
+  },
+  "R9400": {
+   "fp": "25fd478fedfcf018",
+   "label": "All Daf: AllDaf: Brachos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9401": {
+   "fp": "84e7f9a866cb62ee",
+   "label": "All Daf: Brachos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9402": {
+   "fp": "2c749c95095d921e",
+   "label": "All Daf: Brachos 2 with Rabbi Sruly Bornstein"
+  },
+  "R9403": {
+   "fp": "c9cfca5030484593",
+   "label": "All Daf: AllDaf: Shabbos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9404": {
+   "fp": "5bceb5c684a13f04",
+   "label": "All Daf: Shabbos 2 with Rabbi Shalom Rosner"
+  },
+  "R9405": {
+   "fp": "7a99e5099979fc54",
+   "label": "All Daf: Shabbos 2 with Rabbi Sruly Bornstein"
+  },
+  "R9406": {
+   "fp": "08244ccc839a043d",
+   "label": "All Daf: AllDaf: Eruvin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9407": {
+   "fp": "2b404ed3e6e1f94e",
+   "label": "All Daf: Eruvin 2 with Rabbi Shalom Rosner"
+  },
+  "R9408": {
+   "fp": "5ae4234f2d382870",
+   "label": "All Daf: Eruvin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9409": {
+   "fp": "cb87f83b4c644e19",
+   "label": "All Daf: AllDaf: Pesachim, Daf Yomi shiurim from Daf 2"
+  },
+  "R9410": {
+   "fp": "f6754f873cab0cd8",
+   "label": "All Daf: Pesachim 2 with Rabbi Shalom Rosner"
+  },
+  "R9411": {
+   "fp": "331b152b4c2b806f",
+   "label": "All Daf: Pesachim 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9412": {
+   "fp": "d123956179ab116f",
+   "label": "All Daf: AllDaf: Shekalim, Daf Yomi shiurim from Daf 2"
+  },
+  "R9413": {
+   "fp": "5074dea39592ac3f",
+   "label": "All Daf: AllDaf: Yoma, Daf Yomi shiurim from Daf 2"
+  },
+  "R9414": {
+   "fp": "459e8a4060113268",
+   "label": "All Daf: Yoma 2 with Rabbi Shalom Rosner"
+  },
+  "R9415": {
+   "fp": "146d144454a722fa",
+   "label": "All Daf: Yoma 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9416": {
+   "fp": "c8282b2057121924",
+   "label": "All Daf: AllDaf: Sukkah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9417": {
+   "fp": "81d6512c12dc81ce",
+   "label": "All Daf: Sukkah 2 with Rabbi Shalom Rosner"
+  },
+  "R9418": {
+   "fp": "3a15dc0556b8cb64",
+   "label": "All Daf: Sukkah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9419": {
+   "fp": "6640096e0c14aa82",
+   "label": "All Daf: AllDaf: Beitzah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9420": {
+   "fp": "6c0fc6a25d309367",
+   "label": "All Daf: Beitzah 2 with Rabbi Shalom Rosner"
+  },
+  "R9421": {
+   "fp": "182bbbaf697f6415",
+   "label": "All Daf: Beitzah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9422": {
+   "fp": "7794bee886b09da3",
+   "label": "All Daf: AllDaf: Rosh Hashanah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9423": {
+   "fp": "da9312445ea1bfc2",
+   "label": "All Daf: Rosh Hashanah 2 with Rabbi Shalom Rosner"
+  },
+  "R9424": {
+   "fp": "c815d9fe72163754",
+   "label": "All Daf: Rosh Hashanah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9425": {
+   "fp": "8ee43f69d0ca0706",
+   "label": "All Daf: AllDaf: Taanis, Daf Yomi shiurim from Daf 2"
+  },
+  "R9426": {
+   "fp": "c8c2b740344ee47e",
+   "label": "All Daf: Taanis 2 with Rabbi Shalom Rosner"
+  },
+  "R9427": {
+   "fp": "7587170ffdcf09f3",
+   "label": "All Daf: Taanis 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9428": {
+   "fp": "db8cbd104ac46fce",
+   "label": "All Daf: AllDaf: Megillah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9429": {
+   "fp": "74d9740e2456a877",
+   "label": "All Daf: Megillah 2 with Rabbi Shalom Rosner"
+  },
+  "R9430": {
+   "fp": "a373aa37fd6a51ee",
+   "label": "All Daf: Megillah 2 with Rabbi Moshe Elefant"
+  },
+  "R9431": {
+   "fp": "eac53dc7becdfe3b",
+   "label": "All Daf: AllDaf: Moed Katan, Daf Yomi shiurim from Daf 2"
+  },
+  "R9432": {
+   "fp": "a3685f71affc125a",
+   "label": "All Daf: Moed Katan 2 with Rabbi Shalom Rosner"
+  },
+  "R9433": {
+   "fp": "0248e503fcee23fd",
+   "label": "All Daf: Moed Katan 2 with Rabbi Sruly Bornstein"
+  },
+  "R9434": {
+   "fp": "6c0d4023705489ab",
+   "label": "All Daf: AllDaf: Chagigah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9435": {
+   "fp": "5e3b173e5307e76a",
+   "label": "All Daf: Chagigah 2 with Rabbi Shalom Rosner"
+  },
+  "R9436": {
+   "fp": "bd4065f3710a5c71",
+   "label": "All Daf: Chagigah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9437": {
+   "fp": "4a2b19895129e1b4",
+   "label": "All Daf: AllDaf: Yevamos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9438": {
+   "fp": "605618fe1b8e9ef7",
+   "label": "All Daf: Yevamos 2 with Rabbi Shalom Rosner"
+  },
+  "R9439": {
+   "fp": "8ffc53266e0ee18a",
+   "label": "All Daf: Yevamos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9440": {
+   "fp": "d87fb496dc0aa77b",
+   "label": "All Daf: AllDaf: Kesubos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9441": {
+   "fp": "016b3b1ce1feff67",
+   "label": "All Daf: Kesubos 2 with Rabbi Shalom Rosner"
+  },
+  "R9442": {
+   "fp": "6a0f168fa441f195",
+   "label": "All Daf: Kesubos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9443": {
+   "fp": "548cc0f70ae826bb",
+   "label": "All Daf: AllDaf: Nedarim, Daf Yomi shiurim from Daf 2"
+  },
+  "R9444": {
+   "fp": "335161a179a03d47",
+   "label": "All Daf: Nedarim 2 with Rabbi Shalom Rosner"
+  },
+  "R9445": {
+   "fp": "64a1264b361b0ba9",
+   "label": "All Daf: Nedarim 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9446": {
+   "fp": "10d52170e07064a7",
+   "label": "All Daf: AllDaf: Nazir, Daf Yomi shiurim from Daf 2"
+  },
+  "R9447": {
+   "fp": "1a41d0c98953bfcf",
+   "label": "All Daf: Nazir 2 with Rabbi Shalom Rosner"
+  },
+  "R9448": {
+   "fp": "20474f91621ced81",
+   "label": "All Daf: Nazir 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9449": {
+   "fp": "3e2202fc8e3f0163",
+   "label": "All Daf: AllDaf: Sotah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9450": {
+   "fp": "79f200a2c588f178",
+   "label": "All Daf: Sotah 2 with Rabbi Shalom Rosner"
+  },
+  "R9451": {
+   "fp": "4b2171e146f66263",
+   "label": "All Daf: Sotah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9452": {
+   "fp": "3a5714c0ef57a352",
+   "label": "All Daf: AllDaf: Gittin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9453": {
+   "fp": "9bb2930bdb99565f",
+   "label": "All Daf: Gittin 2 with Rabbi Shalom Rosner"
+  },
+  "R9454": {
+   "fp": "be76f591e464b0e3",
+   "label": "All Daf: Gittin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9455": {
+   "fp": "78988c1d4b7b4e63",
+   "label": "All Daf: AllDaf: Kiddushin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9456": {
+   "fp": "d7a133afcbbbfd4e",
+   "label": "All Daf: Kiddushin 2 with Rabbi Shalom Rosner"
+  },
+  "R9457": {
+   "fp": "7cad447858c7b634",
+   "label": "All Daf: Kiddushin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9458": {
+   "fp": "a8bc44b8b118a8f7",
+   "label": "All Daf: AllDaf: Bava Kamma, Daf Yomi shiurim from Daf 2"
+  },
+  "R9459": {
+   "fp": "60960ab335794abc",
+   "label": "All Daf: Bava Kamma 2 with Rabbi Shalom Rosner"
+  },
+  "R9460": {
+   "fp": "cb76949be35cc0e3",
+   "label": "All Daf: Bava Kamma 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9461": {
+   "fp": "103f7426d12ed4bf",
+   "label": "All Daf: AllDaf: Bava Metzia, Daf Yomi shiurim from Daf 2"
+  },
+  "R9462": {
+   "fp": "fc2891211db3d9b3",
+   "label": "All Daf: Bava Metzia 2 with Rabbi Shalom Rosner"
+  },
+  "R9463": {
+   "fp": "734b43d9f8549cc8",
+   "label": "All Daf: Bava Metzia 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9464": {
+   "fp": "fb0f13c15eb8d4db",
+   "label": "All Daf: AllDaf: Bava Basra, Daf Yomi shiurim from Daf 2"
+  },
+  "R9465": {
+   "fp": "dcd8df170266bacb",
+   "label": "All Daf: Bava Basra 2 with Rabbi Shalom Rosner"
+  },
+  "R9466": {
+   "fp": "0c4cfe847868056b",
+   "label": "All Daf: Bava Basra 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9467": {
+   "fp": "9e6b955c67015715",
+   "label": "All Daf: AllDaf: Sanhedrin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9468": {
+   "fp": "3930ec4598f4377a",
+   "label": "All Daf: Sanhedrin 2 with Rabbi Shalom Rosner"
+  },
+  "R9469": {
+   "fp": "348d71a40e9c5abc",
+   "label": "All Daf: Sanhedrin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9470": {
+   "fp": "344cff2ddfc6809d",
+   "label": "All Daf: AllDaf: Makkos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9471": {
+   "fp": "c62cf0a83c20037a",
+   "label": "All Daf: Makkos 2 with Rabbi Shalom Rosner"
+  },
+  "R9472": {
+   "fp": "67abc19be57f9ce0",
+   "label": "All Daf: Makkos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9473": {
+   "fp": "6cc003e64a132e0e",
+   "label": "All Daf: AllDaf: Shevuos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9474": {
+   "fp": "7622995f0ed2a4ac",
+   "label": "All Daf: Shevuos 2 with Rabbi Shalom Rosner"
+  },
+  "R9475": {
+   "fp": "bfd9f6c43fe6a83c",
+   "label": "All Daf: Shevuos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9476": {
+   "fp": "c413010bd076162e",
+   "label": "All Daf: AllDaf: Avodah Zarah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9477": {
+   "fp": "ba9b2f1716968877",
+   "label": "All Daf: Avodah Zarah 2 with Rabbi Shalom Rosner"
+  },
+  "R9478": {
+   "fp": "5e85f669e2fbd83d",
+   "label": "All Daf: Avodah Zarah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9479": {
+   "fp": "75d91e8d8d620c4a",
+   "label": "All Daf: AllDaf: Horayos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9480": {
+   "fp": "6170ad87601e1515",
+   "label": "All Daf: Horayos 2 with Rabbi Shalom Rosner"
+  },
+  "R9481": {
+   "fp": "e796900979aa36ce",
+   "label": "All Daf: Horayos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9482": {
+   "fp": "5aa744a0a01a3185",
+   "label": "All Daf: AllDaf: Zevachim, Daf Yomi shiurim from Daf 2"
+  },
+  "R9483": {
+   "fp": "9fe6ad6253fb7676",
+   "label": "All Daf: Zevachim 2 with Rabbi Shalom Rosner"
+  },
+  "R9484": {
+   "fp": "7ed0e0d29ee822d0",
+   "label": "All Daf: Zevachim 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9485": {
+   "fp": "ab729587adc16a13",
+   "label": "All Daf: AllDaf: Menachos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9486": {
+   "fp": "444b940f6d805e87",
+   "label": "All Daf: Menachos 2 with Rabbi Shalom Rosner"
+  },
+  "R9487": {
+   "fp": "35be5a3a29714aba",
+   "label": "All Daf: Menachos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9488": {
+   "fp": "b60b129b2907a5b7",
+   "label": "All Daf: AllDaf: Chullin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9489": {
+   "fp": "ed2ccea5f851a0be",
+   "label": "All Daf: Chullin 2 with Rabbi Shalom Rosner"
+  },
+  "R9490": {
+   "fp": "df9e5815aa29b24e",
+   "label": "All Daf: Chullin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9491": {
+   "fp": "b3037a7d07ef6173",
+   "label": "All Daf: AllDaf: Bechoros, Daf Yomi shiurim from Daf 2"
+  },
+  "R9492": {
+   "fp": "27ffc2f07ee42468",
+   "label": "All Daf: Bechoros 2 with Rabbi Shalom Rosner"
+  },
+  "R9493": {
+   "fp": "892af5a87e6b40c3",
+   "label": "All Daf: Bechoros 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9494": {
+   "fp": "7916fd511d1aa8a6",
+   "label": "All Daf: AllDaf: Arachin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9495": {
+   "fp": "ed355598fd54c138",
+   "label": "All Daf: Arachin 2 with Rabbi Shalom Rosner"
+  },
+  "R9496": {
+   "fp": "9bd9ad6ecd35077c",
+   "label": "All Daf: Arachin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9497": {
+   "fp": "bb895db9c8d3ed4f",
+   "label": "All Daf: AllDaf: Temurah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9498": {
+   "fp": "78f987bd5dbb3d28",
+   "label": "All Daf: Temurah 2 with Rabbi Shalom Rosner"
+  },
+  "R9499": {
+   "fp": "f016d2c0118c8f98",
+   "label": "All Daf: Temurah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9500": {
+   "fp": "ea5280abba0bdc71",
+   "label": "All Daf: AllDaf: Kerisos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9501": {
+   "fp": "cf58dab95c324367",
+   "label": "All Daf: Kerisos 2 with Rabbi Shalom Rosner"
+  },
+  "R9502": {
+   "fp": "b7150275b1531f8a",
+   "label": "All Daf: Kerisos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9503": {
+   "fp": "44bb7d499d6796c7",
+   "label": "All Daf: AllDaf: Meilah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9504": {
+   "fp": "022306ff68d4236e",
+   "label": "All Daf: Meilah 2 with Rabbi Shalom Rosner"
+  },
+  "R9505": {
+   "fp": "bb6ee276e0690cec",
+   "label": "All Daf: Meilah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9506": {
+   "fp": "003e4989cc915cbf",
+   "label": "All Daf: AllDaf: Niddah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9507": {
+   "fp": "da375986768bbc6e",
+   "label": "All Daf: Niddah 2 with Rabbi Shalom Rosner"
+  },
+  "R9508": {
+   "fp": "6306f320b747b4f1",
+   "label": "All Daf: Niddah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9509": {
+   "fp": "42b3883b5d390f8f",
+   "label": "All Daf: AllDaf: Tosafos with Rabbi Schwartzberg"
+  },
+  "R9510": {
+   "fp": "f92b5c9732bade9c",
+   "label": "All Daf: AllDaf: Daf in Halacha"
+  },
+  "R9511": {
+   "fp": "c1a65c28c5092ef2",
+   "label": "All Daf: AllDaf: Daf Yomi Masechta Review with Rabbi Yosi Heber"
+  },
+  "R9512": {
+   "fp": "25a56aaf390b1d48",
+   "label": "All Daf: AllDaf: Yerushalmi with Rabbi Yechezkel Hartman"
+  },
+  "R9513": {
+   "fp": "3b889a7e2af96a6e",
+   "label": "All Daf: AllDaf: The Quick Yerushalmi with Rabbi Zecharia Resnik"
+  },
+  "R9514": {
+   "fp": "896e584989643312",
+   "label": "All Daf: AllDaf: Yerushalmi with R’ Yumi Kleinbart"
+  },
+  "R9515": {
+   "fp": "3010c1f2244ca74a",
+   "label": "All Mishnah: AllMishnah: Brachos, shiurim by Perek from Perek 1"
+  },
+  "R9516": {
+   "fp": "e2f0ac6554b6aa60",
+   "label": "All Mishnah: Mishnah Brachos 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9517": {
+   "fp": "46728ea6cc8675d9",
+   "label": "All Mishnah: Mishnah Brachos 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9518": {
+   "fp": "0cecca15ac0787b1",
+   "label": "All Mishnah: Mishnah Brachos 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9519": {
+   "fp": "90381ad7e79efa59",
+   "label": "All Mishnah: AllMishnah: Peah, shiurim by Perek from Perek 1"
+  },
+  "R9520": {
+   "fp": "1bf92b0db4354d25",
+   "label": "All Mishnah: Mishnah Brachos 9:5, Peah 1:1 with Rabbi Jack Abramowitz"
+  },
+  "R9521": {
+   "fp": "e93918b3577fb3e5",
+   "label": "All Mishnah: Mishnah Brachos 9:5, Peah 1:1-3 from Time4Mishna"
+  },
+  "R9522": {
+   "fp": "1e8d9352ea55a5ff",
+   "label": "All Mishnah: Mishnah Brachos 9:5, Peah 1:1 with Rabbi Hertzka Greenfeld"
+  },
+  "R9523": {
+   "fp": "680ec75986e0e32b",
+   "label": "All Mishnah: AllMishnah: Demai, shiurim by Perek from Perek 1"
+  },
+  "R9524": {
+   "fp": "2a53869da5e6e4e4",
+   "label": "All Mishnah: Mishnah Demai 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9525": {
+   "fp": "ea48143e5bfdca5a",
+   "label": "All Mishnah: Mishnah Demai 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9526": {
+   "fp": "018054e885417188",
+   "label": "All Mishnah: Mishnah Demai 1:1-2 with Rabbi Hertzka Greenfeld"
+  },
+  "R9527": {
+   "fp": "abfcf215695b025f",
+   "label": "All Mishnah: AllMishnah: Kilayim, shiurim by Perek from Perek 1"
+  },
+  "R9528": {
+   "fp": "07ff1a0ab6bf17ca",
+   "label": "All Mishnah: Mishnah Kilayim 1:1 with Rabbi Sruly Bornstein"
+  },
+  "R9529": {
+   "fp": "e50a44169f1aad77",
+   "label": "All Mishnah: Mishnah Demai 7:8, Kilayim 1:1 with Rabbi Jack Abramowitz"
+  },
+  "R9530": {
+   "fp": "8e7e1ab811d97187",
+   "label": "All Mishnah: Mishnah Demai 7:6-8, Kilayim 1:1 from Time4Mishna"
+  },
+  "R9531": {
+   "fp": "878021b96f6d6c39",
+   "label": "All Mishnah: AllMishnah: Sheviis, shiurim by Perek from Perek 1"
+  },
+  "R9532": {
+   "fp": "a57efe65950e9ff0",
+   "label": "All Mishnah: Mishnah Sheviis 1:1-2 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9533": {
+   "fp": "16ac3c0fc1e19860",
+   "label": "All Mishnah: Mishnah Sheviis 1:1-4 from Time4Mishna"
+  },
+  "R9534": {
+   "fp": "477d2620fc7a0ff9",
+   "label": "All Mishnah: Mishnah Sheviis 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9535": {
+   "fp": "0c686d0dce7736ed",
+   "label": "All Mishnah: AllMishnah: Terumos, shiurim by Perek from Perek 1"
+  },
+  "R9536": {
+   "fp": "ea1ab460ce3da7ea",
+   "label": "All Mishnah: Mishnah Terumos 1:1 with Rabbi Joel Padowitz"
+  },
+  "R9537": {
+   "fp": "c98b85d90c9643a1",
+   "label": "All Mishnah: Mishnah Sheviis 10:9, Terumos 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9538": {
+   "fp": "b824d5aaf8ca0471",
+   "label": "All Mishnah: Mishnah Sheviis 10:9, Terumos 1:1-3 from Time4Mishna"
+  },
+  "R9539": {
+   "fp": "c59bfadf44556148",
+   "label": "All Mishnah: AllMishnah: Maasros, shiurim by Perek from Perek 1"
+  },
+  "R9540": {
+   "fp": "89ab205bd06b294e",
+   "label": "All Mishnah: Mishnah Maasros 1:1-2 with Rabbi Shlomo Einhorn"
+  },
+  "R9541": {
+   "fp": "49e839c08c77ef07",
+   "label": "All Mishnah: Mishnah Maasros 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9542": {
+   "fp": "ff8537d8c48fe6e4",
+   "label": "All Mishnah: Mishnah Maasros 1:1-2 with Rabbi Avi Rosalimsky"
+  },
+  "R9543": {
+   "fp": "69ad5ed5d31b7329",
+   "label": "All Mishnah: AllMishnah: Maaser Sheni, shiurim by Perek from Perek 1"
+  },
+  "R9544": {
+   "fp": "31470c51d010bb79",
+   "label": "All Mishnah: Mishnah Maaser Sheni 1:1-2 with Rabbi Reuven Boshnack"
+  },
+  "R9545": {
+   "fp": "4bf24391c7884a2d",
+   "label": "All Mishnah: Mishnah Maaser Sheni 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9546": {
+   "fp": "a851d429d17de051",
+   "label": "All Mishnah: Mishnah Maasros 5:7-8, Maaser Sheni 1:1-2 from Time4Mishna"
+  },
+  "R9547": {
+   "fp": "cb7031dacf9129ee",
+   "label": "All Mishnah: AllMishnah: Challah, shiurim by Perek from Perek 1"
+  },
+  "R9548": {
+   "fp": "1e79dbe718298b48",
+   "label": "All Mishnah: Mishnah Challah 1:1-4 from Time4Mishna"
+  },
+  "R9549": {
+   "fp": "c1cf1f61b1e45117",
+   "label": "All Mishnah: Mishnah Maaser Sheni 5:15, Challah 1:1 with Rabbi Reuven Boshnack"
+  },
+  "R9550": {
+   "fp": "e68b44413559ae5a",
+   "label": "All Mishnah: Mishnah Maaser Sheni 5:15, Challah 1:1 with Rabbi Aryeh Lebowitz"
+  },
+  "R9551": {
+   "fp": "5f5f35b9d92371e9",
+   "label": "All Mishnah: AllMishnah: Orlah, shiurim by Perek from Perek 1"
+  },
+  "R9552": {
+   "fp": "9d2370e13f072f82",
+   "label": "All Mishnah: Mishnah Challah 4:11, Orlah 1:1 with Rabbi Reuven Boshnack"
+  },
+  "R9553": {
+   "fp": "9f296edf2c3e70c4",
+   "label": "All Mishnah: Mishnah Challah 4:10-11, Orlah 1:1-2 from Time4Mishna"
+  },
+  "R9554": {
+   "fp": "330c4068445276d3",
+   "label": "All Mishnah: Mishnah Challah 4:11, Orlah 1:1 with Rabbi Aryeh Lebowitz"
+  },
+  "R9555": {
+   "fp": "ede029bb5965e19a",
+   "label": "All Mishnah: AllMishnah: Bikkurim, shiurim by Perek from Perek 1"
+  },
+  "R9556": {
+   "fp": "0c7bb0abbb20e0fa",
+   "label": "All Mishnah: Mishnah Bikkurim 1:1-2 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9557": {
+   "fp": "e029e422fcd6a6df",
+   "label": "All Mishnah: Mishnah Bikkurim 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9558": {
+   "fp": "8a2451b1ea0d6443",
+   "label": "All Mishnah: Mishnah Bikkurim 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9559": {
+   "fp": "659ca0c42b1e0263",
+   "label": "All Mishnah: AllMishnah: Shabbos, shiurim by Perek from Perek 1"
+  },
+  "R9560": {
+   "fp": "2a0df243e2b9e00f",
+   "label": "All Mishnah: Mishnah Shabbos 1:1-4 from Time4Mishna"
+  },
+  "R9561": {
+   "fp": "c94230a6afb206c5",
+   "label": "All Mishnah: Mishnah Shabbos 1:1 with Rabbi Ezra Sarna"
+  },
+  "R9562": {
+   "fp": "cd7a9fe778c4672d",
+   "label": "All Mishnah: Mishnah Bikkurim 4:5, Shabbos 1:1 with Rabbi Aryeh Lebowitz"
+  },
+  "R9563": {
+   "fp": "e24f7af96f9647ff",
+   "label": "All Mishnah: AllMishnah: Eruvin, shiurim by Perek from Perek 1"
+  },
+  "R9564": {
+   "fp": "c1bb9be6f288aaa3",
+   "label": "All Mishnah: Mishnah Eruvin 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9565": {
+   "fp": "789b7d2df309ac98",
+   "label": "All Mishnah: Mishnah Eruvin 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9566": {
+   "fp": "d69500caf937d607",
+   "label": "All Mishnah: Mishnah Eruvin 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9567": {
+   "fp": "fecb2dd24d507649",
+   "label": "All Mishnah: AllMishnah: Pesachim, shiurim by Perek from Perek 1"
+  },
+  "R9568": {
+   "fp": "a0c5aa56045fa425",
+   "label": "All Mishnah: Mishnah Pesachim 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9569": {
+   "fp": "2b2a95108bd31671",
+   "label": "All Mishnah: Mishnah Pesachim 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9570": {
+   "fp": "ee87576206a5c587",
+   "label": "All Mishnah: Mishnah Eruvin 10:13-15, Pesachim 1:1 from Time4Mishna"
+  },
+  "R9571": {
+   "fp": "1d0aca6efb0ae9fe",
+   "label": "All Mishnah: AllMishnah: Shekalim, shiurim by Perek from Perek 1"
+  },
+  "R9572": {
+   "fp": "e4f0f18ee06ab917",
+   "label": "All Mishnah: Mishnah Shekalim 1:1-4 from Time4Mishna"
+  },
+  "R9573": {
+   "fp": "21ae1607035d44d5",
+   "label": "All Mishnah: Mishnah Shekalim 1:1 with Rabbi Ezra Sarna"
+  },
+  "R9574": {
+   "fp": "c59ac5c6b1867d93",
+   "label": "All Mishnah: Mishnah Shekalim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9575": {
+   "fp": "51c6ba88dbb2582e",
+   "label": "All Mishnah: AllMishnah: Yoma, shiurim by Perek from Perek 1"
+  },
+  "R9576": {
+   "fp": "003974bc9e63c8d4",
+   "label": "All Mishnah: Mishnah Yoma 1:1-4 from Time4Mishna"
+  },
+  "R9577": {
+   "fp": "80eacb660fd109a8",
+   "label": "All Mishnah: Mishnah Yoma 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9578": {
+   "fp": "12737cf7f5d1d5ad",
+   "label": "All Mishnah: Mishnah Shekalim 8:8, Yoma 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9579": {
+   "fp": "de3bc6dbd8e372da",
+   "label": "All Mishnah: AllMishnah: Sukkah, shiurim by Perek from Perek 1"
+  },
+  "R9580": {
+   "fp": "59fc827ea914383d",
+   "label": "All Mishnah: Mishnah Sukkah 1:1-2 with Rabbi Aryeh Lightstone"
+  },
+  "R9581": {
+   "fp": "8f702223a5a2bbfc",
+   "label": "All Mishnah: Mishnah Sukkah 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9582": {
+   "fp": "4246f5f8593045fb",
+   "label": "All Mishnah: Mishnah Sukkah 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9583": {
+   "fp": "2e547d1117b5c17d",
+   "label": "All Mishnah: AllMishnah: Beitzah, shiurim by Perek from Perek 1"
+  },
+  "R9584": {
+   "fp": "d565076fab2c2203",
+   "label": "All Mishnah: Mishnah Beitzah 1:1 with Rabbi Ezra Sarna"
+  },
+  "R9585": {
+   "fp": "e2f0fa2ff0775924",
+   "label": "All Mishnah: Mishnah Beitzah 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9586": {
+   "fp": "716570cbf64fe7a3",
+   "label": "All Mishnah: AllMishnah: Rosh Hashanah, shiurim by Perek from Perek 1"
+  },
+  "R9587": {
+   "fp": "2a5e33f70dedc7f8",
+   "label": "All Mishnah: Mishnah Rosh Hashanah 1:1-4 from Time4Mishna"
+  },
+  "R9588": {
+   "fp": "eec291eb2b9fb663",
+   "label": "All Mishnah: Mishnah Rosh Hashanah 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9589": {
+   "fp": "4933bd602db170ca",
+   "label": "All Mishnah: Mishnah Beitzah 5:7, Rosh Hashanah 1:1 with Rabbi Yaakov Glasser"
+  },
+  "R9590": {
+   "fp": "0769e8cd8eac9056",
+   "label": "All Mishnah: AllMishnah: Taanis, shiurim by Perek from Perek 1"
+  },
+  "R9591": {
+   "fp": "8f13189a48229a81",
+   "label": "All Mishnah: Mishnah Taanis 1:1-2 with Rabbi Yaakov Glasser"
+  },
+  "R9592": {
+   "fp": "dfbf9d9ad55e685a",
+   "label": "All Mishnah: Mishnah Taanis 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9593": {
+   "fp": "ad9f3496d29101a4",
+   "label": "All Mishnah: Mishnah Taanis 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9594": {
+   "fp": "03780f402c6565b0",
+   "label": "All Mishnah: AllMishnah: Megillah, shiurim by Perek from Perek 1"
+  },
+  "R9595": {
+   "fp": "d85bf3eef635a7e9",
+   "label": "All Mishnah: Mishnah Megillah 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9596": {
+   "fp": "709dbb6c63a05cc6",
+   "label": "All Mishnah: Mishnah Taanis 4:8, Megillah 1:1-3 from Time4Mishna"
+  },
+  "R9597": {
+   "fp": "ed8ee01c2bccde92",
+   "label": "All Mishnah: AllMishnah: Moed Katan, shiurim by Perek from Perek 1"
+  },
+  "R9598": {
+   "fp": "f21590613d9e992a",
+   "label": "All Mishnah: Mishnah Moed Katan 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9599": {
+   "fp": "3e0043b6b328a5bb",
+   "label": "All Mishnah: Mishnah Megillah 4:9-10, Moed Katan 1:1-2 from Time4Mishna"
+  },
+  "R9600": {
+   "fp": "0d924612cb1b1671",
+   "label": "All Mishnah: Mishnah Megillah 4:10, Moed Katan 1:1 with Rabbi Hertzka Greenfeld"
+  },
+  "R9601": {
+   "fp": "000c7fa9f2452638",
+   "label": "All Mishnah: AllMishnah: Chagigah, shiurim by Perek from Perek 1"
+  },
+  "R9602": {
+   "fp": "3ea73c606ab90ba9",
+   "label": "All Mishnah: Mishnah Moed Katan 3:9, Chagigah 1:1 with Rabbi Yaakov Glasser"
+  },
+  "R9603": {
+   "fp": "d3907a11c9377371",
+   "label": "All Mishnah: Mishnah Moed Katan 3:8-9, Chagigah 1:1-2 from Time4Mishna"
+  },
+  "R9604": {
+   "fp": "fd79120bb618f9f1",
+   "label": "All Mishnah: Mishnah Moed Katan 3:9, Chagigah 1:1 with Rabbi Ezra Sarna"
+  },
+  "R9605": {
+   "fp": "c511ec8bc9067584",
+   "label": "All Mishnah: AllMishnah: Yevamos, shiurim by Perek from Perek 1"
+  },
+  "R9606": {
+   "fp": "87c8fdd5e388d626",
+   "label": "All Mishnah: Mishnah Yevamos 1:1-2 with Rabbi Jonathan Shulman"
+  },
+  "R9607": {
+   "fp": "50fe3efc762379b2",
+   "label": "All Mishnah: Mishnah Yevamos 1:1-4 from Time4Mishna"
+  },
+  "R9608": {
+   "fp": "cdf877895515c328",
+   "label": "All Mishnah: Mishnah Yevamos 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9609": {
+   "fp": "d3144791b9ae1cbc",
+   "label": "All Mishnah: AllMishnah: Kesubos, shiurim by Perek from Perek 1"
+  },
+  "R9610": {
+   "fp": "3f31f5f8d4562f28",
+   "label": "All Mishnah: Mishnah Kesubos 1:1-2 with Rabbi Yitzchak Etshalom"
+  },
+  "R9611": {
+   "fp": "282756aa75a60e37",
+   "label": "All Mishnah: Mishnah Kesubos 1:1-4 from Time4Mishna"
+  },
+  "R9612": {
+   "fp": "67372b87cdf0c220",
+   "label": "All Mishnah: Mishnah Kesubos 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9613": {
+   "fp": "024c0cdc34333855",
+   "label": "All Mishnah: AllMishnah: Nedarim, shiurim by Perek from Perek 1"
+  },
+  "R9614": {
+   "fp": "e841565cd1b50a38",
+   "label": "All Mishnah: Mishnah Nedarim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9615": {
+   "fp": "831b072607c399ff",
+   "label": "All Mishnah: Mishnah Kesubos 13:11, Nedarim 1:1 with Rabbi Yitzchak Etshalom"
+  },
+  "R9616": {
+   "fp": "1ccd08e6d5447db9",
+   "label": "All Mishnah: Mishnah Kesubos 13:9-11, Nedarim 1:1 from Time4Mishna"
+  },
+  "R9617": {
+   "fp": "420939f3c4180f36",
+   "label": "All Mishnah: AllMishnah: Nazir, shiurim by Perek from Perek 1"
+  },
+  "R9618": {
+   "fp": "dae41ad75be0d3c1",
+   "label": "All Mishnah: Mishnah Nazir 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9619": {
+   "fp": "17b4d9afade1f572",
+   "label": "All Mishnah: Mishnah Nedarim 11:12, Nazir 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9620": {
+   "fp": "1a0e168191e90a48",
+   "label": "All Mishnah: Mishnah Nedarim 11:12, Nazir 1:1-3 from Time4Mishna"
+  },
+  "R9621": {
+   "fp": "3ffd9c859c231a11",
+   "label": "All Mishnah: AllMishnah: Sotah, shiurim by Perek from Perek 1"
+  },
+  "R9622": {
+   "fp": "32c6dc7c6ba3e9ef",
+   "label": "All Mishnah: Mishnah Sotah 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9623": {
+   "fp": "d0c28ce5ac6a8890",
+   "label": "All Mishnah: Mishnah Nazir 9:5, Sotah 1:1 with Rabbi Jack Abramowitz"
+  },
+  "R9624": {
+   "fp": "97e7ebdeacf8052a",
+   "label": "All Mishnah: Mishnah Nazir 9:5, Sotah 1:1-3 from Time4Mishna"
+  },
+  "R9625": {
+   "fp": "378223661118eaf8",
+   "label": "All Mishnah: AllMishnah: Gittin, shiurim by Perek from Perek 1"
+  },
+  "R9626": {
+   "fp": "fe90134d3812c85c",
+   "label": "All Mishnah: Mishnah Gittin 1:1-2 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9627": {
+   "fp": "f894437f43aa5db4",
+   "label": "All Mishnah: Mishnah Gittin 1:1-4 from Time4Mishna"
+  },
+  "R9628": {
+   "fp": "5a6ec63eff9438f0",
+   "label": "All Mishnah: Mishnah Gittin 1:1 with Rabbi Joel Padowitz"
+  },
+  "R9629": {
+   "fp": "c5b3591faf81b88c",
+   "label": "All Mishnah: AllMishnah: Kiddushin, shiurim by Perek from Perek 1"
+  },
+  "R9630": {
+   "fp": "a7731bc83b2f61b7",
+   "label": "All Mishnah: Mishnah Kiddushin 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9631": {
+   "fp": "6935108981c1684c",
+   "label": "All Mishnah: Mishnah Gittin 9:10, Kiddushin 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9632": {
+   "fp": "6172a069c63333bd",
+   "label": "All Mishnah: Mishnah Gittin 9:8-10, Kiddushin 1:1 from Time4Mishna"
+  },
+  "R9633": {
+   "fp": "b1f6d2ad6d1485b6",
+   "label": "All Mishnah: AllMishnah: Bava Kamma, shiurim by Perek from Perek 1"
+  },
+  "R9634": {
+   "fp": "de9367a56c54aaff",
+   "label": "All Mishnah: Mishnah Bava Kamma 1:1-2 with Rabbi David Felsenthal"
+  },
+  "R9635": {
+   "fp": "a526d94dc0e449a6",
+   "label": "All Mishnah: Mishnah Bava Kamma 1:1-4 from Time4Mishna"
+  },
+  "R9636": {
+   "fp": "acd55408e3c0f2a5",
+   "label": "All Mishnah: Mishnah Bava Kamma 1:1 with Rabbi Joel Padowitz"
+  },
+  "R9637": {
+   "fp": "1f6574443f3731de",
+   "label": "All Mishnah: AllMishnah: Bava Metzia, shiurim by Perek from Perek 1"
+  },
+  "R9638": {
+   "fp": "619722c17ea3135e",
+   "label": "All Mishnah: Mishnah Bava Metzia 1:1 with Rabbi Joseph Dana"
+  },
+  "R9639": {
+   "fp": "612c483e1e06b96f",
+   "label": "All Mishnah: Mishnah Bava Kamma 10:10, Bava Metzia 1:1 with Rabbi Eric Levy"
+  },
+  "R9640": {
+   "fp": "cdffedfd2bb9bc2a",
+   "label": "All Mishnah: Mishnah Bava Kamma 10:8-10, Bava Metzia 1:1 from Time4Mishna"
+  },
+  "R9641": {
+   "fp": "4c402d3d9d95bc85",
+   "label": "All Mishnah: AllMishnah: Bava Basra, shiurim by Perek from Perek 1"
+  },
+  "R9642": {
+   "fp": "564afc5a2d52ce86",
+   "label": "All Mishnah: Mishnah Bava Basra 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9643": {
+   "fp": "daf974d09a010c88",
+   "label": "All Mishnah: Mishnah Bava Basra 1:1-4 from Time4Mishna"
+  },
+  "R9644": {
+   "fp": "bde2e2552d0363f2",
+   "label": "All Mishnah: Mishnah Bava Basra 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9645": {
+   "fp": "4837999e8548a0ce",
+   "label": "All Mishnah: AllMishnah: Sanhedrin, shiurim by Perek from Perek 1"
+  },
+  "R9646": {
+   "fp": "752dd6e15ddce8ed",
+   "label": "All Mishnah: Mishnah Sanhedrin 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9647": {
+   "fp": "549af24d81d9d52f",
+   "label": "All Mishnah: Mishnah Sanhedrin 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9648": {
+   "fp": "821b7acc40ad6839",
+   "label": "All Mishnah: Mishnah Sanhedrin 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9649": {
+   "fp": "e509ac6258bcde9c",
+   "label": "All Mishnah: AllMishnah: Makkos, shiurim by Perek from Perek 1"
+  },
+  "R9650": {
+   "fp": "dd33235d361a3c6c",
+   "label": "All Mishnah: Mishnah Makkos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9651": {
+   "fp": "519353462e0b54ca",
+   "label": "All Mishnah: Mishnah Makkos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9652": {
+   "fp": "26e893ebee3ab006",
+   "label": "All Mishnah: Mishnah Sanhedrin 11:6, Makkos 1:1 with Shlomo Schwartz"
+  },
+  "R9653": {
+   "fp": "54b8e5c44bd35ad9",
+   "label": "All Mishnah: AllMishnah: Shevuos, shiurim by Perek from Perek 1"
+  },
+  "R9654": {
+   "fp": "7da3c33c907d90ee",
+   "label": "All Mishnah: Mishnah Shevuos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9655": {
+   "fp": "e8df54d1e3bddd06",
+   "label": "All Mishnah: Mishnah Makkos 3:16, Shevuos 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9656": {
+   "fp": "d45a2b3c6f06660e",
+   "label": "All Mishnah: Mishnah Makkos 3:14-16, Shevuos 1:1 from Time4Mishna"
+  },
+  "R9657": {
+   "fp": "0aeba83d38f86b12",
+   "label": "All Mishnah: AllMishnah: Eduyos, shiurim by Perek from Perek 1"
+  },
+  "R9658": {
+   "fp": "48ae3b63fb00f869",
+   "label": "All Mishnah: Mishnah Eduyos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9659": {
+   "fp": "d5f8bcb4595f3d3e",
+   "label": "All Mishnah: Mishnah Eduyos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9660": {
+   "fp": "9ea22a8140a0f5fd",
+   "label": "All Mishnah: Mishnah Shevuos 8:6, Eduyos 1:1-3 from Time4Mishna"
+  },
+  "R9661": {
+   "fp": "ffb60999300adb96",
+   "label": "All Mishnah: AllMishnah: Avodah Zarah, shiurim by Perek from Perek 1"
+  },
+  "R9662": {
+   "fp": "0626911dee826701",
+   "label": "All Mishnah: Mishnah Avodah Zarah 1:1 with Rabbi Joseph Dana"
+  },
+  "R9663": {
+   "fp": "eafc8c3c801b3864",
+   "label": "All Mishnah: Mishnah Eduyos 8:7, Avodah Zarah 1:1 with Rabbi Jack Abramowitz"
+  },
+  "R9664": {
+   "fp": "69c72b5b1a423824",
+   "label": "All Mishnah: Mishnah Eduyos 8:5-7, Avodah Zarah 1:1 from Time4Mishna"
+  },
+  "R9665": {
+   "fp": "b6179f8a8b4c43ca",
+   "label": "All Mishnah: AllMishnah: Avos, shiurim by Perek from Perek 1"
+  },
+  "R9666": {
+   "fp": "90a73842c8019c5b",
+   "label": "All Mishnah: Mishnah Avos 1:1 with Rabbi Moshe Schwed"
+  },
+  "R9667": {
+   "fp": "71cfcc4a5d3268ae",
+   "label": "All Mishnah: Mishnah Avodah Zarah 5:12, Avos 1:1-3 from Time4Mishna"
+  },
+  "R9668": {
+   "fp": "54080b8e80714d7b",
+   "label": "All Mishnah: AllMishnah: Horayos, shiurim by Perek from Perek 1"
+  },
+  "R9669": {
+   "fp": "c01f2dea8ad50ced",
+   "label": "All Mishnah: Mishnah Horayos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9670": {
+   "fp": "e65b32c585d2d3c5",
+   "label": "All Mishnah: Mishnah Horayos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9671": {
+   "fp": "880bc3dfb29e3af0",
+   "label": "All Mishnah: Mishnah Avos 6:1, Horayos 1:1 with Rabbi Yosef Grossman"
+  },
+  "R9672": {
+   "fp": "896b8ad4f090dd52",
+   "label": "All Mishnah: AllMishnah: Zevachim, shiurim by Perek from Perek 1"
+  },
+  "R9673": {
+   "fp": "7c3730d5e882000b",
+   "label": "All Mishnah: Mishnah Zevachim 1:1-4 from Time4Mishna"
+  },
+  "R9674": {
+   "fp": "b0f1c94e0a7aa99b",
+   "label": "All Mishnah: Mishnah Zevachim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9675": {
+   "fp": "64963c0fd760c07d",
+   "label": "All Mishnah: Mishnah Zevachim 1:1 with Rabbi Joseph Dana"
+  },
+  "R9676": {
+   "fp": "8fa73ed463f1e559",
+   "label": "All Mishnah: AllMishnah: Menachos, shiurim by Perek from Perek 1"
+  },
+  "R9677": {
+   "fp": "266b686788720c03",
+   "label": "All Mishnah: Mishnah Menachos 1:1-2 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9678": {
+   "fp": "d69551afa0e8b8dc",
+   "label": "All Mishnah: Mishnah Menachos 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9679": {
+   "fp": "62a621fd3bfabec1",
+   "label": "All Mishnah: Mishnah Menachos 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9680": {
+   "fp": "4984f984e6fe125c",
+   "label": "All Mishnah: AllMishnah: Chullin, shiurim by Perek from Perek 1"
+  },
+  "R9681": {
+   "fp": "485c02b81e8af1c4",
+   "label": "All Mishnah: Mishnah Chullin 1:1 with Rabbi Joseph Dana"
+  },
+  "R9682": {
+   "fp": "7412ddc5217a70c3",
+   "label": "All Mishnah: Mishnah Menachos 13:11, Chullin 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9683": {
+   "fp": "100c2b7e1c33c832",
+   "label": "All Mishnah: Mishnah Menachos 13:10-11, Chullin 1:1-2 from Time4Mishna"
+  },
+  "R9684": {
+   "fp": "3d1df10351d21ca1",
+   "label": "All Mishnah: AllMishnah: Bechoros, shiurim by Perek from Perek 1"
+  },
+  "R9685": {
+   "fp": "42dc32ad872db497",
+   "label": "All Mishnah: Mishnah Bechoros 1:1-4 from Time4Mishna"
+  },
+  "R9686": {
+   "fp": "9254c1475ebb3cf8",
+   "label": "All Mishnah: Mishnah Bechoros 1:1 with Rabbi Joseph Dana"
+  },
+  "R9687": {
+   "fp": "beab24855b489486",
+   "label": "All Mishnah: Mishnah Chullin 12:5, Bechoros 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9688": {
+   "fp": "476da304fc8cb14d",
+   "label": "All Mishnah: AllMishnah: Arachin, shiurim by Perek from Perek 1"
+  },
+  "R9689": {
+   "fp": "f00659a8738625a7",
+   "label": "All Mishnah: Mishnah Arachin 1:1-2 with Rabbi Jay Goldberg"
+  },
+  "R9690": {
+   "fp": "7e00785914c61b58",
+   "label": "All Mishnah: Mishnah Arachin 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9691": {
+   "fp": "58ce62a03d494f25",
+   "label": "All Mishnah: Mishnah Arachin 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9692": {
+   "fp": "2f4b22c3d8680ee2",
+   "label": "All Mishnah: AllMishnah: Temurah, shiurim by Perek from Perek 1"
+  },
+  "R9693": {
+   "fp": "11abac318e081845",
+   "label": "All Mishnah: Mishnah Temurah 1:1-2 with Rabbi Akiva Tendler"
+  },
+  "R9694": {
+   "fp": "9bef1f512e5e6cde",
+   "label": "All Mishnah: Mishnah Temurah 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9695": {
+   "fp": "b7c23dbe68ac2110",
+   "label": "All Mishnah: Mishnah Temurah 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9696": {
+   "fp": "4376ead2fad60bd6",
+   "label": "All Mishnah: AllMishnah: Kerisos, shiurim by Perek from Perek 1"
+  },
+  "R9697": {
+   "fp": "699a54c374455cb4",
+   "label": "All Mishnah: Mishnah Kerisos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9698": {
+   "fp": "2a54320048081a3a",
+   "label": "All Mishnah: Mishnah Kerisos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9699": {
+   "fp": "c361605d22cd01ad",
+   "label": "All Mishnah: Mishnah Temurah 7:6, Kerisos 1:1 with Rabbi Akiva Tendler"
+  },
+  "R9700": {
+   "fp": "2505d24d31536423",
+   "label": "All Mishnah: AllMishnah: Meilah, shiurim by Perek from Perek 1"
+  },
+  "R9701": {
+   "fp": "f417b62257528a88",
+   "label": "All Mishnah: Mishnah Meilah 1:1-2 with Rabbi Aryeh Kaplan"
+  },
+  "R9702": {
+   "fp": "0374340e08f9f77b",
+   "label": "All Mishnah: Mishnah Meilah 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9703": {
+   "fp": "bfacb90938047a24",
+   "label": "All Mishnah: Mishnah Meilah 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9704": {
+   "fp": "20153db5475b16a2",
+   "label": "All Mishnah: AllMishnah: Tamid, shiurim by Perek from Perek 1"
+  },
+  "R9705": {
+   "fp": "0542400fb5b87318",
+   "label": "All Mishnah: Mishnah Tamid 1:1-2 with Rabbi Jonah Lerner"
+  },
+  "R9706": {
+   "fp": "e20d1f05d7d91660",
+   "label": "All Mishnah: Mishnah Tamid 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9707": {
+   "fp": "700cb27c4b5c7474",
+   "label": "All Mishnah: Mishnah Tamid 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9708": {
+   "fp": "44fa1f779cc0f0a4",
+   "label": "All Mishnah: AllMishnah: Middos, shiurim by Perek from Perek 1"
+  },
+  "R9709": {
+   "fp": "d5d5c6de1efa21bc",
+   "label": "All Mishnah: Mishnah Middos 1:1-2 with Rabbi Avishai Magence"
+  },
+  "R9710": {
+   "fp": "dba0b32631f6dbab",
+   "label": "All Mishnah: Mishnah Middos 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9711": {
+   "fp": "6308d467e36c6891",
+   "label": "All Mishnah: Mishnah Middos 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9712": {
+   "fp": "dffdbb3b28a3ad75",
+   "label": "All Mishnah: AllMishnah: Kinnim, shiurim by Perek from Perek 1"
+  },
+  "R9713": {
+   "fp": "108a8b973d2d7224",
+   "label": "All Mishnah: Mishnah Kinnim 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9714": {
+   "fp": "b2eb3f1b6a4e336e",
+   "label": "All Mishnah: Mishnah Kinnim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9715": {
+   "fp": "f2d3bc6803799bf2",
+   "label": "All Mishnah: Mishnah Middos 5:2-4, Kinnim 1:1 from Time4Mishna"
+  },
+  "R9716": {
+   "fp": "966c8ffbd3f00f6c",
+   "label": "All Mishnah: AllMishnah: Keilim, shiurim by Perek from Perek 1"
+  },
+  "R9717": {
+   "fp": "b7dfc0195cc67b5c",
+   "label": "All Mishnah: Mishnah Keilim 1:1-4 from Time4Mishna"
+  },
+  "R9718": {
+   "fp": "44608778275a8883",
+   "label": "All Mishnah: Mishnah Keilim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9719": {
+   "fp": "93c4d3d2542cab67",
+   "label": "All Mishnah: Mishnah Kinnim 3:6, Keilim 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9720": {
+   "fp": "41dae36a84b01a0a",
+   "label": "All Mishnah: AllMishnah: Ohalos, shiurim by Perek from Perek 1"
+  },
+  "R9721": {
+   "fp": "1af2f373e1dca2bd",
+   "label": "All Mishnah: Mishnah Ohalos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9722": {
+   "fp": "b05bd252d075b554",
+   "label": "All Mishnah: Mishnah Keilim 30:4, Ohalos 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9723": {
+   "fp": "bca081404e383d8e",
+   "label": "All Mishnah: Mishnah Keilim 30:3-4, Ohalos 1:1-2 from Time4Mishna"
+  },
+  "R9724": {
+   "fp": "a64c157acec04368",
+   "label": "All Mishnah: AllMishnah: Negaim, shiurim by Perek from Perek 1"
+  },
+  "R9725": {
+   "fp": "61007fa860a785b2",
+   "label": "All Mishnah: Mishnah Negaim 1:1-4 from Time4Mishna"
+  },
+  "R9726": {
+   "fp": "d49742b8d8b28f59",
+   "label": "All Mishnah: Mishnah Negaim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9727": {
+   "fp": "a63fbc71785eedde",
+   "label": "All Mishnah: Mishnah Ohalos 18:10, Negaim 1:1 with Rabbi Jay Goldberg"
+  },
+  "R9728": {
+   "fp": "e81c7e28f407f29c",
+   "label": "All Mishnah: AllMishnah: Parah, shiurim by Perek from Perek 1"
+  },
+  "R9729": {
+   "fp": "520610886a762fc4",
+   "label": "All Mishnah: Mishnah Parah 1:1-2 with Rabbi David Felsenthal"
+  },
+  "R9730": {
+   "fp": "0f90c9edd20a290a",
+   "label": "All Mishnah: Mishnah Parah 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9731": {
+   "fp": "6c4db95b69dd6bd4",
+   "label": "All Mishnah: Mishnah Parah 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9732": {
+   "fp": "94d4add2f7f09569",
+   "label": "All Mishnah: AllMishnah: Taharos, shiurim by Perek from Perek 1"
+  },
+  "R9733": {
+   "fp": "aa52888cf7f776a3",
+   "label": "All Mishnah: Mishnah Taharos 1:1-2 with Rabbi David Pardo"
+  },
+  "R9734": {
+   "fp": "39c2217eabcf5e6c",
+   "label": "All Mishnah: Mishnah Taharos 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9735": {
+   "fp": "1c064f64f6ec9774",
+   "label": "All Mishnah: Mishnah Taharos 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9736": {
+   "fp": "072e9dd9d3cba4eb",
+   "label": "All Mishnah: AllMishnah: Mikvaos, shiurim by Perek from Perek 1"
+  },
+  "R9737": {
+   "fp": "9f87bdd63e709d09",
+   "label": "All Mishnah: Mishnah Mikvaos 1:1-2 with Rabbi Zvi Nussbaum"
+  },
+  "R9738": {
+   "fp": "0f577499261c96f7",
+   "label": "All Mishnah: Mishnah Taharos 10:6-8, Mikvaos 1:1 from Time4Mishna"
+  },
+  "R9739": {
+   "fp": "1261e24c447823d1",
+   "label": "All Mishnah: AllMishnah: Niddah, shiurim by Perek from Perek 1"
+  },
+  "R9740": {
+   "fp": "8b967b3416fab5c0",
+   "label": "All Mishnah: Mishnah Mikvaos 10:8, Niddah 1:1 with Rabbi Zvi Nussbaum"
+  },
+  "R9741": {
+   "fp": "28bea9a8561d1db4",
+   "label": "All Mishnah: Mishnah Mikvaos 10:7-8, Niddah 1:1-2 from Time4Mishna"
+  },
+  "R9742": {
+   "fp": "399d905bc78c2391",
+   "label": "All Mishnah: AllMishnah: Machshirin, shiurim by Perek from Perek 1"
+  },
+  "R9743": {
+   "fp": "8c8cab0bf7d7d46c",
+   "label": "All Mishnah: Mishnah Machshirin 1:1-2 with Rabbi Yaakov Taubes"
+  },
+  "R9744": {
+   "fp": "91c315a0e47de241",
+   "label": "All Mishnah: Mishnah Niddah 10:8, Machshirin 1:1-3 from Time4Mishna"
+  },
+  "R9745": {
+   "fp": "dfc9b7a6ccf0de75",
+   "label": "All Mishnah: AllMishnah: Zavim, shiurim by Perek from Perek 1"
+  },
+  "R9746": {
+   "fp": "5a8a33b36d7f8e5f",
+   "label": "All Mishnah: Mishnah Zavim 1:1-2 with Rabbi Aaron Greenberg"
+  },
+  "R9747": {
+   "fp": "8ca6eb7d96bb29f8",
+   "label": "All Mishnah: Mishnah Machshirin 6:6-8, Zavim 1:1 from Time4Mishna"
+  },
+  "R9748": {
+   "fp": "dd1e4f47bf2e959d",
+   "label": "All Mishnah: AllMishnah: Tevul Yom, shiurim by Perek from Perek 1"
+  },
+  "R9749": {
+   "fp": "62ceaa216432ef91",
+   "label": "All Mishnah: Mishnah Tevul Yom 1:1-2 with Rabbi Micah Greenland"
+  },
+  "R9750": {
+   "fp": "485530c3b84180e0",
+   "label": "All Mishnah: Mishnah Zavim 5:10-12, Tevul Yom 1:1 from Time4Mishna"
+  },
+  "R9751": {
+   "fp": "80aaf5d1c7ce062d",
+   "label": "All Mishnah: AllMishnah: Yadayim, shiurim by Perek from Perek 1"
+  },
+  "R9752": {
+   "fp": "0cc4dafc4e2cdfb1",
+   "label": "All Mishnah: Mishnah Yadayim 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9753": {
+   "fp": "4cb1f242a1bb5959",
+   "label": "All Mishnah: Mishnah Tevul Yom 4:7, Yadayim 1:1-3 from Time4Mishna"
+  },
+  "R9754": {
+   "fp": "b5adb34b20895e21",
+   "label": "All Mishnah: AllMishnah: Uktzin, shiurim by Perek from Perek 1"
+  },
+  "R9755": {
+   "fp": "d26b897870bc087d",
+   "label": "All Mishnah: Mishnah Uktzin 1:1-2 with Rabbi Zvi Nussbaum"
+  },
+  "R9756": {
+   "fp": "bc9e185d9f6bdf8b",
+   "label": "All Mishnah: Mishnah Yadayim 4:6-8, Uktzin 1:1 from Time4Mishna"
+  },
+  "R9757": {
+   "fp": "6904c250656252d5",
+   "label": "Inside Chassidus: Inside Chassidus: Tanya, text-based classes"
+  },
+  "R9758": {
+   "fp": "c12c1c35aff3bcb1",
+   "label": "Inside Chassidus: Inside Chassidus: Chitas Tanya, regular year"
+  },
+  "R9759": {
+   "fp": "31fc12d56df66920",
+   "label": "Inside Chassidus: Inside Chassidus: Tanya summaries, regular year"
+  },
+  "R9760": {
+   "fp": "c82ae2b3759488ea",
+   "label": "Inside Chassidus: Inside Chassidus: Tanya lectures"
+  },
+  "R9761": {
+   "fp": "c4142921fa4c683d",
+   "label": "Inside Chassidus: Inside Chassidus: Torah Ohr, Sefer Bereishis"
+  },
+  "R9762": {
+   "fp": "0546baf4fef0bbac",
+   "label": "Inside Chassidus: Inside Chassidus: Torah Ohr, Sefer Shemos"
+  },
+  "R9763": {
+   "fp": "abf4e9d6ef04c830",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Torah, Sefer Vayikra"
+  },
+  "R9764": {
+   "fp": "290cce76d3e0fb6f",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Torah, Sefer Bamidbar"
+  },
+  "R9765": {
+   "fp": "a9e3cc7409c5f555",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Torah, Sefer Devarim"
+  },
+  "R9766": {
+   "fp": "2220b5400af0753a",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Torah, Shir Hashirim"
+  },
+  "R9767": {
+   "fp": "91c32cbd8b0c6544",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Shoresh Mitzvas HaTefillah"
+  },
+  "R9768": {
+   "fp": "3f956a5f6d54fd77",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Mitzvas Vidui UTeshuvah"
+  },
+  "R9769": {
+   "fp": "a0a1c18f5df909b7",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Lo Sisna and Ahavas Yisroel"
+  },
+  "R9770": {
+   "fp": "45d5aa2d632e1bad",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Mitzvas Achdus Hashem"
+  },
+  "R9771": {
+   "fp": "4f9f396eeb2ad7f8",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Mitzvas Minui Melech"
+  },
+  "R9772": {
+   "fp": "0f976965c13017d3",
+   "label": "Inside Chassidus: Inside Chassidus: Hemshech Samech Vov, earliest series"
+  },
+  "R9773": {
+   "fp": "99aa0acc8c11715d",
+   "label": "Inside Chassidus: Inside Chassidus: Hemshech Samech Vov, third round, in depth"
+  },
+  "R9774": {
+   "fp": "bee1f38b3c826350",
+   "label": "Inside Chassidus: Inside Chassidus: Hemshech Ayin Beis"
+  },
+  "R9775": {
+   "fp": "cad129baf4d77213",
+   "label": "Inside Chassidus: Inside Chassidus: Basi LeGani of the Frierdiker Rebbe"
+  },
+  "R9776": {
+   "fp": "2f909937493d3720",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Sichos by volume"
+  },
+  "R9777": {
+   "fp": "9a67bab99f409aef",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Sichos, a complete Sicha in one class"
+  },
+  "R9778": {
+   "fp": "7084c911aabb5b19",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Sichos learned at length"
+  },
+  "R9779": {
+   "fp": "9f8922e61a5f5f3c",
+   "label": "Inside Chassidus: Inside Chassidus: Sichos from Toras Menachem"
+  },
+  "R9780": {
+   "fp": "4b04e9ae5e34e043",
+   "label": "Inside Chassidus: Inside Chassidus: Sefer HaSichos"
+  },
+  "R9781": {
+   "fp": "3b99e08cac6b5af9",
+   "label": "Inside Chassidus: Inside Chassidus: Maamarim of the Rebbe by year"
+  },
+  "R9782": {
+   "fp": "25ae40a9c9445ce8",
+   "label": "Inside Chassidus: Inside Chassidus: Sefer HaMaamarim Melukat"
+  },
+  "R9783": {
+   "fp": "bef6265ab358e170",
+   "label": "Inside Chassidus: Inside Chassidus: Basi LeGani of the Rebbe"
+  },
+  "R9784": {
+   "fp": "f7ea191bd7c255e0",
+   "label": "Inside Chassidus: Inside Chassidus: Selected Maamarim of the Rebbe, long version"
+  },
+  "R9785": {
+   "fp": "13bc73bbaba6ae83",
+   "label": "Inside Chassidus: Inside Chassidus: Hayom Yom"
+  },
+  "R9786": {
+   "fp": "50b59bcf8c38aa3a",
+   "label": "Inside Chassidus: Inside Chassidus: The Tefillos explained in the order of the Siddur"
+  },
+  "R9787": {
+   "fp": "1c42e4d6d6942081",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Bereishis"
+  },
+  "R9788": {
+   "fp": "8fb86b139b42a5a1",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Shemos"
+  },
+  "R9789": {
+   "fp": "8026158dbaf7eb19",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Vayikra"
+  },
+  "R9790": {
+   "fp": "8fa5ff0347ba3263",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Bamidbar"
+  },
+  "R9791": {
+   "fp": "c3f52b68e7c3244c",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Devarim"
+  },
+  "R9792": {
+   "fp": "999339800e07fbf8",
+   "label": "Chassidus Applied: Rabbi Simon Jacobson: Ayin Beis, chapter by chapter"
+  },
+  "R9793": {
+   "fp": "316fd9c40fb83a71",
+   "label": "Chassidus Applied: Rabbi Simon Jacobson: Hemshech Samech Vov"
+  },
+  "R9794": {
+   "fp": "33f0e3fb1c012bc0",
+   "label": "Chassidus Applied: Rabbi Simon Jacobson: Tanya Applied"
+  },
+  "R9800": {
+   "fp": "8c14aad37280b36b",
+   "label": "Chabad.org: Brachos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9801": {
+   "fp": "bbcfbd798d07d325",
+   "label": "Chabad.org: Shabbos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9802": {
+   "fp": "f9d9f2762b1e74e6",
+   "label": "Chabad.org: Eruvin with Rabbi Avraham Meyer Zajac"
+  },
+  "R9803": {
+   "fp": "3351d29cf08e112c",
+   "label": "Chabad.org: Pesachim with Rabbi Avraham Meyer Zajac"
+  },
+  "R9804": {
+   "fp": "d79a0d44a63300f6",
+   "label": "Chabad.org: Yoma with Rabbi Avraham Meyer Zajac"
+  },
+  "R9805": {
+   "fp": "868bef533f52eac4",
+   "label": "Chabad.org: Sukkah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9806": {
+   "fp": "8c2432435aa966cf",
+   "label": "Chabad.org: Beitzah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9807": {
+   "fp": "5e20219f190bc918",
+   "label": "Chabad.org: Rosh Hashanah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9808": {
+   "fp": "24175c953f9e59db",
+   "label": "Chabad.org: Taanis with Rabbi Avraham Meyer Zajac"
+  },
+  "R9809": {
+   "fp": "50d58e4491a8d8d0",
+   "label": "Chabad.org: Megillah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9810": {
+   "fp": "757a97b7c64d599f",
+   "label": "Chabad.org: Moed Katan with Rabbi Avraham Meyer Zajac"
+  },
+  "R9811": {
+   "fp": "92bdce831ac8f1f3",
+   "label": "Chabad.org: Chagigah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9812": {
+   "fp": "c4cc06b473445a83",
+   "label": "Chabad.org: Yevamos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9813": {
+   "fp": "81e6abe1972d4d15",
+   "label": "Chabad.org: Kesubos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9814": {
+   "fp": "e70908659f50e060",
+   "label": "Chabad.org: Nedarim with Rabbi Avraham Meyer Zajac"
+  },
+  "R9815": {
+   "fp": "10c316f4bf6750cb",
+   "label": "Chabad.org: Sotah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9816": {
+   "fp": "2c39cbdc78ff3520",
+   "label": "Chabad.org: Gittin with Rabbi Avraham Meyer Zajac"
+  },
+  "R9817": {
+   "fp": "3d0b04746f963de9",
+   "label": "Chabad.org: Kiddushin with Rabbi Avraham Meyer Zajac"
+  },
+  "R9818": {
+   "fp": "bee7e14c396b5c8d",
+   "label": "Chabad.org: Bava Kamma with Rabbi Avraham Meyer Zajac"
+  },
+  "R9819": {
+   "fp": "b3c188bf27141981",
+   "label": "Chabad.org: Shekalim with Rabbi Avraham Meyer Zajac"
+  },
+  "R9820": {
+   "fp": "64aad26c81e31561",
+   "label": "Kol Avrohom: Brachos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9821": {
+   "fp": "d7616d3eceb9c930",
+   "label": "Kol Avrohom: Shabbos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9822": {
+   "fp": "03a815d7b69f558f",
+   "label": "Kol Avrohom: Eruvin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9823": {
+   "fp": "11e5957568999226",
+   "label": "Kol Avrohom: Pesachim in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9824": {
+   "fp": "21104f22fe1bb794",
+   "label": "Kol Avrohom: Yoma in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9825": {
+   "fp": "ab35b9e0db8fa2cb",
+   "label": "Kol Avrohom: Sukkah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9826": {
+   "fp": "1ffc8194fe3ce08f",
+   "label": "Kol Avrohom: Beitzah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9827": {
+   "fp": "28a4cd080285fbd6",
+   "label": "Kol Avrohom: Rosh Hashanah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9828": {
+   "fp": "1e85dce20fa22adf",
+   "label": "Kol Avrohom: Taanis in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9829": {
+   "fp": "ccdc7be3a3d5a12d",
+   "label": "Kol Avrohom: Megillah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9830": {
+   "fp": "e08882d784a727b9",
+   "label": "Kol Avrohom: Moed Katan in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9831": {
+   "fp": "4cb6b12d471722c0",
+   "label": "Kol Avrohom: Chagigah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9832": {
+   "fp": "71e13fba9235624c",
+   "label": "Kol Avrohom: Yevamos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9833": {
+   "fp": "9613e8e1cc603716",
+   "label": "Kol Avrohom: Kesubos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9834": {
+   "fp": "3f5252106e5ae364",
+   "label": "Kol Avrohom: Nedarim in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9835": {
+   "fp": "0a0e948be805d53f",
+   "label": "Kol Avrohom: Nazir in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9836": {
+   "fp": "6dbb491a73522e5a",
+   "label": "Kol Avrohom: Sotah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9837": {
+   "fp": "e03e632662c05432",
+   "label": "Kol Avrohom: Gittin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9838": {
+   "fp": "7e5d0ee71ac3f33c",
+   "label": "Kol Avrohom: Kiddushin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9839": {
+   "fp": "500515b9f168aae1",
+   "label": "Kol Avrohom: Bava Kamma in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9840": {
+   "fp": "e648c32b8c4972e7",
+   "label": "Kol Avrohom: Bava Metzia in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9841": {
+   "fp": "39e1e949431dc7ba",
+   "label": "Kol Avrohom: Bava Basra in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9842": {
+   "fp": "3df454464b9767c3",
+   "label": "Kol Avrohom: Sanhedrin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9843": {
+   "fp": "6ec6b8bc359d51f3",
+   "label": "Kol Avrohom: Makkos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9844": {
+   "fp": "f0380f8979889a3c",
+   "label": "Kol Avrohom: Shevuos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9845": {
+   "fp": "a4dae0bd9c0504a6",
+   "label": "Kol Avrohom: Avodah Zarah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9846": {
+   "fp": "a35e6fe11f6a4fa4",
+   "label": "Kol Avrohom: Horayos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9847": {
+   "fp": "1ed6f584a9693df2",
+   "label": "Kol Avrohom: Zevachim in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9848": {
+   "fp": "54a54af85ac363f4",
+   "label": "Kol Avrohom: Menachos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9849": {
+   "fp": "40099f3ea7dc5679",
+   "label": "Kol Avrohom: Chullin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9850": {
+   "fp": "eb6063dd898042ed",
+   "label": "Kol Avrohom: Bechoros in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9851": {
+   "fp": "e6368dfad38158e2",
+   "label": "Kol Avrohom: Arachin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9852": {
+   "fp": "83fa041181fbb0de",
+   "label": "Kol Avrohom: Temurah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9853": {
+   "fp": "39eb059d4ac0b427",
+   "label": "Kol Avrohom: Kerisos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9854": {
+   "fp": "5ba93d5415d02891",
+   "label": "Kol Avrohom: Meilah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9855": {
+   "fp": "b4b835308d665fa1",
+   "label": "Kol Avrohom: Niddah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9856": {
+   "fp": "4d554ab7bed07eb8",
+   "label": "Yerushalmi Shiur: Yerushalmi Brachos with Yisrael Bankier"
+  },
+  "R9857": {
+   "fp": "1beec4940f103388",
+   "label": "Yerushalmi Shiur: Yerushalmi Peah with Yisrael Bankier"
+  },
+  "R9858": {
+   "fp": "973a25895915caab",
+   "label": "Yerushalmi Shiur: Yerushalmi Demai with Yisrael Bankier"
+  },
+  "R9859": {
+   "fp": "d717b690ed6974b1",
+   "label": "Yerushalmi Shiur: Yerushalmi Kilayim with Yisrael Bankier"
+  },
+  "R9860": {
+   "fp": "3b632d2763128d52",
+   "label": "Yerushalmi Shiur: Yerushalmi Sheviis with Yisrael Bankier"
+  },
+  "R9861": {
+   "fp": "aca6d1f39b9e64a6",
+   "label": "Yerushalmi Shiur: Yerushalmi Terumos with Yisrael Bankier"
+  },
+  "R9862": {
+   "fp": "f4d54eece5aae830",
+   "label": "Yerushalmi Shiur: Yerushalmi Maasros with Yisrael Bankier"
+  },
+  "R9863": {
+   "fp": "b1a4697b612e1678",
+   "label": "Yerushalmi Shiur: Yerushalmi Maaser Sheni with Yisrael Bankier"
+  },
+  "R9864": {
+   "fp": "36952d1c7b66e9d9",
+   "label": "Yerushalmi Shiur: Yerushalmi Challah with Yisrael Bankier"
+  },
+  "R9865": {
+   "fp": "d4064e56f758eb05",
+   "label": "Yerushalmi Shiur: Yerushalmi Orlah with Yisrael Bankier"
+  },
+  "R9866": {
+   "fp": "2e9ed7c326586e81",
+   "label": "Yerushalmi Shiur: Yerushalmi Bikkurim with Yisrael Bankier"
+  },
+  "R9867": {
+   "fp": "b75a9e4988fefd8d",
+   "label": "Yerushalmi Shiur: Yerushalmi Shabbos with Yisrael Bankier"
+  },
+  "R9868": {
+   "fp": "9d52f1620d7ff29f",
+   "label": "Yerushalmi Shiur: Yerushalmi Eruvin with Yisrael Bankier"
+  },
+  "R9869": {
+   "fp": "ae2400152564a2b0",
+   "label": "Yerushalmi Shiur: Yerushalmi Pesachim with Yisrael Bankier"
+  },
+  "R9870": {
+   "fp": "46354a4a447db33b",
+   "label": "Yerushalmi Shiur: Yerushalmi Shekalim with Yisrael Bankier"
+  },
+  "R9871": {
+   "fp": "2e0f576faec835f6",
+   "label": "Yerushalmi Shiur: Yerushalmi Yoma with Yisrael Bankier"
+  },
+  "R9872": {
+   "fp": "6a851416a81e3f26",
+   "label": "Yerushalmi Shiur: Yerushalmi Sukkah with Yisrael Bankier"
+  },
+  "R9873": {
+   "fp": "9695ba82826f74ef",
+   "label": "Yerushalmi Shiur: Yerushalmi Beitzah with Yisrael Bankier"
+  },
+  "R9874": {
+   "fp": "42397a3c7dbef6d1",
+   "label": "Yerushalmi Shiur: Yerushalmi Rosh Hashanah with Yisrael Bankier"
+  },
+  "R9875": {
+   "fp": "fd61e9dac15bafb6",
+   "label": "Yerushalmi Shiur: Yerushalmi Taanis with Yisrael Bankier"
+  },
+  "R9876": {
+   "fp": "61db7f81d9d7ebfb",
+   "label": "Yerushalmi Shiur: Yerushalmi Megillah with Yisrael Bankier"
+  },
+  "R9877": {
+   "fp": "68c9eb2425b5cc99",
+   "label": "Yerushalmi Shiur: Yerushalmi Moed Katan with Yisrael Bankier"
+  },
+  "R9878": {
+   "fp": "1e6108689cc3f2c5",
+   "label": "Yerushalmi Shiur: Yerushalmi Chagigah with Yisrael Bankier"
+  },
+  "R9879": {
+   "fp": "8a5cd927f25157b6",
+   "label": "Yerushalmi Shiur: Yerushalmi Yevamos with Yisrael Bankier"
+  },
+  "R9880": {
+   "fp": "79bdd06697d9c804",
+   "label": "Yerushalmi Shiur: Yerushalmi Kesubos with Yisrael Bankier"
+  },
+  "R9881": {
+   "fp": "37444f7044cb5f07",
+   "label": "Yerushalmi Shiur: Yerushalmi Nedarim with Yisrael Bankier"
+  },
+  "R9882": {
+   "fp": "cca5353144078211",
+   "label": "Yerushalmi Shiur: Yerushalmi Nazir with Yisrael Bankier"
+  },
+  "R9883": {
+   "fp": "a420a3d99043eda1",
+   "label": "Yerushalmi Shiur: Yerushalmi Sotah with Yisrael Bankier"
+  },
+  "R9884": {
+   "fp": "e4bf9ea7d462c919",
+   "label": "Yerushalmi Shiur: Yerushalmi Gittin with Yisrael Bankier"
+  },
+  "R9885": {
+   "fp": "2ac46bd2eaf7c5e3",
+   "label": "Yerushalmi Shiur: Yerushalmi Kiddushin with Yisrael Bankier"
+  },
+  "R9886": {
+   "fp": "f789e4691e286ac2",
+   "label": "Yerushalmi Shiur: Yerushalmi Bava Kamma with Yisrael Bankier"
+  },
+  "R9887": {
+   "fp": "cdcdf197b5035625",
+   "label": "Yerushalmi Shiur: Yerushalmi Bava Metzia with Yisrael Bankier"
+  },
+  "R9888": {
+   "fp": "575cab94f94747c7",
+   "label": "Yerushalmi Shiur: Yerushalmi Bava Basra with Yisrael Bankier"
+  },
+  "R9889": {
+   "fp": "21dc74773cbad0fa",
+   "label": "Yerushalmi Shiur: Yerushalmi Sanhedrin with Yisrael Bankier"
+  },
+  "R9890": {
+   "fp": "1f919d9a44bd442a",
+   "label": "Yerushalmi Shiur: Yerushalmi Makkos with Yisrael Bankier"
+  },
+  "R9891": {
+   "fp": "638569ebeccdac6e",
+   "label": "Yerushalmi Shiur: Yerushalmi Shevuos with Yisrael Bankier"
+  },
+  "R9892": {
+   "fp": "500ec4d4394d7615",
+   "label": "Yerushalmi Shiur: Yerushalmi Avodah Zarah with Yisrael Bankier"
+  },
+  "R9893": {
+   "fp": "278faeb670dcadef",
+   "label": "Yerushalmi Shiur: Yerushalmi Horayos with Yisrael Bankier"
+  },
+  "R9894": {
+   "fp": "388abc2b98eaf22d",
+   "label": "Yerushalmi Shiur: Yerushalmi Niddah with Yisrael Bankier"
+  },
+  "R9895": {
+   "fp": "cdb57e07e7dd659e",
+   "label": "Chabad.org: Nazir with Rabbi Avraham Meyer Zajac"
+  },
+  "R9896": {
+   "fp": "2c27ee3aa32c6545",
+   "label": "Chabad.org: Bava Metzia with Rabbi Avraham Meyer Zajac"
+  },
+  "R9897": {
+   "fp": "a958ba96bf6ecd59",
+   "label": "Chabad.org: Bava Basra with Rabbi Avraham Meyer Zajac"
+  },
+  "R9898": {
+   "fp": "7f786dc8a4d56bc3",
+   "label": "Chabad.org: Sanhedrin with Rabbi Avraham Meyer Zajac"
+  },
+  "R9899": {
+   "fp": "0f0c13408aa0d297",
+   "label": "Chabad.org: Makkos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9900": {
+   "fp": "eba8f8c62d7742f6",
+   "label": "Chabad.org: Shevuos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9901": {
+   "fp": "50d5a7cdd98ecdea",
+   "label": "Chabad.org: Avodah Zarah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9902": {
+   "fp": "4421202992e4c958",
+   "label": "Chabad.org: Horayos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9903": {
+   "fp": "c524562874f96734",
+   "label": "Chabad.org: Zevachim with Rabbi Avraham Meyer Zajac"
+  },
+  "R9904": {
+   "fp": "e630ef6db7c0c97a",
+   "label": "Chabad.org: Menachos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9905": {
+   "fp": "754a6d993fbcd920",
+   "label": "Chabad.org: Chullin with Rabbi Avraham Meyer Zajac"
+  },
+  "R9906": {
+   "fp": "b1f4ae4fd6a08175",
+   "label": "Chabad.org: Bechoros with Rabbi Avraham Meyer Zajac"
+  },
+  "R9907": {
+   "fp": "d888637f16d581e0",
+   "label": "Chabad.org: Arachin with Rabbi Avraham Meyer Zajac"
+  },
+  "R9908": {
+   "fp": "fbe9dd670dd268ad",
+   "label": "Chabad.org: Temurah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9909": {
+   "fp": "f137177167b8e7db",
+   "label": "Chabad.org: Kerisos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9910": {
+   "fp": "061efc2f043636be",
+   "label": "Chabad.org: Meilah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9911": {
+   "fp": "95194cf61d14916c",
+   "label": "Chabad.org: Niddah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9912": {
+   "fp": "abb2e57a76c694a0",
+   "label": "Chabad.org: Yerushalmi Brachos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9913": {
+   "fp": "db61b25076a04deb",
+   "label": "Chabad.org: Yerushalmi Peah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9914": {
+   "fp": "5001723bcc537cac",
+   "label": "Chabad.org: Yerushalmi Demai with Rabbi Avraham Meyer Zajac"
+  },
+  "R9915": {
+   "fp": "39939706b5b1b94a",
+   "label": "Chabad.org: Yerushalmi Kilayim with Rabbi Avraham Meyer Zajac"
+  },
+  "R9916": {
+   "fp": "5bae7deea4008aee",
+   "label": "Chabad.org: Yerushalmi Sheviis with Rabbi Avraham Meyer Zajac"
+  },
+  "R9917": {
+   "fp": "d9bf29fab981d6d7",
+   "label": "Chabad.org: Yerushalmi Terumos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9918": {
+   "fp": "62fb1e30f21de8a8",
+   "label": "All Daf: Yerushalmi Brachos 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9919": {
+   "fp": "a7f4e5db24bc68fb",
+   "label": "All Daf: Yerushalmi Brachos 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9920": {
+   "fp": "58e1f596e92a4da6",
+   "label": "All Daf: Yerushalmi Brachos 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9921": {
+   "fp": "73a3a29f961e30b4",
+   "label": "All Daf: Yerushalmi Brachos 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9922": {
+   "fp": "1c8eb3d17d375973",
+   "label": "All Daf: Yerushalmi Peah 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9923": {
+   "fp": "89af9d8877b77eb0",
+   "label": "All Daf: Yerushalmi Peah 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9924": {
+   "fp": "b98e4768901d470a",
+   "label": "All Daf: Yerushalmi Peah 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9925": {
+   "fp": "b828a771d0097b97",
+   "label": "All Daf: Yerushalmi Peah 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9926": {
+   "fp": "bab70bd3aa34dea8",
+   "label": "All Daf: Yerushalmi Demai 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9927": {
+   "fp": "510daf0633f54ac2",
+   "label": "All Daf: Yerushalmi Demai 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9928": {
+   "fp": "9dfe255443580048",
+   "label": "All Daf: Yerushalmi Demai 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9929": {
+   "fp": "f456d8dff4520c4b",
+   "label": "All Daf: Yerushalmi Demai 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9930": {
+   "fp": "3a19eba3fc157d31",
+   "label": "All Daf: Yerushalmi Kilayim 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9931": {
+   "fp": "e134f38d03b2840b",
+   "label": "All Daf: Yerushalmi Kilayim 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9932": {
+   "fp": "47472b245a2c42c4",
+   "label": "All Daf: Yerushalmi Kilayim 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9933": {
+   "fp": "0e2582021f15219b",
+   "label": "All Daf: Yerushalmi Kilayim 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9934": {
+   "fp": "cd7c52d3da372a17",
+   "label": "All Daf: Yerushalmi Sheviis 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9935": {
+   "fp": "80568bd8d74f7a95",
+   "label": "All Daf: Yerushalmi Sheviis 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9936": {
+   "fp": "eb5f24ad39370b67",
+   "label": "All Daf: Yerushalmi Sheviis 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9937": {
+   "fp": "63827355a7ab0356",
+   "label": "All Daf: Yerushalmi Terumos 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9938": {
+   "fp": "ef03a559e756ba9e",
+   "label": "All Daf: Yerushalmi Terumos 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9939": {
+   "fp": "6379b81a2d5e9642",
+   "label": "All Daf: Yerushalmi Terumos 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9940": {
+   "fp": "1feee232eefd1aee",
+   "label": "All Daf: Yerushalmi Terumos 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9941": {
+   "fp": "9369a8119fba9755",
+   "label": "All Daf: Yerushalmi Maasros 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9942": {
+   "fp": "7aedb405bcb9d9a7",
+   "label": "All Daf: Yerushalmi Maasros 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9943": {
+   "fp": "dea99422ccfb8c47",
+   "label": "All Daf: Yerushalmi Maasros 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9944": {
+   "fp": "c4248bbcbb0ddc54",
+   "label": "All Daf: Yerushalmi Maaser Sheni 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9945": {
+   "fp": "48ce5b196b2b4590",
+   "label": "All Daf: Yerushalmi Maaser Sheni 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9946": {
+   "fp": "ceda9ba9c28a2601",
+   "label": "All Daf: Yerushalmi Maaser Sheni 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9947": {
+   "fp": "4fe9dc19db2ccd20",
+   "label": "All Daf: Yerushalmi Maaser Sheni 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9948": {
+   "fp": "7861944fa7217180",
+   "label": "All Daf: Yerushalmi Challah 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9949": {
+   "fp": "006d98629624eeeb",
+   "label": "All Daf: Yerushalmi Challah 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9950": {
+   "fp": "c70e68dc0cdf25a6",
+   "label": "All Daf: Yerushalmi Challah 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9951": {
+   "fp": "8537c5b5d1d86b9e",
+   "label": "All Daf: Yerushalmi Challah 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9952": {
+   "fp": "c94d49bdd148b178",
+   "label": "All Daf: Yerushalmi Orlah 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9953": {
+   "fp": "87a38239c883a298",
+   "label": "All Daf: Yerushalmi Orlah 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9954": {
+   "fp": "3d415151275c9f15",
+   "label": "All Daf: Yerushalmi Orlah 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9955": {
+   "fp": "8ed701f5a50f8cde",
+   "label": "All Daf: Yerushalmi Orlah 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9956": {
+   "fp": "00221bae2e18746e",
+   "label": "All Daf: Yerushalmi Bikkurim 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9957": {
+   "fp": "b6d4e46665d4a044",
+   "label": "All Daf: Yerushalmi Bikkurim 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R9958": {
+   "fp": "df648fb9e1497c0b",
+   "label": "All Daf: Yerushalmi Bikkurim 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9959": {
+   "fp": "3e5faaa170aa060f",
+   "label": "All Daf: Yerushalmi Bikkurim 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9960": {
+   "fp": "db7b61453a29a829",
+   "label": "All Daf: Yerushalmi Bikkurim 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9961": {
+   "fp": "deaa6067a76929f3",
+   "label": "All Daf: Yerushalmi Shabbos 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9962": {
+   "fp": "6cf8c37cd72839f2",
+   "label": "All Daf: Yerushalmi Shabbos 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R9963": {
+   "fp": "612f6eb50e8aa157",
+   "label": "All Daf: Yerushalmi Shabbos 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9964": {
+   "fp": "63aea3fe97852c0c",
+   "label": "All Daf: Yerushalmi Shabbos 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9965": {
+   "fp": "d148af08576bbf81",
+   "label": "All Daf: Yerushalmi Shabbos 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9966": {
+   "fp": "49021e82c7743b02",
+   "label": "All Daf: Yerushalmi Eruvin 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9967": {
+   "fp": "3a0a53744b0d547b",
+   "label": "All Daf: Yerushalmi Eruvin 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R9968": {
+   "fp": "d749e6fdb3c50491",
+   "label": "All Daf: Yerushalmi Eruvin 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9969": {
+   "fp": "1a0f9128ae65c303",
+   "label": "All Daf: Yerushalmi Eruvin 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9970": {
+   "fp": "cba8116c9cca6bce",
+   "label": "All Daf: Yerushalmi Eruvin 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9971": {
+   "fp": "7a31fbeabb40a0e4",
+   "label": "All Daf: Yerushalmi Pesachim 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9972": {
+   "fp": "37464168ed905e49",
+   "label": "All Daf: Yerushalmi Pesachim 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R9973": {
+   "fp": "a3d06ab0e7bf6f07",
+   "label": "All Daf: Yerushalmi Pesachim 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9974": {
+   "fp": "17c2c581bbe7d581",
+   "label": "All Daf: Yerushalmi Pesachim 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9975": {
+   "fp": "a210f80aabb44e62",
+   "label": "All Daf: Yerushalmi Pesachim 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9976": {
+   "fp": "64fc9b5c91b3a618",
+   "label": "All Daf: Yerushalmi Shekalim 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9977": {
+   "fp": "802ebe45ec17ff2b",
+   "label": "All Daf: Yerushalmi Shekalim 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R9978": {
+   "fp": "d2daed7f61e99873",
+   "label": "All Daf: Yerushalmi Shekalim 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9979": {
+   "fp": "7da0f3039790f39f",
+   "label": "All Daf: Yerushalmi Shekalim 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9980": {
+   "fp": "e4ff7250c171b1ac",
+   "label": "All Daf: Yerushalmi Shekalim 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9981": {
+   "fp": "ca8e21c53bcc1bd7",
+   "label": "All Daf: Yerushalmi Yoma 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9982": {
+   "fp": "950f6de958ea5d51",
+   "label": "All Daf: Yerushalmi Yoma 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R9983": {
+   "fp": "035a359d29f9cf0b",
+   "label": "All Daf: Yerushalmi Yoma 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9984": {
+   "fp": "d241cbdd9a2ffdfb",
+   "label": "All Daf: Yerushalmi Yoma 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9985": {
+   "fp": "26034308da84869d",
+   "label": "All Daf: Yerushalmi Yoma 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9986": {
+   "fp": "51e1e5efd8e902bc",
+   "label": "All Daf: Yerushalmi Sukkah 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9987": {
+   "fp": "53e7d6d4c511c422",
+   "label": "All Daf: Yerushalmi Sukkah 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R9988": {
+   "fp": "f1ed0d5eacdfbf37",
+   "label": "All Daf: Yerushalmi Sukkah 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9989": {
+   "fp": "6a733cb1957821e0",
+   "label": "All Daf: Yerushalmi Sukkah 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9990": {
+   "fp": "2e90ef656674a769",
+   "label": "All Daf: Yerushalmi Beitzah 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9991": {
+   "fp": "f29bab2b89ce0cf6",
+   "label": "All Daf: Yerushalmi Beitzah 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R9992": {
+   "fp": "5447cdc04895bc96",
+   "label": "All Daf: Yerushalmi Beitzah 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9993": {
+   "fp": "023cbd0b4eebdd49",
+   "label": "All Daf: Yerushalmi Beitzah 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9994": {
+   "fp": "772867f3d0d59258",
+   "label": "All Daf: Yerushalmi Beitzah 2 with Rabbi Shalom Rosner (opening lesson of the series)"
+  },
+  "R9995": {
+   "fp": "242cf45367779eaa",
+   "label": "All Daf: Yerushalmi Rosh Hashanah 2 with Rabbi Yechezkel Hartman (opening lesson of the series)"
+  },
+  "R9996": {
+   "fp": "bd299187ce1ad562",
+   "label": "All Daf: Yerushalmi Rosh Hashanah 2 with Rabbi Yumi Kleinbart (opening lesson of the series)"
+  },
+  "R9997": {
+   "fp": "d983feb302387bbe",
+   "label": "All Daf: Yerushalmi Rosh Hashanah 2 with Rabbi Zecharia Resnik (opening lesson of the series)"
+  },
+  "R9998": {
+   "fp": "0f5f6560e7f51b21",
+   "label": "All Daf: Yerushalmi Rosh Hashanah 2 with Rabbi Chaim Aryeh Zev Ginzberg (opening lesson of the series)"
+  },
+  "R9999": {
+   "fp": "fa7e7d2f1b89ad5f",
+   "label": "All Daf: Yerushalmi Rosh Hashanah 2 with Rabbi Shalom Rosner (opening lesson of the series)"
   }
  }
 }

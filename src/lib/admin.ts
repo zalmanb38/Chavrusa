@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 
 /**
  * Server-side gate for every admin route. Signed-out visitors go to login;
@@ -13,10 +13,7 @@ import { createClient } from "@/lib/supabase/server";
  * would come back empty.
  */
 export async function requireAdmin(locale: string) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuth();
 
   if (!user) {
     redirect({ href: "/login", locale });

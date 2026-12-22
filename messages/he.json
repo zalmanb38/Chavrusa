@@ -75,6 +75,25 @@
     "themeToDark": "מעבר למצב כהה",
     "themeToLight": "מעבר למצב בהיר"
   },
+  "InAppNotifications": {
+    "bell": "התראות",
+    "bellWithCount": "{count, plural, one {התראות, אחת דורשת את תשומת לבך} two {התראות, שתיים דורשות את תשומת לבך} other {התראות, # דורשות את תשומת לבך}}",
+    "bellUnavailable": "ההתראות אינן זמינות כרגע",
+    "title": "התראות",
+    "needsTitle": "דורש את תשומת לבך",
+    "requestRow": "התקבלה בקשת חברותא מאת {name}",
+    "messageRow": "{count, plural, one {הודעה חדשה אחת מאת {name}} two {שתי הודעות חדשות מאת {name}} other {# הודעות חדשות מאת {name}}}",
+    "sessionRow": "התקבלה הצעה לזמן לימוד מאת {name}",
+    "upcomingTitle": "מפגשי לימוד קרובים",
+    "upcomingRow": "לימוד עם {name}, {time}",
+    "caughtUp": "אין התראות חדשות.",
+    "browse": "חיפוש חברותא",
+    "noUpcoming": "אין מפגשי לימוד בשבעת הימים הקרובים.",
+    "error": "לא הצלחנו לטעון את ההתראות. נסו שוב.",
+    "retry": "ניסיון חוזר",
+    "settings": "הגדרות התראות",
+    "newItem": "חדש"
+  },
   "Auth": {
     "loginTitle": "ברוכים הבאים",
     "signupTitle": "פתיחת חשבון",
@@ -358,7 +377,9 @@
     "nearExcluded": "{count, plural, one {לומד אחד לא נכלל בחיפוש לפי מרחק} two {# לומדים לא נכללו בחיפוש לפי מרחק} other {# לומדים לא נכללו בחיפוש לפי מרחק}} מכיוון שהעיר שלהם אינה עיר שניתן למקם על המפה.",
     "withinMiles": "עד {miles} מייל",
     "nSelected": "{count, plural, one {נבחר #} two {נבחרו #} other {נבחרו #}}",
+    "showMore": "הצג עוד",
     "resultCount": "{count, plural, one {אדם אחד מתאים לסינון} two {# אנשים מתאימים לסינון} other {# אנשים מתאימים לסינון}}",
+    "resultCountApprox": "כ־{count, number} אנשים מתאימים לסינון",
     "filteringBy": "מסננים לפי",
     "removeFilter": "הסרת המסנן",
     "clearAll": "ניקוי הכול",
@@ -387,6 +408,7 @@
     "send": "שליחת הבקשה"
   },
   "Requests": {
+    "loadFailed": "לא הצלחנו לטעון את החלק הזה.",
     "title": "החברותות שלך",
     "incomingTitle": "מחכות לתשובה שלך",
     "outgoingTitle": "בקשות ששלחת",
@@ -479,6 +501,8 @@
     "reportRateLimited": "דיווחתם על המשתמש הזה לאחרונה. המתינו מעט לפני שליחת דיווח נוסף על אותו משתמש."
   },
   "Admin": {
+    "queueLoadFailed": "לא הצלחנו לטעון חלק מהנתונים על התורים.",
+    "unavailable": "לא זמין",
     "reportsTitle": "דיווחים",
     "noReports": "לא הוגשו דיווחים.",
     "unknownUser": "משתמש/ת לא ידוע/ה",
