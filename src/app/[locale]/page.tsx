@@ -99,7 +99,7 @@ export default async function HomePage({
           and would otherwise leave the frame feathered.
           Take the blur off only when a real photograph replaces this
           file, not when someone decides the hero looks soft. */}
-      <div className="cl-hero relative h-[230px] w-full overflow-hidden sm:hidden">
+      <div className="cl-hero relative h-[150px] w-full overflow-hidden sm:hidden">
         <Image src="/photos/p1-gemara-shtender.jpg" alt="" fill sizes="100vw" priority aria-hidden className="cl-hero-photo scale-105 object-cover object-[60%_45%]" />
         <div className="cl-hero-tint absolute inset-0" />
       </div>
@@ -109,8 +109,8 @@ export default async function HomePage({
         <div className="cl-hero-tint absolute inset-0 -z-10 hidden sm:block" />
         {/* Paper over the reading side, photograph over the far side. Mirrored for Hebrew. */}
         <div className="cl-hero-wash absolute inset-0 -z-10 hidden sm:block" />
-        <div className="mx-auto w-full max-w-[1240px] px-6 pt-9 pb-10 sm:px-14 sm:pt-14 sm:pb-14 lg:pt-16 lg:pb-16">
-          <div className="flex max-w-[44em] flex-col items-start gap-4">
+        <div className="mx-auto w-full max-w-[1240px] px-6 pt-5 pb-5 sm:px-14 sm:pt-8 sm:pb-6">
+          <div className="flex max-w-[44em] flex-col items-start gap-3">
           {/*
             Pirkei Avos 1:6. The nikud is part of the text and must not be
             stripped; lang and dir are set on the span itself because this
@@ -168,8 +168,8 @@ export default async function HomePage({
       </section>
 
       {/* ── How the matching works ───────────────────────────────────── */}
-      <section id="how" className="mx-auto w-full max-w-[1240px] px-6 pb-14 sm:px-14">
-        <div className="flex flex-col items-center gap-3 pt-12 text-center">
+      <section id="how" className="mx-auto w-full max-w-[1240px] px-6 pb-8 sm:px-14">
+        <div className="flex flex-col items-center gap-2 pt-7 text-center">
           <h2 className="text-[28px] font-semibold text-[var(--heading)]">{t("howTitle")}</h2>
           <span className="royal-rule" aria-hidden="true"><i /></span>
         </div>
@@ -177,26 +177,26 @@ export default async function HomePage({
         {/* Row gap is the larger one: once the grid folds to two columns and
             then one, the steps stack, and the space that reads as "between
             columns" horizontally is far too tight vertically. */}
-        <div className="mt-7 grid items-start gap-x-[30px] gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((numeral, i) => (
-            <div key={numeral} className="royal-card flex flex-col p-6">
+            <div key={numeral} className="royal-card flex flex-col p-4">
               {/* The numeral sits on the title's own line rather than on a
                   line of its own: four 48px figures each reserving a row
                   was most of this section's height on a phone, and the
                   number means nothing apart from the step it counts. */}
-              <div className="mb-1.5 flex flex-col items-start gap-3">
-                <span className="flex size-9 items-center justify-center rounded-full border border-brass bg-[#0e2445] text-[16px] leading-none text-[#e8cd8a]">
+              <div className="mb-1.5 flex items-center gap-2.5">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-brass bg-[#0e2445] text-[16px] leading-none text-[#e8cd8a]">
                   {numeral}
                 </span>
                 {/* Two lines' worth of floor: titles run to one or two
                     lines depending on the language, and without it the
                     bodies start at different heights across the four
                     columns. */}
-                <h3 className="text-[17.5px] leading-[1.25] font-semibold text-balance text-[var(--heading)] lg:min-h-[2.5em]">
+                <h3 className="text-[17.5px] leading-[1.25] font-semibold text-balance text-[var(--heading)]">
                   {t(`step${i + 1}Title`)}
                 </h3>
               </div>
-              <p className="text-[14.5px] leading-[1.6] text-muted text-pretty">
+              <p className="text-[14.5px] leading-[1.5] text-muted text-pretty">
                 {t(`step${i + 1}Body`)}
               </p>
             </div>
