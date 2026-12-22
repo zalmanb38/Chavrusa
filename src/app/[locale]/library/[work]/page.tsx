@@ -302,7 +302,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
 
   return (
     <div className="library-parchment pb-16">
-      <section className="library-pattern pb-9 pt-3 text-white sm:pb-10">
+      <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
           {hero.kicker && locale !== "he" ? (
             <p className="text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-[#e8cd8a]">
@@ -312,7 +312,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             </p>
           ) : null}
           <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-0 text-center">
-            <h1 className="font-serif text-4xl leading-tight sm:text-5xl" dir={locale === "he" ? "rtl" : "ltr"}>
+            <h1 className="font-serif text-3xl leading-tight" dir={locale === "he" ? "rtl" : "ltr"}>
               <bdi>{hero.primary}</bdi>
             </h1>
             {hero.secondary && locale !== "he" ? (
@@ -348,7 +348,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
           <form
             action={`/${locale}${base}`}
             method="get"
-            className="-mt-5 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)] sm:p-4"
+            className="mt-3 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)] sm:p-4"
           >
             {format !== "all" ? <input type="hidden" name="format" value={format} /> : null}
             {view.section ? <input type="hidden" name="sec" value={view.section} /> : null}
@@ -446,6 +446,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 ) : (
                   <p className="text-[14px] font-semibold text-[#0e2445]">{t("secT")}</p>
                 )}
+                <div dir={TORAH_ORDER_DIR} className={Object.hasOwn(LIVE.groups, work.id) ? "grid items-start gap-x-3 lg:grid-cols-2" : ""}>
                 {sectionSets(view.sections, Object.hasOwn(LIVE.groups, work.id) ? LIVE.groups[work.id] : []).map((set) => {
                   const total = set.sections.reduce((n, s) => n + (hierCounts.get(s) ?? 0), 0);
                   const chosenHere = view.section !== null && set.sections.includes(view.section);
@@ -478,12 +479,13 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     <div key="" dir={dir}>{body}</div>
                   );
                 })}
+                </div>
                 {view.section && slugsAll && t.has("jumpPerek") ? (
                   <div className="mt-3" role="group" aria-label={t("jumpPerek")}>
                     <p className="text-[14px] font-semibold text-[#0e2445]">
                       <bdi>{sectionLabel(locale, view.section, LIVE.labels)}</bdi> · {t("jumpPerek")}
                     </p>
-                    <div dir={TORAH_ORDER_DIR} className="mt-2 flex flex-wrap gap-2">
+                    <div dir={TORAH_ORDER_DIR} className="mt-2 flex max-h-60 flex-wrap gap-2 overflow-y-auto p-1">
                       {Array.from({ length: slugsAll.list.find((s) => s.key === view.section)?.chapters ?? 0 }, (_, i) => String(i + 1)).map((n) => (
                         <Link key={n} href={`${base}${stateQuery(state, { ref: n })}`} aria-current={refRaw === n ? "true" : undefined} className={`${chip(refRaw === n)} min-w-10 justify-center`}>
                           {n}
@@ -700,10 +702,13 @@ export default async function WorkPage({ params, searchParams }: Props) {
               };
               const byRelevance = req && (x.role === "main" || x.role === "additional");
               return (
-                <details key={x.role} id={`sec-${x.role}`} open={openRole(x.role)} className="group mt-6 scroll-mt-6">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-[rgba(196,143,42,.42)] pb-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
-                    <h2 id={`sec-${x.role}-h`} className="font-serif text-xl text-[#0e2445]">
-                      {t(ROLE_HEADING[x.role])} {roleCount(x) > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: roleCount(x) })}</span> : null}
+                <details key={x.role} id={`sec-${x.role}`} open={openRole(x.role)} className="group mt-4 scroll-mt-20">
+                  <summary dir="rtl" className="flex min-h-11 cursor-pointer list-none items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                    <h2 id={`sec-${x.role}-h`} className="flex flex-1 items-center gap-3 font-serif text-[21px] font-bold text-[#0e2445]">
+                      <span lang="he">{libraryCopy("he")(ROLE_HEADING[x.role])}</span>
+                      <span aria-hidden="true" className="h-px flex-1 bg-[rgba(196,143,42,.55)]" />
+                      {roleCount(x) > 0 ? <span dir={dir} className="font-sans text-[13px] font-normal text-slate-600">{t("resCount", { count: roleCount(x) })}</span> : null}
+                      {locale === "he" ? null : <bdi dir="ltr" className="text-[15px] font-normal text-[#55657c]">{t(ROLE_HEADING[x.role])}</bdi>}
                     </h2>
                     <span aria-hidden="true" className="text-[14px] text-slate-600 transition-transform group-open:rotate-180">▾</span>
                   </summary>
@@ -753,7 +758,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
           </>
         ) : null}
 
-        <p className="mt-12 border-t border-[rgba(196,143,42,.42)] pt-5 text-[14px] text-slate-600">{t("disc")}</p>
+        <p className="mt-8 border-t border-[rgba(196,143,42,.42)] pt-5 text-[14px] text-slate-600">{t("disc")}</p>
       </div>
     </div>
   );

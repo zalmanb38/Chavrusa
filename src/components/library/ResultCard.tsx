@@ -133,7 +133,7 @@ export default function ResultCard({
           {blockedUntilEdition ? <p className="mt-1 inline-block rounded border border-dashed border-[#7a5713] px-2 py-0.5 text-[13px] text-[#6b4c10]">{t("edFirst")}</p> : null}
         </div>
         {blockedUntilEdition ? null : (
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-slate-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="h-8 w-8 shrink-0 rounded-lg border border-[#d9dee6] p-2 text-[#1c4b8f]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
           </svg>
         )}

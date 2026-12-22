@@ -17,14 +17,14 @@ function Chevron() {
 export default function BackLinks({ items, label, tone = "light", align = "start", className = "" }: { items: BackLinkItem[]; label: string; tone?: "light" | "dark"; align?: "start" | "center"; className?: string }) {
   const pill =
     tone === "dark"
-      ? "text-[#e6eefb] hover:text-white focus-visible:outline-[#e8cd8a]"
-      : "text-[#0e2445] hover:text-[#1c4b8f] focus-visible:outline-[#1c4b8f]";
+      ? "border-[#e8cd8a] bg-[#0e2445] text-white focus-visible:outline-[#e8cd8a]"
+      : "border-[#c48f2a] bg-[#0e2445] text-white hover:bg-[#12305c] focus-visible:outline-[#1c4b8f]";
   return (
     <nav aria-label={label} className={className}>
       <ul className={`flex flex-wrap items-center gap-2 ${align === "center" ? "justify-center" : "justify-start"}`}>
         {items.map((it) => (
           <li key={it.href}>
-            <Link href={it.href} className={`inline-flex min-h-11 items-center gap-1.5 rounded px-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 ${pill}`}>
+            <Link href={it.href} className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 focus-visible:outline-2 focus-visible:outline-offset-2 ${pill}`}>
               <Chevron />
               {it.hebrew ? (
                 <>

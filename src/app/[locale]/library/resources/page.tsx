@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BackLinks from "@/components/library/BackLinks";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import SaveControl from "@/components/learning/SaveControl";
@@ -152,45 +153,23 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
 
   return (
     <div className="library-parchment pb-16">
-      <section className="library-pattern pb-5 pt-3 text-white">
+      <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-          <nav aria-label="breadcrumb" className="text-[14.5px] text-[#9fc2ee]">
-            <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]">
-              {t("crumbLib")}
-            </Link>
-          </nav>
-          <h1 className="mt-1 text-center font-serif text-3xl sm:text-4xl">{t("browseH")}</h1>
+          <h1 className="text-center font-serif text-3xl">{t("browseH")}</h1>
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-        <Link
-          href="/library"
-          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0e2445] bg-white px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
-        >
-          <span aria-hidden="true" className="rtl:rotate-180">‹</span>
-          {t("crumbLib")}
-        </Link>
+        <BackLinks label="breadcrumb" className="mt-3" items={[{ href: "/library", label: t("crumbLib") }]} />
         <details className="mt-4 rounded-xl border border-[#d9dee6] bg-white p-3 md:hidden">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{t("filters")}</summary>
           {filtersBlock}
         </details>
         <div className="hidden md:block">{filtersBlock}</div>
 
-        <nav aria-label="breadcrumb" className="mt-6 flex flex-wrap items-center gap-x-2 text-[14px] text-[#55657c]">
-          <Link href="/library" className="inline-flex min-h-11 items-center underline-offset-2 hover:underline">
-            {t("crumbLib")}
-          </Link>
-          {subjectFilter !== null ? (
-            <>
-              <span aria-hidden="true">›</span>
-              <span aria-current="page">{subjectFilter === "general" ? t("browseStandalone") : libraryCategory(locale, subjectFilter)}</span>
-            </>
-          ) : null}
-        </nav>
-        <h2 className="font-serif text-2xl text-[#0e2445]">{t("resCount", { count: matched.length })}</h2>
+        <h2 className="mt-3 font-serif text-xl text-[#0e2445]">{t("resCount", { count: matched.length })}</h2>
         {groups.map((g, gi) => (
-          <section key={g.subject ?? "general"} className={gi === 0 ? "mt-4" : "mt-10"}>
+          <section key={g.subject ?? "general"} className={gi === 0 ? "mt-2" : "mt-6"}>
             <h3 className="border-b border-[rgba(196,143,42,.42)] pb-1 font-serif text-2xl text-[#0e2445]">
               {g.subject === null ? t("browseStandalone") : libraryCategory(locale, g.subject)}
             </h3>
