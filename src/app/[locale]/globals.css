@@ -836,7 +836,7 @@ li[id^="request-"]:target, li.request-target { outline: 2px solid var(--brass); 
 [dir="rtl"] .tl-rule::after { background: linear-gradient(270deg, #c48f2a, transparent); }
 h2.tl-rule { display: flex; align-items: center; gap: .6rem; }
 .tl-cols > .tl-col + .tl-col { border-top: 1px solid #e8dcc0; }
-@media (min-width: 1024px) { .tl-cols > .tl-col + .tl-col { border-top: 0; border-inline-start: 1px solid #e8dcc0; } }
+@media (min-width: 1024px) { .tl-cols > .tl-col + .tl-col { border-top: 0; border-inline-start: 1px solid #e8dcc0; } .tl-cols > .tl-col.tl-col-wide { grid-column: 1 / -1; border-inline-start: 0; border-top: 1px solid #e8dcc0; } }
 :root[data-theme="dark"] .tl-row:hover, :root[data-theme="dark"] .tl-today, :root[data-theme="dark"] .tl-custom:hover { background-color: rgba(232, 205, 138, .12); }
 :root[data-theme="dark"] .tl-cols > .tl-col + .tl-col { border-color: rgba(232, 205, 138, .28); }
 :root[data-theme="dark"] .tl-custom { border-color: rgba(232, 205, 138, .4); }

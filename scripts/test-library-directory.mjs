@@ -54,3 +54,7 @@ test("grouping by subject: one entry per subject placement, subject-less entries
   assert.equal(g.at(-1).subject, null);
   assert.ok(g.slice(0, -1).every((x) => x.subject && x.entries.every((e) => e.subjects.includes(x.subject))));
 });
+
+test("every entry has a short description in all four locales", () => {
+  for (const e of dir.entries) for (const l of ["en", "he", "fr", "es"]) assert.ok(e.desc?.[l] && e.desc[l].length <= 80, `${e.id}.${l}`);
+});

@@ -39,6 +39,7 @@ function Cards({ entries, locale, labels }: { entries: DirectoryEntry[]; locale:
                 >
                   <span>
                     <bdi className="block font-serif text-[19px] leading-tight text-[#0e2445]">{locale === "he" && e.hebrew ? e.hebrew : e.name}</bdi>
+                    {e.desc ? <span className="mt-0.5 block text-[14px] leading-snug text-slate-700">{e.desc[locale] ?? e.desc.en}</span> : null}
                     {e.relationship === "partner" ? <span className="mt-1 inline-block rounded-full bg-[#0e2445] px-2 py-0.5 text-[12.5px] text-[#e8cd8a]">{labels.partner}</span> : null}
                   </span>
                   <ExternalMark className="h-4 w-4 shrink-0 text-[#55657c] rtl:-scale-x-100" />
