@@ -6580,45 +6580,477 @@
    "fp": "493c2ad0dc0ccd59",
    "label": "Apple Podcasts: Padah Beshalom from Shaarei Teshuvah with Rabbi Shmuel Wagner"
   },
+  "R10241": {
+   "fp": "a8431957a5eb22f1",
+   "label": "Chabad.org: Kuntres Umaayan with Rabbi Nissan Dovid Dubov"
+  },
+  "R10242": {
+   "fp": "fcafb260aecb2005",
+   "label": "Chabad.org: Inyana Shel Toras HaChassidus with Rabbi Baruch Epstein"
+  },
+  "R10243": {
+   "fp": "7c90f387448b5546",
+   "label": "Chabad.org: Inyana Shel Toras HaChassidus with Rabbi Zushe Winner"
+  },
+  "R10244": {
+   "fp": "2bddff0a1cef7ad0",
+   "label": "Chabad.org: Maamar on prayer by the Frierdiker Rebbe (Lithuania, 1931) with Rabbi Chay Amar"
+  },
+  "R10245": {
+   "fp": "1b8fcd4f5e7e2be6",
+   "label": "AishDas: Zohar al pi Peshat, daily, with Rabbi Yosef Gavriel Bechhofer"
+  },
+  "R10246": {
+   "fp": "d305ee51901bc115",
+   "label": "Lomdim Emunah (uriel.org.il): Emunos VeDeos with Rabbi Ben Zion Uriel"
+  },
+  "R10247": {
+   "fp": "7157ce3351b044c5",
+   "label": "Lomdim Emunah (uriel.org.il): Chovos Halevavos with Rabbi Ben Zion Uriel"
+  },
+  "R10248": {
+   "fp": "021ba349eb551133",
+   "label": "Lomdim Emunah (uriel.org.il): The Rambam's introductions, including the introduction to the Mishnah, with Rabbi Ben Zion Uriel"
+  },
+  "R10249": {
+   "fp": "ed0876d25c2f0016",
+   "label": "Lomdim Emunah (uriel.org.il): Sefer Hamitzvos with the Ramban's comments with Rabbi Ben Zion Uriel"
+  },
   "R1025": {
    "fp": "46743ba2d6112a6a",
    "label": "Sefaria: Rashba on Bavli Megillah"
+  },
+  "R10250": {
+   "fp": "f89408f4e81bae52",
+   "label": "Lomdim Emunah (uriel.org.il): Moreh Nevuchim, second cycle, with Rabbi Ben Zion Uriel"
+  },
+  "R10251": {
+   "fp": "b5954d10e3321ce6",
+   "label": "Lomdim Emunah (uriel.org.il): Sefer HaIkarim with Rabbi Ben Zion Uriel"
+  },
+  "R10252": {
+   "fp": "7710f2eaab7f0612",
+   "label": "Lomdim Emunah (uriel.org.il): Gevuros Hashem with Rabbi Ben Zion Uriel"
+  },
+  "R10253": {
+   "fp": "dc1f57c8c7f8087e",
+   "label": "Lomdim Emunah (uriel.org.il): Tiferes Yisrael with Rabbi Ben Zion Uriel"
+  },
+  "R10254": {
+   "fp": "9d185beb5928b2d3",
+   "label": "Lomdim Emunah (uriel.org.il): Derech Hashem with Rabbi Ben Zion Uriel"
+  },
+  "R10255": {
+   "fp": "6574bde81ab48378",
+   "label": "Lomdim Emunah (uriel.org.il): Mesillas Yesharim with Rabbi Ben Zion Uriel"
+  },
+  "R10256": {
+   "fp": "e0a00f6e3f975259",
+   "label": "TorahAnytime: Shaarei Teshuvah of Rabbeinu Yonah with Rabbi Gavriel Friedman"
+  },
+  "R10257": {
+   "fp": "acc6d136fd3ea075",
+   "label": "TorahAnytime: Shaarei Teshuvah of Rabbeinu Yonah with Rabbi Naftali Zions"
+  },
+  "R10258": {
+   "fp": "12b284ea0836979e",
+   "label": "TorahAnytime: Shaarei Teshuvah of Rabbeinu Yonah with Rabbi Alexander Coleman"
+  },
+  "R10259": {
+   "fp": "90302c3a44086eb7",
+   "label": "TorahAnytime: Orchos Tzaddikim with Rabbi Yosef Palacci"
   },
   "R1026": {
    "fp": "ea766f3e4f398080",
    "label": "Sefaria: Rashi on Bavli Megillah"
   },
+  "R10260": {
+   "fp": "4e7f7b9fd718f8be",
+   "label": "TorahAnytime: Orchos Tzaddikim with Rabbi Yossi Mizrachi"
+  },
+  "R10261": {
+   "fp": "11916d05c2ef1cef",
+   "label": "TorahAnytime: Orchos Tzaddikim, daily, with Rabbi Nerya Aminov"
+  },
+  "R10262": {
+   "fp": "6dac1947bb7fad91",
+   "label": "TorahAnytime: Chofetz Chaim, daily, with Rabbi Bentzy Rosenberg"
+  },
+  "R10263": {
+   "fp": "c0c2fe82adecff1a",
+   "label": "TorahAnytime: Mesillas Yesharim with Rabbi Avi Slansky"
+  },
+  "R10264": {
+   "fp": "ac890be1920fe982",
+   "label": "TorahAnytime: Mesillas Yesharim with Rabbi Yehoshua Sova"
+  },
+  "R10265": {
+   "fp": "f5ac5a6daac0b460",
+   "label": "TorahAnytime: Chovos Halevavos with Rabbi Mashiach Kelaty"
+  },
+  "R10266": {
+   "fp": "4410279853985450",
+   "label": "TorahAnytime: Shaar Habitachon with Rabbi Gavriel Friedman"
+  },
+  "R10267": {
+   "fp": "a7e3d561ae6800bf",
+   "label": "TorahAnytime: Shaar Habitachon with Rabbi Yisroel Brog"
+  },
+  "R10268": {
+   "fp": "d365396e36a799cc",
+   "label": "TorahAnytime: Tomer Devorah with Rabbi Yitzchak Breitowitz"
+  },
+  "R10269": {
+   "fp": "c494547dc568a796",
+   "label": "TorahAnytime: Tomer Devorah with Rabbi Moshe Don Kestenbaum"
+  },
   "R1027": {
    "fp": "8c08d3417e36b0c3",
    "label": "Sefaria: Rif Megillah"
+  },
+  "R10270": {
+   "fp": "8f80325a0728bfb7",
+   "label": "TorahAnytime: Tomer Devorah with Rabbi Mordechai Lebhar"
+  },
+  "R10271": {
+   "fp": "f7cab0c50f877e4c",
+   "label": "TorahAnytime: Tomer Devorah with Michael Rothschild"
+  },
+  "R10272": {
+   "fp": "0b2b74ec336ec972",
+   "label": "TorahAnytime: Nefesh HaChaim with Rabbi Yitzchak Breitowitz"
+  },
+  "R10273": {
+   "fp": "3240af660f11d848",
+   "label": "TorahAnytime: Nefesh HaChaim with Rabbi Yosef Greenwald"
+  },
+  "R10274": {
+   "fp": "081add377671f1d6",
+   "label": "TorahAnytime: Nefesh HaChaim, opening chapters, with Rabbi Hillel Feldman"
+  },
+  "R10275": {
+   "fp": "ead5b72c3c227029",
+   "label": "TorahAnytime: Derech Hashem with Rabbi Dovid Genish"
+  },
+  "R10276": {
+   "fp": "6b0e8d88fd0bfda8",
+   "label": "TorahAnytime: Derech Hashem with Rabbi Dovid Gottlieb"
+  },
+  "R10277": {
+   "fp": "f3139b36afd890cb",
+   "label": "TorahAnytime: Pele Yoetz with Rabbi Dovid Horowitz"
+  },
+  "R10278": {
+   "fp": "5a075b40f67edbad",
+   "label": "TorahAnytime: Pele Yoetz with Rabbi Don Jarashow"
+  },
+  "R10279": {
+   "fp": "51a71f11ae4a7f48",
+   "label": "TorahAnytime: Pele Yoetz with Rabbi Noach Isaac Oelbaum"
   },
   "R1028": {
    "fp": "51368f4e18fb0ca2",
    "label": "Sefaria: Ritva on Bavli Megillah"
   },
+  "R10280": {
+   "fp": "6646f12ff86285ea",
+   "label": "TorahAnytime: Orchos Chaim LeHoRosh with Rabbi Daniel Glatstein"
+  },
+  "R10281": {
+   "fp": "e9d4dd5a18e32f6a",
+   "label": "TorahAnytime: Orchos Chaim LeHoRosh with Rabbi Mordechai Hershfeld"
+  },
+  "R10282": {
+   "fp": "cbe4ee25b399b751",
+   "label": "TorahAnytime: Kav HaYashar with Rabbi Moshe Rudich"
+  },
+  "R10283": {
+   "fp": "6352b14bb76ab3ca",
+   "label": "TorahAnytime: Kav HaYashar with Rabbi Mashiach Kelaty"
+  },
+  "R10284": {
+   "fp": "0a57ca80df919787",
+   "label": "TorahAnytime: Sefer Charedim with Rabbi Yossi Michalowicz"
+  },
+  "R10285": {
+   "fp": "2eaaf73918aa04fe",
+   "label": "TorahAnytime: Minchas Chinuch on Sefer HaChinuch with Rabbi Mordechai Gifter"
+  },
+  "R10286": {
+   "fp": "cb3cf7c52d97d033",
+   "label": "TorahAnytime: Sefer Hamitzvos with Rabbi Shraga Kallus"
+  },
+  "R10287": {
+   "fp": "97ea9ae42f31c4d0",
+   "label": "TorahAnytime: Perek Shirah with Rabbi Mashiach Kelaty"
+  },
+  "R10288": {
+   "fp": "8d2ea37ef5cbf673",
+   "label": "TorahAnytime: Tisha B'Av Kinnos with Rabbi Yehoshua Frankenhuis"
+  },
+  "R10289": {
+   "fp": "97ee7376761ba5c6",
+   "label": "TorahAnytime: Hallel with Rabbi Mordechai Finkelman"
+  },
   "R1029": {
    "fp": "44964a5389ec51f4",
    "label": "Sefaria: Steinsaltz on Bavli Megillah"
+  },
+  "R10290": {
+   "fp": "9173eef27e608787",
+   "label": "TorahAnytime: Birkas Hamazon with Rabbi Mordechai Finkelman"
+  },
+  "R10291": {
+   "fp": "7d1453fdfbd93f96",
+   "label": "TorahAnytime: Reishis Chochmah, Gate of Fear, with Rabbi Daniel Cohen"
+  },
+  "R10292": {
+   "fp": "0531bff3f060b4b1",
+   "label": "TorahAnytime: Sefas Emes on the Parsha with Rabbi Sholom Ahron Ehrenfeld"
+  },
+  "R10293": {
+   "fp": "60fe6c253edcdcaf",
+   "label": "TorahAnytime: Iggeres HaRamban with Rabbi David Bassous"
+  },
+  "R10294": {
+   "fp": "8d3473d4cdfe72c7",
+   "label": "TorahAnytime: Iggeres HaRamban with Rabbi Yosef Palacci"
+  },
+  "R10295": {
+   "fp": "5e17476972c559f3",
+   "label": "TorahAnytime: Kitzur Shulchan Aruch, daily, with Rabbi Daniel Coren"
+  },
+  "R10296": {
+   "fp": "36c745da8f18dac2",
+   "label": "TorahAnytime: Kitzur Shulchan Aruch, daily, with Rabbi Hillel Feldman"
+  },
+  "R10297": {
+   "fp": "2e713ea28d39cf0f",
+   "label": "TorahAnytime: Midrash Rabbah on Shir Hashirim with Rabbi Mashiach Kelaty"
+  },
+  "R10298": {
+   "fp": "e8fccad5fb981434",
+   "label": "TorahAnytime: Daniel with Rabbi Ozer Alport"
+  },
+  "R10299": {
+   "fp": "e03e85c9661f9737",
+   "label": "TorahAnytime: Daniel with Rabbi Leeor Dahan"
   },
   "R1030": {
    "fp": "cc328f4ded27abeb",
    "label": "Sefaria: Tosafot on Bavli Megillah"
   },
+  "R10300": {
+   "fp": "ced4c3f208efdbae",
+   "label": "TorahAnytime: Mishlei with Rabbi Shmuel Gluck"
+  },
+  "R10301": {
+   "fp": "b87a671e5522aab1",
+   "label": "TorahAnytime: Mishlei with Rabbi Mashiach Kelaty"
+  },
+  "R10302": {
+   "fp": "07872a24c86d8015",
+   "label": "TorahAnytime: Mishlei with Rabbi Eliyahu Maksumov"
+  },
+  "R10303": {
+   "fp": "6e2a2e9bb5f04ef0",
+   "label": "TorahAnytime: Shir Hashirim with Tzror HaMor with Rabbi Yossi Michalowicz"
+  },
+  "R10304": {
+   "fp": "6ada40a5d8967f36",
+   "label": "TorahAnytime: Megillas Rus with Nachalas Yosef with Rabbi Yossi Michalowicz"
+  },
+  "R10305": {
+   "fp": "9844c9c874311000",
+   "label": "TorahAnytime: Megillas Rus with Rabbi Chaim Ozer Geldzahler"
+  },
+  "R10306": {
+   "fp": "337475fc2aa7320d",
+   "label": "TorahAnytime: Megillas Eichah with Rabbi Chaim Ozer Geldzahler"
+  },
+  "R10307": {
+   "fp": "6828f303bfaddf71",
+   "label": "TorahAnytime: Yirmiyahu with Rabbi Chaim Ozer Geldzahler"
+  },
+  "R10308": {
+   "fp": "9a9017145434f94b",
+   "label": "TorahAnytime: Yeshayahu with Rabbi Shimon Semp"
+  },
+  "R10309": {
+   "fp": "20c6167eb62d0b1a",
+   "label": "TorahAnytime: Megillas Esther with Rabbi Moshe Dov Heber"
+  },
   "R1031": {
    "fp": "b31d8a5dae79ca25",
    "label": "Sefaria: Tosafot Rid on Bavli Megillah (First Recension)"
+  },
+  "R10310": {
+   "fp": "8c47a22e926037c4",
+   "label": "TorahAnytime: The Haggadah with Rabbi Chaim Ozer Geldzahler"
+  },
+  "R10311": {
+   "fp": "88328359452ab0a0",
+   "label": "TorahAnytime: The Haggadah with Rabbi Eliyahu Maksumov"
+  },
+  "R10312": {
+   "fp": "1e70648afda0c018",
+   "label": "Apple Podcasts: Gevuros Hashem with Rabbi Meir Bulman"
+  },
+  "R10313": {
+   "fp": "e4c58769279940ad",
+   "label": "Apple Podcasts: Tisha B'Av Kinnos with Rabbi Aaron Lopiansky"
+  },
+  "R10314": {
+   "fp": "6cdfa49062e9e12f",
+   "label": "Apple Podcasts: Shem MiShmuel on the Parsha with Rabbi Mordechai Frumer (Yeshivat Maalot)"
+  },
+  "R10315": {
+   "fp": "9a90583e5bb2bb2c",
+   "label": "Apple Podcasts: Tzidkas HaTzadik with Rabbi Shai Ganizi (Yeruham)"
+  },
+  "R10316": {
+   "fp": "7bf2afd2c3e68950",
+   "label": "Apple Podcasts: Tzidkas HaTzadik, Shaar Ahavah VeYirah, with Rabbi Yehoshua Shapira (Yeshivat Ramat Gan)"
+  },
+  "R10317": {
+   "fp": "3f861c8c49b02a02",
+   "label": "Apple Podcasts: Likkutei Halachos with Rabbi Yaakov Klein"
+  },
+  "R10318": {
+   "fp": "52200e850ebfb674",
+   "label": "Apple Podcasts: Likkutei Halachos with Rabbi Binyomin Weinrib"
+  },
+  "R10319": {
+   "fp": "06c0262ac1d6ea8a",
+   "label": "Apple Podcasts: Chofetz Chaim with Rabbi Nachum Meth"
   },
   "R1032": {
    "fp": "aa9fec7b6ad093ef",
    "label": "Sefaria: Tosafot Rid on Bavli Megillah (Second Recension)"
   },
+  "R10320": {
+   "fp": "8b5f2beca4803b40",
+   "label": "Apple Podcasts: Chofetz Chaim with Rabbi Haim Sabato (Yeshivat Birkat Moshe)"
+  },
+  "R10321": {
+   "fp": "8032309545987d01",
+   "label": "Apple Podcasts: Chofetz Chaim and Ahavas Chesed, daily (Otzar HaTorah)"
+  },
+  "R10322": {
+   "fp": "e47e32ed063b91e4",
+   "label": "Apple Podcasts: Shemiras Halashon with Rabbi Ariel Sharshevsky (Yeshivat Netzer Matai)"
+  },
+  "R10323": {
+   "fp": "86fedb518e5dc5ea",
+   "label": "Apple Podcasts: Shaarei Teshuvah of Rabbeinu Yonah, daily (Beachwood Kehilla)"
+  },
+  "R10324": {
+   "fp": "095fd58a0e34bd8e",
+   "label": "Apple Podcasts: Shaarei Teshuvah of Rabbeinu Yonah with Rabbi Haim Sabato (Yeshivat Birkat Moshe)"
+  },
+  "R10325": {
+   "fp": "2d56222fe30bd07b",
+   "label": "Apple Podcasts: Orchos Chaim LeHoRosh with Rabbi Eliyahu Reingold"
+  },
+  "R10326": {
+   "fp": "e2b8e1a06ee6599e",
+   "label": "Apple Podcasts: Yoreh Deah with the Taz and Shach, with Rabbi Eli Reingold"
+  },
+  "R10327": {
+   "fp": "e2721dda2ca90457",
+   "label": "Apple Podcasts: Midrash Rabbah with Rabbi Yehoshua Weitzman (Yeshivat Maalot)"
+  },
+  "R10328": {
+   "fp": "6d64ef1625fc5199",
+   "label": "Apple Podcasts: Midrash Rabbah on the Parsha with Rabbi Yitzchak Shilat (Yeshivat Birkat Moshe)"
+  },
+  "R10329": {
+   "fp": "255072c02305263f",
+   "label": "Apple Podcasts: Selections from Midrash Rabbah with Rabbi Menachem Drelich"
+  },
   "R1033": {
    "fp": "23aad79b13b84005",
    "label": "Sefaria: Chiddushei Ramban on Bavli Moed Katan"
   },
+  "R10330": {
+   "fp": "c751537be15b87e3",
+   "label": "Apple Podcasts: Tiferes Yisrael and Ner Mitzvah of the Maharal with Rabbi Yitzchak Dei (Yeshivat Kerem B'Yavneh)"
+  },
+  "R10331": {
+   "fp": "d1f1ec66ba081e49",
+   "label": "Apple Podcasts: Mesillas Yesharim with Rabbi Haim Sabato (Yeshivat Birkat Moshe)"
+  },
+  "R10332": {
+   "fp": "276e5fc6749505ed",
+   "label": "Mosdos Boston: Yerushalmi Nazir with the Bostoner Rebbe"
+  },
+  "R10333": {
+   "fp": "6a1608f1ffbac89b",
+   "label": "Mosdos Boston: Yerushalmi Sotah with the Bostoner Rebbe"
+  },
+  "R10334": {
+   "fp": "db8f83e5874f5d07",
+   "label": "Mosdos Boston: Yerushalmi Gittin with the Bostoner Rebbe"
+  },
+  "R10335": {
+   "fp": "9a61d8beaa5c6c2d",
+   "label": "Mosdos Boston: Yerushalmi Kiddushin with the Bostoner Rebbe"
+  },
+  "R10336": {
+   "fp": "c9ccf24eeae45ab3",
+   "label": "Mosdos Boston: Yerushalmi Bava Metzia with the Bostoner Rebbe"
+  },
+  "R10337": {
+   "fp": "da74e8d4a6a63057",
+   "label": "Mosdos Boston: Yerushalmi Bava Basra with the Bostoner Rebbe"
+  },
+  "R10338": {
+   "fp": "ff35e0fda5496895",
+   "label": "Mosdos Boston: Yerushalmi Makkos with the Bostoner Rebbe"
+  },
+  "R10339": {
+   "fp": "1a2771c8ed591aaa",
+   "label": "Mosdos Boston: Yerushalmi Shevuos with the Bostoner Rebbe"
+  },
   "R1034": {
    "fp": "56cca229f1be4ead",
    "label": "Sefaria: Chidushei Agadot on Bavli Moed Katan"
+  },
+  "R10340": {
+   "fp": "c8339b7a4eb7855e",
+   "label": "Mosdos Boston: Yerushalmi Avodah Zarah with the Bostoner Rebbe"
+  },
+  "R10341": {
+   "fp": "e721c67604ef8ae4",
+   "label": "Mosdos Boston: Yerushalmi Horayos with the Bostoner Rebbe"
+  },
+  "R10342": {
+   "fp": "42dd5a3b6198d298",
+   "label": "Mosdos Boston: Yerushalmi Nedarim, daf 1-29 with the Bostoner Rebbe"
+  },
+  "R10343": {
+   "fp": "d26fb85e32d4afba",
+   "label": "Mosdos Boston: Yerushalmi Nedarim, daf 29-end with the Bostoner Rebbe"
+  },
+  "R10344": {
+   "fp": "f315b119024dd499",
+   "label": "Mosdos Boston: Yerushalmi Bava Kamma, daf 1-29 with the Bostoner Rebbe"
+  },
+  "R10345": {
+   "fp": "b562de34524dc074",
+   "label": "Mosdos Boston: Yerushalmi Bava Kamma, daf 29-end with the Bostoner Rebbe"
+  },
+  "R10346": {
+   "fp": "7959aa0eb2e27fd9",
+   "label": "Mosdos Boston: Yerushalmi Sanhedrin, daf 1-33 with the Bostoner Rebbe"
+  },
+  "R10347": {
+   "fp": "d5f953cd696349f1",
+   "label": "Mosdos Boston: Yerushalmi Sanhedrin, daf 34-end with the Bostoner Rebbe"
+  },
+  "R10348": {
+   "fp": "13dbbc1acd23588a",
+   "label": "Mosdos Boston: Yerushalmi Niddah with the Bostoner Rebbe"
   },
   "R1035": {
    "fp": "8dc3ca1242bf9e64",
