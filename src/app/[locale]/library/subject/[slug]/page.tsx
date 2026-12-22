@@ -19,6 +19,9 @@ import ChumashEntries from "@/components/library/ChumashEntries";
 import { draftEnabled } from "@/lib/library/draftgate";
 import { visibleLearning, type LearningEntry } from "@/lib/library/learning";
 import learning from "@/content/library/learning.json";
+import DirectoryList from "@/components/library/DirectoryList";
+import { directoryForSubject, visibleDirectory, type DirectoryEntry } from "@/lib/library/directory";
+import directory from "@/content/library/directory.json";
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>;
@@ -102,6 +105,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   const prominent = PROMINENT_NAV_SUBJECTS.includes(category);
   const chipBase = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
 
+  const directoryEntries = directoryForSubject(visibleDirectory(directory.entries as DirectoryEntry[]), category);
   const learnEntries = visibleLearning(learning.entries as LearningEntry[], draftEnabled(process.env.LIBRARY_DRAFT_LEARNING));
 
   return (
@@ -281,6 +285,15 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               </Link>
             ) : null}
           </nav>
+        ) : null}
+
+        {directoryEntries.length > 0 && !q ? (
+          <section className="mt-10" aria-labelledby="subject-directory-h">
+            <h2 id="subject-directory-h" className="font-serif text-xl text-[#0e2445]">{t("dirH")}</h2>
+            <div className="mt-3">
+              <DirectoryList entries={directoryEntries} locale={locale} labels={{ kinds: Object.fromEntries((["website", "app", "teacher", "program", "organization"] as const).map((k) => [k, t(`dirK${k}`)])), partner: t("dirPartner"), opens: t("opens"), sr: t("sr"), headingLevel: "h3" }} />
+            </div>
+          </section>
         ) : null}
 
         <p className="mt-12 border-t border-[rgba(196,143,42,.42)] pt-5 text-[14px] text-slate-600">{t("disc")}</p>

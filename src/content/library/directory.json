@@ -1,0 +1,236 @@
+{
+  "_note": "Torah Learning Websites & Apps directory. Link-only: every entry opens the publisher's own site. Not catalogue records and not Sefarim. relationship is 'external' for every entry; it may become 'partner' only with written confirmation from the owner, recorded in confirmedBy. URLs verified in a browser on 2026-12-22 (HebrewBooks answered only a Cloudflare page; Zajac URL resolves to his Chabad.org author page).",
+  "entries": [
+    {
+      "id": "W-insidechassidus",
+      "kind": "website",
+      "name": "Inside Chassidus",
+      "url": "https://insidechassidus.org",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-theyeshiva",
+      "kind": "website",
+      "name": "TheYeshiva.net",
+      "url": "https://www.theyeshiva.net",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-meaningfullife",
+      "kind": "website",
+      "name": "Meaningful Life Center",
+      "url": "https://www.meaningfullife.com",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-itsgoodtoknow",
+      "kind": "website",
+      "name": "It's Good to Know",
+      "url": "https://itsgoodtoknow.org",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-chabadorg",
+      "kind": "website",
+      "name": "Chabad.org",
+      "url": "https://www.chabad.org",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-sefaria",
+      "kind": "website",
+      "name": "Sefaria",
+      "url": "https://www.sefaria.org",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-hebrewbooks",
+      "kind": "website",
+      "name": "HebrewBooks",
+      "url": "https://hebrewbooks.org",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-torahanytime",
+      "kind": "website",
+      "name": "TorahAnytime",
+      "url": "https://torahanytime.com",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-alldaf",
+      "kind": "website",
+      "name": "All Daf",
+      "url": "https://alldaf.org",
+      "subjects": [
+        "Gemara"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-allmishnah",
+      "kind": "website",
+      "name": "All Mishnah",
+      "url": "https://allmishnah.org",
+      "subjects": [
+        "Mishnah"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "W-shulchanaruchharav",
+      "kind": "website",
+      "name": "ShulchanAruchHaRav.com",
+      "url": "https://www.shulchanaruchharav.com",
+      "subjects": [
+        "Halacha"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "A-alldaf",
+      "kind": "app",
+      "name": "All Daf",
+      "url": "https://apps.apple.com/us/app/all-daf/id1480151101",
+      "subjects": [
+        "Gemara"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "A-allmishnah",
+      "kind": "app",
+      "name": "All Mishnah",
+      "url": "https://apps.apple.com/us/app/all-mishnah/id1598932850",
+      "subjects": [
+        "Mishnah"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "A-insidechassidus",
+      "kind": "app",
+      "name": "Inside Chassidus",
+      "url": "https://apps.apple.com/us/app/inside-chassidus/id1485498089",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "A-theyeshiva",
+      "kind": "app",
+      "name": "TheYeshiva (Rabbi YY Jacobson)",
+      "url": "https://apps.apple.com/us/app/theyeshiva-rabbi-yy-jacobson/id6743551778",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "T-paltiel",
+      "kind": "teacher",
+      "name": "Rabbi Yossi Paltiel",
+      "url": "https://insidechassidus.org",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "T-yyjacobson",
+      "kind": "teacher",
+      "name": "Rabbi YY Jacobson",
+      "url": "https://www.theyeshiva.net",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "T-simonjacobson",
+      "kind": "teacher",
+      "name": "Rabbi Simon Jacobson",
+      "url": "https://www.meaningfullife.com/rabbi-simon-jacobson/",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "T-friedman",
+      "kind": "teacher",
+      "name": "Rabbi Manis Friedman",
+      "url": "https://itsgoodtoknow.org",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "T-zajac",
+      "kind": "teacher",
+      "name": "Rabbi Avraham Zajac",
+      "url": "https://www.chabad.org/k20375",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "P-shaschabura",
+      "kind": "program",
+      "name": "Shas Chabura",
+      "url": "https://shaschabura.com",
+      "subjects": [
+        "Gemara"
+      ],
+      "relationship": "external",
+      "approved": true
+    },
+    {
+      "id": "O-dirshu",
+      "kind": "organization",
+      "name": "Dirshu",
+      "url": "https://www.dirshu.co.il",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true,
+      "hebrew": "דרשו"
+    }
+  ]
+}

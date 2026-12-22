@@ -343,6 +343,12 @@ export default async function LibraryHome({ params, searchParams }: Props) {
         ) : null}
 
         <Link
+          href="/library/directory"
+          className="mt-5 me-3 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+        >
+          {t("dirH")}
+        </Link>
+        <Link
           href="/library/resources"
           className="mt-5 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
         >
