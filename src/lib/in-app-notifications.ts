@@ -72,6 +72,7 @@ interface SeriesRow {
   id: string; connect_request_id: string; zone: string; weekday: number; start_local: string;
   minutes: number; starts_on: string; paused_until: string | null; connection: Conn | null;
 }
+interface SuggestionRow { id: string; connect_request_id: string; moved_start_at: string | null; created_at: string; connection: Conn | null }
 interface PendingRow { id: string; created_at: string; requester_id: string; requester: Person | null }
 
 /** The other member of a connection the viewer belongs to; null if the viewer does not belong or the other is hidden. */
@@ -99,11 +100,13 @@ interface Raw {
   conns: ConnRow[] | null;
   pending: PendingRow[] | null;
   proposed: SessionRow[] | null;
+  /** Weekly-seder times waiting for the viewer's answer. */
+  suggested: SuggestionRow[] | null;
   blocked: Set<string> | null;
 }
 
 async function readCore(supabase: Client, me: string, nowMs: number): Promise<Raw> {
-  const [conns, pending, proposed, blocks] = await Promise.all([
+  const [conns, pending, proposed, suggested, blocks] = await Promise.all([
     // Unread counts ride on the connection rows: exact per conversation, no row cap on messages.
     supabase.from("connect_requests")
       .select(`${CONN_EMBED}, messages(count)`)
@@ -119,16 +122,27 @@ async function readCore(supabase: Client, me: string, nowMs: number): Promise<Ra
       .eq("status", "proposed").neq("proposed_by", me).gte("scheduled_at", new Date(nowMs).toISOString())
       .eq("connection.status", "accepted").or(mine(me), { referencedTable: "connection" })
       .order("scheduled_at").limit(MAX_ROWS),
+    supabase.from("recurring_seder_suggestions")
+      .select(`id, connect_request_id, moved_start_at, created_at, connection:connect_request_id!inner(${CONN_EMBED})`)
+      .neq("suggested_by", me)
+      // The weekly time, or a week that has not gone by.
+      .or(`local_date.is.null,local_date.gte.${new Date(nowMs).toISOString().slice(0, 10)}`)
+      .eq("connection.status", "accepted").or(mine(me), { referencedTable: "connection" })
+      .order("created_at").limit(MAX_ROWS),
     supabase.from("blocks").select("blocked_id").eq("blocker_id", me).limit(MAX_ROWS),
   ]);
   if (conns.error) logFailure("connections", conns.error);
   if (pending.error) logFailure("requests", pending.error);
   if (proposed.error) logFailure("sessions", proposed.error);
+  // Absent before migration 0078: then there is nothing to answer.
+  const noSuggestions = tableMissing(suggested.error);
+  if (suggested.error && !noSuggestions) logFailure("seder suggestions", suggested.error);
   if (blocks.error) logFailure("blocks", blocks.error);
   return {
     conns: conns.error ? null : ((conns.data ?? []) as unknown as ConnRow[]),
     pending: pending.error ? null : ((pending.data ?? []) as unknown as PendingRow[]),
     proposed: proposed.error ? null : ((proposed.data ?? []) as unknown as SessionRow[]),
+    suggested: noSuggestions ? [] : suggested.error ? null : ((suggested.data ?? []) as unknown as SuggestionRow[]),
     // Unknown blocks must not silently show blocked people.
     blocked: blocks.error ? null : new Set(((blocks.data ?? []) as { blocked_id: string }[]).map((b) => b.blocked_id)),
   };
@@ -145,7 +159,7 @@ function unreadOf(c: ConnRow): number {
 
 /** The single rule for "needs your attention": used by the bell AND the page. */
 function deriveNeeds(raw: Raw, me: string, nowMs: number): NotificationItem[] | null {
-  if (!raw.conns || !raw.pending || !raw.proposed || !raw.blocked) return null;
+  if (!raw.conns || !raw.pending || !raw.proposed || !raw.suggested || !raw.blocked) return null;
   const needs: NotificationItem[] = [];
   for (const r of raw.pending) {
     if (!r.requester || raw.blocked.has(r.requester_id)) continue;
@@ -159,6 +173,11 @@ function deriveNeeds(raw: Raw, me: string, nowMs: number): NotificationItem[] | 
   for (const s of raw.proposed) {
     const other = otherOf(s.connection, me);
     if (other) needs.push({ kind: "session", key: `s:${s.id}`, requestId: s.connect_request_id, name: other.name, at: s.scheduled_at, fresh: isFresh(s.updated_at, nowMs) });
+  }
+  for (const s of raw.suggested) {
+    const other = otherOf(s.connection, me);
+    if (!other || raw.blocked.has(other.id) || (s.moved_start_at && Date.parse(s.moved_start_at) <= nowMs)) continue;
+    needs.push({ kind: "session", key: `w:${s.id}`, requestId: s.connect_request_id, name: other.name, at: s.moved_start_at ?? undefined, fresh: isFresh(s.created_at, nowMs) });
   }
   return needs;
 }

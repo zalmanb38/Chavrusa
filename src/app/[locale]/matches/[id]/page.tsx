@@ -9,7 +9,7 @@ import { attachAgeRanges } from "@/lib/age-ranges";
 import { type ProfileDetailFields } from "@/components/ProfileDetails";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
 import type { StudySession } from "@/lib/sessions";
-import type { SederExceptionRow, SederSeriesRow } from "@/components/RecurringSeder";
+import type { SederExceptionRow, SederSeriesRow, SederSuggestionRow } from "@/components/RecurringSeder";
 
 export default async function MatchDetailPage({
   params,
@@ -134,6 +134,13 @@ export default async function MatchDetailPage({
         .select("local_date, kind, moved_start_at")
         .eq("series_id", seriesRow.id)
     : { data: [] };
+  // An error means migration 0078 is not there yet: changes then save at once, as before.
+  const { data: seriesSuggestions } = seriesError
+    ? { data: null }
+    : await supabase
+        .from("recurring_seder_suggestions")
+        .select("id, suggested_by, local_date, zone, weekday, start_local, minutes, starts_on, moved_start_at")
+        .eq("connect_request_id", id);
 
   const sessionRows = (sessions ?? []) as StudySession[];
   const hasConfirmedSession = sessionRows.some((s) => s.status === "confirmed");
@@ -163,6 +170,7 @@ export default async function MatchDetailPage({
       recurring={(seriesRow as SederSeriesRow | null) ?? null}
       recurringAvailable={!seriesError}
       recurringExceptions={(seriesExceptions ?? []) as SederExceptionRow[]}
+      recurringSuggestions={seriesSuggestions as SederSuggestionRow[] | null}
       contacts={contacts}
       hasConfirmedSession={hasConfirmedSession}
       inPersonPossible={inPersonPossible}

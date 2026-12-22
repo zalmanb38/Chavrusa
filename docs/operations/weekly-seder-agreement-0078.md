@@ -1,0 +1,42 @@
+# Weekly seder changes by agreement (migration 0078)
+
+Status: **not applied.** Needs an independent security review, then Zalman's explicit approval.
+
+## Rule (Zalman, 22 December 2026)
+Either member can skip, pause or end alone. Changing an agreed learning time needs both.
+
+| Action | Rule |
+|---|---|
+| Skip a week, pause, end | Alone, at once |
+| Restore a skipped week, resume | Alone, at once: it returns to what both agreed |
+| First weekly time; a different day, time, length or zone | Suggested; the other member accepts |
+| Move one week; put a moved week back to the usual time | Suggested; the other member accepts |
+
+Declining or withdrawing deletes the suggestion and leaves the seder as it was. Suggesting again for the same week (or for the
+weekly time) replaces the open suggestion under a new id, so nobody can accept a time they have not seen.
+
+## What the migration does
+- New table `recurring_seder_suggestions`: read by the two members, written only by the functions.
+- `recurring_seder_save` and the move part of `recurring_seder_exception` now record a suggestion. New `recurring_seder_answer`.
+- A skipped week keeps the time it had been moved to. Otherwise skip then restore would undo an agreed move alone.
+- Existing sedarim, skips and moves are not changed and count as agreed.
+
+## Order
+The site can be deployed before or after the migration. Without the table it saves directly, as it does today; a page left open
+from before the migration still works, and what it saves becomes a suggestion. 0078 does not need 0076 or 0077. With 0077 its
+notices follow by themselves (tested); without it, a skip or ending is visible on the page but not announced.
+
+## Tests
+`RUN_PG_TESTS=1 node --test scripts/test-weekly-seder-agreement-db.mjs` on a throwaway Postgres: rules before and after, members
+acting at once, re-run and rollback. Page: `scripts/test-recurring-seder-component.mjs`. Bell: `scripts/test-in-app-notifications.mjs`.
+Not run: calls through the real API layer (PostgREST could not be downloaded here), and a signed-in browser.
+
+## Apply
+1. Verified backup. Check that the ledger has 0063 and 0075 and does not have 0078.
+2. Apply `supabase/migrations/0078_weekly_seder_agreement.sql` from the repository file, unedited.
+3. Check: the table exists with row security on and one policy; `authenticated` can only select from it; `anon` cannot execute any
+   `recurring_seder_*` function; `private.seder_lock` and `private.seder_active` are not executable by `authenticated`; row counts of
+   `recurring_sedarim` and `recurring_seder_exceptions` are unchanged.
+
+## Roll back
+`docs/operations/rollbacks/0078-rollback.sql`. Agreed sedarim are kept; open suggestions are deleted.

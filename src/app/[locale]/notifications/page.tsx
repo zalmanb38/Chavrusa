@@ -126,7 +126,10 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
                       {item.kind === "session" && (
                         <>
                           {t("sessionRow", { name })}
-                          <bdi className="block text-[13px] text-muted"><LocalDateTime iso={item.at!} locale={locale} weekday /></bdi>
+                          {/* A weekly time has no single date to show. */}
+                          {item.at && (
+                            <bdi className="block text-[13px] text-muted"><LocalDateTime iso={item.at} locale={locale} weekday /></bdi>
+                          )}
                         </>
                       )}
                     </Row>
