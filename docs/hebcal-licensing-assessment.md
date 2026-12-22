@@ -1,0 +1,52 @@
+# Hebcal licensing assessment (Today's Learning, PR #186)
+
+Prepared by Claude for Zalman. This is an engineering assessment, not legal advice. It does not replace the licensing review that stays a production-release requirement.
+
+## 1. Exact dependencies (from `package-lock.json` and each package's `package.json`)
+
+| Package | Version | Licence | Role |
+|---|---|---|---|
+| `@hebcal/core` | 6.17.2 | GPL-2.0-or-later | Hebrew dates, parsha, holidays, gematriya |
+| `@hebcal/hdate` | 0.23.3 | GPL-2.0-or-later | date core (dependency of core and learning) |
+| `@hebcal/noaa` | 0.12.4 | LGPL-2.1 | dependency of core (zmanim, unused by us) |
+| `@hebcal/learning` | 6.13.2 | BSD-2-Clause | Daf, Mishnah, Tanya, Rambam, Sefer Hamitzvos, Tehillim cycles; imports the two GPL packages |
+| `quick-lru` / `temporal-polyfill` / `temporal-spec` | 8.0.0 / 1.0.9 / 1.0.1 | MIT / MIT / Apache-2.0 | transitive |
+
+Each package ships its own LICENSE file in `node_modules`. Chavrusa Link's `package.json` is `"private": true` and the repository has no LICENSE file. None of the packages is AGPL.
+
+## 2. Server side and Vercel
+
+- Only server code imports `@hebcal/*`: `src/lib/today-learning/schedule.ts` and the server component `TodayLearning.tsx`. No `"use client"` file imports them.
+- Checked on the final build: a search of `.next/static` (everything sent to browsers) finds no Hebcal code or licence text. Browsers receive only rendered HTML.
+- GPL-2.0 and LGPL-2.1 obligations are triggered by distributing (conveying) the software or a work based on it, not by running it and serving its output. Serving pages from our own server, including through Vercel, is generally not distribution, because Vercel runs our code on our behalf. That "generally" is the one point a lawyer should confirm; the licences have no network clause (they are not AGPL).
+- Server-side importing alone does not settle every question (section 4).
+
+## 3. Repository and software distribution
+
+Today the repository is private, the dependency is referenced by name (not copied into our source), and nothing is distributed. Distribution would start if Chavrusa Link's source or build were given to anyone outside the owner's control (a contractor receiving the build, a sold or licensed copy, an open-source release, a downloadable or app-store app, an offline bundle).
+
+## 4. Obligations that could affect Chavrusa Link's proprietary code
+
+If the combined work were distributed, GPL-2.0-or-later would require the whole combined work (our code that links Hebcal) to be offered under GPL-compatible terms, with source. The risk is therefore about changing how the product is delivered, not about running the website. Other points that "server-side only" does not remove:
+
+1. Any future client-side use (a widget, a mobile app, a PWA that computes dates in the browser) would send GPL code to users. Keep the import boundary; the existing tests and `check:rsc` do not enforce it, so a lint rule could.
+2. Giving the source to a third party, open-sourcing, or selling a white-label copy.
+3. Copying Hebcal code or data tables into our source (rather than depending on it) makes our files derivative.
+
+## 5. Notices and documentation needed
+
+- While nothing is distributed: none required beyond keeping the packages' own LICENSE files in `node_modules` (installed automatically).
+- Before any distribution: a third-party notices file listing the packages, versions, licences and copyright holders as printed in each LICENSE file, plus the licence texts and an offer or provision of corresponding source. Do not draft this until the release decision is made.
+
+## 6. Alternatives if a material concern appears
+
+| Option | Exposure | Cost |
+|---|---|---|
+| A. Keep Hebcal, server only (current) | Not triggered while nothing is distributed | none |
+| B. Built-in `Intl` Hebrew calendar plus our own cycle code | none | several days; re-derive Tanya (year types), Rambam, Sefer Hamitzvos, parsha; the 37 tests pin the target output |
+| C. `@hebcal/learning` logic (BSD-2) plus our own date maths | low, but it imports the GPL packages today, so it needs a rewrite of the date layer | 1 to 2 days |
+| D. Ask the Hebcal maintainers whether a different licence can be granted for this use | depends on the answer | an email |
+
+## 7. Recommendation
+
+Keep A (you favour retaining Hebcal). Before public activation: a licensing review confirming the Vercel point in section 2, and a rule that no Hebcal import may enter client code. The tests in `scripts/test-today-learning.mjs` make a later swap to B safe, because they pin the output to Chabad.org's published values.

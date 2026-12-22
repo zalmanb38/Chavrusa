@@ -27,7 +27,7 @@ const OPEN_CLASS = "inline-flex min-h-11 items-center text-[14.5px] font-semibol
 
 function Row({ label, children, href, openLabel }: { label: string; children: React.ReactNode; href?: string | null; openLabel?: string }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-3 border-t border-[#e1e5ec] py-1.5 first:border-t-0">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 border-t border-[#e1e5ec] py-1 first:border-t-0 sm:py-1.5">
       <div className="min-w-0 flex-1">
         <dt className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#7a5713]">{label}</dt>
         <dd className="text-[15px] leading-snug text-[#1b2430]">{children}</dd>
@@ -39,14 +39,11 @@ function Row({ label, children, href, openLabel }: { label: string; children: Re
   );
 }
 
-function Group({ title, link, children }: { title: string; link?: { href: string; label: string }; children: React.ReactNode }) {
+function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-[#e1e5ec] bg-white px-3.5 pb-0.5 pt-2.5">
+    <section className="rounded-xl border border-[#e1e5ec] bg-white px-3.5 pb-0.5 pt-2">
       <h3 className="font-serif text-[18px] font-bold text-[#0e2445]">{title}</h3>
       <dl className="mt-0.5">{children}</dl>
-      {link ? (
-        <p className="border-t border-[#e1e5ec]"><a href={link.href} target="_blank" rel="noopener noreferrer" className={OPEN_CLASS}>{link.label}<span className="sr-only"> ↗</span></a></p>
-      ) : null}
     </section>
   );
 }
@@ -67,7 +64,8 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
   const he = locale === "he";
   const n = makeNum(he);
   const openLabel = tLearn("open");
-  const chabadLink = { href: chabadDailyStudyUrl(s.civil), label: tx("openChabad") };
+  // Every assignment row has an Open link: the exact verified page when the Library has one, otherwise the publisher's Daily Study page for the day.
+  const pub = chabadDailyStudyUrl(s.civil);
 
   const civilNoon = new Date(Date.UTC(s.civil.y, s.civil.m - 1, s.civil.d, 12));
   const dateText = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(civilNoon);
@@ -108,9 +106,9 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
         </p>
       </div>
 
-      <div className="mt-1.5 grid items-start gap-2.5 lg:grid-cols-3">
-        <Group title={tt("chitas")} link={chabadLink}>
-          <Row label={tt("chumash")}>
+      <div className="mt-1 grid items-start gap-2 lg:grid-cols-3">
+        <Group title={tt("chitas")}>
+          <Row label={tt("chumash")} href={pub} openLabel={openLabel}>
             {s.chumash.yomTovToday || s.chumash.basis === "unverified" ? (
               <span className="text-[#6b4c10]">{tx("yomTovChumash")}</span>
             ) : (
@@ -120,25 +118,25 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
               </>
             )}
           </Row>
-          <Row label={tx("tehillimMonthly")} href={links.tehillimMonthly} openLabel={openLabel}>{psalms(s.tehillimMonthly)}</Row>
-          {PROGRAM_STATUS.tehillimWeekly === "verified" ? <Row label={tx("tehillimWeekly")} href={links.tehillimWeekly} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
-          <Row label={tt("tanya")} href={links.tanya} openLabel={openLabel}>
+          <Row label={tx("tehillimMonthly")} href={links.tehillimMonthly ?? pub} openLabel={openLabel}>{psalms(s.tehillimMonthly)}</Row>
+          {PROGRAM_STATUS.tehillimWeekly === "verified" ? <Row label={tx("tehillimWeekly")} href={links.tehillimWeekly ?? pub} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
+          <Row label={tt("tanya")} href={links.tanya ?? pub} openLabel={openLabel}>
             <NameLine name={s.tanya.book} locale={locale} />
             {s.tanya.chapter !== null ? <span className="text-[#55657c]">, {tx("chapterOne", { n: n.one(s.tanya.chapter) })}</span> : null}
           </Row>
           {PROGRAM_STATUS.hayomYom === "verified" ? (
-            <Row label={tx("hayomYom")}>
+            <Row label={tx("hayomYom")} href={pub} openLabel={openLabel}>
               <span lang={he ? "he" : undefined}>{he ? n.one(s.hayomYom.day) : s.hayomYom.day} {he ? s.hayomYom.month.hebrew : s.hayomYom.month.latin}</span>
             </Row>
           ) : null}
         </Group>
 
-        <Group title={tt("rambam")} link={chabadLink}>
-          <Row label={tx("rambam1")}>
+        <Group title={tt("rambam")}>
+          <Row label={tx("rambam1")} href={pub} openLabel={openLabel}>
             <NameLine name={s.rambam1.book} locale={locale} />
             <span className="text-[#55657c]">, {chapterText(s.rambam1.chapter)}</span>
           </Row>
-          <Row label={tx("rambam3")}>
+          <Row label={tx("rambam3")} href={pub} openLabel={openLabel}>
             {s.rambam3.map((r, i) => (
               <span key={i} className="block">
                 <NameLine name={r.book} locale={locale} />
@@ -146,7 +144,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
               </span>
             ))}
           </Row>
-          <Row label={tx("seferHamitzvos")}>
+          <Row label={tx("seferHamitzvos")} href={pub} openLabel={openLabel}>
             <span className="text-[#55657c]">{tx("dayOfCycle", { n: sh.day })}</span>
             {sefer.map((g, i) => (
               <span key={i} className="block">
