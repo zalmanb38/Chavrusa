@@ -351,3 +351,25 @@ test("a psalm range never has identical start and end", () => {
     for (const r of [s.tehillimMonthly, s.tehillimWeekly]) if (r.fromVerse === undefined) assert.ok(r.from < r.to, `${r.from}-${r.to}`);
   });
 });
+
+// ─── Hayom Yom: which Hebrew dates exist, and which the book cannot answer (still gated) ────────────────────────────
+import { HDate, months } from "@hebcal/core";
+const hayomEntries = JSON.parse(readFileSync(new URL("./fixtures/hayom-yom-5742-month-entries.json", import.meta.url), "utf8")).entries;
+
+test("Tevet 30 is not a date: Tevet has 29 days in every year, so there is no Tevet 30 assignment to find", () => {
+  for (let y = 5700; y <= 5900; y++) assert.equal(HDate.daysInMonth(months.TEVET, y), 29, String(y));
+});
+
+test("Hayom Yom: the book covers every Hebrew date except 30 Cheshvan and 30 Kislev; ordinary-year Adar needs a rule", () => {
+  const book = { [months.TISHREI]: 30, [months.CHESHVAN]: 29, [months.KISLEV]: 29, [months.TEVET]: 29, [months.SHVAT]: 30, [months.NISAN]: 30, [months.IYYAR]: 29, [months.SIVAN]: 30, [months.TAMUZ]: 29, [months.AV]: 30, [months.ELUL]: 29 };
+  assert.deepEqual(Object.values(hayomEntries).reduce((a, b) => a + b, 0), 383);
+  const uncovered = new Set();
+  for (let y = 5787; y <= 5850; y++) {
+    const leap = HDate.isLeapYear(y);
+    for (const [mo, n] of Object.entries(book)) if (HDate.daysInMonth(Number(mo), y) > n) uncovered.add(`${HDate.daysInMonth(Number(mo), y)} ${new HDate(1, Number(mo), y).getMonthName()}`);
+    if (leap) { assert.equal(HDate.daysInMonth(months.ADAR_I, y), hayomEntries["Adar I"]); assert.equal(HDate.daysInMonth(months.ADAR_II, y), hayomEntries["Adar II"]); }
+    else assert.equal(HDate.daysInMonth(months.ADAR_I, y), 29, "a plain-year Adar has 29 days; the book has two Adars (30 + 29) and no rule for which one a plain year uses");
+  }
+  assert.deepEqual([...uncovered].sort(), ["30 Cheshvan", "30 Kislev"]);
+  assert.equal(PROGRAM_STATUS.hayomYom, "gated", "stays gated until Chabad.org's rule for these three cases is recorded");
+});

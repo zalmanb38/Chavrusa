@@ -47,6 +47,9 @@ If the combined work were distributed, GPL-2.0-or-later would require the whole 
 | C. `@hebcal/learning` logic (BSD-2) plus our own date maths | low, but it imports the GPL packages today, so it needs a rewrite of the date layer | 1 to 2 days |
 | D. Ask the Hebcal maintainers whether a different licence can be granted for this use | depends on the answer | an email |
 
-## 7. Recommendation
+## 7. Safeguards added in round 3
+A `CalendarProvider` interface (`src/lib/today-learning/provider.ts`) so Hebcal can be replaced in one place, an ESLint rule and `scripts/test-hebcal-boundary.mjs` that block any client-side path to Hebcal, and a test that pins the exact versions and licences. Details and the notices draft are in `docs/third-party-licenses-hebcal.md`. This is an engineering safeguard, not legal clearance.
+
+## 8. Recommendation
 
 Keep A (you favour retaining Hebcal). Before public activation: a licensing review confirming the Vercel point in section 2, and a rule that no Hebcal import may enter client code. The tests in `scripts/test-today-learning.mjs` make a later swap to B safe, because they pin the output to Chabad.org's published values.
