@@ -262,7 +262,7 @@ export default async function HomePage({
       <HomeFaq />
 
       {/* ── Closing CTA: the one full-bleed colour band on the page ──── */}
-      <section className="royal-band royal-lattice border-t-2 border-brass bg-primary text-ivory">
+      <section className="royal-band royal-lattice border-t-2 border-brass bg-[#0e2445] text-ivory">
         {/* items-stretch rather than items-center: the stats card grows to
             match whatever height the sign-up column ends up at, instead of
             sitting shorter and centered beside it. If the goal has been
