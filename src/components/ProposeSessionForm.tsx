@@ -8,6 +8,7 @@ import { proposeSession, type SessionsClient } from "@/lib/session-actions";
 import { notify } from "@/lib/notify";
 import ErrorNote from "@/components/ErrorNote";
 import SafetyReminder from "@/components/SafetyReminder";
+import { useBrowserTimeZone } from "@/lib/browser-time-zone";
 import { localInputMax, localInputMin, parseProposedTime } from "@/lib/schedule-time";
 
 /**
@@ -34,6 +35,11 @@ export default function ProposeSessionForm({
   const t = useTranslations("Schedule");
   const tAuth = useTranslations("Auth");
   const router = useRouter();
+
+  // This form can be open in the server's HTML. The limits are wall-clock times,
+  // so they wait for the browser: the server's would be in UTC, and React keeps
+  // a server-rendered attribute even when the browser's differs.
+  const inBrowser = useBrowserTimeZone() !== undefined;
 
   const [open, setOpen] = useState(defaultOpen);
   const [scheduledAt, setScheduledAt] = useState("");
@@ -106,8 +112,8 @@ export default function ProposeSessionForm({
           <input
             type="datetime-local"
             required
-            min={localInputMin(new Date())}
-            max={localInputMax(new Date())}
+            min={inBrowser ? localInputMin(new Date()) : undefined}
+            max={inBrowser ? localInputMax(new Date()) : undefined}
             value={scheduledAt}
             onChange={(e) => setScheduledAt(e.target.value)}
             className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
