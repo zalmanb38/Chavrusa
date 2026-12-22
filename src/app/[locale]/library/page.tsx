@@ -322,6 +322,21 @@ export default async function LibraryHome({ params, searchParams }: Props) {
           </ul>
         </section>
 
+        <section className="mt-6" aria-label={t("dirH")}>
+          <Link
+            href="/library/directory"
+            className="flex items-center gap-3 rounded-xl border border-[#c48f2a] bg-gradient-to-b from-white to-[#fdf8ec] px-4 py-3 shadow-[0_2px_8px_rgba(14,36,69,.07)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] sm:max-w-xl"
+          >
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0e2445] text-[#e8cd8a]">
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>
+            </span>
+            <span>
+              <span className="block font-serif text-[19px] leading-tight text-[#0e2445]">{t("dirH")}</span>
+              <span className="block text-[14px] leading-snug text-slate-700">{t("dirD")}</span>
+            </span>
+          </Link>
+        </section>
+
         {lib.projection.pathways && lib.projection.pathways.length > 0 ? (
           <section className="mt-6" aria-labelledby="pathways-h">
             <h2 id="pathways-h" className="font-serif text-xl text-[#0e2445]">
@@ -342,12 +357,6 @@ export default async function LibraryHome({ params, searchParams }: Props) {
           </section>
         ) : null}
 
-        <Link
-          href="/library/directory"
-          className="mt-5 me-3 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
-        >
-          {t("dirH")}
-        </Link>
         <Link
           href="/library/resources"
           className="mt-5 inline-flex min-h-11 items-center rounded-full border border-[#0e2445] bg-white px-6 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"

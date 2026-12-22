@@ -9,8 +9,9 @@ const ExternalMark = ({ className }: { className: string }) => (
 type Labels = { kinds: Record<string, string>; partner: string; opens: string; sr: string; headingLevel: "h2" | "h3" };
 
 /** Entries grouped by kind as cream and gold link cards. Every card opens the publisher's own site in a new tab. */
-export default function DirectoryList({ entries, locale, labels }: { entries: DirectoryEntry[]; locale: string; labels: Labels }) {
+export default function DirectoryList({ entries, locale, labels, flat = false }: { entries: DirectoryEntry[]; locale: string; labels: Labels; flat?: boolean }) {
   const Heading = labels.headingLevel;
+  if (flat) return <Cards entries={entries} locale={locale} labels={labels} />;
   return (
     <div className="space-y-6">
       {groupByKind(entries).map((g) => (
@@ -18,8 +19,17 @@ export default function DirectoryList({ entries, locale, labels }: { entries: Di
           <Heading id={`dir-${g.kind}`} className="font-serif text-xl text-[#0e2445]">
             {labels.kinds[g.kind]}
           </Heading>
-          <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {g.entries.map((e) => (
+          <Cards entries={g.entries} locale={locale} labels={labels} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function Cards({ entries, locale, labels }: { entries: DirectoryEntry[]; locale: string; labels: Labels }) {
+  return (
+          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {entries.map((e) => (
               <li key={e.id}>
                 <a
                   href={e.url}
@@ -39,8 +49,5 @@ export default function DirectoryList({ entries, locale, labels }: { entries: Di
               </li>
             ))}
           </ul>
-        </section>
-      ))}
-    </div>
   );
 }

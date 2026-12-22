@@ -48,3 +48,9 @@ test("grouping keeps the fixed kind order and drops empty kinds", () => {
   const g = d.groupByKind(dir.entries);
   assert.deepEqual(g.map((x) => x.kind), ["website", "app", "teacher", "program", "organization"]);
 });
+
+test("grouping by subject: one entry per subject placement, subject-less entries last", () => {
+  const g = d.groupBySubject(dir.entries);
+  assert.equal(g.at(-1).subject, null);
+  assert.ok(g.slice(0, -1).every((x) => x.subject && x.entries.every((e) => e.subjects.includes(x.subject))));
+});
