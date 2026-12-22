@@ -1,4 +1,5 @@
 import RequestLoadError from "@/components/RequestLoadError";
+import RequestHighlight from "@/components/RequestHighlight";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -337,6 +338,7 @@ export default async function RequestsPage({
   // and the thing you do about it at opposite ends of the screen.
   return (
     <>
+      <RequestHighlight />
       <PageMasthead
         src={MASTHEAD_PHOTOS.requests}
         width="wide"
@@ -382,6 +384,7 @@ export default async function RequestsPage({
                 return (
                   <li
                     key={row.id}
+                    id={`request-${row.id}`}
                     /*
                       One row per person: photo, who they are, what they
                       want to learn, and the answer. On a phone the two
