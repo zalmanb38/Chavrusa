@@ -443,6 +443,13 @@
     "matched": "Estudian juntos",
     "adminResolved": "Resuelto — descartado por el administrador del sitio",
     "removeResolved": "Quitar",
+    "withdraw": "Retirar",
+    "withdrawConfirm": "¿Retirar esta solicitud?",
+    "withdrawYes": "Sí, retirar",
+    "withdrawKeep": "Mantenerla",
+    "withdrawAnswered": "Esta solicitud ya fue respondida.",
+    "withdrawFailed": "Algo salió mal. Inténtalo de nuevo.",
+    "noReplyHint": "Aún no hay respuesta. Puedes retirar la solicitud y pedírselo a otra persona.",
     "viewProfile": "Ver perfil",
     "unreadCount": "{count, plural, one {# mensaje nuevo} other {# mensajes nuevos}}",
     "waitingLede": "{count, plural, =1 {1 persona espera tu respuesta.} other {# personas esperan tu respuesta.}}",
@@ -978,6 +985,7 @@
     "finalBody": "Crea una cuenta gratuita o inicia sesión para explorar a las personas y ponerte en contacto con un posible chavrusa."
   },
   "Share": {
+    "inviteLine": "¿Conoces a alguien con quien ya estudias? Invítalo a Chavrusa Link.",
     "shareLabel": "Comparte el sitio",
     "copied": "Enlace copiado"
   },

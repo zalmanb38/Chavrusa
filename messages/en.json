@@ -443,6 +443,13 @@
     "matched": "Learning together",
     "adminResolved": "Resolved — dismissed by site administrator",
     "removeResolved": "Remove",
+    "withdraw": "Withdraw",
+    "withdrawConfirm": "Withdraw this request?",
+    "withdrawYes": "Yes, withdraw",
+    "withdrawKeep": "Keep it",
+    "withdrawAnswered": "This request has already been answered.",
+    "withdrawFailed": "Something went wrong. Please try again.",
+    "noReplyHint": "No reply yet. You can withdraw and ask someone else.",
     "viewProfile": "View profile",
     "unreadCount": "{count, plural, =1 {# new message} other {# new messages}}",
     "waitingLede": "{count, plural, =1 {1 person is waiting for your answer.} other {# people are waiting for your answer.}}",
@@ -978,6 +985,7 @@
     "finalBody": "Create a free account or sign in to browse available learners and connect with a potential Chavrusa."
   },
   "Share": {
+    "inviteLine": "Know someone you already learn with? Invite them to Chavrusa Link.",
     "shareLabel": "Share this site",
     "copied": "Link copied"
   },
