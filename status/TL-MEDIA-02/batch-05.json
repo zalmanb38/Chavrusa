@@ -1,0 +1,177 @@
+{
+ "delivery": "TL-MEDIA-02/batch-05",
+ "asOf": "2026-12-22",
+ "main": "3ca63f4",
+ "counts": {
+  "integrated": 27,
+  "verified": 1,
+  "held": 3
+ },
+ "records": [
+  {
+   "id": "TMP-M5-0001",
+   "status": "integrated",
+   "permanentId": "R10349"
+  },
+  {
+   "id": "TMP-M5-0002",
+   "status": "integrated",
+   "permanentId": "R10350"
+  },
+  {
+   "id": "TMP-M5-0003",
+   "status": "integrated",
+   "permanentId": "R10351"
+  },
+  {
+   "id": "TMP-M5-0004",
+   "status": "verified",
+   "note": "identity hold cleared, see the 2026-12-22 report"
+  },
+  {
+   "id": "TMP-M5-0005",
+   "status": "integrated",
+   "permanentId": "R10352"
+  },
+  {
+   "id": "TMP-M5-0006",
+   "status": "integrated",
+   "permanentId": "R10353"
+  },
+  {
+   "id": "TMP-M5-0007",
+   "status": "integrated",
+   "permanentId": "R10354"
+  },
+  {
+   "id": "TMP-M5-0008",
+   "status": "integrated",
+   "permanentId": "R10355"
+  },
+  {
+   "id": "TMP-M5-0009",
+   "status": "integrated",
+   "permanentId": "R10356"
+  },
+  {
+   "id": "TMP-M5-0010",
+   "status": "integrated",
+   "permanentId": "R10357"
+  },
+  {
+   "id": "TMP-M5-0011",
+   "status": "integrated",
+   "permanentId": "R10358"
+  },
+  {
+   "id": "TMP-M5-0012",
+   "status": "integrated",
+   "permanentId": "R10359"
+  },
+  {
+   "id": "TMP-M5-0013",
+   "status": "integrated",
+   "permanentId": "R10360"
+  },
+  {
+   "id": "TMP-M5-0014",
+   "status": "integrated",
+   "permanentId": "R10361"
+  },
+  {
+   "id": "TMP-M5-0015",
+   "status": "integrated",
+   "permanentId": "R10362"
+  },
+  {
+   "id": "TMP-M5-0016",
+   "status": "integrated",
+   "permanentId": "R10363"
+  },
+  {
+   "id": "TMP-M5-0017",
+   "status": "integrated",
+   "permanentId": "R10364"
+  },
+  {
+   "id": "TMP-M5-0018",
+   "status": "integrated",
+   "permanentId": "R10365"
+  },
+  {
+   "id": "TMP-M5-0019",
+   "status": "integrated",
+   "permanentId": "R10366"
+  },
+  {
+   "id": "TMP-M5-0020",
+   "status": "integrated",
+   "permanentId": "R10367"
+  },
+  {
+   "id": "TMP-M5-0021",
+   "status": "verified",
+   "hold": [
+    "identity-unconfirmed",
+    "content-review"
+   ],
+   "recommendation": "keep held"
+  },
+  {
+   "id": "TMP-M5-0022",
+   "status": "verified",
+   "hold": [
+    "content-review"
+   ],
+   "recommendation": "keep held"
+  },
+  {
+   "id": "TMP-M5-0023",
+   "status": "verified",
+   "hold": [
+    "content-review"
+   ],
+   "recommendation": "release"
+  },
+  {
+   "id": "TMP-M5-0024",
+   "status": "integrated",
+   "permanentId": "R10368"
+  },
+  {
+   "id": "TMP-M5-0025",
+   "status": "integrated",
+   "permanentId": "R10369"
+  },
+  {
+   "id": "TMP-M5-0026",
+   "status": "integrated",
+   "permanentId": "R10370"
+  },
+  {
+   "id": "TMP-M5-0027",
+   "status": "integrated",
+   "permanentId": "R10371"
+  },
+  {
+   "id": "TMP-M5-0028",
+   "status": "integrated",
+   "permanentId": "R10372"
+  },
+  {
+   "id": "TMP-M5-0029",
+   "status": "integrated",
+   "permanentId": "R10373"
+  },
+  {
+   "id": "TMP-M5-0030",
+   "status": "integrated",
+   "permanentId": "R10374"
+  },
+  {
+   "id": "TMP-M5-0031",
+   "status": "integrated",
+   "permanentId": "R10375"
+  }
+ ]
+}

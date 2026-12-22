@@ -1,0 +1,49 @@
+{
+ "note": "Newest first. See README.md for the status meanings.",
+ "deliveries": [
+  {
+   "id": "TL-MEDIA-02/batch-07",
+   "type": "package",
+   "date": "2026-12-22",
+   "path": "packages/TL-MEDIA-02/batch-07",
+   "status": "status/TL-MEDIA-02/batch-07.json",
+   "counts": {
+    "proposed": 20
+   },
+   "fragment": "TL-MEDIA-02-07-fragment.json",
+   "fragmentSha256": "bdd449e1fae3cfa3d34b271754c89973f6034566217921d74fec69cd794e6f5a",
+   "originalZipSha256": "5f2e19cd5bff0d5fbd9eb6bdd7c457f0cf1cffb4df70798dc15ed4173d46aa7a",
+   "originalZipNote": "Fragment, evidence and held list are byte-identical to the original zip. The README is adapted and channel-review.json is left out because this repository is public."
+  },
+  {
+   "id": "TL-MEDIA-02/2026-12-22-verification-findings",
+   "type": "report",
+   "date": "2026-12-22",
+   "path": "reports/TL-MEDIA-02/2026-12-22-verification-findings.md",
+   "sha256": "6f3b3a871790c239fe13f874efec8df740940a3653cec27ba0f233bb0135863b"
+  },
+  {
+   "id": "TL-MEDIA-02/batch-06",
+   "type": "status-only",
+   "date": "2026-12-22",
+   "status": "status/TL-MEDIA-02/batch-06.json",
+   "counts": {
+    "held": 19,
+    "integrated": 49
+   },
+   "note": "Package delivered earlier by file."
+  },
+  {
+   "id": "TL-MEDIA-02/batch-05",
+   "type": "status-only",
+   "date": "2026-12-22",
+   "status": "status/TL-MEDIA-02/batch-05.json",
+   "counts": {
+    "integrated": 27,
+    "verified": 1,
+    "held": 3
+   },
+   "note": "Package delivered earlier by file."
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M7-0001",
+   "url": "https://hebrewbooks.org/60793",
+   "title": "Siddur Im Dach, part 1 (HebrewBooks, 2019 edition)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0144",
+     "relationship": "text_selection",
+     "referenceLabel": "Part 1",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96001
+  },
+  {
+   "id": "TMP-M7-0002",
+   "url": "https://hebrewbooks.org/60794",
+   "title": "Siddur Im Dach, part 2 (HebrewBooks, 2019 edition)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0144",
+     "relationship": "text_selection",
+     "referenceLabel": "Part 2",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96002
+  },
+  {
+   "id": "TMP-M7-0003",
+   "url": "https://hebrewbooks.org/58810",
+   "title": "Derech Chaim of the Mitteler Rebbe (HebrewBooks, 2013 edition)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0149",
+     "relationship": "work_landing"
+    }
+   ],
+   "order": 96003
+  },
+  {
+   "id": "TMP-M7-0004",
+   "url": "https://hebrewbooks.org/24620",
+   "title": "Derech Chaim of the Mitteler Rebbe, early printing (HebrewBooks, Kapust)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0149",
+     "relationship": "work_landing"
+    }
+   ],
+   "order": 96004
+  },
+  {
+   "id": "TMP-M7-0005",
+   "url": "https://hebrewbooks.org/15736",
+   "title": "Ateres Rosh of the Mitteler Rebbe (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0150",
+     "relationship": "work_landing"
+    }
+   ],
+   "order": 96005
+  },
+  {
+   "id": "TMP-M7-0006",
+   "url": "https://hebrewbooks.org/15953",
+   "title": "Sefer Halikkutim of the Tzemach Tzedek: Alef, to Ahavah VeYirah (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0154",
+     "relationship": "text_selection",
+     "referenceLabel": "Alef, first volume",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96006
+  },
+  {
+   "id": "TMP-M7-0007",
+   "url": "https://hebrewbooks.org/16031",
+   "title": "Sefer Halikkutim of the Tzemach Tzedek: Gimel (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0154",
+     "relationship": "text_selection",
+     "referenceLabel": "Gimel",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96007
+  },
+  {
+   "id": "TMP-M7-0008",
+   "url": "https://hebrewbooks.org/58827",
+   "title": "Sefer Halikkutim of the Tzemach Tzedek: Ches, to Chochmah (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0154",
+     "relationship": "text_selection",
+     "referenceLabel": "Ches",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96008
+  },
+  {
+   "id": "TMP-M7-0009",
+   "url": "https://hebrewbooks.org/58828",
+   "title": "Sefer Halikkutim of the Tzemach Tzedek: Yud, Yosef to Yaakov (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0154",
+     "relationship": "text_selection",
+     "referenceLabel": "Yud",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96009
+  },
+  {
+   "id": "TMP-M7-0010",
+   "url": "https://hebrewbooks.org/58831",
+   "title": "Sefer Halikkutim of the Tzemach Tzedek: Kaf and Lamed (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0154",
+     "relationship": "text_selection",
+     "referenceLabel": "Kaf and Lamed",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96010
+  },
+  {
+   "id": "TMP-M7-0011",
+   "url": "https://hebrewbooks.org/16087",
+   "title": "Sefer Halikkutim of the Tzemach Tzedek: Mem, Mitzvos to Matanah (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0154",
+     "relationship": "text_selection",
+     "referenceLabel": "Mem",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96011
+  },
+  {
+   "id": "TMP-M7-0012",
+   "url": "https://hebrewbooks.org/30499",
+   "title": "Piskei Dinim of the Tzemach Tzedek, volume 1 (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0155",
+     "relationship": "text_selection",
+     "referenceLabel": "Volume 1",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96012
+  },
+  {
+   "id": "TMP-M7-0013",
+   "url": "https://hebrewbooks.org/57653",
+   "title": "Hemshech Vekacha 5637 (HebrewBooks, Toras Shmuel 5637, volume 2)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0158",
+     "relationship": "work_landing"
+    }
+   ],
+   "order": 96013
+  },
+  {
+   "id": "TMP-M7-0014",
+   "url": "https://hebrewbooks.org/31623",
+   "title": "Hemshech Samech Vov (HebrewBooks, 1991 edition)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0159",
+     "relationship": "work_landing"
+    }
+   ],
+   "order": 96014
+  },
+  {
+   "id": "TMP-M7-0015",
+   "url": "https://hebrewbooks.org/58811",
+   "title": "Sefer HaMaamarim 5666, with Hemshech Samech Vov (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0159",
+     "relationship": "work_landing"
+    }
+   ],
+   "order": 96015
+  },
+  {
+   "id": "TMP-M7-0016",
+   "url": "https://hebrewbooks.org/15712",
+   "title": "Kuntres Haavodah of the Rebbe Rashab (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0162",
+     "relationship": "work_landing"
+    }
+   ],
+   "order": 96016
+  },
+  {
+   "id": "TMP-M7-0017",
+   "url": "https://hebrewbooks.org/20216",
+   "title": "Tzafnas Paneach on the Rambam, volumes 1 and 2 (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0926",
+     "relationship": "text_selection",
+     "referenceLabel": "Volumes 1 and 2",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96017
+  },
+  {
+   "id": "TMP-M7-0018",
+   "url": "https://hebrewbooks.org/22041",
+   "title": "Tzafnas Paneach, volume 3 (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0926",
+     "relationship": "text_selection",
+     "referenceLabel": "Volume 3",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96018
+  },
+  {
+   "id": "TMP-M7-0019",
+   "url": "https://hebrewbooks.org/22194",
+   "title": "Tzafnas Paneach on Hilchos Terumos of the Rambam (HebrewBooks)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0926",
+     "relationship": "text_selection",
+     "referenceLabel": "Hilchos Terumos",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96019
+  },
+  {
+   "id": "TMP-M7-0020",
+   "url": "https://hebrewbooks.org/49527",
+   "title": "Tzafnas Paneach on the Rambam (HebrewBooks, Dvinsk 1930)",
+   "provider": "HebrewBooks",
+   "format": "text",
+   "language": "he",
+   "associations": [
+    {
+     "workId": "W0926",
+     "relationship": "text_selection",
+     "referenceLabel": "Dvinsk volume",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 96020
+  }
+ ]
+}
