@@ -13,15 +13,14 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
-  // Hebcal (GPL-2.0-or-later) may be imported only by the server-side calendar provider. Everything else goes through
-  // src/lib/today-learning/provider.ts. See docs/hebcal-licensing-assessment.md.
+  // Hebcal (GPL-2.0-or-later) is a development-time test oracle only (scripts/oracle/, scripts/test-own-provider.mjs).
+  // Nothing under src/ may import it. See docs/hebcal-licensing-assessment.md.
   {
     files: ["src/**/*.{ts,tsx}"],
-    ignores: ["src/lib/today-learning/schedule.ts", "src/lib/today-learning/hebcal-provider.ts"],
     rules: {
       "no-restricted-imports": [
         "error",
-        { patterns: [{ group: ["@hebcal/*"], message: "Hebcal is GPL-2.0-or-later and server-only. Use src/lib/today-learning/provider.ts." }] },
+        { patterns: [{ group: ["@hebcal/*"], message: "Hebcal is GPL-2.0-or-later and a test oracle only. Use src/lib/today-learning/provider.ts." }] },
       ],
     },
   },

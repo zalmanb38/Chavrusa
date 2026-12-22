@@ -7,7 +7,7 @@ the database, or any production setting.
 
 | File | What |
 |---|---|
-| `src/lib/today-learning/schedule.ts` | Calendar engine. Server only (imports Hebcal, GPL-2.0-or-later; never import it from a client component). |
+| `src/lib/today-learning/schedule.ts` + `own/` | Calendar engine: Chavrusa's own Hebrew-calendar, parsha, Yom Tov and study-cycle code (no third-party calendar library at run time; Hebcal is a dev-only test oracle). |
 | `src/lib/today-learning/links.ts` | Exact Chabad.org leaf links (Tehillim, Tanya, Daf Yomi, Mishnah Yomi) from the Library's verified table; pure, no guessing. |
 | `src/lib/today-learning/zone.ts` | Which civil date is "today" for a member without a saved time zone. |
 | `src/components/learning/TodayLearning.tsx` | The panel (server component). |
@@ -71,7 +71,7 @@ needing Zalman's approval and the next free migration number from main:
 
 ## Hebcal: dependency, licence and release requirement
 
-Declared in `package.json`: `@hebcal/core ^6.17.2`, `@hebcal/learning ^6.13.2`. Locked in `package-lock.json`:
+**Update (round 4): Hebcal is no longer used at run time.** It is a devDependency and test oracle; the own provider matches it on all 158,278 day-and-place pairs from 1984 to 2200. See `docs/hebcal-licensing-assessment.md`. The text below describes the earlier server-side arrangement. Declared in `package.json` (now devDependencies): `@hebcal/core ^6.17.2`, `@hebcal/learning ^6.13.2`. Locked in `package-lock.json`:
 
 | Package | Version | Licence | Why it is there |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Repo today: no calendar dependency; `scheduled-mail-calendar.ts` uses only the b
 | B. Built-in `Intl` Hebrew calendar + own cycle code | None | Medium: cycle tables (Tanya differs by year type, Rambam, Sefer Hamitzvos) must be re-derived | Several days plus verification |
 | C. Copy `@hebcal/learning` data (BSD-2) + own date maths | Low | Medium | 1-2 days |
 
-**Recommendation: keep A**, with the tests as the safety net for a later swap to B or C.
+**Round 4 outcome:** option C was built (BSD-2 study cycles adapted, own date arithmetic, parsha and Yom Tov), and Hebcal remains only as the test oracle.
 
 **Production release requirement (kept open):** a licensing review (counsel or Zalman's decision) before the panel is publicly activated. This PR does not activate anything; the Learning Center flag is unchanged.
 

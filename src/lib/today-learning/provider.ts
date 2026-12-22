@@ -1,6 +1,9 @@
-// The calendar provider the pages use. Pages and components depend on this interface, never on a calendar library, so
-// the library can be replaced (a built-in Intl calendar, licensed data, another package) by writing one new provider
-// and changing the export below. scripts/test-today-learning.mjs pins the output every provider must reproduce.
+// The calendar provider the pages use. Pages and components depend on this interface, never on calendar code, so the
+// implementation can be replaced by writing one new provider and changing the export below. The default is Chavrusa's
+// own (src/lib/today-learning/own/): no third-party calendar library at run time. scripts/test-today-learning.mjs pins
+// the golden days every provider must reproduce, and scripts/test-own-provider.mjs proves it equals Hebcal (a dev-only
+// test oracle) on every day from 1984 to 2200.
+import { hebrewNumerals, scheduleFor } from "./schedule";
 import type { CivilDate, LearningLocation, TodaySchedule } from "./schedule";
 
 export interface CalendarProvider {
@@ -11,4 +14,8 @@ export interface CalendarProvider {
   numerals(n: number): string;
 }
 
-export { calendarProvider } from "./hebcal-provider";
+export const calendarProvider: CalendarProvider = {
+  id: "own",
+  scheduleFor,
+  numerals: hebrewNumerals,
+};

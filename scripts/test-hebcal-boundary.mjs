@@ -1,6 +1,7 @@
-// Guards the licensing boundary for Today's Learning: Hebcal (@hebcal/core and @hebcal/hdate are GPL-2.0-or-later) is
-// server-only. These tests fail if any client component can reach it, if another file imports it, or if the installed
-// Hebcal packages change version or licence without the assessment being redone (docs/hebcal-licensing-assessment.md).
+// Guards the licensing boundary for Today's Learning: Hebcal (@hebcal/core and @hebcal/hdate are GPL-2.0-or-later) is a
+// development-time test oracle only. These tests fail if anything under src/ imports it, if it becomes a run-time
+// dependency, or if the installed Hebcal packages change version or licence without the assessment being redone
+// (docs/hebcal-licensing-assessment.md).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -8,7 +9,6 @@ import path from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 const src = path.join(root, "src");
-const ALLOWED = ["src/lib/today-learning/schedule.ts", "src/lib/today-learning/hebcal-provider.ts"];
 
 function walk(dir, out = []) {
   for (const f of readdirSync(dir)) {
@@ -39,10 +39,20 @@ function resolve(from, spec) {
   return null;
 }
 
-test("only the calendar provider files import @hebcal/*", () => {
-  const offenders = files.filter((f) => importsOf(text.get(f)).some((s) => s.startsWith("@hebcal/")) && !ALLOWED.includes(rel(f)));
+test("nothing under src/ imports @hebcal/*, and the own calendar code imports no package at all", () => {
+  const offenders = files.filter((f) => importsOf(text.get(f)).some((s) => s.startsWith("@hebcal/")));
   assert.deepEqual(offenders.map(rel), []);
-  for (const a of ALLOWED) assert.ok(importsOf(readFileSync(path.join(root, a), "utf8")).some((s) => s.startsWith("@hebcal/")) || a.endsWith("hebcal-provider.ts") === false, a);
+  const own = files.filter((f) => rel(f).startsWith("src/lib/today-learning/"));
+  assert.ok(own.length >= 10, "found the Today's Learning files");
+  for (const f of own) for (const spec of importsOf(text.get(f))) assert.ok(spec.startsWith(".") || spec.startsWith("@/"), `${rel(f)} imports ${spec}`);
+});
+
+test("Hebcal is a development dependency only (the test oracle), never a run-time dependency", () => {
+  const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+  for (const name of Object.keys(pkg.dependencies ?? {})) assert.ok(!name.startsWith("@hebcal/"), `${name} must be a devDependency`);
+  assert.ok(pkg.devDependencies["@hebcal/core"] && pkg.devDependencies["@hebcal/learning"], "the oracle packages are installed for the tests");
+  // The oracle lives under scripts/ and is never reachable from src/.
+  for (const f of files) for (const spec of importsOf(text.get(f))) assert.ok(!/(^|\/)scripts\//.test(spec), `${rel(f)} imports ${spec}`);
 });
 
 test("no client component reaches Hebcal, however indirectly", () => {
@@ -73,7 +83,7 @@ test("the Hebcal provider files stay out of client components and the browser bu
   }
 });
 
-test("Hebcal versions and licences are the ones the assessment was written for", () => {
+test("the Hebcal test oracle is the version and licence the assessment was written for", () => {
   const expected = {
     "@hebcal/core": ["6.17.2", "GPL-2.0-or-later"],
     "@hebcal/hdate": ["0.23.3", "GPL-2.0-or-later"],
@@ -90,8 +100,8 @@ test("Hebcal versions and licences are the ones the assessment was written for",
   }
 });
 
-test("the interface exists and the default provider is Hebcal", () => {
+test("the interface exists and the default provider is the own one", () => {
   const p = readFileSync(path.join(src, "lib/today-learning/provider.ts"), "utf8");
   assert.match(p, /export interface CalendarProvider/);
-  assert.match(p, /export \{ calendarProvider \} from "\.\/hebcal-provider"/);
+  assert.match(p, /export const calendarProvider: CalendarProvider = \{\s*id: "own"/);
 });

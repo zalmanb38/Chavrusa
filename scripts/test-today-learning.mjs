@@ -6,7 +6,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
 import { loadLib } from "./library-ts.mjs";
-import { PROGRAM_STATUS, scheduleFor, civilDateIn, chabadDailyStudyUrl, chabadHayomYomUrl, hdateOf, isCivilDate } from "../src/lib/today-learning/schedule.ts";
+import { loadTs } from "./ts-modules.mjs";
+
+const { PROGRAM_STATUS, scheduleFor, civilDateIn, chabadDailyStudyUrl, chabadHayomYomUrl, hebrewDateOf, isCivilDate } = loadTs(new URL("../src/lib/today-learning/schedule.ts", import.meta.url).pathname);
+const cal = loadTs(new URL("../src/lib/today-learning/own/hebrew-calendar.ts", import.meta.url).pathname);
 
 const tehillimTables = JSON.parse(readFileSync(new URL("./fixtures/today-learning-tehillim.json", import.meta.url), "utf8"));
 
@@ -220,7 +223,7 @@ test("the learning day is the member's local civil date, including extreme zones
   // DST change days keep their own date (Israel springs forward at 02:00 on 26 Mar 2027; US on 14 Mar 2027).
   assert.deepEqual(civilDateIn(Date.UTC(2027, 2, 14, 7, 30), "America/New_York"), { y: 2027, m: 3, d: 14 });
   assert.deepEqual(civilDateIn(Date.UTC(2027, 2, 25, 23, 30), "Asia/Jerusalem"), { y: 2027, m: 3, d: 26 });
-  assert.equal(hdateOf({ y: 2027, m: 3, d: 14 }).getDate(), 5); // 5 Adar II 5787
+  assert.equal(hebrewDateOf({ y: 2027, m: 3, d: 14 }).day, 5); // 5 Adar II 5787
 });
 
 test("date validation and the Chabad.org link", () => {
@@ -355,7 +358,9 @@ test("a psalm range never has identical start and end", () => {
 });
 
 // ─── Hayom Yom: which Hebrew dates exist, and which the book cannot answer (still gated) ────────────────────────────
-import { HDate, months } from "@hebcal/core";
+const months = { TISHREI: cal.TISHREI, CHESHVAN: cal.CHESHVAN, KISLEV: cal.KISLEV, TEVET: cal.TEVET, SHVAT: cal.SHVAT, ADAR_I: cal.ADAR_I, ADAR_II: cal.ADAR_II, NISAN: cal.NISAN, IYYAR: cal.IYYAR, SIVAN: cal.SIVAN, TAMUZ: cal.TAMUZ, AV: cal.AV, ELUL: cal.ELUL };
+const monthLabel = { 8: "Cheshvan", 9: "Kislev" };
+const HDate = { daysInMonth: (m, y) => cal.daysInMonth(m, y), isLeapYear: (y) => cal.isLeapYear(y) };
 const hayomEntries = JSON.parse(readFileSync(new URL("./fixtures/hayom-yom-5742-month-entries.json", import.meta.url), "utf8")).entries;
 
 test("Tevet 30 is not a date: Tevet has 29 days in every year, so there is no Tevet 30 assignment to find", () => {
@@ -368,7 +373,7 @@ test("Hayom Yom: the book covers every Hebrew date except 30 Cheshvan and 30 Kis
   const uncovered = new Set();
   for (let y = 5787; y <= 5850; y++) {
     const leap = HDate.isLeapYear(y);
-    for (const [mo, n] of Object.entries(book)) if (HDate.daysInMonth(Number(mo), y) > n) uncovered.add(`${HDate.daysInMonth(Number(mo), y)} ${new HDate(1, Number(mo), y).getMonthName()}`);
+    for (const [mo, n] of Object.entries(book)) if (HDate.daysInMonth(Number(mo), y) > n) uncovered.add(`${HDate.daysInMonth(Number(mo), y)} ${monthLabel[Number(mo)]}`);
     if (leap) { assert.equal(HDate.daysInMonth(months.ADAR_I, y), hayomEntries["Adar I"]); assert.equal(HDate.daysInMonth(months.ADAR_II, y), hayomEntries["Adar II"]); }
     else assert.equal(HDate.daysInMonth(months.ADAR_I, y), 29, "a plain-year Adar has 29 days; the book has two Adars (30 + 29) and no rule for which one a plain year uses");
   }
