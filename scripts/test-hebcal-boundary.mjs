@@ -89,3 +89,14 @@ test("the interface exists and the default provider is the own one", () => {
   assert.match(p, /export interface CalendarProvider/);
   assert.match(p, /export const calendarProvider: CalendarProvider = \{\s*id: "own"/);
 });
+
+test("the BSD-2 notice for the vendored study-cycle data ships with the source and in THIRD_PARTY_NOTICES.md", () => {
+  const notice = readFileSync(path.join(root, "THIRD_PARTY_NOTICES.md"), "utf8");
+  const data = readFileSync(path.join(root, "src", "lib", "today-learning", "own", "learning-data.ts"), "utf8");
+  for (const text of [notice, data]) {
+    assert.match(text, /BSD 2-Clause License/);
+    assert.match(text, /Copyright \(c\) 2026, hebcal/);
+    assert.match(text, /Redistributions of source code must retain the above copyright notice/);
+    assert.match(text, /Redistributions in binary form must reproduce the above copyright notice/);
+  }
+});
