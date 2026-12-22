@@ -105,3 +105,21 @@ Entries to add there, all referring to this file:
 - PR #181 app code is merged and deployed (Vercel success on 1510364 and ca2ac77). PR #182 (migration 0074, age-range constraint options) is open, independent of 0072, and goes AFTER 0072; not applied, not merged by me.
 - Ledger rebuild: `--import` recreates missing entries from the JSON export or from a backup's `storage.objects` listing; tested in unit tests and CI. Activation requirements for self-delete and purge: `docs/operations/activation-checklist.md`.
 - Backup for this release started in a terminal tab (waiting for the owner's database password and passphrase). Nothing applied yet.
+
+## Update 2026-12-22: production migration status (for the central handoff and the release status)
+All applied to production project `pjlzngbaroswqgcvynro`, each after a verified backup and with its checks recorded in `docs/operations/profile-visibility-release.md` and `docs/operations/migrations-0075-0077-records.md`:
+
+| Migration | Applied | State |
+|---|---|---|
+| 0070, 0071, 0072 profile visibility and age range | 2026-12-18 | applied and verified |
+| 0073 deleted-account ledger bucket (ledger name `deleted_account_ledger_bucket`) | 2026-12-18 | applied and verified |
+| 0074 age-range options | 2026-12-18 | applied and verified |
+| 0075 confirmed session agreement | 2026-12-22 | applied and verified |
+| 0076 learning program choices | 2026-12-22 | applied and verified |
+| 0077 notification events | 2026-12-22 | applied and verified (kept by the owner) |
+| 0078 | not applied | not part of this release |
+| 0079 weekly seder agreement | 2026-12-22 | applied and verified |
+
+The database side of the matching features is therefore in place: confirmed-session agreement (0075, PR #191 merged), Today's Learning program choices (0076, PR #186), notification events (0077, PR #199 merged, inert until nothing calls the purge and no cron is scheduled), weekly seder agreement (0079). Releasing each user-facing feature is a code and flag decision for its owner session; no flag was changed by this work. Self-delete, retention purge, the weekly digest and AI calls in production remain off. A Preview-only AI demo configuration exists in Vercel (provider `demo`, no API key).
+
+Backups: `C:\Users\zalma\ChavrusaBackups\2026-12-22_135306` is the latest verified backup. The backup script now supports a one-time `-Setup` and unattended `-Stored` runs with Windows per-user encryption; the original script is kept as `chavrusa-backup.original.ps1`.
