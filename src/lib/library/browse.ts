@@ -5,7 +5,7 @@
 import { matchesFormat, sortSubjects, type FormatFilter } from "./view";
 import type { Association, Projection, Resource } from "./types";
 
-/** Read / Listen / Watch, plus "other": catalogue, mixed and media records, which no single format describes truthfully. */
+/** Read / Listen / Watch, plus "other": catalogue and mixed records, which no single format describes truthfully. Media series (audio and video) are found under Listen and Watch. */
 export type BrowseFormat = FormatFilter | "other";
 
 export function parseBrowseFormat(v: string | undefined): BrowseFormat {
@@ -13,7 +13,7 @@ export function parseBrowseFormat(v: string | undefined): BrowseFormat {
 }
 
 function matchesBrowseFormat(format: Resource["format"], filter: BrowseFormat): boolean {
-  if (filter === "other") return format !== "text" && format !== "audio" && format !== "video";
+  if (filter === "other") return format === "mixed" || format === "catalogue";
   return matchesFormat(format, filter);
 }
 

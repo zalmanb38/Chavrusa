@@ -48,9 +48,14 @@ export function parseFormatFilter(v: string | undefined): FormatFilter {
   return v === "text" || v === "audio" || v === "video" ? v : "all";
 }
 
-/** Read / Listen / Watch. Mixed, media and catalogue entries live under All. */
+/**
+ * Read / Listen / Watch. A "media" resource is a lesson series that carries both recordings and video, so it is found under
+ * Listen and under Watch. Mixed and catalogue entries (a site section, an index) live under All, and under Other where offered.
+ */
 export function matchesFormat(format: Format, filter: FormatFilter): boolean {
-  return filter === "all" || format === filter;
+  if (filter === "all") return true;
+  if (format === "media") return filter === "audio" || filter === "video";
+  return format === filter;
 }
 
 export interface LibraryState {

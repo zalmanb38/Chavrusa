@@ -37,6 +37,7 @@ never use `next/font/google`. Body 15-16px; small labels no smaller than 12px.
 - Subjects: Browse cards show the Hebrew name only; everywhere else local name plus Hebrew. Torah sources and Sefarim use established transliteration (Bereishis, Likkutei Sichos).
 - Hebrew addresses the reader in the plural (הוסיפו, בחרו); buttons use noun forms. Spanish: tú / ustedes, never vosotros. French apostrophes are straight `'`. Translations must not promise more than the English.
 - **Copy approval (AGENTS.md):** any user-facing text change needs Zalman's approval of the exact before/after wording in every locale before it ships. Layout and non-text code do not.
+- Library terminology (owner-approved 2026-12-22): English "Main Text", Hebrew גוף הספר; מפרשים (Commentaries), שיעורים (Shiurim), מקורות נוספים (Additional Resources), מהדורות (Editions). See `docs/library-standards.md` section 5.
 - Library wording lives in `src/content/library/draft-copy.json` until approved in all four locales, then moves to `messages/*.json`.
 
 ## 4. Four languages, RTL, dark mode, accessibility
