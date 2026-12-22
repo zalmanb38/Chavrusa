@@ -13,7 +13,8 @@ import { topicName } from "@/lib/topic-names";
 import { isTopicKey } from "@/lib/profile-options";
 import TodayLearning from "@/components/learning/TodayLearning";
 import TodayZone from "@/components/learning/TodayZone";
-import { civilDateIn, scheduleFor, type TodaySchedule } from "@/lib/today-learning/schedule";
+import { calendarProvider } from "@/lib/today-learning/provider";
+import { civilDateIn, type TodaySchedule } from "@/lib/today-learning/schedule";
 import { parseDateParam } from "@/lib/today-learning/zone";
 import { programLinks, type ProgramLinks } from "@/lib/today-learning/links";
 import { loadLibrary } from "@/lib/library/data";
@@ -78,7 +79,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
   const needsZoneSync = !settingsSaved && !browserDate;
   let today: TodaySchedule | null = null;
   try {
-    today = scheduleFor(browserDate ?? civilDateIn(new Date(nowIso), settingsSaved ? settings.timezone : "UTC"), settings.location);
+    today = calendarProvider.scheduleFor(browserDate ?? civilDateIn(new Date(nowIso), settingsSaved ? settings.timezone : "UTC"), settings.location);
   } catch (error) {
     console.error("today's learning failed", error instanceof Error ? error.message : "unknown");
   }

@@ -1,6 +1,6 @@
-import { gematriya } from "@hebcal/core";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { calendarProvider } from "@/lib/today-learning/provider";
 import type { ProgramLinks } from "@/lib/today-learning/links";
 import {
   PROGRAM_STATUS,
@@ -50,7 +50,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 /** Numbers as the page's language writes them: Hebrew letters on the Hebrew site (no geresh marks, as Chabad.org prints references), digits elsewhere. */
 function makeNum(he: boolean) {
-  const one = (n: number) => (he ? gematriya(n).replace(/[׳״]/g, "") : String(n));
+  const one = (n: number) => (he ? calendarProvider.numerals(n) : String(n));
   /** "16-18" and "1-21, 22-33" keep their shape; every number inside is converted and every range uses an en dash. */
   const text = (s: string) => s.replace(/\d+/g, (d) => one(Number(d))).replace(/(?<=[^\s,])-(?=[^\s,])/g, "–");
   return { one, text };
