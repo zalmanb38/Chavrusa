@@ -590,7 +590,7 @@ export default async function BrowsePage({
               defaultValue={filters.q ?? ""}
               placeholder={t("filterKeywordPlaceholder")}
               aria-label={t("filterKeyword")}
-              className="min-h-[44px] min-w-[12rem] flex-1 border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none"
+              className="min-h-[44px] w-full min-w-[12rem] border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none sm:w-auto sm:flex-1"
             />
 
             <MultiSelectFilter

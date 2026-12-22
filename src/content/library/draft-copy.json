@@ -213,7 +213,9 @@
       "dirKteacher": "Teachers",
       "dirKprogram": "Learning programs",
       "dirKorganization": "Organizations",
-      "dirPartner": "Partner"
+      "dirPartner": "Partner",
+      "dirD": "Websites, apps and teachers for further learning.",
+      "dirGeneral": "General"
     }
   },
   "he": {
@@ -429,7 +431,9 @@
       "dirKteacher": "מרצים",
       "dirKprogram": "תוכניות לימוד",
       "dirKorganization": "ארגונים",
-      "dirPartner": "שותף"
+      "dirPartner": "שותף",
+      "dirD": "אתרים, אפליקציות ומרצים ללימוד נוסף.",
+      "dirGeneral": "כללי"
     }
   },
   "fr": {
@@ -645,7 +649,9 @@
       "dirKteacher": "Enseignants",
       "dirKprogram": "Programmes d'étude",
       "dirKorganization": "Organisations",
-      "dirPartner": "Partenaire"
+      "dirPartner": "Partenaire",
+      "dirD": "Sites, applications et enseignants pour aller plus loin.",
+      "dirGeneral": "Général"
     }
   },
   "es": {
@@ -861,7 +867,9 @@
       "dirKteacher": "Maestros",
       "dirKprogram": "Programas de estudio",
       "dirKorganization": "Organizaciones",
-      "dirPartner": "Socio"
+      "dirPartner": "Socio",
+      "dirD": "Sitios web, apps y maestros para seguir estudiando.",
+      "dirGeneral": "General"
     }
   }
 }
