@@ -103,3 +103,14 @@ Last updated: 2026-12-22 (afternoon ET).
 - Separate from the main website launch, which does not wait for it. Existing advertising URLs and QR codes unchanged. No paid service.
 - CORRECTION to sections 1, 2 and 5: 0076 and 0079 are both APPLIED (22 Dec, see migrations-0075-0077-records.md). 0078 stays reserved for the AI Chavrusa policy fix.
 - NOTE: scripts/test-hebcal-boundary, test-own-provider and test-today-learning cannot start on Windows (they build a "C:\C:\" path). They pass on Linux.
+
+### Torah Library and My Learning design refinements (CL-LIBRARY-DESIGN-02) - COMPLETE, 22 Dec, from Local
+- ACCEPTED by Zalman; assignment closed. No further design changes unless a genuine issue is found.
+- LIVE: Library and My Learning refinements (main 3194c72) and print-your-record (main 9fd8fec, Vercel deployment succeeded). No database changes, no features newly activated.
+- LIVE, Library: bilingual Rebbe and Seder dividers, compact arch cards, Mitzvos collection, Rambam down to the Halacha, Pirush HaMishnayos Seder > Masechta > Perek > Mishnah, Main Text grouping, resource language filter and labels.
+- LIVE, My Learning: compact pages and header, time zone search, Israel/Diaspora and week-start choices, "Print or save as PDF" (Codex's renderer e231c76, reviewed; the print frame now stays until printing ends).
+- CHECKED before the last release: build, 750 tests with 0 failures, 87 signed-in checks and a 96-view phone/desktop, light/dark sweep, all on synthetic accounts against the local test database.
+- NOT CHECKED: a real phone or printer print dialog, a screen reader, or a signed-in session on the live site.
+- DECIDED: partial editions stay individually labelled until reliable metadata supports separate grouping.
+- CORRECTION to the sections above: PR 186 (Today's Learning) is MERGED into main (26e6ebd). The three Windows-only test failures noted in the Advertising entry are fixed (9fd8fec).
+- Today's Learning refinements were passed by Zalman to its Cloud thread. Seen from here: origin/claude/todays-learning has commits not on main (including combined Parshiyos), and the time zone prompt shows "America/New_York" where Settings shows a readable city name.
