@@ -82,3 +82,17 @@ Chavrusa Link **links to** Torah texts and learning sites; it does not copy, emb
 9. **Handoff:** add a line to the central handoff file.
 
 For a new feature or page, apply sections 1-5 and attach desktop and mobile previews (English and Hebrew RTL, light and dark) to the PR.
+
+## 8. Library methodology (summary; the Library file is authoritative)
+
+Library-specific rules live in `docs/library-layout-rules.md` and the Library standards file maintained by the Library thread
+(`docs/library-standards.md`, linked here once merged). Principles every addition must follow:
+
+- **Navigation:** hierarchical reference navigation (Sefer, then Perek/Daf/Siman) for Tanach, Mishnah, Bavli, Yerushalmi, Rambam, Halacha, Midrash, Chassidus, Kabbalah and Mussar. Prefer compact visible structured selectors over generic "enter a reference" text; Hebrew numerals shown, Arabic-number input also accepted; an edition selector wherever more than one verified edition exists. Tefillah stays reachable outside the main subject navigation.
+- **All Resources:** one coordinated filter set (subject, Sefer, language, format, teacher, provider, series, reference), no duplicate subject dropdowns or chips; results grouped by Sefer, subject and series, not a flat catalogue. Preserve existing URLs, deep links and filter selections.
+- **Classification:** classify from actual content (complete text, partial text, Meforshim, single shiur, structured course); never delete a resource to fix a label. "Other" is a holding state to be audited.
+- **Titles:** consistent bilingual titles, a clear language indicator, no repeated publisher names or filler descriptions.
+- **Terminology:** English follows the owner-approved Option A; Hebrew uses Sefer-based terminology.
+- **Directory:** websites, apps, teachers and programs are separate from individual resources, de-duplicated, link-only, and a prospective collaborator is never labelled a partner until confirmed.
+- **Priorities:** missing primary texts and works with zero or few resources first (Gemara, Mishnayos, Chabad Chassidus across the seven Rebbeim).
+- **Verification:** every subject and Sefer is checked programmatically plus browser screenshots across distinct layouts; keep a coverage register of what was inspected, corrected and verified.
