@@ -37,7 +37,7 @@ Everything here is enforced by tests where marked; a new Sefer, resource or subj
 ## 5. Terminology and bilingual rules
 - Hebrew-first titles with the English title beneath; language labels say "Taught in" (audio/video) or "Text language" and never imply a Hebrew title means a Hebrew resource.
 - Wording changes in any locale need the owner's approval (`AGENTS.md`). Library copy lives in `src/content/library/draft-copy.json`, four locales in parity.
-- **Approved terminology (owner, 2026-12-22):** English Option A "Main Text" / Hebrew Sefer-oriented **גוף הספר**; Commentaries = **מפרשים**; Shiurim = **שיעורים**; Additional Resources = **מקורות נוספים** (English heading "Additional Resources"); Editions = **מהדורות**. French and Spanish equivalents for "Additional Resources" await approval (proposed: Ressources complémentaires, Recursos adicionales); until then the existing fr/es headings stand.
+- **Approved terminology (owner, 2026-12-22):** English Option A "Main Text" / Hebrew Sefer-oriented **גוף הספר**; Commentaries = **מפרשים**; Shiurim = **שיעורים**; Additional Resources = **מקורות נוספים** (English heading "Additional Resources"); Editions = **מהדורות**. French "Ressources complémentaires" and Spanish "Recursos adicionales" approved 2026-12-22.
 
 ## 6. Accessibility and layout
 - Controls are real links/buttons, 44 px targets, visible focus, `aria-current` on the chosen chip, groups labelled. Document order equals the visible order in RTL.

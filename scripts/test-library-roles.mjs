@@ -125,7 +125,7 @@ test("Bereishis on the real catalogue: Main Text, 56 Meforshim and Targumim are 
 });
 
 test("approved wording: the four section headings in all four locales, and no section descriptions", () => {
-  const H = { en: ["Main Text", "Meforshim", "Targumim", "Additional Resources"], he: ["גוף הספר", "מפרשים", "תרגומים", "מקורות נוספים"], fr: ["Texte principal", "Commentaires", "Targoumim", "Étude complémentaire"], es: ["Texto principal", "Comentarios", "Targumim", "Estudio adicional"] };
+  const H = { en: ["Main Text", "Meforshim", "Targumim", "Additional Resources"], he: ["גוף הספר", "מפרשים", "תרגומים", "מקורות נוספים"], fr: ["Texte principal", "Commentaires", "Targoumim", "Ressources complémentaires"], es: ["Texto principal", "Comentarios", "Targumim", "Recursos adicionales"] };
   for (const l of Object.keys(H)) {
     assert.deepEqual(["secMain", "secMef", "secTar", "secAdd"].map((k) => draft[l].Library[k]), H[l], l);
     assert.ok(!Object.keys(draft[l].Library).some((k) => /^sec(Main|Mef|Tar|Add)D$/.test(k) || k === "secMore" || k === "secNav"), `${l}: no descriptions or extra section copy`);
