@@ -1156,5 +1156,28 @@
     "backgroundTitle": "רקע כללי (נכתב על ידי הבינה המלאכותית, לא מן המקורות)",
     "questionsTitle": "שאלות חזרה (נכתבו על ידי הבינה המלאכותית)",
     "reminder": "למדו מן המקורות עצמם, ודברו עליהם עם החברותא שלכם."
+  },
+  "TodayLearning": {
+    "title": "הלימוד של היום",
+    "tehillimMonthly": "תהלים, מחזור חודשי",
+    "tehillimWeekly": "תהלים, מחזור שבועי",
+    "hayomYom": "היום יום",
+    "rambam1": "רמב\"ם, פרק אחד",
+    "rambam3": "רמב\"ם, שלושה פרקים",
+    "seferHamitzvos": "ספר המצוות",
+    "talmud": "תלמוד",
+    "mishnahYomi": "משנה יומי",
+    "portion": "חלק {n}",
+    "psalms": "תהלים {from}–{to}",
+    "psalmVerses": "תהלים {psalm}:{from}–{to}",
+    "chapterOne": "פרק {n}",
+    "chapterMany": "פרקים {n}",
+    "dayOfCycle": "יום {n} מתוך 339",
+    "positive": "מצוות עשה {list}",
+    "negative": "מצוות לא תעשה {list}",
+    "openChabad": "פתיחת הלימוד של היום באתר Chabad.org",
+    "yomTovChumash": "יום טוב: את חומש היום ראו באתר Chabad.org",
+    "footnote": "כל יום נקבע לפי התאריך במקום שבו אתם נמצאים. המיקום ואזור הזמן שלכם נמצאים בהגדרות.",
+    "unavailable": "הלימוד של היום אינו זמין כרגע."
   }
 }

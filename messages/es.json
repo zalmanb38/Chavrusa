@@ -1155,5 +1155,28 @@
     "backgroundTitle": "Contexto general (escrito por la IA, no proviene de las fuentes)",
     "questionsTitle": "Preguntas de repaso (escritas por la IA)",
     "reminder": "Estudia en las fuentes originales y coméntalas con tu chavrusa."
+  },
+  "TodayLearning": {
+    "title": "El estudio de hoy",
+    "tehillimMonthly": "Tehilim, ciclo mensual",
+    "tehillimWeekly": "Tehilim, ciclo semanal",
+    "hayomYom": "Hayom Yom",
+    "rambam1": "Rambam, 1 capítulo",
+    "rambam3": "Rambam, 3 capítulos",
+    "seferHamitzvos": "Sefer Hamitzvos",
+    "talmud": "Talmud",
+    "mishnahYomi": "Mishná Iomi",
+    "portion": "porción {n}",
+    "psalms": "Salmos {from}–{to}",
+    "psalmVerses": "Salmo {psalm}:{from}–{to}",
+    "chapterOne": "capítulo {n}",
+    "chapterMany": "capítulos {n}",
+    "dayOfCycle": "Día {n} de 339",
+    "positive": "Mandamientos positivos {list}",
+    "negative": "Mandamientos negativos {list}",
+    "openChabad": "Abrir el estudio de hoy en Chabad.org",
+    "yomTovChumash": "Yom Tov: consulte Chabad.org para el Jumash de hoy",
+    "footnote": "Cada día sigue la fecha del lugar donde estás. Tu ubicación y tu zona horaria están en Ajustes.",
+    "unavailable": "El estudio de hoy no está disponible en este momento."
   }
 }

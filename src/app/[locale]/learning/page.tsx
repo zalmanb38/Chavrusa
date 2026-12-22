@@ -11,8 +11,12 @@ import { resolveKey } from "@/lib/learning-center/item-key";
 import { pageMetadata } from "@/lib/seo";
 import { topicName } from "@/lib/topic-names";
 import { isTopicKey } from "@/lib/profile-options";
+import TodayLearning from "@/components/learning/TodayLearning";
+import TodayZoneSync from "@/components/learning/TodayZoneSync";
+import { civilDateIn, scheduleFor, type TodaySchedule } from "@/lib/today-learning/schedule";
+import { parseDateParam } from "@/lib/today-learning/zone";
 
-type Props = { params: Promise<{ locale: string }> };
+type Props = { params: Promise<{ locale: string }>; searchParams?: Promise<{ d?: string | string[] }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -32,17 +36,19 @@ function formatSession(locale: string, timeZone: string, iso: string): string {
 
 interface UpcomingSession { id: string; scheduled_at: string; connect_request_id: string }
 
-export default async function LearningOverview({ params }: Props) {
+export default async function LearningOverview({ params, searchParams }: Props) {
   const { locale } = await params;
+  const { d: dParam } = (await searchParams) ?? {};
   setRequestLocale(locale);
   const { supabase, user } = await requireMember(locale, "/learning");
   const t = await getTranslations("Learning");
   const projection = libraryProjection();
 
   const nowIso = new Date().toISOString();
-  const [shelf, settings, sessionsRes, pendingRes, unreadRes] = await Promise.all([
+  const [shelf, settings, settingsRow, sessionsRes, pendingRes, unreadRes] = await Promise.all([
     loadShelf(supabase, user.id),
     loadSettings(supabase, user.id),
+    supabase.from("learning_settings").select("id").eq("id", user.id).maybeSingle(),
     supabase.from("study_sessions").select("id, scheduled_at, connect_request_id").eq("status", "confirmed").gte("scheduled_at", nowIso).order("scheduled_at", { ascending: true }).limit(3),
     supabase.from("connect_requests").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).eq("status", "pending"),
     supabase.from("messages").select("id", { count: "exact", head: true }).neq("sender_id", user.id).is("read_at", null),
@@ -60,6 +66,17 @@ export default async function LearningOverview({ params }: Props) {
     const { data: people } = await supabase.from("profiles").select("id, name").in("id", [...new Set(otherIds.values())]);
     const names = new Map(((people ?? []) as { id: string; name: string }[]).map((p) => [p.id, p.name]));
     for (const [reqId, otherId] of otherIds) partnerName.set(reqId, names.get(otherId) ?? "");
+  }
+
+  // Today's Learning. A saved time zone decides the date; without one the browser's date arrives as ?d= (see TodayZoneSync).
+  const settingsSaved = Boolean(settingsRow.data);
+  const browserDate = settingsSaved ? null : parseDateParam(Array.isArray(dParam) ? dParam[0] : dParam);
+  const needsZoneSync = !settingsSaved && !browserDate;
+  let today: TodaySchedule | null = null;
+  try {
+    today = scheduleFor(browserDate ?? civilDateIn(new Date(nowIso), settingsSaved ? settings.timezone : "UTC"), settings.location);
+  } catch (error) {
+    console.error("today's learning failed", error instanceof Error ? error.message : "unknown");
   }
 
   const statuses = { saved: t("statusSaved"), learning: t("statusLearning"), done: t("statusDone") };
@@ -113,6 +130,15 @@ export default async function LearningOverview({ params }: Props) {
         <p className="-mt-5 rounded-xl border border-[rgba(196,143,42,.42)] bg-[#fbf3df] px-4 py-3 text-center text-[14.5px] text-[#6b4c10] shadow-[0_6px_18px_rgba(14,36,69,.09)]">
           <span aria-hidden="true">🔒 </span>{t("privateNote")}
         </p>
+
+        {needsZoneSync ? <TodayZoneSync /> : null}
+        <div className="mt-5">
+          {today ? (
+            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" />
+          ) : (
+            <p className={card}>{(await getTranslations("TodayLearning"))("unavailable")}</p>
+          )}
+        </div>
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
           <div className="grid content-start gap-5">

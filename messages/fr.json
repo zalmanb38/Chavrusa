@@ -1155,5 +1155,28 @@
     "backgroundTitle": "Contexte général (rédigé par l'IA, ne provient pas des sources)",
     "questionsTitle": "Questions de révision (rédigées par l'IA)",
     "reminder": "Étudiez dans les sources originales et discutez-en avec votre chavrusa."
+  },
+  "TodayLearning": {
+    "title": "L'étude du jour",
+    "tehillimMonthly": "Tehilim, cycle mensuel",
+    "tehillimWeekly": "Tehilim, cycle hebdomadaire",
+    "hayomYom": "Hayom Yom",
+    "rambam1": "Rambam, 1 chapitre",
+    "rambam3": "Rambam, 3 chapitres",
+    "seferHamitzvos": "Sefer Hamitzvos",
+    "talmud": "Talmud",
+    "mishnahYomi": "Michna Yomi",
+    "portion": "portion {n}",
+    "psalms": "Psaumes {from}–{to}",
+    "psalmVerses": "Psaume {psalm} : {from}–{to}",
+    "chapterOne": "chapitre {n}",
+    "chapterMany": "chapitres {n}",
+    "dayOfCycle": "Jour {n} sur 339",
+    "positive": "Commandements positifs {list}",
+    "negative": "Commandements négatifs {list}",
+    "openChabad": "Ouvrir l'étude du jour sur Chabad.org",
+    "yomTovChumash": "Yom Tov : voir Chabad.org pour le Houmach du jour",
+    "footnote": "Chaque jour suit la date de l'endroit où vous êtes. Votre lieu et votre fuseau horaire se trouvent dans les réglages.",
+    "unavailable": "L'étude du jour n'est pas disponible pour le moment."
   }
 }

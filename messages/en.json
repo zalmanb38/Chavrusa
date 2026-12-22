@@ -1155,5 +1155,28 @@
     "backgroundTitle": "General background (written by the AI, not from the sources)",
     "questionsTitle": "Review questions (written by the AI)",
     "reminder": "Learn from the original sources, and talk it through with your chavrusa."
+  },
+  "TodayLearning": {
+    "title": "Today's Learning",
+    "tehillimMonthly": "Tehillim, monthly cycle",
+    "tehillimWeekly": "Tehillim, weekly cycle",
+    "hayomYom": "Hayom Yom",
+    "rambam1": "Rambam, 1 chapter",
+    "rambam3": "Rambam, 3 chapters",
+    "seferHamitzvos": "Sefer Hamitzvos",
+    "talmud": "Talmud",
+    "mishnahYomi": "Mishnah Yomi",
+    "portion": "portion {n}",
+    "psalms": "Psalms {from}–{to}",
+    "psalmVerses": "Psalm {psalm}:{from}–{to}",
+    "chapterOne": "chapter {n}",
+    "chapterMany": "chapters {n}",
+    "dayOfCycle": "Day {n} of 339",
+    "positive": "Positive commandments {list}",
+    "negative": "Negative commandments {list}",
+    "openChabad": "Open today's study on Chabad.org",
+    "yomTovChumash": "Yom Tov: see Chabad.org for today's Chumash",
+    "footnote": "Each day follows the date where you are. Your location and time zone are in Settings.",
+    "unavailable": "Today's learning is not available right now."
   }
 }
