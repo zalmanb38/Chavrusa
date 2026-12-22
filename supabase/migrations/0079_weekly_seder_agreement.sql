@@ -69,7 +69,7 @@ alter table public.recurring_seder_exceptions add constraint recurring_seder_exc
   check (kind <> 'move' or moved_start_at is not null);
 
 -- Who may act (0063's guard), then one at a time per connection. The lock is on
--- the connection's own row, taken before anything else, so ending the
+-- the connection's own row, taken before anything about the seder, so ending the
 -- connection at the same moment waits its turn too and cannot deadlock. It does
 -- not hold up messages or sessions on the connection.
 create or replace function private.seder_lock(p_request uuid)
@@ -80,6 +80,10 @@ set search_path = ''
 as $$
 begin
   perform private.seder_guard(p_request);
+  -- Both profiles before the connection: the order account deletion takes them in.
+  perform 1 from public.profiles p
+     join public.connect_requests cr on p.id in (cr.requester_id, cr.recipient_id)
+    where cr.id = p_request order by p.id for key share of p;
   perform 1 from public.connect_requests where id = p_request for no key update;
   perform private.seder_guard(p_request);  -- again: the wait may have changed the answer
 end;
@@ -123,15 +127,22 @@ declare
   v_today date;
 begin
   perform private.seder_lock(p_request);
-  if not exists (select 1 from pg_catalog.pg_timezone_names n where n.name = p_zone) then
+  -- Postgres also knows names no browser does; one of those would break the
+  -- other member's page.
+  if p_zone ~ '^(posix|right)/' or p_zone in ('localtime', 'posixrules', 'Factory')
+     or not exists (select 1 from pg_catalog.pg_timezone_names n where n.name = p_zone) then
     raise exception 'invalid_zone' using errcode = '22023';
   end if;
   if p_weekday is null or p_start_local is null or p_minutes is null
-     or p_weekday not between 0 and 6 or p_minutes not between 15 and 240 then
+     or p_weekday not between 0 and 6 or p_minutes not between 15 and 240
+     -- Whole minutes of a day only: the page could not show 24:00, or seconds.
+     or p_start_local >= time '24:00' or date_trunc('minute', p_start_local::interval) <> p_start_local::interval then
     raise exception 'invalid_schedule' using errcode = '22023';
   end if;
   v_today := (now() at time zone p_zone)::date;
-  if p_starts_on is null or p_starts_on < v_today or p_starts_on > v_today + 366 then
+  -- The other member is shown a day and a time, not a start date, so it has to
+  -- mean the coming week. (The page always sends today.)
+  if p_starts_on is null or p_starts_on < v_today or p_starts_on > v_today + 7 then
     raise exception 'invalid_start' using errcode = '22023';
   end if;
 
@@ -198,7 +209,7 @@ begin
     if p_kind = 'clear' then
       p_moved := null;
     -- A moved seder must be in the future and within four days of its week's date.
-    elsif p_moved is null or p_moved <= now()
+    elsif p_moved is null or p_moved <= now() or date_trunc('minute', p_moved) <> p_moved
        or abs(extract(epoch from (p_moved - p_local_date::timestamp at time zone s.zone))) > 4 * 86400 then
       raise exception 'invalid_move' using errcode = '22023';
     elsif x.kind = 'move' and x.moved_start_at = p_moved then

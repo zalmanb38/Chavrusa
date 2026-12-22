@@ -134,13 +134,16 @@ export default async function MatchDetailPage({
         .select("local_date, kind, moved_start_at")
         .eq("series_id", seriesRow.id)
     : { data: [] };
-  // An error means migration 0079 is not there yet: changes then save at once, as before.
-  const { data: seriesSuggestions } = seriesError
-    ? { data: null }
+  // null only when migration 0079 is not there yet: changes then save at once, as before.
+  const { data: suggestionRows, error: suggestionsError } = seriesError
+    ? { data: null, error: null }
     : await supabase
         .from("recurring_seder_suggestions")
         .select("id, suggested_by, local_date, zone, weekday, start_local, minutes, starts_on, moved_start_at")
         .eq("connect_request_id", id);
+  const notMigrated = seriesError || ["42P01", "PGRST205"].includes(suggestionsError?.code ?? "");
+  if (suggestionsError && !notMigrated) console.error("Seder suggestions query failed", suggestionsError.code);
+  const seriesSuggestions = notMigrated ? null : (suggestionRows ?? []);
 
   const sessionRows = (sessions ?? []) as StudySession[];
   const hasConfirmedSession = sessionRows.some((s) => s.status === "confirmed");

@@ -187,7 +187,8 @@ export default function RecurringSeder({
   /** One open suggestion: the time, whose turn it is, and what this member can do about it. */
   const suggestionRow = (s: SederSuggestionRow, label: string, startUtc: string | undefined, onOther: () => void) => {
     const mine = s.suggested_by === currentUserId;
-    const passed = s.local_date !== null && (!startUtc || new Date(startUtc) <= now);
+    // Nobody can agree to a time the page cannot show, or to one that has passed.
+    const passed = !startUtc || (s.local_date !== null && new Date(startUtc) <= now);
     return (
       <div className="my-1 flex flex-col gap-1.5 border-s-2 border-brass ps-3">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -228,7 +229,9 @@ export default function RecurringSeder({
       { zone: g.zone!, weekday: g.weekday!, startLocal: g.start_local!.slice(0, 5), minutes: g.minutes!, startsOn: g.starts_on! },
       ymdIn(now, g.zone!), 1,
     )[0];
-    weeklyRow = suggestionRow(g, `${next ? weekly(next.startUtc) : ""} · ${g.minutes} ${t("recurringMinutes")}`, next?.startUtc, () => openForm(g));
+    // Another zone can look the same today and differ after a clock change, so a change of zone is always said.
+    const zoneNote = g.zone !== (series?.zone ?? zone) ? ` · ${g.zone!.replaceAll("_", " ")}` : "";
+    weeklyRow = suggestionRow(g, `${next ? weekly(next.startUtc) : ""} · ${g.minutes} ${t("recurringMinutes")}${zoneNote}`, next?.startUtc, () => openForm(g));
   }
 
   let body: React.ReactNode;
@@ -253,6 +256,13 @@ export default function RecurringSeder({
     const todayLocal = ymdIn(now, series.zone);
     const list = occurrences(base, todayLocal, 5);
     const first = list[0];
+    // A suggestion about a later week is listed too, so there is always somewhere to answer it.
+    for (const s of suggestions ?? []) {
+      if (!s.local_date || s.local_date < todayLocal || list.some((o) => o.localDate === s.local_date)) continue;
+      const o = occurrences({ ...base, pausedUntil: null }, s.local_date, 1)[0];
+      if (o?.localDate === s.local_date) list.push(o);
+    }
+    list.sort((a, b) => a.localDate.localeCompare(b.localDate));
     const usual = occurrences({ ...base, moved: undefined }, todayLocal, 1)[0];
     const paused = series.paused_until && series.paused_until > todayLocal;
 

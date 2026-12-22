@@ -232,6 +232,6 @@ test("needs: a weekly-seder time waiting for the viewer counts; one that has pas
 });
 
 test("needs: before migration 0079 the missing table means nothing to answer; any other failure is unavailable", async () => {
-  assert.equal((await lib.loadNeedsCount(make({}, { fail: { _suggested: { code: "PGRST205" } } }), ME, NOW)).count, 0);
+  for (const code of ["PGRST205", "PGRST200", "42P01"]) assert.equal((await lib.loadNeedsCount(make({}, { fail: { _suggested: { code } } }), ME, NOW)).count, 0, code);
   assert.equal((await lib.loadNeedsCount(make({}, { fail: { _suggested: { code: "500" } } }), ME, NOW)).count, null);
 });

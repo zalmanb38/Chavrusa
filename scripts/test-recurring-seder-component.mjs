@@ -173,6 +173,24 @@ test("agreement: an answer that came too late refreshes without an error; a real
   assert.match(c.querySelector('[role="alert"]').textContent, /Couldn't save that/); assert.equal(state.refreshes, 1);
 });
 
+test("agreement: a time the page cannot show cannot be confirmed, and another zone is always named", async () => {
+  let c = await mount({ suggestions: [{ ...weekly, start_local: "24:00:00" }] });
+  assert.equal(btn(c, "Confirm").disabled, true);
+  assert.ok(!c.textContent.includes("New York"), "the viewer's own zone is not repeated");
+  c = await mount({ series, suggestions: [{ ...weekly, zone: "America/Port-au-Prince" }] });
+  assert.match(c.textContent, /America\/Port-au-Prince/);
+  assert.equal(btn(c, "Confirm").disabled, false);
+});
+
+test("agreement: a suggestion about a week beyond the five listed can still be answered", async () => {
+  const far = new Date(`${await firstWeek()}T12:00:00Z`); far.setUTCDate(far.getUTCDate() + 70);
+  const date = far.toISOString().slice(0, 10);
+  const c = await mount({ series, suggestions: [{ ...weekly, id: "g9", local_date: date, zone: null, weekday: null, start_local: null, minutes: null, starts_on: null, moved_start_at: evening(date) }] });
+  assert.equal(c.querySelectorAll("li").length, 6);
+  await click(btn(c.querySelectorAll("li")[5], "Confirm"));
+  assert.equal(state.calls[0][1].p_suggestion, "g9");
+});
+
 test("a skipped week that had been moved shows the time it will be restored to", async () => {
   const date = await firstWeek();
   const c = await mount({ series, suggestions: [], exceptions: [{ local_date: date, kind: "skip", moved_start_at: evening(date) }] });

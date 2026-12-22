@@ -188,6 +188,17 @@ select pg_temp.t('AGREE an old suggestion starts from today, not in the past', p
 select pg_temp.t('LEAVING removes suggestions with the connection', pg_temp.play(array[pg_temp.save('A', 4, '21:00'),
   $q$service: delete from public.connect_requests where id::text like '%ab'$q$], 'select count(*) from public.recurring_seder_suggestions'), '0');
 
+-- What the other member is asked to accept must be what the page can show.
+create function pg_temp.raw(zone text, at text, starts text) returns text language sql as $$
+  select format('A: select public.recurring_seder_save(''10000000-0000-0000-0000-0000000000ab'', %L, 1, %L, 60, %s)', zone, at, starts) $$;
+select pg_temp.t('HIDDEN a start date months away', pg_temp.play(array[pg_temp.raw('UTC', '21:00', 'current_date + 360')], :'state'), 'refused@1:invalid_start');
+select pg_temp.t('HIDDEN a start date within the week is fine', pg_temp.play(array[pg_temp.raw('UTC', '21:00', 'current_date + 7')], :'state'), :'same' || ' | weekly by A');
+select pg_temp.t('HIDDEN 24:00', pg_temp.play(array[pg_temp.raw('UTC', '24:00', 'current_date')], :'state'), 'refused@1:invalid_schedule');
+select pg_temp.t('HIDDEN seconds', pg_temp.play(array[pg_temp.raw('UTC', '20:00:59', 'current_date')], :'state'), 'refused@1:invalid_schedule');
+select pg_temp.t('HIDDEN seconds in a move', pg_temp.play(array[pg_temp.week('A', 3, 'move', $q$(current_date + 4) + time '19:00:30'$q$)], :'state'), 'refused@1:invalid_move');
+select pg_temp.t('HIDDEN a zone no browser knows', pg_temp.play(array[pg_temp.raw(z, '21:00', 'current_date')], :'state'), 'refused@1:invalid_zone')
+  from unnest(array['posix/America/New_York', 'right/UTC', 'localtime', 'posixrules', 'Factory']) z where z in (select name from pg_timezone_names);
+
 -- With 0077 in the chain, its notices follow by themselves: the member who did not act is told.
 select to_regclass('public.notification_events') is not null as has77 \gset
 \if :has77

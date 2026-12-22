@@ -194,6 +194,25 @@ test("at once, no stops: accepting against removing the connection 30 times neve
   }
 });
 
+test("at once, no stops: skipping or accepting against the other's account deletion 30 times never deadlocks", { skip }, async () => {
+  for (let i = 0; i < 30; i++) {
+    const id = await suggested();
+    const one = member(A), two = member("owner");
+    await one.begin(); await two.begin();
+    const act = i % 2 ? answer(id, true) : `select public.recurring_seder_exception('${S}', (select d::date from generate_series(current_date + 1, current_date + 7, '1 day') d where extract(dow from d) = 1), 'skip');`;
+    // The profile goes first, then the rows that hang on it: what deleting an account does. Rolled back, so B is there next time.
+    const out = await Promise.all([one.send(act + " commit;"), two.send(`delete from public.profiles where id = '${B}'; rollback;`)]);
+    one.end(); two.end();
+    assert.doesNotMatch(out.join(), /deadlock/);
+  }
+});
+
+test("every zone the database accepts is one the page can show", { skip }, () => {
+  const names = sql(`select string_agg(name, ',') from pg_timezone_names where name !~ '^(posix|right)/' and name not in ('localtime', 'posixrules', 'Factory')`).split(",");
+  assert.ok(names.length > 400);
+  assert.deepEqual(names.filter((timeZone) => { try { new Intl.DateTimeFormat("en", { timeZone }); return false; } catch { return true; } }), []);
+});
+
 test("the rollback restores 0063's functions exactly, keeps what was agreed, and 0079 can be applied again", { skip }, async () => {
   await suggested();
   sql(`insert into public.recurring_seder_exceptions values ('${S}', current_date + 7, 'skip', now() + interval '8 days')`);
