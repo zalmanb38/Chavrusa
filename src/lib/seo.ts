@@ -69,13 +69,27 @@ export function localeAlternates(
 }
 
 /**
+ * The one share card, for every page and every language. `?v=` changes when
+ * the picture does: WhatsApp, Facebook and the rest cache by address, so the
+ * same address would keep showing the old card. The alt text is English in
+ * every locale because it reads out the words in the picture.
+ */
+export const SHARE_IMAGE = {
+  url: "/og-image.png?v=2",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Chavrusa Link. Find a Chavrusa. Connecting Jews through Torah learning. chavrusalink.com",
+};
+
+/**
  * Everything one page says about itself to a search engine and to a share
  * card: title, description, canonical and hreflang, Open Graph and Twitter
  * in the page's own language, and the indexing directive when there is one.
  *
  * Next replaces a layout's `openGraph` and `twitter` wholesale rather than
  * merging them, so each page has to carry the image itself. The share image
- * is the one shared card (/og-image.png) for every language.
+ * is the one shared card (SHARE_IMAGE) for every language.
  */
 export function pageMetadata({
   locale,
@@ -94,7 +108,6 @@ export function pageMetadata({
   noindex?: boolean;
 }): Metadata {
   const heading = fullTitle ? title : `${title} | ${SITE_NAME}`;
-  const image = { url: "/og-image.png", width: 1200, height: 630 };
   return {
     title: fullTitle ? { absolute: title } : heading,
     description,
@@ -110,13 +123,13 @@ export function pageMetadata({
         .map((other) => OG_LOCALES[other]),
       title: heading,
       description,
-      images: [image],
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: heading,
       description,
-      images: [image.url],
+      images: [{ url: SHARE_IMAGE.url, alt: SHARE_IMAGE.alt }],
     },
   };
 }

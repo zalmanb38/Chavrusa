@@ -75,6 +75,25 @@
     "themeToDark": "Passer au mode sombre",
     "themeToLight": "Passer au mode clair"
   },
+  "InAppNotifications": {
+    "bell": "Notifications",
+    "bellWithCount": "Notifications, {count} à traiter",
+    "bellUnavailable": "Notifications indisponibles",
+    "title": "Notifications",
+    "needsTitle": "À traiter",
+    "requestRow": "{name} vous a envoyé une demande de Chavrusa.",
+    "messageRow": "{count, plural, one {1 nouveau message de {name}} other {# nouveaux messages de {name}}}",
+    "sessionRow": "{name} vous propose un horaire d’étude.",
+    "upcomingTitle": "Séances à venir",
+    "upcomingRow": "Étude avec {name}, {time}",
+    "caughtUp": "Vous êtes à jour.",
+    "browse": "Trouver un Chavrusa",
+    "noUpcoming": "Aucune séance d’étude dans les sept prochains jours.",
+    "error": "Nous n'avons pas pu charger vos notifications. Réessayez.",
+    "retry": "Réessayer",
+    "settings": "Réglages des notifications",
+    "newItem": "Nouveau"
+  },
   "Auth": {
     "loginTitle": "Content de vous revoir",
     "signupTitle": "Créez votre compte",
@@ -358,7 +377,9 @@
     "nearExcluded": "{count, plural, one {# apprenant n'a pas été inclus dans cette recherche par distance} other {# apprenants n'ont pas été inclus dans cette recherche par distance}} car leur ville ne peut pas être située sur la carte.",
     "withinMiles": "Moins de {miles} mi",
     "nSelected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+    "showMore": "Afficher plus",
     "resultCount": "{count, plural, one {# personne correspond à vos filtres} other {# personnes correspondent à vos filtres}}",
+    "resultCountApprox": "Environ {count, number} personnes correspondent à vos filtres",
     "filteringBy": "Filtré par",
     "removeFilter": "Retirer ce filtre",
     "clearAll": "Tout effacer",
@@ -387,6 +408,7 @@
     "send": "Envoyer la demande"
   },
   "Requests": {
+    "loadFailed": "Nous n’avons pas pu charger cette section.",
     "title": "Vos chavrusas",
     "incomingTitle": "En attente de votre réponse",
     "outgoingTitle": "Demandes envoyées",
@@ -479,6 +501,8 @@
     "reportRateLimited": "Vous avez signalé cet utilisateur récemment. Veuillez patienter un peu avant d'envoyer un autre signalement à son sujet."
   },
   "Admin": {
+    "queueLoadFailed": "Certains compteurs des files d’attente n’ont pas pu être chargés.",
+    "unavailable": "Indisponible",
     "reportsTitle": "Signalements",
     "noReports": "Aucun signalement déposé.",
     "unknownUser": "Utilisateur inconnu",

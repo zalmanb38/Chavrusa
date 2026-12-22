@@ -23,6 +23,7 @@ export const NOINDEX_SEGMENTS = [
   "admin",
   "profile",
   "requests",
+  "notifications",
   "matches",
   "reset-password",
   "forgot-password",

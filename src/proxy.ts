@@ -2,7 +2,6 @@ import { createServerClient } from "@supabase/ssr";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
-import { permanentDefaultRedirect } from "./lib/locale-redirect";
 import { countryDefaultLocale, hasLocalePrefix, LOCALE_COOKIE } from "./lib/geo-locale";
 import { AGE_GATE_PATH, AGE_OK_COOKIE, ageGateApplies } from "./lib/age-gate";
 
@@ -21,9 +20,10 @@ export async function proxy(request: NextRequest) {
   ) {
     request.cookies.set(LOCALE_COOKIE, countryDefaultLocale(request.headers.get("x-vercel-ip-country")));
   }
+  // Bare URLs vary by country or saved choice even without Accept-Language. Keep the temporary redirect.
   const response = isAuthCallback
     ? NextResponse.next()
-    : permanentDefaultRedirect(request, handleI18nRouting(request));
+    : handleI18nRouting(request);
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

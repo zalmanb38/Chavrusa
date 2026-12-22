@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect as redirectTo } from "next/navigation";
 import { Link, redirect } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 import { ageGateNext } from "@/lib/age-gate";
 import { getSafetyContent } from "@/content/safety";
 import AuthCard from "@/components/AuthCard";
@@ -30,10 +30,7 @@ export default async function ConfirmAgePage({
   setRequestLocale(locale);
   const next = ageGateNext((await searchParams).next, locale);
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuth();
 
   if (!user) {
     redirect({ href: "/login", locale });

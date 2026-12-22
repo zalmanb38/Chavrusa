@@ -10,6 +10,8 @@ import NavMenu from "./NavMenu";
 import Logo from "./Logo";
 import NavLink from "./NavLink";
 import ThemeToggle from "./ThemeToggle";
+import NotificationBell from "./NotificationBell";
+import NotificationRefresh from "./NotificationRefresh";
 
 // Auth state is resolved once in the locale layout and passed down, so the
 // nav doesn't repeat the same profile query on every page render.
@@ -17,11 +19,14 @@ export default async function NavBar({
   signedIn,
   isAdmin,
   unreadMessages,
+  needsCount = 0,
   userId,
 }: {
   signedIn: boolean;
   isAdmin: boolean;
   unreadMessages: number;
+  /** Things that need the member; null when it could not be read. */
+  needsCount?: number | null;
   userId?: string | null;
 }) {
   const t = await getTranslations("Nav");
@@ -86,7 +91,7 @@ export default async function NavBar({
         {link.label}
         {!!link.badge && link.badge > 0 && (
           <span
-            className="bg-brass-tint px-1.5 text-[13px] text-brass-deep"
+            className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-brass-tint px-1.5 text-[12.5px] leading-5 text-brass-deep"
             aria-label={t("unreadMessages", { count: link.badge })}
           >
             {link.badge}
@@ -112,6 +117,7 @@ export default async function NavBar({
         {/* ── Wide screens: everything on the one row ──────────────── */}
         <div className="nav-bar-row hidden items-center gap-6 xl:flex 2xl:gap-8">
           {renderLinks()}
+          {signedIn ? <NotificationBell count={needsCount} /> : null}
           {signedIn ? <LogoutButton /> : null}
           <LocaleSwitcher />
           <ThemeToggle />
@@ -136,6 +142,14 @@ export default async function NavBar({
           same defect one breakpoint up. The menu has to cover the widest
           screen that any language wraps on, not the narrowest.
         */}
+        {/* The bell stays in the bar on a phone: it is the one thing that
+            should not hide behind a menu. */}
+        {signedIn ? <NotificationRefresh /> : null}
+        {signedIn ? (
+          <div className="xl:hidden">
+            <NotificationBell count={needsCount} />
+          </div>
+        ) : null}
         <NavMenu label={t("menu")}>
           {/* The links are their own group, so the gap that separates
               them from the language picker stays a little wider than the
