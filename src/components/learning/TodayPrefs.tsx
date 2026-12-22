@@ -47,14 +47,12 @@ export function TodayPrefs({ initial, programs, labels }: { initial: ProgramPref
     void save({ ...prefs, hidden });
   };
   return (
-    <details className="group basis-full">
-      <summary className={`inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[14px] font-semibold text-[#1c4b8f] underline underline-offset-2 [&::-webkit-details-marker]:hidden ${FOCUS}`}>
-        <span aria-hidden="true" className="inline-flex transition-transform group-open:rotate-90">
-          <svg width="10" height="10" viewBox="0 0 10 10" className="rtl:-scale-x-100"><path d="M2.5 1 7.5 5 2.5 9z" fill="currentColor" /></svg>
-        </span>
+    <details className="group relative">
+      <summary className={`tl-custom inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full border border-[#e8dcc0] px-3.5 text-[13.5px] font-semibold text-[#1c4b8f] [&::-webkit-details-marker]:hidden ${FOCUS}`}>
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h8M13 4h1M2 12h1M6 12h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /><circle cx="11.5" cy="4" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.5" /><circle cx="4.5" cy="12" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
         {labels.customize}
       </summary>
-      <fieldset className="mt-1 rounded-xl border border-[#e1e5ec] bg-[#fbfaf6] px-3.5 pb-2 pt-1.5">
+      <fieldset className="absolute end-0 top-full z-20 mt-1.5 w-[min(92vw,640px)] rounded-xl border border-[rgba(196,143,42,.42)] bg-white px-3.5 pb-2 pt-1.5 shadow-[0_10px_28px_rgba(14,36,69,.18)]">
         <legend className="px-1 text-[13.5px] font-semibold text-[#55657c]">{labels.hint}</legend>
         <div className="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-3">
           {programs.map((p) => (

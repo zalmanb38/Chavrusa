@@ -1236,7 +1236,7 @@
     "zoneNotNow": "Not now",
     "zoneFailed": "Could not save. You can set your time zone in Settings.",
     "psalmOne": "Psalm {n}",
-    "customize": "Choose programs",
+    "customize": "Customize",
     "customizeHint": "Show these programs:",
     "restore": "Restore defaults",
     "hideToday": "Hide Today's Learning",
@@ -1248,6 +1248,12 @@
     "dayNav": "Change day",
     "prevDay": "Previous day",
     "nextDay": "Next day",
-    "backToToday": "Back to today"
+    "backToToday": "Today",
+    "privateShort": "Private to you",
+    "rambam1Short": "1 chapter",
+    "rambam3Short": "3 chapters",
+    "aiTitle": "Learn with AI Chavrusa",
+    "aiSub": "Independent learning · Seder preparation · Chazarah",
+    "aiGo": "Learn"
   }
 }

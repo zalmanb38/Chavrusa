@@ -68,7 +68,7 @@ export default async function ShelfPage({ params, searchParams }: Props) {
 
   return (
     <div className="library-parchment pb-16">
-      <LearningHeader active="shelf" title={t("shelfTitle")} intro={t("shelfIntro")} />
+      <LearningHeader active="shelf" title={t("shelfTitle")} />
       <div className="mx-auto max-w-4xl px-6 sm:px-10">
         <div className="mt-3 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)]">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("statusLabel")}>

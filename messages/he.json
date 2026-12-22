@@ -1237,7 +1237,7 @@
     "zoneNotNow": "לא עכשיו",
     "zoneFailed": "השמירה נכשלה. אפשר לקבוע את אזור הזמן בהגדרות.",
     "psalmOne": "תהלים {n}",
-    "customize": "בחירת תוכניות",
+    "customize": "התאמה",
     "customizeHint": "הצגת התוכניות הבאות:",
     "restore": "שחזור ברירות מחדל",
     "hideToday": "הסתרת הלימוד היומי",
@@ -1249,6 +1249,12 @@
     "dayNav": "החלפת יום",
     "prevDay": "היום הקודם",
     "nextDay": "היום הבא",
-    "backToToday": "חזרה להיום"
+    "backToToday": "היום",
+    "privateShort": "פרטי לכם",
+    "rambam1Short": "פרק אחד",
+    "rambam3Short": "שלושה פרקים",
+    "aiTitle": "ללמוד עם חברותא AI",
+    "aiSub": "לימוד עצמאי · הכנה לסדר · חזרה",
+    "aiGo": "ללמוד"
   }
 }

@@ -821,3 +821,22 @@ header.royal-header .locale-label { color: #e9edf5; }
    and mark the row that was linked to, without a script. */
 li[id^="request-"] { scroll-margin-top: 5rem; }
 li[id^="request-"]:target, li.request-target { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* Today's Learning and the My Learning overview: whole-row links, gold rules, equal columns. */
+.tl-row { transition: background-color .12s; }
+.tl-row:hover { background-color: #fbf3df; }
+.tl-today { background-color: #fbf3df; }
+.tl-custom:hover { background-color: #fbf3df; }
+.tl-rule::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #c48f2a, transparent); opacity: .7; }
+[dir="rtl"] .tl-rule::after { background: linear-gradient(270deg, #c48f2a, transparent); }
+h2.tl-rule { display: flex; align-items: center; gap: .6rem; }
+.tl-cols > .tl-col + .tl-col { border-top: 1px solid #e8dcc0; }
+@media (min-width: 1024px) { .tl-cols > .tl-col + .tl-col { border-top: 0; border-inline-start: 1px solid #e8dcc0; } }
+:root[data-theme="dark"] .tl-row:hover, :root[data-theme="dark"] .tl-today, :root[data-theme="dark"] .tl-custom:hover { background-color: rgba(232, 205, 138, .12); }
+:root[data-theme="dark"] .tl-cols > .tl-col + .tl-col { border-color: rgba(232, 205, 138, .28); }
+:root[data-theme="dark"] .tl-custom { border-color: rgba(232, 205, 138, .4); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tl-row:hover, :root:not([data-theme="light"]) .tl-today, :root:not([data-theme="light"]) .tl-custom:hover { background-color: rgba(232, 205, 138, .12); }
+  :root:not([data-theme="light"]) .tl-cols > .tl-col + .tl-col { border-color: rgba(232, 205, 138, .28); }
+  :root:not([data-theme="light"]) .tl-custom { border-color: rgba(232, 205, 138, .4); }
+}
