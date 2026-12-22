@@ -112,9 +112,11 @@ export default async function MatchDetailPage({
 
   if (messagesError) console.error("Message thread query failed", messagesError);
 
+  // Every column, not a list: replaces_session_id arrives with migration 0075,
+  // and naming it before then would fail the whole read.
   const { data: sessions } = await supabase
     .from("study_sessions")
-    .select("id, connect_request_id, proposed_by, scheduled_at, status, note, updated_at")
+    .select("*")
     .eq("connect_request_id", id)
     .order("scheduled_at", { ascending: true });
 
