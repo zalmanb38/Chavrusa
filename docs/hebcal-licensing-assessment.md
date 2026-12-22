@@ -53,3 +53,13 @@ A `CalendarProvider` interface (`src/lib/today-learning/provider.ts`) so Hebcal 
 ## 8. Recommendation
 
 Keep A (you favour retaining Hebcal). Before public activation: a licensing review confirming the Vercel point in section 2, and a rule that no Hebcal import may enter client code. The tests in `scripts/test-today-learning.mjs` make a later swap to B safe, because they pin the output to Chabad.org's published values.
+
+## Replacement feasibility (round 4, 2026-12-22)
+
+Not implemented yet; the engine still uses Hebcal behind `CalendarProvider`.
+
+Reusable under BSD-2 (`@hebcal/learning`, with notice): cycle tables and logic for Tanya, Sefer Hamitzvos, Rambam 1/3, Psalms, Daf Yomi (public-domain algorithm), Mishnah Yomi, plus their English and Hebrew names. These modules import the GPL `@hebcal/hdate` for date arithmetic, so they must be vendored with that layer replaced.
+
+Needs an own clean implementation (GPL pieces): Hebrew date arithmetic (conversion, leap years, month lengths, month names), the weekly parsha cycle for Israel and Diaspora including combined parshiyot, Yom Tov (CHAG) detection, parsha and month names in Hebrew and Ashkenazi form, gematriya.
+
+Method: write the own provider, then compare it field by field with Hebcal for every day from 29 Apr 1984 to 31 Dec 2200 in both Israel and Diaspora; Hebcal would remain only as a dev-only test oracle. Switch the default only on exact equality. `Intl` with `calendar: "hebrew"` can cross-check dates but not parshiyot.
