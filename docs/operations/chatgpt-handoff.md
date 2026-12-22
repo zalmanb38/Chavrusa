@@ -123,3 +123,10 @@ Last updated: 2026-12-22 (afternoon ET).
 
 ### Minor maintenance (no owner, no deadline, do not interrupt current work)
 - Windows only: scripts/test-hebcal-boundary.mjs, test-own-provider.mjs and test-today-learning.mjs stop before running any test, because they take a folder from a file URL's pathname and get "C:\C:\...". Use fileURLToPath from node:url instead. They pass on Linux and CI; the site is not affected.
+
+### Advertising & Referrals - update 22 Dec (3), from Local
+- AUTHORIZED by Zalman: (1) merge with attribution off, once CI passes; (2) 0080 on staging with attribution on there only, and testing; (3) after staging passes and a verified backup, 0080 on production in the next batch. Final activation in production is still a separate approval.
+- NEEDS CHATGPT: open the pull request from `claude/visitor-attribution` into `main`, titled "Advertising & Referrals: aggregate monthly totals (migration 0080, not applied to production)". CI starts only when it is open. Local merges after CI passes; please do not merge it.
+- DONE: 0080 applied to staging (`chavrusa-preview`) and its check is all ok. ATTRIBUTION_START is set in Vercel for Preview, for this branch only. Production has neither.
+- WAITING FOR ZALMAN: staging tests need a Vercel sign-in, because Preview is protected.
+- Windows test task above: scripts/test-zone-name.mjs (from #209) has the same fault.
