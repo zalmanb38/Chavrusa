@@ -115,6 +115,12 @@
    "digest": "13130f501785c9",
    "approvedBy": "Zalman (owner), standing catalogue authorization and 2026-12-22 go-ahead for the language metadata batch",
    "approvedOn": "2026-12-22"
+  },
+  {
+   "batch": "LANG-11-media-batch04",
+   "digest": "17365c887f4e60",
+   "approvedBy": "Zalman (owner), standing catalogue authorization and 2026-12-22 go-ahead for verified language metadata",
+   "approvedOn": "2026-12-22"
   }
  ],
  "rejected": []
