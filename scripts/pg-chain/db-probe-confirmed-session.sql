@@ -1,4 +1,4 @@
--- 0075 (PROVISIONAL, central order set 2026-12-22: 0075 this fix, 0076 Learning program selection, 0077 notifications V2; re-check main, open PRs and the production ledger before use).
+-- Probe for migration 0075 (provisional number; central order 0075 this fix, 0076 Learning program selection, 0077 notifications V2).
 -- Exercises every path as the real role (set role authenticated + request.jwt.claims).
 -- Each expected refusal must raise 42501; the script fails if an attack succeeds.
 \set ON_ERROR_STOP on
