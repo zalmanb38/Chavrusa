@@ -204,7 +204,7 @@ await section("Settings, export, delete all", async () => {
   await click(a, "button[type=submit]", ".");
   await idle(a);
   await a.reload({ waitUntil: "networkidle0" });
-  const values = () => a.$$eval("form select", (s) => s.map((x) => x.value).join(","));
+  const values = () => a.$$eval("form select, form input[type=radio]:checked", (s) => s.map((x) => x.value).join(","));
   check("settings survive a refresh", (await values()) === "America/New_York,israel,monday", await values());
   await api(a, "POST", "/api/learning/shelf", { key: "work:W0001" });
   await api(a, "POST", "/api/learning/shelf", { key: "ref:W0001@3:2" });

@@ -28,7 +28,7 @@ export default async function SettingsPage({ params }: Props) {
     <div className="library-parchment pb-16">
       <LearningHeader active="settings" title={t("settingsTitle")} intro={t("settingsIntro")} />
       <div className="mx-auto grid max-w-3xl gap-8 px-6 sm:px-10">
-        <section className={`${card} -mt-5`} aria-labelledby="set-h">
+        <section className={`${card} mt-3`} aria-labelledby="set-h">
           <h2 id="set-h" className="sr-only">{t("settingsTitle")}</h2>
           <SettingsForm
             initial={settings}
