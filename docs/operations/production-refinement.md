@@ -42,3 +42,11 @@ navy-and-gold identity, existing functionality and the link-only policy.
 ## Waiting on the owner
 
 - Four, five and six times a week (frequency) needs a database constraint change.
+
+## Split between Cloud and Local (observed from the repository, 22 December)
+
+- Cloud: standards (`docs/STANDARDS.md`, #213, #214), Bavli Perek picker (#212), Browse missing-name notice (#211),
+  daily learning programs (branch `claude/todays-learning-more-programs`, migration 0081 pending). Scope items 8 and 10 are Cloud's.
+- Local: Profile, navigation dead ends, homepage and global design, Browse cards and filters, Requests, shared Library
+  design, All Resources, My Shelf, the Websites & Apps directory and the final audit.
+- Before starting an item, fetch and check `main` and recent `origin/claude/*` branches for overlap.
