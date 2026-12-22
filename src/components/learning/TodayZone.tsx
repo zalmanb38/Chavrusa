@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
+import { useBrowserTimeZone } from "@/lib/browser-time-zone";
 
 export interface TodayZoneLabels { prompt: string; save: string; notNow: string; failed: string }
 
@@ -14,7 +15,7 @@ export interface TodayZoneLabels { prompt: string; save: string; notNow: string;
 export default function TodayZone({ needsDate, location, weekStartsOn, labels }: { needsDate: boolean; location: string; weekStartsOn: string; labels: TodayZoneLabels }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [zone, setZone] = useState<string | null>(null);
+  const zone = useBrowserTimeZone() ?? null;
   const [hidden, setHidden] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -25,7 +26,6 @@ export default function TodayZone({ needsDate, location, weekStartsOn, labels }:
       const d = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
       router.replace(`${pathname}?d=${d}`, { scroll: false });
     }
-    setZone(Intl.DateTimeFormat().resolvedOptions().timeZone || null);
   }, [needsDate, router, pathname]);
 
   if (!zone || hidden) return null;
