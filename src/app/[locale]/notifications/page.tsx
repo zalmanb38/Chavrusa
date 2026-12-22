@@ -73,7 +73,8 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
       {result.status === "unavailable" ? (
         <div role="alert" className="flex flex-wrap items-center gap-x-4 gap-y-2 border border-border px-4 py-3 text-[15px]">
           <span>{t("error")}</span>
-          <Link href="/notifications" className="underline underline-offset-4">{t("retry")}</Link>
+          {/* A full page load, so the navigation bar (and its bell) is read again too. */}
+          <a href={`/${locale}/notifications`} className="underline underline-offset-4">{t("retry")}</a>
         </div>
       ) : (
         <>
