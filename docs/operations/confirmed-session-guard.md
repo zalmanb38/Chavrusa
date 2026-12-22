@@ -1,7 +1,7 @@
 # Confirmed-session guard (migration 0076, PROVISIONAL number)
 
 Status: PR only. Not applied anywhere. Applying needs Zalman's separate approval and goes through the usual paste prompt for his local Claude Code.
-Numbering (2026-12-22): main ends at 0074; draft PR #186 uses 0075; so this is 0076. Re-check main and open PRs before use.
+Numbering (2026-12-22): main ends at 0074; draft PR #186 now uses 0077; so this is 0076. Re-check main and open PRs before use.
 
 ## The defect
 `guard_study_session_update` (0025) guarded changes INTO confirmed, not changes to an already-confirmed row. The member who did not propose the time could change `scheduled_at` through the API; the row stayed confirmed and nobody was asked.

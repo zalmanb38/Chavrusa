@@ -1,4 +1,4 @@
--- 0076 (PROVISIONAL number: 0075 is taken by draft PR #186; re-check main and open PRs before use).
+-- 0076 (PROVISIONAL number: 0077 is taken by draft PR #186 (it first showed 0075); re-check main and open PRs before use).
 -- Confirmed sessions cannot be moved without the other member's agreement.
 --
 -- Problem (found in the CL-CONNECTION-02 security review): guard_study_session_update (0025)
