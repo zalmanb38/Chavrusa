@@ -30,7 +30,9 @@ test("every day from 1984 to 2200, Israel and diaspora: every field of the sched
       const h = createHash("sha256");
       for (let t = from; t <= to; t += 86400000) {
         const d = new Date(t);
-        h.update(canon(own.scheduleFor({ y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }, loc)) + "\n");
+        // The programs added later (scripts/test-more-programs.mjs checks them against Sefaria) were not in the frozen results.
+        const { dafWeekly, yerushalmiYomi, arukhHaShulchanYomi, nine29, ...frozenFields } = own.scheduleFor({ y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }, loc);
+        h.update(canon(frozenFields) + "\n");
       }
       if (h.digest("hex") !== frozen.years[y][loc]) bad.push(`${y} ${loc}`);
     }

@@ -13,6 +13,10 @@ export const PROGRAM_KEYS = [
   "seferHamitzvos",
   "dafYomi",
   "mishnahYomi",
+  "dafWeekly",
+  "yerushalmiYomi",
+  "arukhHaShulchanYomi",
+  "nine29",
 ] as const;
 export type ProgramKey = (typeof PROGRAM_KEYS)[number];
 

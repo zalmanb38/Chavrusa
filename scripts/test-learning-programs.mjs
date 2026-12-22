@@ -35,7 +35,8 @@ test("gated programs never show; a program that becomes verified shows unless th
 test("the program keys match PROGRAM_STATUS and the migration", async () => {
   const { readFileSync } = await import("node:fs");
   const sched = readFileSync(new URL("../src/lib/today-learning/schedule.ts", import.meta.url), "utf8");
-  const mig = readFileSync(new URL("../supabase/migrations/0076_learning_program_choices.sql", import.meta.url), "utf8");
+  // The first ten keys are in 0076; the four added later are in 0081 (both widen/define private.learning_program_keys_ok).
+  const mig = readFileSync(new URL("../supabase/migrations/0076_learning_program_choices.sql", import.meta.url), "utf8") + readFileSync(new URL("../supabase/migrations/0081_learning_programs_more_keys.sql", import.meta.url), "utf8");
   for (const k of PROGRAM_KEYS) {
     assert.match(sched, new RegExp(`\\b${k}: "(verified|gated)"`), `${k} in PROGRAM_STATUS`);
     assert.ok(mig.includes(`'${k}'`), `${k} in the migration`);

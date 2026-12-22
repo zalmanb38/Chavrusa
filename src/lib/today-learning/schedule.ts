@@ -19,10 +19,12 @@
 //     the verses instead of showing a range that could be wrong.
 //   - Hayom Yom: the Hebrew month and day only; Chabad.org's page chooses the entry.
 
+import { ahsyUrl, arukhHaShulchanYomi, dafWeekly, dafWeeklyUrl, nine29, nine29Url, yerushalmiUrl, yerushalmiYomi } from "./own/cycles-more";
 import { dafUrl, dafYomi, dailyPsalms, dailyRambam1, dailyRambam3, mishnaUrl, mishnaYomi, seferHaMitzvot, tanyaYomi } from "./own/cycles";
 import { epochDayOfCivil, hebrewDateOfEpochDay, isLeapYear, weekdayOfEpochDay, type HebrewDate } from "./own/hebrew-calendar";
 import { LEARNING_NAMES } from "./own/learning-data";
-import { PARSHIYOT, monthName, ordinal } from "./own/names";
+import { AHSY_SECTION_NAMES, PARSHIYOT, TANAKH_NAMES, monthName, ordinal } from "./own/names";
+import type { ProgramKey } from "../learning-center/programs";
 import { hebrewNumeral } from "./own/numerals";
 import { isYomTov, shabbosReading } from "./own/torah-reading";
 
@@ -71,13 +73,21 @@ export interface TodaySchedule {
   mishnahYomi: { tractate: Named; chapter: number; mishnah: number }[];
   /** Sefaria link covering both mishnayos. */
   mishnahYomiUrl: string;
+  /** Daf-a-Week: one daf of the Bavli all week (Sunday to Shabbos). */
+  dafWeekly: { tractate: Named; daf: number; url: string } | null;
+  /** Yerushalmi Yomi (Vilna edition); none on Yom Kippur and Tish'a B'Av, or in the unverified last tractates. */
+  yerushalmiYomi: { tractate: Named; daf: number; url: string } | null;
+  /** Arukh HaShulchan Yomi; `ref` is "siman:seif-siman:seif" as Sefaria writes it. */
+  arukhHaShulchanYomi: { section: Named; ref: string; url: string } | null;
+  /** 929: one chapter of Tanakh a day, Sunday to Thursday. */
+  nine29: { book: Named; chapter: number; url: string } | null;
 }
 
 /**
  * Which programs the panel shows. "gated" programs are still computed (so the tests keep them honest) but hidden until
  * someone has checked them against Chabad.org: flip one entry here, nothing else. See docs/todays-learning.md.
  */
-export const PROGRAM_STATUS: Record<"chumash" | "tehillimMonthly" | "tehillimWeekly" | "tanya" | "hayomYom" | "rambam1" | "rambam3" | "seferHamitzvos" | "dafYomi" | "mishnahYomi", "verified" | "gated"> = {
+export const PROGRAM_STATUS: Record<ProgramKey, "verified" | "gated"> = {
   chumash: "verified",
   tehillimMonthly: "verified",
   tehillimWeekly: "gated", // the standard division, but Chabad.org's page shows only the monthly cycle
@@ -88,6 +98,11 @@ export const PROGRAM_STATUS: Record<"chumash" | "tehillimMonthly" | "tehillimWee
   seferHamitzvos: "verified",
   dafYomi: "verified",
   mishnahYomi: "verified",
+  // Checked against Sefaria's own calendar service on 54 dates each (scripts/test-more-programs.mjs); docs/todays-learning-more-programs.md.
+  dafWeekly: "verified",
+  yerushalmiYomi: "verified",
+  arukhHaShulchanYomi: "verified",
+  nine29: "verified",
 };
 
 const TEHILLIM_WEEKLY: readonly (readonly [number, number])[] = [
@@ -216,6 +231,10 @@ export function scheduleFor(civil: CivilDate, location: LearningLocation): Today
   const daf = dafYomi(epoch);
   const r1 = dailyRambam1(epoch);
   const mishnayos = mishnaYomi(epoch);
+  const weekly = dafWeekly(epoch);
+  const yer = yerushalmiYomi(epoch);
+  const ahsy = arukhHaShulchanYomi(epoch);
+  const n929 = nine29(epoch);
   const textMonth = month.latin === "Sh'vat" ? "Sh’vat" : month.latin;
 
   return {
@@ -244,6 +263,10 @@ export function scheduleFor(civil: CivilDate, location: LearningLocation): Today
     seferHamitzvos: { day: sh.day, items, note: sh.note ?? null },
     hayomYom: { day: h.day, month },
     dafYomi: { tractate: named(daf.name), daf: daf.blatt, url: dafUrl(daf) },
+    dafWeekly: weekly ? { tractate: named(weekly.name), daf: weekly.blatt, url: dafWeeklyUrl(weekly) } : null,
+    yerushalmiYomi: yer ? { tractate: named(yer.name), daf: yer.blatt, url: yerushalmiUrl(yer) } : null,
+    arukhHaShulchanYomi: ahsy ? { section: AHSY_SECTION_NAMES[ahsy.section], ref: ahsy.ref, url: ahsyUrl(ahsy) } : null,
+    nine29: n929 ? { book: TANAKH_NAMES[n929.book], chapter: n929.chapter, url: nine29Url(n929) } : null,
     mishnahYomiUrl: mishnaUrl(mishnayos),
     mishnahYomi: mishnayos.map((m) => {
       const [chapter, mishnah] = m.v.split(":").map(Number);

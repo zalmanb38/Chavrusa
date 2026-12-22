@@ -1,0 +1,329 @@
+{
+ "source": "Sefaria calendar API https://www.sefaria.org/api/calendars (timezone America/New_York), fetched 2026-12-22",
+ "dates": {
+  "2025-10-02": {
+   "dafWeekly": "Nedarim 49",
+   "yerushalmi": null,
+   "ahsy": "Orach Chaim 162:28-164:3",
+   "n929": "Genesis 25 (25)"
+  },
+  "2025-10-03": {
+   "dafWeekly": "Nedarim 49",
+   "yerushalmi": "Jerusalem Talmud Sotah 25",
+   "ahsy": "Orach Chaim 164:4-165:4",
+   "n929": "Genesis 25 (25)"
+  },
+  "2025-10-05": {
+   "dafWeekly": "Nedarim 50",
+   "yerushalmi": "Jerusalem Talmud Sotah 27",
+   "ahsy": "Orach Chaim 167:7-11",
+   "n929": "Genesis 26 (26)"
+  },
+  "2026-07-23": {
+   "dafWeekly": "Nedarim 91",
+   "yerushalmi": null,
+   "ahsy": "Orach Chaim 320:1-10",
+   "n929": "I Samuel 3 (235)"
+  },
+  "2026-07-24": {
+   "dafWeekly": "Nedarim 91",
+   "yerushalmi": "Jerusalem Talmud Bava Batra 1",
+   "ahsy": "Orach Chaim 320:11-15",
+   "n929": "I Samuel 3 (235)"
+  },
+  "2026-09-21": {
+   "dafWeekly": "Nazir 10",
+   "yerushalmi": null,
+   "ahsy": "Orach Chaim 345:31-37",
+   "n929": "II Samuel 14 (277)"
+  },
+  "2026-09-22": {
+   "dafWeekly": "Nazir 10",
+   "yerushalmi": "Jerusalem Talmud Shevuot 26",
+   "ahsy": "Orach Chaim 345:38-44",
+   "n929": "II Samuel 15 (278)"
+  },
+  "2027-08-12": {
+   "dafWeekly": "Nazir 56",
+   "yerushalmi": null,
+   "ahsy": "Orach Chaim 611:3-612:5",
+   "n929": "Hosea 10 (510)"
+  },
+  "2027-08-13": {
+   "dafWeekly": "Nazir 56",
+   "yerushalmi": "Jerusalem Talmud Kilayim 32",
+   "ahsy": "Orach Chaim 612:6-613:2",
+   "n929": "Hosea 10 (510)"
+  },
+  "2027-08-15": {
+   "dafWeekly": "Nazir 57",
+   "yerushalmi": "Jerusalem Talmud Kilayim 34",
+   "ahsy": "Orach Chaim 613:11-614:3",
+   "n929": "Hosea 11 (511)"
+  },
+  "2026-12-22": {
+   "dafWeekly": "Nazir 23",
+   "yerushalmi": "Jerusalem Talmud Avodah Zarah 7",
+   "ahsy": "Orach Chaim 417:8-419:2",
+   "n929": "Isaiah 9 (343)"
+  },
+  "2026-12-23": {
+   "dafWeekly": "Nazir 23",
+   "yerushalmi": "Jerusalem Talmud Avodah Zarah 8",
+   "ahsy": "Orach Chaim 420:1-422:7",
+   "n929": "Isaiah 10 (344)"
+  },
+  "2026-12-24": {
+   "dafWeekly": "Nazir 23",
+   "yerushalmi": "Jerusalem Talmud Avodah Zarah 9",
+   "ahsy": "Orach Chaim 422:8-423:3",
+   "n929": "Isaiah 11 (345)"
+  },
+  "2026-12-25": {
+   "dafWeekly": "Nazir 23",
+   "yerushalmi": "Jerusalem Talmud Avodah Zarah 10",
+   "ahsy": "Orach Chaim 423:4-425:2",
+   "n929": "Isaiah 11 (345)"
+  },
+  "2026-12-26": {
+   "dafWeekly": "Nazir 23",
+   "yerushalmi": "Jerusalem Talmud Avodah Zarah 11",
+   "ahsy": "Orach Chaim 425:3-426:6",
+   "n929": "Isaiah 11 (345)"
+  },
+  "2026-12-27": {
+   "dafWeekly": "Nazir 24",
+   "yerushalmi": "Jerusalem Talmud Avodah Zarah 12",
+   "ahsy": "Orach Chaim 426:7-12",
+   "n929": "Isaiah 12 (346)"
+  },
+  "2023-01-01": {
+   "dafWeekly": "Ketubot 17",
+   "yerushalmi": "Jerusalem Talmud Berakhot 49",
+   "ahsy": "Orach Chaim 639:11-17",
+   "n929": "I Samuel 4 (236)"
+  },
+  "2023-06-15": {
+   "dafWeekly": "Ketubot 40",
+   "yerushalmi": "Jerusalem Talmud Sheviit 31",
+   "ahsy": "Yoreh De'ah 104:10-15",
+   "n929": "Isaiah 21 (355)"
+  },
+  "2024-03-10": {
+   "dafWeekly": "Ketubot 79",
+   "yerushalmi": "Jerusalem Talmud Shabbat 88",
+   "ahsy": "Yoreh De'ah 249:13-19",
+   "n929": "Zephaniah 1 (546)"
+  },
+  "2024-11-05": {
+   "dafWeekly": "Nedarim 2",
+   "yerushalmi": "Jerusalem Talmud Sukkah 12",
+   "ahsy": "Yoreh De'ah 348:1-349:6",
+   "n929": "Proverbs 1 (718)"
+  },
+  "2022-09-01": {
+   "dafWeekly": "Yevamot 120",
+   "yerushalmi": "Jerusalem Talmud Sanhedrin 54",
+   "ahsy": "Orach Chaim 518:17-520:1",
+   "n929": "Numbers 33 (150)"
+  },
+  "2021-04-04": {
+   "dafWeekly": "Yevamot 47",
+   "yerushalmi": "Jerusalem Talmud Ketubot 18",
+   "ahsy": "Orach Chaim 216:8-217:1",
+   "n929": "Psalms 144 (711)"
+  },
+  "2020-05-29": {
+   "dafWeekly": "Yevamot 2",
+   "yerushalmi": "Jerusalem Talmud Rosh Hashanah 19",
+   "ahsy": "Orach Chaim 1:1-8",
+   "n929": "Ezekiel 38 (490)"
+  },
+  "2020-06-01": {
+   "dafWeekly": "Yevamot 3",
+   "yerushalmi": "Jerusalem Talmud Rosh Hashanah 22",
+   "ahsy": "Orach Chaim 1:23-29",
+   "n929": "Ezekiel 40 (492)"
+  },
+  "2019-01-15": {
+   "dafWeekly": "Megillah 16",
+   "yerushalmi": "Jerusalem Talmud Kilayim 25",
+   "ahsy": null,
+   "n929": "Numbers 16 (133)"
+  },
+  "2018-07-15": {
+   "dafWeekly": "Taanit 20",
+   "yerushalmi": null,
+   "ahsy": null,
+   "n929": "Genesis 1 (1)"
+  },
+  "2018-07-16": {
+   "dafWeekly": "Taanit 20",
+   "yerushalmi": null,
+   "ahsy": null,
+   "n929": "Genesis 2 (2)"
+  },
+  "2018-07-19": {
+   "dafWeekly": "Taanit 20",
+   "yerushalmi": null,
+   "ahsy": null,
+   "n929": "Genesis 5 (5)"
+  },
+  "2018-07-20": {
+   "dafWeekly": "Taanit 20",
+   "yerushalmi": null,
+   "ahsy": null,
+   "n929": "Genesis 5 (5)"
+  },
+  "2030-01-14": {
+   "dafWeekly": "Gittin 70",
+   "yerushalmi": "Jerusalem Talmud Sotah 27",
+   "ahsy": "Orach Chaim 48:2-50:4",
+   "n929": null
+  },
+  "2030-08-08": {
+   "dafWeekly": "Kiddushin 10",
+   "yerushalmi": null,
+   "ahsy": "Orach Chaim 202:6-12",
+   "n929": null
+  },
+  "2031-04-03": {
+   "dafWeekly": "Kiddushin 44",
+   "yerushalmi": "Jerusalem Talmud Avodah Zarah 8",
+   "ahsy": "Orach Chaim 319:11-17",
+   "n929": null
+  },
+  "2025-06-01": {
+   "dafWeekly": "Nedarim 32",
+   "yerushalmi": "Jerusalem Talmud Yevamot 60",
+   "ahsy": "Orach Chaim 73:1-74:4",
+   "n929": "I Chronicles 2 (866)"
+  },
+  "2025-07-04": {
+   "dafWeekly": "Nedarim 36",
+   "yerushalmi": "Jerusalem Talmud Ketubot 8",
+   "ahsy": "Orach Chaim 104:4-11",
+   "n929": "I Chronicles 26 (890)"
+  },
+  "2025-08-05": {
+   "dafWeekly": "Nedarim 41",
+   "yerushalmi": "Jerusalem Talmud Ketubot 39",
+   "ahsy": "Orach Chaim 128:47-53",
+   "n929": "II Chronicles 20 (913)"
+  },
+  "2025-09-11": {
+   "dafWeekly": "Nedarim 46",
+   "yerushalmi": "Jerusalem Talmud Sotah 4",
+   "ahsy": "Orach Chaim 153:43-154:3",
+   "n929": "Genesis 10 (10)"
+  },
+  "2025-11-23": {
+   "dafWeekly": "Nedarim 57",
+   "yerushalmi": "Jerusalem Talmud Nedarim 29",
+   "ahsy": "Orach Chaim 202:6-12",
+   "n929": "Exodus 11 (61)"
+  },
+  "2025-12-31": {
+   "dafWeekly": "Nedarim 62",
+   "yerushalmi": "Jerusalem Talmud Nazir 27",
+   "ahsy": "Orach Chaim 232:8-15",
+   "n929": "Exodus 39 (89)"
+  },
+  "2026-01-20": {
+   "dafWeekly": "Nedarim 65",
+   "yerushalmi": "Jerusalem Talmud Nazir 47",
+   "ahsy": "Orach Chaim 243:12-244:2",
+   "n929": "Leviticus 13 (103)"
+  },
+  "2026-02-26": {
+   "dafWeekly": "Nedarim 70",
+   "yerushalmi": "Jerusalem Talmud Gittin 37",
+   "ahsy": "Orach Chaim 263:8-15",
+   "n929": "Numbers 13 (130)"
+  },
+  "2026-03-29": {
+   "dafWeekly": "Nedarim 75",
+   "yerushalmi": "Jerusalem Talmud Kiddushin 14",
+   "ahsy": "Orach Chaim 277:9-279:1",
+   "n929": "Numbers 34 (151)"
+  },
+  "2026-04-14": {
+   "dafWeekly": "Nedarim 77",
+   "yerushalmi": "Jerusalem Talmud Kiddushin 30",
+   "ahsy": "Orach Chaim 289:4-291:4",
+   "n929": "Deuteronomy 10 (163)"
+  },
+  "2026-05-21": {
+   "dafWeekly": "Nedarim 82",
+   "yerushalmi": "Jerusalem Talmud Bava Kamma 19",
+   "ahsy": "Orach Chaim 304:6-305:4",
+   "n929": "Joshua 3 (190)"
+  },
+  "2026-06-18": {
+   "dafWeekly": "Nedarim 86",
+   "yerushalmi": "Jerusalem Talmud Bava Metzia 3",
+   "ahsy": "Orach Chaim 311:15-22",
+   "n929": "Joshua 23 (210)"
+  },
+  "2026-10-07": {
+   "dafWeekly": "Nazir 12",
+   "yerushalmi": "Jerusalem Talmud Shevuot 41",
+   "ahsy": "Orach Chaim 357:8-358:8",
+   "n929": "I Kings 2 (289)"
+  },
+  "2026-11-13": {
+   "dafWeekly": "Nazir 17",
+   "yerushalmi": "Jerusalem Talmud Sanhedrin 25",
+   "ahsy": "Orach Chaim 372:29-373:3",
+   "n929": "II Kings 6 (315)"
+  },
+  "2027-01-10": {
+   "dafWeekly": "Nazir 26",
+   "yerushalmi": "Jerusalem Talmud Avodah Zarah 26",
+   "ahsy": "Orach Chaim 437:3-438:4",
+   "n929": "Isaiah 22 (356)"
+  },
+  "2027-03-03": {
+   "dafWeekly": "Nazir 33",
+   "yerushalmi": "Jerusalem Talmud Berakhot 9",
+   "ahsy": "Orach Chaim 462:8-15",
+   "n929": "Isaiah 60 (394)"
+  },
+  "2027-05-26": {
+   "dafWeekly": "Nazir 45",
+   "yerushalmi": "Jerusalem Talmud Peah 25",
+   "ahsy": "Orach Chaim 527:34-529:1",
+   "n929": "Ezekiel 2 (454)"
+  },
+  "2027-06-30": {
+   "dafWeekly": "Nazir 50",
+   "yerushalmi": "Jerusalem Talmud Demai 23",
+   "ahsy": "Orach Chaim 562:20-27",
+   "n929": "Ezekiel 27 (479)"
+  },
+  "2028-06-04": {
+   "dafWeekly": "Sotah 34",
+   "yerushalmi": "Jerusalem Talmud Shabbat 73",
+   "ahsy": "Yoreh De'ah 183:7-12",
+   "n929": "Proverbs 4 (721)"
+  },
+  "2028-12-12": {
+   "dafWeekly": "Gittin 13",
+   "yerushalmi": "Jerusalem Talmud Rosh Hashanah 12",
+   "ahsy": "Yoreh De'ah 258:22-27",
+   "n929": "Nehemiah 7 (858)"
+  },
+  "2029-06-03": {
+   "dafWeekly": "Gittin 38",
+   "yerushalmi": "Jerusalem Talmud Chagigah 2",
+   "ahsy": "Yoreh De'ah 319:1-320:5",
+   "n929": null
+  },
+  "2029-12-11": {
+   "dafWeekly": "Gittin 65",
+   "yerushalmi": "Jerusalem Talmud Ketubot 65",
+   "ahsy": "Orach Chaim 28:7-30:2",
+   "n929": null
+  }
+ }
+}
