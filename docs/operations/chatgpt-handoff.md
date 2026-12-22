@@ -114,3 +114,12 @@ Last updated: 2026-12-22 (afternoon ET).
 - DECIDED: partial editions stay individually labelled until reliable metadata supports separate grouping.
 - CORRECTION to the sections above: PR 186 (Today's Learning) is MERGED into main (26e6ebd). The three Windows-only test failures noted in the Advertising entry are fixed (9fd8fec).
 - Today's Learning refinements were passed by Zalman to its Cloud thread. Seen from here: origin/claude/todays-learning has commits not on main (including combined Parshiyos), and the time zone prompt shows "America/New_York" where Settings shows a readable city name.
+
+### Advertising & Referrals - update 22 Dec (2), from Local. Replaces the "NEEDS ZALMAN" line above
+- APPROVED by Zalman: design, privacy wording and admin labels in all four languages. The policy text is in the branch word for word and is published by the merge.
+- TESTED: full rehearsal on local copies of the real Supabase services with every migration applied; email sign-up with a real confirmation email passes. It found and fixed a fault in 0080 (Supabase refuses an update without a "where"; visits would not have been counted). The file's hash changed: use only the one in docs/operations/visitor-attribution.md on the branch.
+- NEEDS ZALMAN, asked for once: merge; 0080 on staging and then, after a verified backup, in the next production batch. Final activation is a separate approval. Real Google can only be tested on production, because Google sign-in is not set up on staging.
+- OPEN QUESTION, must be resolved before any advertising in Europe (EU, UK, Switzerland): whether keeping the advertisement label in the browser for up to 24 hours needs consent first, and whether the Privacy Policy says enough. Needs a professional opinion. No European advertising until answered.
+
+### Minor maintenance (no owner, no deadline, do not interrupt current work)
+- Windows only: scripts/test-hebcal-boundary.mjs, test-own-provider.mjs and test-today-learning.mjs stop before running any test, because they take a folder from a file URL's pathname and get "C:\C:\...". Use fileURLToPath from node:url instead. They pass on Linux and CI; the site is not affected.
