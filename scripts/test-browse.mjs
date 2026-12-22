@@ -81,6 +81,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     } },
     "@/i18n/navigation": { Link: "a" },
     "@/lib/profile-options": profileOptions,
+    "@/lib/locations": { locationRequired: p => p === "in_person" || p === "both" },
     "@/lib/topic-names": { topicName: key => key },
     "@/lib/browse-filters": filters,
     "@/lib/age-ranges": ageRanges,
