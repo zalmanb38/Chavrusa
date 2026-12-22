@@ -97,7 +97,7 @@ test("keys resolve against the committed catalogue", () => {
 
 test("unknown, withdrawn or mismatched keys resolve to nothing", () => {
   assert.equal(key.resolveKey("work:W9999", catalogue), null);
-  assert.equal(key.resolveKey("resource:R9999", catalogue), null);
+  assert.equal(key.resolveKey("resource:R99999", catalogue), null);
   assert.equal(key.resolveKey("pathway:nope", catalogue), null);
   assert.equal(key.resolveKey("garbage", catalogue), null);
   const g = firstWork("bavli");
