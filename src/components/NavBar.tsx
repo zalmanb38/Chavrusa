@@ -11,6 +11,7 @@ import Logo from "./Logo";
 import NavLink from "./NavLink";
 import ThemeToggle from "./ThemeToggle";
 import NotificationBell from "./NotificationBell";
+import NotificationRefresh from "./NotificationRefresh";
 
 // Auth state is resolved once in the locale layout and passed down, so the
 // nav doesn't repeat the same profile query on every page render.
@@ -143,6 +144,7 @@ export default async function NavBar({
         */}
         {/* The bell stays in the bar on a phone: it is the one thing that
             should not hide behind a menu. */}
+        {signedIn ? <NotificationRefresh /> : null}
         {signedIn ? (
           <div className="xl:hidden">
             <NotificationBell count={needsCount} />

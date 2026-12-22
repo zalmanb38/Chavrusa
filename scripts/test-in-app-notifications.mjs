@@ -19,11 +19,11 @@ function load(path, deps = {}) {
 const seder = load("lib/recurring-seder.ts");
 const lib = load("lib/in-app-notifications.ts", { "@/lib/recurring-seder": seder });
 
-const ME = "me", OTHER = "o1", OTHER2 = "o2";
+const ME = "me", OTHER = "o1", OTHER2 = "o2", STRANGER_A = "sa", STRANGER_B = "sb";
 const NOW = Date.parse("2026-12-22T12:00:00Z");
 
-/** Scripted client: each table returns its rows; calls are recorded. */
-function client(tables, { fail = [] } = {}) {
+/** Scripted client: rows are already in the shape PostgREST returns after embedding. Calls are recorded. */
+function client(tables, { fail = {} } = {}) {
   const calls = [];
   return {
     calls,
@@ -31,131 +31,159 @@ function client(tables, { fail = [] } = {}) {
       const rec = { table, filters: [] };
       calls.push(rec);
       const q = {};
-      for (const m of ["select", "eq", "neq", "gte", "lte", "is", "in", "order", "limit"]) {
+      for (const m of ["select", "eq", "neq", "gte", "lte", "is", "in", "order", "limit", "or"]) {
         q[m] = (...a) => { rec.filters.push([m, ...a]); return q; };
       }
       q.then = (res) => {
-        if (fail.includes(table)) return res({ data: null, count: null, error: { message: "boom" } });
-        // Equality, inequality and IN filters are applied like the database would.
-        const rows = (tables[table] ?? []).filter((row) => rec.filters.every(([m, col, val]) => {
-          if (!(col in row)) return true;
-          if (m === "eq") return row[col] === val;
-          if (m === "neq") return row[col] !== val;
-          if (m === "in") return val.includes(row[col]);
-          return true;
-        }));
-        return res({ data: rows, count: rows.length, error: null });
+        if (fail[table]) return res({ data: null, error: fail[table] });
+        return res({ data: tables[table] ?? [], error: null });
       };
       return q;
     },
   };
 }
-
-test("count: unread THREADS not messages; keeps message total for the Requests badge", async () => {
-  const c = client({
-    connect_requests: [{ id: "r1" }],
-    messages: [{ connect_request_id: "c1" }, { connect_request_id: "c1" }, { connect_request_id: "c2" }],
-    study_sessions: [{ id: "s1" }],
-  });
-  const r = await lib.loadNeedsCount(c, ME, NOW);
-  assert.equal(r.status, "ok");
-  assert.equal(r.count, 1 + 2 + 1);
-  assert.equal(r.unreadMessages, 3);
+const person = (id, name) => ({ id, name });
+const conn = (id, requester, recipient, unread = 0, status) => ({
+  id, requester_id: requester[0], recipient_id: recipient[0],
+  requester: person(...requester), recipient: person(...recipient),
+  messages: [{ count: unread }], ...(status ? { status } : {}),
+});
+const ME_ = [ME, "Me"], DOVID = [OTHER, "Dovid"], MOSHE = [OTHER2, "Moshe"];
+const base = () => ({
+  connect_requests: undefined, // set per query below via the two shapes
+});
+/** connect_requests serves two queries (connections, pending); tell them apart by their filters. */
+function tablesFor({ conns = [], pending = [], proposed = [], confirmed = [], series = [], exceptions = [], blocks = [] }) {
+  return { _conns: conns, _pending: pending, _proposed: proposed, _confirmed: confirmed, _series: series, _exceptions: exceptions, _blocks: blocks };
+}
+function make(spec, opts) {
+  const t = tablesFor(spec);
+  const c = client({}, opts);
+  const origFrom = c.from;
+  c.from = (table) => {
+    const q = origFrom(table);
+    const rec = c.calls.at(-1);
+    q.then = (res) => {
+      const failure = opts?.fail?.[table + (rec.__kind ?? "")];
+      let key = table;
+      if (table === "connect_requests") key = rec.filters.some((f) => f[0] === "eq" && f[1] === "recipient_id") ? "_pending" : "_conns";
+      if (table === "study_sessions") key = rec.filters.some((f) => f[0] === "eq" && f[2] === "confirmed") ? "_confirmed" : "_proposed";
+      if (table === "recurring_sedarim") key = "_series";
+      if (table === "recurring_seder_exceptions") key = "_exceptions";
+      if (table === "blocks") key = "_blocks";
+      const fail = opts?.fail?.[key];
+      if (fail) return res({ data: null, error: fail });
+      return res({ data: t[key] ?? [], error: null });
+    };
+    return q;
+  };
+  return c;
+}
+const session = (id, connection, by, at, status = "proposed", updated_at) => ({
+  id, connect_request_id: connection.id, proposed_by: by, scheduled_at: at, status, updated_at, connection,
 });
 
-test("count: only proposals from the OTHER member, in the future, on accepted connections", async () => {
-  const c = client({});
+test("count and page come from ONE rule: they always agree", async () => {
+  const c1 = conn("c1", ME_, DOVID, 2), c2 = conn("c2", MOSHE, ME_, 1), c3 = conn("c3", ME_, DOVID, 0);
+  const spec = {
+    conns: [c1, c2, c3],
+    pending: [{ id: "p1", created_at: "2026-12-20T00:00:00Z", requester_id: STRANGER_A, requester: person(STRANGER_A, "Blocked Person") },
+              { id: "p2", created_at: "2026-12-20T00:00:00Z", requester_id: "r2", requester: person("r2", "Rivka") }],
+    proposed: [session("s1", c1, OTHER, "2026-12-23T15:00:00Z", "proposed", "2026-12-22T11:00:00Z")],
+    blocks: [{ blocked_id: STRANGER_A }],
+  };
+  const n = await lib.loadNeedsCount(make(spec), ME, NOW);
+  const p = await lib.loadNotifications(make(spec), ME, NOW);
+  assert.equal(p.status, "ok");
+  // Rivka (request) + 2 threads + 1 proposal; the blocked requester is out of BOTH.
+  assert.equal(n.count, 4);
+  assert.equal(p.needs.length, n.count);
+  assert.equal(n.unreadMessages, 3, "the Requests badge is the exact message total");
+  assert.equal(p.needs.find((x) => x.kind === "message" && x.requestId === "c1").count, 2);
+});
+
+test("hidden people never count: a connection whose other profile is not visible is not an item", async () => {
+  // PostgREST drops the row (inner join) when the other profile is hidden; a null embed must also be ignored.
+  const hidden = { ...conn("c9", ME_, DOVID, 5), recipient: null };
+  const n = await lib.loadNeedsCount(make({ conns: [hidden] }), ME, NOW);
+  assert.equal(n.count, 0);
+  assert.equal(n.unreadMessages, 0);
+});
+
+test("a connection the viewer does not belong to (what an admin could otherwise read) is ignored", async () => {
+  const foreign = conn("cx", [STRANGER_A, "Dov"], [STRANGER_B, "Ezra"], 2);
+  const proposed = [session("sx", foreign, STRANGER_A, "2026-12-23T15:00:00Z")];
+  const n = await lib.loadNeedsCount(make({ conns: [foreign], proposed }), ME, NOW);
+  assert.equal(n.count, 0);
+  assert.equal(n.unreadMessages, 0);
+  const p = await lib.loadNotifications(make({ conns: [foreign], proposed, confirmed: [session("cx2", foreign, STRANGER_A, "2026-12-24T15:00:00Z", "confirmed")] }), ME, NOW);
+  assert.equal(p.needs.length, 0);
+  assert.equal(p.upcoming.length, 0);
+});
+
+test("every read is scoped to the viewer's own connections in the query itself", async () => {
+  const c = make({});
+  await lib.loadNotifications(c, ME, NOW);
+  const by = (t) => c.calls.filter((x) => x.table === t);
+  const scoped = (rec, referenced) => rec.filters.some((f) => f[0] === "or" && String(f[1]).includes(`requester_id.eq.${ME}`) && String(f[1]).includes(`recipient_id.eq.${ME}`) && (!referenced || f[2]?.referencedTable === "connection"));
+  assert.ok(by("connect_requests").some((r) => scoped(r)), "connections");
+  assert.ok(by("connect_requests").some((r) => r.filters.some((f) => f[1] === "recipient_id" && f[2] === ME)), "pending requests are addressed to me");
+  for (const t of ["study_sessions", "recurring_sedarim"]) for (const r of by(t)) assert.ok(scoped(r, true), t);
+  assert.ok(by("study_sessions").every((r) => r.filters.some((f) => f[1] === "connection.status" && f[2] === "accepted")));
+});
+
+test("each number fails on its own: a failed sessions read no longer blanks the Requests badge", async () => {
+  const c1 = conn("c1", ME_, DOVID, 3);
+  const n = await lib.loadNeedsCount(make({ conns: [c1] }, { fail: { _proposed: { code: "XX000" } } }), ME, NOW);
+  assert.equal(n.count, null);
+  assert.equal(n.unreadMessages, 3);
+  const m = await lib.loadNeedsCount(make({}, { fail: { _conns: { code: "XX000" } } }), ME, NOW);
+  assert.equal(m.count, null);
+  assert.equal(m.unreadMessages, null);
+  assert.equal((await lib.loadNotifications(make({}, { fail: { _blocks: { code: "XX000" } } }), ME, NOW)).status, "unavailable");
+});
+
+test("proposals: only from the other member and in the future (query)", async () => {
+  const c = make({});
   await lib.loadNeedsCount(c, ME, NOW);
   const s = c.calls.find((x) => x.table === "study_sessions").filters;
   assert.ok(s.some((f) => f[0] === "eq" && f[1] === "status" && f[2] === "proposed"));
   assert.ok(s.some((f) => f[0] === "neq" && f[1] === "proposed_by" && f[2] === ME));
   assert.ok(s.some((f) => f[0] === "gte" && f[1] === "scheduled_at"));
-  assert.ok(s.some((f) => f[0] === "eq" && f[1] === "connect_request.status" && f[2] === "accepted"));
-  const r = c.calls.find((x) => x.table === "connect_requests").filters;
-  assert.ok(r.some((f) => f[1] === "recipient_id" && f[2] === ME), "outgoing requests are never counted");
-  assert.ok(r.some((f) => f[1] === "status" && f[2] === "pending"));
 });
 
-test("a failed read is unavailable, never a zero", async () => {
-  for (const t of ["connect_requests", "messages", "study_sessions"]) {
-    assert.equal((await lib.loadNeedsCount(client({}, { fail: [t] }), ME, NOW)).status, "unavailable");
+test("only the exact 'table missing' codes mean no recurring series", async () => {
+  assert.equal((await lib.loadNotifications(make({}, { fail: { _series: { code: "42P01", message: "x" } } }), ME, NOW)).status, "ok");
+  assert.equal((await lib.loadNotifications(make({}, { fail: { _series: { code: "PGRST205" } } }), ME, NOW)).status, "ok");
+  // Words that used to be matched are no longer enough.
+  assert.equal((await lib.loadNotifications(make({}, { fail: { _series: { message: "column does not exist" } } }), ME, NOW)).status, "unavailable");
+  assert.equal((await lib.loadNotifications(make({}, { fail: { _series: { code: "42703", message: "relation" } } }), ME, NOW)).status, "unavailable");
+});
+
+test("upcoming: recurring honours skips; a seder moved up to four days forward stays visible on every day until it starts", async () => {
+  const cn = conn("c2", MOSHE, ME_, 0);
+  // Monday 20:00 New York.
+  const series = [{ id: "ser1", connect_request_id: "c2", zone: "America/New_York", weekday: 1, start_local: "20:00:00", minutes: 60, starts_on: "2026-12-01", paused_until: null, connection: cn }];
+  // Monday 2026-12-21 moved to Thursday 2026-12-24 20:00 New York (= 2026-12-25T01:00Z).
+  const exceptions = [{ series_id: "ser1", local_date: "2026-12-21", kind: "move", moved_start_at: "2026-12-25T01:00:00Z" }];
+  for (const day of ["2026-12-21T15:00:00Z", "2026-12-22T15:00:00Z", "2026-12-23T15:00:00Z", "2026-12-24T15:00:00Z"]) {
+    const r = await lib.loadNotifications(make({ conns: [cn], series, exceptions }), ME, Date.parse(day));
+    assert.ok(r.upcoming.some((u) => u.at === "2026-12-25T01:00:00.000Z"), `visible on ${day}`);
   }
-  assert.equal((await lib.loadNotifications(client({}, { fail: ["messages"] }), ME, NOW)).status, "unavailable");
-  assert.equal((await lib.loadNotifications(client(base(), { fail: ["profiles"] }), ME, NOW)).status, "unavailable");
+  // Skipped week: gone.
+  const skip = [{ series_id: "ser1", local_date: "2026-12-21", kind: "skip", moved_start_at: null }];
+  const r = await lib.loadNotifications(make({ conns: [cn], series, exceptions: skip }), ME, Date.parse("2026-12-22T15:00:00Z"));
+  assert.ok(!r.upcoming.some((u) => u.at === "2026-12-22T01:00:00.000Z"));
 });
 
-const base = () => ({
-  connect_requests: [
-    // the same table serves pending requests and the accepted-connection lookup
-    { id: "c1", requester_id: ME, recipient_id: OTHER, status: "accepted", created_at: "2026-12-01T00:00:00Z" },
-    { id: "c2", requester_id: OTHER2, recipient_id: ME, status: "accepted", created_at: "2026-12-01T00:00:00Z" },
-    { id: "p1", requester_id: OTHER, recipient_id: ME, status: "pending", created_at: "2026-12-20T00:00:00Z" },
-  ],
-  profiles: [{ id: OTHER, name: "Dovid" }, { id: OTHER2, name: "Moshe" }],
-  messages: [{ connect_request_id: "c1" }, { connect_request_id: "c1" }, { connect_request_id: "c2" }],
-  study_sessions: [
-    { id: "s1", connect_request_id: "c1", scheduled_at: "2026-12-23T15:00:00Z", proposed_by: OTHER, status: "proposed" },
-  ],
-});
-
-test("page lists: request, one row per unread thread with its count, proposed session", async () => {
-  const r = await lib.loadNotifications(client(base()), ME, NOW);
-  assert.equal(r.status, "ok");
-  const kinds = r.needs.map((n) => n.kind).sort();
-  assert.ok(kinds.includes("request") && kinds.includes("session"));
-  const msgs = r.needs.filter((n) => n.kind === "message");
-  assert.equal(msgs.length, 2);
-  assert.equal(msgs.find((m) => m.requestId === "c1").count, 2);
-});
-
-test("someone the viewer cannot see (blocked either way) produces no row", async () => {
-  const t = base();
-  t.profiles = [{ id: OTHER2, name: "Moshe" }];
-  const r = await lib.loadNotifications(client(t), ME, NOW);
-  assert.deepEqual([...r.needs.map((n) => n.name)], ["Moshe"]);
-});
-
-test("a connection that is no longer accepted yields no message or session row", async () => {
-  const t = base();
-  t.connect_requests = t.connect_requests.filter((x) => x.status === "pending");
-  const r = await lib.loadNotifications(client(t), ME, NOW);
-  assert.deepEqual([...r.needs.map((n) => n.kind)], ["request"]);
-});
-
-test("upcoming: confirmed within a week; recurring honours skips and moves; no duplicates", async () => {
-  const t = base();
-  t.study_sessions = [
-    { id: "u1", connect_request_id: "c1", scheduled_at: "2026-12-24T15:00:00Z", proposed_by: ME, status: "confirmed" },
-  ];
-  // Tuesday 2026-12-22 20:00 New York is 2026-12-23T01:00Z; weekly.
-  t.recurring_sedarim = [{ id: "ser1", connect_request_id: "c2", zone: "America/New_York", weekday: 2, start_local: "20:00:00", minutes: 60, starts_on: "2026-12-01", paused_until: null }];
-  let r = await lib.loadNotifications(client(t), ME, NOW);
-  assert.ok(r.upcoming.some((u) => u.key.startsWith("u:")));
-  assert.ok(r.upcoming.some((u) => u.key.startsWith("x:ser1") && u.at === "2026-12-23T01:00:00.000Z"));
-  // skip that week: gone; next week is outside the 7-day window
-  t.recurring_seder_exceptions = [{ series_id: "ser1", local_date: "2026-12-22", kind: "skip", moved_start_at: null }];
-  r = await lib.loadNotifications(client(t), ME, NOW);
-  assert.ok(!r.upcoming.some((u) => u.key.startsWith("x:")));
-  // move it: shows at the new time
-  t.recurring_seder_exceptions = [{ series_id: "ser1", local_date: "2026-12-22", kind: "move", moved_start_at: "2026-12-25T18:00:00Z" }];
-  r = await lib.loadNotifications(client(t), ME, NOW);
-  assert.ok(r.upcoming.some((u) => u.at === "2026-12-25T18:00:00.000Z"));
-  // a one-off at the same instant as an occurrence is one entry
-  t.recurring_seder_exceptions = [];
-  t.study_sessions = [{ id: "u2", connect_request_id: "c2", scheduled_at: "2026-12-23T01:00:00Z", proposed_by: ME, status: "confirmed" }];
-  r = await lib.loadNotifications(client(t), ME, NOW);
+test("a one-off at the same instant as a series occurrence is one entry; blocked people are not listed", async () => {
+  const cn = conn("c2", MOSHE, ME_, 0);
+  const series = [{ id: "ser1", connect_request_id: "c2", zone: "America/New_York", weekday: 2, start_local: "20:00:00", minutes: 60, starts_on: "2026-12-01", paused_until: null, connection: cn }];
+  const confirmed = [session("u2", cn, ME, "2026-12-23T01:00:00Z", "confirmed")];
+  let r = await lib.loadNotifications(make({ conns: [cn], series, confirmed }), ME, NOW);
   assert.equal(r.upcoming.filter((u) => u.requestId === "c2").length, 1);
-});
-
-test("a missing recurring table is 'no series', not an outage", async () => {
-  const c = client(base());
-  const orig = c.from;
-  c.from = (t) => {
-    const q = orig(t);
-    if (t === "recurring_sedarim") q.then = (res) => res({ data: null, error: { message: 'relation "recurring_sedarim" does not exist' } });
-    return q;
-  };
-  assert.equal((await lib.loadNotifications(c, ME, NOW)).status, "ok");
+  r = await lib.loadNotifications(make({ conns: [cn], series, confirmed, blocks: [{ blocked_id: OTHER2 }] }), ME, NOW);
+  assert.equal(r.upcoming.length, 0);
 });
 
 test("links go to the request list, the conversation, and the sessions", () => {

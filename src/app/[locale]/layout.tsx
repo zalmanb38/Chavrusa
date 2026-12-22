@@ -117,14 +117,13 @@ export default async function LocaleLayout({
     isAdmin = profile?.is_admin ?? false;
     suspended = profile?.suspended ?? false;
 
-    // Existing RLS limits every read to the reader's own rows. The Requests
-    // badge (unread messages) and the bell (things that need you) share
-    // these reads. A failed read is "unavailable", never a silent zero.
+    // Every read starts from the member's OWN connections (RLS alone would
+    // let an admin see other pairs' reported threads). Each number is null
+    // when its own read failed: the bell then says "unavailable" and the
+    // Requests badge is hidden, never shown as a false zero.
     const needs = await loadNeedsCount(supabase, user.id);
-    if (needs.status === "ok") {
-      unreadMessages = needs.unreadMessages;
-      needsCount = needs.count;
-    }
+    unreadMessages = needs.unreadMessages ?? 0;
+    needsCount = needs.count;
   }
 
   const t = await getTranslations("Common");

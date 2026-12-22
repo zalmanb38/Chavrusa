@@ -44,7 +44,7 @@ function Row({ item, newLabel, children }: { item: NotificationItem; newLabel: s
           {item.fresh && (
             <>
               <span aria-hidden="true" className="absolute -end-1 -top-1 size-2 rounded-full bg-brass ring-2 ring-background" />
-              <span className="sr-only">{newLabel}</span>
+              <span className="sr-only">{newLabel}. </span>
             </>
           )}
         </span>

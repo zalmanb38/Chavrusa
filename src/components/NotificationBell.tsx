@@ -1,12 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import NotificationIcon from "./NotificationIcon";
-
-/** At most one refresh a minute, only when the tab becomes visible again. */
-const MIN_REFRESH_MS = 60_000;
 
 /**
  * The header bell. A plain link to /notifications, so it works before
@@ -14,27 +10,12 @@ const MIN_REFRESH_MS = 60_000;
  * then says so (to assistive tech and with a small mark) instead of
  * pretending the inbox is empty. Zero shows no badge at all.
  *
- * Counts are server-rendered. There is no polling: the page re-reads when
- * the member comes back to the tab, at most once a minute, and every
- * action that already calls router.refresh() updates it too.
+ * Counts are server-rendered. Refreshing is handled once for the whole
+ * header by NotificationRefresh, not per bell (two bells are rendered, one
+ * hidden by screen size).
  */
 export default function NotificationBell({ count }: { count: number | null }) {
   const t = useTranslations("InAppNotifications");
-  const router = useRouter();
-  const last = useRef(0);
-
-  useEffect(() => {
-    last.current = Date.now();
-    function onVisible() {
-      if (document.visibilityState !== "visible") return;
-      if (Date.now() - last.current < MIN_REFRESH_MS) return;
-      last.current = Date.now();
-      router.refresh();
-    }
-    document.addEventListener("visibilitychange", onVisible);
-    return () => document.removeEventListener("visibilitychange", onVisible);
-  }, [router]);
-
   const unavailable = count === null;
   const label = unavailable
     ? t("bellUnavailable")
