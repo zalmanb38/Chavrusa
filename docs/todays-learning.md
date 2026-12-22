@@ -10,7 +10,7 @@ the database, or any production setting.
 | `src/lib/today-learning/schedule.ts` | Calendar engine. Server only (imports Hebcal, GPL-2.0-or-later; never import it from a client component). |
 | `src/lib/today-learning/zone.ts` | Which civil date is "today" for a member without a saved time zone. |
 | `src/components/learning/TodayLearning.tsx` | The panel (server component). |
-| `src/components/learning/TodayZoneSync.tsx` | Passes the browser's date once as `?d=` when no time zone is saved. Stores nothing. |
+| `src/components/learning/TodayZone.tsx` | Only when no time zone is saved: passes the browser's date once as `?d=` (display only) and offers "Save this time zone?"; saves only on the member's click, through the existing settings API. |
 | `src/app/[locale]/learning/page.tsx` | Mounts the panel above "Continue learning" (one query added, nothing else touched). |
 | `messages/*.json` → `TodayLearning` | New wording, four languages. Labels reuse `Topics.*` and `Learning.loc*`. |
 | `scripts/test-today-learning.mjs` (+ `fixtures/today-learning-tehillim.json`) | 28 tests, run by `npm test`. |
@@ -44,6 +44,7 @@ Ten years of civil days (3,653 x 2 locations) produce a complete schedule with n
 
 ## Deliberate limits (all listed so nobody has to rediscover them)
 
+0. **Chitas follows the Chabad calendar, not the synagogue reading.** A portion is shown only for patterns seen on Chabad.org: an ordinary single parsha week, and Pesach/Shavuos weeks (next regular parsha). Combined parshiyot and Tishrei weeks (Rosh Hashana to Simchas Torah) show the Chabad.org link instead (`chumash.basis`).
 1. **No verse ranges for Chumash.** Chabad.org's division is not the standard aliyah division: Vayigash 5th is 46:8-27 on Chabad.org, 45:28-46:27 in Hebcal. The panel shows parsha and portion number and links to Chabad.org for verses.
 2. **Yom Tov days show no Chumash portion** (a link to Chabad.org instead). Chabad.org's Yom Tov rule was not observed.
 3. **Combined parshiyot** (e.g. Vayakhel-Pekudei) show the combined name and the weekday portion; Chabad.org's split for those weeks is unverified.

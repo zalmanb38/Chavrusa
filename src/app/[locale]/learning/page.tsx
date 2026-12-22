@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 import { topicName } from "@/lib/topic-names";
 import { isTopicKey } from "@/lib/profile-options";
 import TodayLearning from "@/components/learning/TodayLearning";
-import TodayZoneSync from "@/components/learning/TodayZoneSync";
+import TodayZone from "@/components/learning/TodayZone";
 import { civilDateIn, scheduleFor, type TodaySchedule } from "@/lib/today-learning/schedule";
 import { parseDateParam } from "@/lib/today-learning/zone";
 
@@ -42,6 +42,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
   setRequestLocale(locale);
   const { supabase, user } = await requireMember(locale, "/learning");
   const t = await getTranslations("Learning");
+  const tz = await getTranslations("TodayLearning");
   const projection = libraryProjection();
 
   const nowIso = new Date().toISOString();
@@ -131,12 +132,19 @@ export default async function LearningOverview({ params, searchParams }: Props) 
           <span aria-hidden="true">🔒 </span>{t("privateNote")}
         </p>
 
-        {needsZoneSync ? <TodayZoneSync /> : null}
+        {!settingsSaved ? (
+          <TodayZone
+            needsDate={needsZoneSync}
+            location={settings.location}
+            weekStartsOn={settings.week_starts_on}
+            labels={{ prompt: tz("zonePrompt", { zone: "{zone}" }), save: tz("zoneSave"), notNow: tz("zoneNotNow"), failed: tz("zoneFailed") }}
+          />
+        ) : null}
         <div className="mt-5">
           {today ? (
             <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" />
           ) : (
-            <p className={card}>{(await getTranslations("TodayLearning"))("unavailable")}</p>
+            <p className={card}>{tz("unavailable")}</p>
           )}
         </div>
 

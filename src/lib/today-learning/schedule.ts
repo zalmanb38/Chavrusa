@@ -26,6 +26,8 @@ export type LearningLocation = "diaspora" | "israel";
 
 export interface CivilDate { y: number; m: number; d: number }
 
+export type SeferItem = { kind: "positive" | "negative"; n: number } | { kind: "text"; text: string };
+
 export interface Named { latin: string; hebrew: string }
 
 export interface TodaySchedule {
@@ -41,6 +43,12 @@ export interface TodaySchedule {
     portion: number;
     /** More than one parsha in the week's reading (e.g. Vayakhel-Pekudei). */
     combined: boolean;
+    /**
+     * How sure the portion is. "regular": the coming Shabbos is an ordinary single parsha. "festival": the coming Shabbos
+     * is Pesach or Shavuos, so the week studies the next regular parsha (observed on Chabad.org for Erev Pesach and
+     * Shavuos II 5787). "unverified": a combined parsha, or a Rosh Hashana/Sukkos/Simchas Torah week; no portion is shown.
+     */
+    basis: "regular" | "festival" | "unverified";
     /** The civil date itself is Yom Tov (or Rosh Hashana, Yom Kippur): the Chitas rule for these days is not verified. */
     yomTovToday: boolean;
   };
@@ -51,7 +59,8 @@ export interface TodaySchedule {
   rambam1: { book: Named; chapter: string };
   /** One entry per book, chapters joined: "16-18". A day can span two books. */
   rambam3: { book: Named; chapter: string }[];
-  seferHamitzvos: { day: number; positive: number[]; negative: number[]; other: string[]; note: string | null };
+  /** `items` keeps the publisher's own order (introductions, text sections and mitzvos interleaved). */
+  seferHamitzvos: { day: number; items: SeferItem[]; note: string | null };
   hayomYom: { day: number; month: Named };
   /** `url` is Hebcal's own link for the daf (Sefaria, or dafyomi.org for the Kodashim tractates it numbers differently). */
   dafYomi: { tractate: Named; daf: number; url: string };
@@ -162,11 +171,13 @@ function sedraFor(year: number, il: boolean): Sedra {
  * is Yom Tov or Chol Hamoed there is no parsha to read, and Chabad.org keeps studying the next regular one: on
  * Erev Pesach 5787 it shows Acharei, on Shavuos II (a diaspora Shabbos) it shows Naso, the same as the Shabbos after.
  */
-export function chitasParsha(h: HDate, il: boolean): { parsha: string[] } {
+export function chitasParsha(h: HDate, il: boolean): { parsha: string[]; skipped: string[] } {
   let sat = h.onOrAfter(6);
+  const skipped: string[] = [];
   for (let i = 0; i < 6; i++) {
     const r = sedraFor(sat.getFullYear(), il).lookup(sat);
-    if (!r.chag) return { parsha: r.parsha };
+    if (!r.chag) return { parsha: r.parsha, skipped };
+    skipped.push(...r.parsha);
     sat = sat.add(7);
   }
   throw new Error("no regular parsha within six weeks");
@@ -186,21 +197,19 @@ export function scheduleFor(civil: CivilDate, location: LearningLocation): Today
 
   const monthName = h.getMonthName();
   const month = named(monthName);
-  const parsha = chitasParsha(h, il).parsha;
+  const { parsha, skipped } = chitasParsha(h, il);
+  const festivalWeek = skipped.length > 0;
+  const basis = parsha.length > 1 ? "unverified" : !festivalWeek ? "regular" : skipped.every((n) => /^(Pesach|Shavuot)/.test(n)) ? "festival" : "unverified";
 
   const tanya = tanyaYomi(date);
   const part = TANYA_PARTS[tanya.book];
   if (!part) throw new Error(`unknown Tanya book: ${tanya.book}`);
 
   const sh = seferHaMitzvot(date);
-  const positive: number[] = [];
-  const negative: number[] = [];
-  const other: string[] = [];
-  for (const token of sh.reading.split(", ")) {
+  const items: SeferItem[] = sh.reading.split(", ").map((token) => {
     const m = /^([PN])(\d+)$/.exec(token);
-    if (m) (m[1] === "P" ? positive : negative).push(Number(m[2]));
-    else other.push(token);
-  }
+    return m ? { kind: m[1] === "P" ? "positive" : "negative", n: Number(m[2]) } : { kind: "text", text: token };
+  });
 
   const daf = new DafYomi(date);
   const r1 = dailyRambam1(date);
@@ -222,6 +231,7 @@ export function scheduleFor(civil: CivilDate, location: LearningLocation): Today
       parsha: { latin: parsha.map((p) => Locale.gettext(p, "ashkenazi")).join("-"), hebrew: parsha.map((p) => Locale.gettext(p, "he-x-NoNikud")).join("-") },
       portion: weekday + 1,
       combined: parsha.length > 1,
+      basis,
       yomTovToday: isYomTovDay(h, il),
     },
     tehillimMonthly: psalmRange(dailyPsalms(date)),
@@ -229,7 +239,7 @@ export function scheduleFor(civil: CivilDate, location: LearningLocation): Today
     tanya: { book: named(tanya.book), chapter: tanya.chap ?? null, part, frontMatter: tanya.section ?? null },
     rambam1: rb1,
     rambam3: groupChapters(dailyRambam3(date)),
-    seferHamitzvos: { day: sh.day, positive, negative, other, note: sh.note ?? null },
+    seferHamitzvos: { day: sh.day, items, note: sh.note ?? null },
     hayomYom: { day: h.getDate(), month },
     dafYomi: { tractate: named(daf.getName()), daf: Number(daf.getBlatt()), url: new DafYomiEvent(h).url() },
     mishnahYomiUrl: new MishnaYomiEvent(h, mishnayos).url(),

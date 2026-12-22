@@ -1177,6 +1177,10 @@
     "openChabad": "Ouvrir l'étude du jour sur Chabad.org",
     "yomTovChumash": "Yom Tov : voir Chabad.org pour le Houmach du jour",
     "footnote": "Chaque jour suit la date de l'endroit où vous êtes. Votre lieu et votre fuseau horaire se trouvent dans les réglages.",
-    "unavailable": "L'étude du jour n'est pas disponible pour le moment."
+    "unavailable": "L'étude du jour n'est pas disponible pour le moment.",
+    "zonePrompt": "Date du jour affichée pour {zone}. L'enregistrer comme votre fuseau horaire ?",
+    "zoneSave": "Enregistrer le fuseau horaire",
+    "zoneNotNow": "Plus tard",
+    "zoneFailed": "Échec de l'enregistrement. Vous pouvez choisir votre fuseau horaire dans les réglages."
   }
 }

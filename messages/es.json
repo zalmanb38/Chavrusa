@@ -1177,6 +1177,10 @@
     "openChabad": "Abrir el estudio de hoy en Chabad.org",
     "yomTovChumash": "Yom Tov: consulte Chabad.org para el Jumash de hoy",
     "footnote": "Cada día sigue la fecha del lugar donde estás. Tu ubicación y tu zona horaria están en Ajustes.",
-    "unavailable": "El estudio de hoy no está disponible en este momento."
+    "unavailable": "El estudio de hoy no está disponible en este momento.",
+    "zonePrompt": "Mostrando la fecha de hoy para {zone}. ¿Guardarla como tu zona horaria?",
+    "zoneSave": "Guardar zona horaria",
+    "zoneNotNow": "Ahora no",
+    "zoneFailed": "No se pudo guardar. Puedes elegir tu zona horaria en Ajustes."
   }
 }

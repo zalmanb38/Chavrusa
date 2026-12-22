@@ -77,7 +77,14 @@ export default async function TodayLearning({ schedule: s, locale, changeHref }:
   const hebrewText = he ? s.hebrewDate.text.hebrew : locale === "en" ? s.hebrewDate.text.latin : `${s.hebrewDate.day} ${s.hebrewDate.month.latin} ${s.hebrewDate.year}`;
   const where = s.location === ("israel" satisfies LearningLocation) ? tLearn("locIsrael") : tLearn("locDiaspora");
   const sh = s.seferHamitzvos;
-  const list = (n: number[]) => n.join(", ");
+  // Consecutive mitzvos of one kind read as one list; the publisher's order is kept.
+  const sefer: ({ kind: "text"; text: string } | { kind: "positive" | "negative"; list: string })[] = [];
+  for (const it of sh.items) {
+    const last = sefer[sefer.length - 1];
+    if (it.kind === "text") sefer.push(it);
+    else if (last && last.kind === it.kind) last.list += `, ${it.n}`;
+    else sefer.push({ kind: it.kind, list: String(it.n) });
+  }
 
   return (
     <section aria-labelledby="today-h" className="rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.07)] sm:p-5">
@@ -100,7 +107,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref }:
       <div className="mt-3 grid gap-3 lg:grid-cols-3">
         <Group title={tt("chitas")} link={chabadLink}>
           <Row label={tt("chumash")}>
-            {s.chumash.yomTovToday ? (
+            {s.chumash.yomTovToday || s.chumash.basis === "unverified" ? (
               <span className="text-[#6b4c10]">{tx("yomTovChumash")}</span>
             ) : (
               <>
@@ -137,9 +144,11 @@ export default async function TodayLearning({ schedule: s, locale, changeHref }:
           </Row>
           <Row label={tx("seferHamitzvos")}>
             <span className="text-[#55657c]">{tx("dayOfCycle", { n: sh.day })}</span>
-            {sh.positive.length ? <span className="block">{tx("positive", { list: list(sh.positive) })}</span> : null}
-            {sh.negative.length ? <span className="block">{tx("negative", { list: list(sh.negative) })}</span> : null}
-            {sh.other.map((o) => <bdi key={o} className="block">{o}</bdi>)}
+            {sefer.map((g, i) => (
+              <span key={i} className="block">
+                {g.kind === "text" ? <bdi>{g.text}</bdi> : tx(g.kind === "positive" ? "positive" : "negative", { list: g.list })}
+              </span>
+            ))}
           </Row>
         </Group>
 

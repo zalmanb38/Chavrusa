@@ -41,8 +41,9 @@ for (const [date, parsha, portion, tehillim, chapter, r1, r3, shm] of GOLDEN) {
       assert.equal(s.rambam3[i].chapter, chapters);
     });
     assert.equal(s.seferHamitzvos.day, shm[0]);
-    assert.deepEqual([...s.seferHamitzvos.positive].sort((a, b) => a - b), [...shm[1]].sort((a, b) => a - b));
-    assert.deepEqual([...s.seferHamitzvos.negative].sort((a, b) => a - b), [...shm[2]].sort((a, b) => a - b));
+    const kinds = (k) => s.seferHamitzvos.items.filter((i) => i.kind === k).map((i) => i.n).sort((a, b) => a - b);
+    assert.deepEqual(kinds("positive"), [...shm[1]].sort((a, b) => a - b));
+    assert.deepEqual(kinds("negative"), [...shm[2]].sort((a, b) => a - b));
   });
 }
 
@@ -228,8 +229,7 @@ test("date validation and the Chabad.org link", () => {
 
 test("Sefer Hamitzvos days that are not plain mitzvah lists keep their text and the editions note", () => {
   const day1 = scheduleFor(civil("2027-01-08"), "diaspora").seferHamitzvos;
-  assert.deepEqual([day1.positive, day1.negative], [[], []]);
-  assert.equal(day1.other.length, 1);
+  assert.deepEqual(day1.items.map((i) => i.kind), ["text"]);
   // Day 140 carries the note that editions disagree about mitzvah 148/149.
   let found = false;
   for (let i = 0; i < 339 && !found; i++) {
@@ -256,4 +256,46 @@ test("Today's Learning wording exists in all four languages and every key the co
 test("unverified programs stay gated until someone flips them on purpose", () => {
   const gated = Object.entries(PROGRAM_STATUS).filter(([, v]) => v === "gated").map(([k]) => k).sort();
   assert.deepEqual(gated, ["hayomYom", "tehillimWeekly"]);
+});
+
+test("Sefer Hamitzvos keeps the publisher's order: interleaved kinds, introductions, repeats on consecutive days", () => {
+  const order = (date) => scheduleFor(civil(date), "diaspora").seferHamitzvos.items.map((i) => (i.kind === "text" ? i.text : `${i.kind[0].toUpperCase()}${i.n}`)).join(",");
+  assert.equal(order("2027-06-12"), "N74,P61,N91,N92,N93"); // day 156
+  assert.equal(order("2027-06-19"), "N124,P88,P83,N155"); // day 163: not sorted
+  assert.equal(order("2027-01-09"), "Principle 1-3"); // day 2, an introduction section
+  // Mitzvah 19 (Positive) is studied on two consecutive days (31 and 32).
+  assert.equal(order("2027-02-07"), "P19");
+  assert.equal(order("2027-02-08"), "P19");
+  // Day 35 mixes a mitzvah with a text section, in that order.
+  let found = false;
+  for (let i = 0; i < 339 && !found; i++) {
+    const d = new Date(2027, 0, 8 + i, 12);
+    const s = scheduleFor({ y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }, "diaspora").seferHamitzvos;
+    if (s.day === 35) { found = true; assert.deepEqual(s.items.map((x) => x.kind), ["positive", "text"]); }
+  }
+  assert.ok(found);
+});
+
+test("Chitas basis: only observed patterns show a portion; combined parshiyot and Tishrei weeks do not", () => {
+  const basis = (date, loc = "diaspora") => scheduleFor(civil(date), loc).chumash.basis;
+  assert.equal(basis("2026-12-17"), "regular");
+  assert.equal(basis("2027-04-21"), "festival"); // Erev Pesach, observed
+  assert.equal(basis("2027-06-12"), "festival"); // Shavuos II, observed
+  assert.equal(basis("2028-03-19"), "unverified"); // Vayakhel-Pekudei is a combined parsha in a plain year
+  assert.equal(basis("2027-10-18"), "unverified"); // Sukkos
+});
+
+test("Monthly Tehillim in a 29-day month combines 29 and 30 (140-150) every time, and a 30-day month splits them", () => {
+  let short = 0, long = 0;
+  for (let i = 0; i < 365 * 6; i++) {
+    const d = new Date(2026, 8, 1 + i, 12);
+    const s = scheduleFor({ y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }, "diaspora");
+    const next = new Date(d.getTime() + 86400000);
+    const tomorrow = scheduleFor({ y: next.getFullYear(), m: next.getMonth() + 1, d: next.getDate() }, "diaspora");
+    const lastOfShort = s.hebrewDate.day === 29 && tomorrow.hebrewDate.day === 1;
+    if (lastOfShort) { short++; assert.deepEqual([s.tehillimMonthly.from, s.tehillimMonthly.to], [140, 150]); }
+    if (s.hebrewDate.day === 29 && !lastOfShort) { long++; assert.deepEqual([s.tehillimMonthly.from, s.tehillimMonthly.to], [140, 144]); }
+    if (s.hebrewDate.day === 30) assert.deepEqual([s.tehillimMonthly.from, s.tehillimMonthly.to], [145, 150]);
+  }
+  assert.ok(short >= 25 && long >= 25, `${short} short, ${long} long months seen`);
 });

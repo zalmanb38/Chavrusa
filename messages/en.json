@@ -1177,6 +1177,10 @@
     "openChabad": "Open today's study on Chabad.org",
     "yomTovChumash": "Yom Tov: see Chabad.org for today's Chumash",
     "footnote": "Each day follows the date where you are. Your location and time zone are in Settings.",
-    "unavailable": "Today's learning is not available right now."
+    "unavailable": "Today's learning is not available right now.",
+    "zonePrompt": "Showing today's date for {zone}. Save it as your time zone?",
+    "zoneSave": "Save time zone",
+    "zoneNotNow": "Not now",
+    "zoneFailed": "Could not save. You can set your time zone in Settings."
   }
 }
