@@ -75,7 +75,7 @@ export function localeAlternates(
  * every locale because it reads out the words in the picture.
  */
 export const SHARE_IMAGE = {
-  url: "/og-image.png?v=2",
+  url: "/og-image.png?v=3",
   width: 1200,
   height: 630,
   type: "image/png",

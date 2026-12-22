@@ -513,3 +513,26 @@ test("the approved cancelling wording is in every language", () => {
     assert.deepEqual([s.cancel, s.cancelSessionQuestion, s.cancelSessionYes, s.cancelSessionKeep], w, l);
   }
 });
+
+test("the suggest form leaves its limits to the browser: none in the server's HTML, local ones after hydration", async () => {
+  setup([]);
+  const html = require("react-dom/server").renderToString(form());
+  assert.match(html, /type="datetime-local"/);
+  assert.doesNotMatch(html, / (min|max)="/, "the server's clock is in UTC");
+  const container = document.createElement("div");
+  container.innerHTML = html;
+  document.body.appendChild(container);
+  const errors = [];
+  const real = console.error;
+  console.error = (...a) => errors.push(a.join(" "));
+  let root;
+  try {
+    await act(async () => { root = require("react-dom/client").hydrateRoot(container, form()); });
+  } finally { console.error = real; }
+  assert.deepEqual(errors, [], "no hydration mismatch");
+  const { min, max } = container.querySelector('input[type="datetime-local"]');
+  const ahead = new Date(min).getTime() - Date.now();
+  assert.ok(ahead > -60_000 && ahead <= 60_000, `the next minute, local: ${min}`);
+  assert.ok(max > min);
+  await act(async () => root.unmount());
+});
