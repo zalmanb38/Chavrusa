@@ -1142,6 +1142,15 @@
     "unsubscribe": "Se désabonner"
   },
   "Learning": {
+    "shelfSearch": "Rechercher dans Mon étagère",
+    "shelfKind": "Type",
+    "shelfSort": "Trier",
+    "sortRecent": "Enregistrés récemment",
+    "sortTitle": "Titre",
+    "shelfApply": "Appliquer",
+    "shelfView": "Affichage",
+    "viewList": "Liste",
+    "viewBookshelf": "Bibliothèque",
     "title": "Mon espace d’étude",
     "kicker": "Votre espace d’étude privé",
     "intro": "Votre étagère, vos repères dans les Sefarim et votre étude en ’havrouta, réunis au même endroit.",

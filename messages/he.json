@@ -1143,6 +1143,15 @@
     "unsubscribe": "הסרה מרשימת התפוצה"
   },
   "Learning": {
+    "shelfSearch": "חיפוש במדף שלי",
+    "shelfKind": "סוג",
+    "shelfSort": "מיון",
+    "sortRecent": "נשמרו לאחרונה",
+    "sortTitle": "שם",
+    "shelfApply": "החלה",
+    "shelfView": "תצוגה",
+    "viewList": "רשימה",
+    "viewBookshelf": "מדף ספרים",
     "title": "מרכז הלמידה שלי",
     "kicker": "המרחב הפרטי שלכם ללימוד",
     "intro": "המדף שלכם, המקומות שלכם בספרים והלימוד עם החברותא, הכול במקום אחד.",

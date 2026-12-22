@@ -1142,6 +1142,15 @@
     "unsubscribe": "Unsubscribe"
   },
   "Learning": {
+    "shelfSearch": "Search My Shelf",
+    "shelfKind": "Type",
+    "shelfSort": "Sort",
+    "sortRecent": "Recently saved",
+    "sortTitle": "Title",
+    "shelfApply": "Apply",
+    "shelfView": "View",
+    "viewList": "List",
+    "viewBookshelf": "Bookshelf",
     "title": "My Learning Center",
     "kicker": "Your private learning space",
     "intro": "Your shelf, your places in the Sefarim and your chavrusa learning, together in one place.",

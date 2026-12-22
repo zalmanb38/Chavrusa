@@ -57,3 +57,9 @@ navy-and-gold identity, existing functionality and the link-only policy.
 Vercel reports "Deployment rate limited — retry in 24 hours". Production is still at 32e8dff; everything merged after it is
 on `main` but **not live**. Until deployments succeed again: batch work instead of merging many small commits, avoid
 pushing branches that only build previews, and do not mark anything live. Upgrading the Vercel plan is the owner's decision.
+
+## Release state, 22 December, evening
+
+- **Live** (through ce7ff60): homepage and gold outlines, compact banners, Browse cards and More Info, search and spoken-language labels, Profile recovery, dead-link fixes, centred single-language Library headings.
+- **On main, not live** (Vercel refused 051f0c0: "rate limited, retry in 24 hours"): shared Library title banner with back links at the upper left and Save at the upper right, Parshiyos open, compact My Shelf with search, sort and bookshelf view. A new push is needed once the limit lifts; nothing redeploys by itself.
+- **Still open:** searchable dropdowns for large works, grouped edition selection, repeated publisher names on resource cards, Bavli/Yerushalmi spacing, the full page-by-page audit with screenshots, and signed-in checks on production.
