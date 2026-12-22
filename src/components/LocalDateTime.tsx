@@ -12,15 +12,20 @@ export default function LocalDateTime({
   iso,
   locale,
   withTime = true,
+  weekday = false,
 }: {
   iso: string;
   locale: string;
   withTime?: boolean;
+  /** Adds the short weekday ("Wed, Dec 23, 2026, 7:32 AM"). */
+  weekday?: boolean;
 }) {
   const inBrowser = useSyncExternalStore(subscribe, () => true, () => false);
-  const options: Intl.DateTimeFormatOptions = withTime
-    ? { dateStyle: "medium", timeStyle: "short" }
-    : { dateStyle: "medium" };
+  const options: Intl.DateTimeFormatOptions = weekday
+    ? { weekday: "short", year: "numeric", month: "short", day: "numeric", ...(withTime ? { hour: "numeric", minute: "2-digit" } : {}) }
+    : withTime
+      ? { dateStyle: "medium", timeStyle: "short" }
+      : { dateStyle: "medium" };
   const text = new Intl.DateTimeFormat(locale, inBrowser ? options : { ...options, timeZone: "UTC" }).format(
     new Date(iso),
   );

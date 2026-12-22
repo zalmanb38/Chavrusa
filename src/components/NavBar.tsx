@@ -90,7 +90,7 @@ export default async function NavBar({
         {link.label}
         {!!link.badge && link.badge > 0 && (
           <span
-            className="bg-brass-tint px-1.5 text-[13px] text-brass-deep"
+            className="inline-flex min-w-[20px] items-center justify-center rounded-full bg-brass-tint px-1.5 text-[12.5px] leading-5 text-brass-deep"
             aria-label={t("unreadMessages", { count: link.badge })}
           >
             {link.badge}

@@ -88,10 +88,11 @@
     "upcomingRow": "Étude avec {name}, {time}",
     "caughtUp": "Vous êtes à jour.",
     "browse": "Trouver un Chavrusa",
-    "noUpcoming": "Aucune séance dans les sept prochains jours.",
+    "noUpcoming": "Aucune séance d’étude dans les sept prochains jours.",
     "error": "Nous n'avons pas pu charger vos notifications. Réessayez.",
     "retry": "Réessayer",
-    "settings": "Réglages e-mail et SMS"
+    "settings": "Réglages des notifications",
+    "newItem": "Nouveau"
   },
   "Auth": {
     "loginTitle": "Content de vous revoir",

@@ -26,20 +26,28 @@ function UpcomingText({ line, at, locale }: { line: string; at: string; locale: 
   return (
     <>
       {before}
-      <LocalDateTime iso={at} locale={locale} />
+      <bdi><LocalDateTime iso={at} locale={locale} weekday /></bdi>
       {after}
     </>
   );
 }
 
-function Row({ item, children }: { item: NotificationItem; children: React.ReactNode }) {
+function Row({ item, newLabel, children }: { item: NotificationItem; newLabel: string; children: React.ReactNode }) {
   return (
     <li>
       <Link
         href={notificationHref(item)}
         className="flex items-center gap-3 border-b border-border px-1 py-3 hover:bg-slate-100 focus-visible:bg-slate-100"
       >
-        <NotificationIcon kind={item.kind} className="size-5 shrink-0 text-brass" />
+        <span className="relative shrink-0">
+          <NotificationIcon kind={item.kind} className="size-5 text-brass" />
+          {item.fresh && (
+            <>
+              <span aria-hidden="true" className="absolute -end-1 -top-1 size-2 rounded-full bg-brass ring-2 ring-background" />
+              <span className="sr-only">{newLabel}</span>
+            </>
+          )}
+        </span>
         <span className="min-w-0 flex-1 text-[15px]">{children}</span>
         <span aria-hidden="true" className="text-muted rtl:rotate-180">›</span>
       </Link>
@@ -83,13 +91,13 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
                 {result.needs.map((item) => {
                   const name = isolate(item.name);
                   return (
-                    <Row key={item.key} item={item}>
+                    <Row key={item.key} item={item} newLabel={t("newItem")}>
                       {item.kind === "request" && t("requestRow", { name })}
                       {item.kind === "message" && t("messageRow", { name, count: item.count ?? 1 })}
                       {item.kind === "session" && (
                         <>
                           {t("sessionRow", { name })}
-                          <span className="block text-[13px] text-muted"><LocalDateTime iso={item.at!} locale={locale} /></span>
+                          <bdi className="block text-[13px] text-muted"><LocalDateTime iso={item.at!} locale={locale} weekday /></bdi>
                         </>
                       )}
                     </Row>
@@ -108,7 +116,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
             ) : (
               <ul>
                 {result.upcoming.map((item) => (
-                  <Row key={item.key} item={item}>
+                  <Row key={item.key} item={item} newLabel={t("newItem")}>
                     <UpcomingText line={t("upcomingRow", { name: isolate(item.name), time: TIME_SLOT })} at={item.at!} locale={locale} />
                   </Row>
                 ))}
@@ -117,7 +125,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
           </section>
 
           <p className="text-[14px]">
-            <Link href="/profile" className="underline underline-offset-4">{t("settings")}</Link>
+            <Link href="/profile#sec-notifications" className="underline underline-offset-4">{t("settings")}</Link>
           </p>
         </>
       )}

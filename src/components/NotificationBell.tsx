@@ -55,7 +55,7 @@ export default function NotificationBell({ count }: { count: number | null }) {
       ) : count > 0 ? (
         <span
           aria-hidden="true"
-          className="absolute end-0 top-0.5 min-w-[18px] bg-brass-tint px-1 text-center text-[12px] leading-[18px] text-brass-deep"
+          className="absolute end-0 top-0.5 min-w-[18px] rounded-full bg-brass-tint px-1 text-center text-[12px] font-medium leading-[18px] text-brass-deep ring-2 ring-background"
         >
           {count > 99 ? "99+" : count}
         </span>

@@ -25,6 +25,8 @@ export interface NotificationItem {
   count?: number;
   /** ISO instant (upcoming and session items). */
   at?: string;
+  /** Arrived in the last 24 hours (requests, proposed sessions). A cue only; never part of a count. */
+  fresh?: boolean;
 }
 
 export type NotificationsResult =
@@ -41,7 +43,7 @@ const MAX_ROWS = 200;
 type Client = Pick<SupabaseClient, "from">;
 
 interface UnreadRow { connect_request_id: string }
-interface SessionRow { id: string; connect_request_id: string; scheduled_at: string; proposed_by: string; status: string }
+interface SessionRow { updated_at?: string; id: string; connect_request_id: string; scheduled_at: string; proposed_by: string; status: string }
 interface RequestRow { id: string; created_at?: string; requester_id: string; recipient_id: string; status: string }
 
 /** Distinct threads that hold at least one unread message from the other member. */
@@ -84,6 +86,11 @@ export async function loadNeedsCount(supabase: Client, userId: string, nowMs = D
   };
 }
 
+function isFresh(iso: string | undefined, nowMs: number): boolean {
+  const t = iso ? Date.parse(iso) : NaN;
+  return Number.isFinite(t) && nowMs - t >= 0 && nowMs - t < 86_400_000;
+}
+
 function localDate(ms: number, zone: string): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms));
 }
@@ -96,7 +103,7 @@ export async function loadNotifications(supabase: Client, userId: string, nowMs 
   const [req, unread, proposed, confirmed, series] = await Promise.all([
     supabase.from("connect_requests").select("id, created_at, requester_id, recipient_id, status").eq("recipient_id", userId).eq("status", "pending").order("created_at", { ascending: false }).limit(MAX_ROWS),
     supabase.from("messages").select("connect_request_id").neq("sender_id", userId).is("read_at", null).limit(MAX_ROWS),
-    supabase.from("study_sessions").select("id, connect_request_id, scheduled_at, proposed_by, status").eq("status", "proposed").neq("proposed_by", userId).gte("scheduled_at", nowIso).order("scheduled_at").limit(MAX_ROWS),
+    supabase.from("study_sessions").select("id, connect_request_id, scheduled_at, proposed_by, status, updated_at").eq("status", "proposed").neq("proposed_by", userId).gte("scheduled_at", nowIso).order("scheduled_at").limit(MAX_ROWS),
     supabase.from("study_sessions").select("id, connect_request_id, scheduled_at, proposed_by, status").eq("status", "confirmed").gte("scheduled_at", nowIso).lte("scheduled_at", weekIso).order("scheduled_at").limit(MAX_ROWS),
     supabase.from("recurring_sedarim").select("id, connect_request_id, zone, weekday, start_local, minutes, starts_on, paused_until, ends_on").is("ends_on", null).limit(MAX_ROWS),
   ]);
@@ -141,7 +148,7 @@ export async function loadNotifications(supabase: Client, userId: string, nowMs 
   const needs: NotificationItem[] = [];
   for (const r of reqRows) {
     const name = names.get(r.requester_id);
-    if (name) needs.push({ kind: "request", key: `r:${r.id}`, requestId: r.id, name, at: r.created_at });
+    if (name) needs.push({ kind: "request", key: `r:${r.id}`, requestId: r.id, name, at: r.created_at, fresh: isFresh(r.created_at, nowMs) });
   }
   for (const [id, count] of unreadMap) {
     const other = accepted.get(id);
@@ -151,7 +158,7 @@ export async function loadNotifications(supabase: Client, userId: string, nowMs 
   for (const s of proposedRows) {
     const other = accepted.get(s.connect_request_id);
     const name = other ? names.get(other) : undefined;
-    if (name) needs.push({ kind: "session", key: `s:${s.id}`, requestId: s.connect_request_id, name, at: s.scheduled_at });
+    if (name) needs.push({ kind: "session", key: `s:${s.id}`, requestId: s.connect_request_id, name, at: s.scheduled_at, fresh: isFresh(s.updated_at, nowMs) });
   }
 
   const upcoming: NotificationItem[] = [];
