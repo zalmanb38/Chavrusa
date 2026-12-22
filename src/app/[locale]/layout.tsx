@@ -12,6 +12,8 @@ import { learningStorageState } from "@/lib/learning-center/server";
 import MessageScreen from "@/components/MessageScreen";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
+import AdTotals from "@/components/AdTotals";
+import { attributionStart, mayBeNewRegistration } from "@/lib/attribution/server";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
 import { SITE_URL } from "@/lib/site";
 import { OG_LOCALES, SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
@@ -203,6 +205,7 @@ export default async function LocaleLayout({
               the contact link to appeal, and the legal pages stay
               reachable from every page for Google's OAuth review. */}
           <Footer />
+          {attributionStart() && <AdTotals newAccount={mayBeNewRegistration(user?.created_at, user?.email_confirmed_at)} />}
         </NextIntlClientProvider>
       </body>
     </html>

@@ -6,7 +6,7 @@ export const es: LegalContent = {
 
   privacy: {
     title: "Política de privacidad",
-    lastUpdated: "Última actualización: 18 de diciembre de 2026",
+    lastUpdated: "Última actualización: 22 de diciembre de 2026",
     blocks: [
       {
         type: "p",
@@ -44,6 +44,10 @@ export const es: LegalContent = {
       },
       {
         type: "p",
+        text: "**Publicidad y procedencia.** Solo conservamos totales mensuales agregados: cuántas visitas llegan desde nuestros anuncios y cuántos registros se completan según su procedencia. Estos totales no contienen nombres, y no registramos desde qué anuncio llegó cada miembro. No usamos cookies para esto. Tu navegador simplemente recuerda qué anuncio abriste, solo en esa pestaña y durante un máximo de 24 horas. Si te registras por correo electrónico, también guarda la procedencia durante un máximo de 24 horas, para que podamos contar tu registro cuando abras el enlace de confirmación. Ese dato se borra en cuanto se cuenta tu registro. Pasadas las 24 horas, deja de usarse y se borra la próxima vez que abras una página de nuestro sitio. Para no contar un registro dos veces, anotamos que la cuenta ya se contó, sin indicar su procedencia. Eliminamos esa anotación cuando la cuenta tiene más de 8 días, la siguiente vez que se actualizan nuestros totales.",
+      },
+      {
+        type: "p",
         text: "**No recopilamos:** ubicación GPS precisa (solo la ciudad o el vecindario que escribes), información de pago (salvo que se añada una función de pago o donación, momento en el que se actualizará esta política), ni números de documentos de identidad.",
       },
 
@@ -63,7 +67,7 @@ export const es: LegalContent = {
       },
       {
         type: "p",
-        text: "No vendemos tu información personal y no usamos tus datos con fines publicitarios.",
+        text: "No vendemos tu información personal ni la usamos para dirigir publicidad. Medimos nuestros propios anuncios únicamente mediante los totales agregados descritos en la sección 1.",
       },
 
       { type: "h2", text: "3. Quién puede ver tu información" },

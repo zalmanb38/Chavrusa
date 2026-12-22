@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import AdminNav from "@/components/AdminNav";
+import { attributionStart } from "@/lib/attribution/server";
 
 /**
  * The admin tabs with the three waiting counts filled in.
@@ -30,6 +31,7 @@ export default async function AdminTabs() {
 
   return (
     <AdminNav
+      showVisits={attributionStart() !== null}
       counts={{
         reports: reports.count ?? 0,
         photos: photos.count ?? 0,
