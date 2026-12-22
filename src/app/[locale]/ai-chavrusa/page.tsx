@@ -1,5 +1,9 @@
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { learningCenterEnabled } from "@/lib/learning-center/flag";
+import { libraryProjection, loadShelf } from "@/lib/learning-center/server";
+import { parseAiLink } from "@/lib/ai-chavrusa/links";
+import { shelfChoices, type ShelfChoice } from "@/lib/ai-chavrusa/shelf-context";
 import AiChavrusa from "@/components/AiChavrusa";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 import { redirect } from "@/i18n/navigation";
@@ -10,7 +14,13 @@ import { getRequestAuth } from "@/lib/supabase/request-auth";
 export const dynamic = "force-dynamic";
 
 /** Off (404) unless the feature is fully configured. */
-export default async function AiChavrusaPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AiChavrusaPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
   if (!aiChavrusaConfigured()) notFound();
@@ -28,6 +38,17 @@ export default async function AiChavrusaPage({ params }: { params: Promise<{ loc
     .maybeSingle();
   const t = await getTranslations("AiChavrusa");
 
+  // My Shelf items that can start a session (only while My Learning is on; a failed read just means no choices).
+  let choices: ShelfChoice[] = [];
+  if (learningCenterEnabled()) {
+    try {
+      choices = shelfChoices(await loadShelf(supabase, user.id), libraryProjection());
+    } catch {
+      choices = [];
+    }
+  }
+  const initial = parseAiLink(await searchParams);
+
   return (
     <>
       <PageMasthead src={MASTHEAD_PHOTOS.profile} width="reading" priority>
@@ -39,7 +60,7 @@ export default async function AiChavrusaPage({ params }: { params: Promise<{ loc
         {error ? (
           <p role="alert" className="mt-6 text-[15px]">{t("unavailable")}</p>
         ) : (
-          <AiChavrusa memberId={user.id} consented={Boolean(consent)} />
+          <AiChavrusa memberId={user.id} consented={Boolean(consent)} choices={choices} initial={initial} />
         )}
       </main>
     </>

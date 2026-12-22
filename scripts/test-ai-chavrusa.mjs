@@ -291,3 +291,34 @@ test("the offline demo needs the allow-list and never runs open to all members",
   const route = readFileSync(new URL("../src/app/api/ai-chavrusa/route.ts", import.meta.url), "utf8");
   assert.match(route, /raw\.length > 4000/);
 });
+
+test("deep links carry only a work id, a short reference and a mode, and are re-validated", () => {
+  const links = load("ai-chavrusa/links");
+  assert.equal(links.aiChavrusaHref(), "/ai-chavrusa");
+  assert.equal(links.aiChavrusaHref({ workId: "W0001", reference: "2a", mode: "chazarah" }), "/ai-chavrusa?work=W0001&ref=2a&mode=chazarah");
+  assert.equal(links.aiChavrusaHref({ workId: "bad id", mode: "nope" }), "/ai-chavrusa");
+  const ctx = links.parseAiLink({ work: "W0001", ref: "  Perek 2<script> ", mode: "seder" });
+  assert.deepEqual({ ...ctx }, { workId: "W0001", reference: "Perek 2 script", mode: "seder" });
+  const bad = links.parseAiLink({ work: "../x", ref: ["a"], mode: "evil" });
+  assert.equal(bad.workId, undefined);
+  assert.equal(bad.reference, undefined);
+  assert.equal(bad.mode, "find", "an unknown mode falls back to find");
+  assert.equal(links.parseAiLink({ ref: "x".repeat(200) }).reference.length, 60);
+});
+
+test("My Shelf choices: learning first, only items that resolve to a Sefer, no duplicates", () => {
+  const sc = load("ai-chavrusa/shelf-context");
+  const w = { ...synthetic.works[0], id: "W0001" };
+  const proj = { ...synthetic, works: [w], resources: [], pathways: [] };
+  const rows = [
+    { item_key: "work:W9999999", status: "learning", updated_at: "2026-12-01" },
+    { item_key: `work:${w.id}`, status: "saved", updated_at: "2026-12-02" },
+    { item_key: `work:${w.id}`, status: "learning", updated_at: "2026-12-03" },
+    { item_key: "pathway:abc", status: "learning", updated_at: "2026-12-04" },
+  ];
+  const out = sc.shelfChoices(rows, proj);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].workId, w.id);
+  assert.equal(out[0].reference, null);
+  assert.deepEqual(sc.shelfChoices(rows, null), []);
+});

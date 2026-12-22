@@ -1203,6 +1203,8 @@
     "questionsTitle": "Questions de révision (rédigées par l'IA)",
     "reminder": "Étudiez dans les sources originales et discutez-en avec votre chavrusa.",
     "modeSeder": "Préparer un séder",
-    "modeChazarah": "Planifier la révision (chazarah)"
+    "modeChazarah": "Planifier la révision (chazarah)",
+    "shelfLabel": "Depuis Mon étagère (facultatif)",
+    "shelfNone": "Choisissez un élément enregistré"
   }
 }

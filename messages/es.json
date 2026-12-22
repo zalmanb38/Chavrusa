@@ -1203,6 +1203,8 @@
     "questionsTitle": "Preguntas de repaso (escritas por la IA)",
     "reminder": "Estudia en las fuentes originales y coméntalas con tu chavrusa.",
     "modeSeder": "Preparar un séder",
-    "modeChazarah": "Planificar el repaso (jazará)"
+    "modeChazarah": "Planificar el repaso (jazará)",
+    "shelfLabel": "Desde Mi estante (opcional)",
+    "shelfNone": "Elige algo que guardaste"
   }
 }
