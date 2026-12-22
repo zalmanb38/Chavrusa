@@ -247,10 +247,10 @@ export async function loadNotifications(supabase: Client, userId: string, nowMs 
   return { status: "ok", needs, upcoming: unique };
 }
 
-/** Where a row leads. Anchors exist on the Requests and match pages. */
+/** Where a row leads. Anchors: #request-<id> (PR #188; until it merges the link still opens the Requests page), #sessions and #messages on the match page. */
 export function notificationHref(item: Pick<NotificationItem, "kind" | "requestId">): string {
   switch (item.kind) {
-    case "request": return "/requests#requests-incoming";
+    case "request": return `/requests#request-${item.requestId}`;
     case "message": return `/matches/${item.requestId}#messages`;
     default: return `/matches/${item.requestId}#sessions`;
   }

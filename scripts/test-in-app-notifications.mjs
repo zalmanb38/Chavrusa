@@ -198,7 +198,7 @@ test("a session in progress stays listed (one-off for an hour, series until its 
 });
 
 test("links go to the request list, the conversation, and the sessions", () => {
-  assert.equal(lib.notificationHref({ kind: "request", requestId: "x" }), "/requests#requests-incoming");
+  assert.equal(lib.notificationHref({ kind: "request", requestId: "x" }), "/requests#request-x");
   assert.equal(lib.notificationHref({ kind: "message", requestId: "x" }), "/matches/x#messages");
   assert.equal(lib.notificationHref({ kind: "session", requestId: "x" }), "/matches/x#sessions");
 });
