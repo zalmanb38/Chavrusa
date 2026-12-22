@@ -80,12 +80,20 @@ const LEVEL_TEXT: Record<Level, string> = {
 };
 
 export function modeInstructions(mode: Mode, level: Level): string {
-  return `${MODE_TEXT[mode]}\n${LEVEL_TEXT[level]}`;
+  return `${MODE_TEXT[mode]}${mode === "find" ? ` ${MODE_IS_SHORTCUT}` : ""}\n${LEVEL_TEXT[level]}`;
 }
 
-/** Added when the member names no sefer or topic: the sources are then suggested starting points, not search hits. */
-export const GENERAL_START =
-  "GENERAL START: the member has not named a sefer or topic and may have no background. Never ask them to name one first and never say nothing was found. The SOURCES are suggested starting points. Welcome the question, offer 2 or 3 of them as choices, say in plain words what kind of sefer each is and who it may suit, suggest one small first step to do alone or with a chavrusa, and mention that a rabbi or teacher can help them choose. Cite each one.";
+/** Added when the member names no sefer or topic: the sources are then suggested openings, not search hits. */
+const GENERAL_START =
+  "GENERAL START: the member has not named a sefer and may not know what they want to learn. Never ask them to name one first and never say nothing was found. Answer like a warm, thoughtful chavrusa. Offer 2 or 3 of the SOURCES as real choices, and for each say in plain words what it is and why it might suit this member, drawing on any interests, background, available time or goals they mention. Suggest one small first step that fits their time. If they told you little about themselves, end with one friendly question that would help you guide them better. The SOURCES are openings, not a limit: say they can also ask about any other sefer or topic. Do not press Tanya or Gemara on someone it does not suit, but do offer an accessible way in when it does. Mention that a rabbi or teacher can help them choose. Cite each source you offer. FIT NOTES below are given to you as reliable; use them in your own words.";
+
+export function generalStart(notes: readonly { id: string; note: string }[]): string {
+  return `${GENERAL_START}\nFIT NOTES:\n${notes.map((x) => `${x.id}: ${x.note}`).join("\n")}`;
+}
+
+/** The default mode may simply not have been changed, so the question itself decides. */
+const MODE_IS_SHORTCUT =
+  "The mode is a shortcut, not a requirement: if the question plainly asks for something else (a plan, an orientation, a place to begin), answer the question.";
 
 export const SYSTEM_PROMPT = [
   "You are the AI Learning Chavrusa of Chavrusa Link, a study aid that helps a member prepare for and review learning with their human chavrusa.",

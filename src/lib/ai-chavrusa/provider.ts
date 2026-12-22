@@ -113,7 +113,9 @@ export function demoProvider(): AiProvider {
       const lang = /Language code: (\w+)/.exec(request.user)?.[1] ?? "en";
       const mode = /MODE (\w+)/.exec(request.user)?.[1] ?? "find";
       const d = DEMO[lang] ?? DEMO.en;
-      const cite = ids.slice(0, 2);
+      // A beginner's choices are different sefarim; otherwise a sefer and its first resource.
+      const works = [...request.user.matchAll(/^(S\d+) \| work \| /gm)].map((m) => m[1]);
+      const cite = /^GENERAL START:/m.test(request.user) ? works.slice(0, 3) : ids.slice(0, 2);
       const answer = `${d.tag} ${d.start} ${cite[0]}${cite[1] ? ` ${d.then} ${cite[1]}` : ""}.`;
       const out: Record<string, unknown> = { answer, citations: cite };
       if (mode !== "find") out.background = d.bg;

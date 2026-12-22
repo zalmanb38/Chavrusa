@@ -4,6 +4,7 @@
 // the model, decides which sources exist and what their links are.
 
 import { normalizeTitle, searchWithReference, searchWorks, type Index } from "../library/search";
+import { saysNoSefer, seeksGuidance, startersFor } from "./beginners";
 import { workSlug } from "../library/view";
 import type { Projection, Resource, Work } from "../library/types";
 
@@ -27,34 +28,12 @@ export interface Source {
 
 export const MAX_WORKS = 4;
 export const MAX_RESOURCES_PER_WORK = 3;
-/** Fewer each, so every starting point fits within MAX_SOURCES. */
-const MAX_RESOURCES_PER_STARTER = 2;
 export const MAX_SOURCES = 12;
+/** One resource for each of the best-fitting starting points, so all of them fit within MAX_SOURCES. */
+const STARTERS_WITH_RESOURCE = 5;
+const INTRODUCTORY = /introduc|lessons in/i;
 
 const STOP = new Set(["the", "a", "an", "of", "in", "on", "for", "to", "and", "is", "what", "where", "how", "do", "does", "i", "my", "me", "with", "about", "find", "learn", "study", "explain", "help"]);
-
-/**
- * Starting points for a member who names no sefer ("How do I begin learning
- * Torah?"). An editorial choice: change it only with Zalman's approval. Works
- * missing from the catalogue are skipped.
- */
-export const STARTER_WORK_IDS = ["W0001", "W0104", "W0179", "W0177"];
-
-/** Words that say nothing about which sefer or topic is meant (normalized form, en/he/fr/es). */
-const GENERIC = new Set([
-  ...STOP,
-  ..."torah learning learner learned studying begin beginning beginner beginners start starting started new newcomer first step steps where when which should can could would want like need please am im be ive never before no not any some something anything background experience know knowledge nothing little bit at all from scratch jewish judaism yiddishkeit good best way place basic basics sefer seforim sefarim book books text texts chavrusa partner together us we you your it this that have has had there or suggest recommend tell show give us somewhere today day daily".split(" ").filter((x) => x !== "or"),
-  ..."איך כיצד מה איפה היכן מאיפה מהיכן אני אנחנו רוצה רוצים להתחיל מתחיל מתחילים מתחילה התחלה ללמוד לימוד תורה התורה חדש חדשה בלימוד לי של את עם אין רקע ידע ספר ספרים כדאי אפשר צריך הכי טוב מומלץ חברותא".split(" "),
-  ..."à en et pour comment par où ou commencer débuter debuter débutant debutant étudier etudier apprendre étude etude la le les l de du des d un une je j veux voudrais souhaite suis nouveau nouvelle dois puis quoi quel quelle livre livres sans aucune connaissance connaissances torah tora".split(" "),
-  ..."en y para cómo como por dónde donde empezar empiezo comenzar comienzo principiante estudiar estudio aprender el la los las de del un una yo quiero quisiera soy nuevo nueva debo puedo qué que cuál cual libro libros sin conocimientos torá tora".split(" "),
-]);
-const BEGINS = /\b(begin\w*|start\w*|beginner\w*|new to|commencer|d[eé]but\w*|empezar|empiezo|comenzar|principiante)\b|להתחיל|מתחיל|התחלה/i;
-
-/** True when the question names no sefer or topic at all, so a title search would only mislead. */
-export function isGeneralQuestion(question: string): boolean {
-  const words = normalizeTitle(question).split(" ").filter(Boolean);
-  return words.length > 0 && words.every((x) => GENERIC.has(x));
-}
 
 /** The chapter or daf number in a short reference ("Perek 2", "2a", "2"), or null. */
 function referenceNumber(reference: string | undefined): number | null {
@@ -125,8 +104,11 @@ function findWorks(index: Index, question: string, scope?: Scope): Found {
     const place = referenceNumber(scope?.reference);
     if (place !== null) places.set(chosen.id, place);
   }
-  const general = !chosen && isGeneralQuestion(question);
-  for (const phrase of general ? [] : phrases(question)) {
+  const all = phrases(question);
+  // A title the member really named, as opposed to a word like "Torah" that happens to start one.
+  const named = () => all.some((p) => !saysNoSefer(p) && (searchWithReference(index, p).reference !== null || index.entries.some((e) => e.names.includes(p))));
+  const general = !chosen && (saysNoSefer(question) || (seeksGuidance(question) && !named()));
+  for (const phrase of general ? [] : all) {
     const result = searchWithReference(index, phrase);
     const hits = result.reference ? [result.reference.work] : searchWorks(index, phrase).slice(0, 2);
     const place = referenceNumber(result.reference?.raw);
@@ -137,18 +119,16 @@ function findWorks(index: Index, question: string, scope?: Scope): Found {
     }
     if (works.size >= MAX_WORKS) break;
   }
-  // No sefer named, or a beginner who worded it differently: a starting point, not "not found".
-  const starters = works.size === 0 && (general || BEGINS.test(question));
-  if (starters) {
-    for (const id of STARTER_WORK_IDS) {
-      const work = index.entries.find((e) => e.work.id === id)?.work;
+  if (general) {
+    for (const { workId } of startersFor(question)) {
+      const work = index.entries.find((e) => e.work.id === workId)?.work;
       if (work) works.set(work.id, work);
     }
   }
-  return { works, places, starters };
+  return { works, places, starters: general && works.size > 0 };
 }
 
-/** Whether the answer should offer starting points because the member named nothing the Library has. */
+/** Whether the answer should offer starting points because the member named no sefer or topic. */
 export function offersStarters(index: Index, question: string, scope?: Scope): boolean {
   return findWorks(index, question, scope).starters;
 }
@@ -171,7 +151,9 @@ export function retrieveSources(projection: Projection, index: Index, question: 
   const push = (s: Omit<Source, "id">) => {
     if (sources.length < MAX_SOURCES) sources.push({ id: `S${sources.length + 1}`, ...s });
   };
+  let position = 0;
   for (const work of found.values()) {
+    position += 1;
     push({
       kind: "work",
       title: work.title,
@@ -187,8 +169,8 @@ export function retrieveSources(projection: Projection, index: Index, question: 
     const wanted = places.get(work.id) ?? null;
     const list = (byWork.get(work.id) ?? [])
       .slice()
-      .sort((a, b) => placeRank(a, work.id, wanted) - placeRank(b, work.id, wanted) || rank(a, work.id, locale) - rank(b, work.id, locale) || a.order - b.order || a.id.localeCompare(b.id))
-      .slice(0, starters ? MAX_RESOURCES_PER_STARTER : MAX_RESOURCES_PER_WORK);
+      .sort((a, b) => (starters ? Number(INTRODUCTORY.test(b.title)) - Number(INTRODUCTORY.test(a.title)) : 0) || placeRank(a, work.id, wanted) - placeRank(b, work.id, wanted) || rank(a, work.id, locale) - rank(b, work.id, locale) || a.order - b.order || a.id.localeCompare(b.id))
+      .slice(0, !starters ? MAX_RESOURCES_PER_WORK : position <= STARTERS_WITH_RESOURCE ? 1 : 0);
     for (const r of list) {
       const assoc = r.associations.find((a) => a.workId === work.id);
       push({

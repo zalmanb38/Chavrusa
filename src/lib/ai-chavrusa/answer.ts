@@ -4,7 +4,8 @@
 // provider. Nothing here stores the question or the answer.
 
 import { actualMicros, worstCaseMicros, type AiConfig } from "./config";
-import { cleanQuestion, GENERAL_START, modeInstructions, parseLevel, parseMode, screenQuestion, SYSTEM_PROMPT, type Level, type Mode } from "./guardrails";
+import { cleanQuestion, generalStart, modeInstructions, parseLevel, parseMode, screenQuestion, SYSTEM_PROMPT, type Level, type Mode } from "./guardrails";
+import { STARTERS } from "./beginners";
 import type { AiProvider } from "./provider";
 import { offersStarters, retrieveSources, sourcesBlock, type Scope, type Source } from "./retrieval";
 import type { Index } from "../library/search";
@@ -74,7 +75,7 @@ export async function answerQuestion(args: {
   if (sources.length === 0) return { status: "no_sources" };
 
   const locale = LOCALES.has(args.locale) ? args.locale : "en";
-  const user = `Language code: ${locale}\n${modeInstructions(mode, level)}\n${offersStarters(args.index, question, scope) ? `${GENERAL_START}\n` : ""}${reference ? `<reference>${reference}</reference>\n` : ""}SOURCES (id | kind | title | hebrew title | category | provider | format | reference | language | role):\n${sourcesBlock(sources)}\n\n<question>${question}</question>`;
+  const user = `Language code: ${locale}\n${modeInstructions(mode, level)}\n${offersStarters(args.index, question, scope) ? `${generalStart(starterNotes(sources))}\n` : ""}${reference ? `<reference>${reference}</reference>\n` : ""}SOURCES (id | kind | title | hebrew title | category | provider | format | reference | language | role):\n${sourcesBlock(sources)}\n\n<question>${question}</question>`;
 
   const inputBound = Math.ceil((SYSTEM_PROMPT.length + user.length) / 2);
   const estimateMicros = worstCaseMicros(config, inputBound);
@@ -108,6 +109,14 @@ export async function answerQuestion(args: {
     })
     .catch(() => {});
   return parsed ?? { status: "no_sources" };
+}
+
+/** The fit note for each starting work, keyed by the source id the model cites. */
+function starterNotes(sources: readonly Source[]): { id: string; note: string }[] {
+  return sources.flatMap((s) => {
+    const starter = s.kind === "work" ? STARTERS.find((x) => s.href.startsWith(`/library/${x.workId}-`)) : undefined;
+    return starter ? [{ id: s.id, note: starter.note }] : [];
+  });
 }
 
 /** Accept only a JSON answer whose every citation is a retrieved source. */

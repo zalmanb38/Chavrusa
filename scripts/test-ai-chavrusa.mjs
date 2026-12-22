@@ -323,29 +323,52 @@ test("My Shelf choices: learning first, only items that resolve to a Sefer, no d
   assert.deepEqual(sc.shelfChoices(rows, null), []);
 });
 
-test("a beginner who names no sefer gets starting points, never a stray title match or 'not found'", async () => {
+test("a beginner who names no sefer gets openings that follow what they say, never a stray match", async () => {
   const retrieval = load("ai-chavrusa/retrieval");
+  const { STARTERS } = load("ai-chavrusa/beginners");
   const real = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
   const idx = search.buildIndex(real.works);
-  for (const id of retrieval.STARTER_WORK_IDS) assert.ok(real.works.some((w) => w.id === id), id);
+  const all = STARTERS.map((s) => s.workId);
+  for (const id of all) assert.ok(real.works.some((w) => w.id === id), id);
   const ids = (q, scope) => retrieval.retrieveSources(real, idx, q, scope, "en").filter((s) => s.kind === "work").map((s) => /W\d+/.exec(s.href)[0]);
+  // The four general recommendations Zalman approved come first when nothing else is said.
+  assert.deepEqual(all.slice(0, 4), ["W0001", "W0104", "W0179", "W0177"]);
   for (const q of [
-    "How do I begin learning Torah?", "how to begin", "Where should I start?", "I'm new to learning, what should I learn first?",
-    "I have no background. How can I start?", "איך מתחילים ללמוד תורה?", "Comment commencer à étudier la Torah ?", "¿Cómo empiezo a estudiar Torá?",
-  ]) assert.deepEqual(ids(q), retrieval.STARTER_WORK_IDS, q);
-  // Anything the member does name still wins.
+    "How do I begin learning Torah?", "how to begin", "Where should I start?", "I don\u2019t know what I want to learn", "I have no background. How can I start?",
+    "איך מתחילים ללמוד תורה?", "אני לא יודע מה ללמוד", "Comment commencer à étudier la Torah ?", "Je ne sais pas quoi étudier", "¿Cómo empiezo a estudiar Torá?",
+  ]) assert.deepEqual(ids(q), all, q);
+  // Interests, subject and time reorder them; every opening stays available.
+  for (const [q, lead] of [
+    ["I'm new and interested in Chassidus", ["W0177", "W0140"]], ["אני מתעניין בחסידות, איך להתחיל?", ["W0177", "W0140"]],
+    ["I'm looking for spirituality and meaning, where do I start?", ["W0177", "W0140"]],
+    ["How do I start learning Gemara?", ["W0041"]], ["I want to learn Mishnah", ["W0104", "W0040"]],
+    ["I'm a busy parent with ten minutes at night. Where could I start?", ["W0104", "W0177"]], ["I love stories and the weekly parsha", ["W0001"]],
+  ]) {
+    const got = ids(q);
+    assert.deepEqual(got.slice(0, lead.length), lead, q);
+    assert.equal(got.length, all.length, q);
+  }
+  // Not a fixed list: a sefer or topic the member names still wins.
   assert.equal(ids("How do I begin learning Torah Or?")[0], "W0141");
   assert.equal(ids("How do I start learning Tanya?")[0], "W0140");
+  assert.equal(ids("I'm new, where can I find Tehillim?")[0], "W0027");
   assert.equal(ids("How do I begin?", { workId: "W0002" })[0], "W0002");
-  assert.deepEqual(ids("zzqx weather xqzz"), [], "off-topic questions still find nothing");
-  // The model is told these are starting points, only in that case.
+  assert.deepEqual(ids("what is the weather today"), [], "off-topic questions still find nothing");
+});
+
+test("the model gets fit notes for a beginner only, the notes never reach the member, and the demo offers choices", async () => {
+  const real = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
+  const idx = search.buildIndex(real.works);
   const seen = [];
   const provider = { complete: async (r) => { seen.push(r.user); return { text: JSON.stringify({ answer: "x", citations: ["S1"] }), inputTokens: 1, outputTokens: 1 }; } };
-  const ask = (question) => answer.answerQuestion({ ...base(provider, memoryStore(), question), projection: real, index: idx });
-  assert.equal((await ask("How do I begin learning Torah?")).status, "ok");
+  const ask = (question, p = provider) => answer.answerQuestion({ ...base(p, memoryStore(), question), projection: real, index: idx });
+  const reply = await ask("How do I begin learning Torah?");
   await ask("Where is Tanya?");
-  assert.match(seen[0], /GENERAL START/);
-  assert.doesNotMatch(seen[1], /GENERAL START/);
+  assert.equal((seen[0].match(/^S\d+: /gm) ?? []).length, load("ai-chavrusa/beginners").STARTERS.length);
+  assert.doesNotMatch(seen[1], /GENERAL START|FIT NOTES/);
+  assert.doesNotMatch(JSON.stringify(reply), /Suits someone/);
+  const demo = await ask("How do I begin learning Torah?", prov.demoProvider());
+  assert.deepEqual(demo.citations.map((c) => c.title), ["Bereishis", "Mishnah Avos", "Kitzur Shulchan Aruch"]);
 });
 
 test("a chapter or daf the member names decides which resources come first", () => {
