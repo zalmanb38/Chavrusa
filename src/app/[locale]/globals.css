@@ -816,3 +816,8 @@ header.royal-header .theme-toggle { color: #e9edf5; background: transparent; bor
 header.royal-header .theme-toggle:hover { color: #e8cd8a; border-color: #e8cd8a; }
 /* Language control label: a globe and the word, ahead of the four choices. */
 header.royal-header .locale-label { color: #e9edf5; }
+
+/* A notification links to one incoming request (#request-<id>): leave room under the sticky header
+   and mark the row that was linked to, without a script. */
+li[id^="request-"] { scroll-margin-top: 5rem; }
+li[id^="request-"]:target { outline: 2px solid var(--brass); outline-offset: 2px; }

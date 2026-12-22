@@ -381,6 +381,7 @@ export default async function RequestsPage({
                 return (
                   <li
                     key={row.id}
+                    id={`request-${row.id}`}
                     /*
                       One row per person: photo, who they are, what they
                       want to learn, and the answer. On a phone the two
