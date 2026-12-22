@@ -42,6 +42,8 @@ export interface BrowseFilters {
   q?: string;
   preference?: string | string[];
   view?: string;
+  /** How many people the list shows; grows by one page per "Show more". */
+  shown?: string;
 }
 
 /**
@@ -389,4 +391,36 @@ export function activeFilterChips(
   }
 
   return chips;
+}
+
+/** People shown first in the list, and added by each "Show more". */
+export const BROWSE_PAGE_SIZE = 24;
+export const BROWSE_MAX_SHOWN = 960;
+
+/** The requested list length, clamped to whole pages within sane bounds. */
+export function shownCount(raw: string | string[] | undefined): number {
+  const n = Number(Array.isArray(raw) ? raw[0] : raw);
+  if (!Number.isFinite(n) || n < BROWSE_PAGE_SIZE) return BROWSE_PAGE_SIZE;
+  return Math.min(Math.ceil(n / BROWSE_PAGE_SIZE) * BROWSE_PAGE_SIZE, BROWSE_MAX_SHOWN);
+}
+
+/**
+ * Reads a whole result set a page at a time. PostgREST silently stops at
+ * its configured row limit (1,000 by default), so a single unpaginated
+ * select would quietly drop everyone past it. Each call re-runs the
+ * caller's query with the next range; the query must have a total order.
+ */
+export async function fetchEveryRow<T>(
+  page: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
+  pageSize = 1000,
+  maxRows = 50000,
+): Promise<{ data: T[]; error: unknown; truncated: boolean }> {
+  const all: T[] = [];
+  for (let from = 0; from < maxRows; from += pageSize) {
+    const { data, error } = await page(from, from + pageSize - 1);
+    if (error) return { data: all, error, truncated: false };
+    all.push(...(data ?? []));
+    if ((data?.length ?? 0) < pageSize) return { data: all, error: null, truncated: false };
+  }
+  return { data: all, error: null, truncated: true };
 }

@@ -1,6 +1,8 @@
+import RequestLoadError from "@/components/RequestLoadError";
+import RequestHighlight from "@/components/RequestHighlight";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 import RespondButtons from "@/components/RespondButtons";
 import UnblockButton from "@/components/UnblockButton";
 import RemoveResolvedRequestButton from "@/components/RemoveResolvedRequestButton";
@@ -85,7 +87,7 @@ function SectionHead({
 }: {
   kind: "incoming" | "outgoing" | "matched" | "blocked";
   title: string;
-  count: number;
+  count: number | null;
   /** Chavrusas are what the page is for, so they lead in brass. */
   tone?: "neutral" | "warm";
 }) {
@@ -104,9 +106,9 @@ function SectionHead({
       {/* Shown at zero too: a section that states its count reads as a
           part of the product, where one that goes quiet reads unfinished. */}
       <span
-        className={`text-[14px] ${warm && count > 0 ? "text-brass-deep" : "text-muted"}`}
+        className={`text-[14px] ${warm && count !== null && count > 0 ? "text-brass-deep" : "text-muted"}`}
       >
-        · {count}
+        {count !== null && <>· {count}</>}
       </span>
     </div>
   );
@@ -160,12 +162,12 @@ function EmptyState({
  * and they should read as a footnote to the page rather than as two more
  * things demanding an answer.
  */
-function QuietHead({ title, count }: { title: string; count: number }) {
+function QuietHead({ title, count }: { title: string; count: number | null }) {
   return (
     <h2 className="flex items-baseline gap-2 text-[13px] font-semibold tracking-[0.08em] text-muted uppercase">
       {title}
       <span className="text-[13px] font-normal tracking-normal text-neutral-400 normal-case">
-        · {count}
+        {count !== null && <>· {count}</>}
       </span>
     </h2>
   );
@@ -212,17 +214,14 @@ export default async function RequestsPage({
   const tHome = await getTranslations("Home");
   const tNav = await getTranslations("Nav");
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuth();
 
   if (!user) {
     redirect({ href: "/login", locale });
   }
   const userId = user!.id;
 
-  const [{ data: incoming }, { data: outgoing }, { data: matched }, { data: blocked }] =
+  const [{ data: incoming, error: incomingError }, { data: outgoing, error: outgoingError }, { data: matched, error: matchedError }, { data: blocked, error: blockedError }] =
     await Promise.all([
       supabase
         .from("connect_requests")
@@ -282,13 +281,13 @@ export default async function RequestsPage({
   // Unread counts per match. One query for every thread rather than one
   // per row: a handful of chavrusas shouldn't cost a handful of round trips.
   const matchIds = matchedRows.map((row) => row.id);
-  const { data: threadMessages } = matchIds.length
+  const { data: threadMessages, error: unreadError } = matchIds.length
     ? await supabase
         .from("messages")
         .select(MESSAGE_COLUMNS)
         .in("connect_request_id", matchIds)
         .is("read_at", null)
-    : { data: [] };
+    : { data: [], error: null };
 
   // Photos for the people asking. RLS releases an approved photo to the
   // recipient of a pending request (0037), so this query returns a row
@@ -336,6 +335,7 @@ export default async function RequestsPage({
   // and the thing you do about it at opposite ends of the screen.
   return (
     <>
+      <RequestHighlight />
       <PageMasthead
         src={MASTHEAD_PHOTOS.requests}
         width="wide"
@@ -353,7 +353,7 @@ export default async function RequestsPage({
           offering to navigate somewhere. Only shown when the answer is
           yes — a line saying nothing is waiting is a line about nothing.
         */}
-        {waiting > 0 && (
+        {!incomingError && waiting > 0 && (
           <p className="text-[15px] font-semibold text-brass-deep">
             {t("waitingLede", { count: waiting })}
           </p>
@@ -365,9 +365,9 @@ export default async function RequestsPage({
           <SectionHead
             kind="incoming"
             title={t("incomingTitle")}
-            count={incomingRows.length}
+            count={incomingError ? null : incomingRows.length}
           />
-          {incomingRows.length === 0 ? (
+          {incomingError ? <RequestLoadError message={t("loadFailed")} /> : incomingRows.length === 0 ? (
             <EmptyState
               kind="incoming"
               action={{ href: "/browse", label: tHome("browseChavrusas") }}
@@ -381,6 +381,7 @@ export default async function RequestsPage({
                 return (
                   <li
                     key={row.id}
+                    id={`request-${row.id}`}
                     /*
                       One row per person: photo, who they are, what they
                       want to learn, and the answer. On a phone the two
@@ -468,9 +469,10 @@ export default async function RequestsPage({
             kind="matched"
             tone="warm"
             title={t("matchedTitle")}
-            count={matchedRows.length}
+            count={matchedError ? null : matchedRows.length}
           />
-          {matchedRows.length === 0 ? (
+          {!matchedError && unreadError && <RequestLoadError message={t("loadFailed")} />}
+          {matchedError ? <RequestLoadError message={t("loadFailed")} /> : matchedRows.length === 0 ? (
             <EmptyState
               kind="matched"
               action={{ href: "/browse", label: tHome("browseChavrusas") }}
@@ -510,7 +512,7 @@ export default async function RequestsPage({
                         {/* Beside the name rather than in the action
                             column: unread messages are a fact about the
                             person, not a third button. */}
-                        {unread > 0 && (
+                        {!unreadError && unread > 0 && (
                           <span className="bg-brass-tint px-2 py-0.5 text-[13px] font-semibold text-brass-deep">
                             {t("unreadCount", { count: unread })}
                           </span>
@@ -562,8 +564,8 @@ export default async function RequestsPage({
         */}
         <div className="mt-10 grid gap-7 border-t border-border pt-5 sm:grid-cols-2 sm:gap-10">
           <section id="requests-outgoing" className="scroll-mt-20">
-            <QuietHead title={t("outgoingTitle")} count={outgoingRows.length} />
-            {outgoingRows.length === 0 ? (
+            <QuietHead title={t("outgoingTitle")} count={outgoingError ? null : outgoingRows.length} />
+            {outgoingError ? <RequestLoadError message={t("loadFailed")} /> : outgoingRows.length === 0 ? (
               <p className="pt-2.5 text-sm text-neutral-400">{t("noOutgoing")}</p>
             ) : (
               <ul className="mt-2 flex flex-col">
@@ -601,9 +603,9 @@ export default async function RequestsPage({
           <section id="requests-blocked" className="scroll-mt-20">
             <QuietHead
               title={tSafety("blockedSectionTitle")}
-              count={blockedRows.length}
+              count={blockedError ? null : blockedRows.length}
             />
-            {blockedRows.length === 0 ? (
+            {blockedError ? <RequestLoadError message={t("loadFailed")} /> : blockedRows.length === 0 ? (
               <p className="pt-2.5 text-sm text-neutral-400">
                 {tSafety("noBlocked")}
               </p>

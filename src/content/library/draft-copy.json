@@ -185,7 +185,9 @@
         "Chabad Tefillah": "תפילת חב״ד — Chabad Tefillah",
         "Other Tefillos": "תפילות נוספות — Other Tefillos",
         "Maharal": "מהר״ל — Maharal",
-        "Masechtos Ketanos": "מסכתות קטנות — Masechtos Ketanos"
+        "Masechtos Ketanos": "מסכתות קטנות — Masechtos Ketanos",
+        "Mitzvos": "ספרי המצוות — Mitzvos",
+        "Practical Halacha": "הלכה למעשה — Practical Halacha"
       },
       "secMain": "Main Text",
       "secMef": "Meforshim",
@@ -194,7 +196,13 @@
       "supplementaryH": "Supplementary resources",
       "startHereH": "Start here",
       "directLink": "Direct link",
-      "partialT": "Partial translation: {languages}"
+      "partialT": "Partial translation: {languages}",
+      "jumpHalacha": "Halacha",
+      "textWhole": "Complete text",
+      "textParts": "Chapters and sections",
+      "jumpMishnah": "Mishnah",
+      "jumpMitzvah": "Mitzvah",
+      "jumpShoresh": "Shoresh"
     }
   },
   "he": {
@@ -382,7 +390,9 @@
         "Chabad Tefillah": "תפילת חב״ד",
         "Other Tefillos": "תפילות נוספות",
         "Maharal": "מהר״ל",
-        "Masechtos Ketanos": "מסכתות קטנות"
+        "Masechtos Ketanos": "מסכתות קטנות",
+        "Mitzvos": "ספרי המצוות",
+        "Practical Halacha": "הלכה למעשה"
       },
       "secMain": "הטקסט המקורי",
       "secMef": "מפרשים",
@@ -391,7 +401,13 @@
       "supplementaryH": "משאבים נוספים",
       "startHereH": "התחילו כאן",
       "directLink": "קישור ישיר",
-      "partialT": "תרגום חלקי: {languages}"
+      "partialT": "תרגום חלקי: {languages}",
+      "jumpHalacha": "הלכה",
+      "textWhole": "הטקסט השלם",
+      "textParts": "פרקים וחלקים",
+      "jumpMishnah": "משנה",
+      "jumpMitzvah": "מצוה",
+      "jumpShoresh": "שורש"
     }
   },
   "fr": {
@@ -579,7 +595,9 @@
         "Chabad Tefillah": "תפילת חב״ד — Prière Habad",
         "Other Tefillos": "תפילות נוספות — Autres prières",
         "Maharal": "מהר״ל — Maharal",
-        "Masechtos Ketanos": "מסכתות קטנות — Massekhtot Ketanot"
+        "Masechtos Ketanos": "מסכתות קטנות — Massekhtot Ketanot",
+        "Mitzvos": "ספרי המצוות — Mitsvot",
+        "Practical Halacha": "הלכה למעשה — Practical Halacha"
       },
       "secMain": "Texte principal",
       "secMef": "Commentaires",
@@ -588,7 +606,13 @@
       "supplementaryH": "Ressources complémentaires",
       "startHereH": "Commencez ici",
       "directLink": "Lien direct",
-      "partialT": "Traduction partielle : {languages}"
+      "partialT": "Traduction partielle : {languages}",
+      "jumpHalacha": "Halakha",
+      "textWhole": "Texte complet",
+      "textParts": "Chapitres et sections",
+      "jumpMishnah": "Michna",
+      "jumpMitzvah": "Mitsva",
+      "jumpShoresh": "Choresh"
     }
   },
   "es": {
@@ -776,7 +800,9 @@
         "Chabad Tefillah": "תפילת חב״ד — Tefilá Jabad",
         "Other Tefillos": "תפילות נוספות — Otras tefilot",
         "Maharal": "מהר״ל — Maharal",
-        "Masechtos Ketanos": "מסכתות קטנות — Masejtot Ketanot"
+        "Masechtos Ketanos": "מסכתות קטנות — Masejtot Ketanot",
+        "Mitzvos": "ספרי המצוות — Mitzvot",
+        "Practical Halacha": "הלכה למעשה — Practical Halacha"
       },
       "secMain": "Texto principal",
       "secMef": "Comentarios",
@@ -785,7 +811,13 @@
       "supplementaryH": "Recursos complementarios",
       "startHereH": "Empiece aquí",
       "directLink": "Enlace directo",
-      "partialT": "Traducción parcial: {languages}"
+      "partialT": "Traducción parcial: {languages}",
+      "jumpHalacha": "Halajá",
+      "textWhole": "Texto completo",
+      "textParts": "Capítulos y secciones",
+      "jumpMishnah": "Mishná",
+      "jumpMitzvah": "Mitzvá",
+      "jumpShoresh": "Shóresh"
     }
   }
 }

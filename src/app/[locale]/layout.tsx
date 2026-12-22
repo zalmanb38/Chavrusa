@@ -1,3 +1,4 @@
+import { loadNeedsCount } from "@/lib/in-app-notifications";
 import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -11,9 +12,9 @@ import { learningStorageState } from "@/lib/learning-center/server";
 import MessageScreen from "@/components/MessageScreen";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 import { SITE_URL } from "@/lib/site";
-import { OG_LOCALES, SITE_NAME } from "@/lib/seo";
+import { OG_LOCALES, SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
 
 // "One serif for everything, including UI chrome." Source Serif 4 carries
 // Latin; it has no Hebrew glyphs, so Frank Ruhl Libre sits behind it in
@@ -64,13 +65,13 @@ export async function generateMetadata({
       locale: OG_LOCALES[locale as Locale],
       title: "Chavrusa Link",
       description,
-      images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: "Chavrusa Link",
       description,
-      images: ["/og-image.png"],
+      images: [{ url: SHARE_IMAGE.url, alt: SHARE_IMAGE.alt }],
     },
   };
 }
@@ -97,14 +98,13 @@ export default async function LocaleLayout({
   // One profile read per request, shared by the nav (admin link) and the
   // suspension gate below, so a suspended account can't keep using the app
   // by navigating straight to a URL.
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuth();
 
   let isAdmin = false;
   let suspended = false;
   let unreadMessages = 0;
+  // null = could not be read (shown as unavailable, not as zero).
+  let needsCount: number | null = null;
   if (user) {
     const { data: profile } = await supabase
       .from("profiles")
@@ -114,15 +114,13 @@ export default async function LocaleLayout({
     isAdmin = profile?.is_admin ?? false;
     suspended = profile?.suspended ?? false;
 
-    // A head count, so the nav badge costs a count rather than the rows.
-    // RLS already limits this to threads on the reader's own accepted
-    // matches, so there is nothing further to scope it by here.
-    const { count } = await supabase
-      .from("messages")
-      .select("id", { count: "exact", head: true })
-      .neq("sender_id", user.id)
-      .is("read_at", null);
-    unreadMessages = count ?? 0;
+    // Every read starts from the member's OWN connections (RLS alone would
+    // let an admin see other pairs' reported threads). Each number is null
+    // when its own read failed: the bell then says "unavailable" and the
+    // Requests badge is hidden, never shown as a false zero.
+    const needs = await loadNeedsCount(supabase, user.id);
+    unreadMessages = needs.unreadMessages ?? 0;
+    needsCount = needs.count;
   }
 
   const t = await getTranslations("Common");
@@ -165,6 +163,7 @@ export default async function LocaleLayout({
             signedIn={Boolean(user)}
             isAdmin={isAdmin}
             unreadMessages={unreadMessages}
+            needsCount={needsCount}
             userId={user?.id ?? null}
           />
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">

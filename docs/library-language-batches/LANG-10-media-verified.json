@@ -1,0 +1,2834 @@
+{
+ "batch": "LANG-10-media-verified",
+ "count": 257,
+ "note": "Verified language evidence only: provider transcript or original audio track (TL-MEDIA-02 batches 01-03), or an explicit provider statement (Kol Avrohom Yiddish). No language inferred from a title or a website interface. Not covered: podcast feed language tags and 'programme published in English' statements (not checked by listening).",
+ "entries": [
+  {
+   "resourceId": "R9401",
+   "url": "https://alldaf.org/p/52317",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Berachos 2; duration 34 min; next lesson \"Daf Hachaim Shiur for Berachos 3\"."
+  },
+  {
+   "resourceId": "R9402",
+   "url": "https://alldaf.org/p/62923",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Berachos 2; duration 54 min; next lesson \"Brachos 3\"."
+  },
+  {
+   "resourceId": "R9404",
+   "url": "https://alldaf.org/p/12201",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Shabbos 2; duration 52 min; next lesson \"Shabbos 3\"."
+  },
+  {
+   "resourceId": "R9405",
+   "url": "https://alldaf.org/p/65821",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Shabbos 2; duration 45 min; next lesson \"Shabbos 3\"."
+  },
+  {
+   "resourceId": "R9407",
+   "url": "https://alldaf.org/p/12045",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Eruvin 2; duration 48 min; next lesson \"Eruvin 3\"."
+  },
+  {
+   "resourceId": "R9408",
+   "url": "https://alldaf.org/p/53051",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Eruvin 2; duration 39 min; next lesson \"Daf Hachaim Shiur for Eruvin 3\"."
+  },
+  {
+   "resourceId": "R9410",
+   "url": "https://alldaf.org/p/11940",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Pesachim 2; duration 55 min; next lesson \"Pesachim 3\"."
+  },
+  {
+   "resourceId": "R9411",
+   "url": "https://alldaf.org/p/53379",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Pesachim 2; duration 40 min; next lesson \"Daf Hachaim Shiur for Pesachim 3\"."
+  },
+  {
+   "resourceId": "R9414",
+   "url": "https://alldaf.org/p/11798",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Yoma 2; duration 48 min; next lesson \"Yoma 3\"."
+  },
+  {
+   "resourceId": "R9415",
+   "url": "https://alldaf.org/p/53930",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Yoma 2; duration 35 min; next lesson \"Daf Hachaim Shiur for Yoma 3\"."
+  },
+  {
+   "resourceId": "R9417",
+   "url": "https://alldaf.org/p/14505",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Succah 2; duration 45 min; next lesson \"Sukah 3\"."
+  },
+  {
+   "resourceId": "R9418",
+   "url": "https://alldaf.org/p/54159",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Succah 2; duration 49 min; next lesson \"Daf Hachaim Shiur for Succah 3\"."
+  },
+  {
+   "resourceId": "R9420",
+   "url": "https://alldaf.org/p/18416",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Beitzah 2; duration 50 min; next lesson \"Beitzah 3\"."
+  },
+  {
+   "resourceId": "R9421",
+   "url": "https://alldaf.org/p/54308",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Beitzah 2; duration 34 min; next lesson \"Daf Hachaim Shiur for Beitzah 3\"."
+  },
+  {
+   "resourceId": "R9423",
+   "url": "https://alldaf.org/p/18859",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Rosh Hashanah 2; duration 46 min; next lesson \"Rosh Hashanah 3\"."
+  },
+  {
+   "resourceId": "R9424",
+   "url": "https://alldaf.org/p/54420",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Rosh Hashanah 2; duration 35 min; next lesson \"Daf Hachaim Shiur for Rosh Hashanah 3\"."
+  },
+  {
+   "resourceId": "R9426",
+   "url": "https://alldaf.org/p/19564",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Taanis 2; duration 54 min; next lesson \"Taanis 3\"."
+  },
+  {
+   "resourceId": "R9427",
+   "url": "https://alldaf.org/p/54518",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Taanis 2; duration 31 min; next lesson \"Daf Hachaim Shiur for Taanis 3\"."
+  },
+  {
+   "resourceId": "R9429",
+   "url": "https://alldaf.org/p/20758",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Megilah 2; duration 55 min; next lesson \"Megillah 3\"."
+  },
+  {
+   "resourceId": "R9430",
+   "url": "https://alldaf.org/p/9564",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Megilah 2; duration 50 min; next lesson \"Megilah 3\"."
+  },
+  {
+   "resourceId": "R9432",
+   "url": "https://alldaf.org/p/21111",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Moed Katan 2; duration 51 min; next lesson \"Moed Katan 3\"."
+  },
+  {
+   "resourceId": "R9433",
+   "url": "https://alldaf.org/p/61182",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Moed Katan 2; duration 59 min; next lesson \"Moed Katan 3\"."
+  },
+  {
+   "resourceId": "R9435",
+   "url": "https://alldaf.org/p/21424",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Chagiga 2; duration 48 min; next lesson \"Chagiga 3\"."
+  },
+  {
+   "resourceId": "R9436",
+   "url": "https://alldaf.org/p/54603",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Chagiga 2; duration 24 min; next lesson \"Daf Hachaim Shiur for Chagiga 3\"."
+  },
+  {
+   "resourceId": "R9438",
+   "url": "https://alldaf.org/p/21705",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Yevamos 2; duration 49 min; next lesson \"Yevamos 3\"."
+  },
+  {
+   "resourceId": "R9439",
+   "url": "https://alldaf.org/p/54773",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Yevamos 2; duration 45 min; next lesson \"Daf Hachaim Shiur for Yevamos 3\"."
+  },
+  {
+   "resourceId": "R9441",
+   "url": "https://alldaf.org/p/23393",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Kesuvos 2; duration 51 min; next lesson \"Kesuvos 3\"."
+  },
+  {
+   "resourceId": "R9442",
+   "url": "https://alldaf.org/p/55125",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Kesuvos 2; duration 60 min; next lesson \"Daf Hachaim Shiur for Kesuvos 3\"."
+  },
+  {
+   "resourceId": "R9444",
+   "url": "https://alldaf.org/p/24746",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Nedarim 2; duration 55 min; next lesson \"Nedarim 3\"."
+  },
+  {
+   "resourceId": "R9445",
+   "url": "https://alldaf.org/p/55435",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Nedarim 2; duration 25 min; next lesson \"Daf Hachaim Shiur for Nedarim 3\"."
+  },
+  {
+   "resourceId": "R9447",
+   "url": "https://alldaf.org/p/26169",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Nazir 2; duration 47 min; next lesson \"Nazir 3\"."
+  },
+  {
+   "resourceId": "R9448",
+   "url": "https://alldaf.org/p/55688",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Nazir 2; duration 43 min; next lesson \"Daf Hachaim Shiur for Nazir 3\"."
+  },
+  {
+   "resourceId": "R9450",
+   "url": "https://alldaf.org/p/27007",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Sotah 2; duration 53 min; next lesson \"Sotah 3\"."
+  },
+  {
+   "resourceId": "R9451",
+   "url": "https://alldaf.org/p/55866",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Sotah 2; duration 63 min; next lesson \"Daf Hachaim Shiur for Sotah 3\"."
+  },
+  {
+   "resourceId": "R9453",
+   "url": "https://alldaf.org/p/27708",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Gitin 2; duration 54 min; next lesson \"Gitin 3\"."
+  },
+  {
+   "resourceId": "R9454",
+   "url": "https://alldaf.org/p/56041",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Gitin 2; duration 33 min; next lesson \"Daf Hachaim Shiur for Gitin 3\"."
+  },
+  {
+   "resourceId": "R9456",
+   "url": "https://alldaf.org/p/28969",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Kidushin 2; duration 48 min; next lesson \"Kidushin 3\"."
+  },
+  {
+   "resourceId": "R9457",
+   "url": "https://alldaf.org/p/56293",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Kidushin 2; duration 46 min; next lesson \"Daf Hachaim Shiur for Kidushin 3\"."
+  },
+  {
+   "resourceId": "R9459",
+   "url": "https://alldaf.org/p/30042",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Bava Kama 2; duration 52 min; next lesson \"Bava Kama 12\"."
+  },
+  {
+   "resourceId": "R9460",
+   "url": "https://alldaf.org/p/56616",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Bava Kama 2; duration 37 min; next lesson \"Daf Hachaim Shiur for Bava Kama 3\"."
+  },
+  {
+   "resourceId": "R9462",
+   "url": "https://alldaf.org/p/31644",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Bava Metzia 2; duration 56 min; next lesson \"Bava Metzia 3\"."
+  },
+  {
+   "resourceId": "R9463",
+   "url": "https://alldaf.org/p/56964",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Bava Metzia 2; duration 38 min; next lesson \"Daf Hachaim Shiur for Bava Metzia 3\"."
+  },
+  {
+   "resourceId": "R9465",
+   "url": "https://alldaf.org/p/33182",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Bava Basra 2; duration 52 min; next lesson \"Bava Basra 3\"."
+  },
+  {
+   "resourceId": "R9466",
+   "url": "https://alldaf.org/p/57371",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Bava Basra 2; duration 37 min; next lesson \"Daf Hachaim Shiur for Bava Basra 3\"."
+  },
+  {
+   "resourceId": "R9468",
+   "url": "https://alldaf.org/p/36120",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Sanhedrin 2; duration 56 min; next lesson \"Sanhedrin 3\"."
+  },
+  {
+   "resourceId": "R9469",
+   "url": "https://alldaf.org/p/57860",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Sanhedrin 2; duration 38 min; next lesson \"Daf Hachaim Shiur for Sanhedrin 3\"."
+  },
+  {
+   "resourceId": "R9471",
+   "url": "https://alldaf.org/p/38366",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Makos 2; duration 48 min; next lesson \"Makos 3\"."
+  },
+  {
+   "resourceId": "R9472",
+   "url": "https://alldaf.org/p/58105",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Makos 2; duration 41 min; next lesson \"Daf Hachaim Shiur for Makos 3\"."
+  },
+  {
+   "resourceId": "R9474",
+   "url": "https://alldaf.org/p/38985",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Shevuos 2; duration 49 min; next lesson \"Shevuos 3\"."
+  },
+  {
+   "resourceId": "R9475",
+   "url": "https://alldaf.org/p/58195",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Shevuos 2; duration 33 min; next lesson \"Daf Hachaim Shiur for Shevuos 3\"."
+  },
+  {
+   "resourceId": "R9477",
+   "url": "https://alldaf.org/p/40050",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Avodah Zarah 2; duration 50 min; next lesson \"Avodah Zarah 3\"."
+  },
+  {
+   "resourceId": "R9478",
+   "url": "https://alldaf.org/p/58379",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Avodah Zarah 2; duration 26 min; next lesson \"Daf Hachaim Shiur for Avodah Zarah 3\"."
+  },
+  {
+   "resourceId": "R9480",
+   "url": "https://alldaf.org/p/41038",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Horayos 2; duration 57 min; next lesson \"Horayos 3\"."
+  },
+  {
+   "resourceId": "R9481",
+   "url": "https://alldaf.org/p/58535",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Horayos 2; duration 61 min; next lesson \"Daf Hachaim Shiur for Horayos 3\"."
+  },
+  {
+   "resourceId": "R9483",
+   "url": "https://alldaf.org/p/41139",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Zevachim 2; duration 49 min; next lesson \"Horayos 12\"."
+  },
+  {
+   "resourceId": "R9484",
+   "url": "https://alldaf.org/p/58674",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Zevachim 2; duration 33 min; next lesson \"Daf Hachaim Shiur for Zevachim 3\"."
+  },
+  {
+   "resourceId": "R9486",
+   "url": "https://alldaf.org/p/43367",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Menachos 2; duration 44 min; next lesson \"Menachos 3\"."
+  },
+  {
+   "resourceId": "R9487",
+   "url": "https://alldaf.org/p/59013",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Menachos 2; duration 34 min; next lesson \"Daf Hachaim Shiur for Menachos 3\"."
+  },
+  {
+   "resourceId": "R9489",
+   "url": "https://alldaf.org/p/45667",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Chulin 2; duration 51 min; next lesson \"Chulin 3\"."
+  },
+  {
+   "resourceId": "R9490",
+   "url": "https://alldaf.org/p/59360",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Chulin 2; duration 40 min; next lesson \"Daf Hachaim Shiur for Chulin 3\"."
+  },
+  {
+   "resourceId": "R9492",
+   "url": "https://alldaf.org/p/49083",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Bechoros 2; duration 54 min; next lesson \"Bechoros 3\"."
+  },
+  {
+   "resourceId": "R9493",
+   "url": "https://alldaf.org/p/59683",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Bechoros 2; duration 36 min; next lesson \"Daf Hachaim Shiur for Bechoros 3\"."
+  },
+  {
+   "resourceId": "R9495",
+   "url": "https://alldaf.org/p/50069",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Erchin 2; duration 55 min; next lesson \"Erchin 3\"."
+  },
+  {
+   "resourceId": "R9496",
+   "url": "https://alldaf.org/p/59830",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Erchin 2; duration 31 min; next lesson \"Daf Hachaim Shiur for Erchin 3\"."
+  },
+  {
+   "resourceId": "R9498",
+   "url": "https://alldaf.org/p/50650",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Temurah 2; duration 54 min; next lesson \"Temura 3\"."
+  },
+  {
+   "resourceId": "R9499",
+   "url": "https://alldaf.org/p/59926",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Temurah 2; duration 34 min; next lesson \"Daf Hachaim Shiur for Temurah 3\"."
+  },
+  {
+   "resourceId": "R9501",
+   "url": "https://alldaf.org/p/51205",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Kerisus 2; duration 52 min; next lesson \"Kerisus 3\"."
+  },
+  {
+   "resourceId": "R9502",
+   "url": "https://alldaf.org/p/60044",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Kerisus 2; duration 50 min; next lesson \"Daf Hachaim Shiur for Kerisus 3\"."
+  },
+  {
+   "resourceId": "R9504",
+   "url": "https://alldaf.org/p/51637",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Meilah 2; duration 47 min; next lesson \"Meilah 3\"."
+  },
+  {
+   "resourceId": "R9505",
+   "url": "https://alldaf.org/p/60113",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Meilah 2; duration 28 min; next lesson \"Daf Hachaim Shiur for Meilah 3\"."
+  },
+  {
+   "resourceId": "R9507",
+   "url": "https://alldaf.org/p/51998",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Nidah 2; duration 51 min; next lesson \"Nidah 3\"."
+  },
+  {
+   "resourceId": "R9508",
+   "url": "https://alldaf.org/p/60183",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider metadata: Nidah 2; duration 34 min; next lesson \"Daf Hachaim Shiur for Nidah 3\"."
+  },
+  {
+   "resourceId": "R9512",
+   "url": "https://alldaf.org/series/9406",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider's own Masechta filter lists: Berachos, Peah, Demai, Kilayim, Shevi'is, Terumos, Maasros, Maaser Sheni, Challah, Orlah, Bikkurim, Shabbos, Eruvin, Pesac"
+  },
+  {
+   "resourceId": "R9513",
+   "url": "https://alldaf.org/series/6073",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Provider's own Masechta filter lists: Berachos, Peah, Demai, Kilayim, Shevi'is, Terumos, Maasros, Maaser Sheni, Challah, Orlah, Bikkurim, Shabbos, Eruvin, Pesac"
+  },
+  {
+   "resourceId": "R9757",
+   "url": "https://insidechassidus.org/tanya/341-tanya-text-based",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 291 classes found under this series; provider name \"Tanya text based\"."
+  },
+  {
+   "resourceId": "R9758",
+   "url": "https://insidechassidus.org/tanya/293-chitas-tanya-regular-year",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 356 classes found under this series; provider name \"Chitas Tanya, Regular year\"."
+  },
+  {
+   "resourceId": "R9759",
+   "url": "https://insidechassidus.org/tanya/289-tanya-summaries-regular-year",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 51 classes found under this series; provider name \"Audio Classes of Tanya Summaries Regular Year\"."
+  },
+  {
+   "resourceId": "R9760",
+   "url": "https://insidechassidus.org/tanya/291-tanya-lectures",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 141 classes found under this series; provider name \"Tanya Lectures\"."
+  },
+  {
+   "resourceId": "R9761",
+   "url": "https://insidechassidus.org/series/torah-ohr-sefer-breishis",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 120 classes found under this series; provider name \"Torah Ohr Sefer Breishis\"."
+  },
+  {
+   "resourceId": "R9762",
+   "url": "https://insidechassidus.org/series/torah-ohr",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 69 classes found under this series; provider name \"Torah Ohr Sefer Shmos\"."
+  },
+  {
+   "resourceId": "R9763",
+   "url": "https://insidechassidus.org/series/likutei-torah-sefer-vayikra",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 74 classes found under this series; provider name \"Likutei Torah Sefer Vayikra\"."
+  },
+  {
+   "resourceId": "R9764",
+   "url": "https://insidechassidus.org/series/likutei-torah-sefer-bamidbar",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 41 classes found under this series; provider name \"Likutei Torah Sefer Bamidbar\"."
+  },
+  {
+   "resourceId": "R9765",
+   "url": "https://insidechassidus.org/series/likutei-torah-sefer-devarim",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 66 classes found under this series; provider name \"Likutei Torah Sefer Devarim.\"."
+  },
+  {
+   "resourceId": "R9766",
+   "url": "https://insidechassidus.org/series/likutei-torah-shir-hashirim",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 5 classes found under this series; provider name \"Likutei Torah Shir Hashirim.\"."
+  },
+  {
+   "resourceId": "R9767",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-tzemach-tzedek/derech-mitzvosecha-shoresh-mitzvos-hatefilla",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 86 classes found under this series; provider name \"Derech Mitzvosecha Shoresh Mitzvos HaTefilla\"."
+  },
+  {
+   "resourceId": "R9768",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-tzemach-tzedek/derech-mitzvosecha-mitvas-vidui-uteshuva",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 19 classes found under this series; provider name \"Derech Mitzvosecha Mitvas Vidui UTeshuva\"."
+  },
+  {
+   "resourceId": "R9769",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-tzemach-tzedek/derech-mitzvosecha-mitzvas-lo-sisna-and-ahavas-yisroel",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 14 classes found under this series; provider name \"Derech Mitzvosecha Mitzvas Lo Sisna and Ahavas Yisroel\"."
+  },
+  {
+   "resourceId": "R9770",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-tzemach-tzedek/mitzvas-achdus-hashem-deresh-mitzvosecha",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 19 classes found under this series; provider name \"Mitzvas Achdus Hashem (Derech Mitzvosecha)\"."
+  },
+  {
+   "resourceId": "R9771",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-tzemach-tzedek/derech-mitzvosecha-mitzvas-minui-melech",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 24 classes found under this series; provider name \"Derech Mitzvosecha, Mitzvas Minui Melech\"."
+  },
+  {
+   "resourceId": "R9772",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/27-samech-vav-earliest-paltiel-version",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 75 classes found under this series; provider name \"Samech Vav - Earliest Version\"."
+  },
+  {
+   "resourceId": "R9773",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/samech-vav-third-round-slower-more-in-depth",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 41 classes found under this series; provider name \"Samech Vav- Third Round, Slower (more in depth)\"."
+  },
+  {
+   "resourceId": "R9774",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/ayin-bais",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 150 classes found under this series; provider name \"Ayin Bais\"."
+  },
+  {
+   "resourceId": "R9775",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-friediker-rebbe/basi-lgani",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 40 classes found under this series; provider name \"Basi Ligani\"."
+  },
+  {
+   "resourceId": "R9776",
+   "url": "https://insidechassidus.org/series/likutei-sichos-by-volume",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 714+ (count stopped early) classes found under this series; provider name \"Likutei Sichos - By Volume\"."
+  },
+  {
+   "resourceId": "R9777",
+   "url": "https://insidechassidus.org/series/likutei-sichos-a-complete-sicha-in-one-class",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 399 classes found under this series; provider name \"Complete Sichos from Likutei Sichos - In One Class\"."
+  },
+  {
+   "resourceId": "R9778",
+   "url": "https://insidechassidus.org/series/likutei-sichos-learned-at-length",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 347 classes found under this series; provider name \"Likutei Sichos - Learned at Length\"."
+  },
+  {
+   "resourceId": "R9779",
+   "url": "https://insidechassidus.org/series/sichos-from-toras-menachem",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 573 classes found under this series; provider name \"Toras Menachem\"."
+  },
+  {
+   "resourceId": "R9780",
+   "url": "https://insidechassidus.org/series/sefer-hasichos-muga",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 66 classes found under this series; provider name \"Sefer HaSichos (muga).\"."
+  },
+  {
+   "resourceId": "R9781",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-rebbe/text-based-concise-summary",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 1397+ (count stopped early) classes found under this series; provider name \"Maamarim by year\"."
+  },
+  {
+   "resourceId": "R9782",
+   "url": "https://insidechassidus.org/maamarim/maamarim-of-the-rebbe/rebbes-miga-maamarim-sefer-hamaamarim-milukat",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 534+ (count stopped early) classes found under this series; provider name \"Rebbe's Muga Ma'amarim, Sefer Hama'amarim Milukat\"."
+  },
+  {
+   "resourceId": "R9783",
+   "url": "https://insidechassidus.org/series/basi-ligani-10-shvat",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 239 classes found under this series; provider name \"Basi Ligani, (10 SHVAT)\"."
+  },
+  {
+   "resourceId": "R9784",
+   "url": "https://insidechassidus.org/series/select-maamarim-of-the-rebbe-long-version",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 660 classes found under this series; provider name \"Select Ma’amarim of the Rebbe (long Version)\"."
+  },
+  {
+   "resourceId": "R9785",
+   "url": "https://insidechassidus.org/hayom-yom",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 463+ (count stopped early) classes found under this series; provider name \"Hayom Yom\"."
+  },
+  {
+   "resourceId": "R9786",
+   "url": "https://insidechassidus.org/tefilla-prayer/explanation-of-different-tefillos-in-order",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 277+ (count stopped early) classes found under this series; provider name \"Explanation of Individual Tefillos in the order of the Siddur\"."
+  },
+  {
+   "resourceId": "R9787",
+   "url": "https://insidechassidus.org/weekly-parsha/sefer-breishis",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 530+ (count stopped early) classes found under this series; provider name \"Sefer Breishis\"."
+  },
+  {
+   "resourceId": "R9788",
+   "url": "https://insidechassidus.org/weekly-parsha/sefer-shemos",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 440+ (count stopped early) classes found under this series; provider name \"Sefer Shemos\"."
+  },
+  {
+   "resourceId": "R9789",
+   "url": "https://insidechassidus.org/weekly-parsha/sefer-vayikra",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 306 classes found under this series; provider name \"Sefer Vayikra\"."
+  },
+  {
+   "resourceId": "R9790",
+   "url": "https://insidechassidus.org/weekly-parsha/sefer-bamidbar",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 272+ (count stopped early) classes found under this series; provider name \"Sefer Bamidbar\"."
+  },
+  {
+   "resourceId": "R9791",
+   "url": "https://insidechassidus.org/weekly-parsha/sefer-devarim",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. 288+ (count stopped early) classes found under this series; provider name \"Sefer Devarim\"."
+  },
+  {
+   "resourceId": "R9792",
+   "url": "https://www.chassidusapplied.com/ayin-beis/",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Page opened in the browser without login. The linked video was played on YouTube (time advanced), not inside the embed. Chapter 1 (YouTube NMSIZxejD1k): origina"
+  },
+  {
+   "resourceId": "R9793",
+   "url": "https://www.chassidusapplied.com/samachvav",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Page opened in the browser without login. The linked video was played on YouTube (time advanced), not inside the embed. Part 275 (YouTube Ab30jalXac0); 276-part"
+  },
+  {
+   "resourceId": "R9794",
+   "url": "https://www.chassidusapplied.com/tanya",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 01 (Claude Code Local, 2026-12-21/22): recorded only where a provider transcript or the original audio track shows it. Page opened in the browser without login. The linked video was played on YouTube (time advanced), not inside the embed. Episode 1 (YouTube ZeqXirHpJBg): origina"
+  },
+  {
+   "resourceId": "R9820",
+   "url": "https://kolavrohom.com/shas/Brochos",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9821",
+   "url": "https://kolavrohom.com/shas/Shabbos",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9822",
+   "url": "https://kolavrohom.com/shas/Eruvin",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9823",
+   "url": "https://kolavrohom.com/shas/Pesachim",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9824",
+   "url": "https://kolavrohom.com/shas/Yuma",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9825",
+   "url": "https://kolavrohom.com/shas/Succah",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9826",
+   "url": "https://kolavrohom.com/shas/Beitzah",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9827",
+   "url": "https://kolavrohom.com/shas/RoshHashana",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9828",
+   "url": "https://kolavrohom.com/shas/Taanis",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9829",
+   "url": "https://kolavrohom.com/shas/Megillah",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9830",
+   "url": "https://kolavrohom.com/shas/MoedKatan",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9831",
+   "url": "https://kolavrohom.com/shas/Chagigah",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9832",
+   "url": "https://kolavrohom.com/shas/Yevamos",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9833",
+   "url": "https://kolavrohom.com/shas/Kesubos",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9834",
+   "url": "https://kolavrohom.com/shas/Nedarim",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9835",
+   "url": "https://kolavrohom.com/shas/Nozir",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9836",
+   "url": "https://kolavrohom.com/shas/Sotah",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9837",
+   "url": "https://kolavrohom.com/shas/Gitin",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9838",
+   "url": "https://kolavrohom.com/shas/Kiddushin",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9839",
+   "url": "https://kolavrohom.com/shas/BabaKama",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9840",
+   "url": "https://kolavrohom.com/shas/BabaMetzia",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9841",
+   "url": "https://kolavrohom.com/shas/BabaBasra",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9842",
+   "url": "https://kolavrohom.com/shas/Sanhedrin",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9843",
+   "url": "https://kolavrohom.com/shas/Makot",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9844",
+   "url": "https://kolavrohom.com/shas/Shevuot",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9845",
+   "url": "https://kolavrohom.com/shas/AvodaZarah",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9846",
+   "url": "https://kolavrohom.com/shas/Horayos",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9847",
+   "url": "https://kolavrohom.com/shas/Zevachim",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9848",
+   "url": "https://kolavrohom.com/shas/Menachos",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9849",
+   "url": "https://kolavrohom.com/shas/Chulin",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9850",
+   "url": "https://kolavrohom.com/shas/Bechoros",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9851",
+   "url": "https://kolavrohom.com/shas/Erchin",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9852",
+   "url": "https://kolavrohom.com/shas/Temura",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9853",
+   "url": "https://kolavrohom.com/shas/Kerisus",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9854",
+   "url": "https://kolavrohom.com/shas/Meilah",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9855",
+   "url": "https://kolavrohom.com/shas/Niddah",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 02 (Claude Code Local): Yiddish stated by the provider (Kol Avrohom) on the series page"
+  },
+  {
+   "resourceId": "R9918",
+   "url": "https://alldaf.org/p/207974",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9919",
+   "url": "https://alldaf.org/p/136452",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9920",
+   "url": "https://alldaf.org/p/136440",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9921",
+   "url": "https://alldaf.org/p/136509",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9922",
+   "url": "https://alldaf.org/p/208326",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9923",
+   "url": "https://alldaf.org/p/144938",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9924",
+   "url": "https://alldaf.org/p/145189",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9925",
+   "url": "https://alldaf.org/p/145174",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9926",
+   "url": "https://alldaf.org/p/208452",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9927",
+   "url": "https://alldaf.org/p/151538",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9928",
+   "url": "https://alldaf.org/p/151879",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9929",
+   "url": "https://alldaf.org/p/151888",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9930",
+   "url": "https://alldaf.org/p/209484",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9931",
+   "url": "https://alldaf.org/p/163797",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9932",
+   "url": "https://alldaf.org/p/164245",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9933",
+   "url": "https://alldaf.org/p/164109",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9934",
+   "url": "https://alldaf.org/p/209895",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9935",
+   "url": "https://alldaf.org/p/173001",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9936",
+   "url": "https://alldaf.org/p/172999",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9937",
+   "url": "https://alldaf.org/p/211353",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9938",
+   "url": "https://alldaf.org/p/183773",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9939",
+   "url": "https://alldaf.org/p/184475",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9940",
+   "url": "https://alldaf.org/p/183931",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9941",
+   "url": "https://alldaf.org/p/214207",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9942",
+   "url": "https://alldaf.org/p/192020",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9943",
+   "url": "https://alldaf.org/p/191862",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9944",
+   "url": "https://alldaf.org/p/214729",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9945",
+   "url": "https://alldaf.org/p/195354",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9946",
+   "url": "https://alldaf.org/p/195298",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9947",
+   "url": "https://alldaf.org/p/195351",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9948",
+   "url": "https://alldaf.org/p/223043",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9949",
+   "url": "https://alldaf.org/p/200082",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9950",
+   "url": "https://alldaf.org/p/200020",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9951",
+   "url": "https://alldaf.org/p/200131",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9952",
+   "url": "https://alldaf.org/p/223215",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9953",
+   "url": "https://alldaf.org/p/203856",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9954",
+   "url": "https://alldaf.org/p/204102",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9955",
+   "url": "https://alldaf.org/p/203735",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9956",
+   "url": "https://alldaf.org/p/208936",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9957",
+   "url": "https://alldaf.org/p/206822",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9958",
+   "url": "https://alldaf.org/p/206751",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9959",
+   "url": "https://alldaf.org/p/206904",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9960",
+   "url": "https://alldaf.org/p/206861",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9961",
+   "url": "https://alldaf.org/p/209714",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9962",
+   "url": "https://alldaf.org/p/209534",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9963",
+   "url": "https://alldaf.org/p/209801",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9964",
+   "url": "https://alldaf.org/p/209970",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9965",
+   "url": "https://alldaf.org/p/209862",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9966",
+   "url": "https://alldaf.org/p/220837",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9967",
+   "url": "https://alldaf.org/p/220297",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9968",
+   "url": "https://alldaf.org/p/220712",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9969",
+   "url": "https://alldaf.org/p/221053",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9970",
+   "url": "https://alldaf.org/p/220836",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9971",
+   "url": "https://alldaf.org/p/226564",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9972",
+   "url": "https://alldaf.org/p/226220",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9973",
+   "url": "https://alldaf.org/p/226524",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9974",
+   "url": "https://alldaf.org/p/226818",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9975",
+   "url": "https://alldaf.org/p/226509",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9976",
+   "url": "https://alldaf.org/p/233273",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9977",
+   "url": "https://alldaf.org/p/233042",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9978",
+   "url": "https://alldaf.org/p/233312",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9979",
+   "url": "https://alldaf.org/p/233570",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9980",
+   "url": "https://alldaf.org/p/233346",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9981",
+   "url": "https://alldaf.org/p/237923",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9982",
+   "url": "https://alldaf.org/p/237591",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9983",
+   "url": "https://alldaf.org/p/237842",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9984",
+   "url": "https://alldaf.org/p/241485",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9985",
+   "url": "https://alldaf.org/p/237847",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9986",
+   "url": "https://alldaf.org/p/242273",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9987",
+   "url": "https://alldaf.org/p/242097",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9988",
+   "url": "https://alldaf.org/p/242285",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9989",
+   "url": "https://alldaf.org/p/242270",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9990",
+   "url": "https://alldaf.org/p/245019",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9991",
+   "url": "https://alldaf.org/p/244821",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9992",
+   "url": "https://alldaf.org/p/245224",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9993",
+   "url": "https://alldaf.org/p/246186",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9994",
+   "url": "https://alldaf.org/p/245159",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9995",
+   "url": "https://alldaf.org/p/249319",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9996",
+   "url": "https://alldaf.org/p/248295",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9997",
+   "url": "https://alldaf.org/p/249299",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9998",
+   "url": "https://alldaf.org/p/249731",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R9999",
+   "url": "https://alldaf.org/p/249157",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10000",
+   "url": "https://alldaf.org/p/251179",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10001",
+   "url": "https://alldaf.org/p/250988",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10002",
+   "url": "https://alldaf.org/p/251159",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10003",
+   "url": "https://alldaf.org/p/251901",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10004",
+   "url": "https://alldaf.org/p/251143",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10005",
+   "url": "https://alldaf.org/p/253635",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10006",
+   "url": "https://alldaf.org/p/253360",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10007",
+   "url": "https://alldaf.org/p/253588",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10008",
+   "url": "https://alldaf.org/p/253486",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10009",
+   "url": "https://alldaf.org/p/253600",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10010",
+   "url": "https://alldaf.org/p/257132",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10011",
+   "url": "https://alldaf.org/p/256825",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10012",
+   "url": "https://alldaf.org/p/257113",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10013",
+   "url": "https://alldaf.org/p/257067",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10014",
+   "url": "https://alldaf.org/p/259488",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10015",
+   "url": "https://alldaf.org/p/259382",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10016",
+   "url": "https://alldaf.org/p/259464",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10017",
+   "url": "https://alldaf.org/p/259360",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10018",
+   "url": "https://alldaf.org/p/261009",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10019",
+   "url": "https://alldaf.org/p/260968",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10020",
+   "url": "https://alldaf.org/p/260989",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10021",
+   "url": "https://alldaf.org/p/261336",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10022",
+   "url": "https://alldaf.org/p/260938",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10023",
+   "url": "https://alldaf.org/p/267422",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10024",
+   "url": "https://alldaf.org/p/267263",
+   "language": "yi",
+   "languages": null,
+   "roles": {
+    "yi": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10025",
+   "url": "https://alldaf.org/p/267164",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  },
+  {
+   "resourceId": "R10026",
+   "url": "https://alldaf.org/p/267317",
+   "language": "en",
+   "languages": null,
+   "roles": {
+    "en": "original"
+   },
+   "partial": {},
+   "evidence": "TL-MEDIA-02 batch 03 (Claude Code Local, 2026-12-22): language read from the lesson page transcript"
+  }
+ ]
+}

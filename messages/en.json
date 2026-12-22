@@ -75,6 +75,25 @@
     "themeToDark": "Switch to dark mode",
     "themeToLight": "Switch to light mode"
   },
+  "InAppNotifications": {
+    "bell": "Notifications",
+    "bellWithCount": "Notifications, {count, plural, one {# needs your attention} other {# need your attention}}",
+    "bellUnavailable": "Notifications unavailable",
+    "title": "Notifications",
+    "needsTitle": "Needs your attention",
+    "requestRow": "{name} sent you a Chavrusa request.",
+    "messageRow": "{count, plural, one {1 new message from {name}} other {# new messages from {name}}}",
+    "sessionRow": "{name} proposed a learning time.",
+    "upcomingTitle": "Upcoming sessions",
+    "upcomingRow": "Learning with {name}, {time}",
+    "caughtUp": "You're all caught up.",
+    "browse": "Browse Chavrusas",
+    "noUpcoming": "No sessions in the next seven days.",
+    "error": "We couldn't load your notifications. Please try again.",
+    "retry": "Try again",
+    "settings": "Notification settings",
+    "newItem": "New"
+  },
   "Auth": {
     "loginTitle": "Welcome back",
     "signupTitle": "Create your account",
@@ -358,7 +377,9 @@
     "nearExcluded": "{count, plural, =1 {# learner was left out of this distance search} other {# learners were left out of this distance search}} because their city isn't one we can place on the map.",
     "withinMiles": "Within {miles} mi",
     "nSelected": "{count, plural, =1 {# selected} other {# selected}}",
+    "showMore": "Show more",
     "resultCount": "{count, plural, =1 {# person fits your filters} other {# people fit your filters}}",
+    "resultCountApprox": "About {count, number} people fit your filters",
     "filteringBy": "Filtering by",
     "removeFilter": "Remove this filter",
     "clearAll": "Clear all",
@@ -387,6 +408,7 @@
     "send": "Send request"
   },
   "Requests": {
+    "loadFailed": "We couldn't load this section.",
     "title": "Your chavrusas",
     "incomingTitle": "Waiting for your answer",
     "outgoingTitle": "Requests you've sent",
@@ -479,6 +501,8 @@
     "reportRateLimited": "You filed a report on this user recently. Please wait a little before filing another report on this user."
   },
   "Admin": {
+    "queueLoadFailed": "Some queue counts couldn't be loaded.",
+    "unavailable": "Unavailable",
     "reportsTitle": "Reports",
     "noReports": "No reports filed.",
     "unknownUser": "Unknown user",
@@ -1098,6 +1122,10 @@
     "locDiaspora": "Outside Israel",
     "locIsrael": "In Israel",
     "weekLabel": "Week starts on",
+    "tzSearch": "Search time zones",
+    "tzSuggest": "Use this device’s time zone:",
+    "locationHint": "The Torah learning calendar you follow. This is separate from where you are and from your time zone.",
+    "weekHint": "The first day of your week. This does not change Torah learning schedules.",
     "weekSunday": "Sunday",
     "weekMonday": "Monday",
     "saveSettings": "Save settings",

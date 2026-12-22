@@ -70,7 +70,7 @@ export default async function ShelfPage({ params, searchParams }: Props) {
     <div className="library-parchment pb-16">
       <LearningHeader active="shelf" title={t("shelfTitle")} intro={t("shelfIntro")} />
       <div className="mx-auto max-w-4xl px-6 sm:px-10">
-        <div className="-mt-5 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.09)]">
+        <div className="mt-3 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)]">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("statusLabel")}>
             {statusChips.map((c) => (
               <Link key={c.label} href={qs({ status: c.id, page: 1 })} aria-current={status === c.id ? "true" : undefined} className={chip(status === c.id)}>
@@ -86,7 +86,7 @@ export default async function ShelfPage({ params, searchParams }: Props) {
           </div>
         </div>
 
-        <p className="mt-6 text-[15.5px] text-[#55657c]">{t("itemCount", { count: shown.length })}</p>
+        <p className="mt-3 text-[14.5px] text-[#55657c]">{t("itemCount", { count: shown.length })}</p>
         <div className="mt-3">
           {entries.length ? (
             <ShelfList entries={entries} labels={labels} locale={locale} />

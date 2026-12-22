@@ -258,7 +258,7 @@ export default function MatchDetailView({
 
         {/* ── When, and what you are saying ─────────────────────────── */}
         <div className="flex min-w-0 flex-col gap-8">
-          <section className="flex flex-col gap-1">
+          <section id="sessions" className="flex scroll-mt-20 flex-col gap-1">
             <div className="flex items-baseline gap-2.5 border-t-2 border-brass pt-3">
               <h2 className="text-[17px] font-semibold">{t("sessionsTitle")}</h2>
               <span
@@ -306,13 +306,15 @@ export default function MatchDetailView({
             />
           )}
 
-          <MessageThread
-            key={`${requestId}:${viewerId}`}
-            requestId={requestId}
-            initialMessages={messages}
-            viewerId={viewerId}
-            partnerName={otherName}
-          />
+          <div id="messages" className="scroll-mt-20">
+            <MessageThread
+              key={`${requestId}:${viewerId}`}
+              requestId={requestId}
+              initialMessages={messages}
+              viewerId={viewerId}
+              partnerName={otherName}
+            />
+          </div>
         </div>
 
         {/*

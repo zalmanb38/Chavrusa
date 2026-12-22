@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { publicMemberCount } from "@/lib/public-counts";
 
 const LAUNCH_GOAL = 100;
 
@@ -22,8 +22,7 @@ export type LaunchProgressData = {
  */
 export const getLaunchProgress = cache(
   async (): Promise<LaunchProgressData | null> => {
-    const supabase = await createClient();
-    const { data, error } = await supabase.rpc("active_member_count");
+    const { data, error } = await publicMemberCount();
 
     if (error) {
       console.error("Member count unavailable", error);
