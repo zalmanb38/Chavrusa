@@ -24,17 +24,29 @@ export default function BrowseMapView({
   profiles,
   currentUserId,
   viewerTopics,
+  viewerCity,
+  placeFiltered,
   connectStatuses,
   photoUrls,
 }: {
   profiles: Profile[];
   currentUserId: string;
   viewerTopics: readonly string[];
+  viewerCity: [number, number] | null;
+  placeFiltered: boolean;
   connectStatuses: Record<string, ConnectInfo>;
   /** Signed photo URLs by owner id, for the people who made theirs public. */
   photoUrls: Record<string, string>;
 }) {
   const t = useTranslations("Map");
+  const browse = useTranslations("Browse");
+  const [all, setAll] = useState(false);
+  const [revision, setRevision] = useState(0);
+  function frame(worldwide: boolean) {
+    setAll(worldwide);
+    setRevision((value) => value + 1);
+  }
+  const local = !!viewerCity && !placeFiltered && !all;
   const tLocation = useTranslations("Location");
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -71,6 +83,12 @@ export default function BrowseMapView({
         {t("intro", { min: MIN_CLUSTER })}
       </p>
 
+      {viewerCity && !placeFiltered && clusters.length > 0 && (
+        <div className="flex flex-wrap gap-3" role="group" aria-label={t("mapView")}>
+          <button type="button" aria-pressed={local} onClick={() => frame(false)} className="min-h-11 rounded border px-3 aria-pressed:font-bold">{browse("filterNear")}</button>
+          <button type="button" aria-pressed={!local} onClick={() => frame(true)} className="min-h-11 rounded border px-3 aria-pressed:font-bold">{browse("all")}</button>
+        </div>
+      )}
       {clusters.length === 0 ? (
         <p className="rounded-2xl border border-border bg-surface p-5 text-sm text-muted">
           {t("noClusters")}
@@ -82,6 +100,8 @@ export default function BrowseMapView({
           detailLabel={t("mapFailedDetail")}
         >
           <BrowseMap
+            revision={revision}
+            city={local ? viewerCity : null}
             clusters={clusters}
             selectedId={selectedId}
             onSelect={(cluster) => setSelectedId(cluster.id)}

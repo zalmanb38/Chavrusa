@@ -7,11 +7,6 @@ import "leaflet/dist/leaflet.css";
 import { markerRadius, type Cluster } from "@/lib/browse-clusters";
 import { MARKER_COLORS, tileConfig } from "@/lib/map-tiles";
 
-/**
- * Frames the map on the clusters it's actually showing, and re-frames
- * when the filters change the set. Without this a map of Israel-only
- * results would still open on the whole Atlantic.
- */
 const DARK_SCHEME = "(prefers-color-scheme: dark)";
 
 function subscribeToColorScheme(onChange: () => void) {
@@ -39,12 +34,17 @@ const ZOOM_FOR: Record<Cluster["kind"], number> = {
   country: 4,
 };
 
-function FitToClusters({ clusters }: { clusters: Cluster[] }) {
+function FitToClusters({ clusters, city, revision }: { revision: number; clusters: Cluster[]; city: [number, number] | null }) {
   const map = useMap();
-  // Refit on a genuine change of markers, not on every parent re-render.
-  const signature = clusters.map((c) => c.id).sort().join("|");
-
+  // Place changes remount the view. Other marker updates must not undo
+  // manual zoom or pan. A deliberate camera command can always reframe.
+  const lat = city?.[0];
+  const lng = city?.[1];
   useEffect(() => {
+    if (lat !== undefined && lng !== undefined) {
+      map.setView([lat, lng], 11);
+      return;
+    }
     if (clusters.length === 0) return;
     if (clusters.length === 1) {
       // One marker says nothing about how much ground it covers, so the
@@ -57,21 +57,25 @@ function FitToClusters({ clusters }: { clusters: Cluster[] }) {
       clusters.map((c) => [c.lat, c.lng] as [number, number]),
       { padding: [48, 48], maxZoom: 11 },
     );
-    // signature stands in for the cluster set; map identity is stable.
+    // Read the current clusters only when framing is requested.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [signature, map]);
+  }, [revision, lat, lng, map]);
 
   return null;
 }
 
 export default function BrowseMap({
   clusters,
+  revision,
   selectedId,
+  city,
   onSelect,
   labelFor,
 }: {
   clusters: Cluster[];
+  revision: number;
   selectedId: string | null;
+  city: [number, number] | null;
   onSelect: (cluster: Cluster) => void;
   labelFor: (cluster: Cluster) => string;
 }) {
@@ -102,7 +106,7 @@ export default function BrowseMap({
         style={{ height: "min(65vh, 520px)", width: "100%" }}
       >
         <TileLayer key={tiles.url} url={tiles.url} attribution={tiles.attribution} />
-        <FitToClusters clusters={clusters} />
+        <FitToClusters clusters={clusters} city={city} revision={revision} />
 
         {clusters.map((cluster) => {
           const selected = cluster.id === selectedId;

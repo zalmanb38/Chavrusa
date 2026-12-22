@@ -1241,6 +1241,278 @@
   "W0815": {
    "fp": "6b796f4c1880cd39",
    "label": "Sichos Kodesh"
+  },
+  "W0900": {
+   "fp": "62f688dbbf128742",
+   "label": "Sefer HaChinuch"
+  },
+  "W0901": {
+   "fp": "127bc8eb4e9650ba",
+   "label": "Midrash Tehillim"
+  },
+  "W0902": {
+   "fp": "aaad7ff92a61aa7c",
+   "label": "Pesikta DeRav Kahana"
+  },
+  "W0903": {
+   "fp": "4e85782afe8dcd11",
+   "label": "Pirkei DeRabbi Eliezer"
+  },
+  "W0904": {
+   "fp": "0dd72b9c3f69988f",
+   "label": "Seder Olam Rabbah"
+  },
+  "W0905": {
+   "fp": "bde2a1a9957527d9",
+   "label": "Seder Olam Zutta"
+  },
+  "W0906": {
+   "fp": "b786247704f2e6f0",
+   "label": "Tanna DeVei Eliyahu Rabbah"
+  },
+  "W0907": {
+   "fp": "f329ee6511e2ab28",
+   "label": "Tanna DeVei Eliyahu Zuta"
+  },
+  "W0908": {
+   "fp": "327267abf0781ef9",
+   "label": "Yalkut Shimoni on Torah"
+  },
+  "W0909": {
+   "fp": "db2316545ccc684b",
+   "label": "Yalkut Shimoni on Nach"
+  },
+  "W0910": {
+   "fp": "073db288274ccb35",
+   "label": "Ein Yaakov"
+  },
+  "W0911": {
+   "fp": "c7e176163ff840b7",
+   "label": "Aggados Bereishis"
+  },
+  "W0912": {
+   "fp": "c96569d982eeb73d",
+   "label": "Bereishis Rabbasi"
+  },
+  "W0913": {
+   "fp": "f5f6b19ae9fde9a6",
+   "label": "Midrash Lekach Tov"
+  },
+  "W0914": {
+   "fp": "82e089d7de8f3a9e",
+   "label": "Midrash Sechel Tov"
+  },
+  "W0915": {
+   "fp": "aff6f3b3e7cd8821",
+   "label": "Tomer Devorah"
+  },
+  "W0916": {
+   "fp": "91d518f0f0029a8b",
+   "label": "Nefesh HaChaim"
+  },
+  "W0917": {
+   "fp": "2933fd046d1ba0ad",
+   "label": "Derech Hashem"
+  },
+  "W0918": {
+   "fp": "35564c5dcb5203da",
+   "label": "Kuzari"
+  },
+  "W0919": {
+   "fp": "87ef50c8ae60bbac",
+   "label": "Etz Chaim (Arizal)"
+  },
+  "W0920": {
+   "fp": "73a6fbbee21f77f3",
+   "label": "Pri Etz Chaim"
+  },
+  "W0921": {
+   "fp": "e2bef93f16c62019",
+   "label": "Sefer HaBahir"
+  },
+  "W0922": {
+   "fp": "c4b82732cb9e7ffa",
+   "label": "Reshis Chochmah"
+  },
+  "W0923": {
+   "fp": "b95042c1de31d036",
+   "label": "Shaarei Orah (Gikatilla)"
+  },
+  "W0924": {
+   "fp": "a3b75f65c146301b",
+   "label": "Zohar Chadash"
+  },
+  "W0925": {
+   "fp": "b1058334af6be8a4",
+   "label": "Tzofnas Paneach (R. Yaakov Yosef of Polonne)"
+  },
+  "W0926": {
+   "fp": "9df3b00818ea5790",
+   "label": "Tzafnas Paneach (Rogatchover Gaon)"
+  },
+  "W0927": {
+   "fp": "a5e5b0101fd63f2e",
+   "label": "Kedushas Levi"
+  },
+  "W0928": {
+   "fp": "e4c075f6aa1e59a0",
+   "label": "Me'or Einayim"
+  },
+  "W0929": {
+   "fp": "9ee340aa53f306b2",
+   "label": "Toldos Yaakov Yosef"
+  },
+  "W0930": {
+   "fp": "59bde8cbb4163b26",
+   "label": "Degel Machaneh Efraim"
+  },
+  "W0931": {
+   "fp": "359565ace5223314",
+   "label": "Ohev Yisrael"
+  },
+  "W0932": {
+   "fp": "dc0fc4346ad69ec2",
+   "label": "Bnei Yissaschar"
+  },
+  "W0933": {
+   "fp": "f27e87e54bc7ef5f",
+   "label": "Shem MiShmuel"
+  },
+  "W0934": {
+   "fp": "96a10a5a745c299f",
+   "label": "Sefas Emes"
+  },
+  "W0935": {
+   "fp": "21227e2e27ea065c",
+   "label": "Mei HaShiloach"
+  },
+  "W0936": {
+   "fp": "939ca10c6b3f94a7",
+   "label": "Tzidkas HaTzadik"
+  },
+  "W0937": {
+   "fp": "38940718614869a2",
+   "label": "Pri Tzadik"
+  },
+  "W0938": {
+   "fp": "a97ae92fba9588a8",
+   "label": "Maor VaShemesh"
+  },
+  "W0939": {
+   "fp": "d5223e34e3281c86",
+   "label": "Likkutei Halachos"
+  },
+  "W0940": {
+   "fp": "59d9c2d57ef384aa",
+   "label": "Sippurei Maasiyos"
+  },
+  "W0941": {
+   "fp": "5b5a4a0464093298",
+   "label": "Esh Kodesh"
+  },
+  "W0942": {
+   "fp": "cebeb8dc5a4c0af8",
+   "label": "Pardes Rimonim"
+  },
+  "W0943": {
+   "fp": "2f69b7a3bbda8aea",
+   "label": "Shaar HaGilgulim"
+  },
+  "W0944": {
+   "fp": "52cf0302e33aaec3",
+   "label": "Shaar HaKavanos"
+  },
+  "W0945": {
+   "fp": "ab5e799d61c363d6",
+   "label": "Shaar Ruach HaKodesh"
+  },
+  "W0946": {
+   "fp": "f263691ba83e47bf",
+   "label": "Derech Etz Chaim (Ramchal)"
+  },
+  "W0947": {
+   "fp": "2ce6701be9f4dea8",
+   "label": "Daas Tevunos"
+  },
+  "W0948": {
+   "fp": "464b679d32aab94e",
+   "label": "Sefer HaIkarim"
+  },
+  "W0949": {
+   "fp": "f707890e5ef76c18",
+   "label": "Emunos VeDeos"
+  },
+  "W0950": {
+   "fp": "625a9b6ac84378ea",
+   "label": "Akeidas Yitzchak"
+  },
+  "W0951": {
+   "fp": "a7806022e1c633bb",
+   "label": "Netivos Olam"
+  },
+  "W0952": {
+   "fp": "abb32676e61f7d61",
+   "label": "Pele Yoetz"
+  },
+  "W0953": {
+   "fp": "10e978367aa8aae5",
+   "label": "Shenei Luchos HaBris"
+  },
+  "W0954": {
+   "fp": "d0b0d7f6ba17d09d",
+   "label": "Cheshbon HaNefesh"
+  },
+  "W0955": {
+   "fp": "21afaa8409cb9199",
+   "label": "Orchos Chaim LeHoRosh"
+  },
+  "W0956": {
+   "fp": "aaec3f03182fc8db",
+   "label": "Sefer HaYashar (Ethical Work)"
+  },
+  "W0957": {
+   "fp": "025ba5957e24e66e",
+   "label": "Iggeres HaRamban"
+  },
+  "W0958": {
+   "fp": "1d89d945e6ee3b71",
+   "label": "Kav HaYashar"
+  },
+  "W0959": {
+   "fp": "27bc4e135631249a",
+   "label": "Sefer Chasidim"
+  },
+  "W0960": {
+   "fp": "b98b653458de7a4e",
+   "label": "Menoras HaMaor (Rabbi Yisrael Alnakar)"
+  },
+  "W0961": {
+   "fp": "f42c3187c55d56f7",
+   "label": "Sefer HaMitzvos HaKatzar"
+  },
+  "W0962": {
+   "fp": "f232b9c3d152db0f",
+   "label": "Sefer Mitzvos Gadol"
+  },
+  "W0963": {
+   "fp": "ae626f3714b87359",
+   "label": "Sefer Yereim"
+  },
+  "W0964": {
+   "fp": "cef901fd7e6d3321",
+   "label": "Sefer Charedim"
+  },
+  "W0965": {
+   "fp": "312d4ce3c741984c",
+   "label": "Ta'amei HaMinhagim"
+  },
+  "W0966": {
+   "fp": "5862315f715bb6ad",
+   "label": "Ahavas Chesed"
+  },
+  "W0967": {
+   "fp": "95e1a085ce001cbc",
+   "label": "Sefer Mitzvos Katan"
   }
  },
  "resources": {
@@ -24563,6 +24835,2026 @@
   "R7738": {
    "fp": "ff852da6e5adafe3",
    "label": "Chabad.org: On the Essence of Chassidus (Chabad.org)"
+  },
+  "R7800": {
+   "fp": "4a3d9a5c8b9f2bc8",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 1 (Chabad.org)"
+  },
+  "R7801": {
+   "fp": "9451cda05b661d99",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 2 (Chabad.org)"
+  },
+  "R7802": {
+   "fp": "c0708494d196013c",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 3 (Chabad.org)"
+  },
+  "R7803": {
+   "fp": "23e55c4ecb9ebd8e",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 4 (Chabad.org)"
+  },
+  "R7804": {
+   "fp": "06d579feafc50fd7",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 5 (Chabad.org)"
+  },
+  "R7805": {
+   "fp": "3501195deee9471a",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 6 (Chabad.org)"
+  },
+  "R7806": {
+   "fp": "107b901885d37fd0",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 7 (Chabad.org)"
+  },
+  "R7807": {
+   "fp": "b3597e433ad8e35d",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 8 (Chabad.org)"
+  },
+  "R7808": {
+   "fp": "333bfbd47321d981",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 9 (Chabad.org)"
+  },
+  "R7809": {
+   "fp": "dd18058e9676a06d",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 10 (Chabad.org)"
+  },
+  "R7810": {
+   "fp": "f86fffda6570c8f6",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 11 (Chabad.org)"
+  },
+  "R7811": {
+   "fp": "c9900103592c8ef6",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 12 (Chabad.org)"
+  },
+  "R7812": {
+   "fp": "c9682642119067fc",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 13 (Chabad.org)"
+  },
+  "R7813": {
+   "fp": "7bd490b0dc288a28",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 14 (Chabad.org)"
+  },
+  "R7814": {
+   "fp": "fc2377592942a953",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 15 (Chabad.org)"
+  },
+  "R7815": {
+   "fp": "fe4ac803689eaf3f",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 16 (Chabad.org)"
+  },
+  "R7816": {
+   "fp": "a79ac8cfe950018f",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 17 (Chabad.org)"
+  },
+  "R7817": {
+   "fp": "1bb054e79a2519f6",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 18 (Chabad.org)"
+  },
+  "R7818": {
+   "fp": "b87b076ecb92b0b1",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 19 (Chabad.org)"
+  },
+  "R7819": {
+   "fp": "bb59543d28e669aa",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 20 (Chabad.org)"
+  },
+  "R7820": {
+   "fp": "80bee77c5a9c02f7",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 21 (Chabad.org)"
+  },
+  "R7821": {
+   "fp": "472b5a98d21fa99e",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 22 (Chabad.org)"
+  },
+  "R7822": {
+   "fp": "f88e3dc465ed4431",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 23 (Chabad.org)"
+  },
+  "R7823": {
+   "fp": "086e27d938838129",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 24 (Chabad.org)"
+  },
+  "R7824": {
+   "fp": "09a4e6b862ea8fb1",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 25 (Chabad.org)"
+  },
+  "R7825": {
+   "fp": "1b837617e721b697",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 26 (Chabad.org)"
+  },
+  "R7826": {
+   "fp": "2fa5e5d10c400bc8",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 27 (Chabad.org)"
+  },
+  "R7827": {
+   "fp": "34cd4da49757bff4",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 28 (Chabad.org)"
+  },
+  "R7828": {
+   "fp": "36c970d4bdc95e19",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 29 (Chabad.org)"
+  },
+  "R7829": {
+   "fp": "645640faee29439a",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 30 (Chabad.org)"
+  },
+  "R7830": {
+   "fp": "765a2a20221d8a92",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 31 (Chabad.org)"
+  },
+  "R7831": {
+   "fp": "2f82a2044cfe5f92",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 32 (Chabad.org)"
+  },
+  "R7832": {
+   "fp": "1047b6825ceda470",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 33 (Chabad.org)"
+  },
+  "R7833": {
+   "fp": "acffb60882d97eff",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 34 (Chabad.org)"
+  },
+  "R7834": {
+   "fp": "eaf8ffbf2e857bbd",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 35 (Chabad.org)"
+  },
+  "R7835": {
+   "fp": "9f47089d19c19e70",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 36 (Chabad.org)"
+  },
+  "R7836": {
+   "fp": "e0942dfd5e55cae0",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 37 (Chabad.org)"
+  },
+  "R7837": {
+   "fp": "9c632afc8b4519c4",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 38 (Chabad.org)"
+  },
+  "R7838": {
+   "fp": "a809e69f92fbc5f8",
+   "label": "Chabad.org: Likkutei Sichos — Chelek 39 (Chabad.org)"
+  },
+  "R7839": {
+   "fp": "04e81b40e67ac99c",
+   "label": "Chabad.org: Selections from Likkutei Sichos — English (Chabad.org)"
+  },
+  "R7840": {
+   "fp": "b1a40c505f4f9059",
+   "label": "Chabad.org: Sichos Kodesh — תש\"י (Chabad.org)"
+  },
+  "R7841": {
+   "fp": "1f0c4a02c150b3ff",
+   "label": "Chabad.org: Sichos Kodesh — תשי\"א (Chabad.org)"
+  },
+  "R7842": {
+   "fp": "c8cbbc9dfc3b3fc2",
+   "label": "Chabad.org: Sichos Kodesh — תשי\"ב (Chabad.org)"
+  },
+  "R7843": {
+   "fp": "962ed75a105aaae9",
+   "label": "Chabad.org: Sichos Kodesh — תשי\"ג (Chabad.org)"
+  },
+  "R7844": {
+   "fp": "ff1266d89f3f5c26",
+   "label": "Chabad.org: Sichos Kodesh — תשי\"ד (Chabad.org)"
+  },
+  "R7845": {
+   "fp": "d7237e6d7e5476da",
+   "label": "Chabad.org: Sichos Kodesh — תשט\"ו (Chabad.org)"
+  },
+  "R7846": {
+   "fp": "85b6772222d0a3cc",
+   "label": "Chabad.org: Sichos Kodesh — תשט\"ז (Chabad.org)"
+  },
+  "R7847": {
+   "fp": "c3dd41f40346ba32",
+   "label": "Chabad.org: Sichos Kodesh — תשי\"ז (Chabad.org)"
+  },
+  "R7848": {
+   "fp": "2aef2d0f04f5c949",
+   "label": "Chabad.org: Sichos Kodesh — תשי\"ח (Chabad.org)"
+  },
+  "R7849": {
+   "fp": "f0f3a8931113505f",
+   "label": "Chabad.org: Sichos Kodesh — תשי\"ט (Chabad.org)"
+  },
+  "R7850": {
+   "fp": "6b3715506f4bc41a",
+   "label": "Chabad.org: Sichos Kodesh — תש\"כ (Chabad.org)"
+  },
+  "R7851": {
+   "fp": "3639648ba5966567",
+   "label": "Chabad.org: Sichos Kodesh — תשכ\"א (Chabad.org)"
+  },
+  "R7852": {
+   "fp": "42b1f1b4fb49acb5",
+   "label": "Chabad.org: Sichos Kodesh — תשכ\"ב (Chabad.org)"
+  },
+  "R7853": {
+   "fp": "9c3a67d5ad22ad6e",
+   "label": "Chabad.org: Sichos Kodesh — תשכ\"ג (Chabad.org)"
+  },
+  "R7854": {
+   "fp": "2e4561bbfed417dc",
+   "label": "Chabad.org: Sichos Kodesh — תשכ\"ד (Chabad.org)"
+  },
+  "R7855": {
+   "fp": "5da748bd68e34726",
+   "label": "Chabad.org: Sichos Kodesh — תשכ\"ה (Chabad.org)"
+  },
+  "R7856": {
+   "fp": "aaa73cb8b4a03bf3",
+   "label": "Chabad.org: Sichos Kodesh — תשכ\"ו (Chabad.org)"
+  },
+  "R7857": {
+   "fp": "252a00cd6703b5bf",
+   "label": "Chabad.org: Sichos Kodesh — תשכ\"ז (Chabad.org)"
+  },
+  "R7858": {
+   "fp": "670c4d80befb0b0f",
+   "label": "Chabad.org: Sichos Kodesh — תשכ\"ח (Chabad.org)"
+  },
+  "R7859": {
+   "fp": "d8b1a079969bc153",
+   "label": "Chabad.org: Sichos Kodesh — תשכ\"ט (Chabad.org)"
+  },
+  "R7860": {
+   "fp": "0e5ecdc0273103fd",
+   "label": "Chabad.org: Sichos Kodesh — תש\"ל (Chabad.org)"
+  },
+  "R7861": {
+   "fp": "bb519e130a08acc1",
+   "label": "Chabad.org: Sichos Kodesh — תשל\"א (Chabad.org)"
+  },
+  "R7862": {
+   "fp": "62ac3762e8979215",
+   "label": "Chabad.org: Sichos Kodesh — תשל\"ב (Chabad.org)"
+  },
+  "R7863": {
+   "fp": "0d4b9190cfdee007",
+   "label": "Chabad.org: Sichos Kodesh — תשל\"ג (Chabad.org)"
+  },
+  "R7864": {
+   "fp": "fa13f9929ef51470",
+   "label": "Chabad.org: Sichos Kodesh — תשל\"ד (Chabad.org)"
+  },
+  "R7865": {
+   "fp": "207b9d52a745c189",
+   "label": "Chabad.org: Sichos Kodesh — תשל\"ה (Chabad.org)"
+  },
+  "R7866": {
+   "fp": "ad6314dd30f4cb1d",
+   "label": "Chabad.org: Sichos Kodesh — תשל\"ו (Chabad.org)"
+  },
+  "R7867": {
+   "fp": "30bc12ce4c95ebf8",
+   "label": "Chabad.org: Sichos Kodesh — תשל\"ז (Chabad.org)"
+  },
+  "R7868": {
+   "fp": "983627fb49d17d8b",
+   "label": "Chabad.org: Sichos Kodesh — תשל\"ח (Chabad.org)"
+  },
+  "R7869": {
+   "fp": "147736845d0103a6",
+   "label": "Chabad.org: Sichos Kodesh — תשל\"ט (Chabad.org)"
+  },
+  "R7870": {
+   "fp": "04b52de2cf724377",
+   "label": "Chabad.org: Sichos Kodesh — תש\"מ (Chabad.org)"
+  },
+  "R7871": {
+   "fp": "60928f176748f12b",
+   "label": "Chabad.org: Sichos Kodesh — תשמ\"א (Chabad.org)"
+  },
+  "R7872": {
+   "fp": "e6b11b3ea7ccfb49",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תש\"י (Chabad.org)"
+  },
+  "R7873": {
+   "fp": "80b7c55564413826",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשי\"א (Chabad.org)"
+  },
+  "R7874": {
+   "fp": "f1bdee66b8fc78b4",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשי\"ב (Chabad.org)"
+  },
+  "R7875": {
+   "fp": "028305934801a153",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשי\"ג (Chabad.org)"
+  },
+  "R7876": {
+   "fp": "e35e60aaca6aa10c",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשי\"ד (Chabad.org)"
+  },
+  "R7877": {
+   "fp": "3c835f52d9b83391",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשט\"ו (Chabad.org)"
+  },
+  "R7878": {
+   "fp": "14726f0f25f124f5",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשט\"ז (Chabad.org)"
+  },
+  "R7879": {
+   "fp": "ec7eeca250a44167",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשי\"ז (Chabad.org)"
+  },
+  "R7880": {
+   "fp": "43fcbf953169f406",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשח\"י (Chabad.org)"
+  },
+  "R7881": {
+   "fp": "8f0957a7b2a7d478",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשי''ט (Chabad.org)"
+  },
+  "R7882": {
+   "fp": "74d9d97f00359d9d",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תש\"כ (Chabad.org)"
+  },
+  "R7883": {
+   "fp": "f51c1330806ce17c",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשכ\"א (Chabad.org)"
+  },
+  "R7884": {
+   "fp": "4473691cb573206d",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשכ\"ב (Chabad.org)"
+  },
+  "R7885": {
+   "fp": "b35f1f5e7e01cf66",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשכ\"ג (Chabad.org)"
+  },
+  "R7886": {
+   "fp": "4a3d1f5616b36889",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשכ\"ד (Chabad.org)"
+  },
+  "R7887": {
+   "fp": "43f7bbdaf7766a91",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשכ\"ה (Chabad.org)"
+  },
+  "R7888": {
+   "fp": "dcd0801e9330fc8c",
+   "label": "Chabad.org: Toras Menachem — התוועדוית תשכ\"ו (Chabad.org)"
+  },
+  "R7889": {
+   "fp": "7eef1a272a4a46bb",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשכ\"ז (Chabad.org)"
+  },
+  "R7890": {
+   "fp": "0774ff55075b4502",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשכ\"ח (Chabad.org)"
+  },
+  "R7891": {
+   "fp": "8765dc364ddf92c2",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשכ\"ט (Chabad.org)"
+  },
+  "R7892": {
+   "fp": "8c38c9c92cf06b94",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תש\"ל (Chabad.org)"
+  },
+  "R7893": {
+   "fp": "46f2130412adb255",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשל\"א (Chabad.org)"
+  },
+  "R7894": {
+   "fp": "2f134803b53f26c6",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשל\"ב (Chabad.org)"
+  },
+  "R7895": {
+   "fp": "8f97eb62d25c8199",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשל\"ג (Chabad.org)"
+  },
+  "R7896": {
+   "fp": "e17925eddf21d63e",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשל\"ד (Chabad.org)"
+  },
+  "R7897": {
+   "fp": "70e44f1a72a36f70",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשל\"ה (Chabad.org)"
+  },
+  "R7898": {
+   "fp": "c48b12ae48efdd5c",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשל\"ו (Chabad.org)"
+  },
+  "R7899": {
+   "fp": "411cfcdba004ff05",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשל\"ז (Chabad.org)"
+  },
+  "R7900": {
+   "fp": "307fbfbf1f18d800",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשמ\"א (Chabad.org)"
+  },
+  "R7901": {
+   "fp": "b3314ffd223754fd",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשמ\"ב (Chabad.org)"
+  },
+  "R7902": {
+   "fp": "f71f7182f6c6c708",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשמ\"ג (Chabad.org)"
+  },
+  "R7903": {
+   "fp": "98fbe2aff0f20942",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשד\"מ (Chabad.org)"
+  },
+  "R7904": {
+   "fp": "140142ef0e0dab27",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשמ\"ז (Chabad.org)"
+  },
+  "R7905": {
+   "fp": "e3bb221a4a2df166",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשמ\"ט (Chabad.org)"
+  },
+  "R7906": {
+   "fp": "5700ae0e0adc6a38",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תש\"נ (Chabad.org)"
+  },
+  "R7907": {
+   "fp": "03f53533e0177cf4",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תנש\"א (Chabad.org)"
+  },
+  "R7908": {
+   "fp": "ae93e48e2189ac9a",
+   "label": "Chabad.org: Toras Menachem — התוועדויות תשנ\"ב (Chabad.org)"
+  },
+  "R7909": {
+   "fp": "f22659e3224cbc5d",
+   "label": "Chabad.org: Toras Menachem — Hisvaaduyos (Chabad.org)"
+  },
+  "R7910": {
+   "fp": "3816d7a6052fd9f3",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — תשרי (Chabad.org)"
+  },
+  "R7911": {
+   "fp": "06e3dc722d09b4c8",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — חשון (Chabad.org)"
+  },
+  "R7912": {
+   "fp": "4ae4b27a41198be9",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — כסלו (Chabad.org)"
+  },
+  "R7913": {
+   "fp": "a1a3ecf0e3451eb4",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — טבת (Chabad.org)"
+  },
+  "R7914": {
+   "fp": "65b9c1cfc5b81921",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — שבט (Chabad.org)"
+  },
+  "R7915": {
+   "fp": "d7676eb52c8ca32d",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — אדר (Chabad.org)"
+  },
+  "R7916": {
+   "fp": "df99b750c51b5dab",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — ניסן (Chabad.org)"
+  },
+  "R7917": {
+   "fp": "cd6f2ad28f22e6e8",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — אייר (Chabad.org)"
+  },
+  "R7918": {
+   "fp": "d315cde3d891028a",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — סיון (Chabad.org)"
+  },
+  "R7919": {
+   "fp": "b648c4b3958045a4",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — תמוז (Chabad.org)"
+  },
+  "R7920": {
+   "fp": "20c4489f70255094",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — מנחם אב (Chabad.org)"
+  },
+  "R7921": {
+   "fp": "8bd6deaae4ab938b",
+   "label": "Chabad.org: Sefer HaMaamarim Melukat — אלול (Chabad.org)"
+  },
+  "R7922": {
+   "fp": "d5ff0f03592384b5",
+   "label": "Chabad.org: Lessons in Sefer HaMaamarim — English (Chabad.org)"
+  },
+  "R7923": {
+   "fp": "3d1a3777ed6da50a",
+   "label": "Chabad.org: Lessons in Sefer HaMaamarim — Festivals — English (Chabad.org)"
+  },
+  "R7924": {
+   "fp": "b29d11da773b9edd",
+   "label": "Chabad.org: Lessons in Sefer HaMaamarim — Wedding Discourses — English (Chabad.org)"
+  },
+  "R7925": {
+   "fp": "f4bb6454d0732f56",
+   "label": "Chabad.org: Igros Kodesh — כרך א (Chabad.org)"
+  },
+  "R7926": {
+   "fp": "983cc7a02de0dc1b",
+   "label": "Chabad.org: Igros Kodesh — כרך ב (Chabad.org)"
+  },
+  "R7927": {
+   "fp": "fa776b037e71d38a",
+   "label": "Chabad.org: Igros Kodesh — כרך ג (Chabad.org)"
+  },
+  "R7928": {
+   "fp": "85efb6669d82bb04",
+   "label": "Chabad.org: Igros Kodesh — כרך ד (Chabad.org)"
+  },
+  "R7929": {
+   "fp": "342fb895de8a1488",
+   "label": "Chabad.org: Igros Kodesh — כרך ה (Chabad.org)"
+  },
+  "R7930": {
+   "fp": "a37bc65700c63a2c",
+   "label": "Chabad.org: Igros Kodesh — כרך ו (Chabad.org)"
+  },
+  "R7931": {
+   "fp": "a6f4a95a71fb9d32",
+   "label": "Chabad.org: Igros Kodesh — כרך ז (Chabad.org)"
+  },
+  "R7932": {
+   "fp": "821645dffb5a0272",
+   "label": "Chabad.org: Igros Kodesh — כרך ח (Chabad.org)"
+  },
+  "R7933": {
+   "fp": "f70b9d58fefc30ea",
+   "label": "Chabad.org: Igros Kodesh — כרך ט (Chabad.org)"
+  },
+  "R7934": {
+   "fp": "823f14a3135ae57a",
+   "label": "Chabad.org: Igros Kodesh — כרך י (Chabad.org)"
+  },
+  "R7935": {
+   "fp": "fa84417df69e31c8",
+   "label": "Chabad.org: Igros Kodesh — כרך יא (Chabad.org)"
+  },
+  "R7936": {
+   "fp": "9ceed17a88a9f4c3",
+   "label": "Chabad.org: Igros Kodesh — כרך יב (Chabad.org)"
+  },
+  "R7937": {
+   "fp": "d60a6724318dd239",
+   "label": "Chabad.org: Igros Kodesh — כרך יג (Chabad.org)"
+  },
+  "R7938": {
+   "fp": "799202f7e10ae056",
+   "label": "Chabad.org: Igros Kodesh — כרך יד (Chabad.org)"
+  },
+  "R7939": {
+   "fp": "62fd40a08646a8a9",
+   "label": "Chabad.org: Igros Kodesh — כרך טו (Chabad.org)"
+  },
+  "R7940": {
+   "fp": "e607327187e64307",
+   "label": "Chabad.org: Igros Kodesh — כרך טז (Chabad.org)"
+  },
+  "R7941": {
+   "fp": "706c6c4fa4c32410",
+   "label": "Chabad.org: Igros Kodesh — כרך יז (Chabad.org)"
+  },
+  "R7942": {
+   "fp": "4d707cd52b1772e6",
+   "label": "Chabad.org: Igros Kodesh — כרך יח (Chabad.org)"
+  },
+  "R7943": {
+   "fp": "d4fd5af9f91d43ea",
+   "label": "Chabad.org: Igros Kodesh — כרך יט (Chabad.org)"
+  },
+  "R7944": {
+   "fp": "9ba7209fb0c96831",
+   "label": "Chabad.org: Igros Kodesh — כרך כ (Chabad.org)"
+  },
+  "R7945": {
+   "fp": "35ae663101affc8c",
+   "label": "Chabad.org: Igros Kodesh — כרך כא (Chabad.org)"
+  },
+  "R7946": {
+   "fp": "3ddbe8d732be5aca",
+   "label": "Chabad.org: Igros Kodesh — כרך כב (Chabad.org)"
+  },
+  "R7947": {
+   "fp": "54662a01e53bde08",
+   "label": "Chabad.org: Igros Kodesh — כרך כג (Chabad.org)"
+  },
+  "R7948": {
+   "fp": "930ac3f71741fcdd",
+   "label": "Chabad.org: Igros Kodesh — כרך כד (Chabad.org)"
+  },
+  "R7949": {
+   "fp": "acb1cc22416d88fd",
+   "label": "Chabad.org: Igros Kodesh — כרך כט (Chabad.org)"
+  },
+  "R7950": {
+   "fp": "7ba30df4a02d80ec",
+   "label": "Chabad.org: Igros Kodesh — כרך ל (Chabad.org)"
+  },
+  "R7951": {
+   "fp": "3e618ed05acd0b6d",
+   "label": "Chabad.org: Igros Kodesh — כרך לא (Chabad.org)"
+  },
+  "R7952": {
+   "fp": "7c37338c3a3efa96",
+   "label": "Chabad.org: Igros Kodesh — כרך לב (Chabad.org)"
+  },
+  "R7953": {
+   "fp": "afac501eafaed4c3",
+   "label": "Chabad.org: Igros Kodesh — כרך לג (Chabad.org)"
+  },
+  "R7954": {
+   "fp": "bbb040d928c1b020",
+   "label": "Chabad.org: Igros Kodesh — כרך לד (Chabad.org)"
+  },
+  "R7955": {
+   "fp": "8d0fc708fbacab32",
+   "label": "Chabad.org: Letters from the Rebbe: I Will Write It In Their Hearts (Chabad.org)"
+  },
+  "R7956": {
+   "fp": "49bc07181b5d0000",
+   "label": "Chabad.org: Hayom Yom — Hebrew and English (Chabad.org)"
+  },
+  "R7957": {
+   "fp": "fa8648aa860dd1ad",
+   "label": "Chabad.org: Sefer HaSichos 5698 — English (Chabad.org)"
+  },
+  "R7958": {
+   "fp": "e7f3fe773cb15770",
+   "label": "Chabad.org: Sefer HaSichos 5700 — English (Chabad.org)"
+  },
+  "R7959": {
+   "fp": "5602969c5cae0beb",
+   "label": "Chabad.org: Sefer HaSichos 5701 — English (Chabad.org)"
+  },
+  "R7960": {
+   "fp": "06c2c13b2741985a",
+   "label": "Chabad.org: Sefer HaSichos 5702 — English (Chabad.org)"
+  },
+  "R7961": {
+   "fp": "375484d4690a2968",
+   "label": "Chabad.org: Sefer HaSichos 5703 — English (Chabad.org)"
+  },
+  "R7962": {
+   "fp": "b0b60d7be2a3861e",
+   "label": "Chabad.org: Sefer HaSichos 5704 — English (Chabad.org)"
+  },
+  "R7963": {
+   "fp": "673abdf7795eec5c",
+   "label": "Chabad.org: Sefer HaSichos 5705 — English (Chabad.org)"
+  },
+  "R7965": {
+   "fp": "cc43fb2605873fdd",
+   "label": "Chabad.org: The Tree of Life — Kuntres Eitz HaChayim, English (Chabad.org)"
+  },
+  "R7966": {
+   "fp": "c06e26892d1aeda9",
+   "label": "Chabad.org: Lessons in Tanya — Part I — Likutei Amarim (Chabad.org)"
+  },
+  "R7967": {
+   "fp": "acb3140a52262a2e",
+   "label": "Chabad.org: Lessons in Tanya — Part II — Shaar HaYichud VeHaEmunah (Chabad.org)"
+  },
+  "R7968": {
+   "fp": "9e787b54e0c24440",
+   "label": "Chabad.org: Lessons in Tanya — Part III — Iggeres HaTeshuvah (Chabad.org)"
+  },
+  "R7969": {
+   "fp": "9773fdc45a479af7",
+   "label": "Chabad.org: Lessons in Tanya — Part IV — Iggeres HaKodesh (Chabad.org)"
+  },
+  "R7970": {
+   "fp": "ed899b4c761d10f0",
+   "label": "Chabad.org: Lessons in Tanya — Part V — Kuntres Acharon (Chabad.org)"
+  },
+  "R7971": {
+   "fp": "929acdff963c43d5",
+   "label": "Chabad.org: Tzava'at Harivash — English and Hebrew (Chabad.org)"
+  },
+  "R7972": {
+   "fp": "0a3f46c8182218ab",
+   "label": "Chabad.org: Shaarei Orah (Chabad.org)"
+  },
+  "R7973": {
+   "fp": "0cf26dc2da572879",
+   "label": "Chabad.org: Derech Mitzvosecha (Chabad.org)"
+  },
+  "R7974": {
+   "fp": "f7de758f87926020",
+   "label": "Chabad.org: Lessons in Derech Mitzvosecha — English and Hebrew (Chabad.org)"
+  },
+  "R7975": {
+   "fp": "4974d73fdba739d6",
+   "label": "Chabad.org: Talmud Bavli: Brachos (Chabad.org)"
+  },
+  "R7976": {
+   "fp": "beacad27882fdccf",
+   "label": "Chabad.org: Talmud Bavli: Shabbos (Chabad.org)"
+  },
+  "R7977": {
+   "fp": "736f01f037312b01",
+   "label": "Chabad.org: Talmud Bavli: Eruvin (Chabad.org)"
+  },
+  "R7978": {
+   "fp": "12266b5cb7539492",
+   "label": "Chabad.org: Talmud Bavli: Pesachim (Chabad.org)"
+  },
+  "R7979": {
+   "fp": "6c1e74ed0f9c162a",
+   "label": "Chabad.org: Talmud Bavli: Yoma (Chabad.org)"
+  },
+  "R7980": {
+   "fp": "b68ab9d76c020790",
+   "label": "Chabad.org: Talmud Bavli: Sukkah (Chabad.org)"
+  },
+  "R7981": {
+   "fp": "f8d937cd3f69de6b",
+   "label": "Chabad.org: Talmud Bavli: Beitzah (Chabad.org)"
+  },
+  "R7982": {
+   "fp": "0a69d9dfde1ba857",
+   "label": "Chabad.org: Talmud Bavli: Rosh Hashanah (Chabad.org)"
+  },
+  "R7983": {
+   "fp": "be2573cea3f3e821",
+   "label": "Chabad.org: Talmud Bavli: Taanis (Chabad.org)"
+  },
+  "R7984": {
+   "fp": "e5366b0dc6c32ac4",
+   "label": "Chabad.org: Talmud Bavli: Megillah (Chabad.org)"
+  },
+  "R7985": {
+   "fp": "23b3c548f1cacd6b",
+   "label": "Chabad.org: Talmud Bavli: Moed Katan (Chabad.org)"
+  },
+  "R7986": {
+   "fp": "3d00621eb5f08d55",
+   "label": "Chabad.org: Talmud Bavli: Chagigah (Chabad.org)"
+  },
+  "R7987": {
+   "fp": "0dcb03c75d4e9508",
+   "label": "Chabad.org: Talmud Bavli: Yevamos (Chabad.org)"
+  },
+  "R7988": {
+   "fp": "7e2f1e8171a9eb91",
+   "label": "Chabad.org: Talmud Bavli: Kesubos (Chabad.org)"
+  },
+  "R7989": {
+   "fp": "e87b1ee44a2af70b",
+   "label": "Chabad.org: Talmud Bavli: Nedarim (Chabad.org)"
+  },
+  "R7990": {
+   "fp": "d0236e465c95efdb",
+   "label": "Chabad.org: Talmud Bavli: Nazir (Chabad.org)"
+  },
+  "R7991": {
+   "fp": "47f0cc1899d99374",
+   "label": "Chabad.org: Talmud Bavli: Sotah (Chabad.org)"
+  },
+  "R7992": {
+   "fp": "8b3dcf2145a4f96f",
+   "label": "Chabad.org: Talmud Bavli: Gittin (Chabad.org)"
+  },
+  "R7993": {
+   "fp": "db2a9f00b9c18d89",
+   "label": "Chabad.org: Talmud Bavli: Kiddushin (Chabad.org)"
+  },
+  "R7994": {
+   "fp": "6a68f304209da4aa",
+   "label": "Chabad.org: Talmud Bavli: Bava Kamma (Chabad.org)"
+  },
+  "R7995": {
+   "fp": "85ea9e0ab2566096",
+   "label": "Chabad.org: Talmud Bavli: Bava Metzia (Chabad.org)"
+  },
+  "R7996": {
+   "fp": "e80bbb8f1650b177",
+   "label": "Chabad.org: Talmud Bavli: Bava Basra (Chabad.org)"
+  },
+  "R7997": {
+   "fp": "7cb8a01982af5c05",
+   "label": "Chabad.org: Talmud Bavli: Sanhedrin (Chabad.org)"
+  },
+  "R7998": {
+   "fp": "039f9a81248c2cd0",
+   "label": "Chabad.org: Talmud Bavli: Makkos (Chabad.org)"
+  },
+  "R7999": {
+   "fp": "3be20a13904af463",
+   "label": "Chabad.org: Talmud Bavli: Shevuos (Chabad.org)"
+  },
+  "R8000": {
+   "fp": "48dba44c3312de17",
+   "label": "Chabad.org: Talmud Bavli: Avodah Zarah (Chabad.org)"
+  },
+  "R8001": {
+   "fp": "79456769ff301351",
+   "label": "Chabad.org: Talmud Bavli: Horayos (Chabad.org)"
+  },
+  "R8002": {
+   "fp": "301e8f99a4c0ea4c",
+   "label": "Chabad.org: Talmud Bavli: Zevachim (Chabad.org)"
+  },
+  "R8003": {
+   "fp": "6d6c8ba2c6b01134",
+   "label": "Chabad.org: Talmud Bavli: Menachos (Chabad.org)"
+  },
+  "R8004": {
+   "fp": "411f63549d640b31",
+   "label": "Chabad.org: Talmud Bavli: Chullin (Chabad.org)"
+  },
+  "R8005": {
+   "fp": "8dc9fd3d6d66ee70",
+   "label": "Chabad.org: Talmud Bavli: Bechoros (Chabad.org)"
+  },
+  "R8006": {
+   "fp": "be501720e441291a",
+   "label": "Chabad.org: Talmud Bavli: Arachin (Chabad.org)"
+  },
+  "R8007": {
+   "fp": "95c31bf911d5201c",
+   "label": "Chabad.org: Talmud Bavli: Temurah (Chabad.org)"
+  },
+  "R8008": {
+   "fp": "eaa0d6b6487359eb",
+   "label": "Chabad.org: Talmud Bavli: Kerisos (Chabad.org)"
+  },
+  "R8009": {
+   "fp": "9080bee090285667",
+   "label": "Chabad.org: Talmud Bavli: Meilah (Chabad.org)"
+  },
+  "R8010": {
+   "fp": "70e818bee7ac3584",
+   "label": "Chabad.org: Talmud Bavli: Tamid (Chabad.org)"
+  },
+  "R8011": {
+   "fp": "bd62fde336df8cf8",
+   "label": "Chabad.org: Talmud Bavli: Niddah (Chabad.org)"
+  },
+  "R8012": {
+   "fp": "893998028b941abb",
+   "label": "Chabad.org: Talmud Yerushalmi: Brachos (Chabad.org)"
+  },
+  "R8013": {
+   "fp": "af8ea67027c43d74",
+   "label": "Chabad.org: Talmud Yerushalmi: Peah (Chabad.org)"
+  },
+  "R8014": {
+   "fp": "bae1fb5a72ca5333",
+   "label": "Chabad.org: Talmud Yerushalmi: Demai (Chabad.org)"
+  },
+  "R8015": {
+   "fp": "78e0b2759d65d764",
+   "label": "Chabad.org: Talmud Yerushalmi: Kilayim (Chabad.org)"
+  },
+  "R8016": {
+   "fp": "bb4fb5c0d02be573",
+   "label": "Chabad.org: Talmud Yerushalmi: Sheviis (Chabad.org)"
+  },
+  "R8017": {
+   "fp": "d9f1a202e1e8029a",
+   "label": "Chabad.org: Talmud Yerushalmi: Terumos (Chabad.org)"
+  },
+  "R8018": {
+   "fp": "9f15ebc4aff73dda",
+   "label": "Chabad.org: Talmud Yerushalmi: Maasros (Chabad.org)"
+  },
+  "R8019": {
+   "fp": "10b8dc300d816e6c",
+   "label": "Chabad.org: Talmud Yerushalmi: Maaser Sheni (Chabad.org)"
+  },
+  "R8020": {
+   "fp": "e7ec75f42180c60b",
+   "label": "Chabad.org: Talmud Yerushalmi: Challah (Chabad.org)"
+  },
+  "R8021": {
+   "fp": "1cdda9b90be9c4a8",
+   "label": "Chabad.org: Talmud Yerushalmi: Orlah (Chabad.org)"
+  },
+  "R8022": {
+   "fp": "915aff320d53eae9",
+   "label": "Chabad.org: Talmud Yerushalmi: Bikkurim (Chabad.org)"
+  },
+  "R8023": {
+   "fp": "6640e9c7ec0631e0",
+   "label": "Chabad.org: Talmud Yerushalmi: Shabbos (Chabad.org)"
+  },
+  "R8024": {
+   "fp": "5f0db820a25355a1",
+   "label": "Chabad.org: Talmud Yerushalmi: Eruvin (Chabad.org)"
+  },
+  "R8025": {
+   "fp": "8c6a074cd9d38b75",
+   "label": "Chabad.org: Talmud Yerushalmi: Pesachim (Chabad.org)"
+  },
+  "R8026": {
+   "fp": "6366daf3dca0f58f",
+   "label": "Chabad.org: Talmud Yerushalmi: Yoma (Chabad.org)"
+  },
+  "R8027": {
+   "fp": "698595368d7e719e",
+   "label": "Chabad.org: Talmud Yerushalmi: Shekalim (Chabad.org)"
+  },
+  "R8028": {
+   "fp": "b812796aa5bb2d95",
+   "label": "Chabad.org: Talmud Yerushalmi: Sukkah (Chabad.org)"
+  },
+  "R8029": {
+   "fp": "ef32a5551ddc8e1f",
+   "label": "Chabad.org: Talmud Yerushalmi: Rosh Hashanah (Chabad.org)"
+  },
+  "R8030": {
+   "fp": "96d4c444e7e31901",
+   "label": "Chabad.org: Talmud Yerushalmi: Beitzah (Chabad.org)"
+  },
+  "R8031": {
+   "fp": "997830e451afdab8",
+   "label": "Chabad.org: Talmud Yerushalmi: Taanis (Chabad.org)"
+  },
+  "R8032": {
+   "fp": "d2ac7542cde4094d",
+   "label": "Chabad.org: Talmud Yerushalmi: Megillah (Chabad.org)"
+  },
+  "R8033": {
+   "fp": "21878cb37b1db362",
+   "label": "Chabad.org: Talmud Yerushalmi: Chagigah (Chabad.org)"
+  },
+  "R8034": {
+   "fp": "ac2042c0862b75f9",
+   "label": "Chabad.org: Talmud Yerushalmi: Moed Katan (Chabad.org)"
+  },
+  "R8035": {
+   "fp": "10ca181f2afb54fd",
+   "label": "Chabad.org: Talmud Yerushalmi: Yevamos (Chabad.org)"
+  },
+  "R8036": {
+   "fp": "73df0079911a0933",
+   "label": "Chabad.org: Talmud Yerushalmi: Sotah (Chabad.org)"
+  },
+  "R8037": {
+   "fp": "d6be9b26c23c3c76",
+   "label": "Chabad.org: Talmud Yerushalmi: Kesubos (Chabad.org)"
+  },
+  "R8038": {
+   "fp": "348c8eb21f7ac8bd",
+   "label": "Chabad.org: Talmud Yerushalmi: Nedarim (Chabad.org)"
+  },
+  "R8039": {
+   "fp": "ddf57aff1d29783a",
+   "label": "Chabad.org: Talmud Yerushalmi: Nazir (Chabad.org)"
+  },
+  "R8040": {
+   "fp": "b0db48db35f4b608",
+   "label": "Chabad.org: Talmud Yerushalmi: Gittin (Chabad.org)"
+  },
+  "R8041": {
+   "fp": "edb7ecbeff4eb63b",
+   "label": "Chabad.org: Talmud Yerushalmi: Kiddushin (Chabad.org)"
+  },
+  "R8042": {
+   "fp": "51da6f3a1c5321e7",
+   "label": "Chabad.org: Talmud Yerushalmi: Bava Kamma (Chabad.org)"
+  },
+  "R8043": {
+   "fp": "044c229df38656bd",
+   "label": "Chabad.org: Talmud Yerushalmi: Bava Metzia (Chabad.org)"
+  },
+  "R8044": {
+   "fp": "5b8c17d59be904fc",
+   "label": "Chabad.org: Talmud Yerushalmi: Bava Basra (Chabad.org)"
+  },
+  "R8045": {
+   "fp": "31fb8284b27958d9",
+   "label": "Chabad.org: Talmud Yerushalmi: Sanhedrin (Chabad.org)"
+  },
+  "R8046": {
+   "fp": "47d453fc4a71c209",
+   "label": "Chabad.org: Talmud Yerushalmi: Shevuos (Chabad.org)"
+  },
+  "R8047": {
+   "fp": "5b3276bfe6b2b3f1",
+   "label": "Chabad.org: Talmud Yerushalmi: Avodah Zarah (Chabad.org)"
+  },
+  "R8048": {
+   "fp": "2548dc1d9bd74c75",
+   "label": "Chabad.org: Talmud Yerushalmi: Makkos (Chabad.org)"
+  },
+  "R8049": {
+   "fp": "7b3a3961c2422d06",
+   "label": "Chabad.org: Talmud Yerushalmi: Horayos (Chabad.org)"
+  },
+  "R8050": {
+   "fp": "af870282a966ff40",
+   "label": "Chabad.org: Talmud Yerushalmi: Niddah (Chabad.org)"
+  },
+  "R8100": {
+   "fp": "ec4eabb10358ee66",
+   "label": "Chabad.org: Tur — Chabad.org (Hebrew)"
+  },
+  "R8101": {
+   "fp": "4af0d2cda7f4740a",
+   "label": "Chabad.org: Tur — הקדמות (Chabad.org)"
+  },
+  "R8102": {
+   "fp": "25d8f12f2c617acf",
+   "label": "Chabad.org: Tur — אורח חיים (Chabad.org)"
+  },
+  "R8103": {
+   "fp": "18237fa3ae9ad2b8",
+   "label": "Chabad.org: Tur — יורה דעה (Chabad.org)"
+  },
+  "R8104": {
+   "fp": "3013d9c1fb7d83aa",
+   "label": "Chabad.org: Tur — אבן העזר (Chabad.org)"
+  },
+  "R8105": {
+   "fp": "374c1743e1494c58",
+   "label": "Chabad.org: Tur — חושן משפט (Chabad.org)"
+  },
+  "R8106": {
+   "fp": "af1a952af6eed22c",
+   "label": "Chabad.org: Aruch Hashulchan — Chabad.org (Hebrew)"
+  },
+  "R8107": {
+   "fp": "092049c252ef8785",
+   "label": "Chabad.org: Aruch Hashulchan — הקדמה (Chabad.org)"
+  },
+  "R8108": {
+   "fp": "f91d8162a4adcc54",
+   "label": "Chabad.org: Aruch Hashulchan — אורח חיים (Chabad.org)"
+  },
+  "R8109": {
+   "fp": "4476274bd945c178",
+   "label": "Chabad.org: Aruch Hashulchan — יורה דעה (Chabad.org)"
+  },
+  "R8110": {
+   "fp": "52ccfa9011d7ad2d",
+   "label": "Chabad.org: Aruch Hashulchan — אבן העזר (Chabad.org)"
+  },
+  "R8111": {
+   "fp": "5bae7d2d63232796",
+   "label": "Chabad.org: Aruch Hashulchan — חושן משפט (Chabad.org)"
+  },
+  "R8112": {
+   "fp": "df18df281ca8fca0",
+   "label": "Chabad.org: Mishnah Berurah — Chabad.org (Hebrew, simanim 1-407)"
+  },
+  "R8113": {
+   "fp": "fb7fb8992b462b00",
+   "label": "Chabad.org: Mishnah Berurah — הלכות הנהגת אדם בבוקר (Chabad.org)"
+  },
+  "R8114": {
+   "fp": "1bdcdd41696c20b3",
+   "label": "Chabad.org: Mishnah Berurah — הלכות ציצית (Chabad.org)"
+  },
+  "R8115": {
+   "fp": "ac3e1c7c0f44b11e",
+   "label": "Chabad.org: Mishnah Berurah — הלכות תפילין (Chabad.org)"
+  },
+  "R8116": {
+   "fp": "628f33c91d61cd51",
+   "label": "Chabad.org: Mishnah Berurah — הלכות ברכת השחר ושאר ברכות (Chabad.org)"
+  },
+  "R8117": {
+   "fp": "5e661b4ffc3ef141",
+   "label": "Chabad.org: Mishnah Berurah — הלכות קריאת שמע (Chabad.org)"
+  },
+  "R8118": {
+   "fp": "0cfac039ea3b1518",
+   "label": "Chabad.org: Mishnah Berurah — הלכות תפלה (Chabad.org)"
+  },
+  "R8119": {
+   "fp": "da653ef750923458",
+   "label": "Chabad.org: Mishnah Berurah — הלכות נשיאת כפים (Chabad.org)"
+  },
+  "R8120": {
+   "fp": "659e109cc5b178dc",
+   "label": "Chabad.org: Mishnah Berurah — הלכות קריאת ספר תורה (Chabad.org)"
+  },
+  "R8121": {
+   "fp": "361606574913296a",
+   "label": "Chabad.org: Mishnah Berurah — הלכות בית הכנסת (Chabad.org)"
+  },
+  "R8122": {
+   "fp": "7c6369e9315a79ed",
+   "label": "Chabad.org: Mishnah Berurah — הלכות נטילת ידים (Chabad.org)"
+  },
+  "R8123": {
+   "fp": "aa496f6d495c67ff",
+   "label": "Chabad.org: Mishnah Berurah — הלכות דברים הנוהגים בסעודה (Chabad.org)"
+  },
+  "R8124": {
+   "fp": "4474b4fbb3d9aa53",
+   "label": "Chabad.org: Mishnah Berurah — הלכות ברכת המזון (Chabad.org)"
+  },
+  "R8125": {
+   "fp": "683b9747340dccae",
+   "label": "Chabad.org: Mishnah Berurah — הלכות ברכת הפירות (Chabad.org)"
+  },
+  "R8126": {
+   "fp": "f9b9a976c91d8ada",
+   "label": "Chabad.org: Mishnah Berurah — הלכות ברכת שונות (Chabad.org)"
+  },
+  "R8127": {
+   "fp": "a1a95770feb9adc7",
+   "label": "Chabad.org: Mishnah Berurah — הלכות תפלת המנחה (Chabad.org)"
+  },
+  "R8128": {
+   "fp": "5b45c440d0dc45e0",
+   "label": "Chabad.org: Mishnah Berurah — הלכות קריאת שמע ותפלה של ערבית (Chabad.org)"
+  },
+  "R8129": {
+   "fp": "c1b570b199fa4d00",
+   "label": "Chabad.org: Mishnah Berurah — הלכות שבת (Chabad.org)"
+  },
+  "R8130": {
+   "fp": "3efbb9f77b7beaf8",
+   "label": "Chabad.org: Mishnah Berurah — הלכות רשויות בשבת (Chabad.org)"
+  },
+  "R8131": {
+   "fp": "d19f5095e1cfc860",
+   "label": "Chabad.org: Mishnah Berurah — הלכות עירובין (Chabad.org)"
+  },
+  "R8132": {
+   "fp": "8a6eca161e99ff64",
+   "label": "Chabad.org: Mishnah Berurah — הלכות תחומין (Chabad.org)"
+  },
+  "R8133": {
+   "fp": "8942ba6eb5164024",
+   "label": "Chabad.org: Kitzur Shulchan Aruch — Hebrew and English (Chabad.org)"
+  },
+  "R8134": {
+   "fp": "349f306fc7eeea95",
+   "label": "Chabad.org: Midrash Tanchuma — Chabad.org (Hebrew)"
+  },
+  "R8135": {
+   "fp": "f8c5301ce8b05018",
+   "label": "Chabad.org: Sifra — Chabad.org (Hebrew)"
+  },
+  "R8136": {
+   "fp": "ea4864324b90ca94",
+   "label": "Chabad.org: Sifrei Bamidbar — Chabad.org (Hebrew)"
+  },
+  "R8137": {
+   "fp": "71cf547a836d7e11",
+   "label": "Chabad.org: Sifrei Devarim (Piska 15 leaf 7634338 empty: hold that leaf) — Chabad.org (Hebrew)"
+  },
+  "R8138": {
+   "fp": "504db2dbf9534d3d",
+   "label": "Chabad.org: Mechilta DeRabbi Yishmael — Chabad.org (Hebrew)"
+  },
+  "R8500": {
+   "fp": "fa57e06a28c92aa6",
+   "label": "TheYeshiva.net: Tanya: A Tale of Two Souls — Introduction, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8501": {
+   "fp": "6686fc34a0b2bcd6",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 1 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8502": {
+   "fp": "12b47ea3fedc8d44",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 2 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8503": {
+   "fp": "dafd8a3799e7bd82",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 3 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8504": {
+   "fp": "ef32a9a157919d88",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 4 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8505": {
+   "fp": "fe0a160f906105d7",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 5 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8506": {
+   "fp": "020b91fba09ccdeb",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 6 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8507": {
+   "fp": "5b0c45dfd9d5f286",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 7 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8508": {
+   "fp": "540eca681b81dee3",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 8 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8509": {
+   "fp": "d08a7aa8aabbc6a1",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 9 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8510": {
+   "fp": "82cc57900d2e6f50",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 10 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8511": {
+   "fp": "ccd7fbe2b8a06600",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 11 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8512": {
+   "fp": "ad4b57828b4624b8",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 12 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8513": {
+   "fp": "cba881ac73807cc8",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 13 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8514": {
+   "fp": "7cb3dd1db4281a7a",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 14 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8515": {
+   "fp": "5b7c85b18c06406a",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 15 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8516": {
+   "fp": "784d4270998ed266",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 16 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8517": {
+   "fp": "72349659eec0c38e",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 17 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8518": {
+   "fp": "e57e9f6f0397d271",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 18 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8519": {
+   "fp": "1b2b47a37a4dcd0a",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 19 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8520": {
+   "fp": "f3eb41794e863a6f",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 20 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8521": {
+   "fp": "44caaab8c9124afc",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 21 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8522": {
+   "fp": "1b0b338b7f3ef298",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 22 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8523": {
+   "fp": "ebdcafaf1a4a9f05",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 23 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8524": {
+   "fp": "55595d693264643b",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 24 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8525": {
+   "fp": "e851220316a7e817",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 25 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8526": {
+   "fp": "6b7aeddb6b62d510",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 26 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8527": {
+   "fp": "8f09ecef5f9cf2c9",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 27 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8528": {
+   "fp": "724f641f8c3893ef",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 28 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8529": {
+   "fp": "508d9c8645fdc60d",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 29 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8530": {
+   "fp": "79b88131ad250d90",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 30 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8531": {
+   "fp": "69fc4c79d5509ae6",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 31 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8532": {
+   "fp": "c51847ccec94a76c",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 32 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8533": {
+   "fp": "79d4a705bcff4a2e",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 33 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8534": {
+   "fp": "622c06575d8f18dc",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 34 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8535": {
+   "fp": "c43872be1331e121",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 35 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8536": {
+   "fp": "aaa4c5ae467d0d09",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 36 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8537": {
+   "fp": "c0832986bc0f59c4",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 37 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8538": {
+   "fp": "d98f09bcf797cb1f",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 38 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8539": {
+   "fp": "ede9b7552fedec65",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 39 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8540": {
+   "fp": "9788220db6ab3e64",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 40 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8541": {
+   "fp": "77d17f26157b3e4d",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 41 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8542": {
+   "fp": "b381f74141257896",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 42 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8543": {
+   "fp": "2f84a780c546aa99",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 43 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8544": {
+   "fp": "256d2de75bb82656",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 44 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8545": {
+   "fp": "792a1e32f629a46f",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 45 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8546": {
+   "fp": "23e2305fc7178b73",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 46 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8547": {
+   "fp": "7217d86176bca3f6",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 47 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8548": {
+   "fp": "3ac43a4fed12ee01",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 48 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8549": {
+   "fp": "18295a3128e606fb",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 49 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8550": {
+   "fp": "bd446a65108dcb31",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 50 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8551": {
+   "fp": "441678bd1a335f9e",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 51 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8552": {
+   "fp": "56f2ecaa0a0cb5e0",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 52 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8553": {
+   "fp": "00254ef0edeeca5d",
+   "label": "TheYeshiva.net: Tanya, Likutei Amarim chapter 53 — audio shiurim, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8554": {
+   "fp": "ab2e58160d6d23ee",
+   "label": "TheYeshiva.net: Tanya: A Tale of Two Souls — Summary, Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8555": {
+   "fp": "b2ca438ba14ed259",
+   "label": "TheYeshiva.net: Tanya: General Themes — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8556": {
+   "fp": "dfa91209e8c6bad1",
+   "label": "TheYeshiva.net: Likkutei Torah - Rosh Hashanah — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8557": {
+   "fp": "ef5a6a9048d8c9ef",
+   "label": "TheYeshiva.net: Likkutei Torah - Yom Kippur — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8558": {
+   "fp": "5cc1572ab459fc63",
+   "label": "TheYeshiva.net: Torah Ohr - Megilas Esther — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8559": {
+   "fp": "c469fc5df34a8ce9",
+   "label": "TheYeshiva.net: Likkutei Torah - Shir Hashirim — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8560": {
+   "fp": "7c762e76a7f21467",
+   "label": "TheYeshiva.net: Likkutei Torah - Pesach — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8561": {
+   "fp": "eaa27df547efad10",
+   "label": "TheYeshiva.net: Torah Ohr - Chanukah — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8562": {
+   "fp": "f47917752d421395",
+   "label": "TheYeshiva.net: Likkutei Torah - Sukkos — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8563": {
+   "fp": "ca71daa0f252e969",
+   "label": "TheYeshiva.net: Likkutei Torah - Elul — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8564": {
+   "fp": "b1155d2f4c0e4cbe",
+   "label": "TheYeshiva.net: Likkutei Torah - Shmini Atzeres — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8565": {
+   "fp": "45cdd86ce67d17a2",
+   "label": "TheYeshiva.net: Likkutei Torah - Shavuos — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8566": {
+   "fp": "30cf6c9f41924ff9",
+   "label": "TheYeshiva.net: Likkutei Torah - Shabbos Shuva — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8567": {
+   "fp": "965ad23bda640d00",
+   "label": "TheYeshiva.net: Likkutei Sichos - Elul — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8568": {
+   "fp": "d60a60b35eeb7938",
+   "label": "TheYeshiva.net: Likkutei Sichos - Shavuos — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8569": {
+   "fp": "cf38a7308bf603b8",
+   "label": "TheYeshiva.net: Likkutei Sichos - Purim — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8570": {
+   "fp": "478f37fae44095cb",
+   "label": "TheYeshiva.net: Likkutei Sichos - Chanukah — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8571": {
+   "fp": "9ad7e9bc6370d9c3",
+   "label": "TheYeshiva.net: Likkutei Sichos - Rosh Hashanah — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8572": {
+   "fp": "d6ed64e97d4dc480",
+   "label": "TheYeshiva.net: Likkutei Sichos - Pesach — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8573": {
+   "fp": "f22f27bef0706449",
+   "label": "TheYeshiva.net: Likkutei Sichos - Yom Kippur — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8574": {
+   "fp": "6f61521d37983404",
+   "label": "TheYeshiva.net: Likkutei Sichos - Yud-Tes Kislev — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8575": {
+   "fp": "7cf8567f45cdb0a8",
+   "label": "TheYeshiva.net: Likkutei Sichos - Chof-Daled Teves — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8576": {
+   "fp": "cfec0f9a05eb89ba",
+   "label": "TheYeshiva.net: Hadran On Rambam — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8577": {
+   "fp": "541e1ea8016e3949",
+   "label": "TheYeshiva.net: Likkutei Sichos - Shabbos Chazon — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8578": {
+   "fp": "09ce21dd1632e260",
+   "label": "TheYeshiva.net: Likkutei Sichos - Hilchos Melachim — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8579": {
+   "fp": "96eb9f55c2a30f18",
+   "label": "TheYeshiva.net: Likkutei Sichos - Menachem Av — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8580": {
+   "fp": "42fcced49dd5e365",
+   "label": "TheYeshiva.net: Likkutei Sichos - Purim Katan — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8581": {
+   "fp": "927302ddaec77814",
+   "label": "TheYeshiva.net: Gemara Pesachim Series — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8582": {
+   "fp": "766e2e8ce8672d44",
+   "label": "TheYeshiva.net: Gemara Arvei Pesachim — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8583": {
+   "fp": "2ab85157e8d0a101",
+   "label": "TheYeshiva.net: Gemarah Pesachim — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8584": {
+   "fp": "b58ccfdea12423cb",
+   "label": "TheYeshiva.net: Beitzah — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8585": {
+   "fp": "5b52b749a91d96fe",
+   "label": "TheYeshiva.net: Rosh Hashanah — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8586": {
+   "fp": "e479e304124c83d4",
+   "label": "TheYeshiva.net: Shabbos — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8587": {
+   "fp": "0017486c5b2b7b08",
+   "label": "TheYeshiva.net: Sanhedrin — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8588": {
+   "fp": "dcdc62514ea161d3",
+   "label": "TheYeshiva.net: Avodah Zarah — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8589": {
+   "fp": "ade2f1d73648e121",
+   "label": "TheYeshiva.net: Menachos — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8590": {
+   "fp": "a84056dac96619ee",
+   "label": "TheYeshiva.net: Yuma — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8591": {
+   "fp": "e47cbbcd5304e8d7",
+   "label": "TheYeshiva.net: Chagigah — Rabbi YY Jacobson shiurim on Gemara (TheYeshiva.net)"
+  },
+  "R8592": {
+   "fp": "ba398f2b6d8d2eb8",
+   "label": "TheYeshiva.net: Pirkei Avos — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R8700": {
+   "fp": "57dee1e6e1137f05",
+   "label": "Sefaria: Be'er Mayim Chaim on Chafetz Chaim (Sefaria)"
+  },
+  "R8701": {
+   "fp": "73d03292600115a1",
+   "label": "Sefaria: Commentary of the Rosh on Tamid (Sefaria)"
+  },
+  "R8702": {
+   "fp": "8eacdb445d6d0b68",
+   "label": "Sefaria: Mefaresh on Tamid (Sefaria)"
+  },
+  "R8703": {
+   "fp": "444a7fca8f089ad3",
+   "label": "Sefaria: Meiri on Tamid (Sefaria)"
+  },
+  "R8704": {
+   "fp": "c85fad086d702589",
+   "label": "Sefaria: Machatzit HaShekel on Orach Chayim (Sefaria)"
+  },
+  "R8705": {
+   "fp": "f9dd9f9af1b79a65",
+   "label": "Sefaria: Peri Megadim on Orach Chayim (Sefaria)"
+  },
+  "R8706": {
+   "fp": "1467f211c658b9f4",
+   "label": "Sefaria: Footnotes on Mekhilta DeRabbi Shimon Ben Yochai (Sefaria)"
+  },
+  "R8707": {
+   "fp": "b6e385a6651aed40",
+   "label": "Sefaria: Zohar HaRakia (Sefaria)"
+  },
+  "R9000": {
+   "fp": "c9ebee4025dd0119",
+   "label": "Sefaria: Sefer HaChinuch (Sefaria)"
+  },
+  "R9001": {
+   "fp": "fc2c4fb407f454e1",
+   "label": "Sefaria: Minchat Chinukh (Sefaria)"
+  },
+  "R9002": {
+   "fp": "16410c512ae0f978",
+   "label": "Chabad.org: Sefer HaChinuch (Chabad.org)"
+  },
+  "R9003": {
+   "fp": "e4217089557652b7",
+   "label": "Sefaria: Midrash Tehillim (Sefaria)"
+  },
+  "R9004": {
+   "fp": "74594640bfc1ed64",
+   "label": "Chabad.org: Midrash Tehillim (Chabad.org)"
+  },
+  "R9005": {
+   "fp": "4a9f712e62480d9e",
+   "label": "Sefaria: Pesikta DeRav Kahana (Sefaria)"
+  },
+  "R9006": {
+   "fp": "99d34492f1797c13",
+   "label": "Chabad.org: Pesikta DeRav Kahana (Chabad.org)"
+  },
+  "R9007": {
+   "fp": "fe6b2b2f3766d498",
+   "label": "Sefaria: Pirkei DeRabbi Eliezer (Sefaria)"
+  },
+  "R9008": {
+   "fp": "6a3768fc278f21bd",
+   "label": "Sefaria: Par Echad on Pirkei DeRabbi Eliezer (Sefaria)"
+  },
+  "R9009": {
+   "fp": "95edbba5dd1bf1ab",
+   "label": "Sefaria: Beur HaRadal on Pirkei DeRabbi Eliezer (Sefaria)"
+  },
+  "R9010": {
+   "fp": "cdda0861544e20da",
+   "label": "Chabad.org: Pirkei DeRabbi Eliezer (Chabad.org)"
+  },
+  "R9011": {
+   "fp": "229f780cf3243377",
+   "label": "Sefaria: Seder Olam Rabbah (Sefaria)"
+  },
+  "R9012": {
+   "fp": "7de2bf5ecca21310",
+   "label": "Sefaria: Meir Ayin on Seder Olam Rabbah (Sefaria)"
+  },
+  "R9013": {
+   "fp": "fe5ab950030589fc",
+   "label": "Sefaria: Vilna Gaon on Seder Olam Rabbah (Sefaria)"
+  },
+  "R9014": {
+   "fp": "dd6630c26a1312e9",
+   "label": "Sefaria: Yaakov Emden on Seder Olam Rabbah (Sefaria)"
+  },
+  "R9015": {
+   "fp": "0fc7bc47b2e2ade3",
+   "label": "Chabad.org: Seder Olam Rabbah (Chabad.org)"
+  },
+  "R9016": {
+   "fp": "2d6a4fa6acd44bd9",
+   "label": "Sefaria: Seder Olam Zutta (Sefaria)"
+  },
+  "R9017": {
+   "fp": "01b6c72dbbd8b0c4",
+   "label": "Chabad.org: Seder Olam Zutta (Chabad.org)"
+  },
+  "R9018": {
+   "fp": "1fbf902a8e7cc032",
+   "label": "Sefaria: Tanna DeBei Eliyahu Rabbah (Sefaria)"
+  },
+  "R9019": {
+   "fp": "292ccf5e8e030c67",
+   "label": "Chabad.org: Tanna DeBei Eliyahu Rabbah (Chabad.org)"
+  },
+  "R9020": {
+   "fp": "ca973f5d7c7fdc42",
+   "label": "Sefaria: Tanna DeBei Eliyahu Zuta (Sefaria)"
+  },
+  "R9021": {
+   "fp": "e43d1f31f3850a81",
+   "label": "Chabad.org: Tanna DeBei Eliyahu Zuta (Chabad.org)"
+  },
+  "R9022": {
+   "fp": "b73825c507879791",
+   "label": "Sefaria: Yalkut Shimoni on Torah (Sefaria)"
+  },
+  "R9023": {
+   "fp": "aefa71455708bc74",
+   "label": "Chabad.org: Yalkut Shimoni on Torah (Chabad.org)"
+  },
+  "R9024": {
+   "fp": "66628d8782438994",
+   "label": "Sefaria: Yalkut Shimoni on Nach (Sefaria)"
+  },
+  "R9025": {
+   "fp": "4bb90de6a02990c1",
+   "label": "Chabad.org: Yalkut Shimoni on Nach (Chabad.org)"
+  },
+  "R9026": {
+   "fp": "b4bb04b5fb31f0d3",
+   "label": "Sefaria: Ein Yaakov (Sefaria)"
+  },
+  "R9027": {
+   "fp": "731420821057615a",
+   "label": "Chabad.org: Ein Yaakov (Chabad.org)"
+  },
+  "R9028": {
+   "fp": "040f38b97b104c2c",
+   "label": "Sefaria: Aggadat Bereishit (Sefaria)"
+  },
+  "R9029": {
+   "fp": "da0eb4b1860ebce3",
+   "label": "Chabad.org: Aggadat Bereishit (Chabad.org)"
+  },
+  "R9030": {
+   "fp": "fe9c65869e87136e",
+   "label": "Sefaria: Bereishit Rabbati (Sefaria)"
+  },
+  "R9031": {
+   "fp": "2cb1ce8c307d23d7",
+   "label": "Chabad.org: Bereishit Rabbati (Chabad.org)"
+  },
+  "R9032": {
+   "fp": "15c1d6803f72fb30",
+   "label": "Sefaria: Midrash Lekach Tov (Sefaria)"
+  },
+  "R9033": {
+   "fp": "c52db142cdf4cbe6",
+   "label": "Sefaria: Beur HaRe'em on Midrash Lekach Tov (Sefaria)"
+  },
+  "R9034": {
+   "fp": "ad97da7d2c37dafa",
+   "label": "Sefaria: Notes and Corrections on Midrash Lekach Tov (Sefaria)"
+  },
+  "R9035": {
+   "fp": "d41625dab1a218c5",
+   "label": "Chabad.org: Midrash Lekach Tov (Chabad.org)"
+  },
+  "R9036": {
+   "fp": "01ba22db3dfe969f",
+   "label": "Sefaria: Midrash Sechel Tov (Sefaria)"
+  },
+  "R9037": {
+   "fp": "2e34132fc6e7e228",
+   "label": "Chabad.org: Midrash Sechel Tov (Chabad.org)"
+  },
+  "R9038": {
+   "fp": "d5e2eaa652eb3076",
+   "label": "Sefaria: Tomer Devorah (Sefaria)"
+  },
+  "R9039": {
+   "fp": "a93002257b735805",
+   "label": "TheYeshiva.net: Tomer Devorah — Rabbi YY Jacobson classes (TheYeshiva.net)"
+  },
+  "R9040": {
+   "fp": "8ee2553e7ccb6825",
+   "label": "Sefaria: Nefesh HaChaim (Sefaria)"
+  },
+  "R9041": {
+   "fp": "2c9b36f054a9a84b",
+   "label": "Sefaria: Derech Hashem (Sefaria)"
+  },
+  "R9042": {
+   "fp": "260437f50267dc3f",
+   "label": "Sefaria: Kuzari (Sefaria)"
+  },
+  "R9043": {
+   "fp": "ab2992e34dda0695",
+   "label": "Sefaria: Etz Chaim (Arizal) (Sefaria)"
+  },
+  "R9044": {
+   "fp": "1a16a912e68e3fa1",
+   "label": "Sefaria: Pri Etz Chaim (Sefaria)"
+  },
+  "R9045": {
+   "fp": "e515eb36bc66e8ad",
+   "label": "Sefaria: Sefer HaBahir (Sefaria)"
+  },
+  "R9046": {
+   "fp": "49b9fc65a1e69558",
+   "label": "Sefaria: Reshit Chokhmah (Sefaria)"
+  },
+  "R9047": {
+   "fp": "1930b50a0d45a1a0",
+   "label": "Sefaria: Sha'arei Orah (Gikatilla) (Sefaria)"
+  },
+  "R9048": {
+   "fp": "57e01cbc02dadbd8",
+   "label": "Sefaria: Zohar Chadash (Sefaria)"
+  },
+  "R9049": {
+   "fp": "9ee872afa9cabc6e",
+   "label": "Sefaria: Tzofnat Paneach (R. Yaakov Yosef of Polonne) (Sefaria)"
+  },
+  "R9050": {
+   "fp": "9eadd15d6b475536",
+   "label": "TheYeshiva.net: Tzafnas Paneach — Rabbi YY Jacobson classes (TheYeshiva.net)"
+  },
+  "R9100": {
+   "fp": "9d3c92d94f8676dd",
+   "label": "TheYeshiva.net: Binyamin the Wolf & Pilegesh B'givah — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9101": {
+   "fp": "ff9eb9210f03147d",
+   "label": "TheYeshiva.net: Personalities of the Tanach #1: Samson Part 1 — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9102": {
+   "fp": "68260a82fbe4ed42",
+   "label": "TheYeshiva.net: Searching for the Donkeys: Five Qualities of Jewish Leadership — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9103": {
+   "fp": "bde272ed462b79f7",
+   "label": "TheYeshiva.net: Personalities of the Tanach #1: Samson Part 2 — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9104": {
+   "fp": "b4d18770842378db",
+   "label": "TheYeshiva.net: When a High Priest Accuses a Broken Woman in Drunkenness — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9105": {
+   "fp": "8dfb1992fad1e1ce",
+   "label": "TheYeshiva.net: Eli: You Are Drunk on Yourself. Chanah: I'm Not Drunk; I Am a Channel — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9106": {
+   "fp": "b41c08b5764f2625",
+   "label": "TheYeshiva.net: Two Women & a Baby: The Wisdom of King Solomon — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9107": {
+   "fp": "44cebb2740358014",
+   "label": "TheYeshiva.net: Personalities of Tanach #4: Yonah Part 2 — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9108": {
+   "fp": "381daf21723ad84f",
+   "label": "TheYeshiva.net: Yud Alef Nissan: Studying Tehilim Chapter 114 — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9109": {
+   "fp": "1e2331c6680ca176",
+   "label": "TheYeshiva.net: Personalities of The Tanach #4: Yonah Class 1 — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9110": {
+   "fp": "0bf0b5663f76fdd7",
+   "label": "TheYeshiva.net: Personalities of Tanach #3: King Menashe — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9111": {
+   "fp": "a2c17b0a7bfb401b",
+   "label": "TheYeshiva.net: Personalities of The Tanach #2: Yiftach HaGiladi -- Part 2 — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9112": {
+   "fp": "939f18caa5496e96",
+   "label": "TheYeshiva.net: What We Do With Our Loneliness: Why Rachav Married Yehoshua — Rabbi YY Jacobson (TheYeshiva.net)"
+  },
+  "R9200": {
+   "fp": "36fe83ffa009ea39",
+   "label": "Sefaria: Kedushas Levi (Sefaria)"
+  },
+  "R9201": {
+   "fp": "f882f7a35c76b34c",
+   "label": "Sefaria: Me'or Einayim (Sefaria)"
+  },
+  "R9202": {
+   "fp": "fa149c46efb914fc",
+   "label": "Sefaria: Toldos Yaakov Yosef (Sefaria)"
+  },
+  "R9203": {
+   "fp": "f5d59805a5dc990b",
+   "label": "Sefaria: Degel Machaneh Efraim (Sefaria)"
+  },
+  "R9204": {
+   "fp": "22384e27601722db",
+   "label": "Sefaria: Ohev Yisrael (Sefaria)"
+  },
+  "R9205": {
+   "fp": "d7bb9afbc87de685",
+   "label": "Sefaria: Bnei Yissaschar (Sefaria)"
+  },
+  "R9206": {
+   "fp": "39295baecc25e810",
+   "label": "Sefaria: Shem MiShmuel (Sefaria)"
+  },
+  "R9207": {
+   "fp": "6d160a12f28876ba",
+   "label": "Sefaria: Sefas Emes (Sefaria)"
+  },
+  "R9208": {
+   "fp": "bf4fcc596a3e04b4",
+   "label": "Sefaria: Mei HaShiloach (Sefaria)"
+  },
+  "R9209": {
+   "fp": "a422c0833f0e0ae1",
+   "label": "Sefaria: Tzidkas HaTzadik (Sefaria)"
+  },
+  "R9210": {
+   "fp": "7197220adabdb761",
+   "label": "Sefaria: Pri Tzadik (Sefaria)"
+  },
+  "R9211": {
+   "fp": "ec5b56580d2084e4",
+   "label": "Sefaria: Maor VaShemesh (Sefaria)"
+  },
+  "R9212": {
+   "fp": "30eafa932153a878",
+   "label": "Sefaria: Likkutei Halachos (Sefaria)"
+  },
+  "R9213": {
+   "fp": "78bbd3102adc9849",
+   "label": "Sefaria: Sippurei Maasiyos (Sefaria)"
+  },
+  "R9214": {
+   "fp": "84351ce6e945025d",
+   "label": "Sefaria: Esh Kodesh (Sefaria)"
+  },
+  "R9215": {
+   "fp": "c380f87278d431e4",
+   "label": "Sefaria: Pardes Rimonim (Sefaria)"
+  },
+  "R9216": {
+   "fp": "01fab83cfd29c5a7",
+   "label": "Sefaria: Shaar HaGilgulim (Sefaria)"
+  },
+  "R9217": {
+   "fp": "869ea357ca84f980",
+   "label": "Sefaria: Shaar HaKavanos (Sefaria)"
+  },
+  "R9218": {
+   "fp": "f5db59010dd30931",
+   "label": "Sefaria: Shaar Ruach HaKodesh (Sefaria)"
+  },
+  "R9219": {
+   "fp": "a68c90ff5518cb06",
+   "label": "Sefaria: Derech Etz Chaim (Ramchal) (Sefaria)"
+  },
+  "R9220": {
+   "fp": "3d653d255a4d80ae",
+   "label": "Sefaria: Daas Tevunos (Sefaria)"
+  },
+  "R9221": {
+   "fp": "ec15c71c3d81d2a5",
+   "label": "Sefaria: Sefer HaIkarim (Sefaria)"
+  },
+  "R9222": {
+   "fp": "9a0ddab6750aae5c",
+   "label": "Sefaria: Emunos VeDeos (Sefaria)"
+  },
+  "R9223": {
+   "fp": "f87d1c825e5e0236",
+   "label": "Sefaria: Akeidas Yitzchak (Sefaria)"
+  },
+  "R9224": {
+   "fp": "ce92a0934fc63f0c",
+   "label": "Sefaria: Netivos Olam (Sefaria)"
+  },
+  "R9225": {
+   "fp": "6f1c28d9e79e2778",
+   "label": "Sefaria: Notes by Rabbi Yehoshua Hartman on Netivot Olam (Sefaria)"
+  },
+  "R9226": {
+   "fp": "892e87128e48bc11",
+   "label": "Sefaria: Pele Yoetz (Sefaria)"
+  },
+  "R9227": {
+   "fp": "9a636d61051fd6c3",
+   "label": "Sefaria: Shenei Luchos HaBris (Sefaria)"
+  },
+  "R9228": {
+   "fp": "ec88df0ae1512730",
+   "label": "Sefaria: Cheshbon HaNefesh (Sefaria)"
+  },
+  "R9229": {
+   "fp": "1a9843feaa11704a",
+   "label": "Sefaria: Orchos Chaim LeHoRosh (Sefaria)"
+  },
+  "R9230": {
+   "fp": "47376e0454008bf5",
+   "label": "Sefaria: Sefer HaYashar (Sefaria)"
+  },
+  "R9231": {
+   "fp": "c1b80da3530bf2ed",
+   "label": "Sefaria: Iggeres HaRamban (Sefaria)"
+  },
+  "R9232": {
+   "fp": "2a35059bc2036111",
+   "label": "Sefaria: Kav HaYashar (Sefaria)"
+  },
+  "R9233": {
+   "fp": "0c956b364f36ea81",
+   "label": "Sefaria: Sefer Chasidim (Sefaria)"
+  },
+  "R9234": {
+   "fp": "c5832730b2b9ae73",
+   "label": "Sefaria: Brit Olam on Sefer Chasidim (Sefaria)"
+  },
+  "R9235": {
+   "fp": "1f91363c4035c950",
+   "label": "Sefaria: Perush Kadmon on Sefer Chasidim (Sefaria)"
+  },
+  "R9236": {
+   "fp": "d63e69fa77eeaad0",
+   "label": "Sefaria: Menoras HaMaor (Sefaria)"
+  },
+  "R9237": {
+   "fp": "64bf85d800f803c2",
+   "label": "Sefaria: Sefer HaMitzvos HaKatzar (Sefaria)"
+  },
+  "R9238": {
+   "fp": "9531ce9127c8a385",
+   "label": "Sefaria: Sefer Mitzvos Gadol (Sefaria)"
+  },
+  "R9239": {
+   "fp": "441c736afca3f527",
+   "label": "Sefaria: Brit Moshe (Sefaria)"
+  },
+  "R9240": {
+   "fp": "ce1c51a4f610b922",
+   "label": "Sefaria: Sefer Yereim (Sefaria)"
+  },
+  "R9241": {
+   "fp": "eb88f716c6bc30b9",
+   "label": "Sefaria: Sefer Charedim (Sefaria)"
+  },
+  "R9242": {
+   "fp": "79f9fd88362a78e3",
+   "label": "Sefaria: Ta'amei HaMinhagim (Sefaria)"
+  },
+  "R9243": {
+   "fp": "3a01a4698b8664c8",
+   "label": "Sefaria: Ahavas Chesed (Sefaria)"
+  },
+  "R9244": {
+   "fp": "40aeffc464f2e6d2",
+   "label": "Sefaria: Netiv Chesed on Ahavat Chesed (Sefaria)"
+  },
+  "R9245": {
+   "fp": "c6710fbb6bc021c2",
+   "label": "Sefaria: Hasagot HaRamban on Sefer HaMitzvot (Sefaria)"
+  },
+  "R9246": {
+   "fp": "1609cc566f955ccc",
+   "label": "TheYeshiva.net: Sefas Emes — Rabbi YY Jacobson classes and essays (TheYeshiva.net)"
+  },
+  "R9247": {
+   "fp": "4ecbaa0ed1352e78",
+   "label": "TheYeshiva.net: Meor Einayim — Rabbi YY Jacobson classes and essays (TheYeshiva.net)"
+  },
+  "R9248": {
+   "fp": "c82237b38240455f",
+   "label": "TheYeshiva.net: Mei Hashiloach — Rabbi YY Jacobson classes and essays (TheYeshiva.net)"
+  },
+  "R9300": {
+   "fp": "847a85eaad2bfc05",
+   "label": "Sefaria: Sefer Mitzvos Katan (Sefaria)"
+  },
+  "R9301": {
+   "fp": "a1152c8703a10e6d",
+   "label": "Sefaria: Zohar (Sefaria)"
   }
  }
 }
