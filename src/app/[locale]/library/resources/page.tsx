@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SectionRule from "@/components/library/SectionRule";
 import BackLinks from "@/components/library/BackLinks";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -201,9 +202,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
         <h2 className="mt-3 font-serif text-xl text-[#0e2445]">{t("resCount", { count: matched.length })}</h2>
         {groups.map((g, gi) => (
           <section key={g.subject ?? "general"} className={gi === 0 ? "mt-2" : "mt-6"}>
-            <h3 className="border-b border-[rgba(196,143,42,.42)] pb-1 font-serif text-2xl text-[#0e2445]">
-              {g.subject === null ? t("browseStandalone") : libraryCategory(locale, g.subject)}
-            </h3>
+            <div className="flex items-center"><SectionRule as="h3" title={g.subject === null ? t("browseStandalone") : libraryCategory(locale, g.subject)} /></div>
             <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>
               {g.rows.map(({ resource: r }) => (
                 <ResultCard saveSlot={saveSlot(r)} key={r.id} compact item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />

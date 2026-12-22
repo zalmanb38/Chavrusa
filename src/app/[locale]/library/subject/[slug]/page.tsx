@@ -1,4 +1,5 @@
 import { TORAH_ORDER_DIR } from "@/lib/library/direction";
+import SectionRule from "@/components/library/SectionRule";
 import { fiveUpRowClass } from "@/lib/library/grid";
 import SectionNavBar, { BarLabel, barFrame, barItem } from "@/components/library/SectionNavBar";
 import BackLinks from "@/components/library/BackLinks";
@@ -149,10 +150,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
         {category === "Gemara" && !q && !talmud ? (
-          <p className="mt-6 text-center font-serif text-[#0e2445]">
-            <span lang="he" className="text-[24px] font-bold">תלמוד בבלי</span>
-            {locale === "he" ? null : <bdi className="ms-3 text-[18px] text-[#55657c]">Talmud Bavli</bdi>}
-          </p>
+          <div className="mt-6 flex items-center">
+            <SectionRule title={locale === "he" ? "תלמוד בבלי" : "Talmud Bavli"} />
+          </div>
         ) : null}
         {talmud ? (
           <nav aria-label={navLabels.talmud} dir={TORAH_ORDER_DIR} className="mt-6 flex flex-wrap justify-center gap-2">
@@ -222,10 +222,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             {groups.map((g, gi) => (
               <section key={g.collection ?? gi} id={g.collection ? planOf.get(g.collection)?.anchor : undefined} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={`scroll-mt-24 ${gi === 0 ? "" : "mt-6"}`}>
                 {g.collection ? (
-                  <div dir="rtl" className="mb-2 flex items-center gap-3">
-                    <h2 id={`coll-${gi}`} lang="he" className="font-serif text-[21px] font-bold text-[#0e2445]">{splitLabel(libraryCollection(locale, g.collection)).hebrew}</h2>
-                    <span aria-hidden="true" className="h-px flex-1 bg-[rgba(196,143,42,.55)]" />
-                    {locale !== "he" && splitLabel(libraryCollection(locale, g.collection)).latin ? <bdi dir="ltr" className="text-[15px] text-[#55657c]">{splitLabel(libraryCollection(locale, g.collection)).latin}</bdi> : null}
+                  /* The first group sits directly under the section bar, which already names it: its heading is for screen readers only. */
+                  <div className={gi === 0 && hasCollections && !q ? "sr-only" : "mb-2 flex items-center"}>
+                    <SectionRule id={`coll-${gi}`} title={(locale !== "he" && splitLabel(libraryCollection(locale, g.collection)).latin) || splitLabel(libraryCollection(locale, g.collection)).hebrew} />
                   </div>
                 ) : null}
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (

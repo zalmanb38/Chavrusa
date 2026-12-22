@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SectionRule from "@/components/library/SectionRule";
 import { notFound, permanentRedirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import ResultCard from "@/components/library/ResultCard";
@@ -763,13 +764,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
               const byRelevance = req && (x.role === "main" || x.role === "additional");
               return (
                 <details key={x.role} id={`sec-${x.role}`} open={openRole(x.role)} className="group mt-4 scroll-mt-20">
-                  <summary dir="rtl" className="flex min-h-11 cursor-pointer list-none items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
-                    <h2 id={`sec-${x.role}-h`} className="flex flex-1 items-center gap-3 font-serif text-[21px] font-bold text-[#0e2445]">
-                      <span lang="he">{libraryCopy("he")(ROLE_HEADING[x.role])}</span>
-                      <span aria-hidden="true" className="h-px flex-1 bg-[rgba(196,143,42,.55)]" />
-                      {roleCount(x) > 0 ? <span dir={dir} className="font-sans text-[13px] font-normal text-slate-600">{t("resCount", { count: roleCount(x) })}</span> : null}
-                      {locale === "he" ? null : <bdi dir="ltr" className="text-[15px] font-normal text-[#55657c]">{t(ROLE_HEADING[x.role])}</bdi>}
-                    </h2>
+                  <summary dir={dir} className="flex min-h-11 cursor-pointer list-none items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                    <SectionRule id={`sec-${x.role}-h`} title={t(ROLE_HEADING[x.role])} count={roleCount(x) > 0 ? t("resCount", { count: roleCount(x) }) : null} />
                     <span aria-hidden="true" className="text-[14px] text-slate-600 transition-transform group-open:rotate-180">▾</span>
                   </summary>
                   {byRelevance ? (
@@ -815,7 +811,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       })
                       .map((g, gi) => (
                       <div key={`${g.section ?? "whole"}${g.suffix}`} className={gi === 0 ? "" : "mt-4"}>
-                        {g.part ? <h3 className="mt-2 text-[13.5px] font-semibold text-[#55657c]">{t(g.part)}</h3> : null}
+                        {g.part ? <h3 className={g.part === "textWhole" ? "sr-only" : "mt-2 text-[13.5px] font-semibold text-[#55657c]"}>{t(g.part)}</h3> : null}
                         {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
                         <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.map((item) => card({ item }))}</ul>
                         {moreLink(`${x.role}-${g.section ?? "whole"}${g.suffix}`, `sec-${x.role}`, page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.length, g.items.length)}
