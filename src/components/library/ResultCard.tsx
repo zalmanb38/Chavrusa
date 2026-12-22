@@ -121,7 +121,7 @@ export default function ResultCard({
             {kicker ? <bdi className="font-semibold text-[#0e2445]">{kicker}</bdi> : null}
             {languagePrefix !== null ? (
               <span>
-                {languagePrefix}: {codes.map((c, i) => (<span key={c}>{i > 0 ? " · " : ""}<bdi>{languageName(c)}</bdi></span>))}
+                {languagePrefix}: {codes.map((c) => (<bdi key={c} className="ms-1 inline-block rounded border border-[#d9dee6] px-1.5 text-[12px] font-semibold">{languageName(c)}</bdi>))}
               </span>
             ) : null}
           </p>

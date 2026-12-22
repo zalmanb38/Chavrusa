@@ -12,12 +12,13 @@ import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import { ROWS } from "@/lib/library/grid";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary } from "@/lib/library/data";
-import { subjectSlug } from "@/lib/library/view";
+import { languageName, subjectSlug } from "@/lib/library/view";
+import { filterByLanguage, languageFacets } from "@/lib/library/language";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ format?: string | string[]; scope?: string | string[]; subject?: string | string[]; page?: string | string[] }>;
+  searchParams: Promise<{ format?: string | string[]; scope?: string | string[]; subject?: string | string[]; lang?: string | string[]; page?: string | string[] }>;
 };
 
 const PAGE = 25;
@@ -64,8 +65,12 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
   const wanted = first(sp.subject);
   const subjectFilter = wanted === "general" ? "general" : (subjects.find((c) => c !== null && subjectSlug(c) === wanted) ?? null);
   const matchedRows = subjectFilter === null ? all : all.filter((x) => (subjectFilter === "general" ? x.subject === null : x.subject === subjectFilter));
-  const matched = matchedRows.map((x) => x.resource);
-  const pg = paginate(matchedRows, Number(first(sp.page)) || 1, PAGE);
+  // Language: offered from what the current selection actually holds; unknown values mean no filter.
+  const facets = languageFacets(matchedRows.map((x) => x.resource));
+  const langSel = facets.find((f) => f.code === first(sp.lang))?.code ?? null;
+  const inLanguage = langSel === null ? matchedRows : filterByLanguage(matchedRows, [langSel]);
+  const matched = inLanguage.map((x) => x.resource);
+  const pg = paginate(inLanguage, Number(first(sp.page)) || 1, PAGE);
   const rows = pg.items;
   const list = rows.map((x) => x.resource);
   // Hebrew-first name of the one Sefer a resource belongs to; none for resources tied to several or to no single Sefer.
@@ -75,7 +80,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
     return w?.hebrewTitle ? w.hebrewTitle : undefined;
   };
   const subjectKey = (c: string | null) => (c === null ? "general" : subjectSlug(c));
-  const qs = (o: { format?: string; scope?: string; subject?: string; page?: number }) => {
+  const qs = (o: { format?: string; scope?: string; subject?: string; lang?: string; page?: number }) => {
     const p = new URLSearchParams();
     const f = o.format ?? (format === "all" ? "" : format);
     const s = o.scope ?? scope;
@@ -83,6 +88,8 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
     if (s === "standalone") p.set("scope", s);
     const sub = o.subject ?? (subjectFilter === null ? "" : subjectFilter === "general" ? "general" : subjectSlug(subjectFilter));
     if (sub) p.set("subject", sub);
+    const lg = o.lang ?? langSel ?? "";
+    if (lg) p.set("lang", lg);
     if (o.page && o.page > 1) p.set("page", String(o.page));
     const q = p.toString();
     return q ? `?${q}` : "";
@@ -129,13 +136,18 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             })}
           </div>
   
-          {t.has("filtersReset") && (format !== "all" || subjectFilter !== null) ? (
+          {t.has("filtersReset") && (format !== "all" || subjectFilter !== null || langSel !== null) ? (
             <Link href="/library/resources" className="mt-3 inline-flex min-h-11 items-center text-[14.5px] font-semibold text-[#0e2445] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
               {t("filtersReset")}
             </Link>
           ) : null}
   
           {subjects.length > 1 ? (
+            <details className="mt-3 w-fit max-w-full" open={subjectFilter !== null}>
+              <summary className={`${chip(subjectFilter !== null)} cursor-pointer list-none gap-2`}>
+                <bdi>{subjectFilter === null ? t("subjectsH") : subjectFilter === "general" ? t("browseStandalone") : libraryCategory(locale, subjectFilter)}</bdi>
+                <span aria-hidden="true">▾</span>
+              </summary>
             <div dir={TORAH_ORDER_DIR} className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t("subjectsH")}>
               <Link href={`/library/resources${qs({ subject: "" })}`} aria-current={subjectFilter === null ? "true" : undefined} className={chip(subjectFilter === null)}>
                 {t("fAll")}
@@ -146,6 +158,25 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
                 </Link>
               ))}
             </div>
+            </details>
+          ) : null}
+
+          {facets.length > 1 ? (
+            <details className="mt-3 w-fit max-w-full" open={langSel !== null}>
+              <summary className={`${chip(langSel !== null)} cursor-pointer list-none gap-2`}>
+                <bdi>{langSel ? languageName(langSel) : t("langAll")}</bdi>
+                <span aria-hidden="true">▾</span>
+              </summary>
+              <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t("langAll")}>
+                <Link href={`/library/resources${qs({ lang: "" })}`} aria-current={langSel === null ? "true" : undefined} className={chip(langSel === null)}>{t("langAll")}</Link>
+                {facets.map((f) => (
+                  <Link key={f.code} href={`/library/resources${qs({ lang: f.code })}`} aria-current={langSel === f.code ? "true" : undefined} className={chip(langSel === f.code)}>
+                    <bdi>{languageName(f.code)}</bdi>
+                    <span className="ms-2 text-[13px] opacity-75">{f.count}</span>
+                  </Link>
+                ))}
+              </div>
+            </details>
           ) : null}
   
       </>

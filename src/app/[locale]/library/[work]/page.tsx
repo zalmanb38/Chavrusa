@@ -113,6 +113,9 @@ function sectionSets(sections: readonly string[], groups: readonly SectionGroup[
   return rest.length ? [...sets, { group: null, sections: rest }] : sets;
 }
 
+// Rambam's Pirush HaMishnayos (W0189) is listed by Masechta; its Sedarim and Mishnah counts come from the Mishnah works.
+const SEDARIM = [["Zeraim", "זרעים"], ["Moed", "מועד"], ["Nashim", "נשים"], ["Nezikin", "נזיקין"], ["Kodashim", "קדשים"], ["Taharos", "טהרות"]] as const;
+
 export default async function WorkPage({ params, searchParams }: Props) {
   const { locale, work: segment } = await params;
   setRequestLocale(locale);
@@ -187,6 +190,20 @@ export default async function WorkPage({ params, searchParams }: Props) {
           })()
         : null;
 
+  // Halacha numbers are offered only where the verified structure counts them (two levels: Perek, then Halacha).
+  const sectionEntry = view.section
+    ? (LIVE.structures.works[work.id] as { sections?: Record<string, { levels?: number; chapters?: number[] }> } | undefined)?.sections?.[view.section]
+    : undefined;
+  const mishnayos = work.id === "W0189" ? lib.projection.works.filter((w) => w.category === "Mishnah") : [];
+  const mishnah = mishnayos.find((w) => w.title === `Mishnah ${view.section}`);
+  const mishnahEntry = mishnah ? (LIVE.structures.works[mishnah.id] as { chapters?: number[] } | undefined) : undefined;
+  const halachos = !perekNow ? 0 : mishnahEntry ? (mishnahEntry.chapters?.[perekNow - 1] ?? 0) : sectionEntry?.levels === 2 ? (sectionEntry.chapters?.[perekNow - 1] ?? 0) : 0;
+  // Sefer HaMitzvos numbers its sections by Shoresh or Mitzvah, not by Perek.
+  const sectionUnit = work.id !== "W0188" ? "jumpPerek" : view.section === "Shorashim" ? "jumpShoresh" : "jumpMitzvah";
+  const unitKey = mishnahEntry ? "jumpMishnah" : "jumpHalacha";
+  const sectionGroupList = mishnayos.length
+    ? SEDARIM.map(([latin, he]) => ({ key: `seder-${latin}`, he: `סדר ${he}`, latin: `Seder ${latin}`, sections: mishnayos.filter((w) => w.collection === latin).map((w) => w.title.replace(/^Mishnah /, "")) }))
+    : Object.hasOwn(LIVE.groups, work.id) ? LIVE.groups[work.id] : [];
   const chip = (active: boolean) =>
     `inline-flex min-h-10 items-center rounded-full border px-3.5 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
       active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"
@@ -446,8 +463,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 ) : (
                   <p className="text-[14px] font-semibold text-[#0e2445]">{t("secT")}</p>
                 )}
-                <div dir={TORAH_ORDER_DIR} className={Object.hasOwn(LIVE.groups, work.id) ? "grid items-start gap-x-3 lg:grid-cols-2" : ""}>
-                {sectionSets(view.sections, Object.hasOwn(LIVE.groups, work.id) ? LIVE.groups[work.id] : []).map((set) => {
+                <div dir={TORAH_ORDER_DIR} className={sectionGroupList.length ? "grid items-start gap-x-3 lg:grid-cols-2" : ""}>
+                {sectionSets(view.sections, sectionGroupList).map((set) => {
                   const total = set.sections.reduce((n, s) => n + (hierCounts.get(s) ?? 0), 0);
                   const chosenHere = view.section !== null && set.sections.includes(view.section);
                   const body = (
@@ -481,14 +498,26 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 })}
                 </div>
                 {view.section && slugsAll && t.has("jumpPerek") ? (
-                  <div className="mt-3" role="group" aria-label={t("jumpPerek")}>
+                  <div className="mt-3" role="group" aria-label={t(sectionUnit)}>
                     <p className="text-[14px] font-semibold text-[#0e2445]">
-                      <bdi>{sectionLabel(locale, view.section, LIVE.labels)}</bdi> · {t("jumpPerek")}
+                      <bdi>{sectionLabel(locale, view.section, LIVE.labels)}</bdi> · {t(sectionUnit)}
                     </p>
                     <div dir={TORAH_ORDER_DIR} className="mt-2 flex max-h-60 flex-wrap gap-2 overflow-y-auto p-1">
                       {Array.from({ length: slugsAll.list.find((s) => s.key === view.section)?.chapters ?? 0 }, (_, i) => String(i + 1)).map((n) => (
-                        <Link key={n} href={`${base}${stateQuery(state, { ref: n })}`} aria-current={refRaw === n ? "true" : undefined} className={`${chip(refRaw === n)} min-w-10 justify-center`}>
+                        <Link key={n} href={`${base}${stateQuery(state, { ref: n })}`} aria-current={perekNow === Number(n) ? "true" : undefined} className={`${chip(perekNow === Number(n))} min-w-10 justify-center`}>
                           {n}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+                {halachos > 0 && t.has(unitKey) ? (
+                  <div className="mt-3" role="group" aria-label={t(unitKey)}>
+                    <p className="text-[14px] font-semibold text-[#0e2445]">{t("jumpPerek")} <bdi>{perekNow}</bdi> · {t(unitKey)}</p>
+                    <div dir={TORAH_ORDER_DIR} className="mt-2 flex max-h-60 flex-wrap gap-2 overflow-y-auto p-1">
+                      {Array.from({ length: halachos }, (_, i) => `${perekNow}:${i + 1}`).map((ref) => (
+                        <Link key={ref} href={`${base}${stateQuery(state, { ref })}`} aria-current={refRaw === ref ? "true" : undefined} className={`${chip(refRaw === ref)} min-w-10 justify-center`}>
+                          {ref.split(":")[1]}
                         </Link>
                       ))}
                     </div>
@@ -714,7 +743,9 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   </summary>
                   {byRelevance ? (
                     GROUPS.map((g) => {
-                      const fullList = orderRows(x.items.filter((i) => i.relevance === g.relevance));
+                      // Pirush HaMishnayos: the chosen Masechta's own link comes first, not behind "Show more".
+                      const chosen = work.id === "W0189" && view.section ? `Rambam on Mishnah ${view.section}` : null;
+                      const fullList = orderRows(x.items.filter((i) => i.relevance === g.relevance)).sort((a, b) => Number(b.resource.title.startsWith(chosen ?? "\u0000")) - Number(a.resource.title.startsWith(chosen ?? "\u0000")));
                       const gk = `${x.role}-${g.relevance}`;
                       const { shown: list } = page(fullList, gk);
                       const direct = x.role === "main" && g.relevance === "exact" ? view.derived : null;
@@ -743,11 +774,20 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       {moreLink(x.role, `sec-${x.role}`, page(roleEntries(x), x.role).shown.length, x.entries.length)}
                     </>
                   ) : (
-                    sectionGroups(x.items, view.sections, view.section).map((g, gi) => (
-                      <div key={g.section ?? "whole"} className={gi === 0 ? "" : "mt-6"}>
+                    sectionGroups(x.items, view.sections, view.section)
+                      .flatMap((g) => {
+                        const whole = x.role === "main" ? g.items.filter((i) => i.association.relationship === "work_landing") : [];
+                        const rest = g.items.filter((i) => !whole.includes(i));
+                        return whole.length && rest.length && t.has("textWhole")
+                          ? [{ ...g, items: whole, part: "textWhole", suffix: "-whole" }, { ...g, items: rest, part: "textParts", suffix: "" }]
+                          : [{ ...g, part: "", suffix: "" }];
+                      })
+                      .map((g, gi) => (
+                      <div key={`${g.section ?? "whole"}${g.suffix}`} className={gi === 0 ? "" : "mt-4"}>
+                        {g.part ? <h3 className="mt-2 text-[13.5px] font-semibold text-[#55657c]">{t(g.part)}</h3> : null}
                         {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
-                        <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}`).shown.map((item) => card({ item }))}</ul>
-                        {moreLink(`${x.role}-${g.section ?? "whole"}`, `sec-${x.role}`, page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}`).shown.length, g.items.length)}
+                        <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.map((item) => card({ item }))}</ul>
+                        {moreLink(`${x.role}-${g.section ?? "whole"}${g.suffix}`, `sec-${x.role}`, page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.length, g.items.length)}
                       </div>
                     ))
                   )}

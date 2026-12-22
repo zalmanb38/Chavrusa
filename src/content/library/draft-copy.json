@@ -196,7 +196,13 @@
       "supplementaryH": "Supplementary resources",
       "startHereH": "Start here",
       "directLink": "Direct link",
-      "partialT": "Partial translation: {languages}"
+      "partialT": "Partial translation: {languages}",
+      "jumpHalacha": "Halacha",
+      "textWhole": "Complete text",
+      "textParts": "Chapters and sections",
+      "jumpMishnah": "Mishnah",
+      "jumpMitzvah": "Mitzvah",
+      "jumpShoresh": "Shoresh"
     }
   },
   "he": {
@@ -395,7 +401,13 @@
       "supplementaryH": "משאבים נוספים",
       "startHereH": "התחילו כאן",
       "directLink": "קישור ישיר",
-      "partialT": "תרגום חלקי: {languages}"
+      "partialT": "תרגום חלקי: {languages}",
+      "jumpHalacha": "הלכה",
+      "textWhole": "הטקסט השלם",
+      "textParts": "פרקים וחלקים",
+      "jumpMishnah": "משנה",
+      "jumpMitzvah": "מצוה",
+      "jumpShoresh": "שורש"
     }
   },
   "fr": {
@@ -594,7 +606,13 @@
       "supplementaryH": "Ressources complémentaires",
       "startHereH": "Commencez ici",
       "directLink": "Lien direct",
-      "partialT": "Traduction partielle : {languages}"
+      "partialT": "Traduction partielle : {languages}",
+      "jumpHalacha": "Halakha",
+      "textWhole": "Texte complet",
+      "textParts": "Chapitres et sections",
+      "jumpMishnah": "Michna",
+      "jumpMitzvah": "Mitsva",
+      "jumpShoresh": "Choresh"
     }
   },
   "es": {
@@ -793,7 +811,13 @@
       "supplementaryH": "Recursos complementarios",
       "startHereH": "Empiece aquí",
       "directLink": "Enlace directo",
-      "partialT": "Traducción parcial: {languages}"
+      "partialT": "Traducción parcial: {languages}",
+      "jumpHalacha": "Halajá",
+      "textWhole": "Texto completo",
+      "textParts": "Capítulos y secciones",
+      "jumpMishnah": "Mishná",
+      "jumpMitzvah": "Mitzvá",
+      "jumpShoresh": "Shóresh"
     }
   }
 }
