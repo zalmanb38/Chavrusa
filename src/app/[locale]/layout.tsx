@@ -1,3 +1,4 @@
+import { loadNeedsCount } from "@/lib/in-app-notifications";
 import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -105,6 +106,8 @@ export default async function LocaleLayout({
   let isAdmin = false;
   let suspended = false;
   let unreadMessages = 0;
+  // null = could not be read (shown as unavailable, not as zero).
+  let needsCount: number | null = null;
   if (user) {
     const { data: profile } = await supabase
       .from("profiles")
@@ -114,15 +117,14 @@ export default async function LocaleLayout({
     isAdmin = profile?.is_admin ?? false;
     suspended = profile?.suspended ?? false;
 
-    // A head count, so the nav badge costs a count rather than the rows.
-    // RLS already limits this to threads on the reader's own accepted
-    // matches, so there is nothing further to scope it by here.
-    const { count } = await supabase
-      .from("messages")
-      .select("id", { count: "exact", head: true })
-      .neq("sender_id", user.id)
-      .is("read_at", null);
-    unreadMessages = count ?? 0;
+    // Existing RLS limits every read to the reader's own rows. The Requests
+    // badge (unread messages) and the bell (things that need you) share
+    // these reads. A failed read is "unavailable", never a silent zero.
+    const needs = await loadNeedsCount(supabase, user.id);
+    if (needs.status === "ok") {
+      unreadMessages = needs.unreadMessages;
+      needsCount = needs.count;
+    }
   }
 
   const t = await getTranslations("Common");
@@ -165,6 +167,7 @@ export default async function LocaleLayout({
             signedIn={Boolean(user)}
             isAdmin={isAdmin}
             unreadMessages={unreadMessages}
+            needsCount={needsCount}
             userId={user?.id ?? null}
           />
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">

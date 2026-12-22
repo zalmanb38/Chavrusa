@@ -75,6 +75,24 @@
     "themeToDark": "Passer au mode sombre",
     "themeToLight": "Passer au mode clair"
   },
+  "InAppNotifications": {
+    "bell": "Notifications",
+    "bellWithCount": "Notifications, {count} à traiter",
+    "bellUnavailable": "Notifications indisponibles",
+    "title": "Notifications",
+    "needsTitle": "À traiter",
+    "requestRow": "{name} vous a envoyé une demande de Chavrusa.",
+    "messageRow": "{count, plural, one {1 nouveau message de {name}} other {# nouveaux messages de {name}}}",
+    "sessionRow": "{name} vous propose un horaire d’étude.",
+    "upcomingTitle": "Séances à venir",
+    "upcomingRow": "Étude avec {name}, {time}",
+    "caughtUp": "Vous êtes à jour.",
+    "browse": "Trouver un Chavrusa",
+    "noUpcoming": "Aucune séance dans les sept prochains jours.",
+    "error": "Nous n'avons pas pu charger vos notifications. Réessayez.",
+    "retry": "Réessayer",
+    "settings": "Réglages e-mail et SMS"
+  },
   "Auth": {
     "loginTitle": "Content de vous revoir",
     "signupTitle": "Créez votre compte",

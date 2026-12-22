@@ -1,0 +1,126 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link, redirect } from "@/i18n/navigation";
+import { createClient } from "@/lib/supabase/server";
+import {
+  loadNotifications,
+  notificationHref,
+  type NotificationItem,
+} from "@/lib/in-app-notifications";
+import LocalDateTime from "@/components/LocalDateTime";
+import NotificationIcon from "@/components/NotificationIcon";
+
+export async function generateMetadata() {
+  const t = await getTranslations("InAppNotifications");
+  return { title: t("title") };
+}
+
+// First-strong isolates keep a Latin name (or a time) from reordering a
+// Hebrew sentence, and the reverse.
+const isolate = (s: string) => `\u2068${s}\u2069`;
+
+// The time is a client component, so the sentence is written with a slot
+// and split around it rather than interpolated as text.
+const TIME_SLOT = "\uE000";
+function UpcomingText({ line, at, locale }: { line: string; at: string; locale: string }) {
+  const [before, after = ""] = line.split(TIME_SLOT);
+  return (
+    <>
+      {before}
+      <LocalDateTime iso={at} locale={locale} />
+      {after}
+    </>
+  );
+}
+
+function Row({ item, children }: { item: NotificationItem; children: React.ReactNode }) {
+  return (
+    <li>
+      <Link
+        href={notificationHref(item)}
+        className="flex items-center gap-3 border-b border-border px-1 py-3 hover:bg-slate-100 focus-visible:bg-slate-100"
+      >
+        <NotificationIcon kind={item.kind} className="size-5 shrink-0 text-brass" />
+        <span className="min-w-0 flex-1 text-[15px]">{children}</span>
+        <span aria-hidden="true" className="text-muted rtl:rotate-180">›</span>
+      </Link>
+    </li>
+  );
+}
+
+export default async function NotificationsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("InAppNotifications");
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect({ href: "/login", locale });
+
+  const result = await loadNotifications(supabase, user!.id);
+
+  return (
+    <main className="mx-auto flex w-full max-w-[46rem] flex-col gap-6 px-6 py-6 sm:px-14">
+      <h1 className="text-[1.5rem] font-semibold">{t("title")}</h1>
+
+      {result.status === "unavailable" ? (
+        <div role="alert" className="flex flex-wrap items-center gap-x-4 gap-y-2 border border-border px-4 py-3 text-[15px]">
+          <span>{t("error")}</span>
+          <Link href="/notifications" className="underline underline-offset-4">{t("retry")}</Link>
+        </div>
+      ) : (
+        <>
+          <section aria-labelledby="needs-h" className="flex flex-col gap-1">
+            <h2 id="needs-h" className="border-t-2 border-brass pt-3 text-[17px] font-semibold">
+              {t("needsTitle")}
+            </h2>
+            {result.needs.length === 0 ? (
+              <p className="flex flex-wrap items-baseline gap-x-3 py-2 text-[15px] text-muted">
+                <span>{t("caughtUp")}</span>
+                <Link href="/browse" className="text-foreground underline underline-offset-4">{t("browse")}</Link>
+              </p>
+            ) : (
+              <ul>
+                {result.needs.map((item) => {
+                  const name = isolate(item.name);
+                  return (
+                    <Row key={item.key} item={item}>
+                      {item.kind === "request" && t("requestRow", { name })}
+                      {item.kind === "message" && t("messageRow", { name, count: item.count ?? 1 })}
+                      {item.kind === "session" && (
+                        <>
+                          {t("sessionRow", { name })}
+                          <span className="block text-[13px] text-muted"><LocalDateTime iso={item.at!} locale={locale} /></span>
+                        </>
+                      )}
+                    </Row>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          <section aria-labelledby="up-h" className="flex flex-col gap-1">
+            <h2 id="up-h" className="border-t-2 border-border pt-3 text-[17px] font-semibold">
+              {t("upcomingTitle")}
+            </h2>
+            {result.upcoming.length === 0 ? (
+              <p className="py-2 text-[15px] text-muted">{t("noUpcoming")}</p>
+            ) : (
+              <ul>
+                {result.upcoming.map((item) => (
+                  <Row key={item.key} item={item}>
+                    <UpcomingText line={t("upcomingRow", { name: isolate(item.name), time: TIME_SLOT })} at={item.at!} locale={locale} />
+                  </Row>
+                ))}
+              </ul>
+            )}
+          </section>
+
+          <p className="text-[14px]">
+            <Link href="/profile" className="underline underline-offset-4">{t("settings")}</Link>
+          </p>
+        </>
+      )}
+    </main>
+  );
+}

@@ -75,6 +75,24 @@
     "themeToDark": "Switch to dark mode",
     "themeToLight": "Switch to light mode"
   },
+  "InAppNotifications": {
+    "bell": "Notifications",
+    "bellWithCount": "Notifications, {count, plural, one {# needs your attention} other {# need your attention}}",
+    "bellUnavailable": "Notifications unavailable",
+    "title": "Notifications",
+    "needsTitle": "Needs your attention",
+    "requestRow": "{name} sent you a Chavrusa request.",
+    "messageRow": "{count, plural, one {1 new message from {name}} other {# new messages from {name}}}",
+    "sessionRow": "{name} proposed a learning time.",
+    "upcomingTitle": "Upcoming sessions",
+    "upcomingRow": "Learning with {name}, {time}",
+    "caughtUp": "You're all caught up.",
+    "browse": "Browse Chavrusas",
+    "noUpcoming": "No sessions in the next seven days.",
+    "error": "We couldn't load your notifications. Please try again.",
+    "retry": "Try again",
+    "settings": "Email and text settings"
+  },
   "Auth": {
     "loginTitle": "Welcome back",
     "signupTitle": "Create your account",
