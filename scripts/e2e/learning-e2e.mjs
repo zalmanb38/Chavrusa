@@ -280,7 +280,7 @@ await section("Catalogue changes and withdrawn items", async () => {
   const a = await member("token-a");
   await go(a, "/en/learning");
   // Rows whose targets the catalogue does not (or no longer) lists, as a withdrawal would leave them.
-  const gone = ["work:W9999", "resource:R9999", "pathway:no-such-path", "ref:W0001@151", "ref:W9999@2a"];
+  const gone = ["work:W9999", "resource:R99999999", "pathway:no-such-path", "ref:W0001@151", "ref:W9999@2a"];
   for (const [i, key] of gone.entries()) await sql(`insert into public.shelf_items (user_id, item_key, note) values ('${UID.a}', '${key}', 'note ${i}')`);
   check("saving an unlisted item is refused", (await api(a, "POST", "/api/learning/shelf", { key: "work:W9998" })).status === 404);
   await go(a, "/en/learning/shelf");

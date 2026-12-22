@@ -98,7 +98,7 @@ export default function NavMenu({
             <path d="M18 6L6 18" />
           </g>
         </svg>
-        {label}
+        <span className="max-[359px]:sr-only">{label}</span>
       </summary>
 
       {/*
