@@ -43,6 +43,7 @@ export type AnswerResult =
   | { status: "limited"; reason: "member_hourly" | "member_daily" | "monthly_cap" | "no_consent" | "unavailable" }
   | { status: "error" };
 
+const QUESTION_MODES: ReadonlySet<string> = new Set(["review", "chazarah", "seder"]);
 const LOCALES = new Set(["en", "he", "fr", "es"]);
 
 export async function answerQuestion(args: {
@@ -69,11 +70,11 @@ export async function answerQuestion(args: {
   const scope: Scope = { workId: typeof args.scope?.workId === "string" ? args.scope.workId : undefined };
   const reference =
     typeof args.scope?.reference === "string" ? cleanQuestion(args.scope.reference, 60).replace(/[<>]/g, "") : "";
-  const sources = retrieveSources(args.projection, args.index, question, scope);
+  const sources = retrieveSources(args.projection, args.index, question, scope, args.locale);
   if (sources.length === 0) return { status: "no_sources" };
 
   const locale = LOCALES.has(args.locale) ? args.locale : "en";
-  const user = `Language code: ${locale}\n${modeInstructions(mode, level)}\n${reference ? `<reference>${reference}</reference>\n` : ""}SOURCES (id | kind | title | hebrew title | category | provider | format | reference):\n${sourcesBlock(sources)}\n\n<question>${question}</question>`;
+  const user = `Language code: ${locale}\n${modeInstructions(mode, level)}\n${reference ? `<reference>${reference}</reference>\n` : ""}SOURCES (id | kind | title | hebrew title | category | provider | format | reference | language | role):\n${sourcesBlock(sources)}\n\n<question>${question}</question>`;
 
   const inputBound = Math.ceil((SYSTEM_PROMPT.length + user.length) / 2);
   const estimateMicros = worstCaseMicros(config, inputBound);
@@ -138,11 +139,11 @@ export function parseAnswer(text: string, sources: readonly Source[], mode: Mode
   const out: OkAnswer = { status: "ok", answer: clean, citations: cited, mode, level };
   const bg = typeof background === "string" && mode !== "find" ? scrub(background, 600) : "";
   if (bg) out.background = bg;
-  if (Array.isArray(questions) && mode === "review") {
+  if (Array.isArray(questions) && QUESTION_MODES.has(mode)) {
     const qs = questions.filter((q): q is string => typeof q === "string").map((q) => scrub(q, 240)).filter(Boolean).slice(0, 6);
     if (qs.length) out.questions = qs;
   }
-  // A review request that returned no questions did not do its job.
-  if (mode === "review" && !out.questions) return null;
+  // A review or chazarah request that returned no questions did not do its job.
+  if ((mode === "review" || mode === "chazarah") && !out.questions) return null;
   return out;
 }

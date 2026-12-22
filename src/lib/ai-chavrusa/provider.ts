@@ -93,3 +93,33 @@ export function anthropicProvider(options: {
     },
   };
 }
+
+const DEMO: Record<string, { tag: string; start: string; then: string; bg: string; qs: string[] }> = {
+  en: { tag: "[Demo: no AI was used]", start: "Start with", then: "then", bg: "General background placeholder (demo).", qs: ["What is the main question this section raises?", "How would you explain it to your chavrusa in one sentence?", "Which source would you open next, and why?"] },
+  he: { tag: "[דמו: לא נעשה שימוש בבינה מלאכותית]", start: "התחילו מ", then: "ואחר כך", bg: "רקע כללי לדוגמה (דמו).", qs: ["מהי השאלה המרכזית של קטע זה?", "איך הייתם מסבירים אותו לחברותא במשפט אחד?", "איזה מקור הייתם פותחים אחר כך, ולמה?"] },
+  fr: { tag: "[Démo : aucune IA utilisée]", start: "Commencez par", then: "puis", bg: "Contexte général fictif (démo).", qs: ["Quelle est la question centrale de ce passage ?", "Comment l'expliqueriez-vous à votre chavrusa en une phrase ?", "Quelle source ouvririez-vous ensuite, et pourquoi ?"] },
+  es: { tag: "[Demo: no se usó IA]", start: "Empieza con", then: "luego", bg: "Contexto general de ejemplo (demo).", qs: ["¿Cuál es la pregunta central de este pasaje?", "¿Cómo se lo explicarías a tu chavrusa en una frase?", "¿Qué fuente abrirías después, y por qué?"] },
+};
+
+/**
+ * Offline stand-in for the model, for the owner-only pilot. Makes no network
+ * call and costs nothing: it builds a structured answer from the SOURCES block
+ * of the request so the whole screen, ledger and citation path can be reviewed.
+ */
+export function demoProvider(): AiProvider {
+  return {
+    async complete(request) {
+      const ids = [...request.user.matchAll(/^(S\d+) \| /gm)].map((m) => m[1]);
+      const lang = /Language code: (\w+)/.exec(request.user)?.[1] ?? "en";
+      const mode = /MODE (\w+)/.exec(request.user)?.[1] ?? "find";
+      const d = DEMO[lang] ?? DEMO.en;
+      const cite = ids.slice(0, 2);
+      const answer = `${d.tag} ${d.start} ${cite[0]}${cite[1] ? ` ${d.then} ${cite[1]}` : ""}.`;
+      const out: Record<string, unknown> = { answer, citations: cite };
+      if (mode !== "find") out.background = d.bg;
+      if (mode === "review" || mode === "chazarah" || mode === "seder") out.questions = d.qs;
+      const text = JSON.stringify(out);
+      return { text, inputTokens: Math.ceil((request.system.length + request.user.length) / 3), outputTokens: Math.ceil(text.length / 3) };
+    },
+  };
+}

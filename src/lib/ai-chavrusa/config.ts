@@ -3,7 +3,8 @@
 // default that could spend money.
 //
 //   AI_CHAVRUSA_ENABLED        must be exactly "true"
-//   AI_CHAVRUSA_PROVIDER       "anthropic" (default) or "mock" (tests only)
+//   AI_CHAVRUSA_PROVIDER       "anthropic" (default), "mock" (tests only) or "demo"
+//                              (offline canned answers, no network, needs the allow-list)
 //   ANTHROPIC_API_KEY          required for "anthropic"
 //   AI_CHAVRUSA_MODEL          model id, required for "anthropic"
 //   AI_CHAVRUSA_MONTHLY_CAP_USD  monthly cap, required, > 0; never above HARD_CEILING_USD ($20)
@@ -21,7 +22,7 @@ export const HARD_CEILING_USD = 20;
 export type EnvLike = Record<string, string | undefined>;
 
 export interface AiConfig {
-  provider: "anthropic" | "mock";
+  provider: "anthropic" | "mock" | "demo";
   apiKey: string | null;
   model: string;
   monthlyCapMicros: number;
@@ -71,13 +72,16 @@ export function memberAllowed(config: AiConfig, memberId: string | null | undefi
 export function availability(env: EnvLike): Availability {
   if (env.AI_CHAVRUSA_ENABLED !== "true") return { enabled: false, reason: "flag_off" };
 
-  const provider = env.AI_CHAVRUSA_PROVIDER === "mock" ? "mock" : "anthropic";
+  const provider = env.AI_CHAVRUSA_PROVIDER === "mock" ? "mock" : env.AI_CHAVRUSA_PROVIDER === "demo" ? "demo" : "anthropic";
   if (provider === "mock" && env.NODE_ENV === "production") {
     return { enabled: false, reason: "mock_in_production" };
   }
+  // The offline demo is for the owner-only pilot: it never runs for all members.
+  const allowed = parseAllowList(env.AI_CHAVRUSA_ALLOWED_MEMBER_IDS);
+  if (provider === "demo" && (!allowed || allowed.size === 0)) return { enabled: false, reason: "demo_needs_allow_list" };
   const apiKey = env.ANTHROPIC_API_KEY?.trim() || null;
   if (provider === "anthropic" && !apiKey) return { enabled: false, reason: "no_key" };
-  const model = env.AI_CHAVRUSA_MODEL?.trim() || (provider === "mock" ? "mock" : "");
+  const model = env.AI_CHAVRUSA_MODEL?.trim() || (provider === "mock" || provider === "demo" ? provider : "");
   if (!model) return { enabled: false, reason: "no_model" };
 
   const capUsd = positive(env.AI_CHAVRUSA_MONTHLY_CAP_USD);
