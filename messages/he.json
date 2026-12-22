@@ -464,6 +464,7 @@
     "proposeSubmit": "הצעה",
     "sessionsTitle": "מפגשים",
     "noSessions": "עדיין לא נקבעו מפגשים — הציעו זמן למטה.",
+    "firstConnectionHint": "אתם מחוברים. כתבו שלום, או הציעו זמן ללמוד יחד.",
     "statusConfirmed": "אושר",
     "statusCancelled": "בוטל",
     "statusYourTurn": "תורך להגיב",

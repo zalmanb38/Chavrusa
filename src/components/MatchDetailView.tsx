@@ -261,6 +261,14 @@ export default function MatchDetailView({
 
         {/* ── When, and what you are saying ─────────────────────────── */}
         <div className="flex min-w-0 flex-col gap-8">
+          {sessions.length === 0 && messages.length === 0 && (
+            <p
+              role="note"
+              className="border-s-2 border-brass bg-brass/5 px-4 py-3 text-[15px] font-medium"
+            >
+              {t("firstConnectionHint")}
+            </p>
+          )}
           <section id="sessions" className="flex scroll-mt-20 flex-col gap-1">
             <div className="flex items-baseline gap-2.5 border-t-2 border-brass pt-3">
               <h2 className="text-[17px] font-semibold">{t("sessionsTitle")}</h2>

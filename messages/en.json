@@ -464,6 +464,7 @@
     "proposeSubmit": "Suggest",
     "sessionsTitle": "Sessions",
     "noSessions": "No sessions scheduled yet — suggest a time below.",
+    "firstConnectionHint": "You're connected. Say hello, or suggest a time to learn together.",
     "statusConfirmed": "Confirmed",
     "statusCancelled": "Cancelled",
     "statusYourTurn": "Your turn to respond",
