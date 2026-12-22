@@ -21,6 +21,7 @@ const skip = PGlite ? false : "set PGLITE_DIR to run the database tests";
 
 const M64 = readFileSync(new URL("../supabase/migrations/0064_learning_center_foundations.sql", import.meta.url), "utf8");
 const M77 = readFileSync(new URL("../supabase/migrations/0076_learning_program_choices.sql", import.meta.url), "utf8");
+const M81 = readFileSync(new URL("../supabase/migrations/0081_learning_programs_more_keys.sql", import.meta.url), "utf8");
 const A = "00000000-0000-0000-0000-00000000000a";
 const B = "00000000-0000-0000-0000-00000000000b";
 const S = "00000000-0000-0000-0000-00000000000c"; // suspended
@@ -70,6 +71,7 @@ before(async () => {
   await db.exec(STUBS);
   await db.exec(M64);
   await db.exec(M77);
+  await db.exec(M81);
 });
 after(async () => { if (db) await db.close(); });
 
@@ -77,6 +79,18 @@ test("0076 re-runs cleanly", { skip }, async () => {
   await as(null);
   await db.exec(M77);
   assert.equal(await count("select count(*)::int as n from pg_policies where tablename = 'learning_programs'"), 2);
+});
+
+test("0081 re-runs cleanly and lets members hide the four newer programs, within the 14-key limit", { skip }, async () => {
+  await as(null);
+  await db.exec(M81);
+  await gate(true);
+  await as("authenticated", A);
+  await assert.doesNotReject(save(["dafWeekly", "yerushalmiYomi", "arukhHaShulchanYomi", "nine29"], true));
+  const all = ["chumash", "tehillimMonthly", "tehillimWeekly", "tanya", "hayomYom", "rambam1", "rambam3", "seferHamitzvos", "dafYomi", "mishnahYomi", "dafWeekly", "yerushalmiYomi", "arukhHaShulchanYomi", "nine29"];
+  await assert.doesNotReject(save(all, true));
+  await assert.rejects(save([...all, "chumash"], true), /bad_hidden/);
+  await save([], true);
 });
 
 test("gate closed, anon, suspended and unconfirmed members cannot save", { skip }, async () => {

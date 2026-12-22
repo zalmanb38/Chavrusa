@@ -11,6 +11,8 @@ export interface DirectoryEntry {
   name: string;
   hebrew?: string;
   url: string;
+  /** One short line on what the entry offers, per locale; English is the fallback. */
+  desc?: Record<string, string>;
   /** Catalogue categories (subject names) the entry is shown under; empty means the central directory only. */
   subjects: string[];
   relationship: "external" | "partner";

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import type { ProgramKey, ProgramPrefs } from "@/lib/learning-center/programs";
+import { isProgramOn, toggledPrefs, type ProgramKey, type ProgramPrefs } from "@/lib/learning-center/programs";
 
 export interface TodayPrefsLabels {
   customize: string;
@@ -42,10 +42,7 @@ function useSavePrefs(initial: ProgramPrefs) {
 /** Collapsed by default: a native disclosure, so it works from the keyboard and screen readers with no extra code. */
 export function TodayPrefs({ initial, programs, labels }: { initial: ProgramPrefs; programs: { key: ProgramKey; label: string }[]; labels: TodayPrefsLabels }) {
   const { prefs, status, save } = useSavePrefs(initial);
-  const toggle = (key: ProgramKey) => {
-    const hidden = prefs.hidden.includes(key) ? prefs.hidden.filter((k) => k !== key) : [...prefs.hidden, key];
-    void save({ ...prefs, hidden });
-  };
+  const toggle = (key: ProgramKey) => void save(toggledPrefs(prefs, key));
   return (
     <details className="group relative">
       <summary className={`tl-custom inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full border border-[#e8dcc0] px-3.5 text-[13.5px] font-semibold text-[#1c4b8f] [&::-webkit-details-marker]:hidden ${FOCUS}`}>
@@ -57,7 +54,7 @@ export function TodayPrefs({ initial, programs, labels }: { initial: ProgramPref
         <div className="grid gap-x-4 sm:grid-cols-2 lg:grid-cols-3">
           {programs.map((p) => (
             <label key={p.key} className="flex min-h-11 cursor-pointer items-center gap-2.5 text-[15px] text-[#1b2430]">
-              <input type="checkbox" checked={!prefs.hidden.includes(p.key)} onChange={() => toggle(p.key)} className={`h-5 w-5 accent-[#0e2445] ${FOCUS}`} />
+              <input type="checkbox" checked={isProgramOn(prefs, p.key)} onChange={() => toggle(p.key)} className={`h-5 w-5 accent-[#0e2445] ${FOCUS}`} />
               <span>{p.label}</span>
             </label>
           ))}

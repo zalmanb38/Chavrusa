@@ -42,3 +42,26 @@ export function ordinal(n: number): string {
   if (v >= 11 && v <= 13) return `${n}th`;
   return `${n}${n % 10 === 1 ? "st" : n % 10 === 2 ? "nd" : n % 10 === 3 ? "rd" : "th"}`;
 }
+
+/** Arukh HaShulchan Yomi: the four sections of the Arukh HaShulchan, by the name Sefaria uses. */
+export const AHSY_SECTION_NAMES: Record<string, Pair> = {
+  "Orach Chaim": { latin: "Orach Chaim", hebrew: "אורח חיים" },
+  "Yoreh De'ah": { latin: "Yoreh De’ah", hebrew: "יורה דעה" },
+  "Even HaEzer": { latin: "Even HaEzer", hebrew: "אבן העזר" },
+  "Choshen Mishpat": { latin: "Choshen Mishpat", hebrew: "חושן משפט" },
+};
+
+/** 929: the 39 books by the name Sefaria uses (also the link), in Ashkenazi transliteration and Hebrew without vowel points. */
+export const TANAKH_NAMES: Record<string, Pair> = Object.fromEntries(
+  ([
+    ["Genesis", "Bereshis", "בראשית"], ["Exodus", "Shemos", "שמות"], ["Leviticus", "Vayikra", "ויקרא"], ["Numbers", "Bamidbar", "במדבר"], ["Deuteronomy", "Devarim", "דברים"],
+    ["Joshua", "Yehoshua", "יהושע"], ["Judges", "Shoftim", "שופטים"], ["I Samuel", "Shmuel I", "שמואל א"], ["II Samuel", "Shmuel II", "שמואל ב"],
+    ["I Kings", "Melachim I", "מלכים א"], ["II Kings", "Melachim II", "מלכים ב"], ["Isaiah", "Yeshayahu", "ישעיהו"], ["Jeremiah", "Yirmiyahu", "ירמיהו"],
+    ["Ezekiel", "Yechezkel", "יחזקאל"], ["Hosea", "Hoshea", "הושע"], ["Joel", "Yoel", "יואל"], ["Amos", "Amos", "עמוס"], ["Obadiah", "Ovadiah", "עובדיה"],
+    ["Jonah", "Yonah", "יונה"], ["Micah", "Michah", "מיכה"], ["Nachum", "Nachum", "נחום"], ["Habakkuk", "Chavakuk", "חבקוק"], ["Zephaniah", "Tzefaniah", "צפניה"],
+    ["Haggai", "Chagai", "חגי"], ["Zechariah", "Zecharyah", "זכריה"], ["Malachi", "Malachi", "מלאכי"], ["Psalms", "Tehillim", "תהילים"], ["Proverbs", "Mishlei", "משלי"],
+    ["Job", "Iyov", "איוב"], ["Song of Songs", "Shir Hashirim", "שיר השירים"], ["Ruth", "Rus", "רות"], ["Lamentations", "Eichah", "איכה"], ["Ecclesiastes", "Koheles", "קהלת"],
+    ["Esther", "Esther", "אסתר"], ["Daniel", "Daniel", "דניאל"], ["Ezra", "Ezra", "עזרא"], ["Nehemiah", "Nechemiah", "נחמיה"],
+    ["I Chronicles", "Divrei Hayamim I", "דברי הימים א"], ["II Chronicles", "Divrei Hayamim II", "דברי הימים ב"],
+  ] as const).map(([key, latin, hebrew]) => [key, { latin, hebrew }]),
+);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SectionRule from "@/components/library/SectionRule";
 import { notFound, redirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -238,9 +239,9 @@ export default async function LibraryHome({ params, searchParams }: Props) {
         ) : null}
 
         <section className="mt-6" aria-labelledby="subjects-h">
-          <h2 id="subjects-h" className="font-serif text-xl text-[#0e2445]">
-            {t("subjectsH")}
-          </h2>
+          <div className="flex items-center">
+            <SectionRule id="subjects-h" title={t("subjectsH")} />
+          </div>
           <ul dir={TORAH_ORDER_DIR} className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
             {primary.map(subjectCard)}
           </ul>
@@ -248,9 +249,9 @@ export default async function LibraryHome({ params, searchParams }: Props) {
 
         {shelf.length > 0 ? (
           <section className="mt-6" aria-labelledby="shelf-h">
-            <h2 id="shelf-h" className="font-serif text-xl text-[#0e2445]">
-              {t("shelfH")}
-            </h2>
+            <div className="flex items-center">
+            <SectionRule id="shelf-h" title={t("shelfH")} />
+          </div>
             <div className="mt-3 rounded-xl border-b-2 border-[#c48f2a] bg-gradient-to-br from-[#0a1a31] to-[#12305c] p-3 text-white sm:p-4">
             <ul dir={TORAH_ORDER_DIR} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {shelf.map((w) => {
@@ -292,9 +293,9 @@ export default async function LibraryHome({ params, searchParams }: Props) {
         ) : null}
 
         <section className="mt-6" aria-labelledby="ways-h">
-          <h2 id="ways-h" className="font-serif text-xl text-[#0e2445]">
-            {t("waysH")}
-          </h2>
+          <div className="flex items-center">
+            <SectionRule id="ways-h" title={t("waysH")} />
+          </div>
           <ul className="mt-3 grid gap-2.5 sm:grid-cols-3">
             {(
               [
@@ -339,9 +340,9 @@ export default async function LibraryHome({ params, searchParams }: Props) {
 
         {lib.projection.pathways && lib.projection.pathways.length > 0 ? (
           <section className="mt-6" aria-labelledby="pathways-h">
-            <h2 id="pathways-h" className="font-serif text-xl text-[#0e2445]">
-              {t("pathwaysH")}
-            </h2>
+            <div className="flex items-center">
+            <SectionRule id="pathways-h" title={t("pathwaysH")} />
+          </div>
             <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {lib.projection.pathways.map((pw) => (
                 <li key={pw.id}>

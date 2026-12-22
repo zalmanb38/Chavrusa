@@ -13,11 +13,22 @@ export const PROGRAM_KEYS = [
   "seferHamitzvos",
   "dafYomi",
   "mishnahYomi",
+  "dafWeekly",
+  "yerushalmiYomi",
+  "arukhHaShulchanYomi",
+  "nine29",
 ] as const;
 export type ProgramKey = (typeof PROGRAM_KEYS)[number];
 
+/**
+ * Programs that are OFF until the member turns them on under Customize, so the default panel stays as it was. They are
+ * stored in the same list with the opposite meaning: the key is present when the member has switched the program ON. No
+ * database change was needed (the list only ever holds known keys), and an empty list is still "the defaults".
+ */
+export const OPT_IN_KEYS: readonly ProgramKey[] = ["dafWeekly", "yerushalmiYomi", "arukhHaShulchanYomi", "nine29"];
+
 export interface ProgramPrefs {
-  /** Programs the member has hidden. Empty means every verified program shows. */
+  /** Programs the member has hidden, plus (opposite meaning) the OPT_IN_KEYS programs the member has switched on. Empty means the default panel. */
   hidden: ProgramKey[];
   /** false hides the whole Today's Learning card (a slim bar remains so it can be brought back). */
   visible: boolean;
@@ -45,7 +56,18 @@ export function programPrefsFromRow(row: unknown): ProgramPrefs {
   return r.ok ? r.value : DEFAULT_PROGRAM_PREFS;
 }
 
-/** What the card shows: verified programs, minus what the member hid. Gated programs never show, whatever the member chose. */
+/** Whether the member has this program on (before the verified/gated status is applied). */
+export function isProgramOn(prefs: ProgramPrefs, key: ProgramKey): boolean {
+  return OPT_IN_KEYS.includes(key) ? prefs.hidden.includes(key) : !prefs.hidden.includes(key);
+}
+
+/** The member's choices after flipping one program. */
+export function toggledPrefs(prefs: ProgramPrefs, key: ProgramKey): ProgramPrefs {
+  const listed = prefs.hidden.includes(key);
+  return { ...prefs, hidden: listed ? prefs.hidden.filter((k) => k !== key) : [...prefs.hidden, key] };
+}
+
+/** What the card shows: verified programs the member has on (all except hidden ones, plus the opt-in ones they switched on). Gated programs never show. */
 export function shownPrograms(prefs: ProgramPrefs, status: Record<ProgramKey, "verified" | "gated">): Set<ProgramKey> {
-  return new Set(PROGRAM_KEYS.filter((k) => status[k] === "verified" && !prefs.hidden.includes(k)));
+  return new Set(PROGRAM_KEYS.filter((k) => status[k] === "verified" && isProgramOn(prefs, k)));
 }

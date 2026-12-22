@@ -36,19 +36,19 @@ export default function HomeFaq() {
     <section
       id="faq"
       aria-labelledby="faq-title"
-      className="scroll-mt-24 mx-auto w-full max-w-[1240px] px-6 pb-14 sm:px-14"
+      className="scroll-mt-24 mx-auto w-full max-w-[1240px] px-6 pb-8 sm:px-14"
     >
-      <div className="flex flex-col items-center gap-3 pt-6 text-center">
+      <div className="flex flex-col items-center gap-2 pt-2 text-center">
         <h2 id="faq-title" className="text-[28px] font-semibold text-[var(--heading)]">
           {t("title")}
         </h2>
         <span className="royal-rule" aria-hidden="true"><i /></span>
       </div>
 
-      <div className="mx-auto mt-4 max-w-[46rem]">
+      <div className="mx-auto mt-3 grid max-w-[68rem] items-start gap-x-8 md:grid-cols-2">
         {QUESTIONS.map((n) => (
           <details key={n} className="group border-b border-border">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-3.5 text-[16px] leading-snug font-medium marker:content-none hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-2 text-[15.5px] leading-snug font-medium marker:content-none hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
               <span className="text-balance">{t(`q${n}`)}</span>
               <svg
                 aria-hidden="true"
@@ -63,7 +63,7 @@ export default function HomeFaq() {
                 <path d="M8 3v10" className="group-open:hidden" />
               </svg>
             </summary>
-            <p className="pe-8 pb-5 text-[15px] leading-[1.65] text-muted text-pretty">
+            <p className="pe-8 pb-3 text-[15px] leading-[1.65] text-muted text-pretty">
               {t.rich(`a${n}`, {
                 signup: link("/signup"),
                 browse: link("/browse"),

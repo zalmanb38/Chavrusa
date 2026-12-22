@@ -591,7 +591,8 @@ header.royal-header .library-logout:hover {
 header.royal-header .locale-trigger {
   color: #e9edf5;
   background: transparent;
-  border-color: rgba(232, 205, 138, 0.55);
+  border-width: 1.5px;
+  border-color: #c9a44e;
 }
 header.royal-header .locale-trigger:hover,
 header.royal-header .locale-trigger[aria-expanded="true"] {
@@ -812,7 +813,11 @@ header.royal-header a[class*="bg-primary"]:hover {
 }
 
 /* Theme toggle in the header: same quiet pill as the language control, gold only on hover and focus. */
-header.royal-header .theme-toggle { color: #e9edf5; background: transparent; border-color: rgba(233, 237, 245, 0.35); }
+header.royal-header .theme-toggle { color: #e9edf5; background: transparent; border: 1.5px solid #c9a44e; }
+/* A visible tooltip for pointer and keyboard users; the same words are the button's accessible name. */
+header.royal-header .theme-toggle { position: relative; }
+header.royal-header .theme-toggle::after { content: attr(data-tip); position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 50; white-space: nowrap; border: 1px solid #c9a44e; border-radius: 8px; background: #0b1a33; color: #f4efe2; padding: 4px 10px; font-size: 13px; line-height: 1.4; opacity: 0; pointer-events: none; }
+header.royal-header .theme-toggle:is(:hover, :focus-visible)::after { opacity: 1; }
 header.royal-header .theme-toggle:hover { color: #e8cd8a; border-color: #e8cd8a; }
 /* Language control label: a globe and the word, ahead of the four choices. */
 header.royal-header .locale-label { color: #e9edf5; }
@@ -831,7 +836,7 @@ li[id^="request-"]:target, li.request-target { outline: 2px solid var(--brass); 
 [dir="rtl"] .tl-rule::after { background: linear-gradient(270deg, #c48f2a, transparent); }
 h2.tl-rule { display: flex; align-items: center; gap: .6rem; }
 .tl-cols > .tl-col + .tl-col { border-top: 1px solid #e8dcc0; }
-@media (min-width: 1024px) { .tl-cols > .tl-col + .tl-col { border-top: 0; border-inline-start: 1px solid #e8dcc0; } }
+@media (min-width: 1024px) { .tl-cols > .tl-col + .tl-col { border-top: 0; border-inline-start: 1px solid #e8dcc0; } .tl-cols > .tl-col.tl-col-wide { grid-column: 1 / -1; border-inline-start: 0; border-top: 1px solid #e8dcc0; } }
 :root[data-theme="dark"] .tl-row:hover, :root[data-theme="dark"] .tl-today, :root[data-theme="dark"] .tl-custom:hover { background-color: rgba(232, 205, 138, .12); }
 :root[data-theme="dark"] .tl-cols > .tl-col + .tl-col { border-color: rgba(232, 205, 138, .28); }
 :root[data-theme="dark"] .tl-custom { border-color: rgba(232, 205, 138, .4); }

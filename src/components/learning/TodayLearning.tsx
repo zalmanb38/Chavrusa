@@ -45,6 +45,7 @@ function DayStep({ href, label, dir }: { href: string | null; label: string; dir
 const HEBREW_LABEL: Partial<Record<ProgramKey, string>> = {
   chumash: "חומש", tehillimMonthly: "תהילים", tehillimWeekly: "תהילים", tanya: "תניא", hayomYom: "היום יום", rambam1: "פרק אחד",
   rambam3: "שלושה פרקים", seferHamitzvos: "ספר המצוות", dafYomi: "דף יומי", mishnahYomi: "משנה יומית",
+  dafWeekly: "דף השבוע", yerushalmiYomi: "ירושלמי יומי", arukhHaShulchanYomi: "ערוך השולחן", nine29: "תנ״ך",
 };
 
 /** One assignment. The whole row is the link, so there is no separate "Open"; the chevron is only a hint. */
@@ -71,11 +72,11 @@ function Row({ label, hebrew, children, href, openLabel }: { label: string; hebr
   );
 }
 
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
+function Group({ title, children, wide }: { title: string; children: React.ReactNode; wide?: boolean }) {
   return (
-    <section className="tl-col px-4 pb-3 pt-3 sm:px-[18px]">
+    <section className={`tl-col px-4 pb-3 pt-3 sm:px-[18px]${wide ? " tl-col-wide" : ""}`}>
       <h3 className="tl-rule mb-1.5 flex items-center gap-2.5 font-serif text-[16.5px] font-bold text-[#0e2445]">{title}</h3>
-      <div>{children}</div>
+      <div className={wide ? "sm:grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3" : undefined}>{children}</div>
     </section>
   );
 }
@@ -114,12 +115,14 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
     { key: "chumash", label: tt("chumash") }, { key: "tehillimMonthly", label: tx("tehillimMonthly") }, { key: "tehillimWeekly", label: tx("tehillimWeekly") },
     { key: "tanya", label: tt("tanya") }, { key: "hayomYom", label: tx("hayomYom") }, { key: "rambam1", label: tx("rambam1") },
     { key: "rambam3", label: tx("rambam3") }, { key: "seferHamitzvos", label: tx("seferHamitzvos") }, { key: "dafYomi", label: tt("dafYomi") },
-    { key: "mishnahYomi", label: tx("mishnahYomi") },
+    { key: "mishnahYomi", label: tx("mishnahYomi") }, { key: "dafWeekly", label: tx("dafWeekly") }, { key: "yerushalmiYomi", label: tx("yerushalmiYomi") },
+    { key: "arukhHaShulchanYomi", label: tx("arukhHaShulchanYomi") }, { key: "nine29", label: tx("nine29") },
   ].filter((c) => PROGRAM_STATUS[c.key as ProgramKey] === "verified") as { key: ProgramKey; label: string }[];
   const anyShown = choices.some((c) => show(c.key));
   const showChitas = (["chumash", "tehillimMonthly", "tehillimWeekly", "tanya", "hayomYom"] as ProgramKey[]).some(show);
   const showRambam = (["rambam1", "rambam3", "seferHamitzvos"] as ProgramKey[]).some(show);
-  const showTalmud = show("dafYomi") || show("mishnahYomi");
+  const showTalmud = show("dafYomi") || show("mishnahYomi") || (show("dafWeekly") && !!s.dafWeekly) || (show("yerushalmiYomi") && !!s.yerushalmiYomi);
+  const showMore = (show("arukhHaShulchanYomi") && !!s.arukhHaShulchanYomi) || (show("nine29") && !!s.nine29);
 
   const chapterText = (c: string) => (/^\d+$/.test(c) ? tx("chapterOne", { n: n.text(c) }) : tx("chapterMany", { n: n.text(c) }));
   const psalms = (r: TodaySchedule["tehillimMonthly"]) => {
@@ -224,6 +227,27 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
                 <span className="text-[#55657c]"> {he ? `${n.one(m.chapter)}:${n.one(m.mishnah)}` : `${m.chapter}:${m.mishnah}`}</span>
               </span>
             ))}
+          </Row>) : null}
+          {show("dafWeekly") && s.dafWeekly ? (<Row label={tx("dafWeekly")} hebrew={he ? undefined : HEBREW_LABEL.dafWeekly} href={s.dafWeekly.url} openLabel={openLabel}>
+            <NameLine name={s.dafWeekly.tractate} locale={locale} />
+            <span className="text-[#55657c]"> {n.one(s.dafWeekly.daf)}</span>
+          </Row>) : null}
+          {show("yerushalmiYomi") && s.yerushalmiYomi ? (<Row label={tx("yerushalmiYomi")} hebrew={he ? undefined : HEBREW_LABEL.yerushalmiYomi} href={s.yerushalmiYomi.url} openLabel={openLabel}>
+            <NameLine name={s.yerushalmiYomi.tractate} locale={locale} />
+            <span className="text-[#55657c]"> {n.one(s.yerushalmiYomi.daf)}</span>
+          </Row>) : null}
+        </Group>
+        ) : null}
+
+        {showMore ? (
+        <Group title={tx("moreTitle")} wide>
+          {show("arukhHaShulchanYomi") && s.arukhHaShulchanYomi ? (<Row label={tx("arukhHaShulchanYomi")} hebrew={he ? undefined : HEBREW_LABEL.arukhHaShulchanYomi} href={s.arukhHaShulchanYomi.url} openLabel={openLabel}>
+            <NameLine name={s.arukhHaShulchanYomi.section} locale={locale} />
+            <span className="text-[#55657c]"> <bdi>{n.text(s.arukhHaShulchanYomi.ref.replaceAll("-", "–"))}</bdi></span>
+          </Row>) : null}
+          {show("nine29") && s.nine29 ? (<Row label={tx("nine29")} hebrew={he ? undefined : HEBREW_LABEL.nine29} href={s.nine29.url} openLabel={openLabel}>
+            <NameLine name={s.nine29.book} locale={locale} />
+            <span className="text-[#55657c]"> {n.one(s.nine29.chapter)}</span>
           </Row>) : null}
         </Group>
         ) : null}

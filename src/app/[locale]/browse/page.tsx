@@ -4,6 +4,7 @@ import { editionBrowsePath } from "@/lib/weekly-digest-template";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import InviteBlock from "@/components/InviteBlock";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
 import {
   LANGUAGE_CODES,
@@ -109,6 +110,7 @@ export default async function BrowsePage({
   const tMap = await getTranslations("Map");
   const tLocation = await getTranslations("Location");
   const tSuggested = await getTranslations("Suggested");
+  const tShare = await getTranslations("Share");
   // A stored value from an older subject list is shown as it was saved
   // rather than crashing the page on a missing name.
   const topicLabel = (key: string) =>
@@ -806,6 +808,7 @@ export default async function BrowsePage({
                 >
                   {tSuggested("emptyCta")}
                 </Link>
+                <InviteBlock line={tShare("inviteLine")} />
               </div>
             ) : (
               <>
@@ -886,6 +889,7 @@ export default async function BrowsePage({
                   {t("widenSearch")}
                 </Link>
               )}
+              <InviteBlock line={tShare("inviteLine")} />
             </div>
           ) : mapView ? (
             <BrowseMapView
