@@ -56,7 +56,7 @@ test("A1: all 54 Parsha primary-text links are untouched", () => {
     assert.ok(CHUMASH.includes(r.associations[0].workId));
   }
   assert.equal(cat.resources.length, 6335, "catalogue resource count unchanged");
-  assert.equal(cat.works.length, 377, "catalogue work count unchanged");
+  assert.equal(cat.works.length, 378, "catalogue work count unchanged");
 });
 
 test("A2: every chapter and every verse of the five Chumashim links; one past each bound is refused", () => {

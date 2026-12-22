@@ -147,7 +147,9 @@ test("the original catalogue is preserved byte for byte, and the learning entrie
   assert.equal(works.length, 208);
   assert.equal(resources.length, 350);
   const digest = createHash("sha256").update(JSON.stringify({ w: works, r: resources })).digest("hex");
-  assert.equal(digest, "27fdd916affd0a03abf79eccf7196b9a41983ec4ba258a0be8a3023560bc9ef1", "original works and resources are unchanged except the two owner-approved scope corrections R0042 and R0044");
+  // Owner-approved editorial corrections (2026-12-22): W0146 and W0193 are author-qualified (original titles kept as aliases) and the
+  // authors of W0178-W0208 are filled from Sefaria index author records. No original resource R0001-R0349 changed.
+  assert.equal(digest, "5c8827b9806c834e4f3b9010c0e706d7982f31a6dde6c5984747813f29cb316d", "original works and resources are unchanged except the owner-approved scope corrections R0042 and R0044 and the 2026-12-22 title and author corrections");
   assert.ok(new Set(cat.works.map((w) => w.id)).size === cat.works.length, "work ids stay unique");
   assert.ok(!cat.resources.some((r) => /aid\/(9175|7339651|1022120|1771208)\//.test(r.url)), "learning entries are not catalogue records");
 });

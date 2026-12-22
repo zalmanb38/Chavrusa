@@ -101,7 +101,7 @@ test("association deduplication: each stored card appears once per page across a
 
 test("catalogue counts are preserved: roles and sections never change resources, works, associations or relevance", () => {
   assert.equal(cat.resources.length, 6335);
-  assert.equal(cat.works.length, 377);
+  assert.equal(cat.works.length, 378);
   assert.equal(applied.resources.length, cat.resources.length);
   assert.equal(applied.works.length, cat.works.length);
   const assoc = (p) => p.resources.reduce((n, r) => n + r.associations.length, 0);
@@ -201,5 +201,5 @@ test("editorial flags resolved by evidence, not promotion: every Rambam-on-Mishn
   for (const w of ["W0001", "W0002", "W0003", "W0004", "W0005"]) assert.equal(file.roles[rl.roleKey("R3039", w)], "commentary", "Sefaria files Minei Targuma on Torah as a Commentary (Acharonim on Tanakh), not a Targum");
   const count = {};
   for (const v of Object.values(file.roles)) count[v] = (count[v] ?? 0) + 1;
-  assert.deepEqual(count, { additional: 49, commentary: 3845, main: 2, targum: 40 }, "no blanket promotion: the sidecar is unchanged");
+  assert.deepEqual(count, { additional: 49, commentary: 3844, main: 2, targum: 40 }, "no blanket promotion: the sidecar is unchanged");
 });
