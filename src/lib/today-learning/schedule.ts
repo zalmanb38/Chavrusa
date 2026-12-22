@@ -256,3 +256,10 @@ export function chabadDailyStudyUrl(c: CivilDate): string {
   const dd = String(c.d).padStart(2, "0");
   return `https://www.chabad.org/dailystudy/default.asp?tdate=${mm}/${dd}/${c.y}`;
 }
+
+/** Chabad.org's dated Hayom Yom page. The pattern was read for one date (22 Dec 2026, from the recovered evidence package); the Hayom Yom row stays gated until the Adar and 30-day-month rules are recorded. */
+export function chabadHayomYomUrl(c: CivilDate): string {
+  const mm = String(c.m).padStart(2, "0");
+  const dd = String(c.d).padStart(2, "0");
+  return `https://www.chabad.org/dailystudy/hayomyom.asp?tdate=${mm}/${dd}/${c.y}`;
+}

@@ -126,6 +126,36 @@ Every assignment row now has the same "Open" link, in this order: (1) an exact C
 - **Section-specific Chabad.org links:** the only verified address pattern is the dated Daily Study page. I found no recorded, verified address for a single section of it (Chumash, Tehillim, Rambam and so on) and could not open the page to read its section links (Cloudflare). Nothing was guessed; see checklist item 9.
 - **Program choices:** see `docs/todays-learning-program-choices.md`. Licensing safeguards: `docs/third-party-licenses-hebcal.md`.
 
+## Reconciliation with ChatGPT's recovered Workstream C package (22 Dec 2026)
+Read: `READ-FIRST-RECONCILIATION.md` and the P5 files (`spec.md`, `programs.json`, `tehillim-tables.json`, Sefaria probes). Result:
+
+| Item in the package | Status in this implementation |
+|---|---|
+| New fixture, Chabad.org 22 Dec 2026 (12 Tevet): Vayechi 3 (Genesis 48:17-22), Tehillim 66-68, Tanya Part I ch. 9, Rambam Shevuot 11 and Edut 5-7, Sefer Hamitzvos day 323 negative 291 | **Matches the engine on every field.** Added as the 14th golden date in `scripts/test-today-learning.mjs`. |
+| Chumash verse range Genesis 48:17-22 | One data point. Chabad's division differs elsewhere (Vayigash 5th), so verse ranges stay off until a full week or a fixed table is recorded. |
+| Hayom Yom dated page `hayomyom.asp?tdate=MM/DD/YYYY` | Recorded as `chabadHayomYomUrl()` and used as the Hayom Yom row link. Seen for one date; the row stays **gated** (30 Cheshvan, 30 Kislev and ordinary-year Adar unresolved). |
+| Daf Yomi 7 Jun (Niddah 73) to 8 Jun 2027 (Berachos 2) | Already implemented and tested; the package confirms the P5 "next cycle unknown" note is stale. |
+| Dec 20 and Jun 12 Rambam cross-section order, Jan 8 short Tevet (140-150) and Sefer Hamitzvos introduction, Jun 12 and 19 Israel/Diaspora | Already golden dates. |
+| Dec 9-10, Mar 25 (Adar II), Oct 3-5 (festival split) "decisive fixtures" | **Values not in the package** (names only). The engine's own output is below so someone can check it against Chabad.org or the Register; nothing was assumed. |
+| Weekly Tehillim: optional separate cycle, confirm divisions | Computed from the fixed table, tiled 1-150, **gated**; no Chabad.org page evidence found. |
+| Exact reference text, no silent recycling of yesterday, no guessed links, "unavailable" label | Implemented: the row text is always the exact reference; a missing link falls back to the dated page; a calendar failure shows the "unavailable" message, never another day. |
+| Time zone, Israel/Diaspora independent of UI language and IP; DST, short months, Adar II, festivals | Implemented and tested. |
+| Nightfall toggle | Not built (the package also defers it); civil date is the learning day, both dates shown. |
+| Placement | Today's Learning is the top card of the existing Learning Center overview; no second screen or route; signed-in members only. The package's idea of a public reference view or a homepage card is not built and needs Zalman's decision. |
+
+Engine output for the fixtures whose Chabad.org values are not in the package (diaspora; "no portion shown" means a Yom Tov day):
+
+| Date | Hebrew date | Chumash | Tehillim | Tanya | Rambam 1 | Rambam 3 | Sefer Hamitzvos |
+|---|---|---|---|---|---|---|---|
+| 2026-12-09 | 29 Kislev 5787 | Miketz 4 | 140-144 | Likkutei Amarim 4 | Ritual Slaughter 12 | Inheritances 3-5 | day 310, P248 |
+| 2026-12-10 | 30 Kislev 5787 | Miketz 5 | 145-150 | Likkutei Amarim 4 | Ritual Slaughter 13 | Inheritances 6-8 | day 311, P248 |
+| 2027-03-25 | 16 Adar II 5787 | Tzav 5 | 79-82 | Likkutei Amarim 37 | First Fruits 1 | Marriage 23-25 | day 77, P212 |
+| 2027-10-03 | 2 Tishrei 5788 | no portion shown | 10-17 | Iggeres HaKodesh 20 | Red Heifer 3 | Sales 19-21 | day 269, N253 |
+| 2027-10-04 | 3 Tishrei 5788 | Ha'azinu 2 | 18-22 | Iggeres HaKodesh 20 | Red Heifer 4 | Sales 22-24 | day 270, N253 |
+| 2027-10-05 | 4 Tishrei 5788 | Ha'azinu 3 | 23-28 | Iggeres HaKodesh 20 | Red Heifer 5 | Sales 25-27 | day 271, N252 |
+
+(Tehillim for 29 and 30 Kislev follows the 30-day rule; in a 29-day Kislev the 29th would read 140-150.)
+
 ## Chabad.org checks for Dot and Claude Code Local
 
 Chabad.org's Daily Study page (`https://www.chabad.org/dailystudy/default.asp?tdate=MM/DD/YYYY`) is behind a Cloudflare check for scripted access (blocked again 2026-12-22), so each check needs a person's browser. For each, record: date, what Chabad.org shows, what `scheduleFor` returns (run `node` against `src/lib/today-learning/schedule.ts` or compare with the panel), match yes/no. Programs flip from gated to verified in `PROGRAM_STATUS`.

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
 import { loadLib } from "./library-ts.mjs";
-import { PROGRAM_STATUS, scheduleFor, civilDateIn, chabadDailyStudyUrl, hdateOf, isCivilDate } from "../src/lib/today-learning/schedule.ts";
+import { PROGRAM_STATUS, scheduleFor, civilDateIn, chabadDailyStudyUrl, chabadHayomYomUrl, hdateOf, isCivilDate } from "../src/lib/today-learning/schedule.ts";
 
 const tehillimTables = JSON.parse(readFileSync(new URL("./fixtures/today-learning-tehillim.json", import.meta.url), "utf8"));
 
@@ -24,6 +24,8 @@ const GOLDEN = [
   ["2027-02-08", "Terumah", 2, [1, 9], 26, ["Gifts to the Poor", "6"], [["Blessings", "4-6"]], [32, [19], []]],
   ["2027-04-21", "Achrei", 4, [72, 76], 41, ["Chosen Temple", "3"], [["Ritual Slaughter", "12-14"]], [104, [148], []]],
   ["2027-06-12", "Nasso", 7, [39, 43], 1, ["Daily Offerings", "2"], [["Admission into the Sanctuary", "8-9"], ["Things Forbidden on the Altar", "1"]], [156, [61], [74, 91, 92, 93]]],
+  // Added from the recovered evidence package (Chabad.org page for 12 Tevet, read by ChatGPT on 22 Dec 2026): Genesis 48:17-22 is the published range for Vayechi 3.
+  ["2026-12-22", "Vayechi", 3, [66, 68], 9, ["Oaths", "11"], [["Testimony", "5-7"]], [323, [], [291]]],
   ["2027-06-19", "Nasso", 7, [72, 76], 4, ["Daily Offerings", "9"], [["Sacrificial Procedure", "13-15"]], [163, [88, 83], [124, 155]]],
 ];
 
@@ -406,4 +408,9 @@ test("day navigation: every day it can reach has a full schedule (Daf cycle roll
     assert.ok(scheduleFor(c, "diaspora").dafYomi.tractate.latin, iso);
     assert.ok(scheduleFor(c, "israel").tehillimMonthly.from >= 1, iso);
   }
+});
+
+test("Hayom Yom address pattern from the recovered evidence (one date seen; the row stays gated)", () => {
+  assert.equal(chabadHayomYomUrl({ y: 2026, m: 12, d: 22 }), "https://www.chabad.org/dailystudy/hayomyom.asp?tdate=12/22/2026");
+  assert.equal(PROGRAM_STATUS.hayomYom, "gated");
 });

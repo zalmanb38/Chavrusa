@@ -7,6 +7,7 @@ import type { ProgramLinks } from "@/lib/today-learning/links";
 import {
   PROGRAM_STATUS,
   chabadDailyStudyUrl,
+  chabadHayomYomUrl,
   type Named,
   type TodaySchedule,
 } from "@/lib/today-learning/schedule";
@@ -165,7 +166,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
             {s.tanya.chapter !== null ? <span className="text-[#55657c]">, {tx("chapterOne", { n: n.one(s.tanya.chapter) })}</span> : null}
           </Row>) : null}
           {show("hayomYom") ? (
-            <Row label={tx("hayomYom")} href={pub} openLabel={openLabel}>
+            <Row label={tx("hayomYom")} href={chabadHayomYomUrl(s.civil)} openLabel={openLabel}>
               <span lang={he ? "he" : undefined}>{he ? n.one(s.hayomYom.day) : s.hayomYom.day} {he ? s.hayomYom.month.hebrew : s.hayomYom.month.latin}</span>
             </Row>
           ) : null}
