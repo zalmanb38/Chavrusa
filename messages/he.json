@@ -454,7 +454,7 @@
     "askedWeeks": "{count, plural, =1 {נשלחה לפני שבוע} =2 {נשלחה לפני שבועיים} other {נשלחה לפני # שבועות}}",
     "askedMonths": "{count, plural, =1 {נשלחה לפני חודש} =2 {נשלחה לפני חודשיים} other {נשלחה לפני # חודשים}}",
     "chavrusaSince": "חברותות מאז {month}",
-    "open": "פתיחה"
+    "open": "פתח חברותא"
   },
   "Schedule": {
     "proposeTitle": "הצעת זמן",
