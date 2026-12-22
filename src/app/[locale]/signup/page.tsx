@@ -11,6 +11,7 @@ import ErrorNote from "@/components/ErrorNote";
 import MenOnlyNotice from "@/components/MenOnlyNotice";
 import PasswordField from "@/components/PasswordField";
 import { passwordProblem } from "@/lib/password-policy";
+import { keepSourceForConfirmation } from "@/lib/attribution/browser";
 import AgeConsentCheckbox from "@/components/AgeConsentCheckbox";
 
 export default function SignupPage() {
@@ -121,6 +122,7 @@ export default function SignupPage() {
         router.push(localizedAuthPath(next, authLocale(locale)));
         router.refresh();
       } else {
+        keepSourceForConfirmation();
         setSentTo(email);
         setInfo(t("checkEmail"));
       }

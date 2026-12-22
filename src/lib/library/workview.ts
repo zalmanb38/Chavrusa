@@ -17,6 +17,7 @@ import { matchesFormat, type FormatFilter } from "./view";
 import { roleOf } from "./roles";
 import { chapterUnits, checkRequest, deriveReferenceLink, derivedId, type DerivedLink, type Structures } from "./referencelinks";
 import { deriveChabadLink } from "./chabadlinks";
+import { perakimOf, perekAt, perekByNumber, type Perek, type PerakimTable } from "./perakim";
 
 export interface WorkQuery {
   ref?: string;
@@ -50,6 +51,8 @@ export interface WorkView {
   box: "bavli" | "numeric" | null;
   request: ReferenceRequest | null;
   ambiguousDaf: number | null;
+  /** Bavli: the verified Perek that contains the requested amud (null for other works or no table). */
+  perek: Perek | null;
   /** Sections the work numbers separately, and the one chosen (valid or null). */
   sections: string[] | null;
   section: string | null;
@@ -139,7 +142,7 @@ const isPlainPrimaryText = (i: Classified, workId: string): boolean =>
   !i.association.commentary &&
   roleOf(i.resource, i.association, workId) === "main";
 
-export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structures?: Structures | null, withdrawn: readonly Resource[] = [], chabad?: unknown): WorkView {
+export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structures?: Structures | null, withdrawn: readonly Resource[] = [], chabad?: unknown, perakim?: PerakimTable | null): WorkView {
   const box = work.scheme === "bavli" ? "bavli" : work.scheme === "numeric" ? "numeric" : null;
   // Commentary on this work (Mefarshim) is never base-text coverage: it is listed in its own section.
   const explainsThis = (a: Resource["associations"][number]) => a.commentary?.baseWorkId === work.id;
@@ -171,7 +174,13 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
       ambiguousDaf = parsed.daf;
       refStatus = "ambiguous-daf";
     } else if (parsed.kind === "perek") {
-      refStatus = "perek-unavailable";
+      // A Perek opens at its first amud (the verified Perek→Daf table); a tractate with no table keeps the honest "unavailable".
+      const pk = perekByNumber(perakim, work.id, parsed.perek);
+      if (pk) {
+        request = toBavliRequest(work.id, { kind: "daf", daf: pk.from[0], amud: pk.from[1] }) as Extract<ReferenceRequest, { scheme: "bavli" }>;
+        refStatus = "results";
+        
+      } else refStatus = perakimOf(perakim, work.id) ? "out-of-range" : "perek-unavailable";
     } else {
       refStatus = "unreadable";
     }
@@ -376,6 +385,7 @@ export function buildWorkView(p: Projection, work: Work, q: WorkQuery, structure
     box,
     request,
     ambiguousDaf,
+    perek: request && request.scheme === "bavli" ? perekAt(perakim, work.id, request.daf, request.amud) : null,
     sections,
     section,
     ranked,

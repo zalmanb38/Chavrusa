@@ -6,7 +6,7 @@ export const fr: LegalContent = {
 
   privacy: {
     title: "Politique de confidentialité",
-    lastUpdated: "Dernière mise à jour : 18 décembre 2026",
+    lastUpdated: "Dernière mise à jour : 22 décembre 2026",
     blocks: [
       {
         type: "p",
@@ -44,6 +44,10 @@ export const fr: LegalContent = {
       },
       {
         type: "p",
+        text: "**Publicité et provenance.** Nous conservons uniquement des totaux mensuels agrégés : le nombre de visites issues de nos annonces et le nombre d'inscriptions terminées par provenance. Ces totaux ne contiennent aucun nom, et nous n'enregistrons pas de quelle annonce vient chaque membre. Nous n'utilisons pas de cookies pour cela. Votre navigateur retient simplement l'annonce que vous avez ouverte, dans cet onglet seulement et pendant 24 heures au maximum. Si vous vous inscrivez par e-mail, il conserve aussi la provenance pendant 24 heures au maximum, afin que votre inscription puisse être comptée lorsque vous ouvrez le lien de confirmation. Cette information est effacée dès que votre inscription est comptée. Passé 24 heures, elle n'est plus utilisée et elle est effacée la prochaine fois que vous ouvrez une page de notre site. Pour ne pas compter deux fois une inscription, nous notons que le compte a été compté, sans indiquer sa provenance. Nous supprimons cette note lorsque le compte a plus de 8 jours, à la mise à jour suivante de nos totaux.",
+      },
+      {
+        type: "p",
         text: "**Nous ne recueillons pas :** de position GPS précise (uniquement la ville ou le quartier que vous saisissez), d'informations de paiement (sauf si et jusqu'à ce qu'une fonctionnalité payante ou de don soit ajoutée, auquel cas la présente politique sera mise à jour), ni de numéros de pièce d'identité.",
       },
 
@@ -63,7 +67,7 @@ export const fr: LegalContent = {
       },
       {
         type: "p",
-        text: "Nous ne vendons pas vos données personnelles et nous ne les utilisons pas à des fins publicitaires.",
+        text: "Nous ne vendons pas vos données personnelles et nous ne les utilisons pas pour cibler la publicité. Nous mesurons nos propres annonces uniquement au moyen des totaux agrégés décrits à la section 1.",
       },
 
       { type: "h2", text: "3. Qui peut voir vos informations" },

@@ -21,6 +21,8 @@ import { FormatIcon } from "@/components/library/ResultCard";
 import { dafKey } from "@/lib/library/reference";
 import { buildWorkView } from "@/lib/library/workview";
 import type { Relevance } from "@/lib/library/types";
+import { perakimOf } from "@/lib/library/perakim";
+import { PERAKIM } from "@/lib/library/perakimdata";
 import { dafDisplay, heroTitles, safeDecode, refLabel, scopeLabel } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
 import { getTranslations } from "next-intl/server";
@@ -156,6 +158,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const entryNow = LIVE.structures.works[work.id] as { kind?: string; chapters?: number[] } | undefined;
   const perekChapters = (perekFields || work.category === "Mishnah") && t.has("jumpPerek") && entryNow && entryNow.kind !== "amud" && entryNow.kind !== "sections" && Array.isArray(entryNow.chapters) ? entryNow.chapters.length : 0;
+  const bavliPerakim = work.scheme === "bavli" ? perakimOf(PERAKIM, work.id) : null;
   const perekNow = /^[0-9]{1,3}/.test(refRaw) ? Number.parseInt(refRaw, 10) : null;
   // The Perek picker stays closed (compact); the chosen Perek is shown in its summary and highlighted inside it.
   const perekOpen = undefined;
@@ -174,7 +177,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
     return `${base}${s ? `?${s}` : ""}`;
   };
 
-  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec }, LIVE.structures as unknown as Structures, lib.withdrawn, LIVE.chabad);
+  const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec }, LIVE.structures as unknown as Structures, lib.withdrawn, LIVE.chabad, PERAKIM);
   const req = view.request;
   const refLine =
     req?.scheme === "bavli"
@@ -424,6 +427,30 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   {Array.from({ length: perekChapters }, (_, i) => i + 1).map((n) => (
                     <Link key={n} href={`${base}${stateQuery(state, { ref: String(n) })}`} aria-current={perekNow === n ? "true" : undefined} className={`${chip(perekNow === n)} min-w-10 justify-center`}>
                       {n}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ) : null}
+
+            {bavliPerakim && bavliPerakim.length > 1 && t.has("jumpPerek") ? (
+              <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5">
+                <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                  <span>{t("jumpPerek")}</span>
+                  <span className="text-[13px] font-normal text-slate-600">
+                    {view.perek ? <><bdi className="font-semibold text-[#0e2445]">{view.perek.n}</bdi>{" · "}<bdi dir="rtl">{view.perek.he}</bdi>{" · "}</> : null}1–{bavliPerakim.length} <span aria-hidden="true">▾</span>
+                  </span>
+                </summary>
+                <div dir={TORAH_ORDER_DIR} className="flex flex-wrap gap-2 pb-2 pt-1" role="group" aria-label={t("jumpPerek")}>
+                  {bavliPerakim.map((pk) => (
+                    <Link
+                      key={pk.n}
+                      href={`${base}${stateQuery(state, { ref: dafKey(pk.from[0], pk.from[1]) })}`}
+                      aria-current={view.perek?.n === pk.n ? "true" : undefined}
+                      title={`${pk.he} · ${dafDisplay(pk.from[0], pk.from[1]).latin}–${dafDisplay(pk.to[0], pk.to[1]).latin}`}
+                      className={`${chip(view.perek?.n === pk.n)} min-w-10 justify-center`}
+                    >
+                      {pk.n}
                     </Link>
                   ))}
                 </div>
