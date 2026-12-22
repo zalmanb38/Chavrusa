@@ -17,7 +17,7 @@ import ProfileDetails, {
   type ProfileDetailFields,
 } from "@/components/ProfileDetails";
 import BlockButton from "@/components/BlockButton";
-import type { StudySession } from "@/lib/sessions";
+import { arrangeSessions, type StudySession } from "@/lib/sessions";
 import UserText from "@/components/UserText";
 import PageMasthead from "@/components/PageMasthead";
 
@@ -274,10 +274,11 @@ export default function MatchDetailView({
               <p className="py-2 text-[13.5px] text-muted">{t("noSessions")}</p>
             ) : (
               <ul className="flex flex-col">
-                {sessions.map((session) => (
+                {arrangeSessions(sessions).map(({ session, move }) => (
                   <SessionCard
                     key={session.id}
                     session={session}
+                    move={move}
                     currentUserId={viewerId}
                     otherUserName={otherName}
                   />
