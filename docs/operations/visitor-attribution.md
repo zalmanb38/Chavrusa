@@ -1,7 +1,8 @@
 # Advertising & Referrals (migration 0080): review, approval and activation
 
-STATUS: **BUILT and TESTED. Not merged, not applied, not activated.** Off unless `ATTRIBUTION_START` is set.
-Owner: Claude (Local). Branch: `claude/visitor-attribution`. Design, privacy wording and admin labels approved by Zalman, 2026-12-22. Merge, migration and activation each still need his authorization.
+STATUS: **DEFERRED UNTIL AFTER LAUNCH (Zalman, 2026-12-22).** Merged (#216) and switched off. 0080 is on staging only, not in production. Nothing here blocks the launch.
+To resume, start at "Resuming after launch" below. Off unless `ATTRIBUTION_START` is set.
+Owner: Claude (Local). Branch: `claude/visitor-attribution`. Design, privacy wording and admin labels approved by Zalman, 2026-12-22. The production migration and activation each need Zalman's go-ahead when this resumes.
 Separate from the main website launch: nothing in the launch waits for it. No paid service is involved.
 
 ## What it does
@@ -80,6 +81,14 @@ select 'the mark holds the account id only', case when string_agg(column_name::t
 union all
 select 'nothing counted yet', case when (select count(*) from public.attribution_visits) + (select count(*) from public.attribution_registrations) = 0 then 'ok' else 'PROBLEM' end;
 ```
+
+## Resuming after launch
+Only when Zalman says to resume. Steps 1 and 2 of the table below are done, except the staging email sign-up.
+1. **Staging email sign-up (Zalman, about 3 minutes).** Use an address on the Supabase team; the staging email service may refuse others. Open the test address on the protected Preview, sign up, and open the confirmation link in the same browser. Expect one registration, and none added by signing out and in (smoke tests 3 to 5). First check that the Preview still has `ATTRIBUTION_START` and that staging still has 0080.
+2. **Fresh verified backup.** Do not reuse `2026-12-22_161824`; it is from before 0081.
+3. **0080 on production** with the prompt above. 0081 was applied first, on 2026-12-22 (ledger `20261222224948`). The two do not depend on each other, so 0080 keeps its number and goes in after it.
+4. **Final activation approval**, then steps 4 and 5 of the table below.
+5. **Before any advertising in Europe:** a professional answer to the open question under "Limits to know about".
 
 ## Turning it on
 Everything below waits for Zalman's authorization, asked for once as a whole. The feature can stay off at any step.
