@@ -26855,6 +26855,1786 @@
   "R9301": {
    "fp": "a1152c8703a10e6d",
    "label": "Sefaria: Zohar (Sefaria)"
+  },
+  "R9400": {
+   "fp": "25fd478fedfcf018",
+   "label": "All Daf: AllDaf: Brachos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9401": {
+   "fp": "84e7f9a866cb62ee",
+   "label": "All Daf: Brachos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9402": {
+   "fp": "2c749c95095d921e",
+   "label": "All Daf: Brachos 2 with Rabbi Sruly Bornstein"
+  },
+  "R9403": {
+   "fp": "c9cfca5030484593",
+   "label": "All Daf: AllDaf: Shabbos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9404": {
+   "fp": "5bceb5c684a13f04",
+   "label": "All Daf: Shabbos 2 with Rabbi Shalom Rosner"
+  },
+  "R9405": {
+   "fp": "7a99e5099979fc54",
+   "label": "All Daf: Shabbos 2 with Rabbi Sruly Bornstein"
+  },
+  "R9406": {
+   "fp": "08244ccc839a043d",
+   "label": "All Daf: AllDaf: Eruvin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9407": {
+   "fp": "2b404ed3e6e1f94e",
+   "label": "All Daf: Eruvin 2 with Rabbi Shalom Rosner"
+  },
+  "R9408": {
+   "fp": "5ae4234f2d382870",
+   "label": "All Daf: Eruvin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9409": {
+   "fp": "cb87f83b4c644e19",
+   "label": "All Daf: AllDaf: Pesachim, Daf Yomi shiurim from Daf 2"
+  },
+  "R9410": {
+   "fp": "f6754f873cab0cd8",
+   "label": "All Daf: Pesachim 2 with Rabbi Shalom Rosner"
+  },
+  "R9411": {
+   "fp": "331b152b4c2b806f",
+   "label": "All Daf: Pesachim 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9412": {
+   "fp": "d123956179ab116f",
+   "label": "All Daf: AllDaf: Shekalim, Daf Yomi shiurim from Daf 2"
+  },
+  "R9413": {
+   "fp": "5074dea39592ac3f",
+   "label": "All Daf: AllDaf: Yoma, Daf Yomi shiurim from Daf 2"
+  },
+  "R9414": {
+   "fp": "459e8a4060113268",
+   "label": "All Daf: Yoma 2 with Rabbi Shalom Rosner"
+  },
+  "R9415": {
+   "fp": "146d144454a722fa",
+   "label": "All Daf: Yoma 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9416": {
+   "fp": "c8282b2057121924",
+   "label": "All Daf: AllDaf: Sukkah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9417": {
+   "fp": "81d6512c12dc81ce",
+   "label": "All Daf: Sukkah 2 with Rabbi Shalom Rosner"
+  },
+  "R9418": {
+   "fp": "3a15dc0556b8cb64",
+   "label": "All Daf: Sukkah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9419": {
+   "fp": "6640096e0c14aa82",
+   "label": "All Daf: AllDaf: Beitzah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9420": {
+   "fp": "6c0fc6a25d309367",
+   "label": "All Daf: Beitzah 2 with Rabbi Shalom Rosner"
+  },
+  "R9421": {
+   "fp": "182bbbaf697f6415",
+   "label": "All Daf: Beitzah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9422": {
+   "fp": "7794bee886b09da3",
+   "label": "All Daf: AllDaf: Rosh Hashanah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9423": {
+   "fp": "da9312445ea1bfc2",
+   "label": "All Daf: Rosh Hashanah 2 with Rabbi Shalom Rosner"
+  },
+  "R9424": {
+   "fp": "c815d9fe72163754",
+   "label": "All Daf: Rosh Hashanah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9425": {
+   "fp": "8ee43f69d0ca0706",
+   "label": "All Daf: AllDaf: Taanis, Daf Yomi shiurim from Daf 2"
+  },
+  "R9426": {
+   "fp": "c8c2b740344ee47e",
+   "label": "All Daf: Taanis 2 with Rabbi Shalom Rosner"
+  },
+  "R9427": {
+   "fp": "7587170ffdcf09f3",
+   "label": "All Daf: Taanis 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9428": {
+   "fp": "db8cbd104ac46fce",
+   "label": "All Daf: AllDaf: Megillah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9429": {
+   "fp": "74d9740e2456a877",
+   "label": "All Daf: Megillah 2 with Rabbi Shalom Rosner"
+  },
+  "R9430": {
+   "fp": "a373aa37fd6a51ee",
+   "label": "All Daf: Megillah 2 with Rabbi Moshe Elefant"
+  },
+  "R9431": {
+   "fp": "eac53dc7becdfe3b",
+   "label": "All Daf: AllDaf: Moed Katan, Daf Yomi shiurim from Daf 2"
+  },
+  "R9432": {
+   "fp": "a3685f71affc125a",
+   "label": "All Daf: Moed Katan 2 with Rabbi Shalom Rosner"
+  },
+  "R9433": {
+   "fp": "0248e503fcee23fd",
+   "label": "All Daf: Moed Katan 2 with Rabbi Sruly Bornstein"
+  },
+  "R9434": {
+   "fp": "6c0d4023705489ab",
+   "label": "All Daf: AllDaf: Chagigah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9435": {
+   "fp": "5e3b173e5307e76a",
+   "label": "All Daf: Chagigah 2 with Rabbi Shalom Rosner"
+  },
+  "R9436": {
+   "fp": "bd4065f3710a5c71",
+   "label": "All Daf: Chagigah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9437": {
+   "fp": "4a2b19895129e1b4",
+   "label": "All Daf: AllDaf: Yevamos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9438": {
+   "fp": "605618fe1b8e9ef7",
+   "label": "All Daf: Yevamos 2 with Rabbi Shalom Rosner"
+  },
+  "R9439": {
+   "fp": "8ffc53266e0ee18a",
+   "label": "All Daf: Yevamos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9440": {
+   "fp": "d87fb496dc0aa77b",
+   "label": "All Daf: AllDaf: Kesubos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9441": {
+   "fp": "016b3b1ce1feff67",
+   "label": "All Daf: Kesubos 2 with Rabbi Shalom Rosner"
+  },
+  "R9442": {
+   "fp": "6a0f168fa441f195",
+   "label": "All Daf: Kesubos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9443": {
+   "fp": "548cc0f70ae826bb",
+   "label": "All Daf: AllDaf: Nedarim, Daf Yomi shiurim from Daf 2"
+  },
+  "R9444": {
+   "fp": "335161a179a03d47",
+   "label": "All Daf: Nedarim 2 with Rabbi Shalom Rosner"
+  },
+  "R9445": {
+   "fp": "64a1264b361b0ba9",
+   "label": "All Daf: Nedarim 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9446": {
+   "fp": "10d52170e07064a7",
+   "label": "All Daf: AllDaf: Nazir, Daf Yomi shiurim from Daf 2"
+  },
+  "R9447": {
+   "fp": "1a41d0c98953bfcf",
+   "label": "All Daf: Nazir 2 with Rabbi Shalom Rosner"
+  },
+  "R9448": {
+   "fp": "20474f91621ced81",
+   "label": "All Daf: Nazir 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9449": {
+   "fp": "3e2202fc8e3f0163",
+   "label": "All Daf: AllDaf: Sotah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9450": {
+   "fp": "79f200a2c588f178",
+   "label": "All Daf: Sotah 2 with Rabbi Shalom Rosner"
+  },
+  "R9451": {
+   "fp": "4b2171e146f66263",
+   "label": "All Daf: Sotah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9452": {
+   "fp": "3a5714c0ef57a352",
+   "label": "All Daf: AllDaf: Gittin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9453": {
+   "fp": "9bb2930bdb99565f",
+   "label": "All Daf: Gittin 2 with Rabbi Shalom Rosner"
+  },
+  "R9454": {
+   "fp": "be76f591e464b0e3",
+   "label": "All Daf: Gittin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9455": {
+   "fp": "78988c1d4b7b4e63",
+   "label": "All Daf: AllDaf: Kiddushin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9456": {
+   "fp": "d7a133afcbbbfd4e",
+   "label": "All Daf: Kiddushin 2 with Rabbi Shalom Rosner"
+  },
+  "R9457": {
+   "fp": "7cad447858c7b634",
+   "label": "All Daf: Kiddushin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9458": {
+   "fp": "a8bc44b8b118a8f7",
+   "label": "All Daf: AllDaf: Bava Kamma, Daf Yomi shiurim from Daf 2"
+  },
+  "R9459": {
+   "fp": "60960ab335794abc",
+   "label": "All Daf: Bava Kamma 2 with Rabbi Shalom Rosner"
+  },
+  "R9460": {
+   "fp": "cb76949be35cc0e3",
+   "label": "All Daf: Bava Kamma 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9461": {
+   "fp": "103f7426d12ed4bf",
+   "label": "All Daf: AllDaf: Bava Metzia, Daf Yomi shiurim from Daf 2"
+  },
+  "R9462": {
+   "fp": "fc2891211db3d9b3",
+   "label": "All Daf: Bava Metzia 2 with Rabbi Shalom Rosner"
+  },
+  "R9463": {
+   "fp": "734b43d9f8549cc8",
+   "label": "All Daf: Bava Metzia 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9464": {
+   "fp": "fb0f13c15eb8d4db",
+   "label": "All Daf: AllDaf: Bava Basra, Daf Yomi shiurim from Daf 2"
+  },
+  "R9465": {
+   "fp": "dcd8df170266bacb",
+   "label": "All Daf: Bava Basra 2 with Rabbi Shalom Rosner"
+  },
+  "R9466": {
+   "fp": "0c4cfe847868056b",
+   "label": "All Daf: Bava Basra 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9467": {
+   "fp": "9e6b955c67015715",
+   "label": "All Daf: AllDaf: Sanhedrin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9468": {
+   "fp": "3930ec4598f4377a",
+   "label": "All Daf: Sanhedrin 2 with Rabbi Shalom Rosner"
+  },
+  "R9469": {
+   "fp": "348d71a40e9c5abc",
+   "label": "All Daf: Sanhedrin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9470": {
+   "fp": "344cff2ddfc6809d",
+   "label": "All Daf: AllDaf: Makkos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9471": {
+   "fp": "c62cf0a83c20037a",
+   "label": "All Daf: Makkos 2 with Rabbi Shalom Rosner"
+  },
+  "R9472": {
+   "fp": "67abc19be57f9ce0",
+   "label": "All Daf: Makkos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9473": {
+   "fp": "6cc003e64a132e0e",
+   "label": "All Daf: AllDaf: Shevuos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9474": {
+   "fp": "7622995f0ed2a4ac",
+   "label": "All Daf: Shevuos 2 with Rabbi Shalom Rosner"
+  },
+  "R9475": {
+   "fp": "bfd9f6c43fe6a83c",
+   "label": "All Daf: Shevuos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9476": {
+   "fp": "c413010bd076162e",
+   "label": "All Daf: AllDaf: Avodah Zarah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9477": {
+   "fp": "ba9b2f1716968877",
+   "label": "All Daf: Avodah Zarah 2 with Rabbi Shalom Rosner"
+  },
+  "R9478": {
+   "fp": "5e85f669e2fbd83d",
+   "label": "All Daf: Avodah Zarah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9479": {
+   "fp": "75d91e8d8d620c4a",
+   "label": "All Daf: AllDaf: Horayos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9480": {
+   "fp": "6170ad87601e1515",
+   "label": "All Daf: Horayos 2 with Rabbi Shalom Rosner"
+  },
+  "R9481": {
+   "fp": "e796900979aa36ce",
+   "label": "All Daf: Horayos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9482": {
+   "fp": "5aa744a0a01a3185",
+   "label": "All Daf: AllDaf: Zevachim, Daf Yomi shiurim from Daf 2"
+  },
+  "R9483": {
+   "fp": "9fe6ad6253fb7676",
+   "label": "All Daf: Zevachim 2 with Rabbi Shalom Rosner"
+  },
+  "R9484": {
+   "fp": "7ed0e0d29ee822d0",
+   "label": "All Daf: Zevachim 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9485": {
+   "fp": "ab729587adc16a13",
+   "label": "All Daf: AllDaf: Menachos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9486": {
+   "fp": "444b940f6d805e87",
+   "label": "All Daf: Menachos 2 with Rabbi Shalom Rosner"
+  },
+  "R9487": {
+   "fp": "35be5a3a29714aba",
+   "label": "All Daf: Menachos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9488": {
+   "fp": "b60b129b2907a5b7",
+   "label": "All Daf: AllDaf: Chullin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9489": {
+   "fp": "ed2ccea5f851a0be",
+   "label": "All Daf: Chullin 2 with Rabbi Shalom Rosner"
+  },
+  "R9490": {
+   "fp": "df9e5815aa29b24e",
+   "label": "All Daf: Chullin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9491": {
+   "fp": "b3037a7d07ef6173",
+   "label": "All Daf: AllDaf: Bechoros, Daf Yomi shiurim from Daf 2"
+  },
+  "R9492": {
+   "fp": "27ffc2f07ee42468",
+   "label": "All Daf: Bechoros 2 with Rabbi Shalom Rosner"
+  },
+  "R9493": {
+   "fp": "892af5a87e6b40c3",
+   "label": "All Daf: Bechoros 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9494": {
+   "fp": "7916fd511d1aa8a6",
+   "label": "All Daf: AllDaf: Arachin, Daf Yomi shiurim from Daf 2"
+  },
+  "R9495": {
+   "fp": "ed355598fd54c138",
+   "label": "All Daf: Arachin 2 with Rabbi Shalom Rosner"
+  },
+  "R9496": {
+   "fp": "9bd9ad6ecd35077c",
+   "label": "All Daf: Arachin 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9497": {
+   "fp": "bb895db9c8d3ed4f",
+   "label": "All Daf: AllDaf: Temurah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9498": {
+   "fp": "78f987bd5dbb3d28",
+   "label": "All Daf: Temurah 2 with Rabbi Shalom Rosner"
+  },
+  "R9499": {
+   "fp": "f016d2c0118c8f98",
+   "label": "All Daf: Temurah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9500": {
+   "fp": "ea5280abba0bdc71",
+   "label": "All Daf: AllDaf: Kerisos, Daf Yomi shiurim from Daf 2"
+  },
+  "R9501": {
+   "fp": "cf58dab95c324367",
+   "label": "All Daf: Kerisos 2 with Rabbi Shalom Rosner"
+  },
+  "R9502": {
+   "fp": "b7150275b1531f8a",
+   "label": "All Daf: Kerisos 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9503": {
+   "fp": "44bb7d499d6796c7",
+   "label": "All Daf: AllDaf: Meilah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9504": {
+   "fp": "022306ff68d4236e",
+   "label": "All Daf: Meilah 2 with Rabbi Shalom Rosner"
+  },
+  "R9505": {
+   "fp": "bb6ee276e0690cec",
+   "label": "All Daf: Meilah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9506": {
+   "fp": "003e4989cc915cbf",
+   "label": "All Daf: AllDaf: Niddah, Daf Yomi shiurim from Daf 2"
+  },
+  "R9507": {
+   "fp": "da375986768bbc6e",
+   "label": "All Daf: Niddah 2 with Rabbi Shalom Rosner"
+  },
+  "R9508": {
+   "fp": "6306f320b747b4f1",
+   "label": "All Daf: Niddah 2 with Rabbi Shloime Schwartzberg"
+  },
+  "R9515": {
+   "fp": "3010c1f2244ca74a",
+   "label": "All Mishnah: AllMishnah: Brachos, shiurim by Perek from Perek 1"
+  },
+  "R9516": {
+   "fp": "e2f0ac6554b6aa60",
+   "label": "All Mishnah: Mishnah Brachos 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9517": {
+   "fp": "46728ea6cc8675d9",
+   "label": "All Mishnah: Mishnah Brachos 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9518": {
+   "fp": "0cecca15ac0787b1",
+   "label": "All Mishnah: Mishnah Brachos 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9519": {
+   "fp": "90381ad7e79efa59",
+   "label": "All Mishnah: AllMishnah: Peah, shiurim by Perek from Perek 1"
+  },
+  "R9520": {
+   "fp": "1bf92b0db4354d25",
+   "label": "All Mishnah: Mishnah Brachos 9:5, Peah 1:1 with Rabbi Jack Abramowitz"
+  },
+  "R9521": {
+   "fp": "e93918b3577fb3e5",
+   "label": "All Mishnah: Mishnah Brachos 9:5, Peah 1:1-3 from Time4Mishna"
+  },
+  "R9522": {
+   "fp": "1e8d9352ea55a5ff",
+   "label": "All Mishnah: Mishnah Brachos 9:5, Peah 1:1 with Rabbi Hertzka Greenfeld"
+  },
+  "R9523": {
+   "fp": "680ec75986e0e32b",
+   "label": "All Mishnah: AllMishnah: Demai, shiurim by Perek from Perek 1"
+  },
+  "R9524": {
+   "fp": "2a53869da5e6e4e4",
+   "label": "All Mishnah: Mishnah Demai 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9525": {
+   "fp": "ea48143e5bfdca5a",
+   "label": "All Mishnah: Mishnah Demai 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9526": {
+   "fp": "018054e885417188",
+   "label": "All Mishnah: Mishnah Demai 1:1-2 with Rabbi Hertzka Greenfeld"
+  },
+  "R9527": {
+   "fp": "abfcf215695b025f",
+   "label": "All Mishnah: AllMishnah: Kilayim, shiurim by Perek from Perek 1"
+  },
+  "R9528": {
+   "fp": "07ff1a0ab6bf17ca",
+   "label": "All Mishnah: Mishnah Kilayim 1:1 with Rabbi Sruly Bornstein"
+  },
+  "R9529": {
+   "fp": "e50a44169f1aad77",
+   "label": "All Mishnah: Mishnah Demai 7:8, Kilayim 1:1 with Rabbi Jack Abramowitz"
+  },
+  "R9530": {
+   "fp": "8e7e1ab811d97187",
+   "label": "All Mishnah: Mishnah Demai 7:6-8, Kilayim 1:1 from Time4Mishna"
+  },
+  "R9531": {
+   "fp": "878021b96f6d6c39",
+   "label": "All Mishnah: AllMishnah: Sheviis, shiurim by Perek from Perek 1"
+  },
+  "R9532": {
+   "fp": "a57efe65950e9ff0",
+   "label": "All Mishnah: Mishnah Sheviis 1:1-2 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9533": {
+   "fp": "16ac3c0fc1e19860",
+   "label": "All Mishnah: Mishnah Sheviis 1:1-4 from Time4Mishna"
+  },
+  "R9534": {
+   "fp": "477d2620fc7a0ff9",
+   "label": "All Mishnah: Mishnah Sheviis 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9535": {
+   "fp": "0c686d0dce7736ed",
+   "label": "All Mishnah: AllMishnah: Terumos, shiurim by Perek from Perek 1"
+  },
+  "R9536": {
+   "fp": "ea1ab460ce3da7ea",
+   "label": "All Mishnah: Mishnah Terumos 1:1 with Rabbi Joel Padowitz"
+  },
+  "R9537": {
+   "fp": "c98b85d90c9643a1",
+   "label": "All Mishnah: Mishnah Sheviis 10:9, Terumos 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9538": {
+   "fp": "b824d5aaf8ca0471",
+   "label": "All Mishnah: Mishnah Sheviis 10:9, Terumos 1:1-3 from Time4Mishna"
+  },
+  "R9539": {
+   "fp": "c59bfadf44556148",
+   "label": "All Mishnah: AllMishnah: Maasros, shiurim by Perek from Perek 1"
+  },
+  "R9540": {
+   "fp": "89ab205bd06b294e",
+   "label": "All Mishnah: Mishnah Maasros 1:1-2 with Rabbi Shlomo Einhorn"
+  },
+  "R9541": {
+   "fp": "49e839c08c77ef07",
+   "label": "All Mishnah: Mishnah Maasros 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9542": {
+   "fp": "ff8537d8c48fe6e4",
+   "label": "All Mishnah: Mishnah Maasros 1:1-2 with Rabbi Avi Rosalimsky"
+  },
+  "R9543": {
+   "fp": "69ad5ed5d31b7329",
+   "label": "All Mishnah: AllMishnah: Maaser Sheni, shiurim by Perek from Perek 1"
+  },
+  "R9544": {
+   "fp": "31470c51d010bb79",
+   "label": "All Mishnah: Mishnah Maaser Sheni 1:1-2 with Rabbi Reuven Boshnack"
+  },
+  "R9545": {
+   "fp": "4bf24391c7884a2d",
+   "label": "All Mishnah: Mishnah Maaser Sheni 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9546": {
+   "fp": "a851d429d17de051",
+   "label": "All Mishnah: Mishnah Maasros 5:7-8, Maaser Sheni 1:1-2 from Time4Mishna"
+  },
+  "R9547": {
+   "fp": "cb7031dacf9129ee",
+   "label": "All Mishnah: AllMishnah: Challah, shiurim by Perek from Perek 1"
+  },
+  "R9548": {
+   "fp": "1e79dbe718298b48",
+   "label": "All Mishnah: Mishnah Challah 1:1-4 from Time4Mishna"
+  },
+  "R9549": {
+   "fp": "c1cf1f61b1e45117",
+   "label": "All Mishnah: Mishnah Maaser Sheni 5:15, Challah 1:1 with Rabbi Reuven Boshnack"
+  },
+  "R9550": {
+   "fp": "e68b44413559ae5a",
+   "label": "All Mishnah: Mishnah Maaser Sheni 5:15, Challah 1:1 with Rabbi Aryeh Lebowitz"
+  },
+  "R9551": {
+   "fp": "5f5f35b9d92371e9",
+   "label": "All Mishnah: AllMishnah: Orlah, shiurim by Perek from Perek 1"
+  },
+  "R9552": {
+   "fp": "9d2370e13f072f82",
+   "label": "All Mishnah: Mishnah Challah 4:11, Orlah 1:1 with Rabbi Reuven Boshnack"
+  },
+  "R9553": {
+   "fp": "9f296edf2c3e70c4",
+   "label": "All Mishnah: Mishnah Challah 4:10-11, Orlah 1:1-2 from Time4Mishna"
+  },
+  "R9554": {
+   "fp": "330c4068445276d3",
+   "label": "All Mishnah: Mishnah Challah 4:11, Orlah 1:1 with Rabbi Aryeh Lebowitz"
+  },
+  "R9555": {
+   "fp": "ede029bb5965e19a",
+   "label": "All Mishnah: AllMishnah: Bikkurim, shiurim by Perek from Perek 1"
+  },
+  "R9556": {
+   "fp": "0c7bb0abbb20e0fa",
+   "label": "All Mishnah: Mishnah Bikkurim 1:1-2 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9557": {
+   "fp": "e029e422fcd6a6df",
+   "label": "All Mishnah: Mishnah Bikkurim 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9558": {
+   "fp": "8a2451b1ea0d6443",
+   "label": "All Mishnah: Mishnah Bikkurim 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9559": {
+   "fp": "659ca0c42b1e0263",
+   "label": "All Mishnah: AllMishnah: Shabbos, shiurim by Perek from Perek 1"
+  },
+  "R9560": {
+   "fp": "2a0df243e2b9e00f",
+   "label": "All Mishnah: Mishnah Shabbos 1:1-4 from Time4Mishna"
+  },
+  "R9561": {
+   "fp": "c94230a6afb206c5",
+   "label": "All Mishnah: Mishnah Shabbos 1:1 with Rabbi Ezra Sarna"
+  },
+  "R9562": {
+   "fp": "cd7a9fe778c4672d",
+   "label": "All Mishnah: Mishnah Bikkurim 4:5, Shabbos 1:1 with Rabbi Aryeh Lebowitz"
+  },
+  "R9563": {
+   "fp": "e24f7af96f9647ff",
+   "label": "All Mishnah: AllMishnah: Eruvin, shiurim by Perek from Perek 1"
+  },
+  "R9564": {
+   "fp": "c1bb9be6f288aaa3",
+   "label": "All Mishnah: Mishnah Eruvin 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9565": {
+   "fp": "789b7d2df309ac98",
+   "label": "All Mishnah: Mishnah Eruvin 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9566": {
+   "fp": "d69500caf937d607",
+   "label": "All Mishnah: Mishnah Eruvin 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9567": {
+   "fp": "fecb2dd24d507649",
+   "label": "All Mishnah: AllMishnah: Pesachim, shiurim by Perek from Perek 1"
+  },
+  "R9568": {
+   "fp": "a0c5aa56045fa425",
+   "label": "All Mishnah: Mishnah Pesachim 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9569": {
+   "fp": "2b2a95108bd31671",
+   "label": "All Mishnah: Mishnah Pesachim 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9570": {
+   "fp": "ee87576206a5c587",
+   "label": "All Mishnah: Mishnah Eruvin 10:13-15, Pesachim 1:1 from Time4Mishna"
+  },
+  "R9571": {
+   "fp": "1d0aca6efb0ae9fe",
+   "label": "All Mishnah: AllMishnah: Shekalim, shiurim by Perek from Perek 1"
+  },
+  "R9572": {
+   "fp": "e4f0f18ee06ab917",
+   "label": "All Mishnah: Mishnah Shekalim 1:1-4 from Time4Mishna"
+  },
+  "R9573": {
+   "fp": "21ae1607035d44d5",
+   "label": "All Mishnah: Mishnah Shekalim 1:1 with Rabbi Ezra Sarna"
+  },
+  "R9574": {
+   "fp": "c59ac5c6b1867d93",
+   "label": "All Mishnah: Mishnah Shekalim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9575": {
+   "fp": "51c6ba88dbb2582e",
+   "label": "All Mishnah: AllMishnah: Yoma, shiurim by Perek from Perek 1"
+  },
+  "R9576": {
+   "fp": "003974bc9e63c8d4",
+   "label": "All Mishnah: Mishnah Yoma 1:1-4 from Time4Mishna"
+  },
+  "R9577": {
+   "fp": "80eacb660fd109a8",
+   "label": "All Mishnah: Mishnah Yoma 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9578": {
+   "fp": "12737cf7f5d1d5ad",
+   "label": "All Mishnah: Mishnah Shekalim 8:8, Yoma 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9579": {
+   "fp": "de3bc6dbd8e372da",
+   "label": "All Mishnah: AllMishnah: Sukkah, shiurim by Perek from Perek 1"
+  },
+  "R9580": {
+   "fp": "59fc827ea914383d",
+   "label": "All Mishnah: Mishnah Sukkah 1:1-2 with Rabbi Aryeh Lightstone"
+  },
+  "R9581": {
+   "fp": "8f702223a5a2bbfc",
+   "label": "All Mishnah: Mishnah Sukkah 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9582": {
+   "fp": "4246f5f8593045fb",
+   "label": "All Mishnah: Mishnah Sukkah 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9583": {
+   "fp": "2e547d1117b5c17d",
+   "label": "All Mishnah: AllMishnah: Beitzah, shiurim by Perek from Perek 1"
+  },
+  "R9584": {
+   "fp": "d565076fab2c2203",
+   "label": "All Mishnah: Mishnah Beitzah 1:1 with Rabbi Ezra Sarna"
+  },
+  "R9585": {
+   "fp": "e2f0fa2ff0775924",
+   "label": "All Mishnah: Mishnah Beitzah 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9586": {
+   "fp": "716570cbf64fe7a3",
+   "label": "All Mishnah: AllMishnah: Rosh Hashanah, shiurim by Perek from Perek 1"
+  },
+  "R9587": {
+   "fp": "2a5e33f70dedc7f8",
+   "label": "All Mishnah: Mishnah Rosh Hashanah 1:1-4 from Time4Mishna"
+  },
+  "R9588": {
+   "fp": "eec291eb2b9fb663",
+   "label": "All Mishnah: Mishnah Rosh Hashanah 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9589": {
+   "fp": "4933bd602db170ca",
+   "label": "All Mishnah: Mishnah Beitzah 5:7, Rosh Hashanah 1:1 with Rabbi Yaakov Glasser"
+  },
+  "R9590": {
+   "fp": "0769e8cd8eac9056",
+   "label": "All Mishnah: AllMishnah: Taanis, shiurim by Perek from Perek 1"
+  },
+  "R9591": {
+   "fp": "8f13189a48229a81",
+   "label": "All Mishnah: Mishnah Taanis 1:1-2 with Rabbi Yaakov Glasser"
+  },
+  "R9592": {
+   "fp": "dfbf9d9ad55e685a",
+   "label": "All Mishnah: Mishnah Taanis 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9593": {
+   "fp": "ad9f3496d29101a4",
+   "label": "All Mishnah: Mishnah Taanis 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9594": {
+   "fp": "03780f402c6565b0",
+   "label": "All Mishnah: AllMishnah: Megillah, shiurim by Perek from Perek 1"
+  },
+  "R9595": {
+   "fp": "d85bf3eef635a7e9",
+   "label": "All Mishnah: Mishnah Megillah 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9596": {
+   "fp": "709dbb6c63a05cc6",
+   "label": "All Mishnah: Mishnah Taanis 4:8, Megillah 1:1-3 from Time4Mishna"
+  },
+  "R9597": {
+   "fp": "ed8ee01c2bccde92",
+   "label": "All Mishnah: AllMishnah: Moed Katan, shiurim by Perek from Perek 1"
+  },
+  "R9598": {
+   "fp": "f21590613d9e992a",
+   "label": "All Mishnah: Mishnah Moed Katan 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9599": {
+   "fp": "3e0043b6b328a5bb",
+   "label": "All Mishnah: Mishnah Megillah 4:9-10, Moed Katan 1:1-2 from Time4Mishna"
+  },
+  "R9600": {
+   "fp": "0d924612cb1b1671",
+   "label": "All Mishnah: Mishnah Megillah 4:10, Moed Katan 1:1 with Rabbi Hertzka Greenfeld"
+  },
+  "R9601": {
+   "fp": "000c7fa9f2452638",
+   "label": "All Mishnah: AllMishnah: Chagigah, shiurim by Perek from Perek 1"
+  },
+  "R9602": {
+   "fp": "3ea73c606ab90ba9",
+   "label": "All Mishnah: Mishnah Moed Katan 3:9, Chagigah 1:1 with Rabbi Yaakov Glasser"
+  },
+  "R9603": {
+   "fp": "d3907a11c9377371",
+   "label": "All Mishnah: Mishnah Moed Katan 3:8-9, Chagigah 1:1-2 from Time4Mishna"
+  },
+  "R9604": {
+   "fp": "fd79120bb618f9f1",
+   "label": "All Mishnah: Mishnah Moed Katan 3:9, Chagigah 1:1 with Rabbi Ezra Sarna"
+  },
+  "R9605": {
+   "fp": "c511ec8bc9067584",
+   "label": "All Mishnah: AllMishnah: Yevamos, shiurim by Perek from Perek 1"
+  },
+  "R9606": {
+   "fp": "87c8fdd5e388d626",
+   "label": "All Mishnah: Mishnah Yevamos 1:1-2 with Rabbi Jonathan Shulman"
+  },
+  "R9607": {
+   "fp": "50fe3efc762379b2",
+   "label": "All Mishnah: Mishnah Yevamos 1:1-4 from Time4Mishna"
+  },
+  "R9608": {
+   "fp": "cdf877895515c328",
+   "label": "All Mishnah: Mishnah Yevamos 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9609": {
+   "fp": "d3144791b9ae1cbc",
+   "label": "All Mishnah: AllMishnah: Kesubos, shiurim by Perek from Perek 1"
+  },
+  "R9610": {
+   "fp": "3f31f5f8d4562f28",
+   "label": "All Mishnah: Mishnah Kesubos 1:1-2 with Rabbi Yitzchak Etshalom"
+  },
+  "R9611": {
+   "fp": "282756aa75a60e37",
+   "label": "All Mishnah: Mishnah Kesubos 1:1-4 from Time4Mishna"
+  },
+  "R9612": {
+   "fp": "67372b87cdf0c220",
+   "label": "All Mishnah: Mishnah Kesubos 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9613": {
+   "fp": "024c0cdc34333855",
+   "label": "All Mishnah: AllMishnah: Nedarim, shiurim by Perek from Perek 1"
+  },
+  "R9614": {
+   "fp": "e841565cd1b50a38",
+   "label": "All Mishnah: Mishnah Nedarim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9615": {
+   "fp": "831b072607c399ff",
+   "label": "All Mishnah: Mishnah Kesubos 13:11, Nedarim 1:1 with Rabbi Yitzchak Etshalom"
+  },
+  "R9616": {
+   "fp": "1ccd08e6d5447db9",
+   "label": "All Mishnah: Mishnah Kesubos 13:9-11, Nedarim 1:1 from Time4Mishna"
+  },
+  "R9617": {
+   "fp": "420939f3c4180f36",
+   "label": "All Mishnah: AllMishnah: Nazir, shiurim by Perek from Perek 1"
+  },
+  "R9618": {
+   "fp": "dae41ad75be0d3c1",
+   "label": "All Mishnah: Mishnah Nazir 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9619": {
+   "fp": "17b4d9afade1f572",
+   "label": "All Mishnah: Mishnah Nedarim 11:12, Nazir 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9620": {
+   "fp": "1a0e168191e90a48",
+   "label": "All Mishnah: Mishnah Nedarim 11:12, Nazir 1:1-3 from Time4Mishna"
+  },
+  "R9621": {
+   "fp": "3ffd9c859c231a11",
+   "label": "All Mishnah: AllMishnah: Sotah, shiurim by Perek from Perek 1"
+  },
+  "R9622": {
+   "fp": "32c6dc7c6ba3e9ef",
+   "label": "All Mishnah: Mishnah Sotah 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9623": {
+   "fp": "d0c28ce5ac6a8890",
+   "label": "All Mishnah: Mishnah Nazir 9:5, Sotah 1:1 with Rabbi Jack Abramowitz"
+  },
+  "R9624": {
+   "fp": "97e7ebdeacf8052a",
+   "label": "All Mishnah: Mishnah Nazir 9:5, Sotah 1:1-3 from Time4Mishna"
+  },
+  "R9625": {
+   "fp": "378223661118eaf8",
+   "label": "All Mishnah: AllMishnah: Gittin, shiurim by Perek from Perek 1"
+  },
+  "R9626": {
+   "fp": "fe90134d3812c85c",
+   "label": "All Mishnah: Mishnah Gittin 1:1-2 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9627": {
+   "fp": "f894437f43aa5db4",
+   "label": "All Mishnah: Mishnah Gittin 1:1-4 from Time4Mishna"
+  },
+  "R9628": {
+   "fp": "5a6ec63eff9438f0",
+   "label": "All Mishnah: Mishnah Gittin 1:1 with Rabbi Joel Padowitz"
+  },
+  "R9629": {
+   "fp": "c5b3591faf81b88c",
+   "label": "All Mishnah: AllMishnah: Kiddushin, shiurim by Perek from Perek 1"
+  },
+  "R9630": {
+   "fp": "a7731bc83b2f61b7",
+   "label": "All Mishnah: Mishnah Kiddushin 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9631": {
+   "fp": "6935108981c1684c",
+   "label": "All Mishnah: Mishnah Gittin 9:10, Kiddushin 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9632": {
+   "fp": "6172a069c63333bd",
+   "label": "All Mishnah: Mishnah Gittin 9:8-10, Kiddushin 1:1 from Time4Mishna"
+  },
+  "R9633": {
+   "fp": "b1f6d2ad6d1485b6",
+   "label": "All Mishnah: AllMishnah: Bava Kamma, shiurim by Perek from Perek 1"
+  },
+  "R9634": {
+   "fp": "de9367a56c54aaff",
+   "label": "All Mishnah: Mishnah Bava Kamma 1:1-2 with Rabbi David Felsenthal"
+  },
+  "R9635": {
+   "fp": "a526d94dc0e449a6",
+   "label": "All Mishnah: Mishnah Bava Kamma 1:1-4 from Time4Mishna"
+  },
+  "R9636": {
+   "fp": "acd55408e3c0f2a5",
+   "label": "All Mishnah: Mishnah Bava Kamma 1:1 with Rabbi Joel Padowitz"
+  },
+  "R9637": {
+   "fp": "1f6574443f3731de",
+   "label": "All Mishnah: AllMishnah: Bava Metzia, shiurim by Perek from Perek 1"
+  },
+  "R9638": {
+   "fp": "619722c17ea3135e",
+   "label": "All Mishnah: Mishnah Bava Metzia 1:1 with Rabbi Joseph Dana"
+  },
+  "R9639": {
+   "fp": "612c483e1e06b96f",
+   "label": "All Mishnah: Mishnah Bava Kamma 10:10, Bava Metzia 1:1 with Rabbi Eric Levy"
+  },
+  "R9640": {
+   "fp": "cdffedfd2bb9bc2a",
+   "label": "All Mishnah: Mishnah Bava Kamma 10:8-10, Bava Metzia 1:1 from Time4Mishna"
+  },
+  "R9641": {
+   "fp": "4c402d3d9d95bc85",
+   "label": "All Mishnah: AllMishnah: Bava Basra, shiurim by Perek from Perek 1"
+  },
+  "R9642": {
+   "fp": "564afc5a2d52ce86",
+   "label": "All Mishnah: Mishnah Bava Basra 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9643": {
+   "fp": "daf974d09a010c88",
+   "label": "All Mishnah: Mishnah Bava Basra 1:1-4 from Time4Mishna"
+  },
+  "R9644": {
+   "fp": "bde2e2552d0363f2",
+   "label": "All Mishnah: Mishnah Bava Basra 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9645": {
+   "fp": "4837999e8548a0ce",
+   "label": "All Mishnah: AllMishnah: Sanhedrin, shiurim by Perek from Perek 1"
+  },
+  "R9646": {
+   "fp": "752dd6e15ddce8ed",
+   "label": "All Mishnah: Mishnah Sanhedrin 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9647": {
+   "fp": "549af24d81d9d52f",
+   "label": "All Mishnah: Mishnah Sanhedrin 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9648": {
+   "fp": "821b7acc40ad6839",
+   "label": "All Mishnah: Mishnah Sanhedrin 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9649": {
+   "fp": "e509ac6258bcde9c",
+   "label": "All Mishnah: AllMishnah: Makkos, shiurim by Perek from Perek 1"
+  },
+  "R9650": {
+   "fp": "dd33235d361a3c6c",
+   "label": "All Mishnah: Mishnah Makkos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9651": {
+   "fp": "519353462e0b54ca",
+   "label": "All Mishnah: Mishnah Makkos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9652": {
+   "fp": "26e893ebee3ab006",
+   "label": "All Mishnah: Mishnah Sanhedrin 11:6, Makkos 1:1 with Shlomo Schwartz"
+  },
+  "R9653": {
+   "fp": "54b8e5c44bd35ad9",
+   "label": "All Mishnah: AllMishnah: Shevuos, shiurim by Perek from Perek 1"
+  },
+  "R9654": {
+   "fp": "7da3c33c907d90ee",
+   "label": "All Mishnah: Mishnah Shevuos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9655": {
+   "fp": "e8df54d1e3bddd06",
+   "label": "All Mishnah: Mishnah Makkos 3:16, Shevuos 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9656": {
+   "fp": "d45a2b3c6f06660e",
+   "label": "All Mishnah: Mishnah Makkos 3:14-16, Shevuos 1:1 from Time4Mishna"
+  },
+  "R9657": {
+   "fp": "0aeba83d38f86b12",
+   "label": "All Mishnah: AllMishnah: Eduyos, shiurim by Perek from Perek 1"
+  },
+  "R9658": {
+   "fp": "48ae3b63fb00f869",
+   "label": "All Mishnah: Mishnah Eduyos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9659": {
+   "fp": "d5f8bcb4595f3d3e",
+   "label": "All Mishnah: Mishnah Eduyos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9660": {
+   "fp": "9ea22a8140a0f5fd",
+   "label": "All Mishnah: Mishnah Shevuos 8:6, Eduyos 1:1-3 from Time4Mishna"
+  },
+  "R9661": {
+   "fp": "ffb60999300adb96",
+   "label": "All Mishnah: AllMishnah: Avodah Zarah, shiurim by Perek from Perek 1"
+  },
+  "R9662": {
+   "fp": "0626911dee826701",
+   "label": "All Mishnah: Mishnah Avodah Zarah 1:1 with Rabbi Joseph Dana"
+  },
+  "R9663": {
+   "fp": "eafc8c3c801b3864",
+   "label": "All Mishnah: Mishnah Eduyos 8:7, Avodah Zarah 1:1 with Rabbi Jack Abramowitz"
+  },
+  "R9664": {
+   "fp": "69c72b5b1a423824",
+   "label": "All Mishnah: Mishnah Eduyos 8:5-7, Avodah Zarah 1:1 from Time4Mishna"
+  },
+  "R9665": {
+   "fp": "b6179f8a8b4c43ca",
+   "label": "All Mishnah: AllMishnah: Avos, shiurim by Perek from Perek 1"
+  },
+  "R9666": {
+   "fp": "90a73842c8019c5b",
+   "label": "All Mishnah: Mishnah Avos 1:1 with Rabbi Moshe Schwed"
+  },
+  "R9667": {
+   "fp": "71cfcc4a5d3268ae",
+   "label": "All Mishnah: Mishnah Avodah Zarah 5:12, Avos 1:1-3 from Time4Mishna"
+  },
+  "R9668": {
+   "fp": "54080b8e80714d7b",
+   "label": "All Mishnah: AllMishnah: Horayos, shiurim by Perek from Perek 1"
+  },
+  "R9669": {
+   "fp": "c01f2dea8ad50ced",
+   "label": "All Mishnah: Mishnah Horayos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9670": {
+   "fp": "e65b32c585d2d3c5",
+   "label": "All Mishnah: Mishnah Horayos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9671": {
+   "fp": "880bc3dfb29e3af0",
+   "label": "All Mishnah: Mishnah Avos 6:1, Horayos 1:1 with Rabbi Yosef Grossman"
+  },
+  "R9672": {
+   "fp": "896b8ad4f090dd52",
+   "label": "All Mishnah: AllMishnah: Zevachim, shiurim by Perek from Perek 1"
+  },
+  "R9673": {
+   "fp": "7c3730d5e882000b",
+   "label": "All Mishnah: Mishnah Zevachim 1:1-4 from Time4Mishna"
+  },
+  "R9674": {
+   "fp": "b0f1c94e0a7aa99b",
+   "label": "All Mishnah: Mishnah Zevachim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9675": {
+   "fp": "64963c0fd760c07d",
+   "label": "All Mishnah: Mishnah Zevachim 1:1 with Rabbi Joseph Dana"
+  },
+  "R9676": {
+   "fp": "8fa73ed463f1e559",
+   "label": "All Mishnah: AllMishnah: Menachos, shiurim by Perek from Perek 1"
+  },
+  "R9677": {
+   "fp": "266b686788720c03",
+   "label": "All Mishnah: Mishnah Menachos 1:1-2 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9678": {
+   "fp": "d69551afa0e8b8dc",
+   "label": "All Mishnah: Mishnah Menachos 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9679": {
+   "fp": "62a621fd3bfabec1",
+   "label": "All Mishnah: Mishnah Menachos 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9680": {
+   "fp": "4984f984e6fe125c",
+   "label": "All Mishnah: AllMishnah: Chullin, shiurim by Perek from Perek 1"
+  },
+  "R9681": {
+   "fp": "485c02b81e8af1c4",
+   "label": "All Mishnah: Mishnah Chullin 1:1 with Rabbi Joseph Dana"
+  },
+  "R9682": {
+   "fp": "7412ddc5217a70c3",
+   "label": "All Mishnah: Mishnah Menachos 13:11, Chullin 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9683": {
+   "fp": "100c2b7e1c33c832",
+   "label": "All Mishnah: Mishnah Menachos 13:10-11, Chullin 1:1-2 from Time4Mishna"
+  },
+  "R9684": {
+   "fp": "3d1df10351d21ca1",
+   "label": "All Mishnah: AllMishnah: Bechoros, shiurim by Perek from Perek 1"
+  },
+  "R9685": {
+   "fp": "42dc32ad872db497",
+   "label": "All Mishnah: Mishnah Bechoros 1:1-4 from Time4Mishna"
+  },
+  "R9686": {
+   "fp": "9254c1475ebb3cf8",
+   "label": "All Mishnah: Mishnah Bechoros 1:1 with Rabbi Joseph Dana"
+  },
+  "R9687": {
+   "fp": "beab24855b489486",
+   "label": "All Mishnah: Mishnah Chullin 12:5, Bechoros 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9688": {
+   "fp": "476da304fc8cb14d",
+   "label": "All Mishnah: AllMishnah: Arachin, shiurim by Perek from Perek 1"
+  },
+  "R9689": {
+   "fp": "f00659a8738625a7",
+   "label": "All Mishnah: Mishnah Arachin 1:1-2 with Rabbi Jay Goldberg"
+  },
+  "R9690": {
+   "fp": "7e00785914c61b58",
+   "label": "All Mishnah: Mishnah Arachin 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9691": {
+   "fp": "58ce62a03d494f25",
+   "label": "All Mishnah: Mishnah Arachin 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9692": {
+   "fp": "2f4b22c3d8680ee2",
+   "label": "All Mishnah: AllMishnah: Temurah, shiurim by Perek from Perek 1"
+  },
+  "R9693": {
+   "fp": "11abac318e081845",
+   "label": "All Mishnah: Mishnah Temurah 1:1-2 with Rabbi Akiva Tendler"
+  },
+  "R9694": {
+   "fp": "9bef1f512e5e6cde",
+   "label": "All Mishnah: Mishnah Temurah 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9695": {
+   "fp": "b7c23dbe68ac2110",
+   "label": "All Mishnah: Mishnah Temurah 1:1-2 with Rabbi Zecharia Resnik"
+  },
+  "R9696": {
+   "fp": "4376ead2fad60bd6",
+   "label": "All Mishnah: AllMishnah: Kerisos, shiurim by Perek from Perek 1"
+  },
+  "R9697": {
+   "fp": "699a54c374455cb4",
+   "label": "All Mishnah: Mishnah Kerisos 1:1 with Rabbi Joseph Dana"
+  },
+  "R9698": {
+   "fp": "2a54320048081a3a",
+   "label": "All Mishnah: Mishnah Kerisos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9699": {
+   "fp": "c361605d22cd01ad",
+   "label": "All Mishnah: Mishnah Temurah 7:6, Kerisos 1:1 with Rabbi Akiva Tendler"
+  },
+  "R9700": {
+   "fp": "2505d24d31536423",
+   "label": "All Mishnah: AllMishnah: Meilah, shiurim by Perek from Perek 1"
+  },
+  "R9701": {
+   "fp": "f417b62257528a88",
+   "label": "All Mishnah: Mishnah Meilah 1:1-2 with Rabbi Aryeh Kaplan"
+  },
+  "R9702": {
+   "fp": "0374340e08f9f77b",
+   "label": "All Mishnah: Mishnah Meilah 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9703": {
+   "fp": "bfacb90938047a24",
+   "label": "All Mishnah: Mishnah Meilah 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9704": {
+   "fp": "20153db5475b16a2",
+   "label": "All Mishnah: AllMishnah: Tamid, shiurim by Perek from Perek 1"
+  },
+  "R9705": {
+   "fp": "0542400fb5b87318",
+   "label": "All Mishnah: Mishnah Tamid 1:1-2 with Rabbi Jonah Lerner"
+  },
+  "R9706": {
+   "fp": "e20d1f05d7d91660",
+   "label": "All Mishnah: Mishnah Tamid 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9707": {
+   "fp": "700cb27c4b5c7474",
+   "label": "All Mishnah: Mishnah Tamid 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9708": {
+   "fp": "44fa1f779cc0f0a4",
+   "label": "All Mishnah: AllMishnah: Middos, shiurim by Perek from Perek 1"
+  },
+  "R9709": {
+   "fp": "d5d5c6de1efa21bc",
+   "label": "All Mishnah: Mishnah Middos 1:1-2 with Rabbi Avishai Magence"
+  },
+  "R9710": {
+   "fp": "dba0b32631f6dbab",
+   "label": "All Mishnah: Mishnah Middos 1:1-2 with Rabbi Ezra Sarna"
+  },
+  "R9711": {
+   "fp": "6308d467e36c6891",
+   "label": "All Mishnah: Mishnah Middos 1:1-2 with Rabbi Yosef Greenwald"
+  },
+  "R9712": {
+   "fp": "dffdbb3b28a3ad75",
+   "label": "All Mishnah: AllMishnah: Kinnim, shiurim by Perek from Perek 1"
+  },
+  "R9713": {
+   "fp": "108a8b973d2d7224",
+   "label": "All Mishnah: Mishnah Kinnim 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9714": {
+   "fp": "b2eb3f1b6a4e336e",
+   "label": "All Mishnah: Mishnah Kinnim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9715": {
+   "fp": "f2d3bc6803799bf2",
+   "label": "All Mishnah: Mishnah Middos 5:2-4, Kinnim 1:1 from Time4Mishna"
+  },
+  "R9716": {
+   "fp": "966c8ffbd3f00f6c",
+   "label": "All Mishnah: AllMishnah: Keilim, shiurim by Perek from Perek 1"
+  },
+  "R9717": {
+   "fp": "b7dfc0195cc67b5c",
+   "label": "All Mishnah: Mishnah Keilim 1:1-4 from Time4Mishna"
+  },
+  "R9718": {
+   "fp": "44608778275a8883",
+   "label": "All Mishnah: Mishnah Keilim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9719": {
+   "fp": "93c4d3d2542cab67",
+   "label": "All Mishnah: Mishnah Kinnim 3:6, Keilim 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9720": {
+   "fp": "41dae36a84b01a0a",
+   "label": "All Mishnah: AllMishnah: Ohalos, shiurim by Perek from Perek 1"
+  },
+  "R9721": {
+   "fp": "1af2f373e1dca2bd",
+   "label": "All Mishnah: Mishnah Ohalos 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9722": {
+   "fp": "b05bd252d075b554",
+   "label": "All Mishnah: Mishnah Keilim 30:4, Ohalos 1:1 with Rabbi Dr. Tzvi Hersh Weinreb"
+  },
+  "R9723": {
+   "fp": "bca081404e383d8e",
+   "label": "All Mishnah: Mishnah Keilim 30:3-4, Ohalos 1:1-2 from Time4Mishna"
+  },
+  "R9724": {
+   "fp": "a64c157acec04368",
+   "label": "All Mishnah: AllMishnah: Negaim, shiurim by Perek from Perek 1"
+  },
+  "R9725": {
+   "fp": "61007fa860a785b2",
+   "label": "All Mishnah: Mishnah Negaim 1:1-4 from Time4Mishna"
+  },
+  "R9726": {
+   "fp": "d49742b8d8b28f59",
+   "label": "All Mishnah: Mishnah Negaim 1:1 with Rabbi Yosef Greenwald"
+  },
+  "R9727": {
+   "fp": "a63fbc71785eedde",
+   "label": "All Mishnah: Mishnah Ohalos 18:10, Negaim 1:1 with Rabbi Jay Goldberg"
+  },
+  "R9728": {
+   "fp": "e81c7e28f407f29c",
+   "label": "All Mishnah: AllMishnah: Parah, shiurim by Perek from Perek 1"
+  },
+  "R9729": {
+   "fp": "520610886a762fc4",
+   "label": "All Mishnah: Mishnah Parah 1:1-2 with Rabbi David Felsenthal"
+  },
+  "R9730": {
+   "fp": "0f90c9edd20a290a",
+   "label": "All Mishnah: Mishnah Parah 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9731": {
+   "fp": "6c4db95b69dd6bd4",
+   "label": "All Mishnah: Mishnah Parah 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9732": {
+   "fp": "94d4add2f7f09569",
+   "label": "All Mishnah: AllMishnah: Taharos, shiurim by Perek from Perek 1"
+  },
+  "R9733": {
+   "fp": "aa52888cf7f776a3",
+   "label": "All Mishnah: Mishnah Taharos 1:1-2 with Rabbi David Pardo"
+  },
+  "R9734": {
+   "fp": "39c2217eabcf5e6c",
+   "label": "All Mishnah: Mishnah Taharos 1:1 with Rabbi Fishel Shechter"
+  },
+  "R9735": {
+   "fp": "1c064f64f6ec9774",
+   "label": "All Mishnah: Mishnah Taharos 1:1-2 with Rabbi Aryeh Lebowitz"
+  },
+  "R9736": {
+   "fp": "072e9dd9d3cba4eb",
+   "label": "All Mishnah: AllMishnah: Mikvaos, shiurim by Perek from Perek 1"
+  },
+  "R9737": {
+   "fp": "9f87bdd63e709d09",
+   "label": "All Mishnah: Mishnah Mikvaos 1:1-2 with Rabbi Zvi Nussbaum"
+  },
+  "R9738": {
+   "fp": "0f577499261c96f7",
+   "label": "All Mishnah: Mishnah Taharos 10:6-8, Mikvaos 1:1 from Time4Mishna"
+  },
+  "R9739": {
+   "fp": "1261e24c447823d1",
+   "label": "All Mishnah: AllMishnah: Niddah, shiurim by Perek from Perek 1"
+  },
+  "R9740": {
+   "fp": "8b967b3416fab5c0",
+   "label": "All Mishnah: Mishnah Mikvaos 10:8, Niddah 1:1 with Rabbi Zvi Nussbaum"
+  },
+  "R9741": {
+   "fp": "28bea9a8561d1db4",
+   "label": "All Mishnah: Mishnah Mikvaos 10:7-8, Niddah 1:1-2 from Time4Mishna"
+  },
+  "R9742": {
+   "fp": "399d905bc78c2391",
+   "label": "All Mishnah: AllMishnah: Machshirin, shiurim by Perek from Perek 1"
+  },
+  "R9743": {
+   "fp": "8c8cab0bf7d7d46c",
+   "label": "All Mishnah: Mishnah Machshirin 1:1-2 with Rabbi Yaakov Taubes"
+  },
+  "R9744": {
+   "fp": "91c315a0e47de241",
+   "label": "All Mishnah: Mishnah Niddah 10:8, Machshirin 1:1-3 from Time4Mishna"
+  },
+  "R9745": {
+   "fp": "dfc9b7a6ccf0de75",
+   "label": "All Mishnah: AllMishnah: Zavim, shiurim by Perek from Perek 1"
+  },
+  "R9746": {
+   "fp": "5a8a33b36d7f8e5f",
+   "label": "All Mishnah: Mishnah Zavim 1:1-2 with Rabbi Aaron Greenberg"
+  },
+  "R9747": {
+   "fp": "8ca6eb7d96bb29f8",
+   "label": "All Mishnah: Mishnah Machshirin 6:6-8, Zavim 1:1 from Time4Mishna"
+  },
+  "R9748": {
+   "fp": "dd1e4f47bf2e959d",
+   "label": "All Mishnah: AllMishnah: Tevul Yom, shiurim by Perek from Perek 1"
+  },
+  "R9749": {
+   "fp": "62ceaa216432ef91",
+   "label": "All Mishnah: Mishnah Tevul Yom 1:1-2 with Rabbi Micah Greenland"
+  },
+  "R9750": {
+   "fp": "485530c3b84180e0",
+   "label": "All Mishnah: Mishnah Zavim 5:10-12, Tevul Yom 1:1 from Time4Mishna"
+  },
+  "R9751": {
+   "fp": "80aaf5d1c7ce062d",
+   "label": "All Mishnah: AllMishnah: Yadayim, shiurim by Perek from Perek 1"
+  },
+  "R9752": {
+   "fp": "0cc4dafc4e2cdfb1",
+   "label": "All Mishnah: Mishnah Yadayim 1:1-2 with Rabbi Jack Abramowitz"
+  },
+  "R9753": {
+   "fp": "4cb1f242a1bb5959",
+   "label": "All Mishnah: Mishnah Tevul Yom 4:7, Yadayim 1:1-3 from Time4Mishna"
+  },
+  "R9754": {
+   "fp": "b5adb34b20895e21",
+   "label": "All Mishnah: AllMishnah: Uktzin, shiurim by Perek from Perek 1"
+  },
+  "R9755": {
+   "fp": "d26b897870bc087d",
+   "label": "All Mishnah: Mishnah Uktzin 1:1-2 with Rabbi Zvi Nussbaum"
+  },
+  "R9756": {
+   "fp": "bc9e185d9f6bdf8b",
+   "label": "All Mishnah: Mishnah Yadayim 4:6-8, Uktzin 1:1 from Time4Mishna"
+  },
+  "R9757": {
+   "fp": "6904c250656252d5",
+   "label": "Inside Chassidus: Inside Chassidus: Tanya, text-based classes"
+  },
+  "R9758": {
+   "fp": "c12c1c35aff3bcb1",
+   "label": "Inside Chassidus: Inside Chassidus: Chitas Tanya, regular year"
+  },
+  "R9759": {
+   "fp": "31fc12d56df66920",
+   "label": "Inside Chassidus: Inside Chassidus: Tanya summaries, regular year"
+  },
+  "R9760": {
+   "fp": "c82ae2b3759488ea",
+   "label": "Inside Chassidus: Inside Chassidus: Tanya lectures"
+  },
+  "R9761": {
+   "fp": "c4142921fa4c683d",
+   "label": "Inside Chassidus: Inside Chassidus: Torah Ohr, Sefer Bereishis"
+  },
+  "R9762": {
+   "fp": "0546baf4fef0bbac",
+   "label": "Inside Chassidus: Inside Chassidus: Torah Ohr, Sefer Shemos"
+  },
+  "R9763": {
+   "fp": "abf4e9d6ef04c830",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Torah, Sefer Vayikra"
+  },
+  "R9764": {
+   "fp": "290cce76d3e0fb6f",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Torah, Sefer Bamidbar"
+  },
+  "R9765": {
+   "fp": "a9e3cc7409c5f555",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Torah, Sefer Devarim"
+  },
+  "R9766": {
+   "fp": "2220b5400af0753a",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Torah, Shir Hashirim"
+  },
+  "R9767": {
+   "fp": "91c32cbd8b0c6544",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Shoresh Mitzvas HaTefillah"
+  },
+  "R9768": {
+   "fp": "3f956a5f6d54fd77",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Mitzvas Vidui UTeshuvah"
+  },
+  "R9769": {
+   "fp": "a0a1c18f5df909b7",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Lo Sisna and Ahavas Yisroel"
+  },
+  "R9770": {
+   "fp": "45d5aa2d632e1bad",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Mitzvas Achdus Hashem"
+  },
+  "R9771": {
+   "fp": "4f9f396eeb2ad7f8",
+   "label": "Inside Chassidus: Inside Chassidus: Derech Mitzvosecha, Mitzvas Minui Melech"
+  },
+  "R9772": {
+   "fp": "0f976965c13017d3",
+   "label": "Inside Chassidus: Inside Chassidus: Hemshech Samech Vov, earliest series"
+  },
+  "R9773": {
+   "fp": "99aa0acc8c11715d",
+   "label": "Inside Chassidus: Inside Chassidus: Hemshech Samech Vov, third round, in depth"
+  },
+  "R9774": {
+   "fp": "bee1f38b3c826350",
+   "label": "Inside Chassidus: Inside Chassidus: Hemshech Ayin Beis"
+  },
+  "R9775": {
+   "fp": "cad129baf4d77213",
+   "label": "Inside Chassidus: Inside Chassidus: Basi LeGani of the Frierdiker Rebbe"
+  },
+  "R9776": {
+   "fp": "2f909937493d3720",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Sichos by volume"
+  },
+  "R9777": {
+   "fp": "9a67bab99f409aef",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Sichos, a complete Sicha in one class"
+  },
+  "R9778": {
+   "fp": "7084c911aabb5b19",
+   "label": "Inside Chassidus: Inside Chassidus: Likkutei Sichos learned at length"
+  },
+  "R9779": {
+   "fp": "9f8922e61a5f5f3c",
+   "label": "Inside Chassidus: Inside Chassidus: Sichos from Toras Menachem"
+  },
+  "R9780": {
+   "fp": "4b04e9ae5e34e043",
+   "label": "Inside Chassidus: Inside Chassidus: Sefer HaSichos"
+  },
+  "R9781": {
+   "fp": "3b99e08cac6b5af9",
+   "label": "Inside Chassidus: Inside Chassidus: Maamarim of the Rebbe by year"
+  },
+  "R9782": {
+   "fp": "25ae40a9c9445ce8",
+   "label": "Inside Chassidus: Inside Chassidus: Sefer HaMaamarim Melukat"
+  },
+  "R9783": {
+   "fp": "bef6265ab358e170",
+   "label": "Inside Chassidus: Inside Chassidus: Basi LeGani of the Rebbe"
+  },
+  "R9784": {
+   "fp": "f7ea191bd7c255e0",
+   "label": "Inside Chassidus: Inside Chassidus: Selected Maamarim of the Rebbe, long version"
+  },
+  "R9785": {
+   "fp": "13bc73bbaba6ae83",
+   "label": "Inside Chassidus: Inside Chassidus: Hayom Yom"
+  },
+  "R9786": {
+   "fp": "50b59bcf8c38aa3a",
+   "label": "Inside Chassidus: Inside Chassidus: The Tefillos explained in the order of the Siddur"
+  },
+  "R9787": {
+   "fp": "1c42e4d6d6942081",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Bereishis"
+  },
+  "R9788": {
+   "fp": "8fb86b139b42a5a1",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Shemos"
+  },
+  "R9789": {
+   "fp": "8026158dbaf7eb19",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Vayikra"
+  },
+  "R9790": {
+   "fp": "8fa5ff0347ba3263",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Bamidbar"
+  },
+  "R9791": {
+   "fp": "c3f52b68e7c3244c",
+   "label": "Inside Chassidus: Inside Chassidus: Chassidus on the Parsha, Sefer Devarim"
+  },
+  "R9792": {
+   "fp": "999339800e07fbf8",
+   "label": "Chassidus Applied: Rabbi Simon Jacobson: Ayin Beis, chapter by chapter"
+  },
+  "R9793": {
+   "fp": "316fd9c40fb83a71",
+   "label": "Chassidus Applied: Rabbi Simon Jacobson: Hemshech Samech Vov"
+  },
+  "R9794": {
+   "fp": "33f0e3fb1c012bc0",
+   "label": "Chassidus Applied: Rabbi Simon Jacobson: Tanya Applied"
+  },
+  "R9800": {
+   "fp": "8c14aad37280b36b",
+   "label": "Chabad.org: Brachos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9801": {
+   "fp": "bbcfbd798d07d325",
+   "label": "Chabad.org: Shabbos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9802": {
+   "fp": "f9d9f2762b1e74e6",
+   "label": "Chabad.org: Eruvin with Rabbi Avraham Meyer Zajac"
+  },
+  "R9803": {
+   "fp": "3351d29cf08e112c",
+   "label": "Chabad.org: Pesachim with Rabbi Avraham Meyer Zajac"
+  },
+  "R9804": {
+   "fp": "d79a0d44a63300f6",
+   "label": "Chabad.org: Yoma with Rabbi Avraham Meyer Zajac"
+  },
+  "R9805": {
+   "fp": "868bef533f52eac4",
+   "label": "Chabad.org: Sukkah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9806": {
+   "fp": "8c2432435aa966cf",
+   "label": "Chabad.org: Beitzah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9807": {
+   "fp": "5e20219f190bc918",
+   "label": "Chabad.org: Rosh Hashanah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9808": {
+   "fp": "24175c953f9e59db",
+   "label": "Chabad.org: Taanis with Rabbi Avraham Meyer Zajac"
+  },
+  "R9809": {
+   "fp": "50d58e4491a8d8d0",
+   "label": "Chabad.org: Megillah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9810": {
+   "fp": "757a97b7c64d599f",
+   "label": "Chabad.org: Moed Katan with Rabbi Avraham Meyer Zajac"
+  },
+  "R9811": {
+   "fp": "92bdce831ac8f1f3",
+   "label": "Chabad.org: Chagigah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9812": {
+   "fp": "c4cc06b473445a83",
+   "label": "Chabad.org: Yevamos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9813": {
+   "fp": "81e6abe1972d4d15",
+   "label": "Chabad.org: Kesubos with Rabbi Avraham Meyer Zajac"
+  },
+  "R9814": {
+   "fp": "e70908659f50e060",
+   "label": "Chabad.org: Nedarim with Rabbi Avraham Meyer Zajac"
+  },
+  "R9815": {
+   "fp": "10c316f4bf6750cb",
+   "label": "Chabad.org: Sotah with Rabbi Avraham Meyer Zajac"
+  },
+  "R9816": {
+   "fp": "2c39cbdc78ff3520",
+   "label": "Chabad.org: Gittin with Rabbi Avraham Meyer Zajac"
+  },
+  "R9817": {
+   "fp": "3d0b04746f963de9",
+   "label": "Chabad.org: Kiddushin with Rabbi Avraham Meyer Zajac"
+  },
+  "R9818": {
+   "fp": "bee7e14c396b5c8d",
+   "label": "Chabad.org: Bava Kamma with Rabbi Avraham Meyer Zajac"
+  },
+  "R9819": {
+   "fp": "b3c188bf27141981",
+   "label": "Chabad.org: Shekalim with Rabbi Avraham Meyer Zajac"
+  },
+  "R9820": {
+   "fp": "64aad26c81e31561",
+   "label": "Kol Avrohom: Brachos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9821": {
+   "fp": "d7616d3eceb9c930",
+   "label": "Kol Avrohom: Shabbos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9822": {
+   "fp": "03a815d7b69f558f",
+   "label": "Kol Avrohom: Eruvin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9823": {
+   "fp": "11e5957568999226",
+   "label": "Kol Avrohom: Pesachim in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9824": {
+   "fp": "21104f22fe1bb794",
+   "label": "Kol Avrohom: Yoma in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9825": {
+   "fp": "ab35b9e0db8fa2cb",
+   "label": "Kol Avrohom: Sukkah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9826": {
+   "fp": "1ffc8194fe3ce08f",
+   "label": "Kol Avrohom: Beitzah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9827": {
+   "fp": "28a4cd080285fbd6",
+   "label": "Kol Avrohom: Rosh Hashanah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9828": {
+   "fp": "1e85dce20fa22adf",
+   "label": "Kol Avrohom: Taanis in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9829": {
+   "fp": "ccdc7be3a3d5a12d",
+   "label": "Kol Avrohom: Megillah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9830": {
+   "fp": "e08882d784a727b9",
+   "label": "Kol Avrohom: Moed Katan in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9831": {
+   "fp": "4cb6b12d471722c0",
+   "label": "Kol Avrohom: Chagigah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9832": {
+   "fp": "71e13fba9235624c",
+   "label": "Kol Avrohom: Yevamos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9833": {
+   "fp": "9613e8e1cc603716",
+   "label": "Kol Avrohom: Kesubos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9834": {
+   "fp": "3f5252106e5ae364",
+   "label": "Kol Avrohom: Nedarim in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9835": {
+   "fp": "0a0e948be805d53f",
+   "label": "Kol Avrohom: Nazir in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9836": {
+   "fp": "6dbb491a73522e5a",
+   "label": "Kol Avrohom: Sotah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9837": {
+   "fp": "e03e632662c05432",
+   "label": "Kol Avrohom: Gittin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9838": {
+   "fp": "7e5d0ee71ac3f33c",
+   "label": "Kol Avrohom: Kiddushin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9839": {
+   "fp": "500515b9f168aae1",
+   "label": "Kol Avrohom: Bava Kamma in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9840": {
+   "fp": "e648c32b8c4972e7",
+   "label": "Kol Avrohom: Bava Metzia in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9841": {
+   "fp": "39e1e949431dc7ba",
+   "label": "Kol Avrohom: Bava Basra in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9842": {
+   "fp": "3df454464b9767c3",
+   "label": "Kol Avrohom: Sanhedrin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9843": {
+   "fp": "6ec6b8bc359d51f3",
+   "label": "Kol Avrohom: Makkos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9844": {
+   "fp": "f0380f8979889a3c",
+   "label": "Kol Avrohom: Shevuos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9845": {
+   "fp": "a4dae0bd9c0504a6",
+   "label": "Kol Avrohom: Avodah Zarah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9846": {
+   "fp": "a35e6fe11f6a4fa4",
+   "label": "Kol Avrohom: Horayos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9847": {
+   "fp": "1ed6f584a9693df2",
+   "label": "Kol Avrohom: Zevachim in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9848": {
+   "fp": "54a54af85ac363f4",
+   "label": "Kol Avrohom: Menachos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9849": {
+   "fp": "40099f3ea7dc5679",
+   "label": "Kol Avrohom: Chullin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9850": {
+   "fp": "eb6063dd898042ed",
+   "label": "Kol Avrohom: Bechoros in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9851": {
+   "fp": "e6368dfad38158e2",
+   "label": "Kol Avrohom: Arachin in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9852": {
+   "fp": "83fa041181fbb0de",
+   "label": "Kol Avrohom: Temurah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9853": {
+   "fp": "39eb059d4ac0b427",
+   "label": "Kol Avrohom: Kerisos in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9854": {
+   "fp": "5ba93d5415d02891",
+   "label": "Kol Avrohom: Meilah in Yiddish with Rabbi Avrohom Karp"
+  },
+  "R9855": {
+   "fp": "b4b835308d665fa1",
+   "label": "Kol Avrohom: Niddah in Yiddish with Rabbi Avrohom Karp"
   }
  }
 }

@@ -71,10 +71,10 @@ test("applyRoles is pure and never changes a destination, mapping or count", () 
 test("the real roles table: valid against the catalogue, association-level, covers every related_material association and the 2 structured links", () => {
   assert.deepEqual(rl.validateRoles(cat, file), []);
   const keys = Object.keys(file.roles);
-  assert.equal(keys.length, 3935);
+  assert.equal(keys.length, 3941);
   const count = {};
   for (const v of Object.values(file.roles)) count[v] = (count[v] ?? 0) + 1;
-  assert.deepEqual(count, { additional: 49, commentary: 3844, main: 2, targum: 40 });
+  assert.deepEqual(count, { additional: 55, commentary: 3844, main: 2, targum: 40 });
   for (const r of cat.resources) for (const a of r.associations) {
     if (a.relationship === "related_material" || a.commentary) assert.ok(file.roles[rl.roleKey(r.id, a.workId)], `${r.id}|${a.workId} needs an explicit role`);
   }
