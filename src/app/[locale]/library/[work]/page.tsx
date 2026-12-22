@@ -202,8 +202,11 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const mishnahEntry = mishnah ? (LIVE.structures.works[mishnah.id] as { chapters?: number[] } | undefined) : undefined;
   const halachos = !perekNow ? 0 : mishnahEntry ? (mishnahEntry.chapters?.[perekNow - 1] ?? 0) : sectionEntry?.levels === 2 ? (sectionEntry.chapters?.[perekNow - 1] ?? 0) : 0;
   // Sefer HaMitzvos numbers its sections by Shoresh or Mitzvah, not by Perek.
-  const sectionUnit = work.id !== "W0188" ? "jumpPerek" : view.section === "Shorashim" ? "jumpShoresh" : "jumpMitzvah";
-  const unitKey = mishnahEntry ? "jumpMishnah" : "jumpHalacha";
+  const sectionUnit = /^(Shulchan_Arukh|Tur|Arukh_HaShulchan|Mishnah_Berurah)/.test((LIVE.structures.works[work.id] as { slug?: string } | undefined)?.slug ?? "") ? "jumpSiman" : work.id !== "W0188" ? "jumpPerek" : view.section === "Shorashim" ? "jumpShoresh" : "jumpMitzvah";
+  // Each work's own words for its two levels: Siman and Se'if in the Shulchan Aruch family, Perek and Siman in Midrash Rabbah.
+  const sectionSlug = (LIVE.structures.works[work.id] as { slug?: string } | undefined)?.slug ?? "";
+  const siman = /^(Shulchan_Arukh|Tur|Arukh_HaShulchan|Mishnah_Berurah)/.test(sectionSlug);
+  const unitKey = mishnahEntry ? "jumpMishnah" : siman ? "jumpSeif" : work.id === "W0197" ? "jumpSiman" : "jumpHalacha";
   const sectionGroupList = mishnayos.length
     ? SEDARIM.map(([latin, he]) => ({ key: `seder-${latin}`, he: `סדר ${he}`, latin: `Seder ${latin}`, sections: mishnayos.filter((w) => w.collection === latin).map((w) => w.title.replace(/^Mishnah /, "")) }))
     : Object.hasOwn(LIVE.groups, work.id) ? LIVE.groups[work.id] : [];
@@ -530,7 +533,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       <bdi>{sectionLabel(locale, view.section, LIVE.labels)}</bdi> · {t(sectionUnit)}
                     </p>
                     <div dir={TORAH_ORDER_DIR} className="mt-2 flex max-h-60 flex-wrap gap-2 overflow-y-auto p-1">
-                      {Array.from({ length: slugsAll.list.find((s) => s.key === view.section)?.chapters ?? 0 }, (_, i) => String(i + 1)).map((n) => (
+                      {/* A Siman the source does not have (0) is not offered. */}
+                      {Array.from({ length: slugsAll.list.find((s) => s.key === view.section)?.chapters ?? 0 }, (_, i) => String(i + 1)).filter((n) => sectionEntry?.chapters?.[Number(n) - 1] !== 0).map((n) => (
                         <Link key={n} href={`${base}${stateQuery(state, { ref: n })}`} aria-current={perekNow === Number(n) ? "true" : undefined} className={`${chip(perekNow === Number(n))} min-w-10 justify-center`}>
                           {n}
                         </Link>
@@ -540,7 +544,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 ) : null}
                 {halachos > 0 && t.has(unitKey) ? (
                   <div className="mt-3" role="group" aria-label={t(unitKey)}>
-                    <p className="text-[14px] font-semibold text-[#0e2445]">{t("jumpPerek")} <bdi>{perekNow}</bdi> · {t(unitKey)}</p>
+                    <p className="text-[14px] font-semibold text-[#0e2445]">{t(sectionUnit)} <bdi>{perekNow}</bdi> · {t(unitKey)}</p>
                     <div dir={TORAH_ORDER_DIR} className="mt-2 flex max-h-60 flex-wrap gap-2 overflow-y-auto p-1">
                       {Array.from({ length: halachos }, (_, i) => `${perekNow}:${i + 1}`).map((ref) => (
                         <Link key={ref} href={`${base}${stateQuery(state, { ref })}`} aria-current={refRaw === ref ? "true" : undefined} className={`${chip(refRaw === ref)} min-w-10 justify-center`}>

@@ -67,7 +67,7 @@ export default function LocationFields({
             these three are compulsory only for someone who meets in
             person, so a fixed asterisk would be a lie half the time. */}
         <span>
-          {t("country")} {required && <RequiredMark />}
+          {required && <RequiredMark />} {t("country")}
         </span>
         <select
           required={required}
@@ -94,7 +94,7 @@ export default function LocationFields({
       {showRegion && (
         <label className="flex flex-col gap-1.5 text-sm">
           <span>
-            {t("region")} {required && <RequiredMark />}
+            {required && <RequiredMark />} {t("region")}
           </span>
           <select
             required={required}
@@ -117,7 +117,7 @@ export default function LocationFields({
       {value.country && (
         <label className="flex flex-col gap-1.5 text-sm">
           <span>
-            {t("city")} {required && <RequiredMark />}
+            {required && <RequiredMark />} {t("city")}
           </span>
           {cities.length > 0 && !cityIsFreeText ? (
             <select

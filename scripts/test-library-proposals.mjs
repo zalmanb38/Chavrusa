@@ -85,7 +85,7 @@ test("Rambam proposals (W0188-W0190), once approved, every stored resource is fi
     const { bySection, rest: unfiled } = h.bucketBySection(mine, (r) => r.url, slugs);
     const filed = [...bySection.values()].reduce((n, l) => n + l.length, 0);
     assert.equal(filed + unfiled.length, mine.length, w + ": every resource in exactly one bucket");
-    if (w === "W0189") assert.equal(unfiled.length, 2, "only the general landing page and the whole-series audio link (R10248) stay unfiled");
+    if (w === "W0189") assert.equal(unfiled.length, 4, "only the general landing page and the whole-series audio links (R10248, ICJS R10361-R10362) stay unfiled");
   }
   const counts = (w) => Object.fromEntries(Object.entries(on.structures.works[w].sections).map(([k, v]) => [k, v.chapters.length]));
   assert.deepEqual(counts("W0190"), { "Part 1": 76, "Part 2": 48, "Part 3": 54 });

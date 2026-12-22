@@ -134,7 +134,8 @@ export default function PhotoUpload({
   }
 
   return (
-    <section className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4">
+    <section className="grid gap-4 md:grid-cols-2">
+      <div className="flex min-w-0 flex-col gap-2">
       <div className="flex flex-col gap-1">
         <h2 className="text-sm font-medium">{t("title")}</h2>
         <p className="text-xs text-muted">{t("hint")}</p>
@@ -196,12 +197,13 @@ export default function PhotoUpload({
         </div>
       </div>
 
+      </div>
       {/* Always, whether or not there is a photo on the card. This is a
           standing privacy choice rather than a step in uploading: it has
           to be findable when somebody comes to the page to change their
           mind, and a setting that appears and disappears with the photo
           is one they would have to go and upload something to read. */}
-      <fieldset className="mt-1 flex flex-col gap-2 border-t border-border pt-3">
+      <fieldset className="flex min-w-0 flex-col gap-3 border-t border-border pt-3 md:border-t-0 md:border-s md:ps-5">
         <legend className="text-xs font-medium">{t("visibilityTitle")}</legend>
         {(
           [
@@ -222,7 +224,7 @@ export default function PhotoUpload({
             />
             <span className="flex flex-col gap-0.5">
               <span className="font-medium">{option.label}</span>
-              <span className="text-muted">{option.hint}</span>
+              {isPublic === option.value && <span className="text-muted">{option.hint}</span>}
             </span>
           </label>
         ))}

@@ -106,7 +106,7 @@ export default function PageMasthead({
       </div>
 
       <div
-        className={`mx-auto flex min-h-[150px] w-full flex-col justify-end pt-10 pb-6 sm:min-h-[176px] ${column}`}
+        className={`mx-auto flex w-full flex-col justify-end ${width === "profile" ? "min-h-[96px] pt-5 pb-4 sm:min-h-[116px]" : "min-h-[150px] pt-10 pb-6 sm:min-h-[176px]"} ${column}`}
       >
         <div className={className}>{children}</div>
       </div>

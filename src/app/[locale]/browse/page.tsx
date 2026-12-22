@@ -25,6 +25,7 @@ import {
   type Frequency,
   type TimeOfDay,
 } from "@/lib/profile-options";
+import { locationRequired } from "@/lib/locations";
 import { topicName } from "@/lib/topic-names";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
 import { metaFor } from "@/lib/page-metadata";
@@ -232,7 +233,7 @@ export default async function BrowsePage({
     ? null
     : !(viewer.name ?? "").trim()
       ? "name"
-      : !viewer.country || !viewer.city
+      : locationRequired(viewer.preference ?? "") && (!viewer.country || !viewer.city)
         ? "city"
         : null;
 
@@ -589,7 +590,7 @@ export default async function BrowsePage({
               defaultValue={filters.q ?? ""}
               placeholder={t("filterKeywordPlaceholder")}
               aria-label={t("filterKeyword")}
-              className="min-h-[44px] min-w-[12rem] flex-1 border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none"
+              className="min-h-[44px] w-full min-w-[12rem] border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none sm:w-auto sm:flex-1"
             />
 
             <MultiSelectFilter

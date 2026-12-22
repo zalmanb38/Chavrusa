@@ -16,7 +16,7 @@ import NotificationChannel from "@/components/NotificationChannel";
 import PhotoUpload from "@/components/PhotoUpload";
 import AccountLinkedBanner from "@/components/AccountLinkedBanner";
 import ChangeEmailForm from "@/components/ChangeEmailForm";
-import EmailPreferences from "@/components/EmailPreferences";
+
 import DeleteAccountCard from "@/components/DeleteAccountCard";
 import { SUPPORT_EMAIL } from "@/lib/site";
 import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
@@ -83,14 +83,14 @@ export default async function ProfilePage({
   // Their own row only — migration 0034 gives this table no policy for
   // anybody else. No row means email, which is what the site did before
   // the setting existed.
-  const { data: preference } = await supabase
+  const { data: preference, error: preferenceError } = await supabase
     .from("notification_preferences")
-    .select("channel, sms_opted_out_at, new_member_emails, activity_emails")
+    .select("updated_at, sms_consent_at, channel, sms_opted_out_at, new_member_emails, activity_emails")
     .eq("id", user.id)
     .maybeSingle();
 
   const preferenceRow = preference as {
-    channel: Channel;
+    channel: Channel; updated_at: string; sms_consent_at: string | null;
     sms_opted_out_at: string | null;
     new_member_emails: boolean;
     activity_emails: boolean;
@@ -165,7 +165,7 @@ export default async function ProfilePage({
         </h1>
       </PageMasthead>
 
-    <div className="mx-auto w-full max-w-[1060px] px-6 pt-6 pb-8 sm:px-8">
+    <div className="mx-auto w-full max-w-[1060px] px-6 pt-3 pb-8 sm:px-8">
       {/*
         Two columns from lg.
 
@@ -176,7 +176,7 @@ export default async function ProfilePage({
         filled — rather than at the top, where they scroll away as soon
         as somebody starts answering.
       */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-6 lg:grid-cols-[230px_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-3 lg:grid-cols-[230px_1fr]">
         <aside className="max-lg:contents lg:sticky lg:top-20 lg:self-start">
           {/* First on the page: the one element that answers "is this
               working yet?", and the only one that can send somebody
@@ -185,7 +185,7 @@ export default async function ProfilePage({
           <ProfileSectionNav sections={navSections} />
         </aside>
 
-        <div className="flex min-w-0 flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-4">
           {/* The person's own answers first. Everything to do with the
               account — the number, how we reach them, the address they
               signed in with, the photo — used to sit above the "Edit
@@ -200,23 +200,15 @@ export default async function ProfilePage({
             titleInMasthead
           />
 
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
 
             {/* The number and what we do with it, side by side on a
                 wide screen: the second box is about the first, and
                 stacking them put a question and its answer a screen
                 apart. */}
-            <section id="sec-notifications" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
+            <section id="sec-notifications" className="royal-card mt-3 flex scroll-mt-24 flex-col gap-3 p-4">
             <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("notifications")}</h2>
-            <div id="sec-email" className="scroll-mt-24">
-            {/* Email preferences first; the text-message options follow. */}
-            <EmailPreferences
-              initialEnabled={preferenceRow?.new_member_emails ?? true}
-              initialActivityEnabled={preferenceRow?.activity_emails ?? true}
-            />
-
-            </div>
-            <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+            <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
             <div id={ANCHORS.phone} className="scroll-mt-20">
               <PhoneVerification
                 initialPhone={phone}
@@ -227,27 +219,25 @@ export default async function ProfilePage({
               />
             </div>
 
-            {/* Directly under the phone box, because the two text options
-                depend on the number in it — and because a reason to
-                verify is worth putting next to the thing it is a reason
-                for. */}
             <NotificationChannel
-              initialChannel={preferenceRow?.channel ?? "email"}
-              phone={phone}
-              phoneVerified={
-                (profile as { phone_verified: boolean } | null)
-                  ?.phone_verified ?? false
-              }
-              /* With no number on file yet there is no country to rule
-                 out, so the card asks them to verify rather than telling
-                 them their country is unsupported. */
+              key={user.id}
+              owner={user.id}
+              failed={!!preferenceError}
+              initial={{
+                channel: preferenceRow?.channel ?? "email",
+                activity_emails: preferenceRow?.activity_emails ?? true,
+                new_member_emails: preferenceRow?.new_member_emails ?? true,
+                updated_at: preferenceRow?.updated_at ?? null,
+                consent: Boolean(preferenceRow?.sms_consent_at),
+                stopped: Boolean(preferenceRow?.sms_opted_out_at),
+              }}
+              verified={Boolean(profile?.phone_verified && phone?.trim())}
               countryAllowed={!phone || smsAvailableFor(phone)}
-              optedOut={Boolean(preferenceRow?.sms_opted_out_at)}
             />
             </div>
             </section>
 
-            <section id="sec-photo" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
+            <section id="sec-photo" className="royal-card mt-3 flex scroll-mt-24 flex-col gap-3 p-4">
             <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("photo")}</h2>
             <div id={ANCHORS.photo} className="scroll-mt-20">
               <PhotoUpload
@@ -271,7 +261,7 @@ export default async function ProfilePage({
                 clicked. Shown because people forget which address they
                 signed up with, and it is only ever your own, never
                 anyone else's, at any match status. */}
-            <section id="sec-account" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-1 p-6">
+            <section id="sec-account" className="royal-card mt-3 flex scroll-mt-24 flex-col gap-1 p-4">
               <h2 className="text-[13px] tracking-[0.14em] text-muted uppercase">
                 {tAccount("emailLabel")}
               </h2>
@@ -291,7 +281,7 @@ export default async function ProfilePage({
             {/* Only while self-service deletion is switched on in the
                 environment; with the flag off the card does not exist. */}
             {process.env.ACCOUNT_SELF_DELETE_ENABLED === "true" && user.email && (
-              <section id="sec-delete" className="royal-card mt-6 flex scroll-mt-24 flex-col gap-5 p-6">
+              <section id="sec-delete" className="royal-card mt-3 flex scroll-mt-24 flex-col gap-3 p-4">
                 <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tDelete("title")}</h2>
                 <DeleteAccountCard email={user.email} supportEmail={SUPPORT_EMAIL} />
               </section>

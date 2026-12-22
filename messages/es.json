@@ -168,6 +168,7 @@
     "city": "Ciudad / vecindario",
     "cityPlaceholder": "p. ej. Buenos Aires",
     "learningPreference": "Preferencia de aprendizaje",
+    "formLearningPreference": "Preferencia de aprendizaje",
     "prefRemote": "A distancia",
     "prefInPerson": "En persona",
     "prefBoth": "Ambos",
@@ -178,6 +179,7 @@
     "unsavedChanges": "Cambios sin guardar",
     "completeYourProfile": "Completa tu perfil para que otros puedan encontrarte.",
     "requiredLegend": "indica un campo obligatorio.",
+    "formRequiredLegend": "indica un campo obligatorio.",
     "topicsRequired": "Elige al menos un tema para que los demás puedan encontrarte.",
     "contactRequired": "Indica al menos un dato de contacto: WhatsApp, un número de teléfono o un correo electrónico.",
     "contactEmail": "Correo electrónico",
@@ -454,7 +456,7 @@
     "askedWeeks": "{count, plural, =1 {enviada la semana pasada} other {enviada hace # semanas}}",
     "askedMonths": "{count, plural, =1 {enviada el mes pasado} other {enviada hace # meses}}",
     "chavrusaSince": "chavrusas desde {month}",
-    "open": "Abrir"
+    "open": "Abrir la javruta"
   },
   "Schedule": {
     "proposeTitle": "Proponer un horario",
@@ -464,6 +466,7 @@
     "proposeSubmit": "Proponer",
     "sessionsTitle": "Sesiones",
     "noSessions": "Aún no hay sesiones programadas — propón un horario abajo.",
+    "firstConnectionHint": "Ya están conectados. Saluden, o propongan un horario para estudiar juntos.",
     "statusConfirmed": "Confirmada",
     "statusCancelled": "Cancelada",
     "statusYourTurn": "Te toca responder",
@@ -1018,6 +1021,8 @@
     "dismiss": "Cerrar"
   },
   "Notifications": {
+    "fallbackNote": "Actualmente se envía un correo si no se puede enviar el SMS.",
+    "stoppedNote": "Los SMS están desactivados porque respondiste STOP.",
     "title": "Cómo te avisamos",
     "hint": "Avisos sobre solicitudes, mensajes y sesiones.",
     "channelEmail": "Correo electrónico",

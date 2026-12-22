@@ -168,6 +168,7 @@
     "city": "עיר / שכונה",
     "cityPlaceholder": "לדוגמה: ירושלים",
     "learningPreference": "העדפת לימוד",
+    "formLearningPreference": "העדפת לימוד",
     "prefRemote": "מרחוק",
     "prefInPerson": "פנים אל פנים",
     "prefBoth": "שניהם",
@@ -178,6 +179,7 @@
     "unsavedChanges": "שינויים שלא נשמרו",
     "completeYourProfile": "השלימו את הפרופיל כדי שאחרים יוכלו למצוא אתכם.",
     "requiredLegend": "מסמן שדה חובה.",
+    "formRequiredLegend": "מסמן שדה חובה.",
     "topicsRequired": "בחרו לפחות נושא אחד כדי שאנשים יוכלו למצוא אתכם.",
     "contactRequired": "נא להזין לפחות פרט התקשרות אחד — ווטסאפ, מספר טלפון או כתובת אימייל.",
     "contactEmail": "כתובת אימייל",
@@ -454,7 +456,7 @@
     "askedWeeks": "{count, plural, =1 {נשלחה לפני שבוע} =2 {נשלחה לפני שבועיים} other {נשלחה לפני # שבועות}}",
     "askedMonths": "{count, plural, =1 {נשלחה לפני חודש} =2 {נשלחה לפני חודשיים} other {נשלחה לפני # חודשים}}",
     "chavrusaSince": "חברותות מאז {month}",
-    "open": "פתיחה"
+    "open": "פתח חברותא"
   },
   "Schedule": {
     "proposeTitle": "הצעת זמן",
@@ -464,6 +466,7 @@
     "proposeSubmit": "הצעה",
     "sessionsTitle": "מפגשים",
     "noSessions": "עדיין לא נקבעו מפגשים — הציעו זמן למטה.",
+    "firstConnectionHint": "אתם מחוברים. כתבו שלום, או הציעו זמן ללמוד יחד.",
     "statusConfirmed": "אושר",
     "statusCancelled": "בוטל",
     "statusYourTurn": "תורך להגיב",
@@ -1018,6 +1021,8 @@
     "dismiss": "סגירה"
   },
   "Notifications": {
+    "fallbackNote": "דוא״ל משמש כעת לגיבוי אם לא ניתן לשלוח מסרון.",
+    "stoppedNote": "המסרונים מושבתים בעקבות תשובת STOP.",
     "title": "איך נעדכן אותך",
     "hint": "עדכונים על בקשות, הודעות ומפגשים.",
     "channelEmail": "אימייל",

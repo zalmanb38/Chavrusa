@@ -68,9 +68,13 @@ test("Other facet is exactly the records no single format describes, each ID onc
   const proj = { works: cat.works, resources: cat.resources };
   const other = b.browseResources(proj, "other", "all");
   assert.equal(new Set(other.map((r) => r.id)).size, other.length);
-  assert.ok(other.every((r) => !["text", "audio", "video"].includes(r.format)));
-  const sum = ["text", "audio", "video", "other"].reduce((n, f) => n + b.browseResources(proj, f, "all").length, 0);
-  assert.equal(sum, b.browseResources(proj, "all", "all").length, "facets partition All");
+  assert.ok(other.every((r) => ["mixed", "catalogue"].includes(r.format)));
+  // Media series (audio and video) are in both Listen and Watch, so the facets cover All rather than partition it.
+  const all = b.browseResources(proj, "all", "all");
+  const seen = new Set(["text", "audio", "video", "other"].flatMap((f) => b.browseResources(proj, f, "all").map((r) => r.id)));
+  assert.equal(seen.size, all.length, "every resource is reachable through some facet");
+  const media = all.filter((r) => r.format === "media");
+  assert.ok(media.length > 0 && media.every((r) => b.browseResources(proj, "audio", "all").includes(r) && b.browseResources(proj, "video", "all").includes(r)));
   assert.equal(b.parseBrowseFormat("other"), "other");
   assert.equal(b.parseBrowseFormat("junk"), "all");
 });
