@@ -1,4 +1,4 @@
--- 0076 (PROVISIONAL number: 0077 is taken by draft PR #186 (it first showed 0075); re-check main and open PRs before use).
+-- 0075 (PROVISIONAL, central order set 2026-12-22: 0075 this fix, 0076 Learning program selection, 0077 notifications V2; re-check main, open PRs and the production ledger before use).
 -- Confirmed sessions cannot be moved without the other member's agreement.
 --
 -- Problem (found in the CL-CONNECTION-02 security review): guard_study_session_update (0025)
