@@ -1,7 +1,6 @@
 // Guards the licensing boundary for Today's Learning: Hebcal (@hebcal/core and @hebcal/hdate are GPL-2.0-or-later) is a
-// development-time test oracle only. These tests fail if anything under src/ imports it, if it becomes a run-time
-// dependency, or if the installed Hebcal packages change version or licence without the assessment being redone
-// (docs/hebcal-licensing-assessment.md).
+// no longer a dependency of any kind (its results are frozen as hashes in scripts/fixtures/). These tests fail if anything
+// under src/ imports it, if it returns to package.json or the lockfile, or if client code reaches the calendar files.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -47,12 +46,14 @@ test("nothing under src/ imports @hebcal/*, and the own calendar code imports no
   for (const f of own) for (const spec of importsOf(text.get(f))) assert.ok(spec.startsWith(".") || spec.startsWith("@/"), `${rel(f)} imports ${spec}`);
 });
 
-test("Hebcal is a development dependency only (the test oracle), never a run-time dependency", () => {
+test("Hebcal is not a dependency at all, not even for development or tests", () => {
   const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
-  for (const name of Object.keys(pkg.dependencies ?? {})) assert.ok(!name.startsWith("@hebcal/"), `${name} must be a devDependency`);
-  assert.ok(pkg.devDependencies["@hebcal/core"] && pkg.devDependencies["@hebcal/learning"], "the oracle packages are installed for the tests");
-  // The oracle lives under scripts/ and is never reachable from src/.
-  for (const f of files) for (const spec of importsOf(text.get(f))) assert.ok(!/(^|\/)scripts\//.test(spec), `${rel(f)} imports ${spec}`);
+  for (const group of ["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"]) {
+    for (const name of Object.keys(pkg[group] ?? {})) assert.ok(!name.startsWith("@hebcal/"), `${name} must not be in ${group}`);
+  }
+  const lock = readFileSync(path.join(root, "package-lock.json"), "utf8");
+  assert.ok(!/@hebcal\//.test(lock), "package-lock.json must not mention @hebcal");
+  assert.ok(!existsSync(path.join(root, "scripts", "oracle")), "the Hebcal oracle is gone; its results are frozen as hashes");
 });
 
 test("no client component reaches Hebcal, however indirectly", () => {
@@ -80,23 +81,6 @@ test("the Hebcal provider files stay out of client components and the browser bu
   for (const f of files) {
     if (!/^\s*["']use client["']/.test(text.get(f))) continue;
     for (const spec of importsOf(text.get(f))) assert.ok(!/today-learning\/(schedule|hebcal-provider|provider)$/.test(spec), `${rel(f)} imports ${spec}`);
-  }
-});
-
-test("the Hebcal test oracle is the version and licence the assessment was written for", () => {
-  const expected = {
-    "@hebcal/core": ["6.17.2", "GPL-2.0-or-later"],
-    "@hebcal/hdate": ["0.23.3", "GPL-2.0-or-later"],
-    "@hebcal/noaa": ["0.12.4", "LGPL-2.1"],
-    "@hebcal/learning": ["6.13.2", "BSD-2-Clause"],
-    "quick-lru": ["8.0.0", "MIT"],
-    "temporal-polyfill": ["1.0.9", "MIT"],
-    "temporal-spec": ["1.0.1", "Apache-2.0"],
-  };
-  for (const [name, [version, license]] of Object.entries(expected)) {
-    const pkg = JSON.parse(readFileSync(path.join(root, "node_modules", name, "package.json"), "utf8"));
-    assert.equal(pkg.version, version, `${name} version changed: redo docs/hebcal-licensing-assessment.md`);
-    assert.equal(pkg.license, license, `${name} licence changed: redo docs/hebcal-licensing-assessment.md`);
   }
 });
 

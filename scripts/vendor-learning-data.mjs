@@ -1,5 +1,7 @@
-// Regenerates src/lib/today-learning/own/learning-data.ts from the BSD-2-Clause data files of @hebcal/learning
-// (a dev dependency, used only for this script and as a test oracle). Run: node scripts/vendor-learning-data.mjs
+// HISTORICAL: how src/lib/today-learning/own/learning-data.ts was generated from the BSD-2-Clause data files of
+// @hebcal/learning 6.13.2 and the names in @hebcal/core. Neither package is a dependency any more (see
+// docs/hebcal-licensing-assessment.md); to re-run it, install them temporarily with `npm i --no-save @hebcal/core@6.17.2
+// @hebcal/learning@6.13.2`, then `node scripts/vendor-learning-data.mjs`, and do not commit the packages.
 // The generated file carries the BSD-2-Clause notice; see docs/third-party-licenses-hebcal.md.
 import { writeFileSync } from "node:fs";
 import { createRequire } from "node:module";

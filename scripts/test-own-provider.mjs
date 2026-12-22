@@ -1,38 +1,43 @@
-// Proves that Chavrusa's own calendar provider (src/lib/today-learning/own/) gives the same answer as Hebcal for every
-// day from 29 April 1984 to 31 December 2200, in Israel and in the diaspora, and that the Hebrew calendar and the weekly
-// Torah reading obey rules that do not depend on Hebcal at all. Hebcal (GPL) is a dev-only test oracle: it runs here and
-// in scripts/oracle/, and nothing under src/ imports it.
+// Proves that Chavrusa's own calendar provider (src/lib/today-learning/own/) still gives, on every day from 29 April
+// 1984 to 31 December 2200 in Israel and the diaspora, exactly the answers that Hebcal gave when it was the engine
+// (frozen as SHA-256 hashes in scripts/fixtures/own-provider-frozen-from-hebcal.json: no Hebcal code or data is
+// needed or stored), and that the Hebrew calendar and the weekly Torah reading obey rules that do not depend on Hebcal.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { loadTs } from "./ts-modules.mjs";
-import { HDate, gematriya } from "@hebcal/core";
 
 const dir = new URL("../src/lib/today-learning/", import.meta.url).pathname;
 const own = loadTs(`${dir}schedule.ts`);
 const cal = loadTs(`${dir}own/hebrew-calendar.ts`);
 const nums = loadTs(`${dir}own/numerals.ts`);
 const torah = loadTs(`${dir}own/torah-reading.ts`);
-const oracle = await import("./oracle/hebcal-schedule.ts");
+const frozen = JSON.parse(readFileSync(new URL("./fixtures/own-provider-frozen-from-hebcal.json", import.meta.url), "utf8"));
+const canon = (v) => Array.isArray(v) ? `[${v.map(canon).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(",")}}` : JSON.stringify(v);
 
 const FIRST = Date.UTC(1984, 3, 29);
 const LAST = Date.UTC(2200, 11, 31);
 const civilOf = (t) => { const d = new Date(t); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; };
 
-test("own provider equals Hebcal on every day from 1984 to 2200, Israel and diaspora (every field of the schedule)", () => {
-  let n = 0;
+test("every day from 1984 to 2200, Israel and diaspora: every field of the schedule equals what Hebcal gave (frozen hashes per year)", () => {
   const bad = [];
-  for (let t = FIRST; t <= LAST; t += 86400000) {
-    const c = civilOf(t);
+  for (let y = 1984; y <= 2200; y++) {
+    const from = Date.UTC(y, y === 1984 ? 3 : 0, y === 1984 ? 29 : 1);
+    const to = Date.UTC(y, 11, 31);
     for (const loc of ["diaspora", "israel"]) {
-      n++;
-      try { assert.deepEqual(own.scheduleFor(c, loc), oracle.scheduleFor(c, loc)); } catch { if (bad.length < 5) bad.push(`${c.y}-${c.m}-${c.d} ${loc}`); }
+      const h = createHash("sha256");
+      for (let t = from; t <= to; t += 86400000) {
+        const d = new Date(t);
+        h.update(canon(own.scheduleFor({ y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }, loc)) + "\n");
+      }
+      if (h.digest("hex") !== frozen.years[y][loc]) bad.push(`${y} ${loc}`);
     }
   }
-  assert.equal(n, 158278);
   assert.deepEqual(bad, []);
 });
 
-test("Hebrew calendar: date, weekday, month lengths and leap years agree with Hebcal and with Intl for every day", () => {
+test("Hebrew calendar: date, year, weekday and month lengths agree with Intl for every day (and round-trip)", () => {
   const intl = new Intl.DateTimeFormat("en-u-ca-hebrew", { timeZone: "UTC", day: "numeric", year: "numeric" });
   for (let e = cal.epochDayOfCivil(1984, 4, 29); e <= cal.epochDayOfCivil(2200, 12, 31); e++) {
     const h = cal.hebrewDateOfEpochDay(e);
@@ -41,16 +46,13 @@ test("Hebrew calendar: date, weekday, month lengths and leap years agree with He
     assert.equal(Number((parts.find((p) => p.type === "relatedYear") ?? parts.find((p) => p.type === "year")).value), h.year, `Intl year ${e}`);
     assert.equal(cal.epochDayOfHebrew(h.year, h.month, h.day), e);
   }
-  for (let y = 5744; y <= 5961; y++) {
-    assert.equal(cal.isLeapYear(y), HDate.isLeapYear(y), `leap ${y}`);
-    for (const m of cal.monthsOfYear(y)) assert.equal(cal.daysInMonth(m, y), HDate.daysInMonth(m, y), `${y}/${m}`);
-  }
+  for (let y = 5744; y <= 5961; y++) assert.equal(cal.monthsOfYear(y).length, cal.isLeapYear(y) ? 13 : 12);
 });
 
-test("Hebrew numerals equal Hebcal's gematriya (with and without geresh and gershayim) for 1 to 999", () => {
+test("Hebrew numerals 1 to 999 equal Hebcal's gematriya (frozen), with and without geresh and gershayim", () => {
   for (let n = 1; n <= 999; n++) {
-    assert.equal(nums.hebrewNumeral(n), gematriya(n), String(n));
-    assert.equal(own.hebrewNumerals(n), gematriya(n).replace(/[׳״]/g, ""), String(n));
+    assert.equal(nums.hebrewNumeral(n), frozen.numerals[n - 1], String(n));
+    assert.equal(own.hebrewNumerals(n), frozen.numerals[n - 1].replace(/[׳״]/g, ""), String(n));
   }
 });
 

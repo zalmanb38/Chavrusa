@@ -1,6 +1,6 @@
 # Third-party licensing record: Hebcal and its dependencies
 
-Since round 4 (22 Dec 2026) the Hebcal packages are development dependencies and a test oracle only (see docs/hebcal-licensing-assessment.md). The one remaining shipped item is the BSD-2-Clause data and cycle logic adapted from `@hebcal/learning`, whose notice is kept in `src/lib/today-learning/own/learning-data.ts` (copyright (c) 2026, hebcal). Draft for the day a licensing decision or any distribution makes it necessary. Not legal advice and not final clearance. Qualified legal review (including Vercel hosting and third-party developer access) remains a production-release requirement. No outreach to Hebcal or anyone else has been made.
+Since round 4 (22 Dec 2026) no Hebcal package is a dependency of any kind (see docs/hebcal-licensing-assessment.md); the packages below are the historical record of what was used and compared against. The one remaining shipped item is the BSD-2-Clause data and cycle logic adapted from `@hebcal/learning`, whose notice is kept in `src/lib/today-learning/own/learning-data.ts` (copyright (c) 2026, hebcal). Draft for the day a licensing decision or any distribution makes it necessary. Not legal advice and not final clearance. Qualified legal review (including Vercel hosting and third-party developer access) remains a production-release requirement. No outreach to Hebcal or anyone else has been made.
 
 ## Packages (locked versions; a test fails if any version or licence changes)
 

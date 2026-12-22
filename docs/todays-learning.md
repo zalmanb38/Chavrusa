@@ -7,7 +7,7 @@ the database, or any production setting.
 
 | File | What |
 |---|---|
-| `src/lib/today-learning/schedule.ts` + `own/` | Calendar engine: Chavrusa's own Hebrew-calendar, parsha, Yom Tov and study-cycle code (no third-party calendar library at run time; Hebcal is a dev-only test oracle). |
+| `src/lib/today-learning/schedule.ts` + `own/` | Calendar engine: Chavrusa's own Hebrew-calendar, parsha, Yom Tov and study-cycle code (no third-party calendar library at run time; Hebcal is no longer a dependency). |
 | `src/lib/today-learning/links.ts` | Exact Chabad.org leaf links (Tehillim, Tanya, Daf Yomi, Mishnah Yomi) from the Library's verified table; pure, no guessing. |
 | `src/lib/today-learning/zone.ts` | Which civil date is "today" for a member without a saved time zone. |
 | `src/components/learning/TodayLearning.tsx` | The panel (server component). |
@@ -71,7 +71,7 @@ needing Zalman's approval and the next free migration number from main:
 
 ## Hebcal: dependency, licence and release requirement
 
-**Update (round 4): Hebcal is no longer used at run time.** It is a devDependency and test oracle; the own provider matches it on all 158,278 day-and-place pairs from 1984 to 2200. See `docs/hebcal-licensing-assessment.md`. The text below describes the earlier server-side arrangement. Declared in `package.json` (now devDependencies): `@hebcal/core ^6.17.2`, `@hebcal/learning ^6.13.2`. Locked in `package-lock.json`:
+**Update (round 4): Hebcal is gone.** Not used at run time and no longer a dependency of any kind; the own provider matched it on all 158,278 day-and-place pairs from 1984 to 2200 and that result is frozen as hashes. See `docs/hebcal-licensing-assessment.md`. The text below describes the earlier server-side arrangement. Declared in `package.json` (now devDependencies): `@hebcal/core ^6.17.2`, `@hebcal/learning ^6.13.2`. Locked in `package-lock.json`:
 
 | Package | Version | Licence | Why it is there |
 |---|---|---|---|
@@ -93,7 +93,7 @@ Repo today: no calendar dependency; `scheduled-mail-calendar.ts` uses only the b
 | B. Built-in `Intl` Hebrew calendar + own cycle code | None | Medium: cycle tables (Tanya differs by year type, Rambam, Sefer Hamitzvos) must be re-derived | Several days plus verification |
 | C. Copy `@hebcal/learning` data (BSD-2) + own date maths | Low | Medium | 1-2 days |
 
-**Round 4 outcome:** option C was built (BSD-2 study cycles adapted, own date arithmetic, parsha and Yom Tov), and Hebcal remains only as the test oracle.
+**Round 4 outcome:** option C was built (BSD-2 study cycles adapted, own date arithmetic, parsha and Yom Tov), and Hebcal was then removed entirely (its results are frozen as hashes).
 
 **Production release requirement (kept open):** a licensing review (counsel or Zalman's decision) before the panel is publicly activated. This PR does not activate anything; the Learning Center flag is unchanged.
 
@@ -143,7 +143,7 @@ Read: `READ-FIRST-RECONCILIATION.md` and the P5 files (`spec.md`, `programs.json
 | Nightfall toggle | Not built (the package also defers it); civil date is the learning day, both dates shown. |
 | Placement | Today's Learning is the top card of the existing Learning Center overview; no second screen or route; signed-in members only. The package's idea of a public reference view or a homepage card is not built and needs Zalman's decision. |
 
-Engine output for the fixtures whose Chabad.org values are not in the package (diaspora; "no portion shown" means a Yom Tov day):
+Engine output for the fixtures whose Chabad.org values are not in the package (diaspora; "no portion shown" means a Yom Tov day). **9 and 10 Dec 2026 were read on Chabad.org by Claude Code Local on 2026-12-22 and match on every field** (`docs/evidence/todays-learning-chabad-check-2026-12-22.md`; now golden rows in `scripts/test-today-learning.mjs`). Chabad.org shows the Daily Study page without signing in only for about the next 30 days, so 25 Mar and 3-5 Oct 2027 need a signed-in browser. Section address pattern seen on two dates: `/dailystudy/{torahreading,tehillim,tanya,hayomyom,rambam}.asp?tdate=D` (Rambam 3: `&rambamChapters=3`); a third date is needed before it replaces the page-level link:
 
 | Date | Hebrew date | Chumash | Tehillim | Tanya | Rambam 1 | Rambam 3 | Sefer Hamitzvos |
 |---|---|---|---|---|---|---|---|

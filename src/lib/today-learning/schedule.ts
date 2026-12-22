@@ -2,8 +2,9 @@
 //
 // The calendar and the study cycles are Chavrusa's own code in ./own/ (Hebrew date arithmetic, the weekly parsha, Yom
 // Tov, and the cycle logic adapted from the BSD-2-Clause @hebcal/learning with its notice kept in ./own/learning-data.ts).
-// No GPL code is used at run time; Hebcal remains only as a development-time test oracle (scripts/oracle/ and
-// scripts/test-own-provider.mjs, which proves the two agree on every day from 1984 to 2200 in Israel and the diaspora).
+// No GPL code is used or installed: Hebcal was the original engine and was removed once this code was shown equal to it
+// on every day from 1984 to 2200 in Israel and the diaspora (scripts/test-own-provider.mjs checks frozen hashes of its
+// results on every test run).
 // See docs/hebcal-licensing-assessment.md. Everything returned is plain, JSON-serialisable data with no wording in it;
 // the page picks the words (and the four languages) from messages/*.json.
 //

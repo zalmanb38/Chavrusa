@@ -24,8 +24,6 @@
     "twilio": "^6.1.0"
   },
   "devDependencies": {
-    "@hebcal/core": "^6.17.2",
-    "@hebcal/learning": "^6.13.2",
     "@tailwindcss/postcss": "^4",
     "@types/leaflet": "^1.9.22",
     "@types/node": "^20",

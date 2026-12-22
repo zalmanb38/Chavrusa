@@ -28,6 +28,9 @@ const GOLDEN = [
   ["2027-04-21", "Achrei", 4, [72, 76], 41, ["Chosen Temple", "3"], [["Ritual Slaughter", "12-14"]], [104, [148], []]],
   ["2027-06-12", "Nasso", 7, [39, 43], 1, ["Daily Offerings", "2"], [["Admission into the Sanctuary", "8-9"], ["Things Forbidden on the Altar", "1"]], [156, [61], [74, 91, 92, 93]]],
   // Added from the recovered evidence package (Chabad.org page for 12 Tevet, read by ChatGPT on 22 Dec 2026): Genesis 48:17-22 is the published range for Vayechi 3.
+  // Read by Claude Code Local in a browser on 2026-12-22 (docs/evidence/todays-learning-chabad-check-2026-12-22.md): 29 and 30 Kislev 5787; Chabad.org Chumash Gen 41:53-42:18 and 42:19-43:15.
+  ["2026-12-09", "Miketz", 4, [140, 144], 4, ["Ritual Slaughter", "12"], [["Inheritances", "3-5"]], [310, [248], []]],
+  ["2026-12-10", "Miketz", 5, [145, 150], 4, ["Ritual Slaughter", "13"], [["Inheritances", "6-8"]], [311, [248], []]],
   ["2026-12-22", "Vayechi", 3, [66, 68], 9, ["Oaths", "11"], [["Testimony", "5-7"]], [323, [], [291]]],
   ["2027-06-19", "Nasso", 7, [72, 76], 4, ["Daily Offerings", "9"], [["Sacrificial Procedure", "13-15"]], [163, [88, 83], [124, 155]]],
 ];
