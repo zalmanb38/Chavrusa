@@ -96,11 +96,14 @@ export default function AiChavrusa({
   consented,
   choices = [],
   initial = {},
+  demo = false,
 }: {
   memberId: string;
   consented: boolean;
   choices?: Choice[];
   initial?: Initial;
+  /** Offline demo provider: nothing leaves the site, so the consent text says so. */
+  demo?: boolean;
 }) {
   const t = useTranslations("AiChavrusa");
   const locale = useLocale();
@@ -154,7 +157,7 @@ export default function AiChavrusa({
     return (
       <section className="mt-6 flex flex-col items-start gap-3 text-sm">
         <h2 className="text-lg font-semibold">{t("consentTitle")}</h2>
-        <p>{t("consentSend")}</p>
+        <p>{t(demo ? "consentSendDemo" : "consentSend")}</p>
         <p>{t("consentStore")}</p>
         <button type="button" disabled={busy} onClick={() => setConsent(true)} className={button}>
           {t("consentAgree")}

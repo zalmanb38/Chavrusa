@@ -1225,6 +1225,7 @@
     "intro": "Ask where to find a topic or sefer, get a learning plan or an orientation, or get review questions for your chavrusa.",
     "consentTitle": "Before you start",
     "consentSend": "Your question is sent to Anthropic, the company that provides the AI model. Your name and profile are not sent with it, so please do not include personal details in your question.",
+    "consentSendDemo": "This is a demo. No AI is used, and your question is not sent to Anthropic or any other AI provider. The answer is sample text based on Torah Library listings. Please do not include personal details in your question.",
     "consentStore": "Chavrusa Link does not save your questions or the answers, and does not use them to train AI. We keep only your agreement, the number of questions, and their processing cost.",
     "consentAgree": "I agree, continue",
     "withdraw": "Withdraw my agreement",

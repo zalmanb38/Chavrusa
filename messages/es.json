@@ -1225,6 +1225,7 @@
     "intro": "Pregunta dónde encontrar un tema o un sefer, obtén un plan de estudio o una orientación, o pide preguntas de repaso para tu chavrusa.",
     "consentTitle": "Antes de empezar",
     "consentSend": "Tu pregunta se envía a Anthropic, la empresa que proporciona el modelo de IA. No se envían tu nombre ni tu perfil, así que no incluyas datos personales en la pregunta.",
+    "consentSendDemo": "Esto es una demo. No se usa IA y tu pregunta no se envía a Anthropic ni a ningún otro proveedor de IA. La respuesta es un texto de ejemplo basado en las fichas de la biblioteca de Torá. No incluyas datos personales en la pregunta.",
     "consentStore": "Chavrusa Link no guarda tus preguntas ni las respuestas y no las usa para entrenar IA. Solo conservamos tu consentimiento, el número de preguntas y su coste de procesamiento.",
     "consentAgree": "Acepto, continuar",
     "withdraw": "Retirar mi consentimiento",

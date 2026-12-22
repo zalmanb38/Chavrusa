@@ -83,3 +83,16 @@ test("consent, question, sources, refusal and withdrawal", async () => {
   assert.ok(button(c, "consentAgree"));
   await act(async () => root.unmount());
 });
+
+test("the demo consent text replaces the provider disclosure only in demo mode", async () => {
+  for (const [demo, shown, hidden] of [[true, "consentSendDemo", "consentSend"], [false, "consentSend", "consentSendDemo"]]) {
+    const c = document.createElement("div");
+    document.body.appendChild(c);
+    const root = createRoot(c);
+    await act(async () => root.render(React.createElement(AiChavrusa, { memberId: "m1", consented: false, demo })));
+    const lines = [...c.querySelectorAll("p")].map((p) => p.textContent);
+    assert.ok(lines.includes(shown));
+    assert.ok(!lines.includes(hidden));
+    await act(async () => root.unmount());
+  }
+});

@@ -8,7 +8,7 @@ import AiChavrusa from "@/components/AiChavrusa";
 import PageMasthead, { MASTHEAD_PHOTOS } from "@/components/PageMasthead";
 import { redirect } from "@/i18n/navigation";
 import { mayInteract } from "@/lib/age-confirmation";
-import { aiChavrusaConfigured, aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
+import { aiChavrusaConfigured, aiChavrusaIsDemo, aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
 
 export const dynamic = "force-dynamic";
@@ -60,7 +60,7 @@ export default async function AiChavrusaPage({
         {error ? (
           <p role="alert" className="mt-6 text-[15px]">{t("unavailable")}</p>
         ) : (
-          <AiChavrusa memberId={user.id} consented={Boolean(consent)} choices={choices} initial={initial} />
+          <AiChavrusa memberId={user.id} consented={Boolean(consent)} choices={choices} initial={initial} demo={aiChavrusaIsDemo()} />
         )}
       </main>
     </>

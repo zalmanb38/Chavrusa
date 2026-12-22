@@ -14,3 +14,9 @@ export function aiChavrusaOffered(memberId?: string | null): boolean {
 export function aiChavrusaConfigured(): boolean {
   return availability(process.env).enabled && libraryEnabled();
 }
+
+/** True only when the offline demo provider answers; any real provider keeps the full disclosure. */
+export function aiChavrusaIsDemo(): boolean {
+  const gate = availability(process.env);
+  return gate.enabled && gate.config.provider === "demo";
+}
