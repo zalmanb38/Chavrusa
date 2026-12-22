@@ -387,6 +387,7 @@
     "send": "Enviar solicitud"
   },
   "Requests": {
+    "loadFailed": "No pudimos cargar esta sección.",
     "title": "Tus chavrusas",
     "incomingTitle": "Esperando tu respuesta",
     "outgoingTitle": "Solicitudes enviadas",
@@ -479,6 +480,8 @@
     "reportRateLimited": "Reportaste a este usuario hace poco. Espera un poco antes de enviar otro reporte sobre este usuario."
   },
   "Admin": {
+    "queueLoadFailed": "No pudimos cargar algunos recuentos de las colas.",
+    "unavailable": "No disponible",
     "reportsTitle": "Reportes",
     "noReports": "No hay reportes.",
     "unknownUser": "Usuario desconocido",

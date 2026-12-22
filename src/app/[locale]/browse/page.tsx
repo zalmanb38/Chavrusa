@@ -829,6 +829,9 @@ export default async function BrowsePage({
             </div>
           ) : mapView ? (
             <BrowseMapView
+              key={JSON.stringify([selectedCountries, filters.region, filters.city, filters.near])}
+              viewerCity={viewerCoords}
+              placeFiltered={placeFilterCount > 0 || !!filters.near}
               profiles={profiles}
               currentUserId={user.id}
               viewerTopics={viewerTopics}

@@ -387,6 +387,7 @@
     "send": "Envoyer la demande"
   },
   "Requests": {
+    "loadFailed": "Nous n’avons pas pu charger cette section.",
     "title": "Vos chavrusas",
     "incomingTitle": "En attente de votre réponse",
     "outgoingTitle": "Demandes envoyées",
@@ -479,6 +480,8 @@
     "reportRateLimited": "Vous avez signalé cet utilisateur récemment. Veuillez patienter un peu avant d'envoyer un autre signalement à son sujet."
   },
   "Admin": {
+    "queueLoadFailed": "Certains compteurs des files d’attente n’ont pas pu être chargés.",
+    "unavailable": "Indisponible",
     "reportsTitle": "Signalements",
     "noReports": "Aucun signalement déposé.",
     "unknownUser": "Utilisateur inconnu",

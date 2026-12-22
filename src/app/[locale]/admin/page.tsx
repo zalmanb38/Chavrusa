@@ -1,3 +1,4 @@
+import QueueLoadError from "@/components/QueueLoadError";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import UserText from "@/components/UserText";
 import { Link } from "@/i18n/navigation";
@@ -37,7 +38,7 @@ function QueueRow({
   href,
   where,
 }: {
-  count: number;
+  count: number | string;
   label: string;
   href: string;
   where: string;
@@ -48,7 +49,7 @@ function QueueRow({
         href={href}
         className="flex items-center gap-4 py-2.5 hover:text-foreground"
       >
-        <span className="w-9 shrink-0 font-serif text-[24px] leading-none font-medium tabular-nums text-brass-deep">
+        <span className="min-w-9 shrink-0 font-serif text-[24px] leading-none font-medium tabular-nums text-brass-deep">
           {count}
         </span>
         <span className="flex-1">{label}</span>
@@ -86,7 +87,7 @@ export default async function AdminDashboardPage({
   // rather than inferred: only reports is in the stats function, and a
   // dashboard that shows one of three waiting lists is why the other two
   // went unnoticed.
-  const [{ data }, photos, messages, { data: newest }] = await Promise.all([
+  const [{ data, error: statsError }, photos, messages, { data: newest }] = await Promise.all([
     supabase.rpc("admin_dashboard_stats"),
     supabase
       .from("profile_photos")
@@ -110,9 +111,9 @@ export default async function AdminDashboardPage({
   const s = (data ?? null) as DashboardStats | null;
   const newMembers = (newest ?? []) as NewMemberRow[];
 
-  const pendingReports = s?.pending_reports ?? 0;
-  const pendingPhotos = photos.count ?? 0;
-  const openMessages = messages.count ?? 0;
+  const pendingReports = statsError ? null : s?.pending_reports ?? null;
+  const pendingPhotos = photos.error ? null : photos.count;
+  const openMessages = messages.error ? null : messages.count;
   const nothingWaiting =
     pendingReports === 0 && pendingPhotos === 0 && openMessages === 0;
 
@@ -129,30 +130,33 @@ export default async function AdminDashboardPage({
         <h2 className="text-[13px] font-medium tracking-[0.1em] text-muted uppercase">
           {t("needsYouTitle")}
         </h2>
+        {[pendingReports, pendingPhotos, openMessages].includes(null) && (
+          <QueueLoadError message={t("queueLoadFailed")} />
+        )}
         {nothingWaiting ? (
           <p className="text-sm text-muted">{t("dashboardAllClear")}</p>
         ) : (
           <ul className="flex flex-col border-t border-border text-[14.5px]">
-            {pendingReports > 0 && (
+            {pendingReports !== 0 && (
               <QueueRow
-                count={pendingReports}
-                label={t("queueReports", { count: pendingReports })}
+                count={pendingReports ?? t("unavailable")}
+                label={pendingReports === null ? t("reportsTitle") : t("queueReports", { count: pendingReports })}
                 href="/admin/reports"
                 where={t("reportsTitle")}
               />
             )}
-            {pendingPhotos > 0 && (
+            {pendingPhotos !== 0 && (
               <QueueRow
-                count={pendingPhotos}
-                label={t("queuePhotos", { count: pendingPhotos })}
+                count={pendingPhotos ?? t("unavailable")}
+                label={pendingPhotos === null ? t("photosTitle") : t("queuePhotos", { count: pendingPhotos })}
                 href="/admin/photos"
                 where={t("photosTitle")}
               />
             )}
-            {openMessages > 0 && (
+            {openMessages !== 0 && (
               <QueueRow
-                count={openMessages}
-                label={t("queueMessages", { count: openMessages })}
+                count={openMessages ?? t("unavailable")}
+                label={openMessages === null ? t("messagesTitle") : t("queueMessages", { count: openMessages })}
                 href="/admin/messages"
                 where={t("messagesTitle")}
               />
