@@ -358,7 +358,9 @@
     "nearExcluded": "{count, plural, =1 {# learner was left out of this distance search} other {# learners were left out of this distance search}} because their city isn't one we can place on the map.",
     "withinMiles": "Within {miles} mi",
     "nSelected": "{count, plural, =1 {# selected} other {# selected}}",
+    "showMore": "Show more",
     "resultCount": "{count, plural, =1 {# person fits your filters} other {# people fit your filters}}",
+    "resultCountApprox": "About {count, number} people fit your filters",
     "filteringBy": "Filtering by",
     "removeFilter": "Remove this filter",
     "clearAll": "Clear all",
@@ -387,6 +389,7 @@
     "send": "Send request"
   },
   "Requests": {
+    "loadFailed": "We couldn't load this section.",
     "title": "Your chavrusas",
     "incomingTitle": "Waiting for your answer",
     "outgoingTitle": "Requests you've sent",
@@ -479,6 +482,8 @@
     "reportRateLimited": "You filed a report on this user recently. Please wait a little before filing another report on this user."
   },
   "Admin": {
+    "queueLoadFailed": "Some queue counts couldn't be loaded.",
+    "unavailable": "Unavailable",
     "reportsTitle": "Reports",
     "noReports": "No reports filed.",
     "unknownUser": "Unknown user",

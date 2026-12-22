@@ -358,7 +358,9 @@
     "nearExcluded": "{count, plural, one {לומד אחד לא נכלל בחיפוש לפי מרחק} two {# לומדים לא נכללו בחיפוש לפי מרחק} other {# לומדים לא נכללו בחיפוש לפי מרחק}} מכיוון שהעיר שלהם אינה עיר שניתן למקם על המפה.",
     "withinMiles": "עד {miles} מייל",
     "nSelected": "{count, plural, one {נבחר #} two {נבחרו #} other {נבחרו #}}",
+    "showMore": "הצג עוד",
     "resultCount": "{count, plural, one {אדם אחד מתאים לסינון} two {# אנשים מתאימים לסינון} other {# אנשים מתאימים לסינון}}",
+    "resultCountApprox": "כ־{count, number} אנשים מתאימים לסינון",
     "filteringBy": "מסננים לפי",
     "removeFilter": "הסרת המסנן",
     "clearAll": "ניקוי הכול",
@@ -387,6 +389,7 @@
     "send": "שליחת הבקשה"
   },
   "Requests": {
+    "loadFailed": "לא הצלחנו לטעון את החלק הזה.",
     "title": "החברותות שלך",
     "incomingTitle": "מחכות לתשובה שלך",
     "outgoingTitle": "בקשות ששלחת",
@@ -479,6 +482,8 @@
     "reportRateLimited": "דיווחתם על המשתמש הזה לאחרונה. המתינו מעט לפני שליחת דיווח נוסף על אותו משתמש."
   },
   "Admin": {
+    "queueLoadFailed": "לא הצלחנו לטעון חלק מהנתונים על התורים.",
+    "unavailable": "לא זמין",
     "reportsTitle": "דיווחים",
     "noReports": "לא הוגשו דיווחים.",
     "unknownUser": "משתמש/ת לא ידוע/ה",

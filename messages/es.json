@@ -358,7 +358,9 @@
     "nearExcluded": "{count, plural, one {# persona quedó fuera de esta búsqueda por distancia} other {# personas quedaron fuera de esta búsqueda por distancia}} porque su ciudad no se puede ubicar en el mapa.",
     "withinMiles": "A menos de {miles} mi",
     "nSelected": "{count, plural, one {# seleccionado} other {# seleccionados}}",
+    "showMore": "Mostrar más",
     "resultCount": "{count, plural, one {# persona coincide con tus filtros} other {# personas coinciden con tus filtros}}",
+    "resultCountApprox": "Unas {count, number} personas coinciden con tus filtros",
     "filteringBy": "Filtrando por",
     "removeFilter": "Quitar este filtro",
     "clearAll": "Borrar todo",
@@ -387,6 +389,7 @@
     "send": "Enviar solicitud"
   },
   "Requests": {
+    "loadFailed": "No pudimos cargar esta sección.",
     "title": "Tus chavrusas",
     "incomingTitle": "Esperando tu respuesta",
     "outgoingTitle": "Solicitudes enviadas",
@@ -479,6 +482,8 @@
     "reportRateLimited": "Reportaste a este usuario hace poco. Espera un poco antes de enviar otro reporte sobre este usuario."
   },
   "Admin": {
+    "queueLoadFailed": "No pudimos cargar algunos recuentos de las colas.",
+    "unavailable": "No disponible",
     "reportsTitle": "Reportes",
     "noReports": "No hay reportes.",
     "unknownUser": "Usuario desconocido",

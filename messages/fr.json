@@ -358,7 +358,9 @@
     "nearExcluded": "{count, plural, one {# apprenant n'a pas été inclus dans cette recherche par distance} other {# apprenants n'ont pas été inclus dans cette recherche par distance}} car leur ville ne peut pas être située sur la carte.",
     "withinMiles": "Moins de {miles} mi",
     "nSelected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
+    "showMore": "Afficher plus",
     "resultCount": "{count, plural, one {# personne correspond à vos filtres} other {# personnes correspondent à vos filtres}}",
+    "resultCountApprox": "Environ {count, number} personnes correspondent à vos filtres",
     "filteringBy": "Filtré par",
     "removeFilter": "Retirer ce filtre",
     "clearAll": "Tout effacer",
@@ -387,6 +389,7 @@
     "send": "Envoyer la demande"
   },
   "Requests": {
+    "loadFailed": "Nous n’avons pas pu charger cette section.",
     "title": "Vos chavrusas",
     "incomingTitle": "En attente de votre réponse",
     "outgoingTitle": "Demandes envoyées",
@@ -479,6 +482,8 @@
     "reportRateLimited": "Vous avez signalé cet utilisateur récemment. Veuillez patienter un peu avant d'envoyer un autre signalement à son sujet."
   },
   "Admin": {
+    "queueLoadFailed": "Certains compteurs des files d’attente n’ont pas pu être chargés.",
+    "unavailable": "Indisponible",
     "reportsTitle": "Signalements",
     "noReports": "Aucun signalement déposé.",
     "unknownUser": "Utilisateur inconnu",
