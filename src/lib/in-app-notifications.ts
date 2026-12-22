@@ -51,6 +51,8 @@ const WEEK_MS = 7 * 86_400_000;
 const MAX_ROWS = 200;
 // A seder may be moved up to four days from its usual date; look back past that.
 const LOOKBACK_MS = 6 * 86_400_000;
+// A one-off session has no stored length; keep it listed for an hour after its start so a late member can still find it.
+const IN_PROGRESS_MS = 60 * 60_000;
 
 type Client = Pick<SupabaseClient, "from">;
 type Person = { id: string; name: string };
@@ -188,7 +190,7 @@ export async function loadNotifications(supabase: Client, userId: string, nowMs 
     readCore(supabase, userId, nowMs),
     supabase.from("study_sessions")
       .select(`id, connect_request_id, scheduled_at, proposed_by, status, connection:connect_request_id!inner(${CONN_EMBED})`)
-      .eq("status", "confirmed").gte("scheduled_at", nowIso).lte("scheduled_at", weekIso)
+      .eq("status", "confirmed").gte("scheduled_at", new Date(nowMs - IN_PROGRESS_MS).toISOString()).lte("scheduled_at", weekIso)
       .eq("connection.status", "accepted").or(mine(userId), { referencedTable: "connection" })
       .order("scheduled_at").limit(MAX_ROWS),
     supabase.from("recurring_sedarim")
@@ -229,7 +231,8 @@ export async function loadNotifications(supabase: Client, userId: string, nowMs 
       // Start well before today so a seder moved forward from an earlier usual date is still seen.
       for (const o of occurrences(def, localDate(nowMs - LOOKBACK_MS, s.zone), 4)) {
         const start = Date.parse(o.startUtc);
-        if (start >= nowMs && start <= nowMs + WEEK_MS) {
+        // Still listed while it is running (until its own end).
+        if (Date.parse(o.endUtc) >= nowMs && start <= nowMs + WEEK_MS) {
           upcoming.push({ kind: "upcoming", key: `x:${s.id}:${o.localDate}`, requestId: s.connect_request_id, name, at: o.startUtc });
         }
       }

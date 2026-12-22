@@ -186,6 +186,17 @@ test("a one-off at the same instant as a series occurrence is one entry; blocked
   assert.equal(r.upcoming.length, 0);
 });
 
+test("a session in progress stays listed (one-off for an hour, series until its end)", async () => {
+  const cn = conn("c2", MOSHE, ME_, 0);
+  const started = [session("u3", cn, ME, "2026-12-22T11:30:00Z", "confirmed")]; // began 30 min before NOW
+  const r = await lib.loadNotifications(make({ conns: [cn], confirmed: started }), ME, NOW);
+  assert.equal(r.upcoming.length, 1);
+  // Series occurrence Tue 2026-12-22 06:30 New York = 11:30Z, 60 minutes: still running at 12:00Z, over at 12:31Z.
+  const series = [{ id: "s9", connect_request_id: "c2", zone: "America/New_York", weekday: 2, start_local: "06:30:00", minutes: 60, starts_on: "2026-12-01", paused_until: null, connection: cn }];
+  assert.equal((await lib.loadNotifications(make({ conns: [cn], series }), ME, NOW)).upcoming.some((u) => u.at === "2026-12-22T11:30:00.000Z"), true);
+  assert.equal((await lib.loadNotifications(make({ conns: [cn], series }), ME, Date.parse("2026-12-22T12:31:00Z"))).upcoming.some((u) => u.at === "2026-12-22T11:30:00.000Z"), false);
+});
+
 test("links go to the request list, the conversation, and the sessions", () => {
   assert.equal(lib.notificationHref({ kind: "request", requestId: "x" }), "/requests#requests-incoming");
   assert.equal(lib.notificationHref({ kind: "message", requestId: "x" }), "/matches/x#messages");

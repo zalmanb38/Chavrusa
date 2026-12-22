@@ -26,7 +26,7 @@ export default function LocalDateTime({
     : withTime
       ? { dateStyle: "medium", timeStyle: "short" }
       : { dateStyle: "medium" };
-  const text = new Intl.DateTimeFormat(locale, inBrowser ? options : { ...options, timeZone: "UTC" }).format(
+  const text = new Intl.DateTimeFormat(locale, inBrowser ? options : { ...options, timeZone: "UTC", timeZoneName: "short" }).format(
     new Date(iso),
   );
   return (
