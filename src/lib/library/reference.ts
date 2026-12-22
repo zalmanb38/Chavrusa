@@ -141,3 +141,47 @@ export function parsePortionInput(raw: string):
   const portion = Number(m[2]);
   return portion >= 1 ? { kind: "numeric", parts: [chapter], portion } : { kind: "unsupported" };
 }
+
+// ---- Section names typed into the reference box: "Orach Chaim 25", "YD 1", "Bereishis 1", "Siman 3" ----
+
+const SECTION_ALIASES: string[][] = [
+  ["orach chaim", "orach chayim", "orach haim", "oc", "או״ח", "אורח חיים"],
+  ["yoreh deah", "yoreh deia", "yoreh de'ah", "yd", "יו״ד", "יורה דעה"],
+  ["choshen mishpat", "cm", "חו״מ", "חושן משפט"],
+  ["even haezer", "even ha'ezer", "eh", "אבן העזר"],
+  ["bereishis", "bereshit", "bereishit", "genesis", "בראשית"],
+  ["shemos", "shemot", "exodus", "שמות"],
+  ["vayikra", "leviticus", "ויקרא"],
+  ["bamidbar", "numbers", "במדבר"],
+  ["devarim", "deuteronomy", "דברים"],
+];
+
+const norm = (v: string): string => v.normalize("NFKC").toLowerCase().replace(/[\u200e\u200f"'’׳״.,]/g, "").replace(/\s+/g, " ").trim();
+
+/** A unit word typed before a number ("Siman 3", "Perek 3", "סימן ג") carries no meaning of its own here. */
+export function stripUnitWord(raw: string): string {
+  return raw.replace(/^(?:siman|simon|perek|pereq|chapter|chap|סימן|פרק)\s+/i, "");
+}
+
+/**
+ * Splits a leading section name off the typed reference, matching the work's own sections (and common spellings).
+ * Returns the work's section key and what is left (possibly empty), or null when the input names no section.
+ */
+export function splitSectionInput(raw: string, sections: readonly string[]): { section: string; rest: string } | null {
+  const input = raw.normalize("NFKC").trim();
+  const low = norm(input);
+  for (const section of sections) {
+    const own = norm(section);
+    const group = SECTION_ALIASES.find((g) => g.some((a) => norm(a) === own));
+    const names = [own, ...(group ?? []).map(norm)].sort((a, b) => b.length - a.length);
+    for (const name of names) {
+      if (low === name) return { section, rest: "" };
+      if (low.startsWith(name + " ") || low.startsWith(name + ":")) {
+        const parts = input.split(/\s+/);
+        const rest = stripUnitWord(parts.slice(name.split(" ").length).join(" ").replace(/^:\s*/, ""));
+        return { section, rest };
+      }
+    }
+  }
+  return null;
+}
