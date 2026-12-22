@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
@@ -24,6 +25,23 @@ interface HistoryRow {
   kind: "session" | "recurring";
   starts_at: string;
   ended_at: string | null;
+}
+
+// The translated sentence is formatted with plain markers, then split so the dates can be client components that
+// show the viewer's own time zone. (Passing elements or functions as plain placeholders crashes the page.)
+const START_MARK = "\u0001";
+const END_MARK = "\u0002";
+
+function recurringLine(text: string, start: ReactNode, end: ReactNode) {
+  return text.split(/([\u0001\u0002])/).map((part, i) =>
+    part === START_MARK ? (
+      <Fragment key={i}>{start}</Fragment>
+    ) : part === END_MARK ? (
+      <Fragment key={i}>{end}</Fragment>
+    ) : (
+      part
+    ),
+  );
 }
 
 /**
@@ -63,12 +81,11 @@ export default async function StudyHistoryPage({ params }: Props) {
           {rows.map((row) => (
             <li key={row.id} className="border-b border-border py-3 text-[15px]">
               {row.kind === "recurring" ? (
-                t.rich("recurring", {
-                  start: () => <LocalDateTime iso={row.starts_at} locale={locale} withTime={false} />,
-                  end: () => (
-                    <LocalDateTime iso={row.ended_at ?? row.starts_at} locale={locale} withTime={false} />
-                  ),
-                })
+                recurringLine(
+                  t("recurring", { start: START_MARK, end: END_MARK }),
+                  <LocalDateTime iso={row.starts_at} locale={locale} withTime={false} />,
+                  <LocalDateTime iso={row.ended_at ?? row.starts_at} locale={locale} withTime={false} />,
+                )
               ) : (
                 <>
                   <span className="font-medium">{t("session")}</span>
