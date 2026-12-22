@@ -2,6 +2,21 @@
  "note": "Newest first. See README.md for the status meanings.",
  "deliveries": [
   {
+   "id": "TL-MEDIA-02/batch-07-r2",
+   "type": "package",
+   "date": "2026-12-22",
+   "replaces": "TL-MEDIA-02/batch-07",
+   "path": "packages/TL-MEDIA-02/batch-07-r2",
+   "status": "status/TL-MEDIA-02/batch-07-r2.json",
+   "counts": {
+    "verified": 20,
+    "withdrawn": 1
+   },
+   "fragment": "TL-MEDIA-02-07-r2-fragment.json",
+   "checklist": "open-each-link-checklist.csv",
+   "action": "Ready to integrate. Clear the HebrewBooks 403 hold."
+  },
+  {
    "id": "TL-MEDIA-02/batch-07",
    "type": "package",
    "date": "2026-12-22",
@@ -13,7 +28,8 @@
    "fragment": "TL-MEDIA-02-07-fragment.json",
    "fragmentSha256": "bdd449e1fae3cfa3d34b271754c89973f6034566217921d74fec69cd794e6f5a",
    "originalZipSha256": "5f2e19cd5bff0d5fbd9eb6bdd7c457f0cf1cffb4df70798dc15ed4173d46aa7a",
-   "originalZipNote": "Fragment, evidence and held list are byte-identical to the original zip. The README is adapted and channel-review.json is left out because this repository is public."
+   "originalZipNote": "Fragment, evidence and held list are byte-identical to the original zip. The README is adapted and channel-review.json is left out because this repository is public.",
+   "supersededBy": "TL-MEDIA-02/batch-07-r2"
   },
   {
    "id": "TL-MEDIA-02/2026-12-22-verification-findings",
