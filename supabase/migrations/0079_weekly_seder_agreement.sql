@@ -1,4 +1,4 @@
--- 0078: an agreed weekly learning time changes only when both members agree. NOT APPLIED; needs Zalman's explicit approval.
+-- 0079: an agreed weekly learning time changes only when both members agree. NOT APPLIED; needs Zalman's explicit approval.
 --
 -- Until now (0063) either member could set, move or change the weekly seder
 -- alone. Zalman's rule (22 Dec 2026): either member may skip, pause or end
@@ -22,9 +22,9 @@
 -- Locking: every function locks the connection's row first, so two members
 -- acting at once are handled one after the other.
 --
--- Preflight: requires 0063. Independent of 0076 and 0077; with 0077 its
+-- Preflight: requires 0063. Independent of 0076, 0077 and 0078; with 0077 its
 -- triggers report accepted changes, skips, pauses and endings by themselves.
--- Safe to re-run. Rollback: docs/operations/rollbacks/0078-rollback.sql
+-- Safe to re-run. Rollback: docs/operations/rollbacks/0079-rollback.sql
 
 create table if not exists public.recurring_seder_suggestions (
   id                 uuid primary key default gen_random_uuid(),

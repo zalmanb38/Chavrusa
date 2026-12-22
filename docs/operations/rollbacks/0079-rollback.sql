@@ -1,8 +1,8 @@
--- Rollback of migration 0078 (weekly seder changes by agreement). Needs Zalman's explicit approval, like any production change.
+-- Rollback of migration 0079 (weekly seder changes by agreement). Needs Zalman's explicit approval, like any production change.
 -- Puts back 0063's functions, so either member can again change the weekly time alone.
 -- Agreed sedarim, skipped weeks and moved weeks are kept. Open suggestions are deleted: they were never agreed.
 -- The site keeps working: without the table it goes back to saving changes directly.
--- After it succeeds, remove the 0078 row from supabase_migrations.schema_migrations.
+-- After it succeeds, remove the 0079 row from supabase_migrations.schema_migrations.
 begin;
 
 drop function if exists public.recurring_seder_answer(uuid, boolean);

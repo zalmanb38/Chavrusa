@@ -1,7 +1,7 @@
 // Run with: RUN_PG_TESTS=1 node --test scripts/test-weekly-seder-agreement-db.mjs
 //
-// Migration 0078 on a throwaway PostgreSQL with the whole migration chain:
-//   * supabase/tests/0078_weekly_seder_agreement.sql BEFORE 0078 (to prove the gap is real and the tests can fail) and after;
+// Migration 0079 on a throwaway PostgreSQL with the whole migration chain:
+//   * supabase/tests/0079_weekly_seder_agreement.sql BEFORE 0079 (to prove the gap is real and the tests can fail) and after;
 //   * two members acting at the same moment, on separate connections;
 //   * applying it over existing sedarim, re-running it, and rolling it back.
 // Skipped without RUN_PG_TESTS=1 or without local PostgreSQL binaries. Creates and removes its own cluster; never touches Supabase.
@@ -22,9 +22,9 @@ const skip = have ? false : "set RUN_PG_TESTS=1 (needs local PostgreSQL) to run 
 const PORT = "5449";
 const isRoot = process.getuid?.() === 0;
 const MIGRATIONS = join(REPO, "supabase/migrations");
-const M78 = join(MIGRATIONS, "0078_weekly_seder_agreement.sql");
-const ROLLBACK = join(REPO, "docs/operations/rollbacks/0078-rollback.sql");
-const BEHAVIOUR = join(REPO, "supabase/tests/0078_weekly_seder_agreement.sql");
+const M79 = join(MIGRATIONS, "0079_weekly_seder_agreement.sql");
+const ROLLBACK = join(REPO, "docs/operations/rollbacks/0079-rollback.sql");
+const BEHAVIOUR = join(REPO, "supabase/tests/0079_weekly_seder_agreement.sql");
 let dir;
 
 const server = (cmd) => isRoot ? execFileSync("su", ["pgtest", "-s", "/bin/bash", "-c", cmd]) : execFileSync("/bin/bash", ["-c", cmd]);
@@ -111,14 +111,14 @@ before(() => {
   sql("create database t", "postgres");
   sql("alter database t set search_path to public, extensions", "postgres");
   file(join(REPO, "scripts/pg-chain/shim.sql"));
-  for (const f of readdirSync(MIGRATIONS).sort()) if (f.endsWith(".sql") && Number(f.slice(0, 4)) < 78) file(join(MIGRATIONS, f));
+  for (const f of readdirSync(MIGRATIONS).sort()) if (f.endsWith(".sql") && Number(f.slice(0, 4)) < 79) file(join(MIGRATIONS, f));
   sql("create database old template t", "postgres");
   sql("create database new template t", "postgres");
   for (const db of ["old", "new"]) sql(`alter database ${db} set search_path to public, extensions`, "postgres");
 });
 after(() => { if (!skip) server(`${bin}/pg_ctl -D ${dir}/d -m immediate stop >/dev/null; rm -rf ${dir}/d`); });
 
-test("before 0078 the gap is real, and everything either member may do alone passes", { skip }, () => {
+test("before 0079 the gap is real, and everything either member may do alone passes", { skip }, () => {
   const { ok, out } = behaviour("old");
   assert.equal(ok, false);
   const failed = out.split("\n").filter((l) => l.startsWith("FAIL"));
@@ -126,14 +126,14 @@ test("before 0078 the gap is real, and everything either member may do alone pas
   assert.ok(failed.every((l) => l.startsWith("FAIL|ATTACK")), failed.join("\n"));
 });
 
-test("after 0078 nothing agreed changes without the other member", { skip }, () => {
-  file(M78, "new");
+test("after 0079 nothing agreed changes without the other member", { skip }, () => {
+  file(M79, "new");
   const { ok, out } = behaviour("new");
   assert.ok(ok, out.split("\n").filter((l) => !l.startsWith("PASS")).join("\n"));
   assert.match(out, /^\d+\|0$/m);
 });
 
-test("0078 applies over existing sedarim without changing one, and re-runs cleanly", { skip }, () => {
+test("0079 applies over existing sedarim without changing one, and re-runs cleanly", { skip }, () => {
   sql(`insert into auth.users (id, email, raw_user_meta_data) select x::uuid, right(x, 1) || '@example.invalid', '{"age_confirmed": true}' from unnest(array['${A}','${B}']) x;
        update public.profiles set name = 'Member ' || right(id::text, 1), topics = '{chumash}';`);
   seed();
@@ -141,7 +141,7 @@ test("0078 applies over existing sedarim without changing one, and re-runs clean
   const snap = () => sql(`select md5((select string_agg(s::text, ',') from public.recurring_sedarim s) || (select string_agg(e::text, ',' order by local_date) from public.recurring_seder_exceptions e))`);
   sql("create table public._old as select proname, prosrc from pg_proc where proname like 'recurring_seder_%'");
   const was = snap();
-  file(M78); file(M78);
+  file(M79); file(M79);
   assert.equal(snap(), was);
   assert.equal(sql(`select count(*) from pg_proc p where p.proname in ('seder_lock','seder_active') and has_function_privilege('authenticated', p.oid, 'execute')`), "0");
   assert.equal(sql(`select count(*) from pg_proc p where p.proname like 'recurring_seder_%' and has_function_privilege('anon', p.oid, 'execute')`), "0");
@@ -194,13 +194,13 @@ test("at once, no stops: accepting against removing the connection 30 times neve
   }
 });
 
-test("the rollback restores 0063's functions exactly, keeps what was agreed, and 0078 can be applied again", { skip }, async () => {
+test("the rollback restores 0063's functions exactly, keeps what was agreed, and 0079 can be applied again", { skip }, async () => {
   await suggested();
   sql(`insert into public.recurring_seder_exceptions values ('${S}', current_date + 7, 'skip', now() + interval '8 days')`);
   file(ROLLBACK);
   assert.equal(sql("select count(*) from public._old o full join (select proname, prosrc from pg_proc where proname like 'recurring_seder_%') p using (proname) where o.prosrc is distinct from p.prosrc"), "0");
   assert.equal(sql("select to_regclass('public.recurring_seder_suggestions') is null"), "t");
   assert.deepEqual([agreed(), sql("select kind || coalesce(moved_start_at::text, '') from public.recurring_seder_exceptions")], ["20:00", "skip"]);
-  file(M78);
+  file(M79);
   assert.equal(agreed(), "20:00");
 });

@@ -1,6 +1,6 @@
 // Behavioural tests of the REAL RecurringSeder component in jsdom with a fake
 // rpc client: create, skip, move, pause, end, failure, agreement, and all four locales.
-// `suggestions: null` is the page before migration 0078 is applied.
+// `suggestions: null` is the page before migration 0079 is applied.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -108,7 +108,7 @@ test("a moved week is labelled moved and a move sends the chosen instant", async
   assert.equal(call[1].p_moved, d.toISOString());
 });
 
-// ─── after migration 0078: a time is suggested, then agreed ───────────────
+// ─── after migration 0079: a time is suggested, then agreed ───────────────
 const weekly = { id: "g1", suggested_by: "them", local_date: null, zone: "America/New_York", weekday: 3, start_local: "21:00:00", minutes: 45, starts_on: "2026-01-01", moved_start_at: null };
 /** The date of the first listed week, read from what Skip sends. */
 async function firstWeek() {

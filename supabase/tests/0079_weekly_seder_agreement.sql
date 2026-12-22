@@ -1,4 +1,4 @@
--- Behaviour test for migration 0078 (an agreed weekly time changes only by agreement).
+-- Behaviour test for migration 0079 (an agreed weekly time changes only by agreement).
 -- THROWAWAY Postgres only (full chain plus the auth/storage shim), never production.
 -- Synthetic users only. Run it with scripts/test-weekly-seder-agreement-db.mjs.
 --
@@ -120,9 +120,9 @@ select pg_temp.t('REFUSED suspended member', pg_temp.play(array[
 select pg_temp.t('REFUSED direct write to the weekly time', pg_temp.play(array[$q$A: update public.recurring_sedarim set start_local = '21:00'$q$], :'agreed'), 'refused@1:permission denied for table recurring_sedarim');
 select pg_temp.t('REFUSED direct write to a week', pg_temp.play(array[$q$A: delete from public.recurring_seder_exceptions$q$], :'agreed'), 'refused@1:permission denied for table recurring_seder_exceptions');
 
--- ─── agreement (only once 0078 is there) ────────────────────────────────
-select to_regclass('public.recurring_seder_suggestions') is not null as has78 \gset
-\if :has78
+-- ─── agreement (only once 0079 is there) ────────────────────────────────
+select to_regclass('public.recurring_seder_suggestions') is not null as has79 \gset
+\if :has79
 -- What is agreed, then what is open and by whom.
 create function pg_temp.state() returns text language sql as $$
   select pg_temp.agreed() || ' |' || coalesce((select string_agg(' ' || coalesce((local_date - current_date)::text, 'weekly') || ' by ' || upper(right(suggested_by::text, 1)), '' order by local_date nulls first)

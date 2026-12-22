@@ -134,7 +134,7 @@ async function readCore(supabase: Client, me: string, nowMs: number): Promise<Ra
   if (conns.error) logFailure("connections", conns.error);
   if (pending.error) logFailure("requests", pending.error);
   if (proposed.error) logFailure("sessions", proposed.error);
-  // Absent before migration 0078: then there is nothing to answer.
+  // Absent before migration 0079: then there is nothing to answer.
   const noSuggestions = tableMissing(suggested.error);
   if (suggested.error && !noSuggestions) logFailure("seder suggestions", suggested.error);
   if (blocks.error) logFailure("blocks", blocks.error);

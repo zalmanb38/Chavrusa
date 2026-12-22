@@ -30,6 +30,7 @@ export default function SessionCard({
   const timeZone = useBrowserTimeZone();
 
   const [showCounter, setShowCounter] = useState(false);
+  const [askCancel, setAskCancel] = useState(false);
   const [counterTime, setCounterTime] = useState("");
   const [loading, setLoading] = useState<
     "confirm" | "cancel" | "counter" | null
@@ -43,7 +44,8 @@ export default function SessionCard({
     session.status === "proposed" && session.proposed_by === currentUserId;
   // A confirmed session is never rewritten. Suggesting another time for it adds
   // a proposal beside it, and only the other person confirming moves it.
-  const isMovable = move.canMove && !isSessionPast(session.scheduled_at, new Date());
+  const isUpcoming = session.status === "confirmed" && !isSessionPast(session.scheduled_at, new Date());
+  const isMovable = move.canMove && isUpcoming;
 
   // Taps are async, so a second tap before the first returns would repeat
   // the write and, on success, the notification.
@@ -254,15 +256,51 @@ export default function SessionCard({
         </div>
       )}
 
-      {isMovable && !showCounter && (
-        <button
-          type="button"
-          onClick={() => setShowCounter(true)}
-          disabled={loading !== null || refreshing}
-          className="w-fit rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
-        >
-          {t("suggestDifferentTime")}
-        </button>
+      {isUpcoming && !showCounter && !askCancel && (
+        <div className="flex flex-wrap items-center gap-x-4">
+          {isMovable && (
+            <button
+              type="button"
+              onClick={() => setShowCounter(true)}
+              disabled={loading !== null || refreshing}
+              className="w-fit rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
+            >
+              {t("suggestDifferentTime")}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setAskCancel(true)}
+            disabled={loading !== null || refreshing}
+            className="w-fit rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
+          >
+            {t("cancel")}
+          </button>
+        </div>
+      )}
+
+      {/* Cancelling is final and takes effect for both, so it asks once. */}
+      {isUpcoming && askCancel && (
+        <div role="group" aria-label={t("cancelSessionQuestion")} className="flex flex-wrap items-center gap-2 pt-0.5">
+          <span className="text-[13.5px] font-medium">{t("cancelSessionQuestion")}</span>
+          <button
+            type="button"
+            onClick={() => runUpdate("cancel", { status: "cancelled" })}
+            disabled={loading !== null || refreshing}
+            className="rounded-sm border border-border px-3 py-1 text-[13.5px] font-medium hover:bg-foreground/5 disabled:opacity-50"
+          >
+            {t("cancelSessionYes")}
+          </button>
+          <button
+            type="button"
+            autoFocus
+            onClick={() => setAskCancel(false)}
+            disabled={loading !== null || refreshing}
+            className="rounded-sm px-2 py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
+          >
+            {t("cancelSessionKeep")}
+          </button>
+        </div>
       )}
 
       {(isMyTurn || isMovable) && showCounter && (

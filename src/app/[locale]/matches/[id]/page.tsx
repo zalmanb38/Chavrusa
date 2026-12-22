@@ -134,7 +134,7 @@ export default async function MatchDetailPage({
         .select("local_date, kind, moved_start_at")
         .eq("series_id", seriesRow.id)
     : { data: [] };
-  // An error means migration 0078 is not there yet: changes then save at once, as before.
+  // An error means migration 0079 is not there yet: changes then save at once, as before.
   const { data: seriesSuggestions } = seriesError
     ? { data: null }
     : await supabase

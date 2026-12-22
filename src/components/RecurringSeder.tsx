@@ -24,7 +24,7 @@ export interface SederExceptionRow {
   moved_start_at: string | null;
 }
 
-/** A time one member suggested. Nothing changes until the other accepts it (migration 0078). */
+/** A time one member suggested. Nothing changes until the other accepts it (migration 0079). */
 export interface SederSuggestionRow {
   id: string;
   suggested_by: string;
@@ -46,7 +46,7 @@ const ymdIn = (d: Date, zone: string) =>
  * The connection's weekly seder: one regular time, repeating. Either member
  * can skip a week, pause it or end it. A new or different time is a suggestion
  * that the other member accepts or turns down; until then the agreed time stays.
- * The database enforces who may do what (migrations 0063 and 0078); this only asks.
+ * The database enforces who may do what (migrations 0063 and 0079); this only asks.
  * Times are shown in the viewer's own zone; the series itself is anchored
  * to the zone it was created in, so a clock change in either zone shows up
  * as a one-hour difference for the week it happens.
@@ -62,7 +62,7 @@ export default function RecurringSeder({
   connectRequestId: string;
   series: SederSeriesRow | null;
   exceptions: SederExceptionRow[];
-  /** null before migration 0078: the database then saves a change at once, and the buttons say so. */
+  /** null before migration 0079: the database then saves a change at once, and the buttons say so. */
   suggestions: SederSuggestionRow[] | null;
   currentUserId: string;
   otherUserName: string;

@@ -42,7 +42,7 @@ export interface MatchDetailViewProps {
   recurring: SederSeriesRow | null;
   recurringAvailable?: boolean;
   recurringExceptions: SederExceptionRow[];
-  /** null before migration 0078. */
+  /** null before migration 0079. */
   recurringSuggestions: SederSuggestionRow[] | null;
   /** Null until a session is confirmed — the privacy rule, decided on the server. */
   contacts: MatchContacts | null;

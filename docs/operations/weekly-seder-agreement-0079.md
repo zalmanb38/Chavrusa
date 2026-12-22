@@ -1,4 +1,4 @@
-# Weekly seder changes by agreement (migration 0078)
+# Weekly seder changes by agreement (migration 0079)
 
 Status: **not applied.** Needs an independent security review, then Zalman's explicit approval.
 
@@ -21,9 +21,13 @@ weekly time) replaces the open suggestion under a new id, so nobody can accept a
 - A skipped week keeps the time it had been moved to. Otherwise skip then restore would undo an agreed move alone.
 - Existing sedarim, skips and moves are not changed and count as agreed.
 
+## Also in PR #202: Cancel for a confirmed one-off session
+No migration. Either member can cancel, after one "are you sure" step; 0075 already allows it and 0077 records the in-app notice
+for the other member. No email or text is sent.
+
 ## Order
 The site can be deployed before or after the migration. Without the table it saves directly, as it does today; a page left open
-from before the migration still works, and what it saves becomes a suggestion. 0078 does not need 0076 or 0077. With 0077 its
+from before the migration still works, and what it saves becomes a suggestion. 0079 does not need 0076, 0077 or 0078 (0078 is reserved for the AI Chavrusa policy fix). With 0077 its
 notices follow by themselves (tested); without it, a skip or ending is visible on the page but not announced.
 
 ## Tests
@@ -32,11 +36,11 @@ acting at once, re-run and rollback. Page: `scripts/test-recurring-seder-compone
 Not run: calls through the real API layer (PostgREST could not be downloaded here), and a signed-in browser.
 
 ## Apply
-1. Verified backup. Check that the ledger has 0063 and 0075 and does not have 0078.
-2. Apply `supabase/migrations/0078_weekly_seder_agreement.sql` from the repository file, unedited.
+1. Verified backup. Check that the ledger has 0063 and 0075 and does not have 0079.
+2. Apply `supabase/migrations/0079_weekly_seder_agreement.sql` from the repository file, unedited.
 3. Check: the table exists with row security on and one policy; `authenticated` can only select from it; `anon` cannot execute any
    `recurring_seder_*` function; `private.seder_lock` and `private.seder_active` are not executable by `authenticated`; row counts of
    `recurring_sedarim` and `recurring_seder_exceptions` are unchanged.
 
 ## Roll back
-`docs/operations/rollbacks/0078-rollback.sql`. Agreed sedarim are kept; open suggestions are deleted.
+`docs/operations/rollbacks/0079-rollback.sql`. Agreed sedarim are kept; open suggestions are deleted.
