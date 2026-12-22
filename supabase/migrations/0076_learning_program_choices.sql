@@ -1,4 +1,4 @@
--- 0076 (number provisional: confirm against main and open PRs before applying) — Today's Learning: which programs a
+-- 0076 (confirmed against main, which ends at 0074, and open PR #191, which holds 0075, on 2026-12-22; re-check before applying) — Today's Learning: which programs a
 -- member wants to see. PROPOSED, NOT APPLIED. Do not run without Zalman's approval.
 --
 -- Why a table of its own and not columns on learning_settings
