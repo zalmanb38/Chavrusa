@@ -1,0 +1,140 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M8-0001",
+   "url": "https://outorah.org/p/263749",
+   "title": "Unesaneh Tokef with Rabbi Dr. Aaron Adler",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0762",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 97001
+  },
+  {
+   "id": "TMP-M8-0002",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/5237433/jewish/The-Story-of-Unesaneh-Tokef.htm",
+   "title": "The Story of 'Unesaneh Tokef' with Pamela Brenner",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0762",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 97002
+  },
+  {
+   "id": "TMP-M8-0003",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/3322462/jewish/Behind-the-Shalom-Aleichem-Song.htm",
+   "title": "Behind the 'Shalom Aleichem' Song with Rabbi Pinchas Taylor",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0766",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 97003
+  },
+  {
+   "id": "TMP-M8-0004",
+   "url": "https://outorah.org/p/237788",
+   "title": "Anim Zemiros with Rabbi Dr. Aaron Adler, part 1",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0767",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 97004
+  },
+  {
+   "id": "TMP-M8-0005",
+   "url": "https://outorah.org/p/238437",
+   "title": "Anim Zemiros with Rabbi Dr. Aaron Adler, part 2",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0767",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 97005
+  },
+  {
+   "id": "TMP-M8-0006",
+   "url": "https://outorah.org/p/215064",
+   "title": "Yedid Nefesh with Rabbi Dr. Aaron Adler",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0768",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 97006
+  },
+  {
+   "id": "TMP-M8-0007",
+   "url": "https://outorah.org/p/225878",
+   "title": "Akdamus with Rabbi Dr. Aaron Adler",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0769",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 97007
+  },
+  {
+   "id": "TMP-M8-0008",
+   "url": "https://outorah.org/p/217004",
+   "title": "Lecha Dodi with Rabbi Dr. Aaron Adler, part 1",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0765",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 97008
+  },
+  {
+   "id": "TMP-M8-0009",
+   "url": "https://outorah.org/p/217812",
+   "title": "Lecha Dodi with Rabbi Dr. Aaron Adler, part 2",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0765",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 97009
+  }
+ ]
+}

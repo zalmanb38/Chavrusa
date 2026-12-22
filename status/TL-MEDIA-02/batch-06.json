@@ -1,10 +1,10 @@
 {
  "delivery": "TL-MEDIA-02/batch-06",
  "asOf": "2026-12-22",
- "main": "3ca63f4",
+ "main": "ce7ff60",
  "counts": {
-  "held": 19,
-  "integrated": 49
+  "held": 18,
+  "integrated": 50
  },
  "records": [
   {
@@ -382,11 +382,8 @@
   },
   {
    "id": "TMP-M6-0066",
-   "status": "verified",
-   "hold": [
-    "content-review"
-   ],
-   "recommendation": "release"
+   "status": "integrated",
+   "permanentId": "R10427"
   },
   {
    "id": "TMP-M6-0067",

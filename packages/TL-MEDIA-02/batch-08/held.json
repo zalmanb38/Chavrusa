@@ -1,0 +1,22 @@
+[
+ {
+  "url": "https://torahdownloads.com/shiur-12526.html",
+  "reason": "Cheshbon HaNefesh, introduction (16 min) and shiur 2 (25 min, shiur-12525). First media found for this Sefer. Two lessons only, and Torah Downloads is a new provider",
+  "hold": "provider-review"
+ },
+ {
+  "url": "https://torahdownloads.com/shiur-1005018.html",
+  "reason": "Degel Machaneh Efraim on Parshas Eikev, one shiur of 20 min. New provider",
+  "hold": "provider-review"
+ },
+ {
+  "url": "https://open.spotify.com/episode/5fc6n8dkUx8t6ICT3BmBtC",
+  "reason": "Seder Olam Rabbah in 10 minutes: an overview, not a shiur in the text. New provider",
+  "hold": "provider-review"
+ },
+ {
+  "url": "https://www.chabad.org/multimedia/video_cdo/aid/1280984/jewish/Yizkor-Remembering-Together.htm",
+  "reason": "Yizkor: a talk on community in grief, not on the text of Yizkor",
+  "hold": "not-on-the-text"
+ }
+]

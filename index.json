@@ -2,6 +2,19 @@
  "note": "Newest first. See README.md for the status meanings.",
  "deliveries": [
   {
+   "id": "TL-MEDIA-02/batch-08",
+   "type": "package",
+   "date": "2026-12-22",
+   "path": "packages/TL-MEDIA-02/batch-08",
+   "status": "status/TL-MEDIA-02/batch-08.json",
+   "counts": {
+    "verified": 9
+   },
+   "fragment": "TL-MEDIA-02-08-fragment.json",
+   "fragmentSha256": "fe6111755cc50e0fcf416e6a5b78d49d1e266fad6bd3ba908cd0385c27ea7c34",
+   "action": "Ready to integrate. Also link R0312 to W0815."
+  },
+  {
    "id": "TL-MEDIA-02/batch-07-r2",
    "type": "package",
    "date": "2026-12-22",
@@ -44,8 +57,8 @@
    "date": "2026-12-22",
    "status": "status/TL-MEDIA-02/batch-06.json",
    "counts": {
-    "held": 19,
-    "integrated": 49
+    "held": 18,
+    "integrated": 50
    },
    "note": "Package delivered earlier by file."
   },
@@ -55,9 +68,8 @@
    "date": "2026-12-22",
    "status": "status/TL-MEDIA-02/batch-05.json",
    "counts": {
-    "integrated": 27,
-    "verified": 1,
-    "held": 3
+    "integrated": 29,
+    "held": 2
    },
    "note": "Package delivered earlier by file."
   }

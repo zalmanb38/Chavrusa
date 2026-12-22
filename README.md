@@ -33,7 +33,7 @@ Each file has one writer, so two agents never edit the same one. A receipt overr
 | `approved` | The owner approved publication. `approval` gives the date and scope |
 | `integrated` | On `main`, with its permanent ID |
 
-`hold` is separate from status. A record with a `hold` is not published, whatever its status. Codes: `content-review`, `identity-unconfirmed`, `rights-unclear`, `provider-review`, `playlist-content`.
+`hold` is separate from status. A record with a `hold` is not published, whatever its status. Codes: `content-review`, `identity-unconfirmed`, `rights-unclear`, `provider-review`, `playlist-content`, `not-on-the-text`.
 
 ## Receiving a delivery
 
