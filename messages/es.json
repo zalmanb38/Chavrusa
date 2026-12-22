@@ -364,7 +364,7 @@
   },
   "Browse": {
     "title": "Explorar chavrusas",
-    "filterLanguage": "Idioma",
+    "filterLanguage": "Idioma hablado",
     "filterTopic": "Tema",
     "filterPreference": "Preferencia",
     "all": "Todos",
@@ -387,7 +387,7 @@
     "withinKm": "A menos de {km} km",
     "nearNeedsCity": "Buscar por distancia requiere una ciudad en tu perfil, elegida de la lista.",
     "filterKeyword": "Palabra clave",
-    "filterKeywordPlaceholder": "Busca lo que otros están buscando",
+    "filterKeywordPlaceholder": "Buscar por Séfer o palabra clave",
     "moreFilters": "Más filtros",
     "fewerFilters": "Menos filtros",
     "applyFilters": "Aplicar filtros",

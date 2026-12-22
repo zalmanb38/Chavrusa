@@ -13,7 +13,7 @@ import {
   type TimeOfDay,
   ageRangeLabel,
 } from "@/lib/profile-options";
-import { topicLabels, topicLabelsHe } from "@/lib/topic-names";
+import { topicLabels } from "@/lib/topic-names";
 import { formatLocationShort } from "@/lib/locations";
 import { visibleAgeRange } from "@/lib/browse-filters";
 import UserText from "@/components/UserText";
@@ -112,11 +112,9 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
  * width on every row to repeat words the tags now say for themselves.
  *
  * `compact` is for lists, where the job is scanning many people rather
- * than reading one — so it shows the two things a row is chosen on, the
- * subjects and how the two of you would meet, and leaves the rest to the
- * fuller view behind "More info". Subjects there carry the Hebrew name
- * only: a row listing four of them in two languages is mostly repetition
- * of names the reader already knows.
+ * than reading one — so it shows the subjects (in the reader's language and
+ * Hebrew), how the two of you would meet, and the two languages, and leaves
+ * the rest to the fuller view behind "More info".
  */
 export default function ProfileDetails({
   profile,
@@ -129,9 +127,11 @@ export default function ProfileDetails({
   const tLanguages = useTranslations("Languages");
   const locale = useLocale();
 
-  const topics = compact
-    ? topicLabelsHe(profile.topics, profile.topic_other)
-    : topicLabels(profile.topics, profile.topic_other, locale);
+  const topics = topicLabels(profile.topics, profile.topic_other, locale);
+  const list = (codes: readonly Parameters<typeof tLanguages>[0][] | null | undefined) => (codes ?? []).map((c) => tLanguages(c)).join(", ");
+  // On a list card, the language spoken and the language of the text are two labelled lines, and a blank one is left out.
+  const spoken = compact ? list(profile.languages) : "";
+  const text = compact ? list(profile.study_languages) : "";
   const storedAge = visibleAgeRange(profile);
   const age = storedAge ? ageRangeLabel(storedAge, tProfile) : "";
 
@@ -190,6 +190,9 @@ export default function ProfileDetails({
           ))}
         </div>
       )}
+
+      {spoken && <Row label={tProfile("languagesShort")}>{spoken}</Row>}
+      {text && <Row label={tProfile("studyLanguages")}>{text}</Row>}
 
       {!compact && profile.topic_detail?.trim() && (
         <Row label={tProfile("topicDetailShort")}>

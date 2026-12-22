@@ -179,7 +179,6 @@ function SuggestedSection({
             key={suggestion.profile.id}
             className="w-full shrink-0 snap-start lg:w-[calc((100%-1.25rem)/2)] xl:w-[calc((100%-2.5rem)/3)]"
             suggestion={suggestion}
-            rank={index + 1}
             topic={group.topic}
             currentUserId={currentUserId}
             viewerTopics={viewerTopics}

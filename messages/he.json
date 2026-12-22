@@ -364,7 +364,7 @@
   },
   "Browse": {
     "title": "עיון בחברותות",
-    "filterLanguage": "שפה",
+    "filterLanguage": "שפת דיבור",
     "filterTopic": "נושא",
     "filterPreference": "העדפה",
     "all": "הכל",
@@ -387,7 +387,7 @@
     "withinKm": "עד {km} ק״מ",
     "nearNeedsCity": "חיפוש לפי מרחק מחייב עיר בפרופיל שלכם, שנבחרה מתוך הרשימה.",
     "filterKeyword": "מילת מפתח",
-    "filterKeywordPlaceholder": "חיפוש במה שאנשים מחפשים",
+    "filterKeywordPlaceholder": "חיפוש לפי ספר או מילת מפתח",
     "moreFilters": "עוד מסננים",
     "fewerFilters": "פחות מסננים",
     "applyFilters": "החלת הסינון",

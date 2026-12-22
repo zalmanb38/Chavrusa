@@ -364,7 +364,7 @@
   },
   "Browse": {
     "title": "Browse Chavrusas",
-    "filterLanguage": "Language",
+    "filterLanguage": "Spoken language",
     "filterTopic": "Topic",
     "filterPreference": "Preference",
     "all": "All",
@@ -387,7 +387,7 @@
     "withinKm": "Within {km} km",
     "nearNeedsCity": "Searching by distance needs a city on your own profile, picked from the list.",
     "filterKeyword": "Keyword",
-    "filterKeywordPlaceholder": "Search what people are looking for",
+    "filterKeywordPlaceholder": "Search by Sefer or keyword",
     "moreFilters": "More filters",
     "fewerFilters": "Fewer filters",
     "applyFilters": "Apply filters",

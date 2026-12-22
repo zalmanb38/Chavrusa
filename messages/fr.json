@@ -364,7 +364,7 @@
   },
   "Browse": {
     "title": "Parcourir les chavrusas",
-    "filterLanguage": "Langue",
+    "filterLanguage": "Langue parlée",
     "filterTopic": "Sujet",
     "filterPreference": "Préférence",
     "all": "Tous",
@@ -387,7 +387,7 @@
     "withinKm": "Moins de {km} km",
     "nearNeedsCity": "La recherche par distance nécessite une ville sur votre profil, choisie dans la liste.",
     "filterKeyword": "Mot-clé",
-    "filterKeywordPlaceholder": "Rechercher ce que les gens recherchent",
+    "filterKeywordPlaceholder": "Rechercher un Séfer ou un mot-clé",
     "moreFilters": "Plus de filtres",
     "fewerFilters": "Moins de filtres",
     "applyFilters": "Appliquer les filtres",

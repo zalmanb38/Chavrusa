@@ -85,11 +85,9 @@ export default function BrowseCard({
     // The right rail this used to carry put Connect about 700px from the
     // name it belonged to and left the other half of every row empty;
     // the actions now sit under the words they act on.
-    <li className="royal-card flex flex-col px-6 py-5">
-      {/* Photo and words side by side, the words free to wrap in their
-          own column: a long name and a column of tags should not drag
-          the face away from the line it belongs to. */}
-      <div className="flex items-start gap-3.5">
+    <li className="royal-card flex flex-col gap-3 px-4 py-4">
+      {/* The picture sits beside the name only, so everything below has the whole card. */}
+      <div className="flex items-center gap-3">
         {photoUrl ? (
           /* Signed Supabase URLs are short-lived and host-specific, so
              they don't fit next/image's remotePatterns model. */
@@ -97,14 +95,13 @@ export default function BrowseCard({
           <img
             src={photoUrl}
             alt=""
-            className="size-14 shrink-0 rounded-2xl object-cover"
+            className="size-12 shrink-0 rounded-xl object-cover"
           />
         ) : (
-          <PhotoPlaceholder className="size-14 shrink-0" />
+          <PhotoPlaceholder className="size-12 shrink-0" />
         )}
 
-      <div className="flex min-w-0 flex-col gap-2">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
           {/* The name is the way in: a person reading a row is already
               looking at it, so the fuller view opens from the thing they
               are looking at rather than from a control somewhere else.
@@ -137,6 +134,7 @@ export default function BrowseCard({
             still want a chavrusa for. (Zalman, 2 Dec 2026.)
           */}
         </div>
+      </div>
 
         <ProfileDetails profile={profile} compact />
 
@@ -144,7 +142,7 @@ export default function BrowseCard({
             of the way. "More info" carries level, age, languages and
             when they are free, so the decision to reach out can be made
             without leaving the list. */}
-        <div className="mt-1 flex items-center gap-3">
+        <div className="mt-auto flex items-center gap-3 border-t border-border pt-3">
           {connect}
 
           <button
@@ -164,8 +162,6 @@ export default function BrowseCard({
             />
           </CardMenu>
         </div>
-      </div>
-      </div>
 
       {detailsOpen && (
         <ProfileDialog
