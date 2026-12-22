@@ -19,10 +19,11 @@ const MIN_REFRESH_MS = 60_000;
 export default function NotificationRefresh() {
   const router = useRouter();
   const pathname = usePathname();
-  const last = useRef(Date.now());
+  const last = useRef(0);
   const previous = useRef<string | null>(null);
 
   useEffect(() => {
+    last.current = Date.now();
     function onVisible() {
       if (document.visibilityState !== "visible") return;
       if (Date.now() - last.current < MIN_REFRESH_MS) return;
