@@ -171,7 +171,7 @@ await section("Failed and interrupted requests", async () => {
   await ctl("faults", { faults: [] });
 
   await go(a, "/en/learning/settings");
-  await a.select("#lc-loc", "israel");
+  await a.click("input[name=lc-loc][value=israel]");
   await fault("POST /rest/v1/rpc/learning_settings_save", "500");
   await click(a, "button[type=submit]", ".");
   await idle(a);
@@ -188,7 +188,7 @@ await section("Failed and interrupted requests", async () => {
   check("an interrupted delete says so and keeps the data", (await rows()).length === 1);
 
   await a.browserContext().deleteCookie(...(await a.browserContext().cookies()));
-  await a.select("#lc-loc", "diaspora");
+  await a.click("input[name=lc-loc][value=diaspora]");
   await click(a, "button[type=submit]", ".");
   await idle(a);
   check("a save after the session has ended is refused and reported", (await sql("select * from public.learning_settings")).length === 0);
@@ -199,8 +199,8 @@ await section("Settings, export, delete all", async () => {
   const a = await member("token-a");
   await go(a, "/en/learning/settings");
   await a.select("#lc-tz", "America/New_York");
-  await a.select("#lc-loc", "israel");
-  await a.select("#lc-week", "monday");
+  await a.click("input[name=lc-loc][value=israel]");
+  await a.click("input[name=lc-week][value=monday]");
   await click(a, "button[type=submit]", ".");
   await idle(a);
   await a.reload({ waitUntil: "networkidle0" });
@@ -218,7 +218,7 @@ await section("Settings, export, delete all", async () => {
   check("delete all removes shelf and settings", (await rows()).length === 0 && (await sql("select * from public.learning_settings")).length === 0);
   check("the settings form goes back to defaults after delete all", (await values()) === "UTC,diaspora,sunday", await values());
   // Again without reloading between saving and deleting, which is how a member would do it.
-  await a.select("#lc-loc", "israel");
+  await a.click("input[name=lc-loc][value=israel]");
   await click(a, "button[type=submit]", ".");
   await idle(a);
   await click(a, "button", "^Delete my");

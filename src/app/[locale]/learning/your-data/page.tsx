@@ -30,7 +30,7 @@ export default async function YourDataPage({ params }: Props) {
     <div className="library-parchment pb-16">
       <LearningHeader active="settings" bare title={t("yourDataH")} />
       <div className="mx-auto grid max-w-3xl gap-8 px-6 sm:px-10">
-        <div className="-mt-5"><YourDataCard /></div>
+        <div className="mt-3"><YourDataCard embedded headingId="owner-data-title" /></div>
       </div>
     </div>
   );
