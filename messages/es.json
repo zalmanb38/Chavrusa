@@ -466,6 +466,7 @@
     "proposeSubmit": "Proponer",
     "sessionsTitle": "Sesiones",
     "noSessions": "Aún no hay sesiones programadas — propón un horario abajo.",
+    "firstConnectionHint": "Ya están conectados. Saluden, o propongan un horario para estudiar juntos.",
     "statusConfirmed": "Confirmada",
     "statusCancelled": "Cancelada",
     "statusYourTurn": "Te toca responder",

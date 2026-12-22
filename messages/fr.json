@@ -466,6 +466,7 @@
     "proposeSubmit": "Proposer",
     "sessionsTitle": "Séances",
     "noSessions": "Aucune séance programmée pour l'instant — proposez un horaire ci-dessous.",
+    "firstConnectionHint": "Vous êtes en contact. Dites bonjour, ou proposez un horaire pour étudier ensemble.",
     "statusConfirmed": "Confirmée",
     "statusCancelled": "Annulée",
     "statusYourTurn": "À vous de répondre",
