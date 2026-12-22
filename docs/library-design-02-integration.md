@@ -30,4 +30,4 @@ No existing file is modified. Each swap below needs Codex to make it, or an expl
 - Codex's `d98bbbe` checkpoint changes `learning/page.tsx`, `LearningHeader.tsx`, `SettingsForm.tsx` and `messages/*.json`; integrate on top of it.
 
 ## Not covered
-Today's Learning does not exist in the code, so there is nothing to restyle. Calendar preference (item 4) and week start (item 5) have no stored setting yet: `Choice` is presentation only; the data model and behaviour are Codex's.
+Today's Learning is not on `main`; it is on `origin/claude/todays-learning` (unmerged), which also changes `learning/page.tsx` and `LearningHeader.tsx`, so `Dashboard` and `LearningNav` need to be combined with it. Calendar location (`location`: israel or diaspora) and `week_starts_on` are already stored settings with inputs in `SettingsForm`; `Choice` only changes how they look.
