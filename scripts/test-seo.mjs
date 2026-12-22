@@ -66,7 +66,16 @@ test("page metadata: canonical, hreflang, share card and title pattern", () => {
   assert.equal(m.openGraph.url, `${SITE}/fr/about`);
   assert.equal(m.openGraph.locale, "fr_FR");
   assert.equal([...m.openGraph.alternateLocale].sort().join(), "en_US,es_ES,he_IL");
-  assert.equal(m.openGraph.images[0].url, "/og-image.png");
+  const card = m.openGraph.images[0];
+  assert.match(card.url, /^\/og-image\.png\?v=\d+$/);
+  assert.match(card.alt, /Find a Chavrusa/);
+  assert.equal(m.twitter.images[0].url, card.url);
+  assert.equal(m.twitter.images[0].alt, card.alt);
+  // The declared size is the real one (PNG header: width at 16, height at 20),
+  // and the file stays small enough for WhatsApp to fetch.
+  const png = readFileSync(new URL("../public/og-image.png", import.meta.url));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [card.width, card.height]);
+  assert.ok(png.length < 300 * 1024, "share card under 300 KB");
   assert.equal(m.twitter.description, "D");
   assert.equal(m.robots, undefined);
   const home = seo.pageMetadata({ locale: "en", path: "", title: "Whole", description: "D", fullTitle: true });

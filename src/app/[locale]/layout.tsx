@@ -14,7 +14,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { createClient } from "@/lib/supabase/server";
 import { SITE_URL } from "@/lib/site";
-import { OG_LOCALES, SITE_NAME } from "@/lib/seo";
+import { OG_LOCALES, SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
 
 // "One serif for everything, including UI chrome." Source Serif 4 carries
 // Latin; it has no Hebrew glyphs, so Frank Ruhl Libre sits behind it in
@@ -65,13 +65,13 @@ export async function generateMetadata({
       locale: OG_LOCALES[locale as Locale],
       title: "Chavrusa Link",
       description,
-      images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: "Chavrusa Link",
       description,
-      images: ["/og-image.png"],
+      images: [{ url: SHARE_IMAGE.url, alt: SHARE_IMAGE.alt }],
     },
   };
 }
