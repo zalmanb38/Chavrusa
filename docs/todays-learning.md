@@ -8,14 +8,16 @@ the database, or any production setting.
 | File | What |
 |---|---|
 | `src/lib/today-learning/schedule.ts` | Calendar engine. Server only (imports Hebcal, GPL-2.0-or-later; never import it from a client component). |
+| `src/lib/today-learning/links.ts` | Exact Chabad.org leaf links (Tehillim, Tanya, Daf Yomi, Mishnah Yomi) from the Library's verified table; pure, no guessing. |
 | `src/lib/today-learning/zone.ts` | Which civil date is "today" for a member without a saved time zone. |
 | `src/components/learning/TodayLearning.tsx` | The panel (server component). |
 | `src/components/learning/TodayZone.tsx` | Only when no time zone is saved: passes the browser's date once as `?d=` (display only) and offers "Save this time zone?"; saves only on the member's click, through the existing settings API. |
 | `src/app/[locale]/learning/page.tsx` | Mounts the panel above "Continue learning" (one query added, nothing else touched). |
+| `src/components/learning/LearningHeader.tsx` | Banner made about 26% shorter on desktop (181 to 134 px) and 39% on phone (194 to 119 px). **Shared file, separate commit**, so it can be dropped or rebased if the My Learning visual-refinement work lands first. The intro line is hidden below the `sm` breakpoint. |
 | `messages/*.json` → `TodayLearning` | New wording, four languages. Labels reuse `Topics.*` and `Learning.loc*`. |
 | `scripts/test-today-learning.mjs` (+ `fixtures/today-learning-tehillim.json`) | 28 tests, run by `npm test`. |
 
-Not touched: Library catalogue, shared Royal styles, `LearningHeader`, `learning-center/*`, settings form.
+Not touched: Library catalogue, shared Royal styles, `learning-center/*`, settings form. No Assignment and Delivery Register exists in the project files or the repo, and no Codex or Local Learning branch is visible on GitHub (checked 2026-12-22); the only shared file edited is `LearningHeader.tsx`.
 
 ## How each program is computed
 
@@ -35,6 +37,8 @@ does the same: after nightfall its page still shows the civil date's Hebrew day.
 | Mishnah Yomi | Hebcal `MishnaYomiIndex` (two mishnayos) | one date |
 
 Ten years of civil days (3,653 x 2 locations) produce a complete schedule with no throw and no gap.
+
+Hebrew pages write references with Hebrew numerals (Psalms לט–מג, chapter טז–יח, daf ל) and never show a one-number range as a range.
 
 ## Links
 
@@ -65,17 +69,56 @@ needing Zalman's approval and the next free migration number from main:
 - `learning_settings.day_turns_at_nightfall boolean`: optional Hebrew-day turn at nightfall for Hebrew-date programs.
 - Per-day Library links need verified exact-reference mappings from the Torah Library work, not a database change.
 
-## Hebcal: licence and dependency recommendation
+## Hebcal: dependency, licence and release requirement
 
-Installed: `@hebcal/core` 6.17.2 and `@hebcal/hdate` 0.23.3 (both **GPL-2.0-or-later**), `@hebcal/learning` 6.13.2 (BSD-2-Clause, but it imports the GPL packages). Their only extra dependencies are `quick-lru`, `@hebcal/noaa` and `temporal-polyfill` (MIT). The repo's own calendar code (`scheduled-mail-calendar.ts`) uses only the built-in `Intl` Hebrew calendar and has no calendar dependency.
+Declared in `package.json`: `@hebcal/core ^6.17.2`, `@hebcal/learning ^6.13.2`. Locked in `package-lock.json`:
+
+| Package | Version | Licence | Why it is there |
+|---|---|---|---|
+| `@hebcal/core` | 6.17.2 | **GPL-2.0-or-later** | Hebrew dates, parsha (`Sedra`), holidays, Hebrew numerals |
+| `@hebcal/hdate` | 0.23.3 | **GPL-2.0-or-later** | dependency of core and learning |
+| `@hebcal/learning` | 6.13.2 | BSD-2-Clause | Daf, Mishnah, Tanya, Rambam, Sefer Hamitzvos, Tehillim cycles (imports the two GPL packages) |
+| `@hebcal/noaa` | 0.12.4 | **LGPL-2.1** | dependency of core (zmanim; unused by us) |
+| `quick-lru` / `temporal-polyfill` / `temporal-spec` | 8.0.0 / 1.0.9 / 1.0.1 | MIT / MIT / Apache-2.0 | transitive |
+
+Repo today: no calendar dependency; `scheduled-mail-calendar.ts` uses only the built-in `Intl` Hebrew calendar (dates only).
+
+**Import boundary.** Only server code imports `@hebcal/*`: `src/lib/today-learning/schedule.ts` and the server component `TodayLearning.tsx` (Hebrew numerals). The page is a server component; nothing in a `"use client"` file imports them (`TodayZone.tsx` is the only client file in this feature and imports nothing from Hebcal). Hebcal's code is never sent to a browser; only the rendered HTML is.
+
+**Distribution implications.** GPLv2 and LGPL attach to *distributing* the software (shipping it to others, bundling it into an app, open-sourcing the combined work). They are not triggered by running it on our server and serving pages (neither is AGPL). So the current deployment (Vercel, server-only, private repository) does not distribute Hebcal. This changes if the project is ever open-sourced, packaged, or delivered to a third party, or if any Hebcal import moves into client code.
 
 | Option | Licence exposure | Correctness risk | Effort |
 |---|---|---|---|
-| A. Hebcal, server-side only (built) | GPLv2 is triggered by *distributing* the code, not by serving pages (it is not AGPL). Safe while Hebcal runs only on the server and the app is never shipped as a distributed package. Hebcal's code never reaches a browser: the engine is a server-only module and the panel is a server component | Lowest: maintained, covers every cycle, our 29 tests pin its output to Chabad.org's | Done |
-| B. Built-in `Intl` Hebrew calendar + our own cycle code | None | Medium: Intl gives Hebrew dates and month lengths, but Daf/Mishnah/Rambam/Sefer Hamitzvos/Tanya need data tables (Tanya differs by year type) that would be re-derived | Several days plus a verification pass |
-| C. `@hebcal/learning` data copied under BSD-2 + own date maths | Low (BSD data, attribution kept) | Medium: the tables are copied, the sedra/year-type logic is ours | 1-2 days |
+| A. Hebcal, server-side only (built) | Not triggered while server-only | Lowest; our 37 tests pin its output to Chabad.org | Done |
+| B. Built-in `Intl` Hebrew calendar + own cycle code | None | Medium: cycle tables (Tanya differs by year type, Rambam, Sefer Hamitzvos) must be re-derived | Several days plus verification |
+| C. Copy `@hebcal/learning` data (BSD-2) + own date maths | Low | Medium | 1-2 days |
 
-**Recommendation: keep A.** The GPL only matters if the code is distributed, and it is not. Conditions, all already true or cheap to keep true: (1) the import stays in server-only modules (a lint or review rule: no `@hebcal/*` import from a `"use client"` file); (2) versions are pinned by `package-lock.json`; (3) `scripts/test-today-learning.mjs` stays the safety net, so a later swap to B or C can be proven identical date by date; (4) if the project is ever distributed (open-sourced, an app bundle, a customer deployment), re-check. This is an engineering reading, not legal advice; a short counsel check is reasonable before the public launch of the panel.
+**Recommendation: keep A**, with the tests as the safety net for a later swap to B or C.
+
+**Production release requirement (kept open):** a licensing review (counsel or Zalman's decision) before the panel is publicly activated. This PR does not activate anything; the Learning Center flag is unchanged.
+
+## Calendar verification matrix
+
+"Chabad.org" = Daily Study page read in a real browser on 2026-12-17 (13 dates, `scripts/test-today-learning.mjs`); "tested" = automated test in this PR.
+
+| Program | Source | Verified against | Status in panel |
+|---|---|---|---|
+| Chumash (parsha + weekday portion) | Hebcal Sedra, Israel or diaspora | Chabad.org 13 dates incl. Erev Pesach and Shavuos II; Israel vs diaspora 12 and 19 Jun 2027 (tested) | shown for ordinary weeks and Pesach/Shavuos weeks; **no portion** on Yom Tov days, combined parshiyot, Tishrei weeks (Chabad.org link) |
+| Tehillim monthly | Hebcal | Chabad.org 13 dates; all 30 days; every month type for 5 and 6 years incl. 29/30-day, Adar I/II; 29-day month always 140-150 (tested) | shown |
+| Tehillim weekly | Fixed table | tiling 1-150 only | **gated** |
+| Tanya | Hebcal | Chabad.org chapter and part, 13 dates; leap-year Adar II (tested) | shown |
+| Rambam 1 chapter | Hebcal | Chabad.org 13 dates; Oaths to Vows boundary (tested) | shown |
+| Rambam 3 chapters | Hebcal | Chabad.org 13 dates; two-book days kept in source order; restart 8 Jan 2027 (tested) | shown |
+| Sefer Hamitzvos | Hebcal | Chabad.org day number and mitzvos on 13 dates; publisher order, introductions, consecutive repeats, 339-day cycle (tested) | shown |
+| Hayom Yom | Hebrew date only | Chabad.org serves the 5703 entry for the same Hebrew day (2026-12-17 report); Adar/30-day-month rules unverified | **gated** |
+| Daf Yomi | Hebcal | Sefaria dates; Niddah 73 on 7 Jun 2027, Berachos 2 on 8 Jun 2027 (tested) | shown |
+| Mishnah Yomi | Hebcal | one date; two mishnayos (tested) | shown |
+
+The first screenshots I posted showed weekly Tehillim and Hayom Yom because the gating had not been added yet; there is no preview-only override. Since the gating commit they are hidden, in code and in the screenshots.
+
+## Program links
+
+Per row, in this order: (1) an exact Chabad.org leaf from the Library's verified table (`chabad-structures.json`, through `deriveChabadLink`): Tehillim (the first psalm of the day's range), Tanya (Likkutei Amarim, Shaar Hayichud, Iggeres Hateshuvah chapters), Daf Yomi (the daf's first amud), Mishnah Yomi (the chapter, when both mishnayos share one); (2) Hebcal's Sefaria or dafyomi.org link (Daf Yomi: Kinnim, Midos, Shekalim; Mishnah Yomi: Yadayim, Oktzin, Eduyos, Middos and any two-chapter day); (3) the group's "Open on Chabad.org" link to the dated Daily Study page. Rambam, Sefer Hamitzvos and Chumash have no verified per-day leaf, so they use the group link. The exact reference is always shown as text. No Library resource records are created.
 
 ## Chabad.org checks for Dot and Claude Code Local
 

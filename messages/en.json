@@ -1158,13 +1158,13 @@
   },
   "TodayLearning": {
     "title": "Today's Learning",
-    "tehillimMonthly": "Tehillim, monthly cycle",
-    "tehillimWeekly": "Tehillim, weekly cycle",
+    "tehillimMonthly": "Tehillim — Monthly",
+    "tehillimWeekly": "Tehillim — Weekly",
     "hayomYom": "Hayom Yom",
-    "rambam1": "Rambam, 1 chapter",
-    "rambam3": "Rambam, 3 chapters",
+    "rambam1": "Rambam — 1 Chapter",
+    "rambam3": "Rambam — 3 Chapters",
     "seferHamitzvos": "Sefer Hamitzvos",
-    "talmud": "Talmud",
+    "talmud": "Gemara & Mishnah",
     "mishnahYomi": "Mishnah Yomi",
     "portion": "portion {n}",
     "psalms": "Psalms {from}–{to}",
@@ -1174,13 +1174,14 @@
     "dayOfCycle": "Day {n} of 339",
     "positive": "Positive commandments {list}",
     "negative": "Negative commandments {list}",
-    "openChabad": "Open today's study on Chabad.org",
+    "openChabad": "Open on Chabad.org",
     "yomTovChumash": "Yom Tov: see Chabad.org for today's Chumash",
-    "footnote": "Each day follows the date where you are. Your location and time zone are in Settings.",
+    "footnote": "The date follows the time zone saved in your settings. Whether you follow the Israel or the Outside Israel learning calendar is a separate setting.",
     "unavailable": "Today's learning is not available right now.",
     "zonePrompt": "Showing today's date for {zone}. Save it as your time zone?",
     "zoneSave": "Save time zone",
     "zoneNotNow": "Not now",
-    "zoneFailed": "Could not save. You can set your time zone in Settings."
+    "zoneFailed": "Could not save. You can set your time zone in Settings.",
+    "psalmOne": "Psalm {n}"
   }
 }

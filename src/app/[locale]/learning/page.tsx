@@ -15,6 +15,9 @@ import TodayLearning from "@/components/learning/TodayLearning";
 import TodayZone from "@/components/learning/TodayZone";
 import { civilDateIn, scheduleFor, type TodaySchedule } from "@/lib/today-learning/schedule";
 import { parseDateParam } from "@/lib/today-learning/zone";
+import { programLinks, type ProgramLinks } from "@/lib/today-learning/links";
+import { loadLibrary } from "@/lib/library/data";
+import { LIVE } from "@/lib/library/livestructures";
 
 type Props = { params: Promise<{ locale: string }>; searchParams?: Promise<{ d?: string | string[] }> };
 
@@ -80,6 +83,11 @@ export default async function LearningOverview({ params, searchParams }: Props) 
     console.error("today's learning failed", error instanceof Error ? error.message : "unknown");
   }
 
+  // Exact Chabad.org destinations from the Library's verified tables; anything not in them falls back to the publisher's page.
+  const noLinks: ProgramLinks = { tehillimMonthly: null, tehillimWeekly: null, tanya: null, dafYomi: null, mishnahYomi: null };
+  const lib = loadLibrary();
+  const links = today && lib ? programLinks({ works: lib.projection.works, chabad: LIVE.chabad, withdrawn: lib.withdrawn }, today) : noLinks;
+
   const statuses = { saved: t("statusSaved"), learning: t("statusLearning"), done: t("statusDone") };
   const entry = (row: ShelfRow) => describeRow(row, projection, locale, t);
   const resuming = continueLearning(shelf).map((r) => ({ row: r, e: entry(r) }));
@@ -142,7 +150,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
         ) : null}
         <div className="mt-5">
           {today ? (
-            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" />
+            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" links={links} />
           ) : (
             <p className={card}>{tz("unavailable")}</p>
           )}

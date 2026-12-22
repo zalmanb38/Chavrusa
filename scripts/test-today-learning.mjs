@@ -4,6 +4,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import ts from "typescript";
+import { loadLib } from "./library-ts.mjs";
 import { PROGRAM_STATUS, scheduleFor, civilDateIn, chabadDailyStudyUrl, hdateOf, isCivilDate } from "../src/lib/today-learning/schedule.ts";
 
 const tehillimTables = JSON.parse(readFileSync(new URL("./fixtures/today-learning-tehillim.json", import.meta.url), "utf8"));
@@ -298,4 +300,54 @@ test("Monthly Tehillim in a 29-day month combines 29 and 30 (140-150) every time
     if (s.hebrewDate.day === 30) assert.deepEqual([s.tehillimMonthly.from, s.tehillimMonthly.to], [145, 150]);
   }
   assert.ok(short >= 25 && long >= 25, `${short} short, ${long} long months seen`);
+});
+
+// ---- exact program links (src/lib/today-learning/links.ts) ----
+const linksSrc = ts.transpileModule(readFileSync(new URL("../src/lib/today-learning/links.ts", import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const linksMod = { exports: {} };
+new Function("module", "exports", "require", linksSrc)(linksMod, linksMod.exports, (id) => loadLib(id.replace("../library/", "")));
+const { programLinks, bavliWorkId, mishnahWorkId } = linksMod.exports;
+const catalogue = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
+const chabadTable = JSON.parse(readFileSync(new URL("../src/content/library/chabad-structures.json", import.meta.url), "utf8"));
+const ctx = { works: catalogue.works, chabad: chabadTable, withdrawn: [] };
+const walk = (days, fn) => { for (let i = 0; i < days; i++) { const d = new Date(2026, 11, 22 + i, 12); fn(scheduleFor({ y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }, "diaspora")); } };
+
+test("program links: Chabad.org leaf pages from the Library's verified table, never a guessed address", () => {
+  const s = scheduleFor(civil("2026-12-17"), "diaspora");
+  const l = programLinks(ctx, s);
+  for (const url of Object.values(l).filter(Boolean)) assert.match(url, /^https:\/\/www\.chabad\.org\/torah-texts\/\d+$/);
+  assert.ok(l.tehillimMonthly && l.tanya && l.dafYomi && l.mishnahYomi);
+  // The Tehillim link is psalm 39 (first of 39-43): the table's leaf for chapter 39.
+  assert.equal(l.tehillimMonthly, `https://www.chabad.org/torah-texts/${chabadTable.works.W0027.ids[38]}`);
+  // Tanya Likkutei Amarim chapter 6.
+  assert.equal(l.tanya, `https://www.chabad.org/torah-texts/${chabadTable.works.W0140.sections["Likutei Amarim"][5]}`);
+  // Daf Yomi Arachin 30 -> amud a of Arachin.
+  assert.equal(l.dafYomi, `https://www.chabad.org/torah-texts/${chabadTable.works[bavliWorkId(ctx.works, s.dafYomi.tractate.hebrew)].ids["30a"]}`);
+});
+
+test("program links: no link when the verified table has no leaf, so the page falls back to the publisher's page", () => {
+  assert.equal(programLinks({ ...ctx, chabad: { schema: "chavrusa-library-chabad-1", provider: "Chabad.org", works: {} } }, scheduleFor(civil("2026-12-17"), "diaspora")).dafYomi, null);
+  assert.equal(programLinks({ ...ctx, works: [] }, scheduleFor(civil("2026-12-17"), "diaspora")).tehillimMonthly, null);
+  // Tanya parts 4 and 5 are not in the table.
+  let seen = false;
+  walk(400, (s) => { if (s.tanya.part >= 4) { seen = true; assert.equal(programLinks(ctx, s).tanya, null); } });
+  assert.ok(seen);
+});
+
+test("program links: every Bavli tractate Daf Yomi visits maps to one Library work, except the three the Library does not hold", () => {
+  const missing = new Set();
+  walk(2800, (s) => { if (!bavliWorkId(ctx.works, s.dafYomi.tractate.hebrew)) missing.add(s.dafYomi.tractate.latin); });
+  assert.deepEqual([...missing].sort(), ["Kinnim", "Midos", "Shekalim"]);
+});
+
+test("program links: Mishnah Yomi tractates map to Library works except four (those fall back to Sefaria)", () => {
+  const missing = new Set();
+  walk(2200, (s) => s.mishnahYomi.forEach((m) => { if (!mishnahWorkId(ctx.works, m.tractate.hebrew)) missing.add(m.tractate.latin); }));
+  assert.deepEqual([...missing].sort(), ["Eduyos", "Middos", "Oktzin", "Yadayim"]);
+});
+
+test("a psalm range never has identical start and end", () => {
+  walk(3000, (s) => {
+    for (const r of [s.tehillimMonthly, s.tehillimWeekly]) if (r.fromVerse === undefined) assert.ok(r.from < r.to, `${r.from}-${r.to}`);
+  });
 });

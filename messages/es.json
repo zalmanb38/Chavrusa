@@ -1158,14 +1158,14 @@
   },
   "TodayLearning": {
     "title": "El estudio de hoy",
-    "tehillimMonthly": "Tehilim, ciclo mensual",
-    "tehillimWeekly": "Tehilim, ciclo semanal",
+    "tehillimMonthly": "Tehillim – ciclo mensual",
+    "tehillimWeekly": "Tehillim – ciclo semanal",
     "hayomYom": "Hayom Yom",
-    "rambam1": "Rambam, 1 capítulo",
-    "rambam3": "Rambam, 3 capítulos",
+    "rambam1": "Rambam – 1 capítulo",
+    "rambam3": "Rambam – 3 capítulos",
     "seferHamitzvos": "Sefer Hamitzvos",
-    "talmud": "Talmud",
-    "mishnahYomi": "Mishná Iomi",
+    "talmud": "Guemará y Mishná",
+    "mishnahYomi": "Mishná Yomi",
     "portion": "porción {n}",
     "psalms": "Salmos {from}–{to}",
     "psalmVerses": "Salmo {psalm}:{from}–{to}",
@@ -1174,13 +1174,14 @@
     "dayOfCycle": "Día {n} de 339",
     "positive": "Mandamientos positivos {list}",
     "negative": "Mandamientos negativos {list}",
-    "openChabad": "Abrir el estudio de hoy en Chabad.org",
+    "openChabad": "Estudiar en Chabad.org",
     "yomTovChumash": "Yom Tov: consulte Chabad.org para el Jumash de hoy",
-    "footnote": "Cada día sigue la fecha del lugar donde estás. Tu ubicación y tu zona horaria están en Ajustes.",
+    "footnote": "La fecha sigue la zona horaria guardada en tus ajustes. Elegir el calendario de estudio de Israel o de fuera de Israel es un ajuste aparte.",
     "unavailable": "El estudio de hoy no está disponible en este momento.",
     "zonePrompt": "Mostrando la fecha de hoy para {zone}. ¿Guardarla como tu zona horaria?",
     "zoneSave": "Guardar zona horaria",
     "zoneNotNow": "Ahora no",
-    "zoneFailed": "No se pudo guardar. Puedes elegir tu zona horaria en Ajustes."
+    "zoneFailed": "No se pudo guardar. Puedes elegir tu zona horaria en Ajustes.",
+    "psalmOne": "Salmo {n}"
   }
 }
