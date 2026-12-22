@@ -1182,6 +1182,8 @@
     "answerTitle": "AI-written guide",
     "backgroundTitle": "General background (written by the AI, not from the sources)",
     "questionsTitle": "Review questions (written by the AI)",
-    "reminder": "Learn from the original sources, and talk it through with your chavrusa."
+    "reminder": "Learn from the original sources, and talk it through with your chavrusa.",
+    "modeSeder": "Prepare a seder",
+    "modeChazarah": "Plan chazarah (review)"
   }
 }

@@ -32,3 +32,6 @@ Delete `AI_CHAVRUSA_ALLOWED_MEMBER_IDS` and redeploy. The privacy and terms line
 
 ## Privacy summary
 Sent to Anthropic per question: the typed question, the optional chapter or reference, the language, the chosen mode and level, and the matching Torah Library catalogue entries. Not sent: name, email, profile, member id. Stored by Chavrusa Link: only the member's agreement, counts and cost (no question or answer text), deleted with the account. The consent screen and privacy page already say this in four languages.
+
+## Restricted pilot without any AI spend (demo mode)
+To review the whole screen, limits and citations before any provider exists: in a Vercel Preview set `AI_CHAVRUSA_ENABLED=true`, `AI_CHAVRUSA_PROVIDER=demo`, `AI_CHAVRUSA_MONTHLY_CAP_USD=20`, `AI_CHAVRUSA_PRICE_IN_PER_MTOK=0.10`, `AI_CHAVRUSA_PRICE_OUT_PER_MTOK=0.50` and `AI_CHAVRUSA_ALLOWED_MEMBER_IDS=<your member id>`. No API key is needed and no network call is made. Answers are labelled "[Demo: no AI was used]", are built from the real catalogue sources, and go through the real consent, limits and cost ledger (cost is a tiny number, no money is spent). Demo refuses to start without the allow-list. Switch to real answers later by removing `AI_CHAVRUSA_PROVIDER` and adding the key.

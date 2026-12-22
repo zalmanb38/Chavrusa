@@ -174,7 +174,7 @@ test("the route gates on the flag before touching session, body or library", () 
   const src = readFileSync(new URL("../src/app/api/ai-chavrusa/route.ts", import.meta.url), "utf8");
   const gate = src.indexOf("availability(process.env)");
   assert.ok(gate > 0);
-  for (const later of ["createClient()", "request.json", "loadLibrary()", "anthropicProvider(", "createAdminClient()"]) {
+  for (const later of ["createClient()", "request.text", "loadLibrary()", "anthropicProvider(", "createAdminClient()"]) {
     assert.ok(src.indexOf(later, src.indexOf("export async function POST")) > gate, later);
   }
   assert.match(src, /if \(!gate\.enabled\) return NextResponse\.json\(\{ error: "not_found" \}, \{ status: 404 \}\)/);
@@ -257,5 +257,37 @@ test("private-evaluation allow-list: unset means everyone, set means only those 
   assert.equal(cfg.memberAllowed(junk, A), false, "an unreadable list fails closed");
   const src = readFileSync(new URL("../src/app/api/ai-chavrusa/route.ts", import.meta.url), "utf8");
   assert.ok(src.indexOf("memberAllowed(gate.config, user.id)") > src.indexOf("auth.getUser()"));
-  assert.ok(src.indexOf("memberAllowed(gate.config, user.id)") < src.indexOf("request.json"));
+  assert.ok(src.indexOf("memberAllowed(gate.config, user.id)") < src.indexOf("request.text"));
+});
+
+test("seder and chazarah modes, language/role-aware retrieval and the offline demo provider", async () => {
+  assert.equal(guard.parseMode("seder"), "seder");
+  assert.equal(guard.parseMode("chazarah"), "chazarah");
+  const demo = prov.demoProvider();
+  const r = await answer.answerQuestion({ ...base(demo, memoryStore(), work.title), mode: "chazarah", level: "intermediate" });
+  assert.equal(r.status, "ok");
+  assert.ok(r.questions.length >= 3);
+  assert.match(r.answer, /Demo: no AI was used/);
+  assert.ok(r.citations.length >= 1);
+  const he = await answer.answerQuestion({ ...base(demo, memoryStore(), work.title), locale: "he", mode: "seder" });
+  assert.match(he.answer, /דמו/);
+  assert.ok(he.questions.length >= 1);
+  const noQ = await answer.answerQuestion({ ...base(prov.mockProvider(() => JSON.stringify({ answer: "x", citations: ["S1"] })), memoryStore(), work.title), mode: "chazarah" });
+  assert.equal(noQ.status, "no_sources");
+  // sources carry language and role; the member's language is ranked first
+  const retrieval = load("ai-chavrusa/retrieval");
+  const srcs = retrieval.retrieveSources(synthetic, index, work.title, undefined, "en");
+  assert.ok(srcs.every((s) => "language" in s && "role" in s));
+});
+
+test("the offline demo needs the allow-list and never runs open to all members", () => {
+  const env = { ...GOOD, AI_CHAVRUSA_PROVIDER: "demo" };
+  delete env.ANTHROPIC_API_KEY;
+  assert.equal(cfg.availability(env).reason, "demo_needs_allow_list");
+  assert.equal(cfg.availability({ ...env, AI_CHAVRUSA_ALLOWED_MEMBER_IDS: "junk" }).reason, "demo_needs_allow_list");
+  const ok = cfg.availability({ ...env, AI_CHAVRUSA_ALLOWED_MEMBER_IDS: "11111111-1111-4111-8111-111111111111", NODE_ENV: "production" });
+  assert.equal(ok.enabled, true);
+  assert.equal(ok.config.provider, "demo");
+  const route = readFileSync(new URL("../src/app/api/ai-chavrusa/route.ts", import.meta.url), "utf8");
+  assert.match(route, /raw\.length > 4000/);
 });

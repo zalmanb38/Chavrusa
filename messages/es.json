@@ -1182,6 +1182,8 @@
     "answerTitle": "Guía escrita por la IA",
     "backgroundTitle": "Contexto general (escrito por la IA, no proviene de las fuentes)",
     "questionsTitle": "Preguntas de repaso (escritas por la IA)",
-    "reminder": "Estudia en las fuentes originales y coméntalas con tu chavrusa."
+    "reminder": "Estudia en las fuentes originales y coméntalas con tu chavrusa.",
+    "modeSeder": "Preparar un séder",
+    "modeChazarah": "Planificar el repaso (jazará)"
   }
 }
