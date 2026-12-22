@@ -3,7 +3,7 @@ import type { LegalContent } from "@/lib/legal";
 export const en: LegalContent = {
   privacy: {
     title: "Privacy Policy",
-    lastUpdated: "Last updated: December 18, 2026",
+    lastUpdated: "Last updated: December 22, 2026",
     blocks: [
       {
         type: "p",
@@ -41,6 +41,10 @@ export const en: LegalContent = {
       },
       {
         type: "p",
+        text: "**Advertising and referrals.** We keep aggregate monthly totals of visits through our advertisements and of completed registrations by source. The totals contain no names, and we do not record which member came from which advertisement. We do not use cookies for this. Instead, your browser remembers which advertisement you opened, in that tab only and for no more than 24 hours. If you register by email, your browser also keeps the source for up to 24 hours, so that your registration can be counted when you open the confirmation link. That note is erased once your registration is counted. Any note that has passed its 24 hours is no longer used, and is erased the next time you open a page on our site. To avoid counting a registration twice, we record that the account was counted, but not its source. We delete that record once the account is more than 8 days old, the next time our totals are updated.",
+      },
+      {
+        type: "p",
         text: "**We do not collect:** precise GPS location (only the city/neighborhood you type in), payment information (unless/until a paid or donation feature is added, at which point this policy will be updated), or government ID numbers.",
       },
 
@@ -60,7 +64,7 @@ export const en: LegalContent = {
       },
       {
         type: "p",
-        text: "We do not sell your personal information, and we do not use your data for advertising.",
+        text: "We do not sell your personal information, and we do not use it to target advertising. We measure our own advertisements only through the aggregate totals described in section 1.",
       },
 
       { type: "h2", text: "3. Who Can See Your Information" },

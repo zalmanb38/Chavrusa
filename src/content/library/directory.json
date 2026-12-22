@@ -1,0 +1,368 @@
+{
+  "_note": "Torah Learning Websites & Apps directory. Link-only: every entry opens the publisher's own site. Not catalogue records and not Sefarim. relationship is 'external' for every entry; it may become 'partner' only with written confirmation from the owner, recorded in confirmedBy. URLs verified in a browser on 2026-12-22 (HebrewBooks answered only a Cloudflare page; Zajac URL resolves to his Chabad.org author page).",
+  "entries": [
+    {
+      "id": "W-insidechassidus",
+      "kind": "website",
+      "name": "Inside Chassidus",
+      "url": "https://insidechassidus.org",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Audio classes on Chassidus for every level.",
+        "he": "שיעורי אודיו בחסידות לכל הרמות.",
+        "fr": "Cours audio de Hassidout pour tous les niveaux.",
+        "es": "Clases en audio de Jasidut para todos los niveles."
+      }
+    },
+    {
+      "id": "W-theyeshiva",
+      "kind": "website",
+      "name": "TheYeshiva.net",
+      "url": "https://www.theyeshiva.net",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Classes by Rabbi YY Jacobson.",
+        "he": "שיעורים של הרב י״י ג׳ייקובסון.",
+        "fr": "Cours du rabbin YY Jacobson.",
+        "es": "Clases del rabino YY Jacobson."
+      }
+    },
+    {
+      "id": "W-meaningfullife",
+      "kind": "website",
+      "name": "Meaningful Life Center",
+      "url": "https://www.meaningfullife.com",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Weekly programs, masterclasses and events.",
+        "he": "תוכניות שבועיות, שיעורי אמן ואירועים.",
+        "fr": "Programmes hebdomadaires, masterclasses et événements.",
+        "es": "Programas semanales, clases magistrales y eventos."
+      }
+    },
+    {
+      "id": "W-itsgoodtoknow",
+      "kind": "website",
+      "name": "It's Good to Know",
+      "url": "https://itsgoodtoknow.org",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Talks and teachings by Rabbi Manis Friedman.",
+        "he": "הרצאות ותורות של הרב מניס פרידמן.",
+        "fr": "Conférences et enseignements du rabbin Manis Friedman.",
+        "es": "Charlas y enseñanzas del rabino Manis Friedman."
+      }
+    },
+    {
+      "id": "W-chabadorg",
+      "kind": "website",
+      "name": "Chabad.org",
+      "url": "https://www.chabad.org",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Daily study, Torah texts and classes.",
+        "he": "לימוד יומי, טקסטים של תורה ושיעורים.",
+        "fr": "Étude quotidienne, textes de Torah et cours.",
+        "es": "Estudio diario, textos de Torá y clases."
+      }
+    },
+    {
+      "id": "W-sefaria",
+      "kind": "website",
+      "name": "Sefaria",
+      "url": "https://www.sefaria.org",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "A free library of Jewish texts with translations.",
+        "he": "ספרייה חינמית של טקסטים יהודיים עם תרגומים.",
+        "fr": "Une bibliothèque gratuite de textes juifs traduits.",
+        "es": "Una biblioteca gratuita de textos judíos con traducciones."
+      }
+    },
+    {
+      "id": "W-hebrewbooks",
+      "kind": "website",
+      "name": "HebrewBooks",
+      "url": "https://hebrewbooks.org",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "A digital library of Hebrew Sefarim.",
+        "he": "ספרייה דיגיטלית של ספרים בעברית.",
+        "fr": "Une bibliothèque numérique de Sefarim en hébreu.",
+        "es": "Una biblioteca digital de Sefarim en hebreo."
+      }
+    },
+    {
+      "id": "W-torahanytime",
+      "kind": "website",
+      "name": "TorahAnytime",
+      "url": "https://torahanytime.com",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Audio and video shiurim by many teachers.",
+        "he": "שיעורי אודיו ווידאו מהרבה מרצים.",
+        "fr": "Cours audio et vidéo de nombreux enseignants.",
+        "es": "Clases en audio y video de muchos maestros."
+      }
+    },
+    {
+      "id": "W-alldaf",
+      "kind": "website",
+      "name": "All Daf",
+      "url": "https://alldaf.org",
+      "subjects": [
+        "Gemara"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Daf Yomi study with shiurim and tools.",
+        "he": "לימוד דף יומי עם שיעורים וכלים.",
+        "fr": "Étude du Daf Yomi avec cours et outils.",
+        "es": "Estudio del Daf Yomi con clases y herramientas."
+      }
+    },
+    {
+      "id": "W-allmishnah",
+      "kind": "website",
+      "name": "All Mishnah",
+      "url": "https://allmishnah.org",
+      "subjects": [
+        "Mishnah"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "An online resource for studying Mishnah.",
+        "he": "מקור מקוון ללימוד משנה.",
+        "fr": "Une ressource en ligne pour étudier la Michna.",
+        "es": "Un recurso en línea para estudiar Mishná."
+      }
+    },
+    {
+      "id": "W-shulchanaruchharav",
+      "kind": "website",
+      "name": "ShulchanAruchHaRav.com",
+      "url": "https://www.shulchanaruchharav.com",
+      "subjects": [
+        "Halacha"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "The Shulchan Aruch HaRav online.",
+        "he": "שולחן ערוך הרב באינטרנט.",
+        "fr": "Le Choulhan Aroukh HaRav en ligne.",
+        "es": "El Shulján Aruj HaRav en línea."
+      }
+    },
+    {
+      "id": "A-alldaf",
+      "kind": "app",
+      "name": "All Daf",
+      "url": "https://apps.apple.com/us/app/all-daf/id1480151101",
+      "subjects": [
+        "Gemara"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Mobile app for All Daf.",
+        "he": "אפליקציה לנייד של All Daf.",
+        "fr": "Application mobile pour All Daf.",
+        "es": "App móvil de All Daf."
+      }
+    },
+    {
+      "id": "A-allmishnah",
+      "kind": "app",
+      "name": "All Mishnah",
+      "url": "https://apps.apple.com/us/app/all-mishnah/id1598932850",
+      "subjects": [
+        "Mishnah"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Mobile app for All Mishnah.",
+        "he": "אפליקציה לנייד של All Mishnah.",
+        "fr": "Application mobile pour All Mishnah.",
+        "es": "App móvil de All Mishnah."
+      }
+    },
+    {
+      "id": "A-insidechassidus",
+      "kind": "app",
+      "name": "Inside Chassidus",
+      "url": "https://apps.apple.com/us/app/inside-chassidus/id1485498089",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Mobile app for Inside Chassidus classes.",
+        "he": "אפליקציה לנייד לשיעורי Inside Chassidus.",
+        "fr": "Application mobile pour les cours d'Inside Chassidus.",
+        "es": "App móvil para las clases de Inside Chassidus."
+      }
+    },
+    {
+      "id": "A-theyeshiva",
+      "kind": "app",
+      "name": "TheYeshiva (Rabbi YY Jacobson)",
+      "url": "https://apps.apple.com/us/app/theyeshiva-rabbi-yy-jacobson/id6743551778",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Mobile app for Rabbi YY Jacobson's classes.",
+        "he": "אפליקציה לנייד לשיעורי הרב י״י ג׳ייקובסון.",
+        "fr": "Application mobile pour les cours du rabbin YY Jacobson.",
+        "es": "App móvil para las clases del rabino YY Jacobson."
+      }
+    },
+    {
+      "id": "T-paltiel",
+      "kind": "teacher",
+      "name": "Rabbi Yossi Paltiel",
+      "url": "https://insidechassidus.org",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Chassidus classes at Inside Chassidus.",
+        "he": "שיעורי חסידות ב־Inside Chassidus.",
+        "fr": "Cours de Hassidout sur Inside Chassidus.",
+        "es": "Clases de Jasidut en Inside Chassidus."
+      }
+    },
+    {
+      "id": "T-yyjacobson",
+      "kind": "teacher",
+      "name": "Rabbi YY Jacobson",
+      "url": "https://www.theyeshiva.net",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Classes at TheYeshiva.net.",
+        "he": "שיעורים ב־TheYeshiva.net.",
+        "fr": "Cours sur TheYeshiva.net.",
+        "es": "Clases en TheYeshiva.net."
+      }
+    },
+    {
+      "id": "T-simonjacobson",
+      "kind": "teacher",
+      "name": "Rabbi Simon Jacobson",
+      "url": "https://www.meaningfullife.com/rabbi-simon-jacobson/",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Teachings and programs at the Meaningful Life Center.",
+        "he": "תורות ותוכניות ב־Meaningful Life Center.",
+        "fr": "Enseignements et programmes du Meaningful Life Center.",
+        "es": "Enseñanzas y programas del Meaningful Life Center."
+      }
+    },
+    {
+      "id": "T-friedman",
+      "kind": "teacher",
+      "name": "Rabbi Manis Friedman",
+      "url": "https://itsgoodtoknow.org",
+      "subjects": [
+        "Chabad Chassidus"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Talks and teachings on It's Good to Know.",
+        "he": "הרצאות ותורות ב־It's Good to Know.",
+        "fr": "Conférences et enseignements sur It's Good to Know.",
+        "es": "Charlas y enseñanzas en It's Good to Know."
+      }
+    },
+    {
+      "id": "T-zajac",
+      "kind": "teacher",
+      "name": "Rabbi Avraham Zajac",
+      "url": "https://www.chabad.org/k20375",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Daily Gemara, Rambam and Shulchan Aruch shiurim on Chabad.org.",
+        "he": "שיעורים יומיים בגמרא, ברמב״ם ובשולחן ערוך ב־Chabad.org.",
+        "fr": "Cours quotidiens de Guemara, Rambam et Choulhan Aroukh sur Chabad.org.",
+        "es": "Clases diarias de Guemará, Rambam y Shulján Aruj en Chabad.org."
+      }
+    },
+    {
+      "id": "P-shaschabura",
+      "kind": "program",
+      "name": "Shas Chabura",
+      "url": "https://shaschabura.com",
+      "subjects": [
+        "Gemara"
+      ],
+      "relationship": "external",
+      "approved": true,
+      "desc": {
+        "en": "Learn Shas and review it at set intervals so it stays with you.",
+        "he": "לימוד ש״ס וחזרה במרווחי זמן קבועים כדי לזכור.",
+        "fr": "Étudier le Chass et le réviser à intervalles réguliers pour le retenir.",
+        "es": "Estudiar el Shas y repasarlo a intervalos fijos para recordarlo."
+      }
+    },
+    {
+      "id": "O-dirshu",
+      "kind": "organization",
+      "name": "Dirshu",
+      "url": "https://www.dirshu.co.il",
+      "subjects": [],
+      "relationship": "external",
+      "approved": true,
+      "hebrew": "דרשו",
+      "desc": {
+        "en": "Torah learning programs and daily shiurim.",
+        "he": "תוכניות לימוד תורה ושיעורים יומיים.",
+        "fr": "Programmes d'étude de la Torah et cours quotidiens.",
+        "es": "Programas de estudio de Torá y clases diarias."
+      }
+    }
+  ]
+}

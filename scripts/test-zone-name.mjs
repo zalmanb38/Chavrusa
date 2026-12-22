@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
 import { loadTs } from "./ts-modules.mjs";
 
-const { friendlyTimeZone } = loadTs(new URL("../src/lib/learning-center/zone-name.ts", import.meta.url).pathname);
+const { friendlyTimeZone } = loadTs(fileURLToPath(new URL("../src/lib/learning-center/zone-name.ts", import.meta.url)));
 
 test("time zones read as place names, not region paths", () => {
   assert.equal(friendlyTimeZone("America/New_York"), "New York");

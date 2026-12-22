@@ -138,7 +138,7 @@ export default function PhoneVerification({
 
   if (verified && hasNumber && !changing) {
     return (
-      <fieldset className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4">
+      <fieldset className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-3">
         {/* The same shape as the unverified card, with the tag answering
             the other way: the heading says what this is, the tag says
             where it stands. */}
@@ -177,7 +177,7 @@ export default function PhoneVerification({
   }
 
   return (
-    <fieldset className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4">
+    <fieldset className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-3">
       <legend className="flex flex-wrap items-center gap-2 px-1 text-sm font-medium">
         {/* While a number is a requirement the heading names the step to
             do; while it is optional there is no step, only a field, so
@@ -218,7 +218,7 @@ export default function PhoneVerification({
             as two different things. Kept for screen readers either way,
             since the inputs need a label of their own. */}
         <span className={PHONE_VERIFICATION_REQUIRED ? undefined : "sr-only"}>
-          {t("phoneLabel")} {PHONE_VERIFICATION_REQUIRED && <RequiredMark />}
+          {PHONE_VERIFICATION_REQUIRED && <RequiredMark />} {t("phoneLabel")}
         </span>
         <div className="flex gap-2" dir="ltr">
           <label className="sr-only" htmlFor="phone-country">

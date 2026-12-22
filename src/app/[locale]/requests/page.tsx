@@ -24,6 +24,7 @@ import { signedPhotoUrl, type ProfilePhoto } from "@/lib/photos";
 import RequestedSubjects from "@/components/RequestedSubjects";
 import UserText from "@/components/UserText";
 import { askedAgo } from "@/lib/asked-ago";
+import WithdrawRequestButton from "@/components/WithdrawRequestButton";
 
 interface ProfileSummary {
   id: string;
@@ -174,6 +175,9 @@ function QuietHead({ title, count }: { title: string; count: number | null }) {
 }
 
 /** One line in the quiet strip: who, and the one thing to know about it. */
+const waitingDays = (createdAt: string) =>
+  (Date.now() - new Date(createdAt).getTime()) / 86_400_000;
+
 function QuietRow({
   children,
   trailing,
@@ -572,7 +576,14 @@ export default async function RequestsPage({
                 {outgoingRows.map((row) => (
                   <QuietRow
                     key={row.id}
-                    below={<RequestedSubjects variant="outgoing" topics={row.topics} />}
+                    below={
+                      <>
+                        <RequestedSubjects variant="outgoing" topics={row.topics} />
+                        {row.status === "pending" && waitingDays(row.created_at) >= 21 && (
+                          <p className="pt-1 text-[13px] text-muted">{t("noReplyHint")}</p>
+                        )}
+                      </>
+                    }
                     trailing={
                       row.status === "admin_resolved" ? (
                         <>
@@ -580,7 +591,10 @@ export default async function RequestsPage({
                           <RemoveResolvedRequestButton requestId={row.id} />
                         </>
                       ) : (
-                        <span>{t("pending")}</span>
+                        <>
+                          <span>{t("pending")}</span>
+                          <WithdrawRequestButton requestId={row.id} />
+                        </>
                       )
                     }
                   >

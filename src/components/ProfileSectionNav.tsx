@@ -41,35 +41,20 @@ export default function ProfileSectionNav({
     };
   }, [sections]);
 
-  // Keep the active chip visible in the phone bar.
-  useEffect(() => {
-    document
-      .querySelector<HTMLElement>(`[data-chip="${active}"]`)
-      ?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [active]);
-
   return (
     <nav aria-label={t("label")} className="max-lg:sticky max-lg:top-[65px] max-lg:z-10">
-      {/* Phone: one scrolling row of chips, pinned under the site bar. */}
-      <ul className="-mx-6 flex gap-2 overflow-x-auto border-b border-border bg-background px-6 py-2.5 sm:-mx-8 sm:px-8 lg:hidden [&::-webkit-scrollbar]:hidden">
-        {sections.map((s) => (
-          <li key={s.id} className="shrink-0">
-            <a
-              href={`#${s.id}`}
-              data-chip={s.id}
-              aria-current={active === s.id ? "true" : undefined}
-              className={`flex items-center gap-1.5 min-h-[44px] rounded-full border px-3.5 py-2 text-[13px] ${
-                active === s.id
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border"
-              }`}
-            >
-              <Mark status={s.status} onDark={active === s.id} />
-              {t(s.key)}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <select aria-label={t("label")} value={active}
+        className="min-h-11 w-full rounded-lg border border-border bg-surface px-3 text-sm lg:hidden"
+        onChange={e => {
+          const target = document.getElementById(e.target.value);
+          if (target) {
+            target.tabIndex = -1;
+            target.focus({ preventScroll: true });
+            target.scrollIntoView();
+          }
+        }}>
+        {sections.map(s => <option key={s.id} value={s.id}>{t(s.key)}</option>)}
+      </select>
 
       {/* Wide: a ruled list down the side. */}
       <ul className="hidden gap-1 lg:flex lg:flex-col">

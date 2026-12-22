@@ -11,6 +11,7 @@ const TABS = [
   { href: "/admin/messages", key: "messagesTitle", queue: "messages" },
   { href: "/admin/users", key: "usersTitle", queue: null },
   { href: "/admin/blocks", key: "blocksTitle", queue: null },
+  { href: "/admin/visits", key: "visitsTitle", queue: null },
 ] as const;
 
 export interface AdminQueueCounts {
@@ -26,13 +27,13 @@ export interface AdminQueueCounts {
  * the one person who reads this area needs to know what is waiting from
  * wherever they happen to be, not after a trip back to the dashboard.
  */
-export default function AdminNav({ counts }: { counts?: AdminQueueCounts }) {
+export default function AdminNav({ counts, showVisits = false }: { counts?: AdminQueueCounts; showVisits?: boolean }) {
   const t = useTranslations("Admin");
   const pathname = usePathname();
 
   return (
     <nav className="-mx-1 flex gap-1 overflow-x-auto border-b border-border pb-px">
-      {TABS.map((tab) => {
+      {TABS.filter((tab) => tab.href !== "/admin/visits" || showVisits).map((tab) => {
         // Profile detail pages hang off the user list, so keep Users lit
         // while drilled into one.
         const active =

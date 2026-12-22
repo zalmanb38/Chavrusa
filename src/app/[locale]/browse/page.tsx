@@ -4,6 +4,7 @@ import { editionBrowsePath } from "@/lib/weekly-digest-template";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import InviteBlock from "@/components/InviteBlock";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
 import {
   LANGUAGE_CODES,
@@ -25,6 +26,7 @@ import {
   type Frequency,
   type TimeOfDay,
 } from "@/lib/profile-options";
+import { locationRequired } from "@/lib/locations";
 import { topicName } from "@/lib/topic-names";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
 import { metaFor } from "@/lib/page-metadata";
@@ -108,6 +110,7 @@ export default async function BrowsePage({
   const tMap = await getTranslations("Map");
   const tLocation = await getTranslations("Location");
   const tSuggested = await getTranslations("Suggested");
+  const tShare = await getTranslations("Share");
   // A stored value from an older subject list is shown as it was saved
   // rather than crashing the page on a missing name.
   const topicLabel = (key: string) =>
@@ -206,7 +209,7 @@ export default async function BrowsePage({
       // One literal, unsplit: PostgREST infers the row shape from the
       // string itself, and a concatenation hands back GenericStringError.
       .select(
-        "phone_verified, is_looking, country, region, city, neighborhood, topics, level, languages, study_languages, preference, frequency, time_of_day, session_length, hidden_fields",
+        "name, phone_verified, is_looking, country, region, city, neighborhood, topics, level, languages, study_languages, preference, frequency, time_of_day, session_length, hidden_fields",
       )
       .eq("id", user.id)
       .maybeSingle(),
@@ -225,6 +228,16 @@ export default async function BrowsePage({
   // the switch is on another page and its effect shows up here as silence.
   // Say it where the silence is.
   const viewerLooking = viewer?.is_looking ?? true;
+
+  // Browse hides anyone without a name, and the map can only place
+  // someone with a country and city. Say so to the person it affects.
+  const viewerIncomplete: "name" | "city" | null = !viewer
+    ? null
+    : !(viewer.name ?? "").trim()
+      ? "name"
+      : locationRequired(viewer.preference ?? "") && (!viewer.country || !viewer.city)
+        ? "city"
+        : null;
 
   // "Near me" is measured from the viewer's own city. Without one there's
   // no origin to measure from, so the option is offered but explained.
@@ -533,6 +546,20 @@ export default async function BrowsePage({
         </div>
       )}
 
+      {viewerIncomplete && (
+        <div className="mb-6 flex flex-col gap-2 border-s-2 border-brass bg-surface p-4">
+          <p className="font-semibold">
+            {t(viewerIncomplete === "name" ? "incompleteName" : "incompleteCity")}
+          </p>
+          <Link
+            href="/profile"
+            className="w-fit bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-slate-600"
+          >
+            {t("incompleteFix")}
+          </Link>
+        </div>
+      )}
+
       {/* ── Sidebar + results ──────────────────────────────────────── */}
       <div className="flex flex-col pb-16">
         {/* No filter panel in the suggested view: the suggestion is the
@@ -565,7 +592,7 @@ export default async function BrowsePage({
               defaultValue={filters.q ?? ""}
               placeholder={t("filterKeywordPlaceholder")}
               aria-label={t("filterKeyword")}
-              className="min-h-[44px] min-w-[12rem] flex-1 border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none"
+              className="min-h-[44px] w-full min-w-[12rem] border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none sm:w-auto sm:flex-1"
             />
 
             <MultiSelectFilter
@@ -781,6 +808,7 @@ export default async function BrowsePage({
                 >
                   {tSuggested("emptyCta")}
                 </Link>
+                <InviteBlock line={tShare("inviteLine")} />
               </div>
             ) : (
               <>
@@ -861,6 +889,7 @@ export default async function BrowsePage({
                   {t("widenSearch")}
                 </Link>
               )}
+              <InviteBlock line={tShare("inviteLine")} />
             </div>
           ) : mapView ? (
             <BrowseMapView

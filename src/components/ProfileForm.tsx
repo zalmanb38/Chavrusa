@@ -35,7 +35,6 @@ import type { ProfileContacts } from "@/lib/contacts";
 import LocationFields, { type LocationValue } from "@/components/LocationFields";
 import { locationRequired } from "@/lib/locations";
 import ErrorNote from "@/components/ErrorNote";
-import UsernameField from "@/components/UsernameField";
 import RequiredMark from "@/components/RequiredMark";
 import { ANCHORS } from "@/lib/profile-progress";
 
@@ -83,7 +82,8 @@ export default function ProfileForm({
   const router = useRouter();
 
   const [name, setName] = useState(initialProfile?.name ?? "");
-  const [username, setUsername] = useState(initialProfile?.username ?? "");
+  const [spokenOpen, setSpokenOpen] = useState(false);
+  const [studyOpen, setStudyOpen] = useState(false);
   const [fullName, setFullName] = useState(initialFullName);
   const [languages, setLanguages] = useState<LanguageCode[]>(
     initialProfile?.languages ?? [],
@@ -252,7 +252,6 @@ export default function ProfileForm({
     const { error: saveError } = await supabase.rpc("save_profile", {
       p_profile: {
         name,
-        username,
         languages,
         topics,
         topic_other: topics.includes(OTHER_TOPIC) ? topicOther.trim() : "",
@@ -312,8 +311,8 @@ export default function ProfileForm({
   return (
     <form
       onSubmit={handleSubmit}
-      onChangeCapture={() => { setDirty(true); setSuccess(false); }}
-      onInputCapture={() => setDirty(true)}
+      onChange={() => { setDirty(true); setSuccess(false); }}
+      onInput={() => setDirty(true)}
       onClickCapture={(e) => { if ((e.target as HTMLElement).closest("[aria-pressed], [role='checkbox'], [role='radio'], [role='switch']")) setDirty(true); }}
       className="flex flex-col gap-5"
     >
@@ -336,10 +335,10 @@ export default function ProfileForm({
             line it would be laid out as if it belonged to the Latin run
             and jump to the far end. bdi isolates it, and it stays where
             the sentence starts. */}
-        <bdi aria-hidden="true" className="text-clay">
+        {locale !== "en" && <bdi aria-hidden="true" className="text-clay">
           *
-        </bdi>{" "}
-        {t("requiredLegend")}
+        </bdi>}{" "}
+        {t("formRequiredLegend")}
       </p>
 
       {needsDisplayNamePrompt && (
@@ -356,7 +355,7 @@ export default function ProfileForm({
         someone whose circumstances change should find it where they left
         it.
       */}
-      <section id="sec-about" className="royal-card flex scroll-mt-24 flex-col gap-5 p-6">
+      <section id="sec-about" className="royal-card flex scroll-mt-24 flex-col gap-3 p-4 sm:p-5">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("about")}</h2>
       <div
         id={ANCHORS.looking}
@@ -394,7 +393,7 @@ export default function ProfileForm({
         className="flex scroll-mt-20 flex-col gap-1.5 text-sm"
       >
         <span>
-          {t("displayName")} <RequiredMark />
+          <RequiredMark /> {t("displayName")}
         </span>
         <input
           type="text"
@@ -423,19 +422,21 @@ export default function ProfileForm({
 
       </div>
 
-      <UsernameField
-        value={username}
-        onChange={setUsername}
-        inputClass={inputClass}
-      />
+
 
       <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
         <legend className="px-1 text-sm font-medium">
           {t("languagesSpoken")}
         </legend>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <button type="button" aria-expanded={spokenOpen} aria-controls="spoken-options"
+          onClick={() => setSpokenOpen(v => !v)}
+          className="flex min-h-11 items-center justify-between rounded-lg border border-border px-3 text-start text-sm md:hidden">
+          <span>{languages.map(code => tLanguages(code)).join(", ") || t("languagesSpoken")}</span>
+          <span aria-hidden="true">{spokenOpen ? "▴" : "▾"}</span>
+        </button>
+        <div id="spoken-options" className={`${spokenOpen ? "grid" : "hidden"} grid-cols-2 gap-2 md:grid md:grid-cols-5`}>
           {LANGUAGE_CODES.map((code) => (
-            <label key={code} className="flex items-center gap-2 text-sm">
+            <label key={code} className="flex min-h-10 items-center gap-2 text-sm md:min-h-7">
               <input
                 type="checkbox"
                 checked={languages.includes(code)}
@@ -491,14 +492,14 @@ export default function ProfileForm({
       </label>
       </section>
 
-      <section id="sec-subjects" className="royal-card flex scroll-mt-24 flex-col gap-5 p-6">
+      <section id="sec-subjects" className="royal-card flex scroll-mt-24 flex-col gap-3 p-4 sm:p-5">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("subjects")}</h2>
       <fieldset
         id={ANCHORS.subjects}
         className="flex scroll-mt-20 flex-col gap-4 border-t border-border pt-4"
       >
         <legend className="px-1 text-sm font-medium">
-          {t("topicsOfInterest")} <RequiredMark />
+          <RequiredMark /> {t("topicsOfInterest")}
         </legend>
         {/* Said to everybody, before they tick anything, and in the
             page's ordinary voice rather than as a quiet footnote. The
@@ -506,9 +507,7 @@ export default function ProfileForm({
             person wants a chavrusa for", so the instruction has to be
             read before the boxes, not after a match. (Zalman,
             2 Dec 2026.) */}
-        <p className="rounded-[3px] border border-border border-s-4 border-s-primary bg-ivory px-[1.35rem] py-[1.15rem] text-[15px] leading-[1.55] text-foreground">
-          <strong className="mt-2 block font-semibold">{t("topicsUncheckHint")}</strong>
-        </p>
+        <p className="text-sm leading-relaxed">{t("topicsUncheckHint")}</p>
         {/* Columns sized to the longest pair of names rather than to a
             share of the row: an even split left the two columns far
             apart, with every label trailing white space. One column on a
@@ -578,16 +577,22 @@ export default function ProfileForm({
       </label>
       </section>
 
-      <section id="sec-more" className="royal-card flex scroll-mt-24 flex-col gap-5 p-6">
+      <section id="sec-more" className="royal-card flex scroll-mt-24 flex-col gap-3 p-4 sm:p-5">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("more")}</h2>
       <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
         <legend className="px-1 text-sm font-medium">
           {t("studyLanguages")}
         </legend>
         <p className="-mt-2 text-xs text-muted">{t("studyLanguagesHint")}</p>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <button type="button" aria-expanded={studyOpen} aria-controls="study-options"
+          onClick={() => setStudyOpen(v => !v)}
+          className="flex min-h-11 items-center justify-between rounded-lg border border-border px-3 text-start text-sm md:hidden">
+          <span>{studyLanguages.map(code => tLanguages(code)).join(", ") || t("studyLanguages")}</span>
+          <span aria-hidden="true">{studyOpen ? "▴" : "▾"}</span>
+        </button>
+        <div id="study-options" className={`${studyOpen ? "grid" : "hidden"} grid-cols-2 gap-2 md:grid md:grid-cols-3`}>
           {STUDY_LANGUAGE_CODES.map((code) => (
-            <label key={code} className="flex items-center gap-2 text-sm">
+            <label key={code} className="flex min-h-10 items-center gap-2 text-sm md:min-h-7">
               <input
                 type="checkbox"
                 checked={studyLanguages.includes(code)}
@@ -668,7 +673,7 @@ export default function ProfileForm({
 
       <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
         <legend className="px-1 text-sm font-medium">
-          {t("learningPreference")}
+          {t("formLearningPreference")}
         </legend>
         <div className="flex flex-wrap gap-4">
           {PREFERENCES.map((p) => (
@@ -707,14 +712,14 @@ export default function ProfileForm({
 
       </section>
 
-      <section id="sec-contact" className="royal-card flex scroll-mt-24 flex-col gap-5 p-6">
+      <section id="sec-contact" className="royal-card flex scroll-mt-24 flex-col gap-3 p-4 sm:p-5">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("contact")}</h2>
       <fieldset
         id={ANCHORS.contact}
         className="flex scroll-mt-20 flex-col gap-4 border-t border-border pt-5"
       >
         <legend className="px-1 text-sm font-medium">
-          {t("contactSectionTitle")} <RequiredMark />
+          <RequiredMark /> {t("contactSectionTitle")}
         </legend>
         <p className="-mt-2 text-xs text-muted">{t("contactSectionHint")}</p>
         {/* Said in the section as well as in the error: the asterisk sits
