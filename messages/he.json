@@ -75,6 +75,25 @@
     "themeToDark": "מעבר למצב כהה",
     "themeToLight": "מעבר למצב בהיר"
   },
+  "InAppNotifications": {
+    "bell": "התראות",
+    "bellWithCount": "{count, plural, one {התראות, אחת דורשת את תשומת לבך} two {התראות, שתיים דורשות את תשומת לבך} other {התראות, # דורשות את תשומת לבך}}",
+    "bellUnavailable": "ההתראות אינן זמינות כרגע",
+    "title": "התראות",
+    "needsTitle": "דורש את תשומת לבך",
+    "requestRow": "התקבלה בקשת חברותא מאת {name}",
+    "messageRow": "{count, plural, one {הודעה חדשה אחת מאת {name}} two {שתי הודעות חדשות מאת {name}} other {# הודעות חדשות מאת {name}}}",
+    "sessionRow": "התקבלה הצעה לזמן לימוד מאת {name}",
+    "upcomingTitle": "מפגשי לימוד קרובים",
+    "upcomingRow": "לימוד עם {name}, {time}",
+    "caughtUp": "אין התראות חדשות.",
+    "browse": "חיפוש חברותא",
+    "noUpcoming": "אין מפגשי לימוד בשבעת הימים הקרובים.",
+    "error": "לא הצלחנו לטעון את ההתראות. נסו שוב.",
+    "retry": "ניסיון חוזר",
+    "settings": "הגדרות התראות",
+    "newItem": "חדש"
+  },
   "Auth": {
     "loginTitle": "ברוכים הבאים",
     "signupTitle": "פתיחת חשבון",
