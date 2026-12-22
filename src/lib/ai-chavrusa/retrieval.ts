@@ -19,6 +19,10 @@ export interface Source {
   provider: string | null;
   format: string | null;
   referenceLabel: string | null;
+  /** Verified language of a resource (e.g. "en", "he"); null when not verified. */
+  language: string | null;
+  /** Where the catalogue lists it for the sefer: main text, commentary, translation or additional learning. */
+  role: "main" | "commentary" | "targum" | "additional" | null;
 }
 
 export const MAX_WORKS = 4;
@@ -48,7 +52,15 @@ export interface Scope {
   workId?: string;
 }
 
-export function retrieveSources(projection: Projection, index: Index, question: string, scope?: Scope): Source[] {
+/** Lower is better: the main text first, then the member's own language, never by title or recency alone. */
+function rank(r: Resource, workId: string, locale?: string): number {
+  const role = r.associations.find((a) => a.workId === workId)?.role ?? null;
+  const roleRank = role === "main" ? 0 : role === null ? 1 : 2;
+  const langRank = locale && r.language === locale ? 0 : r.language === "en" || r.language === "he" ? 1 : 2;
+  return roleRank * 10 + langRank;
+}
+
+export function retrieveSources(projection: Projection, index: Index, question: string, scope?: Scope, locale?: string): Source[] {
   const found = new Map<string, Work>();
   // A chosen sefer always comes first and is never guessed from the text.
   const chosen = scope?.workId ? index.entries.find((e) => e.work.id === scope.workId)?.work : undefined;
@@ -88,10 +100,12 @@ export function retrieveSources(projection: Projection, index: Index, question: 
       provider: null,
       format: null,
       referenceLabel: null,
+      language: null,
+      role: null,
     });
     const list = (byWork.get(work.id) ?? [])
       .slice()
-      .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id))
+      .sort((a, b) => rank(a, work.id, locale) - rank(b, work.id, locale) || a.order - b.order || a.id.localeCompare(b.id))
       .slice(0, MAX_RESOURCES_PER_WORK);
     for (const r of list) {
       const assoc = r.associations.find((a) => a.workId === work.id);
@@ -104,6 +118,8 @@ export function retrieveSources(projection: Projection, index: Index, question: 
         provider: r.provider,
         format: r.format,
         referenceLabel: assoc?.referenceLabel ?? null,
+        language: r.language,
+        role: assoc?.role ?? null,
       });
     }
   }
@@ -123,6 +139,8 @@ export function sourcesBlock(sources: readonly Source[]): string {
         s.provider ?? "",
         s.format ?? "",
         s.referenceLabel ?? "",
+        s.language ?? "",
+        s.role ?? "",
       ].join(" | "),
     )
     .join("\n");

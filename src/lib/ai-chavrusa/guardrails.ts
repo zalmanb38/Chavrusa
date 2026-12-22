@@ -48,7 +48,7 @@ export function cleanQuestion(raw: string, maxChars: number): string {
     .slice(0, maxChars);
 }
 
-export const MODES = ["find", "plan", "explain", "review"] as const;
+export const MODES = ["find", "plan", "explain", "review", "seder", "chazarah"] as const;
 export type Mode = (typeof MODES)[number];
 export const LEVELS = ["beginner", "intermediate", "advanced"] as const;
 export type Level = (typeof LEVELS)[number];
@@ -68,6 +68,10 @@ const MODE_TEXT: Record<Mode, string> = {
     "MODE explain: orient the member to the sefer or topic: what kind of work it is, where it sits in the library and how its resources fit together, based on the sources. You may add a short 'background' of well-known general context, but no quotations and no claims about specific passages.",
   review:
     "MODE review: write 3 to 6 review questions in 'questions' that the member and their chavrusa can discuss about the sefer, chapter, reference or topic named. Questions must be about understanding and structure, not new rulings, and must not assume the content of any passage you were not given.",
+  seder:
+    "MODE seder: help the member prepare a learning seder (a set study session) with their chavrusa: what to prepare beforehand from the sources, a suggested order and timing for the session, and 2 to 4 'questions' to open the discussion. Use only the sources; do not quote or summarize any passage.",
+  chazarah:
+    "MODE chazarah: build a chazarah (review) plan for material the member has already learned: a short spaced schedule (for example the next day, a week, a month) naming which sources to return to, and 3 to 6 'questions' that test recall and understanding without assuming the content of any passage you were not given.",
 };
 const LEVEL_TEXT: Record<Level, string> = {
   beginner: "LEVEL beginner: plain words, explain each Hebrew or Aramaic term once, start with translated or introductory resources when the sources show them.",

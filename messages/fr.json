@@ -1178,6 +1178,8 @@
     "answerTitle": "Guide rédigé par l'IA",
     "backgroundTitle": "Contexte général (rédigé par l'IA, ne provient pas des sources)",
     "questionsTitle": "Questions de révision (rédigées par l'IA)",
-    "reminder": "Étudiez dans les sources originales et discutez-en avec votre chavrusa."
+    "reminder": "Étudiez dans les sources originales et discutez-en avec votre chavrusa.",
+    "modeSeder": "Préparer un séder",
+    "modeChazarah": "Planifier la révision (chazarah)"
   }
 }

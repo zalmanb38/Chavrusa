@@ -4,7 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { requireMayInteract } from "@/lib/age-confirmation";
 import { availability, memberAllowed } from "@/lib/ai-chavrusa/config";
 import { answerQuestion } from "@/lib/ai-chavrusa/answer";
-import { anthropicProvider, mockProvider } from "@/lib/ai-chavrusa/provider";
+import { anthropicProvider, demoProvider, mockProvider } from "@/lib/ai-chavrusa/provider";
 import { supabaseUsageStore } from "@/lib/ai-chavrusa/usage-store";
 import { loadLibrary } from "@/lib/library/data";
 
@@ -33,14 +33,25 @@ export async function POST(request: Request) {
   const lib = loadLibrary();
   if (!lib) return NextResponse.json({ error: "not_found" }, { status: 404 });
 
-  const payload = (await request.json().catch(() => null)) as { question?: unknown; locale?: unknown; mode?: unknown; level?: unknown; scope?: { workId?: unknown; reference?: unknown } | null } | null;
+  // Small bodies only: a question is at most 600 characters.
+  const raw = await request.text().catch(() => "");
+  if (raw.length > 4000) return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  const payload = (() => {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  })() as { question?: unknown; locale?: unknown; mode?: unknown; level?: unknown; scope?: { workId?: unknown; reference?: unknown } | null } | null;
   if (!payload) return NextResponse.json({ error: "bad_request" }, { status: 400 });
 
   const { config } = gate;
   const provider =
     config.provider === "mock"
       ? mockProvider(() => JSON.stringify({ answer: "Mock answer.", citations: ["S1"] }))
-      : anthropicProvider({ apiKey: config.apiKey!, model: config.model });
+      : config.provider === "demo"
+        ? demoProvider()
+        : anthropicProvider({ apiKey: config.apiKey!, model: config.model });
 
   const result = await answerQuestion({
     memberId: user.id,

@@ -40,6 +40,8 @@ const MODES = [
   { value: "plan", key: "modePlan" },
   { value: "explain", key: "modeExplain" },
   { value: "review", key: "modeReview" },
+  { value: "seder", key: "modeSeder" },
+  { value: "chazarah", key: "modeChazarah" },
 ] as const;
 const LEVELS = [
   { value: "beginner", key: "levelBeginner" },
