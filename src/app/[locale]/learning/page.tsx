@@ -9,6 +9,7 @@ import { libraryProjection, loadProgramPrefs, loadSettings, loadShelf } from "@/
 import { continueLearning, recentFirst, type ShelfRow } from "@/lib/learning-center/shelf";
 import { resolveKey } from "@/lib/learning-center/item-key";
 import { pageMetadata } from "@/lib/seo";
+import { aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
 import { topicName } from "@/lib/topic-names";
 import { isTopicKey } from "@/lib/profile-options";
 import TodayLearning from "@/components/learning/TodayLearning";
@@ -121,39 +122,46 @@ export default async function LearningOverview({ params, searchParams }: Props) 
   const pending = pendingRes.error ? null : (pendingRes.count ?? 0);
   const unread = unreadRes.error ? null : (unreadRes.count ?? 0);
   const he = locale === "he";
-  const card = "rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.07)]";
+  const card = "rounded-2xl border border-t-[3px] border-[rgba(196,143,42,.42)] border-t-[#c48f2a] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.07)]";
+  const ai = aiChavrusaOffered(user.id);
   const pill = "inline-flex min-h-11 items-center rounded-full px-5 text-[15px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
 
-  const miniRow = ({ row, e }: { row: ShelfRow; e: ReturnType<typeof entry> }) => (
-    <li key={row.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-4 py-2.5">
-      <div className="min-w-0">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{e.kindLabel}</p>
-        <p className="leading-snug">
-          {e.hebrew ? <span lang="he" className="me-2 font-serif text-[18px] font-bold text-[#0e2445]">{e.hebrew}</span> : null}
-          {he && e.hebrew ? null : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{e.latin}</bdi>}
-        </p>
-        {e.detail ? <p className="text-[13.5px] text-[#55657c]"><bdi>{e.detail}</bdi></p> : null}
-      </div>
-      <div className="flex items-center gap-2">
-        <span className="rounded-full border border-[#d9dee6] bg-[#f4f6fa] px-3 py-1 text-[13px] font-semibold text-[#0e2445]">{statuses[row.status]}</span>
+  const chevron = <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0 text-[#c48f2a] rtl:-scale-x-100"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  // The whole row is the link (an exact page, or the member's own Library), so there is no separate "Open".
+  const miniRow = ({ row, e }: { row: ShelfRow; e: ReturnType<typeof entry> }) => {
+    const rowClass = "tl-row flex min-h-11 items-center gap-3 rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-3.5 py-2";
+    const inner = (
+      <>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#7a5713] rtl:tracking-normal">{e.kindLabel}</span>
+          <span className="block leading-snug">
+            {e.hebrew ? <span lang="he" className="me-2 font-serif text-[18px] font-bold text-[#0e2445]">{e.hebrew}</span> : null}
+            {he && e.hebrew ? null : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{e.latin}</bdi>}
+          </span>
+          {e.detail ? <span className="block text-[13.5px] text-[#55657c]"><bdi>{e.detail}</bdi></span> : null}
+        </span>
+        <span className="rounded-full border border-[#d9dee6] bg-[#f4f6fa] px-3 py-0.5 text-[13px] font-semibold text-[#0e2445]">{statuses[row.status]}</span>
+      </>
+    );
+    return (
+      <li key={row.id}>
         {e.available && e.href ? (
           e.external ? (
-            <a href={e.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center px-2 text-[14.5px] font-semibold text-[#1c4b8f] underline underline-offset-2">{t("open")}<span className="sr-only"> ↗</span></a>
+            <a href={e.href} target="_blank" rel="noopener noreferrer" className={rowClass}>{inner}{chevron}<span className="sr-only"> {t("open")} ↗</span></a>
           ) : (
-            <Link href={e.href} className="inline-flex min-h-11 items-center px-2 text-[14.5px] font-semibold text-[#1c4b8f] underline underline-offset-2">{t("open")}</Link>
+            <Link href={e.href} className={rowClass}>{inner}{chevron}</Link>
           )
-        ) : <span className="text-[13.5px] text-[#6b4c10]">{t("unavailable")}</span>}
-      </div>
-    </li>
-  );
+        ) : (
+          <div className={rowClass}>{inner}<span className="text-[13.5px] text-[#6b4c10]">{t("unavailable")}</span></div>
+        )}
+      </li>
+    );
+  };
 
   return (
     <div className="library-parchment pb-16">
-      <LearningHeader active="overview" title={t("title")} intro={t("intro")} />
+      <LearningHeader active="overview" title={t("title")} />
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-        <p className="mt-3 text-center text-[13.5px] text-[#55657c]">
-          <span aria-hidden="true">🔒 </span>{t("privateNote")}
-        </p>
 
         {!settingsSaved ? (
           <TodayZone
@@ -165,23 +173,35 @@ export default async function LearningOverview({ params, searchParams }: Props) 
         ) : null}
         <div className="mt-3">
           {today ? (
-            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" links={links} prefs={programPrefs} nav={dayNavProps} />
+            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" zone={settingsSaved ? settings.timezone : null} links={links} prefs={programPrefs} nav={dayNavProps} />
           ) : (
             <p className={card}>{tz("unavailable")}</p>
           )}
         </div>
 
+        {ai ? (
+          <section aria-labelledby="ai-h" className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-[rgba(196,143,42,.55)] bg-white px-4 py-2 shadow-[0_6px_18px_rgba(14,36,69,.05)]">
+            <span aria-hidden="true" className="text-[18px] text-[#c48f2a]">✦</span>
+            <p className="min-w-0 flex-1 text-[14.5px] leading-snug text-[#55657c]">
+              <strong id="ai-h" className="font-serif text-[16px] font-bold text-[#0e2445]">{tz("aiTitle")}</strong>
+              <span aria-hidden="true"> — </span>
+              {tz("aiSub")}
+            </p>
+            <Link href="/ai-chavrusa" className={`${pill} min-h-10 shrink-0 border border-[#0e2445] text-[#0e2445] hover:bg-[#eef1f6]`}>{tz("aiGo")}</Link>
+          </section>
+        ) : null}
+
         <div className="mt-3 grid gap-3 lg:grid-cols-[1.45fr_1fr]">
           <div className="grid content-start gap-3">
             {resuming.length ? (
-              <section aria-labelledby="continue-h">
-                <h2 id="continue-h" className="font-serif text-xl text-[#0e2445]">{t("continueH")}</h2>
+              <section aria-labelledby="continue-h" className={card}>
+                <h2 id="continue-h" className="tl-rule font-serif text-xl font-bold text-[#0e2445]">{t("continueH")}</h2>
                 <ul className="mt-2 grid gap-2">{resuming.map(miniRow)}</ul>
               </section>
             ) : null}
 
-            <section aria-labelledby="shelf-h">
-              <h2 id="shelf-h" className="font-serif text-xl text-[#0e2445]">{t("shelfH")}</h2>
+            <section aria-labelledby="shelf-h" className={card}>
+              <h2 id="shelf-h" className="tl-rule font-serif text-xl font-bold text-[#0e2445]">{t("shelfH")}</h2>
               {shelf.length ? (
                 <>
                   <ul className="mt-2 grid gap-2">{latest.map(miniRow)}</ul>
@@ -197,7 +217,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
           </div>
 
           <aside aria-labelledby="chav-h" className={`${card} content-start self-start`}>
-            <h2 id="chav-h" className="font-serif text-xl text-[#0e2445]">{t("chavrusaH")}</h2>
+            <h2 id="chav-h" className="tl-rule font-serif text-xl font-bold text-[#0e2445]">{t("chavrusaH")}</h2>
             <h3 className="mt-4 text-[14px] font-semibold uppercase tracking-[0.14em] text-[#7a5713]">{t("upcomingH")}</h3>
             {sessions.length ? (
               <ul className="mt-2 grid gap-2">

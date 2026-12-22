@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 export type LearningTab = "overview" | "shelf" | "settings";
 
 /** Navy hero and tab bar shared by the three Learning Center pages. */
-export default async function LearningHeader({ active, title, intro, bare = false }: { active: LearningTab; title: string; intro?: string; bare?: boolean }) {
+export default async function LearningHeader({ active, title, bare = false }: { active: LearningTab; title: string; bare?: boolean }) {
   const t = await getTranslations("Learning");
   const tabs: { id: LearningTab; href: string; label: string }[] = [
     { id: "overview", href: "/learning", label: t("tabOverview") },
@@ -13,12 +13,13 @@ export default async function LearningHeader({ active, title, intro, bare = fals
     { id: "settings", href: "/learning/settings", label: t("tabSettings") },
   ];
   return (
-    <section className="library-pattern pb-2.5 pt-2 text-white">
-      <div className="mx-auto max-w-6xl px-6 text-center sm:px-10 lg:px-14">
-        <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#e8cd8a]">{t("kicker")}</p>
-        <h1 id={bare ? "owner-data-title" : undefined} className="font-serif text-[26px] leading-tight">{title}</h1>
-        {intro ? <p className="mx-auto hidden max-w-2xl text-[14px] leading-snug text-slate-200 sm:block">{intro}</p> : null}
-        {bare && !learningCenterEnabled() ? null : <nav aria-label={t("tabsLabel")} className="mt-1.5 flex flex-wrap justify-center gap-2">
+    <section className="library-pattern py-2.5 text-white">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 sm:px-10 lg:px-14">
+        <div>
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#e8cd8a] rtl:tracking-normal">{t("kicker")}</p>
+          <h1 id={bare ? "owner-data-title" : undefined} className="font-serif text-[24px] leading-tight sm:text-[26px]">{title}</h1>
+        </div>
+        {bare && !learningCenterEnabled() ? null : <nav aria-label={t("tabsLabel")} className="flex flex-wrap gap-2">
           {tabs.map((tab) => (
             <Link
               key={tab.id}

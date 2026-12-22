@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { friendlyTimeZone } from "@/lib/learning-center/zone-name";
 import { TodayHiddenBar, TodayPrefs } from "@/components/learning/TodayPrefs";
 import { shownPrograms, type ProgramKey, type ProgramPrefs } from "@/lib/learning-center/programs";
 import { calendarProvider } from "@/lib/today-learning/provider";
@@ -12,7 +13,7 @@ import {
   type TodaySchedule,
 } from "@/lib/today-learning/schedule";
 
-type Props = { schedule: TodaySchedule; locale: string; changeHref: string; links: ProgramLinks; prefs: ProgramPrefs; nav: { prev: string | null; next: string | null; today: string | null } };
+type Props = { schedule: TodaySchedule; locale: string; changeHref: string; zone: string | null; links: ProgramLinks; prefs: ProgramPrefs; nav: { prev: string | null; next: string | null; today: string | null } };
 type T = (key: string, values?: Record<string, string | number>) => string;
 
 /** A name in the page's language: Hebrew alone on the Hebrew site, otherwise the transliteration with the Hebrew beside it. */
@@ -29,8 +30,8 @@ function NameLine({ name, locale }: { name: Named; locale: string }) {
 /** A 44px chevron button for the previous or next day; the chevron points the way the page reads (flipped in RTL). */
 function DayStep({ href, label, dir }: { href: string | null; label: string; dir: "prev" | "next" }) {
   const icon = (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" className="rtl:-scale-x-100">
-      <path d={dir === "prev" ? "M9 2 4 7l5 5" : "M5 2l5 5-5 5"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="rtl:-scale-x-100">
+      <path d={dir === "prev" ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5"} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
   const base = "inline-flex h-11 w-11 items-center justify-center rounded-full";
@@ -40,27 +41,41 @@ function DayStep({ href, label, dir }: { href: string | null; label: string; dir
   );
 }
 
-const OPEN_CLASS = "inline-flex min-h-11 items-center text-[14.5px] font-semibold text-[#1c4b8f] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
+/** Hebrew names of the programs, shown beside the label on the non-Hebrew sites (they are Torah terms, not translated copy). */
+const HEBREW_LABEL: Partial<Record<ProgramKey, string>> = {
+  chumash: "חומש", tehillimMonthly: "תהילים", tehillimWeekly: "תהילים", tanya: "תניא", hayomYom: "היום יום", rambam1: "פרק אחד",
+  rambam3: "שלושה פרקים", seferHamitzvos: "ספר המצוות", dafYomi: "דף יומי", mishnahYomi: "משנה יומית",
+};
 
-function Row({ label, children, href, openLabel }: { label: string; children: React.ReactNode; href?: string | null; openLabel?: string }) {
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-x-3 border-t border-[#e1e5ec] py-1 first:border-t-0 sm:py-1.5">
-      <div className="min-w-0 flex-1">
-        <dt className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#7a5713]">{label}</dt>
-        <dd className="text-[15px] leading-snug text-[#1b2430]">{children}</dd>
-      </div>
-      {href && openLabel ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={OPEN_CLASS}>{openLabel}<span className="sr-only"> ↗</span></a>
+/** One assignment. The whole row is the link, so there is no separate "Open"; the chevron is only a hint. */
+function Row({ label, hebrew, children, href, openLabel }: { label: string; hebrew?: string; children: React.ReactNode; href?: string | null; openLabel?: string }) {
+  const body = (
+    <>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[12.5px] font-semibold text-[#7a5713]">
+          {label}
+          {hebrew ? <><span aria-hidden="true"> · </span><span lang="he" dir="rtl" className="font-serif font-normal">{hebrew}</span></> : null}
+        </span>
+        <span className="block text-[15.5px] leading-snug text-[#1b2430]">{children}</span>
+      </span>
+      {href ? (
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0 text-[#c48f2a] rtl:-scale-x-100"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       ) : null}
-    </div>
+    </>
+  );
+  const cls = "tl-row flex min-h-11 items-center gap-3 rounded-[10px] px-2 py-1.5 -mx-2 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#1c4b8f]";
+  return href ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{body}<span className="sr-only"> {openLabel} ↗</span></a>
+  ) : (
+    <div className={cls}>{body}</div>
   );
 }
 
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-[#e1e5ec] bg-white px-3.5 pb-0.5 pt-2">
-      <h3 className="font-serif text-[18px] font-bold text-[#0e2445]">{title}</h3>
-      <dl className="mt-0.5">{children}</dl>
+    <section className="tl-col px-4 pb-3 pt-3 sm:px-[18px]">
+      <h3 className="tl-rule mb-1.5 flex items-center gap-2.5 font-serif text-[16.5px] font-bold text-[#0e2445]">{title}</h3>
+      <div>{children}</div>
     </section>
   );
 }
@@ -74,7 +89,7 @@ function makeNum(he: boolean) {
 }
 
 /** Today's Learning for one civil date. The schedule is computed by the page (server side) and handed in as plain data. */
-export default async function TodayLearning({ schedule: s, locale, changeHref, links, prefs, nav }: Props) {
+export default async function TodayLearning({ schedule: s, locale, changeHref, zone, links, prefs, nav }: Props) {
   const tx = (await getTranslations("TodayLearning")) as unknown as T;
   const tt = await getTranslations("Topics");
   const tLearn = await getTranslations("Learning");
@@ -85,8 +100,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
   const pub = chabadDailyStudyUrl(s.civil);
 
   const civilNoon = new Date(Date.UTC(s.civil.y, s.civil.m - 1, s.civil.d, 12));
-  const dateText = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(civilNoon);
-  const hebrewText = he ? s.hebrewDate.text.hebrew : locale === "en" ? s.hebrewDate.text.latin : `${s.hebrewDate.day} ${s.hebrewDate.month.latin} ${s.hebrewDate.year}`;
+  const dateText = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(civilNoon);
   const where = s.location === "israel" ? tLearn("locIsrael") : tLearn("locDiaspora");
   const sh = s.seferHamitzvos;
   const shown = shownPrograms(prefs, PROGRAM_STATUS);
@@ -122,36 +136,33 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
     else sefer.push({ kind: it.kind, list: n.one(it.n) });
   }
 
+  const hebrewLine = he ? s.hebrewDate.text.hebrew : locale === "en" ? s.hebrewDate.text.latin : `${s.hebrewDate.day} ${s.hebrewDate.month.latin} ${s.hebrewDate.year}`;
+  const zoneName = zone ? friendlyTimeZone(zone) : null;
   return (
-    <section aria-labelledby="today-h" className="rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-3.5 shadow-[0_6px_18px_rgba(14,36,69,.07)] sm:p-4">
-      <div className="flex flex-wrap items-start justify-between gap-x-4">
-        <div>
-          <h2 id="today-h" className="font-serif text-[22px] leading-tight text-[#0e2445] sm:text-2xl">{tx("title")}</h2>
-          <p className="text-[14.5px] text-[#55657c]">
-            <time dateTime={`${s.civil.y}-${String(s.civil.m).padStart(2, "0")}-${String(s.civil.d).padStart(2, "0")}`}>{dateText}</time>
-            <span aria-hidden="true"> · </span>
-            <span lang={he ? "he" : undefined}>{hebrewText}</span>
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-3">
-          <nav aria-label={tx("dayNav")} className="flex flex-wrap items-center gap-x-1">
-            <DayStep href={nav.prev} label={tx("prevDay")} dir="prev" />
-            <DayStep href={nav.next} label={tx("nextDay")} dir="next" />
-            {nav.today ? <Link href={nav.today} scroll={false} className="inline-flex min-h-11 items-center ps-1 text-[14px] font-semibold text-[#1c4b8f] underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{tx("backToToday")}</Link> : null}
-          </nav>
-          <p className="text-[14px] text-[#55657c]">
-            {where}
-            <span aria-hidden="true"> · </span>
-            <Link href={changeHref} className="inline-flex min-h-11 items-center font-semibold text-[#1c4b8f] underline underline-offset-2">{tLearn("tabSettings")}</Link>
-          </p>
-        </div>
+    <section aria-labelledby="today-h" className="rounded-2xl border border-t-[3px] border-[rgba(196,143,42,.42)] border-t-[#c48f2a] bg-white shadow-[0_6px_18px_rgba(14,36,69,.07)]">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 sm:px-[18px]">
+        <h2 id="today-h" className="font-serif text-[21px] font-bold leading-tight text-[#0e2445] sm:text-[22px]">{tx("title")}</h2>
+        <p className="flex flex-col border-s-2 border-[#c48f2a] ps-3.5 leading-tight">
+          <span lang={he ? "he" : undefined} className="font-serif text-[18px] font-semibold text-[#7a5713]">{hebrewLine}</span>
+          <time dateTime={`${s.civil.y}-${String(s.civil.m).padStart(2, "0")}-${String(s.civil.d).padStart(2, "0")}`} className="mt-0.5 text-[13px] text-[#55657c]">{dateText}</time>
+        </p>
+        <span className="flex-1" />
+        <nav aria-label={tx("dayNav")} className="flex items-center gap-x-0.5">
+          <DayStep href={nav.prev} label={tx("prevDay")} dir="prev" />
+          {nav.today ? (
+            <Link href={nav.today} scroll={false} className="tl-today inline-flex min-h-11 items-center rounded-full px-4 text-[14px] font-semibold text-[#1c4b8f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{tx("backToToday")}</Link>
+          ) : (
+            <span aria-current="date" className="tl-today inline-flex min-h-11 items-center rounded-full px-4 text-[14px] font-semibold text-[#1c4b8f]">{tx("backToToday")}</span>
+          )}
+          <DayStep href={nav.next} label={tx("nextDay")} dir="next" />
+        </nav>
         <TodayPrefs initial={prefs} programs={choices} labels={labels} />
       </div>
 
-      <div className="mt-1 grid items-start gap-2 lg:grid-cols-3">
+      <div className="tl-cols grid border-t border-[#e8dcc0] lg:grid-cols-3">
         {showChitas ? (
         <Group title={tt("chitas")}>
-          {show("chumash") ? (<Row label={tt("chumash")} href={pub} openLabel={openLabel}>
+          {show("chumash") ? (<Row label={tt("chumash")} hebrew={he ? undefined : HEBREW_LABEL.chumash} href={pub} openLabel={openLabel}>
             {s.chumash.yomTovToday || s.chumash.basis === "unverified" ? (
               <span className="text-[#6b4c10]">{tx("yomTovChumash")}</span>
             ) : (
@@ -161,14 +172,14 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
               </>
             )}
           </Row>) : null}
-          {show("tehillimMonthly") ? (<Row label={tx("tehillimMonthly")} href={links.tehillimMonthly ?? pub} openLabel={openLabel}>{psalms(s.tehillimMonthly)}</Row>) : null}
-          {show("tehillimWeekly") ? <Row label={tx("tehillimWeekly")} href={links.tehillimWeekly ?? pub} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
-          {show("tanya") ? (<Row label={tt("tanya")} href={links.tanya ?? pub} openLabel={openLabel}>
+          {show("tehillimMonthly") ? (<Row label={tx("tehillimMonthly")} hebrew={he ? undefined : HEBREW_LABEL.tehillimMonthly} href={links.tehillimMonthly ?? pub} openLabel={openLabel}>{psalms(s.tehillimMonthly)}</Row>) : null}
+          {show("tehillimWeekly") ? <Row label={tx("tehillimWeekly")} hebrew={he ? undefined : HEBREW_LABEL.tehillimWeekly} href={links.tehillimWeekly ?? pub} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
+          {show("tanya") ? (<Row label={tt("tanya")} hebrew={he ? undefined : HEBREW_LABEL.tanya} href={links.tanya ?? pub} openLabel={openLabel}>
             <NameLine name={s.tanya.book} locale={locale} />
             {s.tanya.chapter !== null ? <span className="text-[#55657c]">, {tx("chapterOne", { n: n.one(s.tanya.chapter) })}</span> : null}
           </Row>) : null}
           {show("hayomYom") ? (
-            <Row label={tx("hayomYom")} href={chabadHayomYomUrl(s.civil)} openLabel={openLabel}>
+            <Row label={tx("hayomYom")} hebrew={he ? undefined : HEBREW_LABEL.hayomYom} href={chabadHayomYomUrl(s.civil)} openLabel={openLabel}>
               <span lang={he ? "he" : undefined}>{he ? n.one(s.hayomYom.day) : s.hayomYom.day} {he ? s.hayomYom.month.hebrew : s.hayomYom.month.latin}</span>
             </Row>
           ) : null}
@@ -177,11 +188,11 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
 
         {showRambam ? (
         <Group title={tt("rambam")}>
-          {show("rambam1") ? (<Row label={tx("rambam1")} href={pub} openLabel={openLabel}>
+          {show("rambam1") ? (<Row label={tx("rambam1Short")} hebrew={he ? undefined : HEBREW_LABEL.rambam1} href={pub} openLabel={openLabel}>
             <NameLine name={s.rambam1.book} locale={locale} />
             <span className="text-[#55657c]">, {chapterText(s.rambam1.chapter)}</span>
           </Row>) : null}
-          {show("rambam3") ? (<Row label={tx("rambam3")} href={pub} openLabel={openLabel}>
+          {show("rambam3") ? (<Row label={tx("rambam3Short")} hebrew={he ? undefined : HEBREW_LABEL.rambam3} href={pub} openLabel={openLabel}>
             {s.rambam3.map((r, i) => (
               <span key={i} className="block">
                 <NameLine name={r.book} locale={locale} />
@@ -189,7 +200,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
               </span>
             ))}
           </Row>) : null}
-          {show("seferHamitzvos") ? (<Row label={tx("seferHamitzvos")} href={pub} openLabel={openLabel}>
+          {show("seferHamitzvos") ? (<Row label={tx("seferHamitzvos")} hebrew={he ? undefined : HEBREW_LABEL.seferHamitzvos} href={pub} openLabel={openLabel}>
             <span className="text-[#55657c]">{tx("dayOfCycle", { n: sh.day })}</span>
             {sefer.map((g, i) => (
               <span key={i} className="block">
@@ -202,11 +213,11 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
 
         {showTalmud ? (
         <Group title={tx("talmud")}>
-          {show("dafYomi") ? (<Row label={tt("dafYomi")} href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
+          {show("dafYomi") ? (<Row label={tt("dafYomi")} hebrew={he ? undefined : HEBREW_LABEL.dafYomi} href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
             <NameLine name={s.dafYomi.tractate} locale={locale} />
             <span className="text-[#55657c]"> {n.one(s.dafYomi.daf)}</span>
           </Row>) : null}
-          {show("mishnahYomi") ? (<Row label={tx("mishnahYomi")} href={links.mishnahYomi ?? s.mishnahYomiUrl} openLabel={openLabel}>
+          {show("mishnahYomi") ? (<Row label={tx("mishnahYomi")} hebrew={he ? undefined : HEBREW_LABEL.mishnahYomi} href={links.mishnahYomi ?? s.mishnahYomiUrl} openLabel={openLabel}>
             {s.mishnahYomi.map((m, i) => (
               <span key={i} className="block">
                 <NameLine name={m.tractate} locale={locale} />
@@ -217,8 +228,16 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
         </Group>
         ) : null}
       </div>
-      {anyShown ? null : <p className="mt-2 text-[14.5px] text-[#55657c]">{tx("noneSelected")}</p>}
-      <p className="mt-2 text-[13px] leading-snug text-[#55657c]">{tx("footnote")}</p>
+      {anyShown ? null : <p className="px-4 py-3 text-[14.5px] text-[#55657c]">{tx("noneSelected")}</p>}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-t border-[#e8dcc0] px-4 py-1 text-[12.5px] text-[#55657c] sm:px-[18px]">
+        <p>
+          {where}
+          {zoneName ? <><span aria-hidden="true"> · </span><bdi>{zoneName}</bdi></> : null}
+          <span aria-hidden="true"> · </span>
+          <Link href={changeHref} className="inline-flex min-h-11 items-center font-semibold text-[#1c4b8f] underline underline-offset-2">{tLearn("tabSettings")}</Link>
+        </p>
+        <p className="opacity-80"><span aria-hidden="true">🔒 </span>{tx("privateShort")}</p>
+      </div>
     </section>
   );
 }

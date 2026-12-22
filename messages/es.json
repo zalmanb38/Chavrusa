@@ -1236,7 +1236,7 @@
     "zoneNotNow": "Ahora no",
     "zoneFailed": "No se pudo guardar. Puedes elegir tu zona horaria en Ajustes.",
     "psalmOne": "Salmo {n}",
-    "customize": "Elegir programas",
+    "customize": "Personalizar",
     "customizeHint": "Mostrar estos programas:",
     "restore": "Restablecer valores predeterminados",
     "hideToday": "Ocultar el estudio de hoy",
@@ -1248,6 +1248,12 @@
     "dayNav": "Cambiar de día",
     "prevDay": "Día anterior",
     "nextDay": "Día siguiente",
-    "backToToday": "Volver a hoy"
+    "backToToday": "Hoy",
+    "privateShort": "Privado, para ti",
+    "rambam1Short": "1 capítulo",
+    "rambam3Short": "3 capítulos",
+    "aiTitle": "Estudiar con Javruta IA",
+    "aiSub": "Estudio independiente · Preparación del séder · Repaso (jazará)",
+    "aiGo": "Estudiar"
   }
 }

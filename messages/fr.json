@@ -1236,7 +1236,7 @@
     "zoneNotNow": "Plus tard",
     "zoneFailed": "Échec de l'enregistrement. Vous pouvez choisir votre fuseau horaire dans les réglages.",
     "psalmOne": "Psaume {n}",
-    "customize": "Choisir les programmes",
+    "customize": "Personnaliser",
     "customizeHint": "Afficher ces programmes :",
     "restore": "Rétablir les valeurs par défaut",
     "hideToday": "Masquer l'étude du jour",
@@ -1248,6 +1248,12 @@
     "dayNav": "Changer de jour",
     "prevDay": "Jour précédent",
     "nextDay": "Jour suivant",
-    "backToToday": "Revenir à aujourd'hui"
+    "backToToday": "Aujourd’hui",
+    "privateShort": "Privé, pour vous",
+    "rambam1Short": "1 chapitre",
+    "rambam3Short": "3 chapitres",
+    "aiTitle": "Étudier avec Chavrouta IA",
+    "aiSub": "Étude autonome · Préparation du séder · Révision (chazarah)",
+    "aiGo": "Étudier"
   }
 }
