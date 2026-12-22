@@ -73,6 +73,12 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/lib/supabase/server": { createClient: () => ({
       from: db.from.bind(db), auth: { getUser: () => ({ data: { user: anonymous ? null : { id: "viewer" } } }) },
     }) },
+    "@/lib/supabase/request-auth": { getRequestAuth: async () => {
+      const client = {
+        from: db.from.bind(db), auth: { getUser: () => ({ data: { user: anonymous ? null : { id: "viewer" } } }) },
+      };
+      return { supabase: client, user: anonymous ? null : { id: "viewer" } };
+    } },
     "@/i18n/navigation": { Link: "a" },
     "@/lib/profile-options": profileOptions,
     "@/lib/topic-names": { topicName: key => key },

@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 import LocalDateTime from "@/components/LocalDateTime";
 import { pageMetadata } from "@/lib/seo";
 
@@ -53,10 +53,7 @@ export default async function StudyHistoryPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuth();
   if (!user) {
     redirect({ href: "/login", locale });
     return null;
