@@ -17,15 +17,17 @@ const byId = new Map(cat.resources.map((r) => [r.id, r]));
 
 test("every language entry names a catalogue resource at its exact current address", () => {
   const entries = Object.entries(languages.languages);
-  assert.equal(entries.length, 5507);
+  assert.equal(entries.length, 5764);
   for (const [id, [url, codes]] of entries) {
     assert.equal(byId.get(id)?.url, url, id);
     assert.ok(codes.length >= 1 && codes.length <= 5 && codes.every((c) => /^[a-z]{2}$/.test(c)) && new Set(codes).size === codes.length, id);
   }
 });
 
-test("no audio or video resource is given a language (none was verified)", () => {
-  for (const id of Object.keys(languages.languages)) assert.ok(!["audio", "video"].includes(byId.get(id).format), id);
+test("an audio or video resource is given a language only by the verified media batch", () => {
+  for (const id of Object.keys(languages.languages)) {
+    if (["audio", "video"].includes(byId.get(id).format)) assert.ok(id in sidecar.batches["LANG-10-media-verified"], id);
+  }
 });
 
 test("Chabad.org tables: whole Perakim, Simanim or single-page amudim only, unique", () => {
@@ -78,7 +80,7 @@ test("Chabad.org link: a withdrawn page is not rebuilt under its other address",
 
 test("languages apply only at the verified address", () => {
   const out = applyLanguages(cat, sidecar, everything);
-  assert.equal(out.resources.filter((r) => r.language || r.languages?.length).length, 5507);
+  assert.equal(out.resources.filter((r) => r.language || r.languages?.length).length, 5764);
   assert.equal(cat.resources.filter((r) => r.language || r.languages?.length).length, 0, "input not mutated");
   const [id] = Object.keys(languages.languages);
   const moved = applyLanguages({ ...cat, resources: [{ ...byId.get(id), url: "https://example.org/other" }] }, sidecar, everything);
@@ -263,7 +265,7 @@ const stated = (p) => p.resources.filter((r) => r.language || r.languages?.lengt
 test("publication gate: as committed, the owner approved every batch at its exact digest and all of it shows", () => {
   assert.deepEqual(approvals.approved.map((a) => a.batch).sort(), Object.keys(sidecar.batches).sort());
   for (const a of approvals.approved) assert.equal(a.digest, lang.batchDigest(sidecar.batches[a.batch]), a.batch);
-  assert.equal(stated(lang.applyLanguages(cat, sidecar, approvals)), 5507);
+  assert.equal(stated(lang.applyLanguages(cat, sidecar, approvals)), 5764);
 });
 
 test("publication gate: only the named, unaltered batch shows; rejected, missing and malformed approvals show nothing extra", () => {
