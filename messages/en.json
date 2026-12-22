@@ -360,6 +360,7 @@
     "nSelected": "{count, plural, =1 {# selected} other {# selected}}",
     "showMore": "Show more",
     "resultCount": "{count, plural, =1 {# person fits your filters} other {# people fit your filters}}",
+    "resultCountApprox": "About {count, number} people fit your filters",
     "filteringBy": "Filtering by",
     "removeFilter": "Remove this filter",
     "clearAll": "Clear all",

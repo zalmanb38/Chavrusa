@@ -360,6 +360,7 @@
     "nSelected": "{count, plural, one {# sélectionné} other {# sélectionnés}}",
     "showMore": "Afficher plus",
     "resultCount": "{count, plural, one {# personne correspond à vos filtres} other {# personnes correspondent à vos filtres}}",
+    "resultCountApprox": "Environ {count, number} personnes correspondent à vos filtres",
     "filteringBy": "Filtré par",
     "removeFilter": "Retirer ce filtre",
     "clearAll": "Tout effacer",

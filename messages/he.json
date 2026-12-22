@@ -360,6 +360,7 @@
     "nSelected": "{count, plural, one {נבחר #} two {נבחרו #} other {נבחרו #}}",
     "showMore": "הצג עוד",
     "resultCount": "{count, plural, one {אדם אחד מתאים לסינון} two {# אנשים מתאימים לסינון} other {# אנשים מתאימים לסינון}}",
+    "resultCountApprox": "כ־{count, number} אנשים מתאימים לסינון",
     "filteringBy": "מסננים לפי",
     "removeFilter": "הסרת המסנן",
     "clearAll": "ניקוי הכול",

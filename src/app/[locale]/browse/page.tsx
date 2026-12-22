@@ -468,7 +468,7 @@ export default async function BrowsePage({
           <p className="max-w-[44em] text-[14.5px]">
             {suggestedView
               ? tSuggested("intro")
-              : t("resultCount", { count: resultTotal })}
+              : (pagedList && resultTotal > 1000 ? t("resultCountApprox", { count: resultTotal }) : t("resultCount", { count: resultTotal }))}
           </p>
         </div>
 
