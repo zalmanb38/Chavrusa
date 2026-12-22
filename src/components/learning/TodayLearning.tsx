@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { TodayHiddenBar, TodayPrefs } from "@/components/learning/TodayPrefs";
+import { shownPrograms, type ProgramKey, type ProgramPrefs } from "@/lib/learning-center/programs";
 import { calendarProvider } from "@/lib/today-learning/provider";
 import type { ProgramLinks } from "@/lib/today-learning/links";
 import {
@@ -9,7 +11,7 @@ import {
   type TodaySchedule,
 } from "@/lib/today-learning/schedule";
 
-type Props = { schedule: TodaySchedule; locale: string; changeHref: string; links: ProgramLinks };
+type Props = { schedule: TodaySchedule; locale: string; changeHref: string; links: ProgramLinks; prefs: ProgramPrefs };
 type T = (key: string, values?: Record<string, string | number>) => string;
 
 /** A name in the page's language: Hebrew alone on the Hebrew site, otherwise the transliteration with the Hebrew beside it. */
@@ -57,7 +59,7 @@ function makeNum(he: boolean) {
 }
 
 /** Today's Learning for one civil date. The schedule is computed by the page (server side) and handed in as plain data. */
-export default async function TodayLearning({ schedule: s, locale, changeHref, links }: Props) {
+export default async function TodayLearning({ schedule: s, locale, changeHref, links, prefs }: Props) {
   const tx = (await getTranslations("TodayLearning")) as unknown as T;
   const tt = await getTranslations("Topics");
   const tLearn = await getTranslations("Learning");
@@ -72,6 +74,23 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
   const hebrewText = he ? s.hebrewDate.text.hebrew : locale === "en" ? s.hebrewDate.text.latin : `${s.hebrewDate.day} ${s.hebrewDate.month.latin} ${s.hebrewDate.year}`;
   const where = s.location === "israel" ? tLearn("locIsrael") : tLearn("locDiaspora");
   const sh = s.seferHamitzvos;
+  const shown = shownPrograms(prefs, PROGRAM_STATUS);
+  const show = (k: ProgramKey) => shown.has(k);
+  const labels = {
+    customize: tx("customize"), hint: tx("customizeHint"), restore: tx("restore"), hide: tx("hideToday"),
+    show: tx("showToday"), hiddenBar: tx("hiddenBar"), saved: tx("prefsSaved"), failed: tx("prefsFailed"),
+  };
+  if (!prefs.visible) return <TodayHiddenBar initial={prefs} labels={labels} />;
+  const choices: { key: ProgramKey; label: string }[] = [
+    { key: "chumash", label: tt("chumash") }, { key: "tehillimMonthly", label: tx("tehillimMonthly") }, { key: "tehillimWeekly", label: tx("tehillimWeekly") },
+    { key: "tanya", label: tt("tanya") }, { key: "hayomYom", label: tx("hayomYom") }, { key: "rambam1", label: tx("rambam1") },
+    { key: "rambam3", label: tx("rambam3") }, { key: "seferHamitzvos", label: tx("seferHamitzvos") }, { key: "dafYomi", label: tt("dafYomi") },
+    { key: "mishnahYomi", label: tx("mishnahYomi") },
+  ].filter((c) => PROGRAM_STATUS[c.key as ProgramKey] === "verified") as { key: ProgramKey; label: string }[];
+  const anyShown = choices.some((c) => show(c.key));
+  const showChitas = (["chumash", "tehillimMonthly", "tehillimWeekly", "tanya", "hayomYom"] as ProgramKey[]).some(show);
+  const showRambam = (["rambam1", "rambam3", "seferHamitzvos"] as ProgramKey[]).some(show);
+  const showTalmud = show("dafYomi") || show("mishnahYomi");
 
   const chapterText = (c: string) => (/^\d+$/.test(c) ? tx("chapterOne", { n: n.text(c) }) : tx("chapterMany", { n: n.text(c) }));
   const psalms = (r: TodaySchedule["tehillimMonthly"]) => {
@@ -104,11 +123,13 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
           <span aria-hidden="true"> · </span>
           <Link href={changeHref} className="inline-flex min-h-11 items-center font-semibold text-[#1c4b8f] underline underline-offset-2">{tLearn("tabSettings")}</Link>
         </p>
+        <TodayPrefs initial={prefs} programs={choices} labels={labels} />
       </div>
 
       <div className="mt-1 grid items-start gap-2 lg:grid-cols-3">
+        {showChitas ? (
         <Group title={tt("chitas")}>
-          <Row label={tt("chumash")} href={pub} openLabel={openLabel}>
+          {show("chumash") ? (<Row label={tt("chumash")} href={pub} openLabel={openLabel}>
             {s.chumash.yomTovToday || s.chumash.basis === "unverified" ? (
               <span className="text-[#6b4c10]">{tx("yomTovChumash")}</span>
             ) : (
@@ -117,58 +138,64 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, l
                 <span className="text-[#55657c]">, {tx("portion", { n: n.one(s.chumash.portion) })}</span>
               </>
             )}
-          </Row>
-          <Row label={tx("tehillimMonthly")} href={links.tehillimMonthly ?? pub} openLabel={openLabel}>{psalms(s.tehillimMonthly)}</Row>
-          {PROGRAM_STATUS.tehillimWeekly === "verified" ? <Row label={tx("tehillimWeekly")} href={links.tehillimWeekly ?? pub} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
-          <Row label={tt("tanya")} href={links.tanya ?? pub} openLabel={openLabel}>
+          </Row>) : null}
+          {show("tehillimMonthly") ? (<Row label={tx("tehillimMonthly")} href={links.tehillimMonthly ?? pub} openLabel={openLabel}>{psalms(s.tehillimMonthly)}</Row>) : null}
+          {show("tehillimWeekly") ? <Row label={tx("tehillimWeekly")} href={links.tehillimWeekly ?? pub} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
+          {show("tanya") ? (<Row label={tt("tanya")} href={links.tanya ?? pub} openLabel={openLabel}>
             <NameLine name={s.tanya.book} locale={locale} />
             {s.tanya.chapter !== null ? <span className="text-[#55657c]">, {tx("chapterOne", { n: n.one(s.tanya.chapter) })}</span> : null}
-          </Row>
-          {PROGRAM_STATUS.hayomYom === "verified" ? (
+          </Row>) : null}
+          {show("hayomYom") ? (
             <Row label={tx("hayomYom")} href={pub} openLabel={openLabel}>
               <span lang={he ? "he" : undefined}>{he ? n.one(s.hayomYom.day) : s.hayomYom.day} {he ? s.hayomYom.month.hebrew : s.hayomYom.month.latin}</span>
             </Row>
           ) : null}
         </Group>
+        ) : null}
 
+        {showRambam ? (
         <Group title={tt("rambam")}>
-          <Row label={tx("rambam1")} href={pub} openLabel={openLabel}>
+          {show("rambam1") ? (<Row label={tx("rambam1")} href={pub} openLabel={openLabel}>
             <NameLine name={s.rambam1.book} locale={locale} />
             <span className="text-[#55657c]">, {chapterText(s.rambam1.chapter)}</span>
-          </Row>
-          <Row label={tx("rambam3")} href={pub} openLabel={openLabel}>
+          </Row>) : null}
+          {show("rambam3") ? (<Row label={tx("rambam3")} href={pub} openLabel={openLabel}>
             {s.rambam3.map((r, i) => (
               <span key={i} className="block">
                 <NameLine name={r.book} locale={locale} />
                 <span className="text-[#55657c]">, {chapterText(r.chapter)}</span>
               </span>
             ))}
-          </Row>
-          <Row label={tx("seferHamitzvos")} href={pub} openLabel={openLabel}>
+          </Row>) : null}
+          {show("seferHamitzvos") ? (<Row label={tx("seferHamitzvos")} href={pub} openLabel={openLabel}>
             <span className="text-[#55657c]">{tx("dayOfCycle", { n: sh.day })}</span>
             {sefer.map((g, i) => (
               <span key={i} className="block">
                 {g.kind === "text" ? <bdi>{g.text}</bdi> : tx(g.kind === "positive" ? "positive" : "negative", { list: g.list })}
               </span>
             ))}
-          </Row>
+          </Row>) : null}
         </Group>
+        ) : null}
 
+        {showTalmud ? (
         <Group title={tx("talmud")}>
-          <Row label={tt("dafYomi")} href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
+          {show("dafYomi") ? (<Row label={tt("dafYomi")} href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
             <NameLine name={s.dafYomi.tractate} locale={locale} />
             <span className="text-[#55657c]"> {n.one(s.dafYomi.daf)}</span>
-          </Row>
-          <Row label={tx("mishnahYomi")} href={links.mishnahYomi ?? s.mishnahYomiUrl} openLabel={openLabel}>
+          </Row>) : null}
+          {show("mishnahYomi") ? (<Row label={tx("mishnahYomi")} href={links.mishnahYomi ?? s.mishnahYomiUrl} openLabel={openLabel}>
             {s.mishnahYomi.map((m, i) => (
               <span key={i} className="block">
                 <NameLine name={m.tractate} locale={locale} />
                 <span className="text-[#55657c]"> {he ? `${n.one(m.chapter)}:${n.one(m.mishnah)}` : `${m.chapter}:${m.mishnah}`}</span>
               </span>
             ))}
-          </Row>
+          </Row>) : null}
         </Group>
+        ) : null}
       </div>
+      {anyShown ? null : <p className="mt-2 text-[14.5px] text-[#55657c]">{tx("noneSelected")}</p>}
       <p className="mt-2 text-[13px] leading-snug text-[#55657c]">{tx("footnote")}</p>
     </section>
   );

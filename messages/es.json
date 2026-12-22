@@ -1182,6 +1182,15 @@
     "zoneSave": "Guardar zona horaria",
     "zoneNotNow": "Ahora no",
     "zoneFailed": "No se pudo guardar. Puedes elegir tu zona horaria en Ajustes.",
-    "psalmOne": "Salmo {n}"
+    "psalmOne": "Salmo {n}",
+    "customize": "Elegir programas",
+    "customizeHint": "Mostrar estos programas:",
+    "restore": "Restablecer valores predeterminados",
+    "hideToday": "Ocultar el estudio de hoy",
+    "showToday": "Mostrar",
+    "hiddenBar": "El estudio de hoy está oculto",
+    "prefsSaved": "Guardado",
+    "prefsFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "noneSelected": "No hay programas seleccionados."
   }
 }

@@ -1182,6 +1182,15 @@
     "zoneSave": "Save time zone",
     "zoneNotNow": "Not now",
     "zoneFailed": "Could not save. You can set your time zone in Settings.",
-    "psalmOne": "Psalm {n}"
+    "psalmOne": "Psalm {n}",
+    "customize": "Choose programs",
+    "customizeHint": "Show these programs:",
+    "restore": "Restore defaults",
+    "hideToday": "Hide Today's Learning",
+    "showToday": "Show",
+    "hiddenBar": "Today's Learning is hidden",
+    "prefsSaved": "Saved",
+    "prefsFailed": "Could not save. Try again.",
+    "noneSelected": "No programs selected."
   }
 }

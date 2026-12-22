@@ -1182,6 +1182,15 @@
     "zoneSave": "Enregistrer le fuseau horaire",
     "zoneNotNow": "Plus tard",
     "zoneFailed": "Échec de l'enregistrement. Vous pouvez choisir votre fuseau horaire dans les réglages.",
-    "psalmOne": "Psaume {n}"
+    "psalmOne": "Psaume {n}",
+    "customize": "Choisir les programmes",
+    "customizeHint": "Afficher ces programmes :",
+    "restore": "Rétablir les valeurs par défaut",
+    "hideToday": "Masquer l'étude du jour",
+    "showToday": "Afficher",
+    "hiddenBar": "L'étude du jour est masquée",
+    "prefsSaved": "Enregistré",
+    "prefsFailed": "Échec de l'enregistrement. Réessayez.",
+    "noneSelected": "Aucun programme sélectionné."
   }
 }

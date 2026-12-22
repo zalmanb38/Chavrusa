@@ -1183,6 +1183,15 @@
     "zoneSave": "שמירת אזור הזמן",
     "zoneNotNow": "לא עכשיו",
     "zoneFailed": "השמירה נכשלה. אפשר לקבוע את אזור הזמן בהגדרות.",
-    "psalmOne": "תהלים {n}"
+    "psalmOne": "תהלים {n}",
+    "customize": "בחירת תוכניות",
+    "customizeHint": "הצגת התוכניות הבאות:",
+    "restore": "שחזור ברירות מחדל",
+    "hideToday": "הסתרת הלימוד היומי",
+    "showToday": "הצגה",
+    "hiddenBar": "הלימוד היומי מוסתר",
+    "prefsSaved": "נשמר",
+    "prefsFailed": "השמירה נכשלה. נסו שוב.",
+    "noneSelected": "לא נבחרו תוכניות."
   }
 }

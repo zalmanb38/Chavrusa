@@ -5,7 +5,7 @@ import LearningHeader from "@/components/learning/LearningHeader";
 import { describeRow } from "@/lib/learning-center/display";
 import { browseHrefForTopic, topicForWork } from "@/lib/learning-center/matching";
 import { requireMember } from "@/lib/learning-center/page";
-import { libraryProjection, loadSettings, loadShelf } from "@/lib/learning-center/server";
+import { libraryProjection, loadProgramPrefs, loadSettings, loadShelf } from "@/lib/learning-center/server";
 import { continueLearning, recentFirst, type ShelfRow } from "@/lib/learning-center/shelf";
 import { resolveKey } from "@/lib/learning-center/item-key";
 import { pageMetadata } from "@/lib/seo";
@@ -50,9 +50,10 @@ export default async function LearningOverview({ params, searchParams }: Props) 
   const projection = libraryProjection();
 
   const nowIso = new Date().toISOString();
-  const [shelf, settings, settingsRow, sessionsRes, pendingRes, unreadRes] = await Promise.all([
+  const [shelf, settings, programPrefs, settingsRow, sessionsRes, pendingRes, unreadRes] = await Promise.all([
     loadShelf(supabase, user.id),
     loadSettings(supabase, user.id),
+    loadProgramPrefs(supabase, user.id),
     supabase.from("learning_settings").select("id").eq("id", user.id).maybeSingle(),
     supabase.from("study_sessions").select("id, scheduled_at, connect_request_id").eq("status", "confirmed").gte("scheduled_at", nowIso).order("scheduled_at", { ascending: true }).limit(3),
     supabase.from("connect_requests").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).eq("status", "pending"),
@@ -151,7 +152,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
         ) : null}
         <div className="mt-5">
           {today ? (
-            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" links={links} />
+            <TodayLearning schedule={today} locale={locale} changeHref="/learning/settings" links={links} prefs={programPrefs} />
           ) : (
             <p className={card}>{tz("unavailable")}</p>
           )}
