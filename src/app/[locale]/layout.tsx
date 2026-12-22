@@ -11,7 +11,7 @@ import { learningStorageState } from "@/lib/learning-center/server";
 import MessageScreen from "@/components/MessageScreen";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 import { SITE_URL } from "@/lib/site";
 import { OG_LOCALES, SITE_NAME } from "@/lib/seo";
 
@@ -97,10 +97,7 @@ export default async function LocaleLayout({
   // One profile read per request, shared by the nav (admin link) and the
   // suspension gate below, so a suspended account can't keep using the app
   // by navigating straight to a URL.
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuth();
 
   let isAdmin = false;
   let suspended = false;

@@ -4,7 +4,7 @@ import { editionBrowsePath } from "@/lib/weekly-digest-template";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 import {
   LANGUAGE_CODES,
   STUDY_LANGUAGE_CODES,
@@ -137,10 +137,7 @@ export default async function BrowsePage({
   const selectedSessionLengths = toValues(filters.sessionLength);
   const selectedCountries = toValues(filters.country);
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuth();
 
   // A signed-out visitor gets the wall rather than a redirect: being
   // bounced to a login form says nothing about what is behind it, and the

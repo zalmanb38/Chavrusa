@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getRequestAuth } from "@/lib/supabase/request-auth";
 import ProfileForm from "@/components/ProfileForm";
 import YourDataLink from "@/components/learning/YourDataLink";
 import StudyHistoryLink from "@/components/StudyHistoryLink";
@@ -40,10 +40,7 @@ export default async function ProfilePage({
   const tSec = await getTranslations("ProfileSections");
   const tDelete = await getTranslations("DeleteAccount");
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { supabase, user } = await getRequestAuth();
 
   if (!user) {
     redirect({ href: "/login", locale });
