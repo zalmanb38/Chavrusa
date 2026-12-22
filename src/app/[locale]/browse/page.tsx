@@ -25,6 +25,7 @@ import {
   type Frequency,
   type TimeOfDay,
 } from "@/lib/profile-options";
+import { locationRequired } from "@/lib/locations";
 import { topicName } from "@/lib/topic-names";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
 import { metaFor } from "@/lib/page-metadata";
@@ -232,7 +233,7 @@ export default async function BrowsePage({
     ? null
     : !(viewer.name ?? "").trim()
       ? "name"
-      : !viewer.country || !viewer.city
+      : locationRequired(viewer.preference ?? "") && (!viewer.country || !viewer.city)
         ? "city"
         : null;
 
