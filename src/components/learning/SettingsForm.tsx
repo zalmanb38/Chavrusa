@@ -2,14 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
+import { friendlyTimeZone } from "@/lib/learning-center/zone-name";
 
 const subscribe = () => () => {};
 function localZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone; }
   catch { return ""; }
 }
-// "America/New_York" reads as "New York, America"; the stored value is unchanged.
-const readable = (z: string) => z.replace(/_/g, " ").split("/").reverse().join(", ");
+// "America/New_York" reads as "New York"; the stored value is unchanged. Search still matches the region ("America").
+const readable = friendlyTimeZone;
 
 export interface SettingsLabels {
   tzSearch: string; tzSuggest: string; locationHint: string; weekHint: string;
@@ -66,7 +67,7 @@ export default function SettingsForm({
 
   const needle = find.trim().toLowerCase().replace(/_/g, " ");
   // The chosen zone always stays listed, so filtering never changes the value by itself.
-  const listed = needle ? zones.filter((z) => z === v.timezone || `${z.replace(/_/g, " ")} ${readable(z)}`.toLowerCase().includes(needle)) : zones;
+  const listed = needle ? zones.filter((z) => z === v.timezone || `${z.replace(/_/g, " ").replace(/\//g, " ")} ${readable(z)}`.toLowerCase().includes(needle)) : zones;
   const segment = (on: boolean) => `inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-[15px] ${on ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"}`;
   const field = "mt-1 block min-h-11 w-full rounded-lg border border-[#d9dee6] bg-white px-3 text-[16px] text-[#1b2430] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
   return (

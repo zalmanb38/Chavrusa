@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { useBrowserTimeZone } from "@/lib/browser-time-zone";
+import { friendlyTimeZone } from "@/lib/learning-center/zone-name";
 
 export interface TodayZoneLabels { prompt: string; save: string; notNow: string; failed: string }
 
@@ -47,7 +48,7 @@ export default function TodayZone({ needsDate, location, weekStartsOn, labels }:
   const [before, after] = labels.prompt.split("{zone}");
   return (
     <div role="region" aria-live="polite" className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-[rgba(196,143,42,.42)] bg-[#fbf3df] px-4 py-2 text-[14.5px] text-[#6b4c10]">
-      <p>{before}<bdi dir="ltr" className="font-semibold">{zone}</bdi>{after}</p>
+      <p>{before}<bdi dir="ltr" className="font-semibold">{friendlyTimeZone(zone)}</bdi>{after}</p>
       <button type="button" onClick={save} aria-disabled={busy} className="inline-flex min-h-11 items-center rounded-full bg-[#0e2445] px-4 text-[14.5px] font-semibold text-white hover:bg-[#143765] aria-disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">{labels.save}</button>
       <button type="button" onClick={() => setHidden(true)} className="inline-flex min-h-11 items-center px-2 text-[14.5px] font-semibold text-[#1c4b8f] underline underline-offset-2">{labels.notNow}</button>
       {failed ? <p role="alert" className="basis-full text-[#8a2b1d]">{labels.failed}</p> : null}
