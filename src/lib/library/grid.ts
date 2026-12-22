@@ -37,10 +37,10 @@ export function fourUpRowClass(): string {
 
 /**
  * Compact cards (Sedarim, long collections): two columns from the smallest phone, 3 from sm, 4 from lg and five per row on wide
- * desktops (xl), a short last row centred.
+ * desktops (xl); a short last row starts on the reading side of the list.
  */
 export function fiveUpRowClass(): string {
-  return `${ROW} [&>li]:w-[calc((100%-1rem)/2)] [&>li]:sm:w-[calc((100%-2rem)/3)] [&>li]:md:w-[calc((100%-3rem)/4)] [&>li]:lg:w-[calc((100%-4rem)/5)]`;
+  return `flex flex-wrap justify-start gap-4 [&>li]:w-[calc((100%-1rem)/2)] [&>li]:sm:w-[calc((100%-2rem)/3)] [&>li]:md:w-[calc((100%-3rem)/4)] [&>li]:lg:w-[calc((100%-4rem)/5)]`;
 }
 
 /** Resource rows: 1 column on phones, up to 2 (small) and 3 (large). */
