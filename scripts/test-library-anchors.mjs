@@ -79,10 +79,11 @@ test("smooth scrolling is only for visitors who have not asked for reduced motio
   assert.equal((css.match(/scroll-behavior/g) ?? []).length, 1, "no unconditional smooth scrolling anywhere");
 });
 
-test("subject pages: a clear return link sits directly beneath the search; no tiny duplicate breadcrumb", () => {
-  const form = subject.indexOf("</form>");
+test("subject pages: the return link sits at the upper start of the banner; no tiny duplicate breadcrumb", () => {
+  // Owner, 22 December: Torah Library back navigation consistently at the upper left (upper right in Hebrew).
   const back = subject.indexOf("<BackLinks");
-  assert.ok(form > 0 && back > form && back - form < 80);
+  assert.ok(back > 0 && back < subject.indexOf("<BannerTitle"));
+  assert.match(subject.slice(back, back + 200), /sm:absolute sm:start-10 sm:top-0/);
   assert.ok(!subject.includes('<nav aria-label="breadcrumb" className="text-[14px]'));
   const comp = src("src/components/library/BackLinks.tsx");
   assert.match(comp, /min-h-11/, "touch-sized");

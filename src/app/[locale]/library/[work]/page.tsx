@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BannerTitle from "@/components/library/BannerTitle";
 import SectionRule from "@/components/library/SectionRule";
 import { notFound, permanentRedirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
@@ -327,7 +328,18 @@ export default async function WorkPage({ params, searchParams }: Props) {
   return (
     <div className="library-parchment pb-16">
       <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
-        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <BackLinks tone="dark"
+          label="breadcrumb"
+          className="mb-1 sm:absolute sm:start-10 sm:top-0 sm:mb-0 lg:start-14"
+          items={[
+            { href: "/library", label: t("crumbLib") },
+            locale === "he"
+              ? { href: `/library/subject/${subjectSlug(work.category)}`, label: libraryCategory("he", work.category) }
+              : { href: `/library/subject/${subjectSlug(work.category)}`, hebrew: libraryCategory("he", work.category), label: libraryCategory(locale, work.category) },
+            ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
+          ]}
+        />
           {hero.kicker && locale !== "he" ? (
             <p className="text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-[#e8cd8a]">
               <bdi>{hero.kicker.en}</bdi>
@@ -335,16 +347,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <bdi dir="rtl">{hero.kicker.he}</bdi>
             </p>
           ) : null}
-          <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-0 text-center">
-            <h1 className="font-serif text-3xl leading-tight" dir={locale === "he" ? "rtl" : "ltr"}>
-              <bdi>{hero.primary}</bdi>
-            </h1>
-            {hero.secondary && locale !== "he" ? (
-              <p className="text-[20px] text-[#e8cd8a]">
-                <bdi>{hero.secondary}</bdi>
-              </p>
-            ) : null}
-          </div>
+          <BannerTitle locale={locale} titles={[hero.primary, hero.secondary]} />
           {refLine ? (
             <p className="text-center text-[15px] text-[#e8cd8a]">
               <bdi>{refLine.latin}</bdi>
@@ -357,7 +360,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             </p>
           ) : null}
           {lc && saveLabels ? (
-            <div className="mt-2 flex flex-wrap items-start justify-center gap-2">
+            <div className="mt-2 flex flex-wrap items-start justify-center gap-2 sm:absolute sm:end-10 sm:top-0 sm:mt-0 lg:end-14">
               <SaveControl variant="hero" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
               {bookmarkScope && lc.signedIn ? (
                 <SaveControl variant="hero" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
@@ -634,17 +637,6 @@ export default async function WorkPage({ params, searchParams }: Props) {
           </form>
         ) : null}
 
-        <BackLinks
-          label="breadcrumb"
-          className={view.box ? "mt-4" : "mt-6"}
-          items={[
-            { href: "/library", label: t("crumbLib") },
-            locale === "he"
-              ? { href: `/library/subject/${subjectSlug(work.category)}`, label: libraryCategory("he", work.category) }
-              : { href: `/library/subject/${subjectSlug(work.category)}`, hebrew: libraryCategory("he", work.category), label: libraryCategory(locale, work.category) },
-            ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
-          ]}
-        />
 
         {parshiyos.length > 0 ? <ParshiyosIndex parshiyos={parshiyos} base={base} locale={locale} heading={t("parshiyotH")} selected={parshaSel?.slug ?? null} /> : null}
 

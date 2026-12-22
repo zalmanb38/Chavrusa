@@ -1,4 +1,5 @@
 import { TORAH_ORDER_DIR } from "@/lib/library/direction";
+import BannerTitle from "@/components/library/BannerTitle";
 import SectionRule from "@/components/library/SectionRule";
 import { fiveUpRowClass } from "@/lib/library/grid";
 import SectionNavBar, { BarLabel, barFrame, barItem } from "@/components/library/SectionNavBar";
@@ -112,17 +113,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   return (
     <div className="library-parchment pb-16" data-anchor-nav>
       <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
-        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-          <h1 className="flex flex-wrap items-baseline justify-center gap-x-4 text-center font-serif">
-            {locale === "he" ? (
-              <span className="block text-3xl">{subject}</span>
-            ) : (
-              <>
-                <span lang="he" dir="rtl" className="block text-3xl">{libraryCategory("he", category)}</span>
-                <span className="block text-[20px] text-[#e8cd8a]">{subject}</span>
-              </>
-            )}
-          </h1>
+        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+          <BackLinks tone="dark" label="breadcrumb" className="sm:absolute sm:start-10 sm:top-0 lg:start-14" items={[{ href: "/library", label: t("crumbLib") }]} />
+          <BannerTitle locale={locale} titles={[libraryCategory("he", category), locale === "he" ? null : subject]} />
           <p className="mt-1 text-center text-[14px] text-[#e8cd8a]">{t("sefCount", { count: inSubject.length })}</p>
           <form action={`/${locale}/library/subject/${slug}`} method="get" role="search" className="mx-auto mt-2 flex max-w-xl gap-2">
             <label htmlFor="subject-q" className="sr-only">
@@ -144,7 +137,6 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               {t("searchGo")}
             </button>
           </form>
-          <BackLinks tone="dark" align="center" label="breadcrumb" className="mt-2" items={[{ href: "/library", label: t("crumbLib") }]} />
         </div>
       </section>
 
