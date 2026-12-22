@@ -1,6 +1,6 @@
 # Today's Learning: four more daily programs
 
-Added 2026-12-22 for the wider Orthodox community. Each program is computed by Chavrusa's own code
+Added 2026-12-22 for the wider Orthodox community. The four programs are **off by default** and appear only when a member switches them on under Customize, so the default panel is unchanged (`OPT_IN_KEYS` in `src/lib/learning-center/programs.ts`). Each program is computed by Chavrusa's own code
 (`src/lib/today-learning/own/cycles-more.ts`, tables in `more-data.ts`, adapted from `@hebcal/learning` 6.13.2 under
 BSD-2-Clause, notice kept) and checked against **Sefaria's own calendar service** (`/api/calendars`), an independent
 implementation, on 54 dates spread over 2018 to 2029 (`scripts/fixtures/more-programs-sefaria-check.json`,
@@ -20,7 +20,7 @@ Chaim Yomi, Dirshu Amud Yomi (publisher-specific schedules, no independent sourc
 schedule, no second source). Proposed for a later round if wanted.
 
 ## Database
-Members hide programs through `learning_programs_save()`. The allowed keys live in
-`private.learning_program_keys_ok()`; migration `0081_learning_programs_more_keys.sql` widens that list from 10 to 14.
-It changes no table, column, policy, grant or row. Until it is applied everything reads and shows correctly, but hiding
-one of the four new programs fails with the normal "could not save" message, so merge after it is applied.
+Migration `0081_learning_programs_more_keys.sql` (applied in production 2026-12-22, ledger 20261222224948) widened the
+allowed keys in `private.learning_program_keys_ok()` from 10 to 14. It changed no table, column, policy, grant or row.
+The member's choice is stored in the existing `hidden_programs` list: for the original programs a key means "hidden"; for
+the four opt-in programs a key means "switched on" (so no further migration and no change to anyone's saved choices).
