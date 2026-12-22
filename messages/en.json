@@ -1200,6 +1200,8 @@
     "questionsTitle": "Review questions (written by the AI)",
     "reminder": "Learn from the original sources, and talk it through with your chavrusa.",
     "modeSeder": "Prepare a seder",
-    "modeChazarah": "Plan chazarah (review)"
+    "modeChazarah": "Plan chazarah (review)",
+    "shelfLabel": "From My Shelf (optional)",
+    "shelfNone": "Choose something you saved"
   }
 }

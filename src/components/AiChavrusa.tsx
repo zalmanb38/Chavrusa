@@ -79,14 +79,37 @@ function Choice<T extends string>({
 
 const button = "rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50";
 
-export default function AiChavrusa({ memberId, consented }: { memberId: string; consented: boolean }) {
+interface Choice {
+  key: string;
+  workId: string;
+  reference: string | null;
+  title: string;
+}
+interface Initial {
+  workId?: string;
+  reference?: string;
+  mode?: (typeof MODES)[number]["value"];
+}
+
+export default function AiChavrusa({
+  memberId,
+  consented,
+  choices = [],
+  initial = {},
+}: {
+  memberId: string;
+  consented: boolean;
+  choices?: Choice[];
+  initial?: Initial;
+}) {
   const t = useTranslations("AiChavrusa");
   const locale = useLocale();
   const [agreed, setAgreed] = useState(consented);
   const [question, setQuestion] = useState("");
-  const [mode, setMode] = useState<(typeof MODES)[number]["value"]>("find");
+  const [mode, setMode] = useState<(typeof MODES)[number]["value"]>(initial.mode ?? "find");
   const [level, setLevel] = useState<(typeof LEVELS)[number]["value"]>("beginner");
-  const [reference, setReference] = useState("");
+  const [reference, setReference] = useState(initial.reference ?? "");
+  const [workId, setWorkId] = useState<string | undefined>(initial.workId);
   const [reply, setReply] = useState<Reply | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -111,7 +134,7 @@ export default function AiChavrusa({ memberId, consented }: { memberId: string; 
       const res = await fetch("/api/ai-chavrusa", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ question, locale, mode, level, ...(reference.trim() ? { scope: { reference: reference.trim() } } : {}) }),
+        body: JSON.stringify({ question, locale, mode, level, ...(workId || reference.trim() ? { scope: { ...(workId ? { workId } : {}), ...(reference.trim() ? { reference: reference.trim() } : {}) } } : {}) }),
       });
       const data = (await res.json()) as Reply;
       if (data.reason === "no_consent") setAgreed(false);
@@ -145,6 +168,27 @@ export default function AiChavrusa({ memberId, consented }: { memberId: string; 
     <section className="mt-6 flex flex-col gap-5 text-sm">
       <p>{t("intro")}</p>
       <form onSubmit={ask} className="royal-card flex flex-col items-start gap-5 p-5">
+        {choices.length > 0 && (
+          <div className="flex w-full flex-col gap-2">
+            <label htmlFor="ai-shelf" className="font-medium">{t("shelfLabel")}</label>
+            <select
+              id="ai-shelf"
+              value={choices.find((c) => c.workId === workId && (c.reference ?? "") === reference)?.key ?? ""}
+              onChange={(e) => {
+                const c = choices.find((x) => x.key === e.target.value);
+                setWorkId(c?.workId);
+                setReference(c?.reference ?? "");
+                if (c && !question.trim()) setQuestion(c.title);
+              }}
+              className="w-full rounded-lg border border-border bg-transparent p-2.5 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none sm:max-w-md"
+            >
+              <option value="">{t("shelfNone")}</option>
+              {choices.map((c) => (
+                <option key={c.key} value={c.key}>{c.title}</option>
+              ))}
+            </select>
+          </div>
+        )}
         <Choice legend={t("modeLabel")} name="ai-mode" options={MODES} value={mode} onChange={setMode} t={t} />
         <Choice legend={t("levelLabel")} name="ai-level" options={LEVELS} value={level} onChange={setLevel} t={t} />
         <div className="flex w-full flex-col gap-2">
