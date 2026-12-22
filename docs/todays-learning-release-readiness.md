@@ -21,3 +21,15 @@ Weekly Tehillim, Hayom Yom (30 Cheshvan, 30 Kislev, plain-year Adar), Chumash po
 1. Local applies 0076 (read the SQL from the repo file; probes in `scripts/test-learning-programs-db.mjs` list what to verify).
 2. Merge PR #186 (squash), smoke check the Learning page signed in, in English and Hebrew.
 3. Un-gate programs one at a time as Local's evidence arrives, each its own small PR with the golden dates added to `scripts/test-today-learning.mjs`.
+
+## Final SQL review of 0076 (22 Dec 2026) and post-merge smoke list
+
+Review: additive only (one table, one helper, `create or replace` of two functions with unchanged signatures, grants and behaviour plus one added key each). Guarded by a precondition check for 0064, 5 s lock and 30 s statement timeouts, one transaction, re-runnable. RLS owner-only; no insert or update grant; the writer is a gated SECURITY DEFINER function with an empty search_path; the helper is immutable and not executable by anon. Header comment still says "PROPOSED, NOT APPLIED"; harmless, and left alone so the approved checksum does not change.
+
+Smoke list after 0076 is applied, then merge (minimal hosted requests, as a signed-in member, once each):
+1. My Learning loads with the Today card at the top (English; then Hebrew once for RTL).
+2. Previous and next day buttons change the date; "Today" returns.
+3. "Choose programs": hide one program, save, reload (it stays hidden); restore it.
+4. Settings link still opens the time zone and Israel/Diaspora controls and keeps their saved values.
+5. Export from Settings contains `programs`.
+Nothing else: no load tests, no emails.
