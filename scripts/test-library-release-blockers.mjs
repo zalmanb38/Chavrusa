@@ -100,7 +100,7 @@ test("association deduplication: each stored card appears once per page across a
 });
 
 test("catalogue counts are preserved: roles and sections never change resources, works, associations or relevance", () => {
-  assert.equal(cat.resources.length, 6081);
+  assert.equal(cat.resources.length, 6213);
   assert.equal(cat.works.length, 310);
   assert.equal(applied.resources.length, cat.resources.length);
   assert.equal(applied.works.length, cat.works.length);
