@@ -1,0 +1,160 @@
+{
+ "delivery": "TL-MEDIA-02/batch-09",
+ "commit": "86c0c1e19121feab5d4ea0d8754138fa2f57d6c9",
+ "branch": "release-next",
+ "pr": 243,
+ "date": "2026-12-23",
+ "records": [
+  {
+   "id": "TMP-M9-0001",
+   "status": "integrated",
+   "permanentId": "R10457"
+  },
+  {
+   "id": "TMP-M9-0002",
+   "status": "integrated",
+   "permanentId": "R10458"
+  },
+  {
+   "id": "TMP-M9-0003",
+   "status": "integrated",
+   "permanentId": "R10459"
+  },
+  {
+   "id": "TMP-M9-0004",
+   "status": "integrated",
+   "permanentId": "R10460"
+  },
+  {
+   "id": "TMP-M9-0005",
+   "status": "integrated",
+   "permanentId": "R10461"
+  },
+  {
+   "id": "TMP-M9-0006",
+   "status": "integrated",
+   "permanentId": "R10462"
+  },
+  {
+   "id": "TMP-M9-0007",
+   "status": "integrated",
+   "permanentId": "R10463"
+  },
+  {
+   "id": "TMP-M9-0008",
+   "status": "integrated",
+   "permanentId": "R10464"
+  },
+  {
+   "id": "TMP-M9-0009",
+   "status": "integrated",
+   "permanentId": "R10465"
+  },
+  {
+   "id": "TMP-M9-0010",
+   "status": "integrated",
+   "permanentId": "R10466"
+  },
+  {
+   "id": "TMP-M9-0011",
+   "status": "integrated",
+   "permanentId": "R10467"
+  },
+  {
+   "id": "TMP-M9-0012",
+   "status": "integrated",
+   "permanentId": "R10468"
+  },
+  {
+   "id": "TMP-M9-0013",
+   "status": "integrated",
+   "permanentId": "R10469"
+  },
+  {
+   "id": "TMP-M9-0014",
+   "status": "integrated",
+   "permanentId": "R10470"
+  },
+  {
+   "id": "TMP-M6-0001",
+   "status": "integrated",
+   "permanentId": "R10471"
+  },
+  {
+   "id": "TMP-M6-0002",
+   "status": "integrated",
+   "permanentId": "R10472"
+  },
+  {
+   "id": "TMP-M6-0003",
+   "status": "integrated",
+   "permanentId": "R10473"
+  },
+  {
+   "id": "TMP-M6-0004",
+   "status": "integrated",
+   "permanentId": "R10474"
+  },
+  {
+   "id": "TMP-M6-0005",
+   "status": "integrated",
+   "permanentId": "R10475"
+  },
+  {
+   "id": "TMP-M9-0015",
+   "status": "integrated",
+   "permanentId": "R10476"
+  },
+  {
+   "id": "TMP-M9-0016",
+   "status": "integrated",
+   "permanentId": "R10477"
+  },
+  {
+   "id": "TMP-M9-0017",
+   "status": "integrated",
+   "permanentId": "R10478"
+  },
+  {
+   "id": "TMP-M9-0018",
+   "status": "integrated",
+   "permanentId": "R10479"
+  },
+  {
+   "id": "TMP-M9-0019",
+   "status": "integrated",
+   "permanentId": "R10480"
+  },
+  {
+   "id": "TMP-M9-0020",
+   "status": "integrated",
+   "permanentId": "R10481"
+  },
+  {
+   "id": "TMP-M9-0021",
+   "status": "integrated",
+   "permanentId": "R10482"
+  },
+  {
+   "id": "TMP-M9-0022",
+   "status": "integrated",
+   "permanentId": "R10483"
+  }
+ ],
+ "newWork": "W0968",
+ "extraRecords": [
+  {
+   "title": "Rebbe Rashab maamar playlists (Deitsch)",
+   "permanentIds": [
+    "R10484",
+    "R10485"
+   ],
+   "work": "W0968"
+  }
+ ],
+ "notes": [
+  "Merged to release-next, not yet in main. Includes TMP-M6-0001 to 0005 (released from batch 06) and the eight Neirot records (TMP-M9-0015 to 0022), approved by the owner as a links-only provider.",
+  "New work W0968 Sefer Hamaamarim - Rebbe Rashab (owner-approved); the two held Deitsch maamar playlists are attached to it as R10484 and R10485.",
+  "Local's library-duplicate-addresses-2 patch applied to validate.ts and the duplicates test. Held and unpublished: Tikkunei Zohar playlist (content-review), Cheshbon HaNefesh podcast (identity-unconfirmed), TMP-M6-0017 withdrawn. Language unset on all. Next free: R10486, order 87247, W0969."
+ ]
+}
