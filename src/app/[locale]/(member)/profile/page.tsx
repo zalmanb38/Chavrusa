@@ -91,6 +91,18 @@ export default async function ProfilePage({
     .eq("id", user.id)
     .maybeSingle();
 
+  // Offered only once reminders are switched on for the site AND the column
+  // exists (migration 0082). Any error hides the switch rather than guessing.
+  let remindersOn: boolean | null = null;
+  if (process.env.SESSION_REMINDERS_ENABLED === "true") {
+    const { data: remRow, error: remError } = await supabase
+      .from("notification_preferences")
+      .select("session_reminders")
+      .eq("id", user.id)
+      .maybeSingle();
+    if (!remError) remindersOn = (remRow as { session_reminders: boolean } | null)?.session_reminders ?? false;
+  }
+
   const preferenceRow = preference as {
     channel: Channel; updated_at: string; sms_consent_at: string | null;
     sms_opted_out_at: string | null;
@@ -225,6 +237,7 @@ export default async function ProfilePage({
               key={user.id}
               owner={user.id}
               failed={!!preferenceError}
+              reminders={remindersOn}
               initial={{
                 channel: preferenceRow?.channel ?? "email",
                 activity_emails: preferenceRow?.activity_emails ?? true,

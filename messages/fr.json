@@ -1049,7 +1049,9 @@
     "countryUnavailableHint": "Les SMS ne sont pas encore disponibles pour les numéros de votre pays. Nous vous préviendrons par e-mail.",
     "saving": "Enregistrement…",
     "saved": "Enregistré",
-    "saveError": "Impossible d'enregistrer. Veuillez réessayer."
+    "saveError": "Impossible d'enregistrer. Veuillez réessayer.",
+    "remindersLabel": "Me rappeler mes séances d'étude",
+    "remindersHint": "Envoyé par e-mail avant une séance confirmée, selon votre fuseau horaire. Jamais pendant Chabbat ni les fêtes. Vous pouvez le désactiver à tout moment."
   },
   "Sms": {
     "connect_request": "Chavrusa Link: {name} souhaite étudier avec vous. {link} Répondez STOP pour arrêter.",

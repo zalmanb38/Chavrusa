@@ -65,6 +65,7 @@ The owner assigned Local to lead visual quality and design completion, including
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 | #239 | Cloud | ready-for-release | none | tsc + new tests green; mobile CI runs on PR | no | Universal Access native groundwork (inert helpers, mobile CI, docs). No site behaviour change. |
 | #240 | Cloud | needs-migration | 0084, 0085 | 16 DB tests green (throwaway Postgres) | no | HOLD: draft push + channel-binding migrations. Needs security review and Zalman's approval; do not release until Local applies. |
+| #242 | Cloud | ready-for-release, needs-migration | 0082 (file only, NOT applied; needs Zalman's approval via Local) | verify + 18 offline tests green; independent review done | no | Session reminders inert planner + counts-only dry run + opt-in switch (hidden until SESSION_REMINDERS_ENABLED and 0082). docs/operations/migration-0082-review.md. Release does not wait for 0082. |
 
 ## History
 | Date | Release PR | Included PRs | Result |
