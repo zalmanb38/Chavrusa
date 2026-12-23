@@ -95,6 +95,8 @@ export interface Resource {
   /** Translations covering only part of the text. Display only: never a language of the resource for filters or counts. */
   partialLanguages?: string[];
   associations: Association[];
+  /** Approved Hebrew title (sidecar hebrew-titles.json). Display and search only; the catalogue title stays the original. */
+  hebrewTitle?: string;
   /** A provider or catalogue index that belongs to no single work. */
   standalone?: "discovery";
   /** Editorial order, used only as a stable tie-break. */

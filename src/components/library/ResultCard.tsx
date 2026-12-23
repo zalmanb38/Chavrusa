@@ -72,7 +72,9 @@ export default function ResultCard({
 }) {
   const { resource, relevance, association } = item;
   const badge = BADGE[relevance];
-  const canonical = work && association.workId === work.id ? canonicalCardTitle(work, association) : null;
+  // On Hebrew pages an approved Hebrew resource title leads the card and the original title stays beneath it, unchanged.
+  const approvedHe = locale === "he" ? resource.hebrewTitle : undefined;
+  const canonical = approvedHe ? { hebrew: approvedHe, latin: resource.title } : work && association.workId === work.id ? canonicalCardTitle(work, association) : null;
   const host = hostOf(resource.url);
   const codes = languagesOf(resource);
   const languagePrefix = codes.length === 0 ? null : t(resource.format === "text" ? "textLang" : resource.format === "mixed" ? "avail" : "taught");
