@@ -114,6 +114,7 @@ export const LANGUAGE_NAMES: Record<string, string> = {
   en: "English",
   he: "עברית",
   yi: "ייִדיש",
+  arc: "ארמית",
   fr: "Français",
   es: "Español",
 };

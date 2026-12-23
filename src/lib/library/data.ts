@@ -17,7 +17,8 @@ import rolesFile from "@/content/library/roles.json";
 import languagesFile from "@/content/library/languages.json";
 import languageApprovals from "@/content/library/language-approvals.json";
 import { LIVE } from "./livestructures";
-import { applyLanguages } from "./languagedata";
+import { applyAramaic, applyLanguages } from "./languagedata";
+import aramaicFile from "@/content/library/aramaic-targumim.json";
 import { applyHebrewTitles } from "./hebrewtitles";
 import hebrewTitlesFile from "@/content/library/hebrew-titles.json";
 import { applySections } from "./sectiondata";
@@ -98,7 +99,7 @@ export function loadLibrary(): LoadedLibrary | null {
     if (problems.length > 0) console.warn(`Torah Library roles: ${problems.length} entries ignored: ${problems.slice(0, 3).join("; ")}`);
     projection = applyRoles(projection, { roles });
     // Learning languages, the same way, and only from batches the release owner has explicitly approved.
-    projection = applyLanguages(projection, languagesFile, languageApprovals);
+    projection = applyAramaic(applyLanguages(projection, languagesFile, languageApprovals), aramaicFile);
     // A Sefer with a verified chapter structure gets the reference boxes, without touching the catalogue.
     const structured: Record<string, unknown> = { ...LIVE.chabad.works, ...LIVE.structures.works };
     projection = { ...projection, works: projection.works.map((w) => (!w.scheme && Object.hasOwn(structured, w.id) ? { ...w, scheme: "numeric" as const } : w)) };
