@@ -1,6 +1,9 @@
+-- !! THROWAWAY DATABASE ONLY. The second block runs a real DELETE as the `authenticated` role (it is expected to be
+-- refused; if the migration is missing it would delete a profile). NEVER run this against production.
 -- Regression test for 0086. Run on a throwaway database that has migrations 0001-0086 applied
 -- (never on production). Fails with an exception if a member can write through the view.
 -- psql -v ON_ERROR_STOP=1 -f supabase/tests/0086_profile_age_ranges_read_only.sql
+\set ON_ERROR_STOP on
 do $$
 declare r text;
 begin
@@ -31,6 +34,7 @@ begin
 end $$;
 
 -- Behavioural check: a signed-in member's DELETE through the view is refused and the row survives.
+begin;
 do $$
 declare victim uuid; n int; failed boolean := false;
 begin
@@ -45,3 +49,4 @@ begin
   select count(*) into n from public.profiles where id = victim;
   if not failed or n <> 1 then raise exception 'DELETE through the view was not refused'; end if;
 end $$;
+rollback; -- whatever happened above, nothing is kept
