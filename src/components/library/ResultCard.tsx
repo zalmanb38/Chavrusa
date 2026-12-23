@@ -106,7 +106,7 @@ export default function ResultCard({
           <FormatIcon format={resource.format} className="h-3.5 w-3.5" />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="leading-snug">
+          <h3 className="line-clamp-3 break-words leading-snug sm:line-clamp-none">
             {he ? (
               <>
                 <span lang="he" className="me-2 font-serif text-[17px] font-bold text-[#0e2445]">{he}</span>
@@ -220,7 +220,7 @@ export default function ResultCard({
         ) : null}
       </div>
       {hebrew || canonical ? null : (
-        <h3 className="mt-1 text-[16px] font-semibold leading-snug">
+        <h3 className="mt-1 line-clamp-3 break-words text-[16px] font-semibold leading-snug sm:line-clamp-none">
           <bdi>{resource.title}</bdi>
         </h3>
       )}
