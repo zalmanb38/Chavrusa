@@ -79,7 +79,7 @@ test("API routes that return other members' data are not added without a suspens
   const audited = new Set(["account/delete","admin-notify","admin/env-check","admin/messages/reply","admin/photos","admin/profile","admin/user",
     "ai-chavrusa","attribution/registration","attribution/visit","auth/send-email-hook","contact","cron/admin-digest","cron/new-member-digest",
     "cron/retention-purge","learning/data","learning/export","learning/programs","learning/settings","learning/shelf","matches/unmatch","messages/read",
-    "messages","notify","phone/send-code","phone/verify-code","photos","requests/withdraw","session","sms/inbound","unsubscribe","welcome"]);
+    "messages","notify","phone/send-code","phone/verify-code","photos","privacy/data-link","requests/withdraw","session","sms/inbound","unsubscribe","welcome"]);
   const found = [];
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {
     const p = path.join(d, e.name);
