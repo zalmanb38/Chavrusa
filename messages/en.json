@@ -357,7 +357,7 @@
     "offMap": "{count, plural, =1 {# learner isn't shown on the map} other {# learners aren't shown on the map}} — either they haven't set a location, or their area is below the minimum.",
     "areaHeading": "{area} · {count, plural, =1 {# learner} other {# learners}}",
     "clearSelection": "Clear selection",
-    "fallbackTiles": "Map tiles are running on a fallback provider.",
+    "worldwide": "Worldwide",
     "mapFailedTitle": "The map couldn't be displayed",
     "mapFailedBody": "The list view has the same learners, with the same filters applied.",
     "mapFailedDetail": "Details"
@@ -410,6 +410,7 @@
     "notLookingBody": "You've turned off looking for a Chavrusa, so nobody can find you here. Your matches, sessions and messages are unaffected.",
     "notLookingFix": "Turn it back on",
     "incompleteName": "Add your name so other members can find you.",
+    "incompleteTopics": "Add the subjects you want to learn so other members can find you.",
     "incompleteCity": "Add your city so you can appear on the map.",
     "incompleteFix": "Complete your profile",
     "suggestedView": "Suggested",

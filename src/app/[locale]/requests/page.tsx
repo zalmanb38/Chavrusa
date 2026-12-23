@@ -492,7 +492,7 @@ export default async function RequestsPage({
                 return (
                   <li
                     key={row.id}
-                    className="royal-card flex items-center gap-3 px-5 py-4"
+                    className="royal-card flex flex-wrap items-start gap-3 px-4 py-3"
                   >
                     <span
                       aria-hidden
@@ -538,7 +538,7 @@ export default async function RequestsPage({
                     {/* One action, and the rare one behind the dots —
                         Unmatch used to sit under the way through to the
                         person at nearly the same weight. */}
-                    <div className="flex shrink-0 items-center gap-1">
+                    <div className="flex w-full items-center justify-end gap-1 border-t border-border pt-2.5">
                       <Link
                         href={`/matches/${row.id}`}
                         className="bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:bg-slate-600"
