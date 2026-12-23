@@ -1,0 +1,67 @@
+{
+ "delivery": "TL-MEDIA-02/batch-10",
+ "asOf": "2026-12-22",
+ "base": "release-next 5134480",
+ "counts": {
+  "verified": 13
+ },
+ "records": [
+  {
+   "id": "TMP-M10-0001",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0002",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0003",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0004",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0005",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0006",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0007",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0008",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0009",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0010",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0011",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0012",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M10-0013",
+   "status": "verified"
+  }
+ ],
+ "approval": {
+  "date": "2026-12-22",
+  "by": "owner",
+  "scope": "The new work and its titles, and ChassidusHub as a supplementary source. Routine resource titles are approved under the standing rule"
+ }
+}

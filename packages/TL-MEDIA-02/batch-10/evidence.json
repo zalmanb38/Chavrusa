@@ -1,0 +1,127 @@
+[
+ {
+  "id": "TMP-M10-0001",
+  "works": [
+   "W0968"
+  ],
+  "teacher": "Inside Chassidus",
+  "coverage": "The site lists 92 classes. Not every class was opened.",
+  "spokenLanguage": "unverified",
+  "check": "introduction class 1 played. Some class pages have no audio on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0002",
+  "works": [
+   "W0968"
+  ],
+  "teacher": "Inside Chassidus",
+  "coverage": "The site lists 57 classes. Not every class was opened.",
+  "spokenLanguage": "unverified",
+  "check": "class 2 played. Some class pages have a page to print and no audio on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0003",
+  "works": [
+   "W0968"
+  ],
+  "teacher": "Inside Chassidus",
+  "coverage": "The site lists 56 classes. Not every class was opened.",
+  "spokenLanguage": "unverified",
+  "check": "class 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0004",
+  "works": [
+   "W0968"
+  ],
+  "teacher": "Inside Chassidus",
+  "coverage": "The site lists 56 classes. Not every class was opened.",
+  "spokenLanguage": "unverified",
+  "check": "class 56 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0005",
+  "works": [
+   "W0968"
+  ],
+  "teacher": "Inside Chassidus",
+  "coverage": "The site lists 70 classes. Not every class was opened.",
+  "spokenLanguage": "unverified",
+  "check": "class 12 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0006",
+  "works": [
+   "W0968"
+  ],
+  "teacher": "Inside Chassidus",
+  "coverage": "The site lists 28 classes. Not every class was opened.",
+  "spokenLanguage": "unverified",
+  "check": "class 20 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0007",
+  "works": [
+   "W0968"
+  ],
+  "teacher": "Inside Chassidus",
+  "coverage": "The site lists 60 classes. Not every class was opened.",
+  "spokenLanguage": "unverified",
+  "check": "class 56 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0008",
+  "works": [
+   "W0968"
+  ],
+  "coverage": "Index of volumes by year. Lists 80 volumes and 45 printings; some entries repeat a year.",
+  "check": "page opened on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0009",
+  "works": [
+   "W0815"
+  ],
+  "teacher": "The Rebbe",
+  "coverage": "Index of every farbrengen day. Not all are recorded: 27 of 66 in 5736, 6 of 66 in 5711. The site also lists earlier events of the Frierdiker Rebbe; 118 of those up to 5710 were opened and none has a recording. Original recordings, not a shiur and not a reading of the Sefer.",
+  "spokenLanguage": "unverified",
+  "check": "a recording from 5749 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0010",
+  "works": [
+   "W0176"
+  ],
+  "teacher": "The Rebbe",
+  "coverage": "Original recording, 2 hours 9 minutes in 3 parts. The page lists a Hadran on the Rambam among its contents.",
+  "spokenLanguage": "unverified",
+  "check": "part 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0011",
+  "works": [
+   "W0168"
+  ],
+  "coverage": "Index of 17 volumes.",
+  "check": "page opened on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0012",
+  "works": [
+   "W0801"
+  ],
+  "coverage": "Index of 6 volumes.",
+  "check": "page opened on 2026-12-22"
+ },
+ {
+  "id": "TMP-M10-0013",
+  "works": [
+   "W0196",
+   "W0966"
+  ],
+  "teacher": "Rabbi Nochum Malinowitz",
+  "coverage": "Lessons of about 2 minutes, numbered by Shaar and Perek: the introduction, Shaar HaZechirah, Shaar HaTevunah, Shaar HaTorah, the Chasima, and part 2, which is still being added. The podcast also has 117 lessons on Ahavas Chesed, and lessons on other Sefarim of the Chofetz Chaim.",
+  "spokenLanguage": "unverified",
+  "check": "the latest lesson played on 2026-12-22"
+ }
+]

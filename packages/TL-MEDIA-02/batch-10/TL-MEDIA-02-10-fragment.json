@@ -1,0 +1,213 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M10-0001",
+   "url": "https://legacy.insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/45-mem-gimmel-introduction-and-vyadata/",
+   "title": "Inside Chassidus: Rebbe Rashab, maamarim of 5643, with V'yadata",
+   "provider": "Inside Chassidus",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "5643, with V'yadata"
+    }
+   ],
+   "order": 99001
+  },
+  {
+   "id": "TMP-M10-0002",
+   "url": "https://legacy.insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/332-samach-tisamach-5657/",
+   "title": "Inside Chassidus: Rebbe Rashab, Samach Tisamach 5657",
+   "provider": "Inside Chassidus",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "5657"
+    }
+   ],
+   "order": 99002
+  },
+  {
+   "id": "TMP-M10-0003",
+   "url": "https://legacy.insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/13-ranat/",
+   "title": "Inside Chassidus: Rebbe Rashab, the 5659 hemshech (Ranat)",
+   "provider": "Inside Chassidus",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "5659"
+    }
+   ],
+   "order": 99003
+  },
+  {
+   "id": "TMP-M10-0004",
+   "url": "https://legacy.insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/325-tov-raish-samach/",
+   "title": "Inside Chassidus: Rebbe Rashab, maamarim of 5660",
+   "provider": "Inside Chassidus",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "5660"
+    }
+   ],
+   "order": 99004
+  },
+  {
+   "id": "TMP-M10-0005",
+   "url": "https://legacy.insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/339-samach-aleph/",
+   "title": "Inside Chassidus: Rebbe Rashab, maamarim of 5661",
+   "provider": "Inside Chassidus",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "5661"
+    }
+   ],
+   "order": 99005
+  },
+  {
+   "id": "TMP-M10-0006",
+   "url": "https://legacy.insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/342-samach-bais/",
+   "title": "Inside Chassidus: Rebbe Rashab, maamarim of 5662",
+   "provider": "Inside Chassidus",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "5662"
+    }
+   ],
+   "order": 99006
+  },
+  {
+   "id": "TMP-M10-0007",
+   "url": "https://legacy.insidechassidus.org/maamarim/maamarim-of-the-rebbe-rashab/310-samach-chess/",
+   "title": "Inside Chassidus: Rebbe Rashab, maamarim of 5668",
+   "provider": "Inside Chassidus",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "5668"
+    }
+   ],
+   "order": 99007
+  },
+  {
+   "id": "TMP-M10-0008",
+   "url": "https://chassidushub.org/otzros/1920517204ce",
+   "title": "Sefer Hamaamarim — Rebbe Rashab: ChassidusHub",
+   "provider": "ChassidusHub",
+   "format": "catalogue",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "secondary_index"
+    }
+   ],
+   "order": 99008
+  },
+  {
+   "id": "TMP-M10-0009",
+   "url": "https://chassidushub.org/calendar",
+   "title": "Farbrengens of the Rebbe by year and day, with original recordings",
+   "provider": "ChassidusHub",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0815",
+     "relationship": "related_material",
+     "referenceLabel": "Original recordings, by date"
+    }
+   ],
+   "order": 99009
+  },
+  {
+   "id": "TMP-M10-0010",
+   "url": "https://chassidushub.org/events/5749-04-10",
+   "title": "Farbrengen of the Rebbe, 10 Teves 5749, with a Hadran on the Rambam",
+   "provider": "ChassidusHub",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "10 Teves 5749"
+    }
+   ],
+   "order": 99010
+  },
+  {
+   "id": "TMP-M10-0011",
+   "url": "https://chassidushub.org/igros-kodesh-frierdiker-rebbe",
+   "title": "Igros Kodesh — Frierdiker Rebbe: ChassidusHub",
+   "provider": "ChassidusHub",
+   "format": "catalogue",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0168",
+     "relationship": "secondary_index"
+    }
+   ],
+   "order": 99011
+  },
+  {
+   "id": "TMP-M10-0012",
+   "url": "https://chassidushub.org/igros-kodesh-rebbe-rashab",
+   "title": "Igros Kodesh — Rebbe Rashab: ChassidusHub",
+   "provider": "ChassidusHub",
+   "format": "catalogue",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0801",
+     "relationship": "secondary_index"
+    }
+   ],
+   "order": 99012
+  },
+  {
+   "id": "TMP-M10-0013",
+   "url": "https://podcasts.apple.com/us/podcast/id1567145060",
+   "title": "Shemiras Halashon in short daily lessons with Rabbi Nochum Malinowitz (ChafetzChaim4Life)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0196",
+     "relationship": "related_series"
+    },
+    {
+     "workId": "W0966",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99013
+  }
+ ]
+}

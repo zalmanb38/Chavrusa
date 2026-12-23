@@ -1,0 +1,267 @@
+{
+ "works": [
+  {
+   "id": "W0968",
+   "set": {
+    "hebrewTitle": "ספר המאמרים — אדמו״ר הרש״ב"
+   },
+   "reason": "The owner approved this Hebrew title. It was entered as ספר המאמרים."
+  }
+ ],
+ "resources": [
+  {
+   "id": "R10461",
+   "set": {
+    "title": "Shaar HaYichud (Kuntres HaHisbonenus), part 1, with Rabbi Chaim Shalom Deitsch",
+    "associations": [
+     {
+      "workId": "W0802",
+      "relationship": "related_material",
+      "referenceLabel": "Part 1"
+     }
+    ]
+   },
+   "reason": "The link opens one lesson. The title and relationship should not suggest the whole series."
+  },
+  {
+   "id": "R10462",
+   "set": {
+    "title": "Kuntres Etz Hachaim, lesson 1, with Rabbi Menachem Dobruskin",
+    "associations": [
+     {
+      "workId": "W0164",
+      "relationship": "related_material",
+      "referenceLabel": "Lesson 1"
+     }
+    ]
+   },
+   "reason": "The link opens one lesson. The title and relationship should not suggest the whole series."
+  },
+  {
+   "id": "R10463",
+   "set": {
+    "title": "The maamar Domeh Dodi of the Mitteler Rebbe, part 1, with Rabbi Menachem Dobruskin",
+    "associations": [
+     {
+      "workId": "W0805",
+      "relationship": "related_material",
+      "referenceLabel": "Part 1"
+     }
+    ]
+   },
+   "reason": "The link opens one lesson. The title and relationship should not suggest the whole series."
+  },
+  {
+   "id": "R10470",
+   "set": {
+    "title": "Sefer HaMitzvos HaKatzar, lesson 1 of the positive mitzvos, with Rabbi Moshe Walter",
+    "associations": [
+     {
+      "workId": "W0961",
+      "relationship": "related_material",
+      "referenceLabel": "Lesson 1"
+     }
+    ]
+   },
+   "reason": "The link opens one lesson. The title and relationship should not suggest the whole series."
+  },
+  {
+   "id": "R10475",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0803",
+      "relationship": "related_material",
+      "referenceLabel": "Chapter 40"
+     }
+    ]
+   },
+   "reason": "The link opens one lesson."
+  },
+  {
+   "id": "R10484",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0968",
+      "relationship": "related_series",
+      "referenceLabel": "5655"
+     }
+    ]
+   },
+   "reason": "Adds the year, so the Sefer can be ordered by year."
+  },
+  {
+   "id": "R10485",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0968",
+      "relationship": "related_series",
+      "referenceLabel": "5678"
+     }
+    ]
+   },
+   "reason": "Adds the year, so the Sefer can be ordered by year."
+  },
+  {
+   "id": "R10476",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0147",
+      "relationship": "text_selection",
+      "referenceLabel": "Opening gate",
+      "scope": {
+       "scheme": "unparsed"
+      },
+      "edition": "The Neirot Foundation; English by Rabbi Amiram Markel and Rabbi Yehudah S. Markel"
+     }
+    ]
+   },
+   "reason": "Names the publisher and the translators, as printed on the title page."
+  },
+  {
+   "id": "R10477",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0149",
+      "relationship": "text_selection",
+      "referenceLabel": "Shaar HaTeshuvah",
+      "scope": {
+       "scheme": "unparsed"
+      },
+      "edition": "The Neirot Foundation; English by Rabbi Amiram Markel and Yehudah Shimon Markel"
+     }
+    ]
+   },
+   "reason": "Names the publisher and the translators, as printed on the title page."
+  },
+  {
+   "id": "R10478",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0802",
+      "relationship": "text_selection",
+      "referenceLabel": "Shaar HaYichud",
+      "scope": {
+       "scheme": "unparsed"
+      },
+      "edition": "The Neirot Foundation; English by Rabbi Amiram Markel and Rabbi Yehudah S. Markel"
+     }
+    ]
+   },
+   "reason": "Names the publisher and the translators, as printed on the title page."
+  },
+  {
+   "id": "R10479",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0151",
+      "relationship": "work_landing",
+      "edition": "The Neirot Foundation; English by Rabbi Amiram Markel"
+     }
+    ]
+   },
+   "reason": "Names the publisher and the translators, as printed on the title page."
+  },
+  {
+   "id": "R10480",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0159",
+      "relationship": "text_selection",
+      "referenceLabel": "Volume 1",
+      "scope": {
+       "scheme": "unparsed"
+      },
+      "edition": "The Neirot Foundation; English by Rabbi Amiram Markel and Rabbi Yehudah S. Markel"
+     }
+    ]
+   },
+   "reason": "Names the publisher and the translators, as printed on the title page."
+  },
+  {
+   "id": "R10481",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0159",
+      "relationship": "text_selection",
+      "referenceLabel": "Volume 2",
+      "scope": {
+       "scheme": "unparsed"
+      },
+      "edition": "The Neirot Foundation; English by Rabbi Amiram Markel and Rabbi Yehudah S. Markel"
+     }
+    ]
+   },
+   "reason": "Names the publisher and the translators, as printed on the title page."
+  },
+  {
+   "id": "R10482",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0204",
+      "relationship": "work_landing",
+      "edition": "The Neirot Foundation; English by Rabbi Amiram Markel and Yehudah Shimon Markel"
+     }
+    ]
+   },
+   "reason": "Names the publisher and the translators, as printed on the title page."
+  },
+  {
+   "id": "R10483",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0923",
+      "relationship": "work_landing",
+      "edition": "The Neirot Foundation; English by Rabbi Amiram Markel and Rabbi Yehudah S. Markel"
+     }
+    ]
+   },
+   "reason": "Names the publisher and the translators, as printed on the title page."
+  },
+  {
+   "id": "R0074",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0968",
+      "relationship": "related_series"
+     }
+    ]
+   },
+   "remove": [
+    "standalone"
+   ],
+   "reason": "The landing page for all of these maamarim. It has no Sefer today."
+  },
+  {
+   "id": "R10441",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0159",
+      "relationship": "work_landing"
+     },
+     {
+      "workId": "W0968",
+      "relationship": "text_selection",
+      "referenceLabel": "5666",
+      "scope": {
+       "scheme": "unparsed"
+      }
+     }
+    ]
+   },
+   "reason": "The volume is Sefer HaMaamarim 5666. Keep its present link to Hemshech Samech Vov."
+  }
+ ]
+}

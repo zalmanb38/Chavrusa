@@ -4,15 +4,18 @@
 // a destination. Repeated titles are listed for review only: some are legitimate.
 import fs from 'node:fs';
 
+// Same rule as canonicalUrl in src/lib/library/validate.ts. See DUPLICATE-RULE.md.
 export function destinationKey(raw) {
-  const u = new URL(raw);
-  const host = u.hostname.toLowerCase().replace(/^(www|beta|m)\./, '');
-  for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$|si$|uo$)/.test(k)) u.searchParams.delete(k);
-  u.searchParams.sort();
-  let path = u.pathname.replace(/\/+$/, '');
-  const aid = /(^|\.)chabad\.org$/.test(host) && path.match(/\/aid\/(\d+)/);
-  if (aid) path = '/aid/' + aid[1];
-  return host + path + u.search;
+  const u = new URL(raw.trim());
+  const host = u.hostname.toLowerCase().replace(/^(?:www|beta|m)\./, '');
+  let path = u.pathname;
+  try { path = decodeURIComponent(path); } catch { /* keep as written */ }
+  path = path.replace(/\/+$/, '');
+  const article = host === 'chabad.org' ? /\/aid\/(\d+)(?:\/|$)/.exec(path) : null;
+  if (article) path = `/aid/${article[1]}`;
+  const keep = [...u.searchParams.entries()].filter(([k]) => !/^utm_/i.test(k) && !['fbclid', 'gclid', 'si', 'uo', 'feature'].includes(k.toLowerCase()));
+  keep.sort(([x], [y]) => (x < y ? -1 : x > y ? 1 : 0));
+  return `${host}${path}${keep.length ? '?' + keep.map(([k, v]) => `${k}=${v}`).join('&') : ''}`;
 }
 
 const files = process.argv.slice(2);

@@ -3,149 +3,129 @@
  "asOf": "2026-12-22",
  "base": "release-next 061d8af",
  "counts": {
-  "verified": 19,
-  "held": 8
+  "approved": 27
  },
  "records": [
   {
    "id": "TMP-M9-0001",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0002",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0003",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0004",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0005",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0006",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0007",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0008",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0009",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0010",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0011",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0012",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0013",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0014",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M6-0001",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M6-0002",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M6-0003",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M6-0004",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M6-0005",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M9-0015",
-   "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
+   "status": "approved",
    "recommendation": "approve the provider"
   },
   {
    "id": "TMP-M9-0016",
-   "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
+   "status": "approved",
    "recommendation": "approve the provider"
   },
   {
    "id": "TMP-M9-0017",
-   "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
+   "status": "approved",
    "recommendation": "approve the provider"
   },
   {
    "id": "TMP-M9-0018",
-   "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
+   "status": "approved",
    "recommendation": "approve the provider"
   },
   {
    "id": "TMP-M9-0019",
-   "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
+   "status": "approved",
    "recommendation": "approve the provider"
   },
   {
    "id": "TMP-M9-0020",
-   "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
+   "status": "approved",
    "recommendation": "approve the provider"
   },
   {
    "id": "TMP-M9-0021",
-   "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
+   "status": "approved",
    "recommendation": "approve the provider"
   },
   {
    "id": "TMP-M9-0022",
-   "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
+   "status": "approved",
    "recommendation": "approve the provider"
   }
- ]
+ ],
+ "approval": {
+  "date": "2026-12-22",
+  "by": "owner",
+  "scope": "Batch 09, and neirot.com as a links-only provider: no copying, embedding or redistribution"
+ }
 }
