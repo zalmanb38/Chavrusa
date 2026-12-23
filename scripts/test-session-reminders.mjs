@@ -56,3 +56,32 @@ test("nothing on Shabbos", () => {
 test("unconfirmed sessions never remind", () => {
   assert.equal(planReminder(base({ confirmed: false }), "24h").skip, "not_confirmed");
 });
+
+const { planNudge } = load("../src/lib/session-reminders.ts");
+const nf = (over = {}) => ({
+  kind: "first", now: new Date("2026-12-23T15:00:00Z"), connectedAt: new Date("2026-12-14T10:00:00Z"),
+  lastActivityAt: null, bothActive: true, optedIn: true, activityEmails: true,
+  zone: "America/New_York", handled: new Set(), connectionId: "c1", calendarGate: memberDayGate, ...over,
+});
+test("first-seder nudge: once, only when silent for a week, email only", () => {
+  const d = planNudge(nf());
+  assert.deepEqual([...d.send], ["email"]);
+  assert.equal(planNudge(nf({ handled: new Set([d.key]) })).skip, "already_sent");
+  assert.equal(planNudge(nf({ connectedAt: new Date("2026-12-20T10:00:00Z") })).skip, "too_soon");
+  assert.equal(planNudge(nf({ lastActivityAt: new Date("2026-12-15T10:00:00Z") })).skip, "has_activity");
+});
+test("quiet nudge needs 21 days of silence and respects every consent", () => {
+  const q = { kind: "quiet", lastActivityAt: new Date("2026-11-20T10:00:00Z") };
+  assert.deepEqual([...planNudge(nf(q)).send], ["email"]);
+  assert.equal(planNudge(nf({ ...q, lastActivityAt: new Date("2026-12-10T10:00:00Z") })).skip, "has_activity");
+  assert.equal(planNudge(nf({ ...q, optedIn: false })).skip, "not_opted_in");
+  assert.equal(planNudge(nf({ ...q, activityEmails: false })).skip, "no_email_consent");
+  assert.equal(planNudge(nf({ ...q, bothActive: false })).skip, "pair_inactive");
+});
+test("a nudge never carries an action: it cannot pause or end anything", () => {
+  const d = planNudge(nf());
+  assert.deepEqual(Object.keys(d).sort(), ["key", "send", "skip"]);
+});
+test("nudges wait out Shabbos", () => {
+  assert.equal(planNudge(nf({ now: new Date("2026-12-26T15:00:00Z") })).skip, "calendar_restricted");
+});

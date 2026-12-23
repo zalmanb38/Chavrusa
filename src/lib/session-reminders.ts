@@ -94,3 +94,62 @@ export function planReminder(f: ReminderFacts, lead: ReminderLead): ReminderDeci
   if (send.length === 0) return out(smsBlock ?? "no_channel");
   return { lead, key, send, skip: null };
 }
+
+/**
+ * Continuity nudges: a single warm check-in, never an action.
+ *
+ * Two kinds only. "first": a new connection with no session and no message
+ * after 7 days. "quiet": a weekly seder with no occurrence for 21 days.
+ * Each connection gets each kind at most once, ever, by key. A nudge never
+ * pauses, ends or changes anything: the decision carries a channel list and
+ * nothing else, because pairs may learn together outside the platform.
+ * Email only; no texts. Opt-in switch, activity-email consent and the
+ * member-day calendar gate all apply, and there is no quiet-hours override.
+ */
+export type NudgeKind = "first" | "quiet";
+export type NudgeSkip =
+  | "not_opted_in" | "no_zone" | "no_email_consent" | "too_soon" | "has_activity"
+  | "already_sent" | "calendar_restricted" | "calendar_unknown" | "pair_inactive";
+
+export interface NudgeFacts {
+  kind: NudgeKind;
+  now: Date;
+  connectedAt: Date;
+  /** Latest session, seder occurrence or message by either member; null if none. */
+  lastActivityAt: Date | null;
+  bothActive: boolean; // neither blocked, suspended, deactivated or deleted
+  optedIn: boolean;
+  activityEmails: boolean;
+  zone: string | null;
+  handled: ReadonlySet<string>;
+  connectionId: string;
+  calendarGate: (now: Date, zone: string) => "allowed" | "restricted" | "unknown";
+}
+
+export interface NudgeDecision {
+  key: string;
+  send: ReminderChannel[];
+  skip: NudgeSkip | null;
+}
+
+const DAY = 86_400_000;
+export const NUDGE_AFTER_DAYS: Record<NudgeKind, number> = { first: 7, quiet: 21 };
+
+export function planNudge(f: NudgeFacts): NudgeDecision {
+  const key = `nudge:${f.kind}:${f.connectionId}`;
+  const no = (skip: NudgeSkip): NudgeDecision => ({ key, send: [], skip });
+  if (!f.bothActive) return no("pair_inactive");
+  if (!f.optedIn) return no("not_opted_in");
+  if (!f.activityEmails) return no("no_email_consent");
+  if (!f.zone) return no("no_zone");
+  if (f.handled.has(key)) return no("already_sent");
+  const since = f.kind === "first" ? f.connectedAt : (f.lastActivityAt ?? f.connectedAt);
+  if (f.kind === "first" && f.lastActivityAt) return no("has_activity");
+  if (f.now.getTime() - since.getTime() < NUDGE_AFTER_DAYS[f.kind] * DAY) {
+    return no(f.kind === "quiet" && f.lastActivityAt ? "has_activity" : "too_soon");
+  }
+  const gate = f.calendarGate(f.now, f.zone);
+  if (gate === "restricted") return no("calendar_restricted");
+  if (gate === "unknown") return no("calendar_unknown");
+  return { key, send: ["email"], skip: null };
+}
