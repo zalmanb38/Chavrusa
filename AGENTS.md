@@ -33,3 +33,7 @@ Follow [docs/operations/deployment-workflow.md](./docs/operations/deployment-wor
 ## Design and development standards
 
 Follow [docs/STANDARDS.md](./docs/STANDARDS.md) for visual tokens, patterns, terminology, four-language, RTL and dark-mode requirements, the link-only resource policy, and the checklist for adding a Sefer or resource.
+
+## Autonomous development
+
+Read [docs/operations/CONTINUATION.md](./docs/operations/CONTINUATION.md) before starting: it holds the owner's standing directive, its approval limits, current priorities and the exact next action. Update it when you finish or are interrupted.
