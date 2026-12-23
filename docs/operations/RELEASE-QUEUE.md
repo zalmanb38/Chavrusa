@@ -15,6 +15,7 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
 |---|---|---|---|---|---|---|
+| #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 
 ## History
 | Date | Release PR | Included PRs | Result |
