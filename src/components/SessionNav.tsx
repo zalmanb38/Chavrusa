@@ -77,6 +77,7 @@ export default function SessionNav({
     if (!hasAuthCookie(document.cookie)) {
       setSession(ANON);
       document.documentElement.removeAttribute("data-session");
+      document.documentElement.removeAttribute("data-member");
       return;
     }
     inflight.current = true;
@@ -85,6 +86,9 @@ export default function SessionNav({
       const res = await fetch("/api/session", { cache: "no-store", credentials: "same-origin", signal: AbortSignal.timeout(5000) });
       const body = res.ok ? await res.json() : null;
       setSession(body?.signedIn ? { ...ANON, ...body } : ANON);
+      // Pages built once for everyone show member-only or visitor-only parts by this mark (see globals.css).
+      if (body?.signedIn) document.documentElement.dataset.member = "1";
+      else document.documentElement.removeAttribute("data-member");
     } catch {
       setSession(ANON);
     } finally {

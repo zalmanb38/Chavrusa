@@ -9,8 +9,11 @@ for (const l of ["en", "he", "fr", "es"]) {
     if (!existsSync(new URL(`../.next/server/app/${l}/${p}.html`, import.meta.url))) missing.push(`${l}/${p}`);
   }
 }
+for (const l of ["en", "he", "fr", "es"]) {
+  if (!existsSync(new URL(`../.next/server/app/${l}.html`, import.meta.url))) missing.push(`${l} (home)`);
+}
 if (missing.length) {
   console.error("Not prerendered static (the layout is reading the session again?):", missing.join(", "));
   process.exit(1);
 }
-console.log(`Public pages are static: ${pages.length * 4} pages checked.`);
+console.log(`Public pages are static: ${pages.length * 4 + 4} pages checked.`);
