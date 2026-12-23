@@ -20,6 +20,10 @@ Investigated 23 Dec 2026. Claude Code Cloud offers **scheduled tasks** (cron or 
 - A recurring scheduled task could do the same on an interval, but that is background monitoring and competes directly with the project's own credit-conservation instruction ("avoid unnecessary background monitoring and scheduled tasks", "max 3 simultaneous threads"). Treat a recurring autonomous-dev loop as something that needs Zalman's explicit sign-off per use, not a default — it is not "free" just because it is supported.
 - There is no mechanism, here or in Local's own tooling, that detects weekly/5-hour usage-limit resets and fires on them; the closest supported substitute is a one-shot scheduled task timed to a known reset (e.g., "resume Wednesday 9:05 PM").
 
+**Standing rule (Zalman, 23 Dec 2026):** when a thread stops because it hit a usage limit, it does not just wait to be told to continue — it resumes automatically once the limit lifts. Two supported mechanisms cover this and should both be used together, not just one:
+- The harness itself resumes an interrupted turn once capacity is available, for the same session, without a new scheduled task.
+- Whenever a limit's reset time is known (a 5-hour window or the weekly reset both post a stated reset time), schedule a one-shot wake at that exact time rather than polling for it — this is what the demonstration scheduled task in this thread does. Do not create a recurring/polling schedule to "check" whether the limit lifted; schedule the single wake at the known time instead.
+
 Local (the owner's own machine) has no scheduler of its own beyond whatever the owner sets up outside Claude Code; it is not addressed by this doc.
 
 ## 4. One shared continuation record, not a second register
