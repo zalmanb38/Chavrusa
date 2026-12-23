@@ -831,7 +831,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       })
                       .map((g, gi) => (
                       <div key={`${g.section ?? "whole"}${g.suffix}`} className={gi === 0 ? "" : "mt-4"}>
-                        {g.part ? <h3 className={g.part === "textWhole" ? "sr-only" : "mt-2 text-[13.5px] font-semibold text-[#55657c]"}>{t(g.part)}</h3> : null}
+                        {g.part ? <h3 className={g.part === "textWhole" || (g.part === "textParts" && g.items.length > MANY) ? "sr-only" : "mt-2 text-[13.5px] font-semibold text-[#55657c]"}>{t(g.part)}</h3> : null}
                         {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
                         {g.part === "textParts" && g.items.length > MANY ? (
                           <SearchablePicker
