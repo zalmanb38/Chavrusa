@@ -58,6 +58,7 @@
   },
   "Nav": {
     "skipToContent": "דלגו לתוכן הראשי",
+    "primaryNavLabel": "ניווט ראשי",
     "home": "בית",
     "browse": "עיון",
     "profile": "הפרופיל שלי",
@@ -794,6 +795,7 @@
     "verdict_error": "הבדיקה האוטומטית לא הצליחה לרוץ"
   },
   "Footer": {
+    "navLabel": "ניווט בתחתית העמוד",
     "about": "אודות",
     "privacy": "פרטיות",
     "terms": "תנאי שימוש",
