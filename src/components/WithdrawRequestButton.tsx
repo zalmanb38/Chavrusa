@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { refreshSessionCounts } from "@/lib/session-refresh";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import ErrorNote from "@/components/ErrorNote";
@@ -24,12 +25,14 @@ export default function WithdrawRequestButton({ requestId }: { requestId: string
     setLoading(false);
     if (res?.ok) {
       router.refresh();
+      refreshSessionCounts();
       return;
     }
     // 409: already answered. Refresh shows its true state.
     if (res?.status === 409) {
       setError(t("withdrawAnswered"));
       router.refresh();
+      refreshSessionCounts();
       return;
     }
     setError(t("withdrawFailed"));
