@@ -49,3 +49,17 @@ test("classes: rows wrap and centre; card width follows the column count at each
   assert.ok(g.resourceRowClass(4).includes("[&>li]:lg:w-[calc((100%-1rem)/2)]"), "four resources read 2 x 2");
   for (let n = 1; n <= 40; n++) for (const cls of [g.seferRowClass(n), g.resourceRowClass(n)]) assert.ok(/\[&>li\]:w-full/.test(cls), "single column on phones");
 });
+
+test("fiveUpRowClass: balances per n so a remainder never leaves a near-empty trailing row (TL-UX, 23 Dec audit)", () => {
+  // Eleven tractates used to render 5+5+1 at the lg breakpoint (a lone card, four empty slots); now balanced to 4+4+3.
+  assert.ok(g.fiveUpRowClass(11).includes("[&>li]:lg:w-[calc((100%-3rem)/4)]"));
+  assert.ok(!g.fiveUpRowClass(11).includes("[&>li]:lg:w-[calc((100%-4rem)/5)]"));
+  // A list that fits in one row at every breakpoint keeps the full per-breakpoint column width (unbalanced).
+  assert.ok(g.fiveUpRowClass(5).includes("[&>li]:lg:w-[calc((100%-4rem)/5)]"));
+  for (let n = 1; n <= 60; n++) {
+    const cls = g.fiveUpRowClass(n);
+    assert.ok(cls.includes("justify-start"), "fiveUp rows start on the reading side, not centred");
+    assert.ok(/\[&>li\]:w-(full|\[calc)/.test(cls));
+  }
+  assert.ok(g.fiveUpRowClass(0).length > 0, "an empty group never throws");
+});

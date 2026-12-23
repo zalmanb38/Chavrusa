@@ -10,7 +10,7 @@ import { Link } from "@/i18n/navigation";
 import ResultCard, { FormatIcon } from "@/components/library/ResultCard";
 import { browseAssociation, browseCounts, browseResources, paginate, parseBrowseFormat, parseBrowseScope, sortBySubject, subjectOrder } from "@/lib/library/browse";
 import { TORAH_ORDER_DIR } from "@/lib/library/direction";
-import { ROWS } from "@/lib/library/grid";
+import { rowsClass } from "@/lib/library/grid";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary } from "@/lib/library/data";
 import { languageName, subjectSlug } from "@/lib/library/view";
@@ -203,7 +203,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
         {groups.map((g, gi) => (
           <section key={g.subject ?? "general"} className={gi === 0 ? "mt-2" : "mt-6"}>
             <div className="flex items-center"><SectionRule as="h3" title={g.subject === null ? t("browseStandalone") : libraryCategory(locale, g.subject)} /></div>
-            <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>
+            <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(g.rows.length)}`}>
               {g.rows.map(({ resource: r }) => (
                 <ResultCard saveSlot={saveSlot(r)} key={r.id} compact item={{ resource: r, association: browseAssociation(r), relevance: "discovery" }} t={t} showBadge={false} hebrew={seferKicker(r)} work={workById.get(browseAssociation(r).workId)} locale={locale} />
               ))}

@@ -11,7 +11,7 @@ import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
 import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, type LibraryState } from "@/lib/library/view";
 import BackLinks from "@/components/library/BackLinks";
 import { TORAH_ORDER_DIR } from "@/lib/library/direction";
-import { ROWS } from "@/lib/library/grid";
+import { rowsClass } from "@/lib/library/grid";
 import { orderChoices } from "@/lib/library/providers";
 import type { Classified } from "@/lib/library/classify";
 import orderTable from "@/content/library/commentary-order.json";
@@ -675,7 +675,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {parshaItems.length + parshaMefarshim.length === 0 ? (
               <p className="mt-4 text-slate-700">{t("parshaNone")}</p>
             ) : (
-              <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>
+              <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(parshaItems.length + parshaMefarshim.length)}`}>
                 {orderRows(parshaItems).map((item) => (
                   <ResultCard saveSlot={saveSlot(item.resource)} work={work} locale={locale} compact key={item.resource.id} item={item} t={t} showBadge={false} blockedUntilEdition={view.blocked.has(item.resource.id)} />
                 ))}
@@ -805,7 +805,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                             {t(g.head)} {fullList.length > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: fullList.length })}</span> : null}
                           </h3>
                           <p className="mt-1 text-slate-700">{t(g.desc)}</p>
-                          <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>
+                          <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(list.length + (chabad ? 1 : 0) + (direct ? 1 : 0))}`}>
                             {/* Chabad.org is the preferred provider, so its direct link leads; then the stored cards (Chabad.org before Sefaria), then the Sefaria direct link. */}
                             {chabad ? <ResultCard work={work} locale={locale} compact key={chabad.resource.id} item={chabad} t={t} showBadge={false} note={t("directLink")} /> : null}
                             {list.map((item) => card({ item }))}
@@ -817,7 +817,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     })
                   ) : x.role === "commentary" || x.role === "targum" ? (
                     <>
-                      <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(roleEntries(x), x.role).shown.map(card)}</ul>
+                      <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(page(roleEntries(x), x.role).shown.length)}`}>{page(roleEntries(x), x.role).shown.map(card)}</ul>
                       {moreLink(x.role, `sec-${x.role}`, page(roleEntries(x), x.role).shown.length, x.entries.length)}
                     </>
                   ) : (
@@ -841,7 +841,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                             items={orderRows(g.items).map((i) => ({ href: i.resource.url, label: i.resource.title, external: true }))}
                           />
                         ) : null}
-                        <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.map((item) => card({ item }))}</ul>
+                        <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.length)}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.map((item) => card({ item }))}</ul>
                         {moreLink(`${x.role}-${g.section ?? "whole"}${g.suffix}`, `sec-${x.role}`, page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.length, g.items.length)}
                       </div>
                     ))

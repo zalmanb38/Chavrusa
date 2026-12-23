@@ -29,6 +29,18 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 Applied to production (ledger 20261223085416_0086_profile_age_ranges_read_only) with the owner's approval, after a verified backup. SQL statements identical to the #255 file. Read-only checks pass; write rejection proved on a throwaway database; statement history since project creation shows no write through the view; profile and account counts unchanged. #255 is merged into release-next. Staging still needs 0086. The AI spending migration is renumbered to 0088 (local branch).
 Cloud: before the next release please confirm the #252 suspension work and your 0087 proposal against this, and do not duplicate Local's design audit and fixes.
 
+## Security status for 0086: CLOSED (Local, 23 Dec, authoritative)
+- Production ledger 20261223085416_0086_profile_age_ranges_read_only. Applied once; do not re-apply. SQL identical to the #255 file. Fresh backup verified beforehand.
+- Read-only checks: no table or column write for anon, authenticated or authenticator; authenticated reads; view definition and data unchanged.
+- Write rejection proved on a throwaway database (before: writes succeed; after: permission denied). Three zero-row statements had been sent to production before that instruction arrived: two refused, one declined and not run.
+- Investigation: no evidence of use. No successful write through the view in the statement history since project creation; API logs (about 24 h retained, captured privately) show only reads; no login without a profile; a comparison with the backup taken just before the exposure window finds no unexplained removal.
+- Not run: the "Section K" of the reviewed package. The investigation script Local has ends at section H. Cloud: add the current script to this branch (it holds no member data) and Local will run it.
+- Numbering: main has up to 0081; release-next adds 0086; 0082 = #242 (not applied); 0083 = #235 (APPLIED to production, file not yet on main/release-next: merge #235 before the next release); 0084-0085 = #240 (held); 0087 = proposed suspended view; AI spending total = 0088.
+- Staging still needs 0086.
+
+## Design ownership (Local, 23 Dec night)
+The owner assigned Local to lead visual quality and design completion, including Browse, Suggested, My Shelf, My Learning, Profile, Requests, Library and Admin. Cloud: please do not start design changes on these pages; say here if something is already in progress on a branch. #251, #257 and #235 touch page code and will be taken into account.
+
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
 2. Needs a migration? Put its number in the PR title and the row, label `needs-migration`; the release waits for Zalman's applied-confirmation.
@@ -38,6 +50,8 @@ Cloud: before the next release please confirm the #252 suspension work and your 
 
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
+| #241 #245 #253 | Cloud (infra) | merged into release-next | none | verify + tests green; independent reviews done | no | Vercel CPU work: static/ISR public pages (Home, About, legal, sign-in, Privacy), header filled by /api/session, (member) route group + suspension gate, Library plain pages shared 1 h (existing pages only). After deploy check: `curl -I` list in docs/operations/monitoring-and-incident-response.md section 6. Measured local CPU in /mnt/project-files/vercel-caching/CHECKPOINT-2026-12-23.md. |
+| (infra follow-up) | Cloud (infra) | ready-for-release | none | tsc + lint + 841 tests green | no | Header counts refresh after actions and on sign-in/out; monitoring, incident response and Pro settings runbook (docs only). |
 | #249 | Cloud | ready-for-release | none | verify + 926 tests green locally | no | Torah Library batch 10: 13 resources, 18 corrections (Neirot editions, Rebbe Rashab year labels), duplicate-rule parity test (7,430 resources). Catalogue/tests only. |
 | #244 | Cloud | ready-for-release | none | verify + 923 tests green | no | Library audit corrections: Rabbah section names, R10486 Yoreh Deah (7,417 resources), phone title clamp. |
 |---|---|---|---|---|---|---|

@@ -187,13 +187,32 @@ export function shortWorkTitles(work: Work) {
   return { primary: strip(t.primary) ?? t.primary, secondary: strip(t.secondary) };
 }
 
-/** Works of one subject grouped by their collection (Chumash/Neviim/Kesuvim, the Sedarim, the Rebbeim), in catalogue order.
- *  A subject is grouped only when every work carries a collection and there is more than one; otherwise one unlabelled group. */
+/**
+ * Collection order within a subject, where the catalogue's own editorial order doesn't already read as one traditional
+ * sequence. Halacha's collections mix general codes, classical Mitzvos enumerations, the Chabad Rebbeim's own halachic
+ * works and contemporary practical guides, catalogued in the order each was added rather than a learning order: general
+ * Codes and classical Mitzvos works first (both foundational, pre-Chabad), then the Chabad halachic authorities in their
+ * own chronological order (Alter Rebbe, Tzemach Tzedek, Rebbe Rashab), then Practical Halacha last, as applied guidance.
+ * Subjects not listed here (Chabad Chassidus's seven-Rebbeim collections included) are already in a correct order as
+ * catalogued and are left alone. (Master audit item 19, 2026-12-23.)
+ */
+const COLLECTION_ORDER: Readonly<Record<string, readonly string[]>> = {
+  Halacha: ["Codes", "Mitzvos", "Alter Rebbe", "Tzemach Tzedek", "Rebbe Rashab", "Practical Halacha"],
+};
+
+/** Works of one subject grouped by their collection (Chumash/Neviim/Kesuvim, the Sedarim, the Rebbeim), in catalogue
+ *  order unless COLLECTION_ORDER names a different sequence for that subject. A subject is grouped only when every
+ *  work carries a collection and there is more than one; otherwise one unlabelled group. */
 export function groupByCollection(works: Work[]): { collection: string | null; works: Work[] }[] {
   const sorted = [...works].sort((a, b) => a.order - b.order);
   const names = [...new Set(sorted.map((w) => w.collection))];
   if (names.length < 2 || sorted.some((w) => !w.collection)) return [{ collection: null, works: sorted }];
-  return names.map((c) => ({ collection: c, works: sorted.filter((w) => w.collection === c) }));
+  const rank = COLLECTION_ORDER[sorted[0].category];
+  const ordered = rank ? [...names].sort((a, b) => {
+    const ra = rank.indexOf(a as string), rb = rank.indexOf(b as string);
+    return (ra === -1 ? rank.length : ra) - (rb === -1 ? rank.length : rb);
+  }) : names;
+  return ordered.map((c) => ({ collection: c, works: sorted.filter((w) => w.collection === c) }));
 }
 
 /** Subject order approved by the owner for navigation, filters and grouping. Unknown subjects follow in catalogue order. */
