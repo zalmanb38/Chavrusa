@@ -29,7 +29,7 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 | #249 | Cloud | ready-for-release | none | verify + 926 tests green locally | no | Torah Library batch 10: 13 resources, 18 corrections (Neirot editions, Rebbe Rashab year labels), duplicate-rule parity test (7,430 resources). Catalogue/tests only. |
 | #244 | Cloud | ready-for-release | none | verify + 923 tests green | no | Library audit corrections: Rabbah section names, R10486 Yoreh Deah (7,417 resources), phone title clamp. |
 |---|---|---|---|---|---|---|
-| #251 | Cloud (audit) | ready-for-release | none | verify green; axe-core re-run 0 contrast/main violations | no | Safety headings and two links readable in dark; no nested main on Browse/Notifications. Layout/colour only. |
+| #251 | Cloud (audit) | ready-for-release | none | verify green | no | No nested main landmark on Browse and Notifications (contrast fixes already landed via Local). Element type only. |
 | 2026-12-23 | direct to main (owner approval) | Local design refinements only | Deployed; spot-checked live |
 | #243 | Cloud | ready-for-release | none | verify + 922 tests green locally | no | Torah Library batch 09, Neirot (links only), W0968 Sefer Hamaamarim Rebbe Rashab, duplicate guard v2 (7,416 resources). Catalogue/validator only. |
 | #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
