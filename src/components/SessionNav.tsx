@@ -10,6 +10,7 @@ import NavLink from "./NavLink";
 import ThemeToggle from "./ThemeToggle";
 import AdTotals from "./AdTotals";
 import NotificationBell from "./NotificationBell";
+import MobileTabBar, { type MobileTabItem } from "./MobileTabBar";
 
 export interface SessionState {
   signedIn: boolean;
@@ -134,6 +135,33 @@ export default function SessionNav({
       ]
     : anonLinks;
 
+  // Four sections at most, so the bar stays compact. Signed-in: the two
+  // places a member returns to constantly (Browse, Requests), then the
+  // learning section that's switched on, then Profile. Signed out: Home,
+  // Browse, Login.
+  const tabItems: MobileTabItem[] = signedIn
+    ? [
+        { href: "/browse", label: t("browse"), icon: "browse" },
+        {
+          href: "/requests",
+          label: t("requests"),
+          icon: "requests",
+          badge: session.unreadMessages,
+          badgeLabel: t("unreadMessages", { count: session.unreadMessages }),
+        },
+        ...(learningLink
+          ? [{ href: learningLink.href, label: learningLink.label, icon: "learning" as const }]
+          : libraryLink
+            ? [{ href: libraryLink.href, label: libraryLink.label, icon: "learning" as const }]
+            : []),
+        { href: "/profile", label: t("profile"), icon: "profile" },
+      ]
+    : [
+        { href: "/", label: t("home"), icon: "home" },
+        { href: "/browse", label: t("browse"), icon: "browse" },
+        { href: "/login", label: t("login"), icon: "login" },
+      ];
+
   const linkClass = "whitespace-nowrap text-[15px] hover:text-slate-600 hover:underline underline-offset-4";
   const chipClass =
     "whitespace-nowrap bg-slate-100 px-3 py-1.5 text-[14.5px] text-slate-700 hover:bg-slate-200 focus-visible:bg-slate-200 active:bg-slate-200";
@@ -182,6 +210,9 @@ export default function SessionNav({
           <ThemeToggle />
         </div>
       </NavMenu>
+      {/* Admin has its own sticky save bars and is a desktop workflow;
+          skip the tab bar there rather than stack two bottom bars. */}
+      {!pathname.startsWith("/admin") && <MobileTabBar items={tabItems} />}
     </>
   );
 }
