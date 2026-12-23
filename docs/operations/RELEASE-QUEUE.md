@@ -17,6 +17,13 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 - [ ] `verify` green on the release PR; merge with a merge commit.
 - [ ] Post-release: production smoke check, record the result in History.
 
+## Local backlog (paused 23 Dec, owner walkthrough next; no deployments tonight)
+- All Resources filter consolidation.
+- Review of resources listed as "Other formats" (reclassify only with evidence).
+- Further Gemara Yerushalmi, Mishnah and Midrash navigation.
+- 4-6 times weekly frequency: approved in principle; needs the exact database migration reviewed before anything is applied.
+- Admin-page audit.
+
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
 2. Needs a migration? Put its number in the PR title and the row, label `needs-migration`; the release waits for Zalman's applied-confirmation.
@@ -32,6 +39,7 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 | #251 | Cloud (audit) | ready-for-release | none | verify green | no | No nested main landmark on Browse and Notifications (contrast fixes already landed via Local). Element type only. |
 | 2026-12-23 | direct to main (owner approval) | Local design refinements only | Deployed; spot-checked live |
 | #243 | Cloud | ready-for-release | none | verify + 922 tests green locally | no | Torah Library batch 09, Neirot (links only), W0968 Sefer Hamaamarim Rebbe Rashab, duplicate guard v2 (7,416 resources). Catalogue/validator only. |
+| #254 | Cloud | ready-for-release | none | verify + 812 tests green locally | no | Hebrew resource titles (5,621 via sidecar, Sefaria Hebrew refs + rules), Hebrew-first cards on Hebrew pages, Hebrew/English/transliteration search, fr/es chapter terms. Catalogue unchanged. |
 | #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
 | (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. PAUSED by Local 23 Dec at Zalman's request (capacity goes to Final design refinement): nothing is watching for the hold to lift, and Local resumes when Zalman says so. Work is committed on the local-only branch `claude/ai-conversation`; see `docs/ai-chavrusa/HANDOFF.md` there. |
 | (AI spending total) | Local | needs-migration | 0086 RESERVED, not applied | pending | no | Anonymous monthly AI spending total that survives account deletion. Do not apply anywhere without Zalman's separate approval. 0084 and 0085 are used on other branches. Waiting for Codex's independent review (Codex usage limit resets 26 Dec, 5:29 PM); brief in `docs/ai-chavrusa/codex-review-0086.md` on local branch `claude/ai-conversation`. |

@@ -52,11 +52,11 @@ export async function GET() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("is_admin")
+    .select("is_admin, suspended")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (!profile?.is_admin) {
+  if (!profile?.is_admin || profile.suspended) {
     // 404 rather than 403: don't confirm the endpoint exists.
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }

@@ -30,11 +30,11 @@ export async function POST(request: Request) {
 
   const { data: me } = await supabase
     .from("profiles")
-    .select("is_admin")
+    .select("is_admin, suspended")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (!me?.is_admin) {
+  if (!me?.is_admin || me.suspended) {
     // 404 rather than 403: no reason to confirm the route exists.
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }

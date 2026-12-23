@@ -2,6 +2,7 @@ import RequestLoadError from "@/components/RequestLoadError";
 import RequestHighlight from "@/components/RequestHighlight";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
+import { requireActiveMember } from "@/lib/supabase/active-member";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
 import RespondButtons from "@/components/RespondButtons";
 import UnblockButton from "@/components/UnblockButton";
@@ -218,6 +219,7 @@ export default async function RequestsPage({
   const tHome = await getTranslations("Home");
   const tNav = await getTranslations("Nav");
 
+  await requireActiveMember(locale);
   const { supabase, user } = await getRequestAuth();
 
   if (!user) {

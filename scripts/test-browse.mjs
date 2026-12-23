@@ -73,6 +73,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/lib/supabase/server": { createClient: () => ({
       from: db.from.bind(db), auth: { getUser: () => ({ data: { user: anonymous ? null : { id: "viewer" } } }) },
     }) },
+    "@/lib/supabase/active-member": { requireActiveMember: async () => {} },
     "@/lib/supabase/request-auth": { getRequestAuth: async () => {
       const client = {
         from: db.from.bind(db), auth: { getUser: () => ({ data: { user: anonymous ? null : { id: "viewer" } } }) },
