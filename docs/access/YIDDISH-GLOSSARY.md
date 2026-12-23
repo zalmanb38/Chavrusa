@@ -39,7 +39,7 @@ Audience: Chabad and the broader Chassidishe community. Register: natural, respe
 | Daf Yomi, Rambam Yomi, Chitas, Tanya, Likkutei Sichos | דף היומי, רמב"ם היומי, חת"ת, תניא, לקוטי שיחות | |
 
 ## Coverage (23 Dec 2026)
-Translated draft: registration/login (Auth), profile, progress, location, browse, connect dialog, requests, scheduling (incl. weekly seder), messages, match, suggested, nav, footer, subjects, languages: **446 of 1,229 strings**. Not yet: Admin (196, admin-only, can stay English), emails, FAQ, home, library/learning, AI Chavrusa, phone/photo, safety, legal copy. Until reviewed and complete, remaining keys show English (fallback overlay).
+Translated draft: home, registration/login (Auth), profile, progress, location, browse, connect dialog, requests, scheduling (incl. weekly seder), messages, match, suggested, nav, footer, subjects, languages: **592 of 1,229 strings** (adds home, safety, phone, errors, notifications, age gate, contact). Not yet: Admin (196, admin-only, can stay English), emails, FAQ, home, library/learning, AI Chavrusa, phone/photo, safety, legal copy. Until reviewed and complete, remaining keys show English (fallback overlay).
 
 ## Review workflow
 1. Reviewer opens `/mnt/project-files/access-roadmap/yiddish/yiddish-translation-workbook.csv` (all 1,229 keys; priority rows filled) and marks changes.
