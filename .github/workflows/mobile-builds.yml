@@ -51,5 +51,13 @@ jobs:
         working-directory: apps/mobile/ios/App
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO build | tail -n 40
+      - name: Zip the simulator app
+        run: cd apps/mobile/ios/App/build/Build/Products/Debug-iphonesimulator && zip -qr "$GITHUB_WORKSPACE/chavrusa-link-ios-simulator.zip" App.app
+        working-directory: .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chavrusa-link-ios-simulator-app
+          path: chavrusa-link-ios-simulator.zip
+          retention-days: 14
