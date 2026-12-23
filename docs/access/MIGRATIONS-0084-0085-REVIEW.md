@@ -43,5 +43,14 @@ Two independent reviews (/mnt/project-files/migration-review-artifacts/review-00
 | L4 code_hash/pepper | cleared on verify; HMAC documented. L5 attempts: server locks at 5. L7 created_at/last_seen_at: members cannot insert/set. L8 locks: done. L10 header test path: fixed. L11 SMS opt-out sync: documented requirement in header (code). Retention purge for push devices added. |
 | L1-L3, M4-M6 (0082) | belong to PR #242, not this PR. |
 
-## Product decision for Zalman: one number, one member
-Today one verified number belongs to exactly one member per channel. A couple sharing one kosher phone cannot both link it. Options: **A** keep one-owner-per-number (safest; the second person uses email/another number); **B** household binding: up to 2 members per number, each command must start with a member PIN or first name, read-only by default; **C** shared numbers receive notifications for both members but can only read, actions need the website. Recommendation: A for launch, C as the first extension (no impersonation risk).
+## Decision (Zalman, 23 Dec 2026): Option A, one verified number per member
+Shared household numbers are a later consideration. The schema already enforces one active verified owner per channel + address. How each required flow maps to the drafts:
+
+| Flow | Design |
+|---|---|
+| Secure number replacement | New number goes through `request_binding_code` + `verify_channel_binding` (consent required). Old binding is revoked by `unlink_channel_binding` (event written first). A member has at most one active verified binding per channel; replacing never leaves two live. Sender app code: a replacement requires a signed-in session (fresh proof), never an SMS command alone. |
+| Consent withdrawal | STOP/opt-out revokes the binding for that channel and sets the existing SMS opt-out; a later START only re-enables sending after a new in-app confirmation. Withdrawal events are never deleted by members. |
+| Recycled-number protection | `reconfirm_after` (90 days) + `find_active_binding` ignores stale bindings; a new owner proving control takes the number over, with `revoked` / `number_reassigned` events; the former owner is told by email/in-app (app code). |
+| Account recovery | A member who loses the phone signs in on the website (email/Google), unlinks the old number and links a new one. Phone alone never recovers or changes an account; state-changing commands need fresh proof when last_confirmed_at is over 30 days old. |
+
+Migration numbering: 0086 is now taken by the urgent profile_age_ranges security fix. 0084 and 0085 remain unapplied; renumber at apply time if main moves (check main for the next free number; the AI Chavrusa migration must also be renumbered).
