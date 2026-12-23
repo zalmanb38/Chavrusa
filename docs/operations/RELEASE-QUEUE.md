@@ -10,6 +10,13 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 ## HOLD (Zalman, 23 Dec 2026)
 Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Previews or live browser testing until Zalman or the infrastructure thread lifts this. Use local builds and synthetic tests. Keep merging ready PRs into `release-next` (no deploy happens there); the recovery release (`release-next` -> `main`) waits for the all-clear.
 
+## Release checklist (add to every release PR)
+- [ ] `LEARNING_CENTER` is set in the Vercel **build** environment (the header's "My Learning" link is decided at build time). Check the setting exists; never print values.
+- [ ] Migrations for included PRs are applied and recorded (`needs-migration` rows).
+- [ ] No hold is active (see HOLD above) and today's deployment count is under 70.
+- [ ] `verify` green on the release PR; merge with a merge commit.
+- [ ] Post-release: production smoke check, record the result in History.
+
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
 2. Needs a migration? Put its number in the PR title and the row, label `needs-migration`; the release waits for Zalman's applied-confirmation.

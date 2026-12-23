@@ -7,7 +7,7 @@ import type { PhotoStatus } from "@/lib/photos";
  * whether anybody else sees it.
  *
  * Two tiers, kept apart on purpose. The essentials are the conditions
- * Browse itself applies (src/app/[locale]/browse/page.tsx) plus the
+ * Browse itself applies (src/app/[locale]/(member)/browse/page.tsx) plus the
  * fields save_profile refuses to leave empty: with all of them answered
  * the profile is listed, and the meter says so and stops asking. The
  * extras are the things that make the listing worth reading — they are

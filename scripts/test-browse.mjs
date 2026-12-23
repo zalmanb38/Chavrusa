@@ -92,7 +92,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/lib/seo": {},
     "@/lib/page-metadata": {},
   };
-  const page = loadSource("app/[locale]/browse/page.tsx", dependencies).default;
+  const page = loadSource("app/[locale]/(member)/browse/page.tsx", dependencies).default;
   return { requests, connectRequests, render: (searchParams = { city: "Nowhere" }, locale = "en") => page({ params: { locale }, searchParams }) };
 }
 

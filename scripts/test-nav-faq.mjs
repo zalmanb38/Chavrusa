@@ -20,15 +20,18 @@ test("approved wording: Nav.faq and Footer.faq are exactly the approved labels i
 });
 
 test("the header FAQ link is in BOTH the signed-in and the signed-out lists, which feed both the bar and the narrow menu", () => {
-  const start = nav.indexOf("signedIn\n    ? [");
-  const split = nav.indexOf("    : [", start);
-  const signedIn = nav.slice(start, split);
-  const signedOut = nav.slice(split, nav.indexOf("renderLinks"));
+  // NavBar prepares the words; SessionNav picks the list for who is signed in.
+  const session = read("src/components/SessionNav.tsx");
+  const split = nav.indexOf("const anonLinks");
+  const signedOut = nav.slice(split, nav.indexOf("<header"));
+  const signedIn = nav.slice(nav.indexOf("memberTail={["));
   for (const [name, part] of [["signed in", signedIn], ["signed out", signedOut]]) {
     assert.equal((part.match(/href: "\/#faq", label: t\("faq"\)/g) ?? []).length, 1, name);
   }
-  assert.equal((nav.match(/renderLinks\(/g) ?? []).length >= 2, true, "the same list is rendered for the bar and for the menu");
-  assert.match(nav, /renderLinks\(\)/); assert.match(nav, /renderLinks\("menu"\)/);
+  assert.match(session, /memberTail/);
+  assert.match(session, /: anonLinks/);
+  assert.equal((session.match(/renderLinks\(/g) ?? []).length >= 2, true, "the same list is rendered for the bar and for the menu");
+  assert.match(session, /renderLinks\(\)/); assert.match(session, /renderLinks\("menu"\)/);
 });
 
 test("the footer links to the same locale-aware anchor with its own label", () => {
