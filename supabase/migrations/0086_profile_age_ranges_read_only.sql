@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 -- 0086: make public.profile_age_ranges read-only for the API roles.
 --
 -- 0071 created this owner-rights view (security_invoker = false) and granted SELECT to authenticated,
@@ -25,3 +26,14 @@ grant select on public.profile_age_ranges to authenticated;
 -- Roles that merely inherit from another role are covered by the effective-privilege checks in the test
 -- and in verify-readonly.sql; if any non-owner role other than service_role still shows write access
 -- there, revoke from that role by name.
+=======
+-- 0086: privileges on public.profile_age_ranges are read-only for the API roles.
+--
+-- Housekeeping: the view is for reading. Remove every table and column privilege except SELECT for
+-- authenticated. Idempotent; changes no data and no row rules; the view definition is untouched.
+-- Number note: takes 0086; the AI spending-total migration that reserved it moves to 0088.
+
+revoke all on public.profile_age_ranges from public, anon, authenticated, authenticator;
+revoke all (id, age_range) on public.profile_age_ranges from public, anon, authenticated, authenticator;
+grant select on public.profile_age_ranges to authenticated;
+>>>>>>> 0ae9d25
