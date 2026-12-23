@@ -1513,6 +1513,10 @@
   "W0967": {
    "fp": "95e1a085ce001cbc",
    "label": "Sefer Mitzvos Katan"
+  },
+  "W0968": {
+   "fp": "b6060bea4bc1a7a4",
+   "label": "Sefer Hamaamarim — Rebbe Rashab"
   }
  },
  "resources": {
@@ -7528,17 +7532,133 @@
    "fp": "baa65745402af799",
    "label": "OU Torah: Lecha Dodi with Rabbi Dr. Aaron Adler, part 2"
   },
+  "R10457": {
+   "fp": "34204e0b297940f0",
+   "label": "YouTube: Siddur Im Dach: Shaar HaPurim with Rabbi Chaim Shalom Deitsch"
+  },
+  "R10458": {
+   "fp": "f370aeee6eee7365",
+   "label": "YouTube: Siddur Im Dach: Shaar HaPesach, Avadim Hayinu, with Rabbi Chaim Shalom Deitsch"
+  },
+  "R10459": {
+   "fp": "a38c916bd6e4764d",
+   "label": "YouTube: Derech Chaim: introduction and Shaar HaTeshuvah with Rabbi Chaim Shalom Deitsch"
+  },
   "R1046": {
    "fp": "abcc6c56161f74f4",
    "label": "Sefaria: Meiri on Bavli Chagigah"
+  },
+  "R10460": {
+   "fp": "a9698c42f1c49cdf",
+   "label": "YouTube: Toras Shmuel 5634, HaOseh Sukaso, with Rabbi Chaim Shalom Deitsch"
+  },
+  "R10461": {
+   "fp": "88dbe790d05eb1bb",
+   "label": "YouTube: Shaar HaYichud (Kuntres HaHisbonenus) with Rabbi Chaim Shalom Deitsch (opening lesson of the series)"
+  },
+  "R10462": {
+   "fp": "2a7e3308b90f2902",
+   "label": "YouTube: Kuntres Etz Hachaim with Rabbi Menachem Dobruskin (opening lesson of the series)"
+  },
+  "R10463": {
+   "fp": "b025b7fa101f8795",
+   "label": "YouTube: The maamar Domeh Dodi of the Mitteler Rebbe with Rabbi Menachem Dobruskin (opening lesson of the series)"
+  },
+  "R10464": {
+   "fp": "13a68fffb56db0d8",
+   "label": "YouTube: Midrash Rabbah (Bimsilas HaTorah)"
+  },
+  "R10465": {
+   "fp": "bd269439f5ac457f",
+   "label": "YouTube: Mishnah Yevamos with Rabbi Shaked Bohadana"
+  },
+  "R10466": {
+   "fp": "0f71cbf0e8ee0817",
+   "label": "YouTube: Mishnah Sotah with Rabbi Shaked Bohadana"
+  },
+  "R10467": {
+   "fp": "716ab70ee5dbe2e7",
+   "label": "YouTube: Mishnah Kiddushin with Rabbi Shaked Bohadana"
+  },
+  "R10468": {
+   "fp": "0d3ebcf35a2e1782",
+   "label": "YouTube: Mishnah Bava Metzia with Rabbi Shaked Bohadana"
+  },
+  "R10469": {
+   "fp": "3363c014d4027c3b",
+   "label": "YouTube: Mishnah Bava Basra, Perek 1 to 5, with Rabbi Shaked Bohadana"
   },
   "R1047": {
    "fp": "fbf3c71466dd06b6",
    "label": "Sefaria: Rabbeinu Chananel on Bavli Chagigah"
   },
+  "R10470": {
+   "fp": "11c9fe3b2a435862",
+   "label": "Apple Podcasts: Sefer HaMitzvos HaKatzar, the positive mitzvos, with Rabbi Moshe Walter (opening lesson of the series)"
+  },
+  "R10471": {
+   "fp": "3d17d6dde0c86d9e",
+   "label": "YouTube: Shaarei Orah of the Mitteler Rebbe with Rabbi Yaron Amit"
+  },
+  "R10472": {
+   "fp": "8102d902248eaf4a",
+   "label": "YouTube: Ner Mitzvah V'Torah Or: Shaar HaEmunah with Rabbi Yaron Amit"
+  },
+  "R10473": {
+   "fp": "a48819b6857c9f1c",
+   "label": "YouTube: Ner Mitzvah V'Torah Or: Shaar HaYichud with Rabbi Yaron Amit"
+  },
+  "R10474": {
+   "fp": "1aeb8f14fad409f7",
+   "label": "YouTube: Derech Chaim: Shaar HaTefillah with Rabbi Yaron Amit"
+  },
+  "R10475": {
+   "fp": "e2bd20616f24da43",
+   "label": "YouTube: Peirush HaMilos with Rabbi Yaron Amit (lesson on chapter 40)"
+  },
+  "R10476": {
+   "fp": "4bcbcbc9c8335e13",
+   "label": "Neirot: Imrei Binah: The Gateway to Understanding, the opening gate in English (Neirot)"
+  },
+  "R10477": {
+   "fp": "a312b6733d97fafe",
+   "label": "Neirot: Derech Chaim: The Path of Life, Shaar HaTeshuvah in English (Neirot)"
+  },
+  "R10478": {
+   "fp": "67acaff9ea78090a",
+   "label": "Neirot: Shaar HaYichud: The Gate of Unity, Hebrew and English (Neirot)"
+  },
+  "R10479": {
+   "fp": "9e493121c9f6fa34",
+   "label": "Neirot: Kuntres Hahispaalus: On Divine Inspiration, Hebrew and English (Neirot)"
+  },
   "R1048": {
    "fp": "f7f108f0a6831f5b",
    "label": "Sefaria: Rashi on Bavli Chagigah"
+  },
+  "R10480": {
+   "fp": "98c0d7c0a65a6adf",
+   "label": "Neirot: Hemshech Samech Vov in English, volume 1 (Neirot)"
+  },
+  "R10481": {
+   "fp": "8de60212d72f393e",
+   "label": "Neirot: Hemshech Samech Vov in English, volume 2 (Neirot)"
+  },
+  "R10482": {
+   "fp": "821e323e6a24a1ed",
+   "label": "Neirot: Tzavaas Harivash: The Way of the Baal Shem Tov, in English (Neirot)"
+  },
+  "R10483": {
+   "fp": "ee8eb3dc2bd70e61",
+   "label": "Neirot: Shaarei Orah of Rabbi Yosef Gikatilla: Gates of Light, in English (Neirot)"
+  },
+  "R10484": {
+   "fp": "47e90b8f3b3851b6",
+   "label": "YouTube: Maamar of the Rebbe Rashab, 5655, with Rabbi Chaim Shalom Deitsch"
+  },
+  "R10485": {
+   "fp": "fc6e490c3532611e",
+   "label": "YouTube: Maamar Ve'avar Hashem Lingof 5678 of the Rebbe Rashab with Rabbi Chaim Shalom Deitsch"
   },
   "R1049": {
    "fp": "fdbc2ec0d95459f3",
