@@ -217,15 +217,17 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             {groups.map((g, gi) => (
               <section key={g.collection ?? gi} id={g.collection ? planOf.get(g.collection)?.anchor : undefined} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={`scroll-mt-24 ${gi === 0 ? "" : "mt-6"}`}>
                 {g.collection ? (
-                  /* The first group sits directly under the section bar, which already names it: its heading is for screen readers only. */
-                  <div className={gi === 0 && hasCollections && !q ? "sr-only" : "mb-2 flex items-center"}>
+                  // In anchor mode the sticky section bar doesn't show which entry is active until the reader scrolls past
+                  // its heading (TL-UX, Dec 23 audit): every group's heading is visible so the first one is never unlabelled.
+                  // Selecting one collection (colSel) keeps the horizontal tab bar as the sole label for its lone group.
+                  <div className={gi === 0 && hasCollections && !q && !anchorMode ? "sr-only" : "mb-2 flex items-center"}>
                     <SectionRule id={`coll-${gi}`} title={(locale !== "he" && splitLabel(libraryCollection(locale, g.collection)).latin) || splitLabel(libraryCollection(locale, g.collection)).hebrew} />
                   </div>
                 ) : null}
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (
                   <ChumashEntries works={g.works} entries={learnEntries} locale={locale} opens={t("opens")} sr={t("sr")} />
                 ) : (
-                <ul dir={TORAH_ORDER_DIR} className={fiveUpRowClass()}>
+                <ul dir={TORAH_ORDER_DIR} className={fiveUpRowClass(g.works.length)}>
             {g.works.map((w) => {
               const titles = shortWorkTitles(w);
               return (
