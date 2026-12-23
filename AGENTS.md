@@ -28,7 +28,7 @@ Follow [AI_COLLABORATION.md](./AI_COLLABORATION.md) for task ownership, approval
 
 ## Deployments and releases
 
-Follow [docs/operations/deployment-workflow.md](./docs/operations/deployment-workflow.md) and record ready work in [docs/operations/RELEASE-QUEUE.md](./docs/operations/RELEASE-QUEUE.md). Routine PRs target `release-next`; Previews only with `[preview]` in the commit message; hotfixes go to `main` with the `hotfix` label.
+Follow [docs/operations/deployment-workflow.md](./docs/operations/deployment-workflow.md) and record ready work in [docs/operations/RELEASE-QUEUE.md](./docs/operations/RELEASE-QUEUE.md). Routine PRs target `release-next`; Previews only from a `preview/<topic>` branch (`git push origin HEAD:refs/heads/preview/<topic>`); hotfixes go to `main` with the `hotfix` label.
 
 ## Design and development standards
 
