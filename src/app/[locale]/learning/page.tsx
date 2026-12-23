@@ -56,9 +56,9 @@ export default async function LearningOverview({ params, searchParams }: Props) 
     loadSettings(supabase, user.id),
     loadProgramPrefs(supabase, user.id),
     supabase.from("learning_settings").select("id").eq("id", user.id).maybeSingle(),
-    supabase.from("study_sessions").select("id, scheduled_at, connect_request_id").eq("status", "confirmed").gte("scheduled_at", nowIso).order("scheduled_at", { ascending: true }).limit(3),
+    supabase.from("study_sessions").select("id, scheduled_at, connect_request_id, connection:connect_request_id!inner(requester_id, recipient_id)").eq("status", "confirmed").eq("connection.status", "accepted").or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`, { referencedTable: "connection" }).gte("scheduled_at", nowIso).order("scheduled_at", { ascending: true }).limit(3),
     supabase.from("connect_requests").select("id", { count: "exact", head: true }).eq("recipient_id", user.id).eq("status", "pending"),
-    supabase.from("messages").select("id", { count: "exact", head: true }).neq("sender_id", user.id).is("read_at", null),
+    supabase.from("messages").select("id, connection:connect_request_id!inner(requester_id, recipient_id)", { count: "exact", head: true }).neq("sender_id", user.id).is("read_at", null).eq("connection.status", "accepted").or(`requester_id.eq.${user.id},recipient_id.eq.${user.id}`, { referencedTable: "connection" }),
   ]);
 
   // Partner names: two small reads instead of a join, so each is plain RLS.
