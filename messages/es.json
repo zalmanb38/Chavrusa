@@ -58,6 +58,7 @@
   },
   "Nav": {
     "skipToContent": "Saltar al contenido principal",
+    "primaryNavLabel": "Navegación principal",
     "home": "Inicio",
     "browse": "Explorar",
     "profile": "Mi perfil",
@@ -804,6 +805,7 @@
     "verdict_error": "La comprobación automática no pudo ejecutarse"
   },
   "Footer": {
+    "navLabel": "Navegación del pie de página",
     "about": "Acerca de",
     "privacy": "Privacidad",
     "terms": "Términos",
