@@ -175,7 +175,7 @@ export default function RecurringSeder({
         </label>
       </div>
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={busy} className="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-white disabled:opacity-50">
+        <button type="submit" disabled={busy} className="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground disabled:opacity-50">
           {byAgreement ? t("proposeSubmit") : t("recurringSave")}
         </button>
         {(series || weeklySuggestion) && (
