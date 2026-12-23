@@ -83,7 +83,7 @@ test("subject pages: the return link sits at the upper start of the banner; no t
   // Owner, 22 December: Torah Library back navigation consistently at the upper left (upper right in Hebrew).
   const back = subject.indexOf("<BackLinks");
   assert.ok(back > 0 && back < subject.indexOf("<BannerTitle"));
-  assert.match(subject.slice(back, back + 200), /sm:absolute sm:start-10 sm:top-0/);
+  assert.match(subject.slice(back - 200, back), /flex-wrap items-center justify-between/, "a flex row, so the link never covers the title");
   assert.ok(!subject.includes('<nav aria-label="breadcrumb" className="text-[14px]'));
   const comp = src("src/components/library/BackLinks.tsx");
   assert.match(comp, /min-h-11/, "touch-sized");

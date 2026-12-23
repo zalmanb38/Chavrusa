@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import LocaleRemember from "@/components/LocaleRemember";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
+import NativeAppEvents from "@/components/NativeAppEvents";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -136,6 +137,7 @@ export default async function LocaleLayout({
       <body className="min-h-full flex flex-col font-sans">
         <ServiceWorkerRegister />
         <LocaleRemember locale={locale} />
+        <NativeAppEvents />
         <NextIntlClientProvider locale={locale as Locale}>
           <a href="#main-content" className="skip-link">
             {tNav("skipToContent")}

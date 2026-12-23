@@ -51,3 +51,8 @@ Everything here is enforced by tests where marked; a new Sefer, resource or subj
 
 ## 8. Priorities
 Fill works with zero or very few resources first: Gemara, Mishnayos, then Chabad Chassidus across all seven Rebbeim. Authors only from Sefaria index author records.
+
+## 9. Hebrew titles and search (proposed standard awaiting approval; see `/mnt/project-files/torah-library-expansion/hebrew-titles/`)
+- Original English titles never change. Approved Hebrew titles will live in a sidecar applied at the recorded address (no binding or count change).
+- Title search already matches Hebrew, the original English and common transliterations (`translitKey` in `src/lib/library/search.ts`, test `scripts/test-library-translit.mjs`). Exact, prefix and token matches always outrank the transliteration fallback.
+- New works and resources get a proposed Hebrew title at the time they are added, following the approved glossary.

@@ -30,6 +30,7 @@ const mocks = {
     createClient: () => ({ rpc: async (fn, args) => { state.calls.push([fn, args]); return { error: state.fail ? { message: "x", code: state.fail } : null }; } }),
   },
   "@/components/ErrorNote": { default: ({ children }) => h("p", { role: "alert" }, children) },
+  "@/components/SessionShareCalendar": { default: () => null },
   "@/lib/browser-time-zone": { useBrowserTimeZone: () => "America/New_York" },
 };
 const Seder = loadTsx("components/RecurringSeder.tsx", mocks).default;
