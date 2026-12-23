@@ -516,7 +516,7 @@ export default function ProfileForm({
             <summary className="cursor-pointer font-medium">{t("startToggle")}</summary>
             <p className="mt-2 leading-relaxed text-muted">{t("startIntro")}</p>
             <ul className="mt-2 flex flex-col gap-1.5">
-              {(["chumash", "mishnah", "halacha", "chassidus"] as const).map((key) => (
+              {(["chumash", "tehillim", "mishnah", "pirkeiAvos", "halacha", "chassidus"] as const).map((key) => (
                 <li key={key}>
                   <button
                     type="button"

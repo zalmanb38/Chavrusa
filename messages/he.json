@@ -263,7 +263,9 @@
     "start_chumash": "פרשת השבוע עם רש״י",
     "start_mishnah": "קצר, ברור ומעשי",
     "start_halacha": "הלכות מעשיות לחיי היום־יום",
-    "start_chassidus": "הצצה ראשונה לפנימיות התורה"
+    "start_chassidus": "הצצה ראשונה לפנימיות התורה",
+    "start_tehillim": "מזמורי תהילים, בקצב שלכם",
+    "start_pirkeiAvos": "דברי מוסר קצרים, פרק בכל פעם"
   },
   "ProfileSections": {
     "label": "חלקי הפרופיל",
@@ -313,6 +315,8 @@
     "chovosHalevavos": "חובות הלבבות",
     "chitas": "חת\"ת",
     "mesillasYesharim": "מסילת ישרים",
+    "tehillim": "תהילים",
+    "pirkeiAvos": "פרקי אבות",
     "parsha": "פרשה",
     "smicha": "סמיכה",
     "other": "עוד"

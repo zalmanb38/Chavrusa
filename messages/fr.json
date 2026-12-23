@@ -263,7 +263,9 @@
     "start_chumash": "la paracha de la semaine, avec Rachi",
     "start_mishnah": "court, clair et pratique",
     "start_halacha": "les lois pratiques du quotidien",
-    "start_chassidus": "un premier regard sur la dimension intérieure de la Torah"
+    "start_chassidus": "un premier regard sur la dimension intérieure de la Torah",
+    "start_tehillim": "les Psaumes, à votre rythme",
+    "start_pirkeiAvos": "de courts enseignements éthiques, un chapitre à la fois"
   },
   "ProfileSections": {
     "label": "Sections du profil",
@@ -313,6 +315,8 @@
     "chovosHalevavos": "Hovot HaLevavot",
     "chitas": "Hitat",
     "mesillasYesharim": "Messilat Yecharim",
+    "tehillim": "Tehilim",
+    "pirkeiAvos": "Pirké Avot",
     "parsha": "Paracha",
     "smicha": "Smikha",
     "other": "Autre"

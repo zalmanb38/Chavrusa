@@ -263,7 +263,9 @@
     "start_chumash": "the weekly parsha, with Rashi",
     "start_mishnah": "short, clear and practical",
     "start_halacha": "practical laws for daily life",
-    "start_chassidus": "a first look at the inner dimension of Torah"
+    "start_chassidus": "a first look at the inner dimension of Torah",
+    "start_tehillim": "the Psalms, at your own pace",
+    "start_pirkeiAvos": "short ethical teachings, one chapter at a time"
   },
   "ProfileSections": {
     "label": "Sections of your profile",
@@ -313,6 +315,8 @@
     "chovosHalevavos": "Chovos Halevavos",
     "chitas": "Chitas",
     "mesillasYesharim": "Mesillas Yesharim",
+    "tehillim": "Tehillim",
+    "pirkeiAvos": "Pirkei Avos",
     "parsha": "Parsha",
     "smicha": "Smicha",
     "other": "Other"
