@@ -60,6 +60,7 @@ pushing branches that only build previews, and do not mark anything live. Upgrad
 
 ## Release state, 22 December, evening
 
-- **Live** (through ce7ff60): homepage and gold outlines, compact banners, Browse cards and More Info, search and spoken-language labels, Profile recovery, dead-link fixes, centred single-language Library headings.
-- **On main, not live** (Vercel refused 051f0c0: "rate limited, retry in 24 hours"): shared Library title banner with back links at the upper left and Save at the upper right, Parshiyos open, compact My Shelf with search, sort and bookshelf view. A new push is needed once the limit lifts; nothing redeploys by itself.
-- **Still open:** searchable dropdowns for large works, grouped edition selection, repeated publisher names on resource cards, Bavli/Yerushalmi spacing, the full page-by-page audit with screenshots, and signed-in checks on production.
+- **Live** (deployed with 5eb56ba; Vercel's build limit had refused 051f0c0 earlier and then lifted): homepage and gold outlines, compact banners, Browse cards and More Info, search and spoken-language labels, Profile recovery, dead-link fixes, centred single-language Library headings, shared Library title banner with back links at the upper left, Parshiyos open, My Shelf search, sort and bookshelf view.
+- **Checked on production, signed out:** homepage, Library home, Tanach subject, Brachos, Bereishis (Hebrew).
+- **Checked locally only, with invented accounts:** Browse, More Info, Profile, My Shelf.
+- **Still open:** searchable dropdowns for large works, grouped edition selection, repeated publisher names on resource cards, Bavli/Yerushalmi spacing, the full page-by-page audit with screenshots, signed-in checks on production.
