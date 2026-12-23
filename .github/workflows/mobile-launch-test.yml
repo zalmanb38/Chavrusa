@@ -1,0 +1,91 @@
+name: Mobile launch test (emulator and simulator screenshots)
+
+# Boots a free virtual device, installs the debug app, launches it and saves screenshots.
+# Emulator/simulator only: no real device, no signing, no store accounts, no secrets.
+# The shell loads https://chavrusalink.com, so each run makes a handful of ordinary page requests to it.
+# To spare the hosting allowance this runs only when started by hand or when this file changes.
+on:
+  pull_request:
+    paths: ['.github/workflows/mobile-launch-test.yml']
+  workflow_dispatch:
+
+jobs:
+  android-emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: apps/mobile/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug APK
+        working-directory: apps/mobile
+        run: |
+          npm ci --no-audit --no-fund
+          npx cap sync android
+          cd android
+          for i in 1 2 3; do ./gradlew --no-daemon assembleDebug && break || sleep $((i * 60)); done
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Launch on an emulator and take screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            mkdir -p shots
+            adb install -r apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.chavrusalink.app/.MainActivity
+            sleep 25
+            adb exec-out screencap -p > shots/android-launch.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 3
+            adb exec-out screencap -p > shots/android-after-back.png
+            adb logcat -d -t 300 > shots/logcat-tail.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-emulator-screenshots
+          path: shots
+          retention-days: 14
+
+  ios-simulator:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: apps/mobile/package-lock.json }
+      - name: Build for the iOS Simulator (unsigned)
+        working-directory: apps/mobile
+        run: |
+          npm ci --no-audit --no-fund
+          test -d ios || npx cap add ios
+          npx cap sync ios
+          cd ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -n 5
+      - name: Launch on a simulator and take screenshots
+        run: |
+          mkdir -p shots
+          UDID=$(xcrun simctl list devices available | grep -m1 "iPhone" | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          APP=$(find apps/mobile/ios/App/build -name App.app -type d | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.chavrusalink.app
+          sleep 25
+          xcrun simctl io "$UDID" screenshot shots/ios-launch.png
+          xcrun simctl list devices | grep "$UDID" > shots/device.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-simulator-screenshots
+          path: shots
+          retention-days: 14
