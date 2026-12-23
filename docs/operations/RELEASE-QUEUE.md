@@ -27,6 +27,8 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 | (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. |
 | (AI spending total) | Local | needs-migration | 0086 RESERVED, not applied | pending | no | Anonymous monthly AI spending total that survives account deletion. Do not apply anywhere without Zalman's separate approval. 0084 and 0085 are used on other branches. |
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
+| #239 | Cloud | ready-for-release | none | tsc + new tests green; mobile CI runs on PR | no | Universal Access native groundwork (inert helpers, mobile CI, docs). No site behaviour change. |
+| #240 | Cloud | needs-migration | 0084, 0085 | 16 DB tests green (throwaway Postgres) | no | HOLD: draft push + channel-binding migrations. Needs security review and Zalman's approval; do not release until Local applies. |
 | (Local refinements) | Local | ready-for-release | none | npm test 802/0, local browser checks | no | Already on `release-next`: Browse lists saved profiles only (needs owner's eye), keyless map tiles, Requests and Map layout. |
 
 ## History
