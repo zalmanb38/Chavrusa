@@ -211,6 +211,12 @@ export function sortSubjects<T extends string>(categories: readonly T[]): T[] {
   return [...categories].sort((a, b) => rank(a) - rank(b));
 }
 
+/** Plural of the outer numeric unit (the one a chapter-range spans), by category: Simanim for Halacha, Perakim elsewhere. */
+const OUTER_UNIT_PLURAL: Record<string, [string, string]> = {
+  Halacha: ["סימנים", "Simanim"],
+  default: ["פרקים", "Perakim"],
+};
+
 /**
  * Canonical Hebrew and transliterated title for a resource card, built only from the catalogued work names and the
  * association's structured reference: "בראשית — פרק א׳" / "Bereishis — Perek 1". Never invented: a reference that is not
@@ -228,9 +234,11 @@ export function canonicalCardTitle(work: Work, association: Association): { hebr
     const [from, to] = [sc.from, sc.to];
     const same = from.length === to.length && from.every((n, i) => n === to[i]);
     if (from.length === 1 && to.length === 1) {
-      return same
-        ? join(numericRefLabel(work, from)!.hebrew, numericRefLabel(work, from)!.latin)
-        : join(`פרקים ${toHebrewNumeral(from[0])}–${toHebrewNumeral(to[0])}`, `Perakim ${from[0]}–${to[0]}`);
+      if (same) return join(numericRefLabel(work, from)!.hebrew, numericRefLabel(work, from)!.latin);
+      // A range of the outer unit: Perakim for Tanach/Mishnah, Simanim for Halacha, else Perakim — the plural of
+      // whichever word numericRefLabel would use for a single one of these (Master audit item C1, 2026-12-23).
+      const [hePlural, latinPlural] = OUTER_UNIT_PLURAL[work.category] ?? OUTER_UNIT_PLURAL.default;
+      return join(`${hePlural} ${toHebrewNumeral(from[0])}–${toHebrewNumeral(to[0])}`, `${latinPlural} ${from[0]}–${to[0]}`);
     }
     if (same) {
       const ref = numericRefLabel(work, from);

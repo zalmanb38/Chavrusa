@@ -1502,6 +1502,22 @@ test("canonical card titles: Hebrew and transliterated units always correspond (
   assert.ok(checked > 50, "checked " + checked);
 });
 
+test("a chapter range on a Halacha work reads Simanim, not Perakim (master audit item C1)", () => {
+  const work = { id: "wx", title: "Test Shulchan Aruch", hebrewTitle: "שולחן ערוך בדיקה", category: "Halacha" };
+  const association = { workId: "wx", relationship: "exact", scope: { scheme: "numeric", from: [8], to: [10] } };
+  const c = view.canonicalCardTitle(work, association);
+  assert.equal(c.hebrew, "שולחן ערוך בדיקה — סימנים ח׳–י׳");
+  assert.equal(c.latin, "Test Shulchan Aruch — Simanim 8–10");
+});
+
+test("a chapter range on a Tanach/default work still reads Perakim (unchanged)", () => {
+  const work = { id: "wy", title: "Test Chumash", hebrewTitle: "חומש בדיקה", category: "Tanach" };
+  const association = { workId: "wy", relationship: "exact", scope: { scheme: "numeric", from: [8], to: [10] } };
+  const c = view.canonicalCardTitle(work, association);
+  assert.equal(c.hebrew, "חומש בדיקה — פרקים ח׳–י׳");
+  assert.equal(c.latin, "Test Chumash — Perakim 8–10");
+});
+
 // Owner-approved legacy scope corrections; exercise the actual committed catalogue, not the optional private projection.
 test("R0042 and R0044 keep their destinations but cannot masquerade as unqualified chapter references", () => {
   const catalogue = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
