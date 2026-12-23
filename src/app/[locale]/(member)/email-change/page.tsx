@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import EmailChangeCard from "@/components/EmailChangeCard";
 import EmailChangeCheck from "@/components/EmailChangeCheck";
@@ -34,8 +33,6 @@ export default async function EmailChangePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
   const status = readStatus((await searchParams).status);
 
   // Anything hand-typed that is not one of the three states is not a

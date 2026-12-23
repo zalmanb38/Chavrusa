@@ -1,5 +1,4 @@
 import { Fragment, type ReactNode } from "react";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
@@ -53,8 +52,6 @@ function recurringLine(text: string, start: ReactNode, end: ReactNode) {
 export default async function StudyHistoryPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
 
   const { supabase, user } = await getRequestAuth();
   if (!user) {

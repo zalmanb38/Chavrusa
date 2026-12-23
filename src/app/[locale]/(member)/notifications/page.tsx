@@ -1,5 +1,4 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import { Link, redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -84,8 +83,6 @@ function ActivityText({ item, line, locale }: { item: ActivityItem; line: string
 export default async function NotificationsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
   const t = await getTranslations("InAppNotifications");
 
   const supabase = await createClient();

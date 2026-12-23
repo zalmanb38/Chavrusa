@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import LearningHeader from "@/components/learning/LearningHeader";
 import SettingsForm from "@/components/learning/SettingsForm";
@@ -20,8 +19,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SettingsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
   const { supabase, user } = await requireMember(locale, "/learning/settings");
   const t = await getTranslations("Learning");
   const { settings, unset } = await readSettings(supabase, user.id);

@@ -1,5 +1,4 @@
 import RequestLoadError from "@/components/RequestLoadError";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import RequestHighlight from "@/components/RequestHighlight";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
@@ -211,8 +210,6 @@ export default async function RequestsPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
 
   const t = await getTranslations("Requests");
   const tSafety = await getTranslations("Safety");

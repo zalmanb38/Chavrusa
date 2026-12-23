@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
@@ -36,8 +35,6 @@ export default async function ProfilePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
   const tAccount = await getTranslations("Account");
   const tProfile = await getTranslations("Profile");
   const tSec = await getTranslations("ProfileSections");

@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { learningCenterEnabled } from "@/lib/learning-center/flag";
 import { libraryProjection, loadShelf } from "@/lib/learning-center/server";
@@ -24,8 +23,6 @@ export default async function AiChavrusaPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
   if (!aiChavrusaConfigured()) notFound();
 
   const { supabase, user } = await getRequestAuth();

@@ -1,5 +1,4 @@
 import { notFound, redirect } from "next/navigation";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { editionBrowsePath } from "@/lib/weekly-digest-template";
 import type { Metadata } from "next";
@@ -99,8 +98,6 @@ export default async function BrowsePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
   const filters = await searchParams;
 
   const editionRequested = filters.edition !== undefined || filters.editionTopic !== undefined;

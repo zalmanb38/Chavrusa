@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import LearningHeader from "@/components/learning/LearningHeader";
@@ -46,8 +45,6 @@ export default async function LearningOverview({ params, searchParams }: Props) 
   const { locale } = await params;
   const { d: dParam } = (await searchParams) ?? {};
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
   const { supabase, user } = await requireMember(locale, "/learning");
   const t = await getTranslations("Learning");
   const tz = await getTranslations("TodayLearning");

@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import { isSuspendedMember } from "@/lib/supabase/active-member";
 import { setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
@@ -19,8 +18,6 @@ export default async function MatchDetailPage({
 }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
-  // A suspended member sees only the suspension screen: fetch nothing about anyone else.
-  if (await isSuspendedMember()) return null;
 
   const { supabase, user } = await getRequestAuth();
 

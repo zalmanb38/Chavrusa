@@ -24,15 +24,6 @@ test("every member area lives in the (member) route group, which applies the sus
   assert.match(gate, /isSuspendedMember/);
 });
 
-test("pages that read other members' data stop before fetching anything when the account is suspended", () => {
-  for (const f of ["browse", "requests", "matches/[id]", "notifications", "profile", "profile/history"]) {
-    const page = read(`src/app/[locale]/(member)/${f}/page.tsx`);
-    const guard = page.indexOf("if (await isSuspendedMember()) return null;");
-    assert.ok(guard > 0, `${f} checks suspension`);
-    assert.ok(guard < page.indexOf("getRequestAuth()", guard) || !page.includes("getRequestAuth()", guard), `${f} checks before reading`);
-  }
-});
-
 test("advertising totals are decided in the browser, so the layout never reads the session", () => {
   assert.doesNotMatch(layout, /attributionStart|AdTotals/);
   assert.match(read("src/components/SessionNav.tsx"), /<AdTotals newAccount=\{session\.newAccount\}/);
@@ -54,7 +45,10 @@ test("/api/session is never cached, shares nothing between members and returns n
   const route = read("src/app/api/session/route.ts");
   assert.match(route, /force-dynamic/);
   assert.match(route, /private, no-store/);
-  assert.doesNotMatch(route, /user\.email|user\.id,|\bid:\s*user|full_name|display_name|phone/);
+  // The only keys the answer may carry: flags and counts, never an id, email, name or phone.
+  const body = route.slice(route.indexOf("signedIn: true"), route.indexOf("{ headers: NO_STORE }", route.indexOf("signedIn: true")));
+  const keys = [...body.matchAll(/^\s*(\w+):/gm)].map((m) => m[1]).sort();
+  assert.deepEqual(keys, ["aiOffered", "isAdmin", "needsCount", "newAccount", "signedIn", "unreadMessages"]);
   assert.match(route, /signedIn: false/);
 });
 
