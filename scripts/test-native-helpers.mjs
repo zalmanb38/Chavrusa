@@ -8,6 +8,7 @@ const load = async (p) => {
   const js = ts.transpileModule(readFileSync(new URL(p, import.meta.url), "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
 };
+const { occurrences } = await load("../src/lib/recurring-seder.ts");
 const { pathFromLink } = await load("../src/lib/native/deep-links.ts");
 const { buildIcs, buildIcsCalendar, fold, escapeText } = await load("../src/lib/calendar/ics.ts");
 
@@ -54,4 +55,32 @@ test("buildIcsCalendar: several weekly events, UTC, no private details", () => {
   assert.match(s, /DTSTART:20270314T000000Z/);
   assert.ok(!/DESCRIPTION|URL:|LOCATION/.test(s));
   assert.throws(() => buildIcsCalendar([]));
+});
+
+const weeklyEvents = (series, from, n) =>
+  occurrences(series, from, n).map((o) => ({ uid: `seder-x-${o.localDate}`, title: "Chavrusa Link", startsAt: new Date(o.startUtc), endsAt: new Date(o.endUtc) }));
+
+test("calendar: weekly 20:00 New York keeps wall time across the March 2027 clock change", () => {
+  const ev = weeklyEvents({ zone: "America/New_York", weekday: 0, startLocal: "20:00", minutes: 60, startsOn: "2027-03-01" }, "2027-03-01", 3);
+  assert.deepEqual(ev.map((e) => e.startsAt.toISOString()), ["2027-03-08T01:00:00.000Z", "2027-03-15T00:00:00.000Z", "2027-03-22T00:00:00.000Z"]);
+  // 20:00 EST = 01:00Z, 20:00 EDT = 00:00Z: the 14 Mar change is absorbed.
+});
+
+test("calendar: skipped weeks are absent and moved weeks keep the original UID with the new time", () => {
+  const base = { zone: "America/New_York", weekday: 0, startLocal: "20:00", minutes: 60, startsOn: "2027-03-01" };
+  const skipped = weeklyEvents({ ...base, skipped: ["2027-03-14"] }, "2027-03-01", 3);
+  assert.ok(!skipped.some((e) => e.uid.endsWith("2027-03-14")));
+  const moved = weeklyEvents({ ...base, moved: { "2027-03-14": "2027-03-15T22:00:00Z" } }, "2027-03-01", 3);
+  const m = moved.find((e) => e.uid.endsWith("2027-03-14"));
+  assert.equal(m.startsAt.toISOString(), "2027-03-15T22:00:00.000Z");
+});
+
+test("calendar: re-import updates rather than duplicates (stable UID, rising SEQUENCE)", () => {
+  const e = { uid: "session-42", title: "Chavrusa Link", startsAt: new Date("2027-03-14T00:00:00Z") };
+  const a = buildIcs(e, new Date("2026-12-23T00:00:00Z"));
+  const b = buildIcs({ ...e, startsAt: new Date("2027-03-15T00:00:00Z") }, new Date("2026-12-23T00:05:00Z"));
+  const uid = (s) => s.match(/UID:(.*)\r/)[1];
+  const seq = (s) => Number(s.match(/SEQUENCE:(\d+)/)[1]);
+  assert.equal(uid(a), uid(b));
+  assert.ok(seq(b) > seq(a));
 });

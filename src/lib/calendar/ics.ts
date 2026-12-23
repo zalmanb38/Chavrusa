@@ -42,6 +42,9 @@ function vevent(e: IcsEvent, now: Date): string[] {
     "BEGIN:VEVENT",
     `UID:${e.uid.replace(/[^A-Za-z0-9@._-]/g, "")}@chavrusalink.com`,
     `DTSTAMP:${utc(now)}`,
+    // Rises with every download, so re-importing a changed event updates the
+    // earlier copy (same UID) instead of adding a duplicate.
+    `SEQUENCE:${Math.floor(now.getTime() / 60000)}`,
     `DTSTART:${utc(e.startsAt)}`,
     `DTEND:${utc(end)}`,
     `SUMMARY:${escapeText(e.title)}`,
