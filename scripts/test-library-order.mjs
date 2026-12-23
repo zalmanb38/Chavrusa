@@ -46,8 +46,15 @@ test("the section bar takes its direction from its caller, which passes the cons
 });
 
 test("resource card collections flow right to left too (the text of each card keeps its own direction)", () => {
-  assert.match(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{ROWS\}`\}>/);
-  assert.match(src("src/app/[locale]/library/resources/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{ROWS\}`\}>/);
-  assert.doesNotMatch(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{dir\} className=\{`mt-3 \$\{ROWS\}`\}>/);
+  assert.match(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{rowsClass\(/);
+  assert.match(src("src/app/[locale]/library/resources/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{rowsClass\(/);
+  assert.doesNotMatch(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{dir\} className=\{`mt-3 \$\{rowsClass\(/);
   assert.match(src("src/components/library/ResultCard.tsx"), /<li dir=\{locale === "he" \? "rtl" : "ltr"\}/);
+});
+
+test("a single resource card never renders in a two-column grid at half width (master audit item 9)", () => {
+  const g = loadLib("grid");
+  assert.ok(!g.rowsClass(1).includes("grid-cols-[repeat(2"));
+  assert.ok(g.rowsClass(2).includes("grid-cols-[repeat(2"));
+  assert.ok(g.rowsClass(0).includes("grid-cols-[repeat(2"), "an empty list is never shown, so its class doesn't matter, but it must not throw");
 });

@@ -56,4 +56,10 @@ export function resourceRowClass(n: number): string {
 }
 
 /** Compact resource rows: one column on phones and tablets, two on wide screens. The list keeps its own `dir`, so rows start on the correct side. */
-export const ROWS = "grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-[repeat(2,minmax(0,1fr))]";
+const ROWS1 = "grid grid-cols-[minmax(0,1fr)] gap-2";
+export const ROWS = `${ROWS1} lg:grid-cols-[repeat(2,minmax(0,1fr))]`;
+
+/** A single resource card never sits alone in a two-column grid at half width: it takes the full row. */
+export function rowsClass(n: number): string {
+  return n === 1 ? ROWS1 : ROWS;
+}
