@@ -257,7 +257,11 @@
     "lookingToggle": "I'm looking for a Chavrusa",
     "lookingHint": "Leave this checked while you're open to learning with someone new — it's what puts you in Browse and on the map. Turn it off and your profile is hidden.",
     "lookingMatchedNote": "If you're already learning with someone, you can leave this on to find a Chavrusa for a different subject.",
-    "topicsUncheckHint": "Already have a Chavrusa for a subject? Uncheck it unless you're looking for another."
+    "topicsUncheckHint": "Already have a Chavrusa for a subject? Uncheck it unless you're looking for another.",
+    "startHereTitle": "Not sure where to start?",
+    "startHereDaily": "A short daily seder",
+    "startHereParsha": "The weekly parsha",
+    "startHereBrowse": "I'll look through the list"
   },
   "ProfileSections": {
     "label": "Sections of your profile",
@@ -1049,7 +1053,9 @@
     "countryUnavailableHint": "Text messages aren't available for numbers in your country yet. We will email you instead.",
     "saving": "Saving…",
     "saved": "Saved",
-    "saveError": "Couldn't save that. Please try again."
+    "saveError": "Couldn't save that. Please try again.",
+    "remindersLabel": "Remind me before my learning sessions",
+    "remindersHint": "Sent by email before a confirmed session, using your time zone. Never on Shabbos or Yom Tov. Turn it off any time."
   },
   "Sms": {
     "connect_request": "Chavrusa Link: {name} would like to learn with you. {link} Reply STOP to stop.",
