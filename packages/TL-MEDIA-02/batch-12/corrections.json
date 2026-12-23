@@ -1,0 +1,23 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "R10463",
+   "set": {
+    "associations": [
+     {
+      "workId": "W0805",
+      "relationship": "related_material",
+      "referenceLabel": "Part 1"
+     },
+     {
+      "workId": "W0148",
+      "relationship": "related_material",
+      "referenceLabel": "Part 1"
+     }
+    ]
+   },
+   "reason": "The video description says this maamar is printed in Toras Chaim, daf 104. This adds Toras Chaim (W0148) and changes nothing else."
+  }
+ ]
+}

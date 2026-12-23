@@ -1,0 +1,348 @@
+[
+ {
+  "id": "TMP-M12-0001",
+  "works": [
+   {
+    "workId": "W0148",
+    "work": "Toras Chaim"
+   },
+   {
+    "workId": "W0805",
+    "work": "Maamarei Admor HaEmtzai"
+   }
+  ],
+  "teacher": "Rabbi Menachem Dobruskin",
+  "coverage": "41 minutes, chapter 6. Continues R10463, whose description says the maamar is printed in Toras Chaim, daf 104. This part does not repeat the source.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0002",
+  "works": [
+   {
+    "workId": "W0148",
+    "work": "Toras Chaim"
+   },
+   {
+    "workId": "W0805",
+    "work": "Maamarei Admor HaEmtzai"
+   }
+  ],
+  "teacher": "Rabbi Menachem Dobruskin",
+  "coverage": "36 minutes, chapter 7, the last. Source as for part 2.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0003",
+  "works": [
+   {
+    "workId": "W0950",
+    "work": "Akeidas Yitzchak"
+   }
+  ],
+  "teacher": "Ziv Elul",
+  "coverage": "44 minutes, a conversation about the Sefer and its author. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0004",
+  "works": [
+   {
+    "workId": "W0950",
+    "work": "Akeidas Yitzchak"
+   }
+  ],
+  "teacher": "Prof. Andrew Berns",
+  "coverage": "71 minutes. Akeidas Yitzchak is one of three commentaries discussed.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0005",
+  "works": [
+   {
+    "workId": "W0367",
+    "work": "Derashat Shabbat HaGadol"
+   }
+  ],
+  "teacher": "Rav Yehoshua Hartman, editor of an edition of the Maharal",
+  "coverage": "78 minutes, a conversation about this derashah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0006",
+  "works": [
+   {
+    "workId": "W0368",
+    "work": "Derush al HaTorah"
+   }
+  ],
+  "teacher": "Rabbi Tzviki Levenberg, Beit Midrash Kehilati Givat Shmuel",
+  "coverage": "23 minutes, one class.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0007",
+  "works": [
+   {
+    "workId": "W0946",
+    "work": "Derech Etz Chaim (Ramchal)"
+   }
+  ],
+  "teacher": "Rabbi Noam Tzachor",
+  "coverage": "22 minutes, on the use of the intellect.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0008",
+  "works": [
+   {
+    "workId": "W0923",
+    "work": "Shaarei Orah (Gikatilla)"
+   }
+  ],
+  "teacher": "Rabbi Reuven Oziel",
+  "coverage": "31 videos, up to lesson 29. The first part of lesson 1 is not in the playlist.",
+  "spokenLanguage": "unverified",
+  "check": "lessons 1 and 14 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0009",
+  "works": [
+   {
+    "workId": "W0923",
+    "work": "Shaarei Orah (Gikatilla)"
+   }
+  ],
+  "teacher": "Rabbi Shlomo Levi, Yeshivat Hesder Rishon LeZion",
+  "coverage": "31 minutes. The other lessons were not found.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0010",
+  "works": [
+   {
+    "workId": "W0959",
+    "work": "Sefer Chasidim"
+   }
+  ],
+  "teacher": "Prof. Joseph Skloot",
+  "coverage": "80 minutes, on the history of its printing. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0011",
+  "works": [
+   {
+    "workId": "W0967",
+    "work": "Sefer Mitzvos Katan"
+   }
+  ],
+  "teacher": "Prof. Judah Galinsky",
+  "coverage": "70 minutes, on the history of the Sefer. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0012",
+  "works": [
+   {
+    "workId": "W0736",
+    "work": "Siddur Eidos HaMizrach"
+   }
+  ],
+  "teacher": "Sammy Oziel, editor of Moroccan siddurim",
+  "coverage": "57 minutes. Compares Moroccan customs with other Sephardi ones. Not a recording of the prayers.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0013",
+  "works": [
+   {
+    "workId": "W0805",
+    "work": "Maamarei Admor HaEmtzai"
+   }
+  ],
+  "teacher": "Rabbi YY Jacobson",
+  "coverage": "At present one series, on the maamar Yafeh Shaah Achas, printed in Maamarei Admur HaEmtzai. Classes are numbered up to 16 so far and it is still being taught; class 1 was not seen.",
+  "spokenLanguage": "unverified",
+  "check": "class 2 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0014",
+  "works": [
+   {
+    "workId": "W0144",
+    "work": "Siddur Im Dach"
+   }
+  ],
+  "teacher": "Not named on the page, so not named in the title",
+  "coverage": "About 100 lessons, 2012 to 2015, including Shaar HaTefillah and Shaar Birkas HaMazon.",
+  "spokenLanguage": "unverified",
+  "check": "one lesson played (3NNlaFUpvjk), 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0015",
+  "works": [
+   {
+    "workId": "W0145",
+    "work": "Maamarei Admur Hazaken"
+   }
+  ],
+  "teacher": "Not named on the page, so not named in the title",
+  "coverage": "24 lessons, 2010 and 2011.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 2 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0016",
+  "works": [
+   {
+    "workId": "W0152",
+    "work": "Derech Mitzvosecha"
+   }
+  ],
+  "teacher": "Rabbi Steinsaltz, named in the lesson descriptions",
+  "coverage": "About 100 lessons, 2008 to 2011. Includes the mitzvos of tefillin, gid hanasheh and the metzora.",
+  "spokenLanguage": "unverified",
+  "check": "one lesson played (0C1OpngLxR8), 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0017",
+  "works": [
+   {
+    "workId": "W0927",
+    "work": "Kedushas Levi"
+   }
+  ],
+  "teacher": "Rabbi Ephraim Ehrenberg",
+  "coverage": "60 minutes. About 30 lessons of this podcast are on Kedushas Levi.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0018",
+  "works": [
+   {
+    "workId": "W0938",
+    "work": "Maor VaShemesh"
+   }
+  ],
+  "teacher": "Rabbi Chaim Wolfson",
+  "coverage": "14 minutes. At least 35 lessons of this podcast are on Maor VaShemesh.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0019",
+  "works": [
+   {
+    "workId": "W0933",
+    "work": "Shem MiShmuel"
+   }
+  ],
+  "teacher": "Rabbi Schoonmaker",
+  "coverage": "15 minutes, lesson 84 of a weekly shiur that is still running.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0020",
+  "works": [
+   {
+    "workId": "W0943",
+    "work": "Shaar HaGilgulim"
+   }
+  ],
+  "teacher": "Rabbi Shai Asia",
+  "coverage": "54 minutes. The podcast continues through later hakdamos.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0021",
+  "works": [
+   {
+    "workId": "W0919",
+    "work": "Etz Chaim (Arizal)"
+   }
+  ],
+  "teacher": "Rabbi Yair Chaim Yisrael Rokach",
+  "coverage": "13 lessons: Shaar Iggulim VeYosher, then Shaar Seder Atzilus.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0022",
+  "works": [
+   {
+    "workId": "W0919",
+    "work": "Etz Chaim (Arizal)"
+   }
+  ],
+  "teacher": "Rabbi Noam Tzachor",
+  "coverage": "19 lessons, Shaar 1 to Shaar 3. The playlist runs newest first.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0023",
+  "works": [
+   {
+    "workId": "W0325",
+    "work": "Sefer Yetzirah"
+   }
+  ],
+  "teacher": "Rabbi Shlomo Levi, Yeshivat Hesder Rishon LeZion",
+  "coverage": "66 minutes: the introduction and Perek 1, Mishnah 1.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0024",
+  "works": [
+   {
+    "workId": "W0922",
+    "work": "Reshis Chochmah"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Malai",
+  "coverage": "17 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0025",
+  "works": [
+   {
+    "workId": "W0900",
+    "work": "Sefer HaChinuch"
+   }
+  ],
+  "teacher": "Rabbi Moshe Becker",
+  "coverage": "60 minutes. Part 2 is in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M12-0026",
+  "works": [
+   {
+    "workId": "W0181",
+    "work": "Aruch Hashulchan"
+   }
+  ],
+  "teacher": "Rabbi Moshe Becker",
+  "coverage": "59 minutes. Part 2 is in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ }
+]

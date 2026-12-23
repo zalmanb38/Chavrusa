@@ -1,0 +1,424 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M12-0001",
+   "url": "https://www.youtube.com/watch?v=NT5rqqdZc4o",
+   "title": "The maamar Domeh Dodi of the Mitteler Rebbe, part 2, with Rabbi Menachem Dobruskin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0148",
+     "relationship": "related_material",
+     "referenceLabel": "Part 2"
+    },
+    {
+     "workId": "W0805",
+     "relationship": "related_material",
+     "referenceLabel": "Part 2"
+    }
+   ],
+   "order": 99201
+  },
+  {
+   "id": "TMP-M12-0002",
+   "url": "https://www.youtube.com/watch?v=tyTUe7y4H6Q",
+   "title": "The maamar Domeh Dodi of the Mitteler Rebbe, part 3, with Rabbi Menachem Dobruskin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0148",
+     "relationship": "related_material",
+     "referenceLabel": "Part 3"
+    },
+    {
+     "workId": "W0805",
+     "relationship": "related_material",
+     "referenceLabel": "Part 3"
+    }
+   ],
+   "order": 99202
+  },
+  {
+   "id": "TMP-M12-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000712956821",
+   "title": "Akeidas Yitzchak and its author, with Ziv Elul (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0950",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction to the Sefer"
+    }
+   ],
+   "order": 99203
+  },
+  {
+   "id": "TMP-M12-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000624292385",
+   "title": "The commentaries of Rabbi Yitzchak Arama, Abarbanel and Saba, with Prof. Andrew Berns (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0950",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction to the commentary"
+    }
+   ],
+   "order": 99204
+  },
+  {
+   "id": "TMP-M12-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000606442917",
+   "title": "The Maharal's Shabbos HaGadol derashah with Rav Yehoshua Hartman (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0367",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction to the derashah"
+    }
+   ],
+   "order": 99205
+  },
+  {
+   "id": "TMP-M12-0006",
+   "url": "https://www.youtube.com/watch?v=CSr4X7AvA1U",
+   "title": "The Maharal's Derush al HaTorah with Rabbi Tzviki Levenberg",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0368",
+     "relationship": "related_material",
+     "referenceLabel": "One class"
+    }
+   ],
+   "order": 99206
+  },
+  {
+   "id": "TMP-M12-0007",
+   "url": "https://www.youtube.com/watch?v=gTiZ5uwSYYI",
+   "title": "Derech Etz Chaim of the Ramchal with Rabbi Noam Tzachor (one class)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0946",
+     "relationship": "related_material",
+     "referenceLabel": "One class"
+    }
+   ],
+   "order": 99207
+  },
+  {
+   "id": "TMP-M12-0008",
+   "url": "https://www.youtube.com/playlist?list=PLeEliVs_zDPxqXm4YaHlxpXr5-86H1KSr",
+   "title": "Shaarei Orah with Rabbi Reuven Oziel",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0923",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99208
+  },
+  {
+   "id": "TMP-M12-0009",
+   "url": "https://www.youtube.com/watch?v=VYFzeyrip0o",
+   "title": "Shaarei Orah, Gate 1, lesson 4, with Rabbi Shlomo Levi",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0923",
+     "relationship": "related_material",
+     "referenceLabel": "Gate 1, lesson 4"
+    }
+   ],
+   "order": 99209
+  },
+  {
+   "id": "TMP-M12-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000715968578",
+   "title": "Sefer Chasidim in the early age of Hebrew printing, with Prof. Joseph Skloot (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0959",
+     "relationship": "related_material",
+     "referenceLabel": "History of the Sefer"
+    }
+   ],
+   "order": 99210
+  },
+  {
+   "id": "TMP-M12-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000799140889",
+   "title": "The Semak and how it spread, with Prof. Judah Galinsky (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0967",
+     "relationship": "related_material",
+     "referenceLabel": "History of the Sefer"
+    }
+   ],
+   "order": 99211
+  },
+  {
+   "id": "TMP-M12-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000626595546",
+   "title": "Moroccan nusach hatefillah and its siddurim, with Sammy Oziel (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0736",
+     "relationship": "related_material",
+     "referenceLabel": "Moroccan nusach"
+    }
+   ],
+   "order": 99212
+  },
+  {
+   "id": "TMP-M12-0013",
+   "url": "https://www.theyeshiva.net/jewish/category/1992/torah/chassidus-texts/miteler-rebbe",
+   "title": "Maamarim of the Mitteler Rebbe with Rabbi YY Jacobson",
+   "provider": "TheYeshiva.net",
+   "format": "mixed",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0805",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99213
+  },
+  {
+   "id": "TMP-M12-0014",
+   "url": "https://www.youtube.com/playlist?list=PL0qsnZ7fML_DD9Ib9qgkJZpM3TwHDt1xU",
+   "title": "Siddur Im Dach, weekly shiur of the Steinsaltz Center",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0144",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99214
+  },
+  {
+   "id": "TMP-M12-0015",
+   "url": "https://www.youtube.com/playlist?list=PL0qsnZ7fML_Bc0WJBbVpmu4SFlQykKE3H",
+   "title": "Maamarei Admur Hazaken, the short maamarim, weekly shiur of the Steinsaltz Center",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0145",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99215
+  },
+  {
+   "id": "TMP-M12-0016",
+   "url": "https://www.youtube.com/playlist?list=PL0qsnZ7fML_CaTOsV8vRXcMWG659zRGsi",
+   "title": "Derech Mitzvosecha with Rabbi Adin Even-Israel Steinsaltz",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0152",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99216
+  },
+  {
+   "id": "TMP-M12-0017",
+   "url": "https://podcasts.apple.com/us/podcast/id1713314713?i=1000639706875",
+   "title": "Kedushas Levi on Parshas Vayechi with Rabbi Ephraim Ehrenberg",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0927",
+     "relationship": "related_material",
+     "referenceLabel": "Vayechi"
+    }
+   ],
+   "order": 99217
+  },
+  {
+   "id": "TMP-M12-0018",
+   "url": "https://podcasts.apple.com/us/podcast/id1589405755?i=1000591469770",
+   "title": "Maor VaShemesh on Parshas Vayigash with Rabbi Chaim Wolfson (Yeshivat Hesder Yerucham)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0938",
+     "relationship": "related_material",
+     "referenceLabel": "Vayigash"
+    }
+   ],
+   "order": 99218
+  },
+  {
+   "id": "TMP-M12-0019",
+   "url": "https://podcasts.apple.com/us/podcast/id1516601751?i=1000805470114",
+   "title": "Shem MiShmuel on Parshas Vayeishev with Rabbi Schoonmaker (Shapell's)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0933",
+     "relationship": "related_material",
+     "referenceLabel": "Vayeishev, lesson 84"
+    }
+   ],
+   "order": 99219
+  },
+  {
+   "id": "TMP-M12-0020",
+   "url": "https://podcasts.apple.com/us/podcast/id1849155726?i=1000738768574",
+   "title": "Shaar HaGilgulim, second hakdamah, with Rabbi Shai Asia (Yeshivat Rechovot HaNahar)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0943",
+     "relationship": "related_material",
+     "referenceLabel": "Hakdamah 2"
+    }
+   ],
+   "order": 99220
+  },
+  {
+   "id": "TMP-M12-0021",
+   "url": "https://www.youtube.com/playlist?list=PLIsZYWKen2XANOAzVcH118GngeqXLfGM6",
+   "title": "Etz Chaim for beginners with Rabbi Yair Chaim Yisrael Rokach",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0919",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99221
+  },
+  {
+   "id": "TMP-M12-0022",
+   "url": "https://www.youtube.com/playlist?list=PLbaGSOE-FO2QKRn2crDICvIlabhg0HTJZ",
+   "title": "Etz Chaim with Rabbi Noam Tzachor",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0919",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99222
+  },
+  {
+   "id": "TMP-M12-0023",
+   "url": "https://www.youtube.com/watch?v=p-zuuRzRIXI",
+   "title": "Sefer Yetzirah, lesson 1, with Rabbi Shlomo Levi",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0325",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction and first Mishnah"
+    }
+   ],
+   "order": 99223
+  },
+  {
+   "id": "TMP-M12-0024",
+   "url": "https://www.youtube.com/watch?v=CxCno77TV3Q",
+   "title": "Reishis Chochmah, Gate of Holiness, lesson 1, with Rabbi Yitzchak Malai",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0922",
+     "relationship": "related_material",
+     "referenceLabel": "Gate of Holiness, lesson 1"
+    }
+   ],
+   "order": 99224
+  },
+  {
+   "id": "TMP-M12-0025",
+   "url": "https://podcasts.apple.com/us/podcast/id1778986962?i=1000762269696",
+   "title": "The introduction to Sefer HaChinuch, part 1, with Rabbi Moshe Becker",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0900",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction, part 1"
+    }
+   ],
+   "order": 99225
+  },
+  {
+   "id": "TMP-M12-0026",
+   "url": "https://podcasts.apple.com/us/podcast/id1778986962?i=1000770543435",
+   "title": "Introduction to Aruch Hashulchan, part 1, with Rabbi Moshe Becker",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0181",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction, part 1"
+    }
+   ],
+   "order": 99226
+  }
+ ]
+}
