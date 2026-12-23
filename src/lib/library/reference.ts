@@ -172,8 +172,11 @@ export function splitSectionInput(raw: string, sections: readonly string[]): { s
   const low = norm(input);
   for (const section of sections) {
     const own = norm(section);
-    const group = SECTION_ALIASES.find((g) => g.some((a) => norm(a) === own));
-    const names = [own, ...(group ?? []).map(norm)].sort((a, b) => b.length - a.length);
+    // "Bereishit Rabbah" is the part "Bereishis" of Midrash Rabbah: the Rabbah word is optional when typing.
+    const base = own.replace(/ rabbah?$/, "");
+    const group = SECTION_ALIASES.find((g) => g.some((a) => norm(a) === base));
+    const rabbah = base !== own ? (group ?? [base]).flatMap((a) => [`${norm(a)} rabbah`, `${norm(a)} rabba`]) : [];
+    const names = [...new Set([own, base, ...(group ?? []).map(norm), ...rabbah])].sort((a, b) => b.length - a.length);
     for (const name of names) {
       if (low === name) return { section, rest: "" };
       if (low.startsWith(name + " ") || low.startsWith(name + ":")) {

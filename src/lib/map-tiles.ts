@@ -1,9 +1,9 @@
 // Basemap tile configuration.
 //
-// MapTiler when a key is present, Carto's basemap CDN otherwise. The
-// fallback exists so a missing key degrades to a working map rather than
-// an empty grey box, but it isn't the intended production path — Carto's
-// free basemaps are meant for modest use and carry no SLA.
+// MapTiler when a key is present, OpenStreetMap's own tiles otherwise. The
+// fallback exists so a missing key degrades to a working map. It was Carto
+// until Carto began answering keyless requests with "API key required" tiles.
+// OpenStreetMap's tile policy allows light use with attribution and no SLA.
 //
 // The key is NEXT_PUBLIC_ because tile requests come from the browser;
 // there's no way to keep a raster tile key private. MapTiler lets you
@@ -29,15 +29,8 @@ export function tileConfig(dark: boolean): { url: string; attribution: string } 
       attribution: `&copy; <a href="https://www.maptiler.com/copyright/">MapTiler</a> ${OSM_ATTRIBUTION}`,
     };
   }
-  return {
-    // Voyager rather than light_all, to match streets-v2's level of
-    // detail. There is no equally detailed dark Carto basemap, so dark
-    // keeps dark_all and stays the sparser of the two.
-    url: dark
-      ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-      : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    attribution: `&copy; <a href="https://carto.com/attributions">CARTO</a> ${OSM_ATTRIBUTION}`,
-  };
+  // One light style: OpenStreetMap publishes no dark tiles.
+  return { url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: OSM_ATTRIBUTION };
 }
 
 /**
@@ -52,5 +45,3 @@ export const MARKER_COLORS = {
   selected: { stroke: "#7a5713", fill: "#c48f2a" },
   base: { stroke: "#12305c", fill: "#1c4b8f" },
 } as const;
-
-export const usingFallbackTiles = !MAPTILER_KEY;

@@ -367,7 +367,7 @@
     "offMap": "{count, plural, one {# apprenant n'apparaît pas sur la carte} other {# apprenants n'apparaissent pas sur la carte}} — soit ils n'ont pas indiqué de localisation, soit leur zone est en dessous du minimum.",
     "areaHeading": "{area} · {count, plural, one {# apprenant} other {# apprenants}}",
     "clearSelection": "Effacer la sélection",
-    "fallbackTiles": "Les tuiles de la carte utilisent un fournisseur de secours.",
+    "worldwide": "Monde entier",
     "mapFailedTitle": "La carte n'a pas pu s'afficher",
     "mapFailedBody": "La vue liste contient les mêmes apprenants, avec les mêmes filtres.",
     "mapFailedDetail": "Détails"
@@ -420,6 +420,7 @@
     "notLookingBody": "Vous avez désactivé la recherche d'un chavrusa, donc personne ne peut vous trouver ici. Vos mises en relation, vos séances et vos messages ne sont pas affectés.",
     "notLookingFix": "Réactiver",
     "incompleteName": "Ajoutez votre nom pour que les autres membres puissent vous trouver.",
+    "incompleteTopics": "Ajoutez les sujets que vous souhaitez étudier pour que les autres membres puissent vous trouver.",
     "incompleteCity": "Ajoutez votre ville pour apparaître sur la carte.",
     "incompleteFix": "Compléter le profil",
     "suggestedView": "Suggestions",
@@ -997,7 +998,10 @@
   "Share": {
     "inviteLine": "Vous connaissez quelqu'un avec qui vous étudiez déjà ? Invitez-le sur Chavrusa Link.",
     "shareLabel": "Partager le site",
-    "copied": "Lien copié"
+    "copied": "Lien copié",
+    "shareButton": "Partager",
+    "addToCalendar": "Ajouter au calendrier",
+    "calendarNote": "Les événements téléchargés ne se mettent pas à jour automatiquement. Si l'horaire change, téléchargez à nouveau l'événement."
   },
   "AuthEmail": {
     "signupSubject": "Confirmez votre adresse e-mail",
@@ -1153,6 +1157,15 @@
     "unsubscribe": "Se désabonner"
   },
   "Learning": {
+    "shelfSearch": "Rechercher dans Mon étagère",
+    "shelfKind": "Type",
+    "shelfSort": "Trier",
+    "sortRecent": "Enregistrés récemment",
+    "sortTitle": "Titre",
+    "shelfApply": "Appliquer",
+    "shelfView": "Affichage",
+    "viewList": "Liste",
+    "viewBookshelf": "Bibliothèque",
     "title": "Mon espace d’étude",
     "kicker": "Votre espace d’étude privé",
     "intro": "Votre étagère, vos repères dans les Sefarim et votre étude en ’havrouta, réunis au même endroit.",

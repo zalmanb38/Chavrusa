@@ -16,13 +16,14 @@ function canConnect(endpoint, timeout) {
   });
 }
 
-export async function waitReady(url, child, timeoutMs = 60000) {
-  const deadline = performance.now() + timeoutMs;
+// `clock` is injectable so tests do not depend on wall-clock speed.
+export async function waitReady(url, child, timeoutMs = 60000, clock = {now:()=>performance.now(), sleep:delay}) {
+  const deadline = clock.now() + timeoutMs;
   let category = "connection-timeout";
-  while (performance.now() < deadline) {
+  while (clock.now() < deadline) {
     if (!child.pid) throw new ReadinessError("launch-failed");
     if (child.exitCode !== null || child.signalCode !== null) throw new ReadinessError("service-exited");
-    const remaining = () => Math.max(1, Math.ceil(deadline - performance.now()));
+    const remaining = () => Math.max(1, Math.ceil(deadline - clock.now()));
     if (await canConnect(new URL(url),Math.min(1000,remaining()))) {
       try {
         const response = await fetch(url, {redirect:"manual", signal:AbortSignal.timeout(Math.min(3000,remaining()))});
@@ -33,7 +34,7 @@ export async function waitReady(url, child, timeoutMs = 60000) {
         category = error.name === "TimeoutError" ? "http-timeout" : "http-transport";
       }
     }
-    await delay(Math.min(500,remaining()));
+    await clock.sleep(Math.min(500,remaining()));
   }
   if (child.exitCode !== null || child.signalCode !== null) throw new ReadinessError("service-exited");
   throw new ReadinessError(category);

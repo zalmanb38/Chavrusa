@@ -229,13 +229,15 @@ export default async function BrowsePage({
   // Say it where the silence is.
   const viewerLooking = viewer?.is_looking ?? true;
 
-  // Browse hides anyone without a name, and the map can only place
+  // Browse hides anyone without a name or a subject, and the map can only place
   // someone with a country and city. Say so to the person it affects.
-  const viewerIncomplete: "name" | "city" | null = !viewer
+  const viewerIncomplete: "name" | "topics" | "city" | null = !viewer
     ? null
     : !(viewer.name ?? "").trim()
       ? "name"
-      : locationRequired(viewer.preference ?? "") && (!viewer.country || !viewer.city)
+      : !(viewer.topics ?? []).length
+        ? "topics"
+        : locationRequired(viewer.preference ?? "") && (!viewer.country || !viewer.city)
         ? "city"
         : null;
 
@@ -270,7 +272,10 @@ export default async function BrowsePage({
     // somebody who has taken themselves off Browse is off it, the way
     // is_active works for an account an admin has hidden.
     .eq("is_looking", true)
-    .not("name", "eq", "");
+    .not("name", "eq", "")
+    // A sign-up that never saved a profile has no subjects (the form requires one) and nothing to match on.
+    // It stays off Browse until its owner adds them; nothing about the member's record is changed.
+    .not("topics", "eq", "{}");
 
   if (PHONE_VERIFICATION_REQUIRED) {
     query = query.eq("phone_verified", true);
@@ -392,7 +397,8 @@ export default async function BrowsePage({
       .neq("id", user.id)
       .eq("is_active", true)
       .eq("is_looking", true)
-      .not("name", "eq", "");
+      .not("name", "eq", "")
+      .not("topics", "eq", "{}");
     if (PHONE_VERIFICATION_REQUIRED) {
       totalQuery = totalQuery.eq("phone_verified", true);
     }
@@ -549,7 +555,7 @@ export default async function BrowsePage({
       {viewerIncomplete && (
         <div className="mb-6 flex flex-col gap-2 border-s-2 border-brass bg-surface p-4">
           <p className="font-semibold">
-            {t(viewerIncomplete === "name" ? "incompleteName" : "incompleteCity")}
+            {t(viewerIncomplete === "name" ? "incompleteName" : viewerIncomplete === "topics" ? "incompleteTopics" : "incompleteCity")}
           </p>
           <Link
             href="/profile"
