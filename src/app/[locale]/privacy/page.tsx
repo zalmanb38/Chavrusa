@@ -19,7 +19,7 @@ export async function generateMetadata({
 }
 
 const DATA_LINK =
-  "inline-flex min-h-11 items-center text-[15px] font-medium text-[#1c4b8f] underline underline-offset-2 hover:text-[#16396f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
+  "inline-flex min-h-11 items-center text-[15px] font-medium text-[var(--heading)] underline underline-offset-2 hover:text-[#16396f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
 
 export default async function PrivacyPage({
   params,
