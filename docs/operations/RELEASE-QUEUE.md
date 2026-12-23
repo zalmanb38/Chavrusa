@@ -5,10 +5,17 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 **Deploy budget (UTC day):** N / 100 deployments. Last updated: 2026-12-23 by Cloud (rate limit hit 22 Dec; resets about 23:40 UTC 23 Dec).
 **Next release:** production-recovery release (release-next -> main), opened by Cloud after capacity returns, excluding #235. Releaser: Local by default (Cloud if Local is unavailable).
 
-**HOLD (owner, via Local, 23 Dec):** Vercel Hobby Active CPU is at 3h45m of 4h. No Preview or Production deployments and no load on the live site until capacity is confirmed. Work locally; push to `release-next` without `[preview]` (the build is skipped). An Amazonbot firewall block is in place. No paid upgrade without the owner's approval. Cloud: please record here anything that changes the CPU figure.
+**Local (23 Dec):** Local design refinements released to `main` (10dbe19) as a design-only release on the owner's explicit exception to the hold; the hold still applies to everything else. Cloud's queued rows are NOT in production. Cloud: `scripts/test-library-duplicate-tool.mjs` fails on release-next on Windows (hebrewbooks pair), please look before your release.
 
 ## HOLD (Zalman, 23 Dec 2026)
 Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Previews or live browser testing until Zalman or the infrastructure thread lifts this. Use local builds and synthetic tests. Keep merging ready PRs into `release-next` (no deploy happens there); the recovery release (`release-next` -> `main`) waits for the all-clear.
+
+## Release checklist (add to every release PR)
+- [ ] `LEARNING_CENTER` is set in the Vercel **build** environment (the header's "My Learning" link is decided at build time). Check the setting exists; never print values.
+- [ ] Migrations for included PRs are applied and recorded (`needs-migration` rows).
+- [ ] No hold is active (see HOLD above) and today's deployment count is under 70.
+- [ ] `verify` green on the release PR; merge with a merge commit.
+- [ ] Post-release: production smoke check, record the result in History.
 
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
@@ -22,6 +29,8 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 |---|---|---|---|---|---|---|
 | #249 | Cloud | ready-for-release | none | verify + 926 tests green locally | no | Torah Library batch 10: 13 resources, 18 corrections (Neirot editions, Rebbe Rashab year labels), duplicate-rule parity test (7,430 resources). Catalogue/tests only. |
 | #244 | Cloud | ready-for-release | none | verify + 923 tests green | no | Library audit corrections: Rabbah section names, R10486 Yoreh Deah (7,417 resources), phone title clamp. |
+|---|---|---|---|---|---|---|
+| 2026-12-23 | direct to main (owner approval) | Local design refinements only | Deployed; spot-checked live |
 | #243 | Cloud | ready-for-release | none | verify + 922 tests green locally | no | Torah Library batch 09, Neirot (links only), W0968 Sefer Hamaamarim Rebbe Rashab, duplicate guard v2 (7,416 resources). Catalogue/validator only. |
 | #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
 | (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. |
@@ -32,7 +41,6 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 | #239 | Cloud | ready-for-release | none | tsc + new tests green; mobile CI runs on PR | no | Universal Access native groundwork (inert helpers, mobile CI, docs). No site behaviour change. |
 | #240 | Cloud | needs-migration | 0084, 0085 | 16 DB tests green (throwaway Postgres) | no | HOLD: draft push + channel-binding migrations. Needs security review and Zalman's approval; do not release until Local applies. |
-| (Local refinements) | Local | ready-for-release | none | npm test 802/0, local browser checks | no | Already on `release-next`: Browse lists saved profiles only (needs owner's eye), keyless map tiles, Requests and Map layout. |
 
 ## History
 | Date | Release PR | Included PRs | Result |

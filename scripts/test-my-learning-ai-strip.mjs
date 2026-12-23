@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const page = readFileSync(new URL("../src/app/[locale]/learning/page.tsx", import.meta.url), "utf8");
+const page = readFileSync(new URL("../src/app/[locale]/(member)/learning/page.tsx", import.meta.url), "utf8");
 
 test("the AI strip is gated by aiChavrusaOffered(member) and renders nothing otherwise", () => {
   assert.match(page, /const ai = aiChavrusaOffered\(user\.id\);/);

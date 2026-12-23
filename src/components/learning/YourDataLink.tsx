@@ -16,7 +16,7 @@ import { learningStorageState } from "@/lib/learning-center/server";
 // A read that fails for any other reason is treated as "unknown" and the link is shown, because hiding a data right on
 // a transient error is the worse mistake. A caller that sets `onlyWhenPresent` (the 18+ screen, which has its own
 // Contact link as the alternative) shows the link only once the tables are known to exist.
-const LINK = "inline-flex min-h-11 items-center text-[15px] font-medium text-[#1c4b8f] underline underline-offset-2 hover:text-[#16396f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
+const LINK = "inline-flex min-h-11 items-center text-[15px] font-medium text-[var(--heading)] underline underline-offset-2 hover:text-[#16396f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
 
 export default async function YourDataLink({ className = "", linkClassName = LINK, onlyWhenPresent = false }: { className?: string; linkClassName?: string; onlyWhenPresent?: boolean }) {
   // Cheap guard first: no session cookie means no member, so no database call for anonymous visitors.

@@ -48,10 +48,10 @@ test("the policy keeps the Blocked list readable and blocks win", () => {
 test("no app code selects or filters the raw age_range of another member", () => {
   const files = [
     "src/lib/browse-filters.ts",
-    "src/app/[locale]/browse/page.tsx",
-    "src/app/[locale]/requests/page.tsx",
-    "src/app/[locale]/matches/[id]/page.tsx",
-    "src/app/[locale]/profile/page.tsx",
+    "src/app/[locale]/(member)/browse/page.tsx",
+    "src/app/[locale]/(member)/requests/page.tsx",
+    "src/app/[locale]/(member)/matches/[id]/page.tsx",
+    "src/app/[locale]/(member)/profile/page.tsx",
   ];
   for (const f of files) {
     const src = read(f);
