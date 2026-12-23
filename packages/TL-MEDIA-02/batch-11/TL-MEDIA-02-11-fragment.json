@@ -1,0 +1,276 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M11-0001",
+   "url": "https://podcasts.apple.com/us/podcast/the-rebbes-reshimas-hamenorah-an-overview/id1613408539?i=1000566129229",
+   "title": "The Rebbe's Reshimas HaMenorah: an overview with Mordechai Dinerman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0175",
+     "relationship": "related_material",
+     "referenceLabel": "Reshimas HaMenorah"
+    }
+   ],
+   "order": 99101
+  },
+  {
+   "id": "TMP-M11-0002",
+   "url": "https://podcasts.apple.com/us/podcast/the-cantonist-crisis/id1613408539?i=1000723114368",
+   "title": "The Tzemach Tzedek's teshuvah on the Cantonist decree with Mordechai Dinerman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0156",
+     "relationship": "related_material",
+     "referenceLabel": "One teshuvah"
+    }
+   ],
+   "order": 99102
+  },
+  {
+   "id": "TMP-M11-0003",
+   "url": "https://podcasts.apple.com/us/podcast/a-chasidic-letter-on-anxiety/id1613408539?i=1000783356437",
+   "title": "A letter of the Tzemach Tzedek on worry, studied line by line with Mordechai Dinerman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0800",
+     "relationship": "related_material",
+     "referenceLabel": "One letter"
+    }
+   ],
+   "order": 99103
+  },
+  {
+   "id": "TMP-M11-0004",
+   "url": "https://podcasts.apple.com/us/podcast/techeles-a-tangled-tale/id1613408539?i=1000619354405",
+   "title": "The Rebbe Rashab's 1907 letter on techeles with Mordechai Dinerman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0801",
+     "relationship": "related_material",
+     "referenceLabel": "One letter"
+    }
+   ],
+   "order": 99104
+  },
+  {
+   "id": "TMP-M11-0005",
+   "url": "https://www.youtube.com/playlist?list=PLs05H9fnTtr0BCtBQOfhjM2wBn9xiG7LC",
+   "title": "Selichos explained, nusach Lita (BaMesilat HaTorah)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0757",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99105
+  },
+  {
+   "id": "TMP-M11-0006",
+   "url": "https://www.youtube.com/watch?v=LJ_4Ymxygxk",
+   "title": "Selichos Eidos HaMizrach, recited in the Sephardi-Yerushalmi melody",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0756",
+     "relationship": "related_material",
+     "referenceLabel": "Recitation"
+    }
+   ],
+   "order": 99106
+  },
+  {
+   "id": "TMP-M11-0007",
+   "url": "https://www.youtube.com/watch?v=yZXyvBx53G8",
+   "title": "The Pesach Haggadah in the Moroccan tradition, recited by Rabbi Shmuel Danino",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0744",
+     "relationship": "related_material",
+     "referenceLabel": "Recitation, Moroccan nusach"
+    }
+   ],
+   "order": 99107
+  },
+  {
+   "id": "TMP-M11-0008",
+   "url": "https://www.youtube.com/watch?v=1jXXSv0QzQ4",
+   "title": "Rosh Hashanah Shacharis, Sephardi-Yerushalmi nusach, with Chazzan Moshe Habusha",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0748",
+     "relationship": "related_material",
+     "referenceLabel": "Shacharis"
+    }
+   ],
+   "order": 99108
+  },
+  {
+   "id": "TMP-M11-0009",
+   "url": "https://www.youtube.com/watch?v=cAv4wBsRsGo",
+   "title": "Rosh Hashanah Musaf, Sephardi-Yerushalmi nusach, with Chazzan Moshe Habusha",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0748",
+     "relationship": "related_material",
+     "referenceLabel": "Musaf"
+    }
+   ],
+   "order": 99109
+  },
+  {
+   "id": "TMP-M11-0010",
+   "url": "https://www.youtube.com/watch?v=Q5dyBR6VJLg",
+   "title": "Rosh Hashanah Shacharis, nusach Sefard, for the baal tefillah, with Sagi Ben Baruch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0749",
+     "relationship": "related_material",
+     "referenceLabel": "Shacharis"
+    }
+   ],
+   "order": 99110
+  },
+  {
+   "id": "TMP-M11-0011",
+   "url": "https://www.youtube.com/watch?v=o2RnP7TFF5o",
+   "title": "Kol Nidrei and Maariv of Yom Kippur, nusach Sefard, for the baal tefillah, with Sagi Ben Baruch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0753",
+     "relationship": "related_material",
+     "referenceLabel": "Kol Nidrei and Maariv"
+    }
+   ],
+   "order": 99111
+  },
+  {
+   "id": "TMP-M11-0012",
+   "url": "https://www.youtube.com/watch?v=ds_rLowQYNM",
+   "title": "Yom Kippur Musaf, nusach Sefard, for the baal tefillah, with Sagi Ben Baruch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0753",
+     "relationship": "related_material",
+     "referenceLabel": "Musaf"
+    }
+   ],
+   "order": 99112
+  },
+  {
+   "id": "TMP-M11-0013",
+   "url": "https://www.youtube.com/watch?v=odQ451WBZG8",
+   "title": "Shabbos Shacharis, nusach Sefard, read from the siddur by Yuval Barak",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0737",
+     "relationship": "related_material",
+     "referenceLabel": "Shabbos Shacharis"
+    }
+   ],
+   "order": 99113
+  },
+  {
+   "id": "TMP-M11-0014",
+   "url": "https://www.youtube.com/watch?v=0G_Ary8qfhg",
+   "title": "Kinnos for Tisha B'Av in the tradition of Djerba and Tunis (Kisse Rachamim)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0782",
+     "relationship": "related_material",
+     "referenceLabel": "Kinnos, Djerba and Tunis"
+    }
+   ],
+   "order": 99114
+  },
+  {
+   "id": "TMP-M11-0015",
+   "url": "https://www.youtube.com/watch?v=FXPCFSL-gEk",
+   "title": "Kesser Malchus recited in the Yemenite tradition by Rabbi Yechiel Ta'am",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0764",
+     "relationship": "related_material",
+     "referenceLabel": "Recitation"
+    }
+   ],
+   "order": 99115
+  },
+  {
+   "id": "TMP-M11-0016",
+   "url": "https://www.youtube.com/watch?v=gsY9LVs7RVI",
+   "title": "Azharos of Solomon ibn Gabirol, opening, in the Aleppo tradition with Avraham Assis",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0763",
+     "relationship": "related_material",
+     "referenceLabel": "Excerpt"
+    }
+   ],
+   "order": 99116
+  },
+  {
+   "id": "TMP-M11-0017",
+   "url": "https://www.youtube.com/watch?v=9HUGKZIExIY",
+   "title": "Yizkor, guided by Rabbi Shlomo Odze",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0784",
+     "relationship": "related_material",
+     "referenceLabel": "Guided recitation"
+    }
+   ],
+   "order": 99117
+  }
+ ]
+}

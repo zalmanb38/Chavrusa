@@ -1,0 +1,155 @@
+[
+ {
+  "id": "TMP-M11-0001",
+  "workId": "W0175",
+  "work": "Reshimos",
+  "teacher": "Mordechai Dinerman",
+  "coverage": "One class, 1 hour, on one Reshimah.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0002",
+  "workId": "W0156",
+  "work": "Responsa",
+  "teacher": "Mordechai Dinerman",
+  "coverage": "One class, 1 hour 23 minutes. The description says it studies the responsum. Its number in the Sefer is not given.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0003",
+  "workId": "W0800",
+  "work": "Igros Kodesh — Tzemach Tzedek",
+  "teacher": "Mordechai Dinerman",
+  "coverage": "One class, 1 hour 12 minutes. The description does not say where the letter is printed.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0004",
+  "workId": "W0801",
+  "work": "Igros Kodesh — Rebbe Rashab",
+  "teacher": "Mordechai Dinerman",
+  "coverage": "One class, 1 hour 5 minutes. The description does not say where the letter is printed.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0005",
+  "workId": "W0757",
+  "work": "Selichos Nusach Ashkenaz Lita",
+  "teacher": "BaMesilat HaTorah channel; the teacher is not named",
+  "coverage": "10 lessons: 3 days of Selichos, Erev Rosh Hashanah, Tzom Gedaliah, the 2nd to 5th of the Ten Days, and Erev Yom Kippur. This settles the earlier hold: the descriptions of the lessons for the 3rd and 4th of the Ten Days say nusach Lita. One lesson was played.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0006",
+  "workId": "W0756",
+  "work": "Selichos Eidos HaMizrach",
+  "teacher": "Yuval Avidani",
+  "coverage": "47 minutes, for someone praying alone, with the piyutim.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0007",
+  "workId": "W0744",
+  "work": "Pesach Haggadah Eidos HaMizrach",
+  "teacher": "Rabbi Shmuel Danino",
+  "coverage": "52 minutes, the whole Haggadah, with times for each part.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0008",
+  "workId": "W0748",
+  "work": "Machzor Rosh Hashanah Eidos HaMizrach",
+  "teacher": "Chazzan Moshe Habusha",
+  "coverage": "2 hours 28 minutes. The description says the whole of Shacharis.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0009",
+  "workId": "W0748",
+  "work": "Machzor Rosh Hashanah Eidos HaMizrach",
+  "teacher": "Chazzan Moshe Habusha",
+  "coverage": "1 hour 17 minutes. The description says the whole of Musaf.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0010",
+  "workId": "W0749",
+  "work": "Machzor Rosh Hashanah Sefard",
+  "teacher": "Sagi Ben Baruch",
+  "coverage": "1 hour 18 minutes, for learning the nusach.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0011",
+  "workId": "W0753",
+  "work": "Machzor Yom Kippur Sefard",
+  "teacher": "Sagi Ben Baruch",
+  "coverage": "1 hour 19 minutes, for learning the nusach.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0012",
+  "workId": "W0753",
+  "work": "Machzor Yom Kippur Sefard",
+  "teacher": "Sagi Ben Baruch",
+  "coverage": "2 hours 38 minutes, for learning the nusach.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0013",
+  "workId": "W0737",
+  "work": "Siddur Sefard",
+  "teacher": "Yuval Barak",
+  "coverage": "37 minutes. Shabbos morning only, not weekdays.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0014",
+  "workId": "W0782",
+  "work": "Seder Tisha B'Av (Eidos HaMizrach)",
+  "teacher": "Kisse Rachamim",
+  "coverage": "2 hours 22 minutes, made to preserve the melodies. Not compared with the full order in the Sefer.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0015",
+  "workId": "W0764",
+  "work": "Kesser Malchus",
+  "teacher": "Rabbi Yechiel Ta'am",
+  "coverage": "1 hour 11 minutes. Not compared with the full text.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0016",
+  "workId": "W0763",
+  "work": "Azharos of Solomon ibn Gabirol",
+  "teacher": "Avraham Assis",
+  "coverage": "2 and a half minutes, an excerpt only.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M11-0017",
+  "workId": "W0784",
+  "work": "Yizkor",
+  "teacher": "Rabbi Shlomo Odze, United Synagogue",
+  "coverage": "22 minutes, recorded for saying Yizkor at home on Shavuos.",
+  "spokenLanguage": "unverified",
+  "check": "played on 2026-12-22"
+ }
+]
