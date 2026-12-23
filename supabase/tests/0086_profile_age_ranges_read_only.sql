@@ -16,6 +16,27 @@ begin
       raise exception '% has column write privilege on public.profile_age_ranges', r;
     end if;
   end loop;
+  -- Raw ACLs: no grantee except the owner and service_role may hold a write privilege, at table or column level
+  -- (catches PUBLIC, direct column grants and anything a role-by-role check could miss).
+  if exists (
+    select 1 from pg_class c,
+      lateral aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
+    where c.oid = 'public.profile_age_ranges'::regclass
+      and a.privilege_type in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE')
+      and a.grantee not in (c.relowner, coalesce((select oid from pg_roles where rolname = 'service_role'), 0))
+  ) then raise exception 'a non-owner grantee holds a table write privilege'; end if;
+  if exists (
+    select 1 from pg_attribute at, lateral aclexplode(at.attacl) a
+    where at.attrelid = 'public.profile_age_ranges'::regclass and at.attnum > 0 and at.attacl is not null
+      and a.privilege_type in ('INSERT', 'UPDATE')
+      and a.grantee not in ((select relowner from pg_class where oid = at.attrelid), coalesce((select oid from pg_roles where rolname = 'service_role'), 0))
+  ) then raise exception 'a non-owner grantee holds a column write privilege'; end if;
+  if exists (select 1 from information_schema.column_privileges
+      where table_schema = 'public' and table_name = 'profile_age_ranges'
+        and privilege_type in ('INSERT', 'UPDATE')
+        and grantee in ('anon', 'authenticated', 'PUBLIC')) then
+    raise exception 'column_privileges shows a write grant to an API role or PUBLIC';
+  end if;
   if not has_table_privilege('authenticated', 'public.profile_age_ranges', 'SELECT') then
     raise exception 'authenticated lost SELECT on public.profile_age_ranges';
   end if;
