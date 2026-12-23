@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { refreshSessionCounts } from "@/lib/session-refresh";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -35,6 +36,8 @@ export default function RemoveResolvedRequestButton({
     }
 
     router.refresh();
+
+    refreshSessionCounts();
   }
 
   return (

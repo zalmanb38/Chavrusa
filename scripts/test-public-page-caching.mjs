@@ -55,7 +55,7 @@ test("/api/session is never cached, shares nothing between members and returns n
 test("the header asks about a session only when an auth cookie exists, and falls back to signed-out on any failure", () => {
   const nav = read("src/components/SessionNav.tsx");
   assert.match(nav, /hasAuthCookie\(document\.cookie\)/);
-  assert.match(nav, /catch \{\s*setSession\(ANON\)/);
+  assert.match(nav, /catch \{\s*(signedInRef\.current = false;\s*)?setSession\(ANON\)/);
   assert.match(nav, /cache: "no-store"/);
   // The signed-out links are hidden, not shown, while a member's header is being filled in.
   assert.match(read("src/app/[locale]/globals.css"), /html\[data-session="1"\] \[data-nav-session\] \{ visibility: hidden; \}/);

@@ -9,6 +9,7 @@ import NavMenu from "./NavMenu";
 import NavLink from "./NavLink";
 import ThemeToggle from "./ThemeToggle";
 import AdTotals from "./AdTotals";
+import { SESSION_REFRESH_EVENT } from "@/lib/session-refresh";
 import NotificationBell from "./NotificationBell";
 
 export interface SessionState {
@@ -29,8 +30,7 @@ export function hasAuthCookie(cookie: string): boolean {
 
 /** At most one refresh a minute from a tab coming back into view. */
 const MIN_REFRESH_MS = 60_000;
-/** Other components (after an action that changes a count) can ask for a re-read. */
-export const SESSION_REFRESH_EVENT = "cl:session-refresh";
+
 
 /**
  * The header's links and the signed-in bits, filled in by the browser.
@@ -70,11 +70,13 @@ export default function SessionNav({
   const pathname = usePathname();
   const [session, setSession] = useState<SessionState>(ANON);
   const last = useRef(0);
+  const signedInRef = useRef(false);
   const inflight = useRef(false);
 
   const load = useCallback(async () => {
     if (inflight.current) return;
     if (!hasAuthCookie(document.cookie)) {
+      signedInRef.current = false;
       setSession(ANON);
       document.documentElement.removeAttribute("data-session");
       document.documentElement.removeAttribute("data-member");
@@ -85,11 +87,13 @@ export default function SessionNav({
       // A stalled answer must not leave the header hidden: give up after 5 seconds and show the signed-out links.
       const res = await fetch("/api/session", { cache: "no-store", credentials: "same-origin", signal: AbortSignal.timeout(5000) });
       const body = res.ok ? await res.json() : null;
+      signedInRef.current = Boolean(body?.signedIn);
       setSession(body?.signedIn ? { ...ANON, ...body } : ANON);
       // Pages built once for everyone show member-only or visitor-only parts by this mark (see globals.css).
       if (body?.signedIn) document.documentElement.dataset.member = "1";
       else document.documentElement.removeAttribute("data-member");
     } catch {
+      signedInRef.current = false;
       setSession(ANON);
     } finally {
       inflight.current = false;
@@ -116,13 +120,16 @@ export default function SessionNav({
   // The bell would otherwise lag the page it links to.
   const previous = useRef<string | null>(null);
   useEffect(() => {
-    if (previous.current !== null && previous.current !== pathname && (pathname === "/notifications" || pathname === "/requests")) {
-      void load();
+    if (previous.current !== null && previous.current !== pathname) {
+      // Signing in or out changes the auth cookie without reloading the page: re-read when it no longer matches what is shown.
+      const cookieSaysSignedIn = hasAuthCookie(document.cookie);
+      if (cookieSaysSignedIn !== signedInRef.current || pathname === "/notifications" || pathname === "/requests") void load();
     }
     previous.current = pathname;
   }, [pathname, load]);
 
   const { signedIn } = session;
+
   const links: { href: string; label: string; badge?: number }[] = signedIn
     ? [
         ...memberHead.map((l) => (l.key === "requests" ? { ...l, badge: session.unreadMessages } : l)),

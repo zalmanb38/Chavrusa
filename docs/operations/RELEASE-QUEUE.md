@@ -50,6 +50,8 @@ The owner assigned Local to lead visual quality and design completion, including
 
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
+| #241 #245 #253 | Cloud (infra) | merged into release-next | none | verify + tests green; independent reviews done | no | Vercel CPU work: static/ISR public pages (Home, About, legal, sign-in, Privacy), header filled by /api/session, (member) route group + suspension gate, Library plain pages shared 1 h (existing pages only). After deploy check: `curl -I` list in docs/operations/monitoring-and-incident-response.md section 6. Measured local CPU in /mnt/project-files/vercel-caching/CHECKPOINT-2026-12-23.md. |
+| (infra follow-up) | Cloud (infra) | ready-for-release | none | tsc + lint + 841 tests green | no | Header counts refresh after actions and on sign-in/out; monitoring, incident response and Pro settings runbook (docs only). |
 | #249 | Cloud | ready-for-release | none | verify + 926 tests green locally | no | Torah Library batch 10: 13 resources, 18 corrections (Neirot editions, Rebbe Rashab year labels), duplicate-rule parity test (7,430 resources). Catalogue/tests only. |
 | #244 | Cloud | ready-for-release | none | verify + 923 tests green | no | Library audit corrections: Rabbah section names, R10486 Yoreh Deah (7,417 resources), phone title clamp. |
 |---|---|---|---|---|---|---|
