@@ -9,7 +9,7 @@ const load = async (p) => {
   return import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
 };
 const { pathFromLink } = await load("../src/lib/native/deep-links.ts");
-const { buildIcs, fold, escapeText } = await load("../src/lib/calendar/ics.ts");
+const { buildIcs, buildIcsCalendar, fold, escapeText } = await load("../src/lib/calendar/ics.ts");
 
 test("deep links: own https host and known sections only", () => {
   assert.equal(pathFromLink("https://chavrusalink.com/he/requests"), "/he/requests");
@@ -41,4 +41,17 @@ test("ics: rejects end before start, folds long Hebrew lines within 75 bytes", (
   for (const line of f.split("\r\n")) assert.ok(new TextEncoder().encode(line).length <= 75);
   assert.equal(f.replace(/\r\n /g, ""), "SUMMARY:" + "שלום".repeat(40));
   assert.equal(escapeText("a\\b"), "a\\\\b");
+});
+
+test("buildIcsCalendar: several weekly events, UTC, no private details", () => {
+  const now = new Date("2026-12-23T00:00:00Z");
+  const s = buildIcsCalendar([
+    { uid: "seder-1-2026-12-28", title: "Chavrusa Link", startsAt: new Date("2027-03-07T01:00:00Z"), endsAt: new Date("2027-03-07T02:00:00Z") },
+    { uid: "seder-1-2027-03-14", title: "Chavrusa Link", startsAt: new Date("2027-03-14T00:00:00Z"), endsAt: new Date("2027-03-14T01:00:00Z") },
+  ], now);
+  assert.equal((s.match(/BEGIN:VEVENT/g) ?? []).length, 2);
+  assert.equal((s.match(/BEGIN:VCALENDAR/g) ?? []).length, 1);
+  assert.match(s, /DTSTART:20270314T000000Z/);
+  assert.ok(!/DESCRIPTION|URL:|LOCATION/.test(s));
+  assert.throws(() => buildIcsCalendar([]));
 });

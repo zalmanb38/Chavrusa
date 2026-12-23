@@ -35,15 +35,10 @@ export function fold(line: string): string {
   return out.join("\r\n ");
 }
 
-export function buildIcs(e: IcsEvent, now: Date = new Date()): string {
+function vevent(e: IcsEvent, now: Date): string[] {
   const end = e.endsAt ?? new Date(e.startsAt.getTime() + 3600_000);
   if (!(end > e.startsAt)) throw new Error("event must end after it starts");
-  const lines = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Chavrusa Link//Sessions//EN",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
+  return [
     "BEGIN:VEVENT",
     `UID:${e.uid.replace(/[^A-Za-z0-9@._-]/g, "")}@chavrusalink.com`,
     `DTSTAMP:${utc(now)}`,
@@ -53,7 +48,28 @@ export function buildIcs(e: IcsEvent, now: Date = new Date()): string {
     ...(e.description ? [`DESCRIPTION:${escapeText(e.description)}`] : []),
     ...(e.url ? [`URL:${e.url}`] : []),
     "END:VEVENT",
+  ];
+}
+
+/**
+ * One calendar with several events (a weekly seder's upcoming weeks). Every
+ * event is a plain UTC instant, so zone and daylight-saving changes are
+ * already resolved by the caller and nothing here can drift.
+ */
+export function buildIcsCalendar(events: IcsEvent[], now: Date = new Date()): string {
+  if (events.length === 0) throw new Error("no events");
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Chavrusa Link//Sessions//EN",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    ...events.flatMap((e) => vevent(e, now)),
     "END:VCALENDAR",
   ];
   return lines.map(fold).join("\r\n") + "\r\n";
+}
+
+export function buildIcs(e: IcsEvent, now: Date = new Date()): string {
+  return buildIcsCalendar([e], now);
 }
