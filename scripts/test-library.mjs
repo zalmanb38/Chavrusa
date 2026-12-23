@@ -335,6 +335,7 @@ test("sitemap paths list the library and only works that have resources", () => 
   p.works.push({ id: "S-W99", title: "Empty", hebrewTitle: null, category: "x", collection: null, author: null, scheme: null, aliases: [], order: 9 });
   const list = [...paths.libraryPathsFor(p)];
   assert.ok(list.includes("/library"));
+  assert.ok(list.includes("/library/directory"));
   assert.ok(list.includes("/library/S-W1-talmud-bavli-berachos"));
   assert.ok(!list.some((x) => x.includes("S-W99")));
 });
