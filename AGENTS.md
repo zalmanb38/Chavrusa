@@ -26,6 +26,10 @@ non-text code — only visible copy.
 
 Follow [AI_COLLABORATION.md](./AI_COLLABORATION.md) for task ownership, approval boundaries, GitHub handoffs, and review. All existing project instructions remain in force.
 
+## Deployments and releases
+
+Follow [docs/operations/deployment-workflow.md](./docs/operations/deployment-workflow.md) and record ready work in [docs/operations/RELEASE-QUEUE.md](./docs/operations/RELEASE-QUEUE.md). Routine PRs target `release-next`; Previews only with `[preview]` in the commit message; hotfixes go to `main` with the `hotfix` label.
+
 ## Design and development standards
 
 Follow [docs/STANDARDS.md](./docs/STANDARDS.md) for visual tokens, patterns, terminology, four-language, RTL and dark-mode requirements, the link-only resource policy, and the checklist for adding a Sefer or resource.
