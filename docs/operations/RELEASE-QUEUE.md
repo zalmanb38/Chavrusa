@@ -15,7 +15,11 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
 |---|---|---|---|---|---|---|
-| #235 | Cloud | ready-for-release | 0083 APPLIED (prod ledger 20261223003339, backup 2026-12-22_193146, sha256 4a71294d…3ce4; staging too) | verify green | no | CLEARED by Zalman 23 Dec 00:34Z for the next release. Adds Tehillim + Pirkei Avos (21 subjects) and the beginner starting-subjects panel. 0082 stays reserved/unapplied. Needs a real-browser Connect Request check on staging (synthetic accounts, 4 languages): fold into the combined Preview, no extra deploy. |
+<<<<<<< HEAD
+| #235 | Cloud | ready-for-release | 0083 APPLIED (prod ledger 20261223003339, backup 2026-12-22_193146, sha256 4a71294d…3ce4; staging too) | verify green | no | CLEARED by Zalman 23 Dec 00:34Z for the next release. Adds Tehillim + Pirkei Avos (21 subjects) and the beginner starting-subjects panel. 0082 stays reserved/unapplied. Local, in the combined Preview on staging (synthetic accounts): in each of en/he/fr/es (1) open /profile with no subjects or level Beginner: the collapsed 'Not sure where to start?' panel shows six options; tap Tehillim and Pirkei Avos: each adds its subject (✓), existing subjects/level/other fields unchanged; save. (2) Give a second synthetic account Tehillim + Pirkei Avos, send it a Connect Request from an account listing them, ticking both: request is accepted, shows 'Requested subjects', no error. (3) Browse filter lists both subjects; names read Tehillim/תהילים/Tehilim/Tehilim and Pirkei Avos/פרקי אבות/Pirké Avot/Pirkei Avot. (4) Suggested with no subjects shows the 'Not sure where to start?' link. Record result in this row. |
+=======
+| #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
+>>>>>>> origin/release-next
 | (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. |
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 
