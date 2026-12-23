@@ -5,6 +5,7 @@ export const USERS = {
   suspended: { id: "00000000-0000-4000-8000-0000000000b1", email: "suspended@example.invalid", token: "mock-token-suspended" },
   newbie: { id: "00000000-0000-4000-8000-0000000000c1", email: "newbie@example.invalid", token: "mock-token-newbie" },
 };
+export const ORPHAN = { id: "00000000-0000-4000-8000-0000000000f1", email: "orphan@example.invalid", created_at: "2026-12-02T00:00:00Z" }; // a login with no profile row
 const ME = USERS.member.id;
 const id = (n) => `00000000-0000-4000-8000-0000000000${String(n).padStart(2, "0")}`;
 const names = ["Synthetic One", "Dovid Test", "Moshe Sample", "Yosef Fiction", "Avrohom Demo", "Shmuel Mock", "Levi Placeholder", "Menachem Example", "Binyomin Fake", "Chaim Specimen", "Yitzchok Sandbox", "Eliyahu Dummy"];

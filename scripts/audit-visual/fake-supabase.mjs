@@ -1,6 +1,6 @@
 // Fake Supabase (auth + PostgREST subset) for the local visual audit. Synthetic data only; the user is chosen by the mock token in the session cookie.
 import http from "node:http";
-import { buildFixtures, USERS } from "./fixtures.mjs";
+import { buildFixtures, USERS, ORPHAN } from "./fixtures.mjs";
 const FIX = buildFixtures();
 const userFor = (token) => { const k = Object.keys(USERS).find((x) => USERS[x].token === token); if (!k) return null; const u = USERS[k]; return { id: u.id, aud: "authenticated", role: "authenticated", email: u.email, email_confirmed_at: "2026-01-01T00:00:00Z", app_metadata: { provider: "email" }, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" }; };
 const tokenOf = (req) => { const b = /Bearer (mock-token-\w+)/.exec(req.headers.authorization || ""); if (b) return b[1]; const c = /mock-token-\w+/.exec(decodeURIComponent(req.headers.cookie || "")); return c ? c[0] : null; };
@@ -43,6 +43,8 @@ http.createServer((req, res) => {
     if (DELAY) await new Promise((r) => setTimeout(r, DELAY));
     const USER = userFor(tokenOf(req));
     if (p === "/auth/v1/user") return USER ? send(res, 200, USER) : send(res, 401, { code: 401, msg: "no session" });
+    if (p === "/auth/v1/admin/users" && req.method === "GET") { const all = [...Object.keys(USERS).map((k) => userFor(USERS[k].token)), { id: ORPHAN.id, aud: "authenticated", role: "authenticated", email: ORPHAN.email, created_at: ORPHAN.created_at, app_metadata: {}, user_metadata: {} }]; return send(res, 200, { users: all, aud: "authenticated" }); }
+    if (p.startsWith("/auth/v1/admin/users/") && req.method === "GET") { const id = p.split("/").pop(); const k = Object.keys(USERS).find((x) => USERS[x].id === id); if (k) return send(res, 200, userFor(USERS[k].token)); if (id === ORPHAN.id) return send(res, 200, { id: ORPHAN.id, aud: "authenticated", email: ORPHAN.email, created_at: ORPHAN.created_at, app_metadata: {}, user_metadata: {} }); return send(res, 404, { code: 404, msg: "not found" }); }
     if (p.startsWith("/auth/v1/")) return send(res, 200, { user: USER, session: null });
     if (p.startsWith("/rpc/") || p.startsWith("/rest/v1/rpc/")) {
       const fn = p.split("/rpc/")[1]; const r = FIX.rpc?.[fn];

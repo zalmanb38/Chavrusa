@@ -67,6 +67,9 @@ export const FLOWS = [
   { id: "ADMIN-USERS", title: "Admin: filter users, open a member record", user: "admin", vp: "desktop", path: "/en/admin/users", run: async (t) => {
     await t.ba("search a member", async () => { await t.page.getByRole("textbox", { name: /search/i }).first().fill("Dovid"); await t.page.getByRole("button", { name: /apply/i }).click(); }, async () => { await t.page.waitForTimeout(800); });
     await t.ba("open first member", () => t.page.locator("a[href*='/admin/profiles/']").first().click(), async () => { await t.page.waitForURL(/\/admin\/profiles\//); }); } },
+  { id: "ADMIN-ORPHAN-LOGIN", title: "Admin: a login without a profile is listed and has a two-step delete", user: "admin", vp: "desktop", path: "/en/admin", run: async (t) => {
+    await t.step("section lists the orphan login", async () => t.expect(await t.page.getByText("orphan@example.invalid").count() > 0, "orphan@example.invalid listed"));
+    await t.ba("start delete", () => t.page.getByRole("button", { name: /delete account/i }).first().click(), async () => t.expect(await t.page.getByText(/delete orphan@example.invalid completely/i).count() > 0, "confirmation names the login (nothing is deleted yet)")); } },
   { id: "ADMIN-DENIED-MEMBER", title: "Access control: a non-admin member opens /admin", user: "member", vp: "desktop", path: null, run: async (t) => {
     await t.ba("open /en/admin as a member", () => t.page.goto(t.base + "/en/admin"), async () => { await t.page.waitForTimeout(600); const txt = lc(await t.page.locator("body").innerText()); t.expect(!/pending photos|community health|needs you/.test(txt), "no admin dashboard content shown (url " + t.page.url().replace(t.base, "") + ")"); }); } },
   { id: "SUSPENDED-GATE", title: "Access control: a suspended member opens Requests", user: "suspended", vp: "desktop", path: null, run: async (t) => {
