@@ -59,102 +59,187 @@ after(() => { if (!skip) server(`${bin}/pg_ctl -D ${dir}/d -m immediate stop >/d
 const tok = (n) => "T".repeat(24) + n;
 const ins = (uid, platform = "ios", n = "1", extra = "") =>
   `insert into public.push_subscriptions (user_id, platform, endpoint) values ('${U(uid)}', '${platform}', '${tok(n)}')${extra}`;
+const FCM = "https://fcm.googleapis.com/fcm/send/abcdefghijklmnop";
+const reg = (uid, endpoint, platform = "web") =>
+  `select public.register_push_device('${U(uid)}', '${platform}', '${endpoint}', ${platform === "web" ? "'k', 'a'" : "null, null"})`;
 
 test("migrations re-run cleanly", { skip }, () => {
   file(join(M, "0084_push_subscriptions.sql")); file(join(M, "0085_channel_bindings.sql"));
 });
 
-test("push: member adds own device; generic lock screen by default", { skip }, () => {
-  assert.equal(tryAs("1", ins("1") + " returning show_details"), "ok:f");
+test("push: members cannot insert devices directly; only the server registers", { skip }, () => {
+  assert.match(tryAs("1", ins("1")), /^refused/);
+  assert.match(tryAs("1", reg(1, FCM)), /^refused/); // function is service-only
+  assert.match(tryAs("service", reg(1, FCM)), /^ok:/);
+  owner("delete from public.push_subscriptions");
 });
-test("push: cannot add a device for someone else", { skip }, () => {
-  assert.match(tryAs("1", ins("2")), /^refused/);
+test("push: new device defaults to generic lock-screen text", { skip }, () => {
+  owner(reg(1, FCM));
+  assert.equal(owner("select show_details from public.push_subscriptions"), "f");
+  owner("delete from public.push_subscriptions");
 });
-test("push: anon and strangers see nothing", { skip }, () => {
-  owner(ins("1", "ios", "9"));
+test("push: web endpoints must be real push services (SSRF allow-list)", { skip }, () => {
+  for (const bad of [
+    "https://localhost:8443/internal/xxxxxx", "https://169.254.169.254/latest/meta-data", "https://127.0.0.1/x/xxxxxxxxxxxx",
+    "https://fcm.googleapis.com@evil.example/abcdefghij", "https://fcm.googleapis.com:8443/abcdefghijkl", "http://fcm.googleapis.com/abcdefghijklm",
+    "https://evil.example/fcm.googleapis.com/abcdef", "https://fcm.googleapis.com.evil.example/abcdefghij", "https://10.0.0.5/abcdefghijklm",
+  ]) assert.throws(() => owner(reg(1, bad)), /push_web_shape|check/, bad);
+  for (const good of [FCM, "https://updates.push.services.mozilla.com/wpush/v2/abcdefghijkl", "https://web.push.apple.com/abcdefghijkl", "https://wns2-par02p.notify.windows.com/w/?token=abcdefghij"])
+    owner(reg(1, good));
+  owner("delete from public.push_subscriptions");
+});
+test("push: native tokens carry no keys; web needs keys", { skip }, () => {
+  assert.throws(() => owner(`insert into public.push_subscriptions (user_id, platform, endpoint) values ('${U(1)}','web','${FCM}')`), /check/);
+  assert.throws(() => owner(`insert into public.push_subscriptions (user_id, platform, endpoint, p256dh, auth_secret) values ('${U(1)}','ios','${tok("k")}','k','a')`), /check/);
+  owner(reg(1, tok("n"), "ios"));
+  owner("delete from public.push_subscriptions");
+});
+test("push: a device that changes hands moves to the new member, neutral result, old owner stops getting alerts", { skip }, () => {
+  owner(reg(1, FCM));
+  owner("update public.push_subscriptions set show_details = true");
+  const idB = owner(reg(2, FCM));
+  assert.match(idB, /^[0-9a-f-]{36}$/); // no error, no hint that the token existed
+  assert.equal(owner(`select count(*) from public.push_subscriptions where user_id = '${U(1)}'`), "0");
+  assert.equal(owner(`select user_id::text || ':' || show_details from public.push_subscriptions`), `${U(2)}:false`);
+  owner("delete from public.push_subscriptions");
+});
+test("push: owner-only reads, no secrets, no tampering", { skip }, () => {
+  owner(reg(1, FCM));
   assert.match(tryAs("anon", "select count(*) from public.push_subscriptions"), /refused/);
   assert.equal(tryAs("2", "select count(*) from public.push_subscriptions"), "ok:0");
   assert.equal(tryAs("1", "select count(*) from public.push_subscriptions"), "ok:1");
-  owner("delete from public.push_subscriptions");
-});
-test("push: a member cannot move a token to another account or change it", { skip }, () => {
-  owner(ins("1", "ios", "8"));
-  assert.match(tryAs("1", `update public.push_subscriptions set user_id = '${U(2)}'`), /refused/);
-  assert.match(tryAs("1", `update public.push_subscriptions set endpoint = '${tok("x")}'`), /refused/);
+  assert.match(tryAs("1", "select p256dh from public.push_subscriptions"), /^refused/);
+  assert.match(tryAs("1", "select auth_secret from public.push_subscriptions"), /^refused/);
+  assert.match(tryAs("1", `update public.push_subscriptions set user_id = '${U(2)}'`), /^refused/);
+  assert.match(tryAs("1", `update public.push_subscriptions set endpoint = '${FCM}x'`), /^refused/);
+  assert.match(tryAs("1", `update public.push_subscriptions set created_at = '2999-01-01'`), /^refused/);
   assert.equal(tryAs("2", `update public.push_subscriptions set revoked_at = now() returning 1`), "ok:");
   assert.equal(owner("select count(*) from public.push_subscriptions where revoked_at is not null"), "0");
+  assert.match(tryAs("1", `update public.push_subscriptions set show_details = true returning show_details`), /^ok:t/);
+  assert.match(tryAs("1", "delete from public.push_subscriptions returning 1"), /^ok:1/); // member can remove own device
   owner("delete from public.push_subscriptions");
 });
-test("push: web needs https and keys; native must not carry keys", { skip }, () => {
-  assert.match(tryAs("1", `insert into public.push_subscriptions (user_id, platform, endpoint, p256dh, auth_secret) values ('${U(1)}','web','http://insecure.example/abcdefghijklmnop','k','a')`), /refused/);
-  assert.match(tryAs("1", `insert into public.push_subscriptions (user_id, platform, endpoint) values ('${U(1)}','web','https://push.example/abcdefghijklmnop')`), /refused/);
-  assert.match(tryAs("1", `insert into public.push_subscriptions (user_id, platform, endpoint, p256dh, auth_secret) values ('${U(1)}','web','https://push.example/abcdefghijklmnop','k','a') returning platform`), /^ok:.*web/);
-  assert.match(tryAs("1", `insert into public.push_subscriptions (user_id, platform, endpoint, p256dh, auth_secret) values ('${U(1)}','ios','${tok("k")}','k','a')`), /refused/);
-});
 test("push: at most 10 active devices, a revoked one frees a slot", { skip }, () => {
-  for (let i = 0; i < 10; i++) owner(ins("1", "android", String(i)));
-  assert.match(tryAs("1", ins("1", "android", "z")), /too many/);
+  for (let i = 0; i < 10; i++) owner(reg(1, tok(String(i)), "android"));
+  assert.throws(() => owner(reg(1, tok("z"), "android")), /too many/);
   owner("update public.push_subscriptions set revoked_at = now() where endpoint like '%0'");
-  assert.match(tryAs("1", ins("1", "android", "z")), /^ok/);
+  owner(reg(1, tok("z"), "android"));
+  owner("delete from public.push_subscriptions");
+});
+test("push: purge removes old revoked and idle devices only", { skip }, () => {
+  owner(reg(1, tok("a"), "ios")); owner(reg(1, tok("b"), "ios")); owner(reg(1, tok("c"), "ios"));
+  owner(`update public.push_subscriptions set revoked_at = now() - interval '40 days' where endpoint like '%a'`);
+  owner(`update public.push_subscriptions set last_seen_at = now() - interval '400 days' where endpoint like '%b'`);
+  assert.equal(owner("select public.purge_push_subscriptions()"), "2");
+  assert.equal(owner("select count(*) from public.push_subscriptions"), "1");
   owner("delete from public.push_subscriptions");
 });
 test("push: deleting the account removes devices", { skip }, () => {
   owner(`insert into auth.users (id, email) values ('${U(7)}', 'u7@example.invalid')`);
-  owner(ins("7", "ios", "d"));
+  owner(reg(7, tok("d"), "ios"));
   owner(`delete from auth.users where id = '${U(7)}'`);
   assert.equal(owner(`select count(*) from public.push_subscriptions where user_id = '${U(7)}'`), "0");
 });
 
-const bind = (uid, ch = "whatsapp", addr = "+972501234567", extra = "") =>
-  `insert into public.channel_bindings (user_id, channel, address${extra ? ", " + extra.split("=")[0] : ""}) values ('${U(uid)}', '${ch}', '${addr}'${extra ? ", " + extra.split("=")[1] : ""})`;
-const verified = (uid, ch, addr) =>
-  `insert into public.channel_bindings (user_id, channel, address, verified_at, opted_in_at) values ('${U(uid)}', '${ch}', '${addr}', now(), now())`;
-
-test("bindings: members cannot create or verify a binding themselves", { skip }, () => {
-  assert.match(tryAs("1", bind("1")), /refused/);
-  assert.match(tryAs("1", `update public.channel_bindings set verified_at = now()`), /refused/);
+const H = "a".repeat(64);
+test("push: the 10-device cap holds under 30 parallel registrations", { skip }, async () => {
+  const { execFile } = await import("node:child_process");
+  await Promise.all(Array.from({ length: 30 }, (_, i) => new Promise((res) =>
+    execFile(join(bin, "psql"), [...args("t"), "-c", reg(1, tok("p" + i), "android")], opts, () => res()))));
+  assert.equal(owner(`select count(*) from public.push_subscriptions where user_id = '${U(1)}' and revoked_at is null`), "10");
+  owner("delete from public.push_subscriptions");
 });
-test("bindings: the server creates; the owner reads own, never the code", { skip }, () => {
+
+const bind = (uid, ch = "whatsapp", addr = "+972501234567") =>
+  `insert into public.channel_bindings (user_id, channel, address) values ('${U(uid)}', '${ch}', '${addr}') returning id`;
+const verified = (uid, ch, addr) =>
+  `insert into public.channel_bindings (user_id, channel, address, verified_at, opted_in_at) values ('${U(uid)}', '${ch}', '${addr}', now(), now()) returning id`;
+const clean = () => { owner("delete from public.channel_bindings"); owner("delete from public.channel_binding_events"); };
+
+test("bindings: members cannot create, verify or delete a binding", { skip }, () => {
+  assert.match(tryAs("1", bind("1")), /^refused/);
+  const id = owner(verified("1", "whatsapp", "+972501234567"));
+  assert.match(tryAs("1", `update public.channel_bindings set opted_out_at = null`), /^refused/);
+  assert.equal(tryAs("1", `delete from public.channel_bindings returning 1`).startsWith("refused"), true);
+  assert.equal(owner(`select count(*) from public.channel_bindings where id = '${id}'`), "1"); // STOP record cannot be erased
+  clean();
+});
+test("bindings: owner reads own non-secret columns only; others see nothing", { skip }, () => {
   owner(`insert into public.channel_bindings (user_id, channel, address, code_hash) values ('${U(1)}','whatsapp','+972501234567','secrethash')`);
   assert.match(tryAs("1", "select * from public.channel_bindings"), /^refused:permission denied/);
+  assert.match(tryAs("1", "select code_hash from public.channel_bindings"), /^refused/);
   assert.match(tryAs("1", "select count(*) from (select id, address from public.channel_bindings) s"), /^ok:1/);
-  assert.match(tryAs("1", "select code_hash from public.channel_bindings"), /refused/);
   assert.match(tryAs("2", "select count(*) from (select id from public.channel_bindings) s"), /^ok:0/);
-  owner("delete from public.channel_bindings");
+  clean();
 });
-test("bindings: a verified number belongs to one member (shared or recycled phone)", { skip }, () => {
+test("bindings: lookup returns only verified, active, opted-in, recently confirmed numbers (recycled numbers)", { skip }, () => {
+  const find = "select public.find_active_binding('whatsapp', '+972501234567')";
+  owner(bind("1")); // pending
+  assert.equal(owner(find), "");
+  clean();
+  const id = owner(verified("1", "whatsapp", "+972501234567"));
+  assert.equal(owner(find), U(1));
+  owner(`update public.channel_bindings set reconfirm_after = now() - interval '1 day' where id = '${id}'`);
+  assert.equal(owner(find), "", "stale binding must not act");
+  owner(`update public.channel_bindings set reconfirm_after = now() + interval '1 day', opted_out_at = now() where id = '${id}'`);
+  assert.equal(owner(find), "", "STOP must stop it");
+  owner(`update public.channel_bindings set opted_out_at = null, revoked_at = now(), revoked_reason = 'stop_reply' where id = '${id}'`);
+  assert.equal(owner(find), "");
+  assert.match(tryAs("1", find), /^refused/); // service-only
+  clean();
+});
+test("bindings: a verified number belongs to one member; the new owner takes it over with proof", { skip }, () => {
   owner(verified("1", "whatsapp", "+972501234567"));
   assert.throws(() => owner(verified("2", "whatsapp", "+972501234567")), /duplicate key|channel_bindings_one_owner/);
-  owner(verified("2", "sms_commands", "+972501234567")); // another channel is a separate binding
-  owner("update public.channel_bindings set revoked_at = now(), revoked_reason = 'number_reassigned' where user_id = '" + U(1) + "'");
-  owner(verified("2", "whatsapp", "+972501234567")); // freed after revoke
-  owner("delete from public.channel_bindings");
+  owner(verified("2", "sms_commands", "+972501234567")); // separate channel
+  const pending = owner(`insert into public.channel_bindings (user_id, channel, address, code_hash, code_expires_at) values ('${U(2)}','whatsapp','+972501234567','h', now() + interval '1 hour') returning id`);
+  owner(`select public.verify_channel_binding('${pending}', '${H}', 'v1')`);
+  assert.equal(owner(`select count(*) from public.channel_bindings where user_id = '${U(1)}' and revoked_reason = 'number_reassigned'`), "1");
+  assert.equal(owner("select public.find_active_binding('whatsapp', '+972501234567')"), U(2));
+  assert.equal(owner(`select code_hash is null from public.channel_bindings where id = '${pending}'`), "t"); // code cleared
+  assert.equal(owner("select count(*) from public.channel_binding_events where event in ('revoked','verified')"), "2");
+  clean();
 });
-test("bindings: verified requires recorded consent", { skip }, () => {
+test("bindings: codes are throttled per number (3 per hour), whoever asks", { skip }, () => {
+  const ask = (uid) => `select public.request_binding_code('${U(uid)}', 'whatsapp', '+972501234567', '${H}', 'ch')`;
+  owner(ask(1)); owner(ask(1)); owner(ask(2));
+  assert.throws(() => owner(ask(3)), /too many codes/);
+  assert.equal(owner("select count(*) from public.channel_bindings where code_hash = 'ch'"), "2"); // user 1 re-used its pending row
+  clean();
+});
+test("bindings: event detail cannot carry free text or a number", { skip }, () => {
+  assert.throws(() => owner(`insert into public.channel_binding_events (channel, address_hash, event, detail) values ('whatsapp','${H}','refused','+972501234567')`), /check/);
+  assert.throws(() => owner(`insert into public.channel_binding_events (channel, address_hash, event, detail) values ('whatsapp','${H}','refused','hello there')`), /check/);
+});
+test("bindings: verified requires recorded consent; bad numbers and channels are refused", { skip }, () => {
   assert.throws(() => owner(`insert into public.channel_bindings (user_id, channel, address, verified_at) values ('${U(1)}','whatsapp','+12125550123', now())`), /binding_verified_has_consent/);
-});
-test("bindings: bad numbers and channels are refused", { skip }, () => {
   assert.throws(() => owner(bind("1", "whatsapp", "0501234567")), /check/);
   assert.throws(() => owner(bind("1", "telegram", "+972501234567")), /check/);
 });
 test("bindings: at most 3 pending at once", { skip }, () => {
   for (const n of ["+12125550101", "+12125550102", "+12125550103"]) owner(bind("1", "whatsapp", n));
   assert.throws(() => owner(bind("1", "whatsapp", "+12125550104")), /too many pending/);
-  owner("delete from public.channel_bindings");
+  clean();
 });
-test("bindings: member can unlink; account deletion removes bindings, events keep only a hash", { skip }, () => {
-  owner(verified("1", "whatsapp", "+972501234567"));
-  assert.match(tryAs("1", "delete from public.channel_bindings returning 1"), /^ok:1/);
+test("bindings: unlink writes the event first; account deletion removes bindings and keeps only a hash", { skip }, () => {
+  const id = owner(verified("1", "whatsapp", "+972501234567"));
+  assert.equal(owner(`select public.unlink_channel_binding('${U(2)}', '${id}', '${H}')`), "f"); // not yours
+  assert.equal(owner(`select public.unlink_channel_binding('${U(1)}', '${id}', '${H}')`), "t");
+  assert.equal(owner("select count(*) from public.channel_binding_events where event = 'unlinked'"), "1");
   owner(verified("3", "whatsapp", "+972501234568"));
-  owner(`insert into public.channel_binding_events (user_id, channel, address_hash, event) values ('${U(3)}','whatsapp','${"a".repeat(64)}','opt_in')`);
+  owner(`insert into public.channel_binding_events (user_id, channel, address_hash, event) values ('${U(3)}','whatsapp','${H}','opt_in')`);
   owner(`delete from auth.users where id = '${U(3)}'`);
   assert.equal(owner(`select count(*) from public.channel_bindings where user_id = '${U(3)}'`), "0");
   assert.equal(owner(`select count(*) from public.channel_binding_events where user_id is null`), "1");
   assert.match(tryAs("1", "select count(*) from public.channel_binding_events"), /refused/);
   assert.throws(() => owner(`insert into public.channel_binding_events (channel, address_hash, event) values ('whatsapp','+972501234567','opt_in')`), /check/);
+  owner(`update public.channel_binding_events set created_at = now() - interval '800 days'`);
+  assert.equal(owner("select public.purge_channel_binding_events()"), "2"); // the unlink and the opt-in event
+  clean();
 });
 test("rollback removes everything and re-runs", { skip }, () => {
   file(join(REPO, "docs/operations/rollbacks/0084-0085-rollback.sql"));
   assert.equal(owner("select count(*) from pg_tables where tablename in ('push_subscriptions','channel_bindings','channel_binding_events')"), "0");
+  assert.equal(owner("select count(*) from pg_proc where proname in ('register_push_device','find_active_binding','verify_channel_binding','unlink_channel_binding','request_binding_code','purge_channel_binding_events','purge_push_subscriptions')"), "0");
   file(join(REPO, "docs/operations/rollbacks/0084-0085-rollback.sql"));
 });

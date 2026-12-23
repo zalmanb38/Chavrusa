@@ -27,3 +27,21 @@ DRAFT, NOT APPLIED. Applying needs Zalman's explicit approval and a separate sec
 5. Delivery must respect the member's channel preference, quiet hours, Shabbos/yom tov and the 18+/suspension checks; and never include names or subjects unless `show_details` is true.
 6. Admin tools must not display tokens or full bound numbers.
 7. `profiles.phone` privacy (0054 series) is separate; bindings use their own E.164 column, never exposed to other members.
+
+## Independent review round (23 Dec 2026) and fixes (this revision)
+Two independent reviews (/mnt/project-files/migration-review-artifacts/review-0082-0084-0085.md). All findings fixed in SQL where SQL can enforce them; 21 DB tests pass on a throwaway Postgres (still NOT applied).
+| Finding | Fix |
+|---|---|
+| H1 SSRF: any https push endpoint | CHECK allow-list of real push services (FCM, Mozilla, Apple, Windows), no userinfo/port/localhost/IPs; tested with 9 hostile URLs. **Sender still must** resolve DNS, refuse private ranges, and not follow redirects (code, not SQL). |
+| M1 recycled number acts for old owner | `find_active_binding()` is the only lookup and requires verified, not revoked, not opted out, `reconfirm_after > now()` (default 90 days); `verify_channel_binding()` takes the number over from the old owner with a `revoked`/`number_reassigned` event. Code should also demand fresh proof before state-changing commands when `last_confirmed_at` is over 30 days old. |
+| M2 member deletes own binding (erases STOP) | DELETE grant and policy removed; unlink only via `unlink_channel_binding()` which writes the event first. Tested. |
+| M3 token conflict reveals endpoint; old owner keeps alerts | Members cannot insert; `register_push_device()` (service role) re-keys a device that changes hands (also revoked rows), resets details to generic, returns a neutral id. Tested. |
+| second review: admin_safety revocation deletable | members cannot delete bindings at all. |
+| second review: per-number code throttle | `request_binding_code()`: 3 codes per number per hour for everyone, advisory-locked. Tested. |
+| second review: racy 10-device cap | advisory lock per member in the trigger; 30 parallel registrations leave exactly 10. Tested. Same lock for pending bindings. |
+| second review: events keep free text / unkeyed hash | `detail` limited to a fixed vocabulary regex (no numbers/text); hash must be HMAC with a server pepper (code); retention function `purge_channel_binding_events()` (default 730 days, legal to confirm). |
+| L4 code_hash/pepper | cleared on verify; HMAC documented. L5 attempts: server locks at 5. L7 created_at/last_seen_at: members cannot insert/set. L8 locks: done. L10 header test path: fixed. L11 SMS opt-out sync: documented requirement in header (code). Retention purge for push devices added. |
+| L1-L3, M4-M6 (0082) | belong to PR #242, not this PR. |
+
+## Product decision for Zalman: one number, one member
+Today one verified number belongs to exactly one member per channel. A couple sharing one kosher phone cannot both link it. Options: **A** keep one-owner-per-number (safest; the second person uses email/another number); **B** household binding: up to 2 members per number, each command must start with a member PIN or first name, read-only by default; **C** shared numbers receive notifications for both members but can only read, actions need the website. Recommendation: A for launch, C as the first extension (no impersonation risk).
