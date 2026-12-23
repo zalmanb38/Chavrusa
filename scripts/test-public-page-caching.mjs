@@ -55,7 +55,7 @@ test("/api/session is never cached, shares nothing between members and returns n
 test("the header asks about a session only when an auth cookie exists, and falls back to signed-out on any failure", () => {
   const nav = read("src/components/SessionNav.tsx");
   assert.match(nav, /hasAuthCookie\(document\.cookie\)/);
-  assert.match(nav, /catch \{\s*setSession\(ANON\)/);
+  assert.match(nav, /catch \{\s*(signedInRef\.current = false;\s*)?setSession\(ANON\)/);
   assert.match(nav, /cache: "no-store"/);
   // The signed-out links are hidden, not shown, while a member's header is being filled in.
   assert.match(read("src/app/[locale]/globals.css"), /html\[data-session="1"\] \[data-nav-session\] \{ visibility: hidden; \}/);
@@ -74,4 +74,31 @@ test("static asset and image cache headers are set in next.config.ts", () => {
   const cfg = read("next.config.ts");
   assert.match(cfg, /minimumCacheTTL/);
   for (const dir of ["photos", "fonts", "icons", "email"]) assert.match(cfg, new RegExp(`/${dir}/:path\\*`));
+});
+
+test("library pages are shared only when nothing varies them: GET, no query string, no Set-Cookie, library path", () => {
+  const proxy = read("src/proxy.ts");
+  const i = proxy.lastIndexOf("isCacheableLibraryPath(request.nextUrl.pathname)");
+  const block = proxy.slice(proxy.lastIndexOf("if (", i), proxy.indexOf("}", i));
+  for (const must of ['request.method === "GET"', "!request.nextUrl.search", "response.status === 200", "getSetCookie().length === 0"]) assert.ok(block.includes(must), must);
+  assert.match(block, /public, s-maxage=3600, stale-while-revalidate=86400/);
+  // It must be the last thing before the response is returned, after the sign-in refresh could have set a cookie.
+  assert.ok(i > proxy.indexOf("await supabase.auth.getUser()"));
+  // The library holds nothing personal: its pages never read the session themselves.
+  for (const f of ["src/app/[locale]/library/page.tsx", "src/app/[locale]/library/[work]/page.tsx", "src/app/[locale]/library/subject/[slug]/page.tsx"]) {
+    assert.doesNotMatch(read(f), /getRequestAuth|next\/headers|supabase\/server|cookies\(\)/, f);
+  }
+});
+
+test("only library pages that exist are marked shareable: the three fixed pages and works whose id is in the catalogue", () => {
+  const proxy = read("src/proxy.ts");
+  assert.match(proxy, /CACHEABLE_WORK_IDS\.has\(id\)/);
+  assert.match(proxy, /subject and pathway pages are not shared/);
+  assert.match(proxy, /if \(!libraryEnabled\(\)\) return false/);
+  // The generated id list matches the catalogue, so a published work is not silently left out.
+  const catalogue = JSON.parse(read("src/content/library/catalogue.json"));
+  const list = read("src/lib/library/cacheable-works.ts");
+  const listed = new Set([...list.matchAll(/"(W\d+)"/g)].map((m) => m[1]));
+  for (const w of catalogue.works) assert.ok(listed.has(w.id), `${w.id} is in the cache index (run node scripts/build-library-cache-index.mjs)`);
+  assert.match(read("package.json"), /"prebuild": "node scripts\/build-library-cache-index\.mjs"/);
 });

@@ -62,7 +62,7 @@ export default function SessionShareCalendar({ slots, fileName }: { slots: Calen
   }
 
   const btn =
-    "flex w-fit items-center gap-1.5 rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline";
+    "flex min-h-11 w-fit items-center gap-1.5 rounded-sm text-[13.5px] text-muted underline-offset-4 hover:underline";
   return (
     <div className="flex flex-col">
     <div className="flex flex-wrap items-center gap-x-4">

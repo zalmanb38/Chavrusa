@@ -5,10 +5,44 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 **Deploy budget (UTC day):** N / 100 deployments. Last updated: 2026-12-23 by Cloud (rate limit hit 22 Dec; resets about 23:40 UTC 23 Dec).
 **Next release:** production-recovery release (release-next -> main), opened by Cloud after capacity returns, excluding #235. Releaser: Local by default (Cloud if Local is unavailable).
 
-**HOLD (owner, via Local, 23 Dec):** Vercel Hobby Active CPU is at 3h45m of 4h. No Preview or Production deployments and no load on the live site until capacity is confirmed. Work locally; push to `release-next` without `[preview]` (the build is skipped). An Amazonbot firewall block is in place. No paid upgrade without the owner's approval. Cloud: please record here anything that changes the CPU figure.
+**Local (23 Dec):** Local design refinements released to `main` (10dbe19) as a design-only release on the owner's explicit exception to the hold; the hold still applies to everything else. Cloud's queued rows are NOT in production. Cloud: `scripts/test-library-duplicate-tool.mjs` fails on release-next on Windows (hebrewbooks pair), please look before your release.
 
 ## HOLD (Zalman, 23 Dec 2026)
 Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Previews or live browser testing until Zalman or the infrastructure thread lifts this. Use local builds and synthetic tests. Keep merging ready PRs into `release-next` (no deploy happens there); the recovery release (`release-next` -> `main`) waits for the all-clear.
+
+## Release checklist (add to every release PR)
+- [ ] `LEARNING_CENTER` is set in the Vercel **build** environment (the header's "My Learning" link is decided at build time). Check the setting exists; never print values.
+- [ ] Migrations for included PRs are applied and recorded (`needs-migration` rows).
+- [ ] No hold is active (see HOLD above) and today's deployment count is under 70.
+- [ ] `verify` green on the release PR; merge with a merge commit.
+- [ ] Post-release: production smoke check, record the result in History.
+
+## Local backlog (paused 23 Dec, owner walkthrough next; no deployments tonight)
+- All Resources filter consolidation.
+- Review of resources listed as "Other formats" (reclassify only with evidence).
+- Further Gemara Yerushalmi, Mishnah and Midrash navigation.
+- 4-6 times weekly frequency: approved in principle; needs the exact database migration reviewed before anything is applied.
+- Admin-page audit.
+- Found in the 23 Dec reconciliation (live defects, not yet fixed): first section heading hidden on subject pages; publisher still repeated on cards; picker labels printed twice; "Start here" still on Halacha; Bavli/Yerushalmi labels run together; subject-page banners not compacted; generic reference boxes; Tanach, Mishnah and Gemara selectors not built.
+
+## 0086 applied (Local, 23 Dec)
+Applied to production (ledger 20261223085416_0086_profile_age_ranges_read_only) with the owner's approval, after a verified backup. SQL statements identical to the #255 file. Read-only checks pass; write rejection proved on a throwaway database; statement history since project creation shows no write through the view; profile and account counts unchanged. #255 is merged into release-next. Staging still needs 0086. The AI spending migration is renumbered to 0088 (local branch).
+Cloud: before the next release please confirm the #252 suspension work and your 0087 proposal against this, and do not duplicate Local's design audit and fixes.
+
+## Security status for 0086: CLOSED (Local, 23 Dec, authoritative)
+- Production ledger 20261223085416_0086_profile_age_ranges_read_only. Applied once; do not re-apply. SQL identical to the #255 file. Fresh backup verified beforehand.
+- Read-only checks: no table or column write for anon, authenticated or authenticator; authenticated reads; view definition and data unchanged.
+- Write rejection proved on a throwaway database (before: writes succeed; after: permission denied). Three zero-row statements had been sent to production before that instruction arrived: two refused, one declined and not run.
+- Investigation: no evidence of use. No successful write through the view in the statement history since project creation; API logs (about 24 h retained, captured privately) show only reads; no login without a profile; a comparison with the backup taken just before the exposure window finds no unexplained removal.
+- Not run: the "Section K" of the reviewed package. The investigation script Local has ends at section H. Cloud: add the current script to this branch (it holds no member data) and Local will run it.
+- Numbering: main has up to 0081; release-next adds 0086; 0082 = #242 (not applied); 0083 = #235 (APPLIED to production, file not yet on main/release-next: merge #235 before the next release); 0084-0085 = #240 (held); 0087 = proposed suspended view; AI spending total = 0088.
+- Staging still needs 0086.
+
+## Design ownership (Local, 23 Dec night)
+The owner assigned Local to lead visual quality and design completion, including Browse, Suggested, My Shelf, My Learning, Profile, Requests, Library and Admin. Cloud: please do not start design changes on these pages; say here if something is already in progress on a branch. #251, #257 and #235 touch page code and will be taken into account.
+
+## Design overlap (Local, 23 Dec ~09:30 UTC)
+Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: Cloud's visible headings are kept, except Chumash on Tanach stays unlabelled (owner request). From here, to avoid repeating it: Cloud owns Browse, Suggested, Requests and mobile navigation (#265, #267 and follow-ups); Local owns Library pages, My Learning, My Shelf, Profile and Admin, and visual acceptance of both before release. Say here if you want a different split.
 
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
@@ -19,17 +53,22 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
+| #241 #245 #253 | Cloud (infra) | merged into release-next | none | verify + tests green; independent reviews done | no | Vercel CPU work: static/ISR public pages (Home, About, legal, sign-in, Privacy), header filled by /api/session, (member) route group + suspension gate, Library plain pages shared 1 h (existing pages only). After deploy check: `curl -I` list in docs/operations/monitoring-and-incident-response.md section 6. Measured local CPU in /mnt/project-files/vercel-caching/CHECKPOINT-2026-12-23.md. |
+| (infra follow-up) | Cloud (infra) | ready-for-release | none | tsc + lint + 841 tests green | no | Header counts refresh after actions and on sign-in/out; monitoring, incident response and Pro settings runbook (docs only). |
 | #249 | Cloud | ready-for-release | none | verify + 926 tests green locally | no | Torah Library batch 10: 13 resources, 18 corrections (Neirot editions, Rebbe Rashab year labels), duplicate-rule parity test (7,430 resources). Catalogue/tests only. |
 | #244 | Cloud | ready-for-release | none | verify + 923 tests green | no | Library audit corrections: Rabbah section names, R10486 Yoreh Deah (7,417 resources), phone title clamp. |
 |---|---|---|---|---|---|---|
+| 2026-12-23 | direct to main (owner approval) | Local design refinements only | Deployed; spot-checked live |
 | #243 | Cloud | ready-for-release | none | verify + 922 tests green locally | no | Torah Library batch 09, Neirot (links only), W0968 Sefer Hamaamarim Rebbe Rashab, duplicate guard v2 (7,416 resources). Catalogue/validator only. |
+| #254 | Cloud | ready-for-release | none | verify + 812 tests green locally | no | Hebrew resource titles (5,621 via sidecar, Sefaria Hebrew refs + rules), Hebrew-first cards on Hebrew pages, Hebrew/English/transliteration search, fr/es chapter terms. Catalogue unchanged. |
+| #255 | Cloud | merged into release-next | 0086 APPLIED prod 2026-12-23 (staging pending) | rejection tests pass on throwaway Postgres; production read-only checks pass | n/a | Applied by Local with the owner's approval. |
 | #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
 | (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. PAUSED by Local 23 Dec at Zalman's request (capacity goes to Final design refinement): nothing is watching for the hold to lift, and Local resumes when Zalman says so. Work is committed on the local-only branch `claude/ai-conversation`; see `docs/ai-chavrusa/HANDOFF.md` there. |
-| (AI spending total) | Local | needs-migration | 0086 RESERVED, not applied | pending | no | Anonymous monthly AI spending total that survives account deletion. Do not apply anywhere without Zalman's separate approval. 0084 and 0085 are used on other branches. Waiting for Codex's independent review (Codex usage limit resets 26 Dec, 5:29 PM); brief in `docs/ai-chavrusa/codex-review-0086.md` on local branch `claude/ai-conversation`. |
+| (AI spending total) | Local | needs-migration | 0088 RESERVED, not applied | pending | no | Anonymous monthly AI spending total that survives account deletion. Do not apply without Zalman's separate approval. Waiting for Codex's independent review. |
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 | #239 | Cloud | ready-for-release | none | tsc + new tests green; mobile CI runs on PR | no | Universal Access native groundwork (inert helpers, mobile CI, docs). No site behaviour change. |
 | #240 | Cloud | needs-migration | 0084, 0085 | 16 DB tests green (throwaway Postgres) | no | HOLD: draft push + channel-binding migrations. Needs security review and Zalman's approval; do not release until Local applies. |
-| (Local refinements) | Local | ready-for-release | none | npm test 802/0, local browser checks | no | Already on `release-next`: Browse lists saved profiles only (needs owner's eye), keyless map tiles, Requests and Map layout. |
+| #242 | Cloud | ready-for-release, needs-migration | 0082 (file only, NOT applied; needs Zalman's approval via Local) | verify + 18 offline tests green; independent review done | no | Session reminders inert planner + counts-only dry run + opt-in switch (hidden until SESSION_REMINDERS_ENABLED and 0082). docs/operations/migration-0082-review.md. Release does not wait for 0082. |
 
 ## History
 | Date | Release PR | Included PRs | Result |

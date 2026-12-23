@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
+import { requireActiveMember } from "@/lib/supabase/active-member";
 import ProfileForm from "@/components/ProfileForm";
 import YourDataLink from "@/components/learning/YourDataLink";
 import StudyHistoryLink from "@/components/StudyHistoryLink";
@@ -40,6 +41,7 @@ export default async function ProfilePage({
   const tSec = await getTranslations("ProfileSections");
   const tDelete = await getTranslations("DeleteAccount");
 
+  await requireActiveMember(locale);
   const { supabase, user } = await getRequestAuth();
 
   if (!user) {
@@ -88,6 +90,18 @@ export default async function ProfilePage({
     .select("updated_at, sms_consent_at, channel, sms_opted_out_at, new_member_emails, activity_emails")
     .eq("id", user.id)
     .maybeSingle();
+
+  // Offered only once reminders are switched on for the site AND the column
+  // exists (migration 0082). Any error hides the switch rather than guessing.
+  let remindersOn: boolean | null = null;
+  if (process.env.SESSION_REMINDERS_ENABLED === "true") {
+    const { data: remRow, error: remError } = await supabase
+      .from("notification_preferences")
+      .select("session_reminders")
+      .eq("id", user.id)
+      .maybeSingle();
+    if (!remError) remindersOn = (remRow as { session_reminders: boolean } | null)?.session_reminders ?? false;
+  }
 
   const preferenceRow = preference as {
     channel: Channel; updated_at: string; sms_consent_at: string | null;
@@ -223,6 +237,7 @@ export default async function ProfilePage({
               key={user.id}
               owner={user.id}
               failed={!!preferenceError}
+              reminders={remindersOn}
               initial={{
                 channel: preferenceRow?.channel ?? "email",
                 activity_emails: preferenceRow?.activity_emails ?? true,

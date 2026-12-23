@@ -35,6 +35,7 @@ import type { ProfileContacts } from "@/lib/contacts";
 import LocationFields, { type LocationValue } from "@/components/LocationFields";
 import { locationRequired } from "@/lib/locations";
 import ErrorNote from "@/components/ErrorNote";
+import SubjectStartHere from "@/components/SubjectStartHere";
 import RequiredMark from "@/components/RequiredMark";
 import { ANCHORS } from "@/lib/profile-progress";
 
@@ -507,11 +508,14 @@ export default function ProfileForm({
             person wants a chavrusa for", so the instruction has to be
             read before the boxes, not after a match. (Zalman,
             2 Dec 2026.) */}
+        {topics.length === 0 && (
+          <SubjectStartHere onPick={(keys) => setTopics(keys)} />
+        )}
         <p className="text-sm leading-relaxed">{t("topicsUncheckHint")}</p>
         {/* Optional, collapsed and easy to ignore: gentle first subjects for
             someone unsure what to pick. Tapping one only adds it; every
             subject stays freely choosable. */}
-        {(topics.length === 0 || level === "beginner") && (
+        {topics.length > 0 && level === "beginner" && (
           <details className="rounded-lg border border-border px-3 py-2 text-sm">
             <summary className="cursor-pointer font-medium">{t("startToggle")}</summary>
             <p className="mt-2 leading-relaxed text-muted">{t("startIntro")}</p>

@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { requireActiveMember } from "@/lib/supabase/active-member";
 import {
   loadNotifications,
   notificationHref,
@@ -85,6 +86,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
   setRequestLocale(locale);
   const t = await getTranslations("InAppNotifications");
 
+  await requireActiveMember(locale);
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect({ href: "/login", locale });

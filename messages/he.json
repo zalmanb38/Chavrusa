@@ -265,7 +265,11 @@
     "start_halacha": "הלכות מעשיות לחיי היום־יום",
     "start_chassidus": "הצצה ראשונה לפנימיות התורה",
     "start_tehillim": "מזמורי תהילים, בקצב שלכם",
-    "start_pirkeiAvos": "דברי מוסר קצרים, פרק בכל פעם"
+    "start_pirkeiAvos": "דברי מוסר קצרים, פרק בכל פעם",
+    "startHereTitle": "לא בטוחים מאיפה להתחיל?",
+    "startHereDaily": "סדר יומי קצר",
+    "startHereParsha": "פרשת השבוע",
+    "startHereBrowse": "אעיין ברשימה"
   },
   "ProfileSections": {
     "label": "חלקי הפרופיל",
@@ -1059,7 +1063,9 @@
     "countryUnavailableHint": "הודעות טקסט אינן זמינות עדיין למספרים מהמדינה שלך. נעדכן אותך באימייל במקום.",
     "saving": "שומר…",
     "saved": "נשמר",
-    "saveError": "לא ניתן לשמור. נסו שוב."
+    "saveError": "לא ניתן לשמור. נסו שוב.",
+    "remindersLabel": "הזכירו לי לפני מפגשי הלימוד שלי",
+    "remindersHint": "נשלח באימייל לפני מפגש שנקבע, לפי אזור הזמן שלכם. לעולם לא בשבת או ביום טוב. אפשר לכבות בכל עת."
   },
   "Sms": {
     "connect_request": "Chavrusa Link: {name} מעוניין ללמוד איתך. {link} להפסקה: STOP",

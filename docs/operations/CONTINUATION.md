@@ -1,0 +1,25 @@
+# Local continuation record
+
+Local's checkpoint. The standing directive is in [CONTINUOUS-DEVELOPMENT.md](./CONTINUOUS-DEVELOPMENT.md); releases and migrations are in `RELEASE-QUEUE.md`. Cloud's status board is not readable from Local.
+
+## Automatic resumption: what is actually available (checked 23 December)
+| Mechanism | State |
+|---|---|
+| Desktop app scheduled task (recurring) | Supported by the app, but creating it was **blocked by the permission system**. Not set up. Needs the owner. |
+| Manual desktop task `chavrusa-resume-drill` | Created; harmless self-test. Running it from a session was blocked; the owner can press "Run now". **Resumption not yet demonstrated.** |
+| Session timers / loop wake-ups | End with the session; they do not survive a usage limit or a closed app. |
+| Cloud scheduled routines | Not set up and not verified from Local. A cloud run cannot see local files or the production database. |
+| Single-owner lock | `~/.claude/chavrusa-continuation/lock.mjs` (check / claim / release; a claim over 45 minutes old counts as interrupted). Tested. |
+
+Until a timed task exists, resumption needs one message from the owner. Any session then starts here.
+
+## Current state (23 December, night)
+- **Released:** `main` = 10dbe19 (live). Migration 0086 applied and verified in production; staging pending.
+- **On `release-next`, not released:** Hebrew titles and search, library batches, caching, suspension enforcement, 0086 files, and tonight's design fixes.
+- **Assigned:** Local: Library pages, My Learning, My Shelf, Profile, Admin, releases and visual acceptance. Cloud: Browse, Suggested, Requests, mobile navigation and its open PRs. Library media session: catalogue.
+- **In progress:** 49-item reconciliation fixes, starting with regressions, then banners and filters, navigation selectors, page-by-page audit.
+- **Pending validation:** visual check of every design fix on desktop, phone, dark, Hebrew, French, Spanish; independent review.
+- **Required approvals:** recurring resume task; 0082, 0084, 0085, 0087, 0088; frequency choices 4 to 6 (database change); staging 0086.
+- **Blockers:** "Section K" of Cloud's security script not received; the owner-approved "Option A" wording was never located.
+- **Exact next action:** (1) build release-next and look at subject pages, All Resources, Browse and the new mobile bar in 4 languages, phone and desktop, dark (Cloud's #264-#268 are merged but not seen by Local); (2) reference navigation selectors (Tanach Perek/Possuk, Mishnayos, Daf/Amud, Rambam); (3) Profile, My Shelf, Admin audit; (4) release after that visual pass.
+- **Cloud touched ProfileForm (23 Dec):** one import and one conditional (`SubjectStartHere`, PR #273) at the top of the subjects fieldset. Local's profile pass should rebase around it; wording is pending approval in the master register, so do not release it before sign-off.

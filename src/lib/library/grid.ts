@@ -35,12 +35,19 @@ export function fourUpRowClass(): string {
   return `${ROW} ${BASE[1]} ${M420[2]} [&>li]:lg:w-[calc((100%-3rem)/4)]`;
 }
 
+const FB2 = ["", "[&>li]:w-full", "[&>li]:w-[calc((100%-1rem)/2)]"];
+const FB3 = ["", "[&>li]:sm:w-full", "[&>li]:sm:w-[calc((100%-1rem)/2)]", "[&>li]:sm:w-[calc((100%-2rem)/3)]"];
+const FB4 = ["", "[&>li]:md:w-full", "[&>li]:md:w-[calc((100%-1rem)/2)]", "[&>li]:md:w-[calc((100%-2rem)/3)]", "[&>li]:md:w-[calc((100%-3rem)/4)]"];
+const FB5 = ["", "[&>li]:lg:w-full", "[&>li]:lg:w-[calc((100%-1rem)/2)]", "[&>li]:lg:w-[calc((100%-2rem)/3)]", "[&>li]:lg:w-[calc((100%-3rem)/4)]", "[&>li]:lg:w-[calc((100%-4rem)/5)]"];
+
 /**
- * Compact cards (Sedarim, long collections): two columns from the smallest phone, 3 from sm, 4 from lg and five per row on wide
- * desktops (xl); a short last row starts on the reading side of the list.
+ * Compact cards (Sedarim, long collections): two columns from the smallest phone, 3 from sm, 4 from md and up to five per row on
+ * wide desktops (lg); the column count at each breakpoint is balanced for n cards (same rule as seferRowClass/resourceRowClass),
+ * so a remainder never leaves a near-empty trailing row. A short last row starts on the reading side of the list, not centred.
  */
-export function fiveUpRowClass(): string {
-  return `flex flex-wrap justify-start gap-4 [&>li]:w-[calc((100%-1rem)/2)] [&>li]:sm:w-[calc((100%-2rem)/3)] [&>li]:md:w-[calc((100%-3rem)/4)] [&>li]:lg:w-[calc((100%-4rem)/5)]`;
+export function fiveUpRowClass(n: number): string {
+  const count = Math.max(1, n);
+  return `flex flex-wrap justify-start gap-4 ${FB2[rowCols(count, 2)]} ${FB3[rowCols(count, 3)]} ${FB4[rowCols(count, 4)]} ${FB5[rowCols(count, 5)]}`;
 }
 
 /** Resource rows: 1 column on phones, up to 2 (small) and 3 (large). */
@@ -49,4 +56,10 @@ export function resourceRowClass(n: number): string {
 }
 
 /** Compact resource rows: one column on phones and tablets, two on wide screens. The list keeps its own `dir`, so rows start on the correct side. */
-export const ROWS = "grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-[repeat(2,minmax(0,1fr))]";
+const ROWS1 = "grid grid-cols-[minmax(0,1fr)] gap-2";
+export const ROWS = `${ROWS1} lg:grid-cols-[repeat(2,minmax(0,1fr))]`;
+
+/** A single resource card never sits alone in a two-column grid at half width: it takes the full row. */
+export function rowsClass(n: number): string {
+  return n === 1 ? ROWS1 : ROWS;
+}

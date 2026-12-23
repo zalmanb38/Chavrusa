@@ -33,6 +33,18 @@ test("every subject with collections gets one unique, stable anchor per collecti
   assert.deepEqual(tanach, ["chumash", "neviim", "kesuvim"], "shareable Tanach anchors");
 });
 
+test("Halacha collections read in a traditional learning order, not catalogue-addition order (master audit item 19)", () => {
+  const halacha = catalogue.works.filter((w) => w.category === "Halacha");
+  const names = groupsOf(halacha).map((g) => g.collection);
+  assert.deepEqual(names, ["Codes", "Mitzvos", "Alter Rebbe", "Tzemach Tzedek", "Rebbe Rashab", "Practical Halacha"]);
+});
+
+test("Chabad Chassidus collections are already the seven Rebbeim in chronological order; groupByCollection leaves them as catalogued", () => {
+  const chabad = catalogue.works.filter((w) => w.category === "Chabad Chassidus");
+  const names = groupsOf(chabad).map((g) => g.collection);
+  assert.deepEqual(names, ["Alter Rebbe", "Mitteler Rebbe", "Tzemach Tzedek", "Rebbe Maharash", "Rebbe Rashab", "Frierdiker Rebbe", "The Rebbe"]);
+});
+
 test("an anchor is only ever planned for a section that renders; huge collections are capped, never dropped", () => {
   // 40 collections x 250 Sefarim = 10,000 Sefarim.
   const groups = Array.from({ length: 40 }, (_, i) => ({ collection: `Collection ${i + 1}`, count: 250 }));

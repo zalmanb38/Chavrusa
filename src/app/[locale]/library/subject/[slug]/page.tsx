@@ -5,7 +5,7 @@ import { fiveUpRowClass } from "@/lib/library/grid";
 import SectionNavBar, { BarLabel, barFrame, barItem } from "@/components/library/SectionNavBar";
 import BackLinks from "@/components/library/BackLinks";
 import { paginate } from "@/lib/library/browse";
-import { LEAD_WORK_IDS, PROMINENT_NAV_SUBJECTS, leadFirst, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
+import { PROMINENT_NAV_SUBJECTS, leadFirst, planSections, splitLabel, talmudKindOf, talmudKindsIn, talmudParam, selectTalmudKind, KETANOS_COLLECTION } from "@/lib/library/subjectnav";
 import { subjectNavLabels } from "@/lib/library/navlabels";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -152,26 +152,13 @@ export default async function SubjectPage({ params, searchParams }: Props) {
         {talmud ? (
           <nav aria-label={navLabels.talmud} dir={TORAH_ORDER_DIR} className="mt-6 flex flex-wrap justify-center gap-2">
             {talmudKinds.map((k) => (
-              <Link key={k} href={`/library/subject/${slug}${talmudParam(k) ? `?talmud=${talmudParam(k)}` : ""}`} aria-current={talmud === k ? "true" : undefined} className={`inline-flex min-h-11 items-center rounded-full border px-5 font-serif text-[18px] ${chipBase} ${talmud === k ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445]"}`}>
+              <Link key={k} href={`/library/subject/${slug}${talmudParam(k) ? `?talmud=${talmudParam(k)}` : ""}`} aria-current={talmud === k ? "true" : undefined} className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-5 font-serif text-[18px] ${chipBase} ${talmud === k ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445]"}`}>
                 <span lang="he">{k === "bavli" ? "תלמוד בבלי" : k === "yerushalmi" ? "תלמוד ירושלמי" : libraryCollection("he", KETANOS_COLLECTION)}</span>
-                {locale === "he" ? null : <bdi className="ms-2 text-[14px] opacity-80">{k === "bavli" ? "Talmud Bavli" : k === "yerushalmi" ? "Talmud Yerushalmi" : splitLabel(libraryCollection(locale, KETANOS_COLLECTION)).latin}</bdi>}
+                {locale === "he" ? null : <bdi className="text-[14px] opacity-80">{k === "bavli" ? "Talmud Bavli" : k === "yerushalmi" ? "Talmud Yerushalmi" : splitLabel(libraryCollection(locale, KETANOS_COLLECTION)).latin}</bdi>}
               </Link>
             ))}
           </nav>
         ) : null}
-        {category === "Halacha" && !q ? (() => {
-          const lead = inSubject.find((w) => LEAD_WORK_IDS.includes(w.id));
-          if (!lead) return null;
-          return (
-            <section aria-labelledby="start-here-h" className="mt-3 flex flex-wrap items-center gap-x-4 rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4">
-              <h2 id="start-here-h" className="font-serif text-[15px] text-[#55657c]">{t("startHereH")}</h2>
-              <Link href={`/library/${workSlug(lead)}`} className="inline-flex min-h-11 items-center gap-3 rounded-full border border-[#0e2445] px-5 font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
-                <span lang="he" dir="rtl" className="font-serif text-[19px]">{lead.hebrewTitle ?? lead.title}</span>
-                {locale === "he" ? null : <bdi className="text-[15px] opacity-80">{lead.title}</bdi>}
-              </Link>
-            </section>
-          );
-        })() : null}
         {hasCollections ? (
           <>
             {anchorMode ? (
@@ -217,15 +204,15 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             {groups.map((g, gi) => (
               <section key={g.collection ?? gi} id={g.collection ? planOf.get(g.collection)?.anchor : undefined} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={`scroll-mt-24 ${gi === 0 ? "" : "mt-6"}`}>
                 {g.collection ? (
-                  /* The first group sits directly under the section bar, which already names it: its heading is for screen readers only. */
-                  <div className={gi === 0 && hasCollections && !q ? "sr-only" : "mb-2 flex items-center"}>
+                  // Every collection is labelled, except Chumash opening the Tanach page: the section bar already names it (owner request).
+                  <div className={gi === 0 && g.collection === "Chumash" && !q ? "sr-only" : "mb-2 flex items-center"}>
                     <SectionRule id={`coll-${gi}`} title={(locale !== "he" && splitLabel(libraryCollection(locale, g.collection)).latin) || splitLabel(libraryCollection(locale, g.collection)).hebrew} />
                   </div>
                 ) : null}
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (
                   <ChumashEntries works={g.works} entries={learnEntries} locale={locale} opens={t("opens")} sr={t("sr")} />
                 ) : (
-                <ul dir={TORAH_ORDER_DIR} className={fiveUpRowClass()}>
+                <ul dir={TORAH_ORDER_DIR} className={fiveUpRowClass(g.works.length)}>
             {g.works.map((w) => {
               const titles = shortWorkTitles(w);
               return (
@@ -254,7 +241,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             ))}
           </div>
         )}
-        <p className="mt-6 text-[14.5px] text-slate-600">{t("showing", { shown: shownCount, total: anchorMode ? matched.length : scoped.length })}</p>
+        {shownCount < (anchorMode ? matched.length : scoped.length) ? <p className="mt-6 text-[14.5px] text-slate-600">{t("showing", { shown: shownCount, total: anchorMode ? matched.length : scoped.length })}</p> : null}
         {!anchorMode && pg.pages > 1 ? (
           // Real pages: every Sefer stays reachable however large the collection, and only one page of cards is ever rendered.
           <nav aria-label={t("pagesNav")} className="mt-4 flex flex-wrap items-center gap-2">

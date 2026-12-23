@@ -472,6 +472,19 @@ header nav details::details-content {
   display: none;
 }
 
+/* Compact mobile tab bar (phone widths only; see MobileTabBar.tsx). Its own
+   safe-area padding keeps the labels clear of the home indicator; the body
+   padding keeps page content and the footer from sitting underneath the
+   fixed bar. Both are no-ops from sm up, where the bar is hidden. */
+.mobile-tab-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (max-width: 639px) {
+  body:has(.mobile-tab-bar) {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Torah Library: navy header treatment. Scoped to pages that render the
    library wrapper, so the shared navigation keeps its markup, links and
    account controls everywhere else exactly as they are. */

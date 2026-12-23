@@ -265,7 +265,11 @@
     "start_halacha": "practical laws for daily life",
     "start_chassidus": "a first look at the inner dimension of Torah",
     "start_tehillim": "the Psalms, at your own pace",
-    "start_pirkeiAvos": "short ethical teachings, one chapter at a time"
+    "start_pirkeiAvos": "short ethical teachings, one chapter at a time",
+    "startHereTitle": "Not sure where to start?",
+    "startHereDaily": "A short daily seder",
+    "startHereParsha": "The weekly parsha",
+    "startHereBrowse": "I'll look through the list"
   },
   "ProfileSections": {
     "label": "Sections of your profile",
@@ -1059,7 +1063,9 @@
     "countryUnavailableHint": "Text messages aren't available for numbers in your country yet. We will email you instead.",
     "saving": "Saving…",
     "saved": "Saved",
-    "saveError": "Couldn't save that. Please try again."
+    "saveError": "Couldn't save that. Please try again.",
+    "remindersLabel": "Remind me before my learning sessions",
+    "remindersHint": "Sent by email before a confirmed session, using your time zone. Never on Shabbos or Yom Tov. Turn it off any time."
   },
   "Sms": {
     "connect_request": "Chavrusa Link: {name} would like to learn with you. {link} Reply STOP to stop.",

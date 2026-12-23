@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { refreshSessionCounts } from "@/lib/session-refresh";
 import { useFormatter, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import ErrorNote from "@/components/ErrorNote";
@@ -89,7 +90,10 @@ export default function MessageThread({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ requestId }),
         });
-        if (response.ok) router.refresh();
+        if (response.ok) {
+          router.refresh();
+          refreshSessionCounts();
+        }
       } catch {
         // Leave the badge for the next visit or newly arrived message.
       }
@@ -132,6 +136,7 @@ export default function MessageThread({
         setError(t("sendFailed"));
         unconfirmed.current = identity;
         router.refresh();
+        refreshSessionCounts();
         return;
       }
       setSent((prev) => [...prev, {
@@ -146,12 +151,14 @@ export default function MessageThread({
       unconfirmed.current = null;
       setBody("");
       router.refresh();
+      refreshSessionCounts();
     } catch {
       setError(t("sendFailed"));
       // The request may have reached the server before the connection
       // dropped. Reload the thread to find out.
       unconfirmed.current = identity;
       router.refresh();
+      refreshSessionCounts();
     } finally {
       sendInFlight.current = false;
       setSending(false);
@@ -227,7 +234,7 @@ export default function MessageThread({
           <button
             type="submit"
             disabled={sending || body.trim().length === 0}
-            className="bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-45"
+            className="min-h-11 bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:opacity-45"
           >
             {sending ? t("sending") : t("send")}
           </button>

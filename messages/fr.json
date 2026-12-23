@@ -265,7 +265,11 @@
     "start_halacha": "les lois pratiques du quotidien",
     "start_chassidus": "un premier regard sur la dimension intérieure de la Torah",
     "start_tehillim": "les Psaumes, à votre rythme",
-    "start_pirkeiAvos": "de courts enseignements éthiques, un chapitre à la fois"
+    "start_pirkeiAvos": "de courts enseignements éthiques, un chapitre à la fois",
+    "startHereTitle": "Vous ne savez pas par où commencer ?",
+    "startHereDaily": "Un court seder quotidien",
+    "startHereParsha": "La paracha de la semaine",
+    "startHereBrowse": "Je regarde la liste"
   },
   "ProfileSections": {
     "label": "Sections du profil",
@@ -1059,7 +1063,9 @@
     "countryUnavailableHint": "Les SMS ne sont pas encore disponibles pour les numéros de votre pays. Nous vous préviendrons par e-mail.",
     "saving": "Enregistrement…",
     "saved": "Enregistré",
-    "saveError": "Impossible d'enregistrer. Veuillez réessayer."
+    "saveError": "Impossible d'enregistrer. Veuillez réessayer.",
+    "remindersLabel": "Me rappeler mes séances d'étude",
+    "remindersHint": "Envoyé par e-mail avant une séance confirmée, selon votre fuseau horaire. Jamais pendant Chabbat ni les fêtes. Vous pouvez le désactiver à tout moment."
   },
   "Sms": {
     "connect_request": "Chavrusa Link: {name} souhaite étudier avec vous. {link} Répondez STOP pour arrêter.",

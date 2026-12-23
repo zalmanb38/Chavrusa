@@ -11,7 +11,7 @@ import { findWork, loadLibrary, workSlug } from "@/lib/library/data";
 import { languageName, numericRefLabel, sectionLabel, parseFormatFilter, stateQuery, subjectSlug, type LibraryState } from "@/lib/library/view";
 import BackLinks from "@/components/library/BackLinks";
 import { TORAH_ORDER_DIR } from "@/lib/library/direction";
-import { ROWS } from "@/lib/library/grid";
+import { rowsClass } from "@/lib/library/grid";
 import { orderChoices } from "@/lib/library/providers";
 import type { Classified } from "@/lib/library/classify";
 import orderTable from "@/content/library/commentary-order.json";
@@ -21,7 +21,7 @@ import ParshiyosIndex from "@/components/library/ParshiyosIndex";
 import { findParsha, parshaRange, parshiyosOf, scopeWithinParsha } from "@/lib/library/parshiyos";
 import { unitCopyKey, unitOf } from "@/lib/library/units";
 import { FormatIcon } from "@/components/library/ResultCard";
-import { dafKey } from "@/lib/library/reference";
+import { dafKey, toHebrewNumeral } from "@/lib/library/reference";
 import { buildWorkView } from "@/lib/library/workview";
 import type { Relevance } from "@/lib/library/types";
 import { perakimOf } from "@/lib/library/perakim";
@@ -399,7 +399,14 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 <>
                   <div className="flex-1">
                     <label htmlFor="perek" className="mb-1 block text-[13.5px] text-slate-700">{t("jumpPerek")}</label>
-                    <input id="perek" name="perek" type="number" inputMode="numeric" min={1} max={150} defaultValue={req && req.scheme === "numeric" ? req.parts[0] : undefined} autoComplete="off" className="min-h-11 w-full rounded-full border border-[#d9dee6] px-4 text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]" />
+                    <input id="perek" name="perek" type="number" inputMode="numeric" min={1} max={150} {...(perekChapters > 1 ? { list: "perek-options" } : {})} defaultValue={req && req.scheme === "numeric" ? req.parts[0] : undefined} autoComplete="off" className="min-h-11 w-full rounded-full border border-[#d9dee6] px-4 text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]" />
+                                      {perekChapters > 1 ? (
+                      <datalist id="perek-options">
+                        {Array.from({ length: perekChapters }, (_, i) => i + 1).map((n) => (
+                          <option key={n} value={String(n)} label={locale === "he" ? toHebrewNumeral(n) : undefined} />
+                        ))}
+                      </datalist>
+                    ) : null}
                   </div>
                   <div className="flex-1">
                     <label htmlFor="possuk" className="mb-1 block text-[13.5px] text-slate-700">{t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}</label>
@@ -426,7 +433,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </button>
             </div>
 
-            {perekChapters > 1 ? (
+            {perekChapters > 1 && !perekFields ? (
               <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5" open={perekOpen}>
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
                   <span>{t("jumpPerek")}</span>
@@ -496,7 +503,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <div className="mt-4" role="group" aria-label={t("secT")}>
                 {view.refStatus === "choose-section" ? (
                   <div role="status" className="mb-3 rounded-xl border border-dashed border-[#7a5713] bg-[#fbf3df] p-4">
-                    <p className="font-semibold text-[#6b4c10]">{t("secT")}</p>
+                    {view.sections.length > MANY ? null : <p className="font-semibold text-[#6b4c10]">{t("secT")}</p>}
                     <p className="mt-1 text-[15px] text-[#6b4c10]">{t("secB")}</p>
                   </div>
                 ) : view.sections.length > MANY ? null : (
@@ -553,14 +560,11 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 )}
                 {view.section && slugsAll && t.has("jumpPerek") ? (
                   <div className="mt-3" role="group" aria-label={t(sectionUnit)}>
-                    <p className="text-[14px] font-semibold text-[#0e2445]">
-                      <bdi>{sectionLabel(locale, view.section, LIVE.labels)}</bdi> · {t(sectionUnit)}
-                    </p>
                     {/* A Siman the source does not have (0) is not offered. */}
                     <SearchablePicker
                       grid
                       dir={TORAH_ORDER_DIR}
-                      label={t(sectionUnit)}
+                      label={`${sectionLabel(locale, view.section, LIVE.labels)} · ${t(sectionUnit)}`}
                       searchLabel={t("searchGo")}
                       items={Array.from({ length: slugsAll.list.find((s) => s.key === view.section)?.chapters ?? 0 }, (_, i) => String(i + 1)).filter((n) => sectionEntry?.chapters?.[Number(n) - 1] !== 0).map((n) => ({ href: `${base}${stateQuery(state, { ref: n })}`, label: n, current: perekNow === Number(n) }))}
                     />
@@ -568,11 +572,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 ) : null}
                 {halachos > 0 && t.has(unitKey) ? (
                   <div className="mt-3" role="group" aria-label={t(unitKey)}>
-                    <p className="text-[14px] font-semibold text-[#0e2445]">{t(sectionUnit)} <bdi>{perekNow}</bdi> · {t(unitKey)}</p>
                     <SearchablePicker
                       grid
                       dir={TORAH_ORDER_DIR}
-                      label={t(unitKey)}
+                      label={`${t(sectionUnit)} ${perekNow} · ${t(unitKey)}`}
                       searchLabel={t("searchGo")}
                       items={Array.from({ length: halachos }, (_, i) => `${perekNow}:${i + 1}`).map((ref) => ({ href: `${base}${stateQuery(state, { ref })}`, label: ref.split(":")[1], current: refRaw === ref }))}
                     />
@@ -675,7 +678,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {parshaItems.length + parshaMefarshim.length === 0 ? (
               <p className="mt-4 text-slate-700">{t("parshaNone")}</p>
             ) : (
-              <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>
+              <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(parshaItems.length + parshaMefarshim.length)}`}>
                 {orderRows(parshaItems).map((item) => (
                   <ResultCard saveSlot={saveSlot(item.resource)} work={work} locale={locale} compact key={item.resource.id} item={item} t={t} showBadge={false} blockedUntilEdition={view.blocked.has(item.resource.id)} />
                 ))}
@@ -720,7 +723,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
 
             {view.editionMatters ? (
               <div className="mt-3" role="group" aria-label={t("edT")}>
-                <p className="text-[14px] font-semibold text-[#0e2445]">{t("edT")}</p>
+                {view.editions.length > 4 ? null : <p className="text-[14px] font-semibold text-[#0e2445]">{t("edT")}</p>}
                 {view.editions.length > 4 ? (
                   <SearchablePicker
                     label={t("edT")}
@@ -805,7 +808,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                             {t(g.head)} {fullList.length > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: fullList.length })}</span> : null}
                           </h3>
                           <p className="mt-1 text-slate-700">{t(g.desc)}</p>
-                          <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>
+                          <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(list.length + (chabad ? 1 : 0) + (direct ? 1 : 0))}`}>
                             {/* Chabad.org is the preferred provider, so its direct link leads; then the stored cards (Chabad.org before Sefaria), then the Sefaria direct link. */}
                             {chabad ? <ResultCard work={work} locale={locale} compact key={chabad.resource.id} item={chabad} t={t} showBadge={false} note={t("directLink")} /> : null}
                             {list.map((item) => card({ item }))}
@@ -817,7 +820,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     })
                   ) : x.role === "commentary" || x.role === "targum" ? (
                     <>
-                      <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(roleEntries(x), x.role).shown.map(card)}</ul>
+                      <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(page(roleEntries(x), x.role).shown.length)}`}>{page(roleEntries(x), x.role).shown.map(card)}</ul>
                       {moreLink(x.role, `sec-${x.role}`, page(roleEntries(x), x.role).shown.length, x.entries.length)}
                     </>
                   ) : (
@@ -831,7 +834,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       })
                       .map((g, gi) => (
                       <div key={`${g.section ?? "whole"}${g.suffix}`} className={gi === 0 ? "" : "mt-4"}>
-                        {g.part ? <h3 className={g.part === "textWhole" ? "sr-only" : "mt-2 text-[13.5px] font-semibold text-[#55657c]"}>{t(g.part)}</h3> : null}
+                        {g.part ? <h3 className={g.part === "textWhole" || (g.part === "textParts" && g.items.length > MANY) ? "sr-only" : "mt-2 text-[13.5px] font-semibold text-[#55657c]"}>{t(g.part)}</h3> : null}
                         {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
                         {g.part === "textParts" && g.items.length > MANY ? (
                           <SearchablePicker
@@ -841,7 +844,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                             items={orderRows(g.items).map((i) => ({ href: i.resource.url, label: i.resource.title, external: true }))}
                           />
                         ) : null}
-                        <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.map((item) => card({ item }))}</ul>
+                        <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.length)}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.map((item) => card({ item }))}</ul>
                         {moreLink(`${x.role}-${g.section ?? "whole"}${g.suffix}`, `sec-${x.role}`, page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.length, g.items.length)}
                       </div>
                     ))
