@@ -64,6 +64,7 @@ export default async function NavBar() {
           learningLink={learningLink}
           aiLink={aiLink}
           adminLink={{ href: "/admin", label: t("admin") }}
+          attribution={Boolean(process.env.ATTRIBUTION_START)}
         />
       </nav>
     </header>

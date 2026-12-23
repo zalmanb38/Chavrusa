@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { loadNeedsCount } from "@/lib/in-app-notifications";
+import { mayBeNewRegistration } from "@/lib/attribution/server";
 import { aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
 
 /**
@@ -43,6 +44,8 @@ export async function GET() {
       unreadMessages: needs.unreadMessages ?? 0,
       needsCount: needs.count,
       aiOffered: aiChavrusaOffered(user.id),
+      // Whether this account may still need counting for advertising totals (false while they are switched off).
+      newAccount: mayBeNewRegistration(user.created_at, user.email_confirmed_at),
     },
     { headers: NO_STORE },
   );

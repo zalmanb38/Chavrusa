@@ -8,6 +8,7 @@ import LogoutButton from "./LogoutButton";
 import NavMenu from "./NavMenu";
 import NavLink from "./NavLink";
 import ThemeToggle from "./ThemeToggle";
+import AdTotals from "./AdTotals";
 import NotificationBell from "./NotificationBell";
 
 export interface SessionState {
@@ -16,9 +17,10 @@ export interface SessionState {
   unreadMessages: number;
   needsCount: number | null;
   aiOffered: boolean;
+  newAccount: boolean;
 }
 
-const ANON: SessionState = { signedIn: false, isAdmin: false, unreadMessages: 0, needsCount: 0, aiOffered: false };
+const ANON: SessionState = { signedIn: false, isAdmin: false, unreadMessages: 0, needsCount: 0, aiOffered: false, newAccount: false };
 
 /** A browser session exists only if Supabase's auth cookie does. Without it there is nobody to ask about. */
 export function hasAuthCookie(cookie: string): boolean {
@@ -50,6 +52,7 @@ export default function SessionNav({
   learningLink,
   aiLink,
   adminLink,
+  attribution = false,
 }: {
   anonLinks: { href: string; label: string }[];
   /** Browse, Requests: the Requests link carries the unread badge. */
@@ -60,6 +63,8 @@ export default function SessionNav({
   learningLink: { href: string; label: string } | null;
   aiLink: { href: string; label: string } | null;
   adminLink: { href: string; label: string };
+  /** Advertising totals are switched on (ATTRIBUTION_START is set). */
+  attribution?: boolean;
 }) {
   const t = useTranslations("Nav");
   const pathname = usePathname();
@@ -76,7 +81,8 @@ export default function SessionNav({
     }
     inflight.current = true;
     try {
-      const res = await fetch("/api/session", { cache: "no-store", credentials: "same-origin" });
+      // A stalled answer must not leave the header hidden: give up after 5 seconds and show the signed-out links.
+      const res = await fetch("/api/session", { cache: "no-store", credentials: "same-origin", signal: AbortSignal.timeout(5000) });
       const body = res.ok ? await res.json() : null;
       setSession(body?.signedIn ? { ...ANON, ...body } : ANON);
     } catch {
@@ -149,6 +155,7 @@ export default function SessionNav({
 
   return (
     <>
+      {attribution && <AdTotals newAccount={session.newAccount} />}
       <div className="nav-bar-row hidden items-center gap-6 xl:flex 2xl:gap-8" data-nav-session>
         {renderLinks()}
         {signedIn ? <NotificationBell count={session.needsCount} /> : null}

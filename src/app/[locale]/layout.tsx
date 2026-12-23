@@ -9,8 +9,6 @@ import { getTranslations } from "next-intl/server";
 import { routing, isRtl, type Locale } from "@/i18n/routing";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
-import AdTotalsSession from "@/components/AdTotalsSession";
-import { attributionStart } from "@/lib/attribution/server";
 import { SITE_URL } from "@/lib/site";
 import { OG_LOCALES, SHARE_IMAGE, SITE_NAME } from "@/lib/seo";
 
@@ -150,7 +148,6 @@ export default async function LocaleLayout({
               the contact link to appeal, and the legal pages stay
               reachable from every page for Google's OAuth review. */}
           <Footer />
-          {attributionStart() && <AdTotalsSession />}
         </NextIntlClientProvider>
       </body>
     </html>

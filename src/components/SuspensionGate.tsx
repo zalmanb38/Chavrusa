@@ -3,7 +3,7 @@ import ContactForm from "@/components/ContactForm";
 import YourDataCard from "@/components/learning/YourDataCard";
 import MessageScreen from "@/components/MessageScreen";
 import { learningStorageState } from "@/lib/learning-center/server";
-import { getRequestAuth } from "@/lib/supabase/request-auth";
+import { isSuspendedMember } from "@/lib/supabase/active-member";
 
 /**
  * Wraps every member area. A suspended account is shown the suspension
@@ -14,13 +14,7 @@ import { getRequestAuth } from "@/lib/supabase/request-auth";
  * member's writes regardless of what any page renders.
  */
 export default async function SuspensionGate({ children }: { children: React.ReactNode }) {
-  const { supabase, user } = await getRequestAuth();
-  let suspended = false;
-  if (user) {
-    const { data: profile } = await supabase.from("profiles").select("suspended").eq("id", user.id).maybeSingle();
-    suspended = profile?.suspended ?? false;
-  }
-  if (!suspended) return <>{children}</>;
+  if (!(await isSuspendedMember())) return <>{children}</>;
 
   const t = await getTranslations("Common");
   const tContact = await getTranslations("Contact");

@@ -13,20 +13,39 @@ test("the shared layout and header never read the session or cookies", () => {
   }
 });
 
-test("every member area is wrapped in the suspension gate", () => {
+test("every member area lives in the (member) route group, which applies the suspension gate by default", () => {
+  const group = read("src/app/[locale]/(member)/layout.tsx");
+  assert.match(group, /<SuspensionGate>/);
   for (const seg of ["admin", "ai-chavrusa", "browse", "confirm-age", "email-change", "learning", "matches", "notifications", "profile", "requests"]) {
-    const f = `src/app/[locale]/${seg}/layout.tsx`;
-    assert.ok(existsSync(new URL("../" + f, import.meta.url)), `${seg} has a layout`);
-    assert.match(read(f), /<SuspensionGate>/, seg);
+    assert.ok(existsSync(new URL(`../src/app/[locale]/(member)/${seg}`, import.meta.url)), `${seg} is in the group`);
+    assert.ok(!existsSync(new URL(`../src/app/[locale]/${seg}`, import.meta.url)), `${seg} is not outside it`);
   }
   const gate = read("src/components/SuspensionGate.tsx");
-  assert.match(gate, /getRequestAuth/);
-  assert.match(gate, /suspended/);
+  assert.match(gate, /isSuspendedMember/);
+});
+
+test("pages that read other members' data stop before fetching anything when the account is suspended", () => {
+  for (const f of ["browse", "requests", "matches/[id]", "notifications", "profile", "profile/history"]) {
+    const page = read(`src/app/[locale]/(member)/${f}/page.tsx`);
+    const guard = page.indexOf("if (await isSuspendedMember()) return null;");
+    assert.ok(guard > 0, `${f} checks suspension`);
+    assert.ok(guard < page.indexOf("getRequestAuth()", guard) || !page.includes("getRequestAuth()", guard), `${f} checks before reading`);
+  }
+});
+
+test("advertising totals are decided in the browser, so the layout never reads the session", () => {
+  assert.doesNotMatch(layout, /attributionStart|AdTotals/);
+  assert.match(read("src/components/SessionNav.tsx"), /<AdTotals newAccount=\{session\.newAccount\}/);
+  assert.match(read("src/app/api/session/route.ts"), /newAccount: mayBeNewRegistration/);
+});
+
+test("the header gives up on a stalled session answer", () => {
+  assert.match(read("src/components/SessionNav.tsx"), /AbortSignal\.timeout\(5000\)/);
 });
 
 test("member pages still check the session themselves", () => {
   for (const seg of ["profile", "requests", "notifications", "admin"]) {
-    const page = read(`src/app/[locale]/${seg}/page.tsx`);
+    const page = read(`src/app/[locale]/(member)/${seg}/page.tsx`);
     assert.match(page, /getRequestAuth|requireAdmin|redirect\(/, seg);
   }
 });
