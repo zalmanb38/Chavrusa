@@ -23,6 +23,7 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 - Further Gemara Yerushalmi, Mishnah and Midrash navigation.
 - 4-6 times weekly frequency: approved in principle; needs the exact database migration reviewed before anything is applied.
 - Admin-page audit.
+- Found in the 23 Dec reconciliation (live defects, not yet fixed): first section heading hidden on subject pages; publisher still repeated on cards; picker labels printed twice; "Start here" still on Halacha; Bavli/Yerushalmi labels run together; subject-page banners not compacted; generic reference boxes; Tanach, Mishnah and Gemara selectors not built.
 
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
