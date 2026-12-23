@@ -25,6 +25,7 @@ export const OG_LOCALES: Record<Locale, string> = {
   he: "he_IL",
   fr: "fr_FR",
   es: "es_ES",
+  yi: "yi_US",
 };
 
 export const SITE_NAME = "Chavrusa Link";
