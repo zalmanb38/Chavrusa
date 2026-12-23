@@ -7400,17 +7400,133 @@
    "fp": "1b711937f837ece2",
    "label": "YouTube: Shaar Ruach HaKodesh with Rav Shaked Bohadana"
   },
+  "R10428": {
+   "fp": "4ce6e78e8dcebcc5",
+   "label": "HebrewBooks: Siddur Im Dach, part 1 (HebrewBooks, 2019 edition)"
+  },
+  "R10429": {
+   "fp": "13d51b57fd0c25ea",
+   "label": "HebrewBooks: Siddur Im Dach, part 2 (HebrewBooks, 2019 edition)"
+  },
   "R1043": {
    "fp": "e72373a8ee52b5f7",
    "label": "Sefaria: Tosafot Rid on Bavli Moed Katan"
+  },
+  "R10430": {
+   "fp": "9a125bf252dc97b6",
+   "label": "HebrewBooks: Derech Chaim of the Mitteler Rebbe (HebrewBooks, 2013 edition)"
+  },
+  "R10431": {
+   "fp": "5e26ddaa4a346a0b",
+   "label": "HebrewBooks: Derech Chaim of the Mitteler Rebbe, early printing (HebrewBooks, Kapust)"
+  },
+  "R10432": {
+   "fp": "7fde7f611d3a2d45",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Alef, to Ahavah VeYirah (HebrewBooks)"
+  },
+  "R10433": {
+   "fp": "1385f177d2195c60",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Gimel (HebrewBooks)"
+  },
+  "R10434": {
+   "fp": "e510398e7d999ff4",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Ches, to Chochmah (HebrewBooks)"
+  },
+  "R10435": {
+   "fp": "3e58c533ed7ccbf7",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Yud, Yosef to Yaakov (HebrewBooks)"
+  },
+  "R10436": {
+   "fp": "0054e35b89b9eecf",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Kaf and Lamed (HebrewBooks)"
+  },
+  "R10437": {
+   "fp": "69d41cf7aafb5712",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Mem, Mitzvos to Matanah (HebrewBooks)"
+  },
+  "R10438": {
+   "fp": "26dfd09b28b3712f",
+   "label": "HebrewBooks: Piskei Dinim of the Tzemach Tzedek, volume 1 (HebrewBooks)"
+  },
+  "R10439": {
+   "fp": "b98570146db8fc0e",
+   "label": "HebrewBooks: Hemshech Vekacha 5637 (HebrewBooks, Toras Shmuel 5637, volume 2)"
   },
   "R1044": {
    "fp": "4ae8c5abc5f9fec8",
    "label": "Sefaria: Chidushei Agadot on Bavli Chagigah"
   },
+  "R10440": {
+   "fp": "ee4d4f1fdd86f5d8",
+   "label": "HebrewBooks: Hemshech Samech Vov (HebrewBooks, 1991 edition)"
+  },
+  "R10441": {
+   "fp": "e79e0b434b5ed684",
+   "label": "HebrewBooks: Sefer HaMaamarim 5666, with Hemshech Samech Vov (HebrewBooks)"
+  },
+  "R10442": {
+   "fp": "10b0d39dc41d98a6",
+   "label": "HebrewBooks: Kuntres Haavodah of the Rebbe Rashab (HebrewBooks)"
+  },
+  "R10443": {
+   "fp": "93a2f7f37c08157c",
+   "label": "HebrewBooks: Tzafnas Paneach on the Rambam, volumes 1 and 2 (HebrewBooks)"
+  },
+  "R10444": {
+   "fp": "69fd1c7d70f3fbd7",
+   "label": "HebrewBooks: Tzafnas Paneach, volume 3 (HebrewBooks)"
+  },
+  "R10445": {
+   "fp": "cc889ff28e630d19",
+   "label": "HebrewBooks: Tzafnas Paneach on Hilchos Terumos of the Rambam (HebrewBooks)"
+  },
+  "R10446": {
+   "fp": "ac5383c89d493f96",
+   "label": "HebrewBooks: Tzafnas Paneach on the Rambam (HebrewBooks, Dvinsk 1930)"
+  },
+  "R10447": {
+   "fp": "76b7adaafee22aa1",
+   "label": "HebrewBooks: Ateres Rosh of the Mitteler Rebbe, early printing (HebrewBooks)"
+  },
+  "R10448": {
+   "fp": "3aee84fc0687ee80",
+   "label": "OU Torah: Unesaneh Tokef with Rabbi Dr. Aaron Adler"
+  },
+  "R10449": {
+   "fp": "d4405b9498484ad7",
+   "label": "Chabad.org: The Story of 'Unesaneh Tokef' with Pamela Brenner"
+  },
   "R1045": {
    "fp": "252266309bd065da",
    "label": "Sefaria: Chidushei Halachot on Bavli Chagigah"
+  },
+  "R10450": {
+   "fp": "62b8c4b052053a8f",
+   "label": "Chabad.org: Behind the 'Shalom Aleichem' Song with Rabbi Pinchas Taylor"
+  },
+  "R10451": {
+   "fp": "fb5400f77accbf14",
+   "label": "OU Torah: Anim Zemiros with Rabbi Dr. Aaron Adler, part 1"
+  },
+  "R10452": {
+   "fp": "da487c45aed9590f",
+   "label": "OU Torah: Anim Zemiros with Rabbi Dr. Aaron Adler, part 2"
+  },
+  "R10453": {
+   "fp": "0a986a6d6ba8e583",
+   "label": "OU Torah: Yedid Nefesh with Rabbi Dr. Aaron Adler"
+  },
+  "R10454": {
+   "fp": "946f37ce4e03fb21",
+   "label": "OU Torah: Akdamus with Rabbi Dr. Aaron Adler"
+  },
+  "R10455": {
+   "fp": "affb17c15be19175",
+   "label": "OU Torah: Lecha Dodi with Rabbi Dr. Aaron Adler, part 1"
+  },
+  "R10456": {
+   "fp": "baa65745402af799",
+   "label": "OU Torah: Lecha Dodi with Rabbi Dr. Aaron Adler, part 2"
   },
   "R1046": {
    "fp": "abcc6c56161f74f4",
