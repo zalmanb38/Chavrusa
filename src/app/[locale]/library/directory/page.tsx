@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SectionRule from "@/components/library/SectionRule";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import BackLinks from "@/components/library/BackLinks";
@@ -52,7 +53,7 @@ export default async function DirectoryPage({ params, searchParams }: Props) {
         <div className="mt-6 space-y-8">
           {groups.map((g) => (
             <section key={g.subject ?? "general"} aria-labelledby={`dirs-${g.subject ?? "general"}`}>
-              <h2 id={`dirs-${g.subject ?? "general"}`} className="font-serif text-2xl text-[#0e2445]">{g.subject ? libraryCategory(locale, g.subject) : t("dirGeneral")}</h2>
+              <div className="flex items-center"><SectionRule id={`dirs-${g.subject ?? "general"}`} title={g.subject ? libraryCategory(locale, g.subject) : t("dirGeneral")} /></div>
               <div className="mt-3">
                 <DirectoryList entries={g.entries} locale={locale} flat labels={{ kinds: {}, partner: t("dirPartner"), opens: t("opens"), sr: t("sr"), headingLevel: "h3" }} />
               </div>

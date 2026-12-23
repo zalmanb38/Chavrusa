@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import BannerTitle from "@/components/library/BannerTitle";
+import SectionRule from "@/components/library/SectionRule";
 import { notFound, permanentRedirect } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import ResultCard from "@/components/library/ResultCard";
@@ -326,7 +328,18 @@ export default async function WorkPage({ params, searchParams }: Props) {
   return (
     <div className="library-parchment pb-16">
       <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
-        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <BackLinks tone="dark"
+          label="breadcrumb"
+          className="mb-1 sm:absolute sm:start-10 sm:top-0 sm:mb-0 lg:start-14"
+          items={[
+            { href: "/library", label: t("crumbLib") },
+            locale === "he"
+              ? { href: `/library/subject/${subjectSlug(work.category)}`, label: libraryCategory("he", work.category) }
+              : { href: `/library/subject/${subjectSlug(work.category)}`, hebrew: libraryCategory("he", work.category), label: libraryCategory(locale, work.category) },
+            ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
+          ]}
+        />
           {hero.kicker && locale !== "he" ? (
             <p className="text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-[#e8cd8a]">
               <bdi>{hero.kicker.en}</bdi>
@@ -334,16 +347,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <bdi dir="rtl">{hero.kicker.he}</bdi>
             </p>
           ) : null}
-          <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-0 text-center">
-            <h1 className="font-serif text-3xl leading-tight" dir={locale === "he" ? "rtl" : "ltr"}>
-              <bdi>{hero.primary}</bdi>
-            </h1>
-            {hero.secondary && locale !== "he" ? (
-              <p className="text-[20px] text-[#e8cd8a]">
-                <bdi>{hero.secondary}</bdi>
-              </p>
-            ) : null}
-          </div>
+          <BannerTitle locale={locale} titles={[hero.primary, hero.secondary]} />
           {refLine ? (
             <p className="text-center text-[15px] text-[#e8cd8a]">
               <bdi>{refLine.latin}</bdi>
@@ -356,7 +360,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             </p>
           ) : null}
           {lc && saveLabels ? (
-            <div className="mt-2 flex flex-wrap items-start justify-center gap-2">
+            <div className="mt-2 flex flex-wrap items-start justify-center gap-2 sm:absolute sm:end-10 sm:top-0 sm:mt-0 lg:end-14">
               <SaveControl variant="hero" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
               {bookmarkScope && lc.signedIn ? (
                 <SaveControl variant="hero" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
@@ -633,17 +637,6 @@ export default async function WorkPage({ params, searchParams }: Props) {
           </form>
         ) : null}
 
-        <BackLinks
-          label="breadcrumb"
-          className={view.box ? "mt-4" : "mt-6"}
-          items={[
-            { href: "/library", label: t("crumbLib") },
-            locale === "he"
-              ? { href: `/library/subject/${subjectSlug(work.category)}`, label: libraryCategory("he", work.category) }
-              : { href: `/library/subject/${subjectSlug(work.category)}`, hebrew: libraryCategory("he", work.category), label: libraryCategory(locale, work.category) },
-            ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
-          ]}
-        />
 
         {parshiyos.length > 0 ? <ParshiyosIndex parshiyos={parshiyos} base={base} locale={locale} heading={t("parshiyotH")} selected={parshaSel?.slug ?? null} /> : null}
 
@@ -763,13 +756,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
               const byRelevance = req && (x.role === "main" || x.role === "additional");
               return (
                 <details key={x.role} id={`sec-${x.role}`} open={openRole(x.role)} className="group mt-4 scroll-mt-20">
-                  <summary dir="rtl" className="flex min-h-11 cursor-pointer list-none items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
-                    <h2 id={`sec-${x.role}-h`} className="flex flex-1 items-center gap-3 font-serif text-[21px] font-bold text-[#0e2445]">
-                      <span lang="he">{libraryCopy("he")(ROLE_HEADING[x.role])}</span>
-                      <span aria-hidden="true" className="h-px flex-1 bg-[rgba(196,143,42,.55)]" />
-                      {roleCount(x) > 0 ? <span dir={dir} className="font-sans text-[13px] font-normal text-slate-600">{t("resCount", { count: roleCount(x) })}</span> : null}
-                      {locale === "he" ? null : <bdi dir="ltr" className="text-[15px] font-normal text-[#55657c]">{t(ROLE_HEADING[x.role])}</bdi>}
-                    </h2>
+                  <summary dir={dir} className="flex min-h-11 cursor-pointer list-none items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+                    <SectionRule id={`sec-${x.role}-h`} title={t(ROLE_HEADING[x.role])} count={roleCount(x) > 0 ? t("resCount", { count: roleCount(x) }) : null} />
                     <span aria-hidden="true" className="text-[14px] text-slate-600 transition-transform group-open:rotate-180">▾</span>
                   </summary>
                   {byRelevance ? (
@@ -815,7 +803,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       })
                       .map((g, gi) => (
                       <div key={`${g.section ?? "whole"}${g.suffix}`} className={gi === 0 ? "" : "mt-4"}>
-                        {g.part ? <h3 className="mt-2 text-[13.5px] font-semibold text-[#55657c]">{t(g.part)}</h3> : null}
+                        {g.part ? <h3 className={g.part === "textWhole" ? "sr-only" : "mt-2 text-[13.5px] font-semibold text-[#55657c]"}>{t(g.part)}</h3> : null}
                         {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
                         <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.map((item) => card({ item }))}</ul>
                         {moreLink(`${x.role}-${g.section ?? "whole"}${g.suffix}`, `sec-${x.role}`, page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.length, g.items.length)}

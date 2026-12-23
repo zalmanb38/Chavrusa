@@ -1,4 +1,6 @@
 import { TORAH_ORDER_DIR } from "@/lib/library/direction";
+import BannerTitle from "@/components/library/BannerTitle";
+import SectionRule from "@/components/library/SectionRule";
 import { fiveUpRowClass } from "@/lib/library/grid";
 import SectionNavBar, { BarLabel, barFrame, barItem } from "@/components/library/SectionNavBar";
 import BackLinks from "@/components/library/BackLinks";
@@ -111,17 +113,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   return (
     <div className="library-parchment pb-16" data-anchor-nav>
       <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
-        <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-          <h1 className="flex flex-wrap items-baseline justify-center gap-x-4 text-center font-serif">
-            {locale === "he" ? (
-              <span className="block text-3xl">{subject}</span>
-            ) : (
-              <>
-                <span lang="he" dir="rtl" className="block text-3xl">{libraryCategory("he", category)}</span>
-                <span className="block text-[20px] text-[#e8cd8a]">{subject}</span>
-              </>
-            )}
-          </h1>
+        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+          <BackLinks tone="dark" label="breadcrumb" className="sm:absolute sm:start-10 sm:top-0 lg:start-14" items={[{ href: "/library", label: t("crumbLib") }]} />
+          <BannerTitle locale={locale} titles={[libraryCategory("he", category), locale === "he" ? null : subject]} />
           <p className="mt-1 text-center text-[14px] text-[#e8cd8a]">{t("sefCount", { count: inSubject.length })}</p>
           <form action={`/${locale}/library/subject/${slug}`} method="get" role="search" className="mx-auto mt-2 flex max-w-xl gap-2">
             <label htmlFor="subject-q" className="sr-only">
@@ -143,16 +137,14 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               {t("searchGo")}
             </button>
           </form>
-          <BackLinks tone="dark" align="center" label="breadcrumb" className="mt-2" items={[{ href: "/library", label: t("crumbLib") }]} />
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
         {category === "Gemara" && !q && !talmud ? (
-          <p className="mt-6 text-center font-serif text-[#0e2445]">
-            <span lang="he" className="text-[24px] font-bold">תלמוד בבלי</span>
-            {locale === "he" ? null : <bdi className="ms-3 text-[18px] text-[#55657c]">Talmud Bavli</bdi>}
-          </p>
+          <div className="mt-6 flex items-center">
+            <SectionRule title={locale === "he" ? "תלמוד בבלי" : "Talmud Bavli"} />
+          </div>
         ) : null}
         {talmud ? (
           <nav aria-label={navLabels.talmud} dir={TORAH_ORDER_DIR} className="mt-6 flex flex-wrap justify-center gap-2">
@@ -222,10 +214,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             {groups.map((g, gi) => (
               <section key={g.collection ?? gi} id={g.collection ? planOf.get(g.collection)?.anchor : undefined} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={`scroll-mt-24 ${gi === 0 ? "" : "mt-6"}`}>
                 {g.collection ? (
-                  <div dir="rtl" className="mb-2 flex items-center gap-3">
-                    <h2 id={`coll-${gi}`} lang="he" className="font-serif text-[21px] font-bold text-[#0e2445]">{splitLabel(libraryCollection(locale, g.collection)).hebrew}</h2>
-                    <span aria-hidden="true" className="h-px flex-1 bg-[rgba(196,143,42,.55)]" />
-                    {locale !== "he" && splitLabel(libraryCollection(locale, g.collection)).latin ? <bdi dir="ltr" className="text-[15px] text-[#55657c]">{splitLabel(libraryCollection(locale, g.collection)).latin}</bdi> : null}
+                  /* The first group sits directly under the section bar, which already names it: its heading is for screen readers only. */
+                  <div className={gi === 0 && hasCollections && !q ? "sr-only" : "mb-2 flex items-center"}>
+                    <SectionRule id={`coll-${gi}`} title={(locale !== "he" && splitLabel(libraryCollection(locale, g.collection)).latin) || splitLabel(libraryCollection(locale, g.collection)).hebrew} />
                   </div>
                 ) : null}
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (

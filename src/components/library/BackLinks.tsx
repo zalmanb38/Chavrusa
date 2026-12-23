@@ -1,4 +1,4 @@
-// "Back" navigation shown directly beneath the search / reference controls: clear, tappable pills rather than a small breadcrumb.
+// "Back" navigation at the upper start corner of the Library banner (owner, 22 December): clear, tappable pills rather than a small breadcrumb.
 // Torah Library first, then the subject, then (for a commentary or similar) the parent Sefer. The current page is not repeated.
 import { Link } from "@/i18n/navigation";
 

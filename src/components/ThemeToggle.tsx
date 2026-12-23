@@ -54,7 +54,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
       type="button"
       onClick={toggle}
       aria-label={label}
-      title={label}
+      data-tip={label}
       className={`theme-toggle inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-border ${className}`}
     >
       {dark ? (

@@ -27,7 +27,6 @@ import CardMenu from "@/components/CardMenu";
  */
 export default function SuggestedCard({
   suggestion,
-  rank,
   topic,
   currentUserId,
   connectStatus,
@@ -38,8 +37,6 @@ export default function SuggestedCard({
   viewerTopics,
 }: {
   suggestion: Suggestion;
-  /** Position inside its subject section, counted from 1. */
-  rank: number;
   /** The section's subject, so the strip can lead with it. */
   topic: string;
   currentUserId: string;
@@ -82,21 +79,9 @@ export default function SuggestedCard({
     // this used to carry cost 200px of every row to two buttons and left
     // the same person repeated down a single column of a wide screen.
     <li
-      className={`royal-card flex flex-col px-5 py-4 ${className}`}
+      className={`royal-card flex flex-col gap-3 px-4 py-4 ${className}`}
     >
-      <div className="flex items-start gap-3">
-        {/* The gold numeral: "gold — rules, numerals, ornament". It gives
-            each card a visible start, which is what keeps three of them
-            in a row from reading as one block of text. Beside the photo
-            now rather than in a column of its own, which a card three to
-            a row cannot spare. */}
-        <p
-          className="w-3 pt-0.5 text-[13px] leading-none font-semibold text-brass"
-          aria-hidden
-        >
-          {rank}
-        </p>
-
+      <div className="flex items-center gap-3">
         {photoUrl ? (
           /* Signed Supabase URLs are short-lived and host-specific, so
              they don't fit next/image's remotePatterns model. */
@@ -104,14 +89,13 @@ export default function SuggestedCard({
           <img
             src={photoUrl}
             alt=""
-            className="size-14 shrink-0 rounded-2xl object-cover"
+            className="size-12 shrink-0 rounded-xl object-cover"
           />
         ) : (
-          <PhotoPlaceholder className="size-14 shrink-0" />
+          <PhotoPlaceholder className="size-12 shrink-0" />
         )}
 
-      <div className="flex min-w-0 flex-col gap-3">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
           <h3 className="text-[17px] leading-tight font-semibold">
             <button
               type="button"
@@ -133,6 +117,7 @@ export default function SuggestedCard({
               answers a question nobody asked and reads as "don't bother".
               (Zalman, 1 Dec 2026.) */}
         </div>
+      </div>
 
         <FitStrip cells={suggestion.cells} leadTopic={topic} compact />
 
@@ -145,7 +130,7 @@ export default function SuggestedCard({
             info" says everything else about them, without leaving the
             page. Report and Block sit behind the menu, the same as on
             Browse. */}
-        <div className="mt-1 flex items-center gap-3">
+        <div className="mt-auto flex items-center gap-3 border-t border-border pt-3">
           {connect}
 
           <button
@@ -165,8 +150,6 @@ export default function SuggestedCard({
             />
           </CardMenu>
         </div>
-      </div>
-      </div>
 
       {detailsOpen && (
         <ProfileDialog

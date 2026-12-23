@@ -1,5 +1,6 @@
 import { loadNeedsCount } from "@/lib/in-app-notifications";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -61,6 +62,7 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: "Chavrusa Link",
     description,
+    appleWebApp: { capable: true, title: "Chavrusa", statusBarStyle: "default" },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
@@ -77,6 +79,16 @@ export async function generateMetadata({
     },
   };
 }
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#14191f" },
+  ],
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -157,6 +169,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans">
+        <ServiceWorkerRegister />
         <NextIntlClientProvider locale={locale as Locale}>
           <a href="#main-content" className="skip-link">
             {tNav("skipToContent")}

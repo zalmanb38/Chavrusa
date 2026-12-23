@@ -110,11 +110,7 @@ export default function ProfileDialog({
   }, [onClose]);
 
   // "Label — the only chrome voice": small, wide tracking, uppercase.
-  const labelClass = "text-[13px] tracking-[0.14em] text-muted uppercase";
-  // Reused rather than a new string: the profile form already calls an
-  // unanswered question this, in all four languages.
-  const unanswered = tProfile("levelUnset");
-
+  const labelClass = "text-[12px] tracking-[0.12em] text-muted uppercase";
   const topics = topicLabels(profile.topics, profile.topic_other, locale);
   const place = formatLocation(profile, (code) => tLocation(`country_${code}`));
   const storedAge = visibleAgeRange(profile);
@@ -133,36 +129,21 @@ export default function ProfileDialog({
     .filter(Boolean)
     .join(" · ");
 
-  // Order follows the questions people ask each other: what level, how
-  // old, what you'd speak, what the text is in, how you'd meet, when,
-  // and anything they added themselves.
-  const rows: { label: string; value: string }[] = [
-    {
-      label: tProfile("learningLevel"),
-      value: profile.level ? tProfile(levelMessageKey[profile.level]) : "",
-    },
-    {
-      label: tProfile("ageRange"),
-      value: storedAge ? ageRangeLabel(storedAge, tProfile) : "",
-    },
-    {
-      label: tProfile("languagesShort"),
-      value: languageList(profile.languages),
-    },
-    {
-      label: tProfile("studyLanguages"),
-      value: languageList(profile.study_languages),
-    },
-    {
-      label: tProfile("learningPreference"),
-      value: tProfile(preferenceListKey[profile.preference as Preference]),
-    },
-    { label: tSuggested("dimWhen"), value: when },
-    {
-      label: tProfile("availability"),
-      value: profile.availability?.trim() ?? "",
-    },
-  ];
+  // Two groups, in the order people ask: what they learn and in what, then how and when you would meet.
+  // Only answered questions are listed; a blank is left out rather than filled with a placeholder.
+  const groups: { label: string; value: string }[][] = [
+    [
+      { label: tProfile("learningLevel"), value: profile.level ? tProfile(levelMessageKey[profile.level]) : "" },
+      { label: tProfile("studyLanguages"), value: languageList(profile.study_languages) },
+      { label: tProfile("languagesShort"), value: languageList(profile.languages) },
+      { label: tProfile("ageRange"), value: storedAge ? ageRangeLabel(storedAge, tProfile) : "" },
+    ],
+    [
+      { label: tProfile("learningPreference"), value: tProfile(preferenceListKey[profile.preference as Preference]) },
+      { label: tSuggested("dimWhen"), value: when },
+      { label: tProfile("availability"), value: profile.availability?.trim() ?? "" },
+    ],
+  ].map((group) => group.filter((row) => row.value));
 
   return (
     <div
@@ -174,7 +155,7 @@ export default function ProfileDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledById}
-        className="relative my-auto flex w-full max-w-[680px] flex-col gap-5 border border-border bg-background p-5 sm:p-7"
+        className="royal-card relative my-auto flex w-full max-w-[560px] flex-col gap-3 bg-background p-4 sm:p-5"
         onClick={(event) => event.stopPropagation()}
       >
         <button
@@ -204,16 +185,16 @@ export default function ProfileDialog({
             <img
               src={photoUrl}
               alt=""
-              className="size-20 shrink-0 rounded-2xl object-cover"
+              className="size-14 shrink-0 rounded-xl object-cover"
             />
           ) : (
-            <PhotoPlaceholder className="size-20 shrink-0" />
+            <PhotoPlaceholder className="size-14 shrink-0" />
           )}
 
           <div className="flex min-w-0 flex-col gap-1">
             <h2
               id={labelledById}
-              className="text-[27px] leading-tight font-semibold"
+              className="text-[22px] leading-tight font-semibold"
             >
               <UserText>{name}</UserText>
             </h2>
@@ -232,9 +213,10 @@ export default function ProfileDialog({
         {/* Subjects first and across the full width — they are what
             somebody opened this to check — with both names, which the
             card no longer has room for. */}
-        <div className="flex flex-col gap-1.5 border-t border-border pt-4">
+        {topics.length > 0 || profile.topic_detail?.trim() ? (
+        <div className="flex flex-col gap-1.5 border-t border-border pt-3">
           <span className={labelClass}>{tProfile("topicsShort")}</span>
-          {topics.length > 0 ? (
+          {topics.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {topics.map((topic) => (
                 <span
@@ -245,8 +227,6 @@ export default function ProfileDialog({
                 </span>
               ))}
             </div>
-          ) : (
-            <span className="text-[15px] text-neutral-400">{unanswered}</span>
           )}
           {/* Directly under the tags rather than in the labelled grid
               below: it qualifies the subjects, and as its own row it
@@ -258,38 +238,31 @@ export default function ProfileDialog({
             </p>
           )}
         </div>
+        ) : null}
 
-        {/*
-          Every answer, labelled, including the ones they left blank.
-          A field shown as "Not specified" says something a missing row
-          cannot: that it was asked and not answered, which is worth
-          knowing before writing to somebody.
-        */}
-        <dl className="grid gap-x-8 gap-y-4 border-t border-border pt-4 sm:grid-cols-2">
-          {rows.map(({ label, value }) => (
-            <div key={label} className="flex flex-col gap-0.5">
-              <dt className={labelClass}>{label}</dt>
-              <dd
-                className={`text-[15px] leading-snug ${
-                  value ? "text-foreground" : "text-neutral-400"
-                }`}
-              >
-                <UserText>{value || unanswered}</UserText>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {groups.map((rows) =>
+          rows.length > 0 ? (
+            <dl key={rows[0].label} className="grid gap-x-6 gap-y-2 border-t border-border pt-3 sm:grid-cols-2">
+              {rows.map(({ label, value }) => (
+                <div key={label} className="flex flex-col">
+                  <dt className={labelClass}>{label}</dt>
+                  <dd className="text-[15px] leading-snug">
+                    <UserText>{value}</UserText>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : null,
+        )}
 
-        <div className="flex flex-col gap-1.5 border-t border-border pt-4">
-          <span className={labelClass}>{tProfile("blurb")}</span>
-          {profile.blurb?.trim() ? (
+        {profile.blurb?.trim() ? (
+          <div className="flex flex-col gap-1 border-t border-border pt-3">
+            <span className={labelClass}>{tProfile("blurb")}</span>
             <p className="border-s-2 border-brass ps-3 text-[15px] leading-relaxed text-muted italic">
               <UserText>{profile.blurb}</UserText>
             </p>
-          ) : (
-            <span className="text-[15px] text-neutral-400">{unanswered}</span>
-          )}
-        </div>
+          </div>
+        ) : null}
 
         {children && (
           <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4">

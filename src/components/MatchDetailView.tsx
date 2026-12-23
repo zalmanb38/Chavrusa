@@ -194,7 +194,7 @@ export default function MatchDetailView({
               <UnmatchButton
                 requestId={requestId}
                 partnerName={otherName}
-                redirectAfter="/requests"
+                redirectAfter="/browse?view=suggested"
               />
             </CardMenu>
           </div>

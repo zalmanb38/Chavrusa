@@ -142,7 +142,7 @@ export default function ResultCard({
     if (blockedUntilEdition) return <li dir={locale === "he" ? "rtl" : "ltr"} className={frameC}>{rowBody}</li>;
     return (
       <li dir={locale === "he" ? "rtl" : "ltr"} className={saveSlot ? "relative" : undefined}>
-        <a href={resource.url} target="_blank" rel="noopener noreferrer" className={`${frameC} ${saveSlot ? "pe-24" : ""} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] hover:border-[#c48f2a] hover:shadow-[0_4px_12px_rgba(14,36,69,.14)] transition`}>
+        <a href={resource.url} target="_blank" rel="noopener noreferrer" className={`${frameC} h-full ${saveSlot ? "pe-24" : ""} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] hover:border-[#c48f2a] hover:shadow-[0_4px_12px_rgba(14,36,69,.14)] transition`}>
           {rowBody}
         </a>
         {saveSlot ? <div className="absolute end-10 top-1/2 -translate-y-1/2">{saveSlot}</div> : null}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import {
   frequencyMessageKey,
   levelMessageKey,
@@ -9,7 +9,7 @@ import {
   type Level,
   type TimeOfDay,
 } from "@/lib/profile-options";
-import { topicNameHe } from "@/lib/topic-names";
+import { topicLabels, topicNameHe } from "@/lib/topic-names";
 import {
   FIT_DIMENSIONS,
   type FitCell,
@@ -69,11 +69,12 @@ export default function FitStrip({
   const t = useTranslations("Suggested");
   const tProfile = useTranslations("Profile");
   const tLanguages = useTranslations("Languages");
+  const locale = useLocale();
 
   const formatValue = (value: FitValue): string => {
     switch (value.kind) {
       case "topic":
-        return topicNameHe(value.topic);
+        return topicLabels([value.topic], "", locale)[0] ?? topicNameHe(value.topic);
       case "topicOther":
         return value.text || topicNameHe("other");
       case "level":
@@ -118,6 +119,36 @@ export default function FitStrip({
   };
 
   const byDimension = new Map(cells.map((cell) => [cell.dimension, cell]));
+
+  if (compact) {
+    const shared = (dimension: (typeof FIT_DIMENSIONS)[number]) => {
+      const cell = byDimension.get(dimension);
+      return cell?.shared ? cell.values : [];
+    };
+    const subjects = [...shared("subject")]
+      .sort((a, b) => Number(b.kind === "topic" && b.topic === leadTopic) - Number(a.kind === "topic" && a.topic === leadTopic))
+      .map(formatValue);
+    const languages = (kind: "language" | "studyLanguage") =>
+      shared("language").filter((v) => v.kind === kind).map((v) => tLanguages((v as { code: string }).code)).join(", ");
+    const rows = [
+      { label: t("dimSubject"), value: subjects.join(", ") },
+      { label: t("dimWhen"), value: shared("when").map(formatValue).join(" · ") },
+      { label: tProfile("languagesShort"), value: languages("language") },
+      { label: tProfile("studyLanguages"), value: languages("studyLanguage") },
+      // The town is already beside the name; only "remote" adds something here.
+      { label: t("dimPlace"), value: shared("place").some((v) => v.kind === "remote") ? t("placeRemote") : "" },
+    ].filter((row) => row.value);
+    return (
+      <dl className="flex flex-col gap-1">
+        {rows.map((row) => (
+          <div key={row.label} className="flex flex-wrap items-baseline gap-x-2">
+            <dt className="text-[12px] tracking-[0.12em] text-muted uppercase">{row.label}</dt>
+            <dd className="text-[14px] leading-snug">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-2">
