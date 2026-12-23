@@ -3,55 +3,42 @@
  "asOf": "2026-12-22",
  "main": "ce7ff60",
  "counts": {
-  "held": 18,
-  "integrated": 50
+  "verified": 5,
+  "held": 12,
+  "integrated": 50,
+  "withdrawn": 1
  },
  "records": [
   {
    "id": "TMP-M6-0001",
    "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
-   "recommendation": "keep held"
+   "releasedIn": "TL-MEDIA-02/batch-09"
   },
   {
    "id": "TMP-M6-0002",
    "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
-   "recommendation": "keep held"
+   "releasedIn": "TL-MEDIA-02/batch-09"
   },
   {
    "id": "TMP-M6-0003",
    "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
-   "recommendation": "keep held"
+   "releasedIn": "TL-MEDIA-02/batch-09"
   },
   {
    "id": "TMP-M6-0004",
    "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
-   "recommendation": "keep held"
+   "releasedIn": "TL-MEDIA-02/batch-09"
   },
   {
    "id": "TMP-M6-0005",
    "status": "verified",
-   "hold": [
-    "provider-review"
-   ],
-   "recommendation": "keep held"
+   "releasedIn": "TL-MEDIA-02/batch-09"
   },
   {
    "id": "TMP-M6-0006",
    "status": "verified",
    "hold": [
-    "provider-review"
+    "identity-unconfirmed"
    ],
    "recommendation": "keep held"
   },
@@ -59,7 +46,7 @@
    "id": "TMP-M6-0007",
    "status": "verified",
    "hold": [
-    "provider-review"
+    "identity-unconfirmed"
    ],
    "recommendation": "keep held"
   },
@@ -72,7 +59,7 @@
    "id": "TMP-M6-0009",
    "status": "verified",
    "hold": [
-    "provider-review"
+    "identity-unconfirmed"
    ],
    "recommendation": "keep held"
   },
@@ -95,7 +82,7 @@
    "id": "TMP-M6-0013",
    "status": "verified",
    "hold": [
-    "provider-review"
+    "identity-unconfirmed"
    ],
    "recommendation": "keep held"
   },
@@ -108,7 +95,7 @@
    "id": "TMP-M6-0015",
    "status": "verified",
    "hold": [
-    "provider-review"
+    "identity-unconfirmed"
    ],
    "recommendation": "keep held"
   },
@@ -116,17 +103,14 @@
    "id": "TMP-M6-0016",
    "status": "verified",
    "hold": [
-    "provider-review"
+    "identity-unconfirmed"
    ],
    "recommendation": "keep held"
   },
   {
    "id": "TMP-M6-0017",
-   "status": "verified",
-   "hold": [
-    "playlist-content"
-   ],
-   "recommendation": "keep held"
+   "status": "withdrawn",
+   "replacedBy": "TMP-M9-0006"
   },
   {
    "id": "TMP-M6-0018",
@@ -147,7 +131,7 @@
    "id": "TMP-M6-0021",
    "status": "verified",
    "hold": [
-    "provider-review"
+    "identity-unconfirmed"
    ],
    "recommendation": "keep held"
   },
@@ -160,7 +144,7 @@
    "id": "TMP-M6-0023",
    "status": "verified",
    "hold": [
-    "provider-review"
+    "identity-unconfirmed"
    ],
    "recommendation": "keep held"
   },

@@ -1,0 +1,151 @@
+{
+ "delivery": "TL-MEDIA-02/batch-09",
+ "asOf": "2026-12-22",
+ "base": "release-next 061d8af",
+ "counts": {
+  "verified": 19,
+  "held": 8
+ },
+ "records": [
+  {
+   "id": "TMP-M9-0001",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0002",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0003",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0004",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0005",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0006",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0007",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0008",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0009",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0010",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0011",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0012",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0013",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0014",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M6-0001",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M6-0002",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M6-0003",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M6-0004",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M6-0005",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M9-0015",
+   "status": "verified",
+   "hold": [
+    "provider-review"
+   ],
+   "recommendation": "approve the provider"
+  },
+  {
+   "id": "TMP-M9-0016",
+   "status": "verified",
+   "hold": [
+    "provider-review"
+   ],
+   "recommendation": "approve the provider"
+  },
+  {
+   "id": "TMP-M9-0017",
+   "status": "verified",
+   "hold": [
+    "provider-review"
+   ],
+   "recommendation": "approve the provider"
+  },
+  {
+   "id": "TMP-M9-0018",
+   "status": "verified",
+   "hold": [
+    "provider-review"
+   ],
+   "recommendation": "approve the provider"
+  },
+  {
+   "id": "TMP-M9-0019",
+   "status": "verified",
+   "hold": [
+    "provider-review"
+   ],
+   "recommendation": "approve the provider"
+  },
+  {
+   "id": "TMP-M9-0020",
+   "status": "verified",
+   "hold": [
+    "provider-review"
+   ],
+   "recommendation": "approve the provider"
+  },
+  {
+   "id": "TMP-M9-0021",
+   "status": "verified",
+   "hold": [
+    "provider-review"
+   ],
+   "recommendation": "approve the provider"
+  },
+  {
+   "id": "TMP-M9-0022",
+   "status": "verified",
+   "hold": [
+    "provider-review"
+   ],
+   "recommendation": "approve the provider"
+  }
+ ]
+}

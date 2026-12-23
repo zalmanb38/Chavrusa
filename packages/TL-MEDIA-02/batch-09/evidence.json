@@ -1,0 +1,311 @@
+[
+ {
+  "id": "TMP-M9-0001",
+  "workId": "W0144",
+  "work": "Siddur Im Dach",
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 17,
+  "coverage": "Shaar HaPurim, parts in order. All titles read.",
+  "playback": "part 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0002",
+  "workId": "W0144",
+  "work": "Siddur Im Dach",
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 8,
+  "coverage": "The maamar Avadim Hayinu in Shaar HaPesach. All titles read.",
+  "playback": "part 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0003",
+  "workId": "W0149",
+  "work": "Derech Chaim",
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 31,
+  "coverage": "Introduction and Shaar HaTeshuvah. All titles read.",
+  "playback": "part 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0004",
+  "workId": "W0157",
+  "work": "Toras Shmuel",
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 4,
+  "coverage": "One complete maamar of the Rebbe Maharash. All titles read.",
+  "playback": "part 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0005",
+  "workId": "W0802",
+  "work": "Ner Mitzvah V’Torah Or",
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 7,
+  "coverage": "7 parts on the channel, with no playlist, so the record opens part 1.",
+  "playback": "part 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0006",
+  "workId": "W0164",
+  "work": "Kuntres Etz Hachaim",
+  "teacher": "Rabbi Menachem Dobruskin",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 7,
+  "coverage": "7 lessons. Opens lesson 1 and not the playlist, because the playlist also holds an unrelated song. Replaces TMP-M6-0017.",
+  "playback": "lesson 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0007",
+  "workId": "W0805",
+  "work": "Maamarei Admor HaEmtzai",
+  "teacher": "Rabbi Menachem Dobruskin",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 3,
+  "coverage": "One maamar in 3 parts.",
+  "playback": "part 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0008",
+  "workId": "W0197",
+  "work": "Midrash Rabbah",
+  "teacher": "Bimsilas HaTorah",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 293,
+  "coverage": "Series ending with a siyum. 100 of 293 titles read.",
+  "playback": "the siyum lesson played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0009",
+  "workId": "W0075",
+  "work": "Mishnah Yevamos",
+  "teacher": "Rabbi Shaked Bohadana",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 39,
+  "coverage": "Perek 1 to 16. No lesson is titled for 4:7-8. All titles read.",
+  "playback": "lesson 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0010",
+  "workId": "W0083",
+  "work": "Mishnah Sotah",
+  "teacher": "Rabbi Shaked Bohadana",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 18,
+  "coverage": "The whole masechta, 1:1 to 9:15. All titles read.",
+  "playback": "lesson 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0011",
+  "workId": "W0087",
+  "work": "Mishnah Kiddushin",
+  "teacher": "Rabbi Shaked Bohadana",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 17,
+  "coverage": "The whole masechta, 1:1 to 4:14, with the siyum of Seder Nashim. All titles read.",
+  "playback": "lesson 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0012",
+  "workId": "W0091",
+  "work": "Mishnah Bava Metzia",
+  "teacher": "Rabbi Shaked Bohadana",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 35,
+  "coverage": "The whole masechta, 1:1 to 10:6, listed from last to first. All titles read.",
+  "playback": "lesson on 10:4-6 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0013",
+  "workId": "W0093",
+  "work": "Mishnah Bava Basra",
+  "teacher": "Rabbi Shaked Bohadana",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 16,
+  "coverage": "1:1 to 5:7 only, listed from last to first. All titles read.",
+  "playback": "lesson on 5:6-7 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M9-0014",
+  "workId": "W0961",
+  "work": "Sefer HaMitzvos HaKatzar",
+  "teacher": "Rabbi Moshe Walter",
+  "language": "English titles; the spoken language was not checked by ear",
+  "lessons": 67,
+  "coverage": "The podcast description names the Sefer. Lessons are numbered by mitzvah up to 77; 67 of those numbers appear in the feed. Missing: 25, 27, 28, 29, 31, 34, 37, 46, 49, 71. The podcast also has other subjects, so the record opens lesson 1.",
+  "playback": "lesson 1 played on 2026-12-22"
+ },
+ {
+  "id": "TMP-M6-0001",
+  "workId": "W0146",
+  "work": "Shaarei Orah — Mitteler Rebbe",
+  "teacher": "Rabbi Yaron Amit",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 62,
+  "coverage": "The whole Sefer, ending with a siyum.",
+  "playback": "played by 2026-12-22",
+  "released": "Teacher identified from independent Israeli news outlets, and the playlists hold only the Sefer. The channel asks people not to watch on Shabbos and Yom Tov."
+ },
+ {
+  "id": "TMP-M6-0002",
+  "workId": "W0802",
+  "work": "Ner Mitzvah V’Torah Or",
+  "teacher": "Rabbi Yaron Amit",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 43,
+  "coverage": "Shaar HaEmunah.",
+  "playback": "played by 2026-12-22",
+  "released": "Teacher identified from independent Israeli news outlets, and the playlists hold only the Sefer. The channel asks people not to watch on Shabbos and Yom Tov."
+ },
+ {
+  "id": "TMP-M6-0003",
+  "workId": "W0802",
+  "work": "Ner Mitzvah V’Torah Or",
+  "teacher": "Rabbi Yaron Amit",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 92,
+  "coverage": "Shaar HaYichud.",
+  "playback": "the lesson on Perek 1 played by 2026-12-22",
+  "released": "Teacher identified from independent Israeli news outlets, and the playlists hold only the Sefer. The channel asks people not to watch on Shabbos and Yom Tov."
+ },
+ {
+  "id": "TMP-M6-0004",
+  "workId": "W0149",
+  "work": "Derech Chaim",
+  "teacher": "Rabbi Yaron Amit",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 174,
+  "coverage": "Shaar HaTefillah. 100 of 174 titles read.",
+  "playback": "the lesson on Perek 98 played by 2026-12-22",
+  "released": "Teacher identified from independent Israeli news outlets, and the playlists hold only the Sefer. The channel asks people not to watch on Shabbos and Yom Tov."
+ },
+ {
+  "id": "TMP-M6-0005",
+  "workId": "W0803",
+  "work": "Peirush HaMilos",
+  "teacher": "Rabbi Yaron Amit",
+  "language": "Hebrew titles; the spoken language was not checked by ear",
+  "lessons": 1,
+  "coverage": "One lesson, on Perek 40.",
+  "playback": "played by 2026-12-22",
+  "released": "Teacher identified from independent Israeli news outlets, and the playlists hold only the Sefer. The channel asks people not to watch on Shabbos and Yom Tov."
+ },
+ {
+  "id": "TMP-M9-0015",
+  "workId": "W0147",
+  "work": "Imrei Binah",
+  "edition": "The Neirot Foundation, translated by Rabbi Amiram Markel",
+  "languages": [
+   "en"
+  ],
+  "pages": 393,
+  "check": "opened in a browser and the title page read on 2026-12-22",
+  "hold": [
+   "provider-review"
+  ]
+ },
+ {
+  "id": "TMP-M9-0016",
+  "workId": "W0149",
+  "work": "Derech Chaim",
+  "edition": "The Neirot Foundation, translated by Rabbi Amiram Markel",
+  "languages": [
+   "en"
+  ],
+  "pages": 188,
+  "check": "opened in a browser and the title page read on 2026-12-22",
+  "hold": [
+   "provider-review"
+  ]
+ },
+ {
+  "id": "TMP-M9-0017",
+  "workId": "W0802",
+  "work": "Ner Mitzvah V’Torah Or",
+  "edition": "The Neirot Foundation, translated by Rabbi Amiram Markel",
+  "languages": [
+   "he",
+   "en"
+  ],
+  "pages": 747,
+  "check": "opened in a browser and the title page read on 2026-12-22",
+  "hold": [
+   "provider-review"
+  ]
+ },
+ {
+  "id": "TMP-M9-0018",
+  "workId": "W0151",
+  "work": "Kuntres Hahispaalus",
+  "edition": "The Neirot Foundation, translated by Rabbi Amiram Markel",
+  "languages": [
+   "he",
+   "en"
+  ],
+  "pages": 328,
+  "check": "opened in a browser and the title page read on 2026-12-22",
+  "hold": [
+   "provider-review"
+  ]
+ },
+ {
+  "id": "TMP-M9-0019",
+  "workId": "W0159",
+  "work": "Hemshech Samech Vov",
+  "edition": "The Neirot Foundation, translated by Rabbi Amiram Markel",
+  "languages": [
+   "en"
+  ],
+  "pages": 610,
+  "check": "opened in a browser and the title page read on 2026-12-22",
+  "hold": [
+   "provider-review"
+  ]
+ },
+ {
+  "id": "TMP-M9-0020",
+  "workId": "W0159",
+  "work": "Hemshech Samech Vov",
+  "edition": "The Neirot Foundation, translated by Rabbi Amiram Markel",
+  "languages": [
+   "en"
+  ],
+  "pages": 671,
+  "check": "opened in a browser and the title page read on 2026-12-22",
+  "hold": [
+   "provider-review"
+  ]
+ },
+ {
+  "id": "TMP-M9-0021",
+  "workId": "W0204",
+  "work": "Tzavaas Harivash",
+  "edition": "The Neirot Foundation, translated by Rabbi Amiram Markel",
+  "languages": [
+   "en"
+  ],
+  "pages": 128,
+  "check": "opened in a browser and the title page read on 2026-12-22",
+  "hold": [
+   "provider-review"
+  ]
+ },
+ {
+  "id": "TMP-M9-0022",
+  "workId": "W0923",
+  "work": "Shaarei Orah (Gikatilla)",
+  "edition": "The Neirot Foundation, translated by Rabbi Amiram Markel",
+  "languages": [
+   "en"
+  ],
+  "pages": 782,
+  "check": "opened in a browser and the title page read on 2026-12-22",
+  "hold": [
+   "provider-review"
+  ]
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "url": "https://www.youtube.com/playlist?list=PLJlbLeQPdojuJQ2wy1encjGn2sW6OLGMA",
+  "workId": "W0203",
+  "reason": "Tikkunei Zohar in daf order, Yeshivat Nahar Shalom, 148 lessons. First lesson played. It would be the first media for this Sefer",
+  "hold": "content-review"
+ },
+ {
+  "url": "https://www.youtube.com/playlist?list=PLvisQpquxB2AQbRi_9hn9r14gAQzRnVIQ",
+  "workId": null,
+  "reason": "Maamar of the Rebbe Rashab, 5655, 5 lessons with Rabbi Chaim Shalom Deitsch. The library has no Sefer HaMaamarim of the Rebbe Rashab to attach it to",
+  "hold": "content-review"
+ },
+ {
+  "url": "https://www.youtube.com/playlist?list=PLvisQpquxB2Cijq5eCap4STu0GJ4dm_z2",
+  "workId": null,
+  "reason": "Maamar of the Rebbe Rashab, Ve'avar Hashem Lingof 5678, 6 lessons with Rabbi Chaim Shalom Deitsch. Same reason",
+  "hold": "content-review"
+ },
+ {
+  "url": "https://podcasts.apple.com/us/podcast/cheshbon-hanefesh-1/id1097405596?i=1000470036894",
+  "workId": "W0954",
+  "reason": "Cheshbon HaNefesh, 12 lessons of about 30 minutes with Rabbi Yehuda Shmidman. Nothing on the page says whether it teaches the Sefer or the subject",
+  "hold": "identity-unconfirmed"
+ }
+]

@@ -1,0 +1,290 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M9-0001",
+   "url": "https://www.youtube.com/playlist?list=PLvisQpquxB2DSxfheer51c7nXF_C6gPmg",
+   "title": "Siddur Im Dach: Shaar HaPurim with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0144",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98001
+  },
+  {
+   "id": "TMP-M9-0002",
+   "url": "https://www.youtube.com/playlist?list=PLvisQpquxB2A8c1vyemQgptuCDuo0S1Tb",
+   "title": "Siddur Im Dach: Shaar HaPesach, Avadim Hayinu, with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0144",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98002
+  },
+  {
+   "id": "TMP-M9-0003",
+   "url": "https://www.youtube.com/playlist?list=PLvisQpquxB2DcAyM9B-UOtQhBbA-jmKhy",
+   "title": "Derech Chaim: introduction and Shaar HaTeshuvah with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0149",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98003
+  },
+  {
+   "id": "TMP-M9-0004",
+   "url": "https://www.youtube.com/playlist?list=PLvisQpquxB2Cy3i8nG5sgXoqo95u42T5W",
+   "title": "Toras Shmuel 5634, HaOseh Sukaso, with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0157",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98004
+  },
+  {
+   "id": "TMP-M9-0005",
+   "url": "https://www.youtube.com/watch?v=pr5-Tj8znFM",
+   "title": "Shaar HaYichud (Kuntres HaHisbonenus) with Rabbi Chaim Shalom Deitsch (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0802",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98005
+  },
+  {
+   "id": "TMP-M9-0006",
+   "url": "https://www.youtube.com/watch?v=iOnELEgw7Gc",
+   "title": "Kuntres Etz Hachaim with Rabbi Menachem Dobruskin (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0164",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98006
+  },
+  {
+   "id": "TMP-M9-0007",
+   "url": "https://www.youtube.com/watch?v=pxwySyC6wIg",
+   "title": "The maamar Domeh Dodi of the Mitteler Rebbe with Rabbi Menachem Dobruskin (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0805",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98007
+  },
+  {
+   "id": "TMP-M9-0008",
+   "url": "https://www.youtube.com/playlist?list=PLs05H9fnTtr0GV58js3wa7zFdtYzdCjOw",
+   "title": "Midrash Rabbah (Bimsilas HaTorah)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0197",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98008
+  },
+  {
+   "id": "TMP-M9-0009",
+   "url": "https://www.youtube.com/playlist?list=PL_Cw1L5HPdFkzkp55kRzuHrSp_Ncwhs80",
+   "title": "Mishnah Yevamos with Rabbi Shaked Bohadana",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0075",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98009
+  },
+  {
+   "id": "TMP-M9-0010",
+   "url": "https://www.youtube.com/playlist?list=PL_Cw1L5HPdFlFUB48ap60NO2i739lTsB9",
+   "title": "Mishnah Sotah with Rabbi Shaked Bohadana",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0083",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98010
+  },
+  {
+   "id": "TMP-M9-0011",
+   "url": "https://www.youtube.com/playlist?list=PL_Cw1L5HPdFnyWdtKYq55QuUzjtq0uNvQ",
+   "title": "Mishnah Kiddushin with Rabbi Shaked Bohadana",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0087",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98011
+  },
+  {
+   "id": "TMP-M9-0012",
+   "url": "https://www.youtube.com/playlist?list=PLf13PbFjfS6Q",
+   "title": "Mishnah Bava Metzia with Rabbi Shaked Bohadana",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0091",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98012
+  },
+  {
+   "id": "TMP-M9-0013",
+   "url": "https://www.youtube.com/playlist?list=PLFS1v9BAOvQ8",
+   "title": "Mishnah Bava Basra, Perek 1 to 5, with Rabbi Shaked Bohadana",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0093",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98013
+  },
+  {
+   "id": "TMP-M9-0014",
+   "url": "https://podcasts.apple.com/us/podcast/mitzvah-1-the-mitzvah-to-believe-in-hashem/id1507843039?i=1000497351333",
+   "title": "Sefer HaMitzvos HaKatzar, the positive mitzvos, with Rabbi Moshe Walter (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0961",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 98014
+  },
+  {
+   "id": "TMP-M6-0001",
+   "url": "https://www.youtube.com/playlist?list=PLLSJHIxJRoQPYJTlHg0OiNZRGqCTKQRht",
+   "title": "Shaarei Orah of the Mitteler Rebbe with Rabbi Yaron Amit",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0146",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 95001
+  },
+  {
+   "id": "TMP-M6-0002",
+   "url": "https://www.youtube.com/playlist?list=PLLSJHIxJRoQOQ15F1AXGXNKpupeawxYXL",
+   "title": "Ner Mitzvah V'Torah Or: Shaar HaEmunah with Rabbi Yaron Amit",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0802",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 95002
+  },
+  {
+   "id": "TMP-M6-0003",
+   "url": "https://www.youtube.com/playlist?list=PLLSJHIxJRoQMim6_KDgi_wFXZap-BwV4E",
+   "title": "Ner Mitzvah V'Torah Or: Shaar HaYichud with Rabbi Yaron Amit",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0802",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 95003
+  },
+  {
+   "id": "TMP-M6-0004",
+   "url": "https://www.youtube.com/playlist?list=PLLSJHIxJRoQOlNCNGjwcAIMIDm53AEiVC",
+   "title": "Derech Chaim: Shaar HaTefillah with Rabbi Yaron Amit",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0149",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 95004
+  },
+  {
+   "id": "TMP-M6-0005",
+   "url": "https://www.youtube.com/watch?v=iFXYIk-oVpQ",
+   "title": "Peirush HaMilos with Rabbi Yaron Amit (lesson on chapter 40)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0803",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 95005
+  }
+ ]
+}

@@ -2,11 +2,32 @@
  "note": "Newest first. See README.md for the status meanings.",
  "deliveries": [
   {
+   "id": "patches/library-duplicate-addresses-2",
+   "type": "patch",
+   "date": "2026-12-22",
+   "path": "patches",
+   "action": "Small addition to your duplicate guard. Apply with the next integration commit. See patches/README.md."
+  },
+  {
+   "id": "TL-MEDIA-02/batch-09",
+   "type": "package",
+   "date": "2026-12-22",
+   "path": "packages/TL-MEDIA-02/batch-09",
+   "status": "status/TL-MEDIA-02/batch-09.json",
+   "counts": {
+    "verified": 19,
+    "held": 8
+   },
+   "fragment": "TL-MEDIA-02-09-fragment.json",
+   "fragmentSha256": "f4793372d21e553a91e9f315f166b9d9c2de82dcbefe915a5ee16a2130340ea6",
+   "action": "Integrate TL-MEDIA-02-09-fragment.json after standard validation. Leave HOLD-neirot-fragment.json until the owner approves the provider."
+  },
+  {
    "id": "patches/library-duplicate-destinations",
    "type": "patch",
    "date": "2026-12-22",
    "path": "patches",
-   "action": "Apply with the next integration commit. See patches/README.md."
+   "action": "Superseded. Your own guard on release-next is used instead, with patches/library-duplicate-addresses-2.patch on top."
   },
   {
    "id": "TL-MEDIA-02/batch-08",
@@ -19,7 +40,8 @@
    },
    "fragment": "TL-MEDIA-02-08-fragment.json",
    "fragmentSha256": "fe6111755cc50e0fcf416e6a5b78d49d1e266fad6bd3ba908cd0385c27ea7c34",
-   "action": "Approved 2026-12-22. Integrate after standard validation. Also link R0312 to W0815."
+   "action": "Integrated on release-next, not yet on main. See the receipt.",
+   "receipt": "receipts/TL-MEDIA-02/batch-08.json"
   },
   {
    "id": "TL-MEDIA-02/batch-07-r2",
@@ -34,7 +56,8 @@
    },
    "fragment": "TL-MEDIA-02-07-r2-fragment.json",
    "checklist": "open-each-link-checklist.csv",
-   "action": "Approved 2026-12-22. Integrate after standard validation. The HebrewBooks 403 hold is cleared."
+   "action": "Integrated on release-next, not yet on main. See the receipt.",
+   "receipt": "receipts/TL-MEDIA-02/batch-07-r2.json"
   },
   {
    "id": "TL-MEDIA-02/batch-07",
@@ -64,8 +87,10 @@
    "date": "2026-12-22",
    "status": "status/TL-MEDIA-02/batch-06.json",
    "counts": {
-    "held": 18,
-    "integrated": 50
+    "verified": 5,
+    "held": 12,
+    "integrated": 50,
+    "withdrawn": 1
    },
    "note": "Package delivered earlier by file."
   },

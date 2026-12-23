@@ -1,0 +1,43 @@
+diff --git a/scripts/test-library-duplicates.mjs b/scripts/test-library-duplicates.mjs
+index 594a3ae..645ae7b 100644
+--- a/scripts/test-library-duplicates.mjs
++++ b/scripts/test-library-duplicates.mjs
+@@ -14,6 +14,13 @@ test("canonicalUrl treats spelling variants as one address", () => {
+   assert.equal(c("https://example.org/p?b=2&a=1&utm_source=x#top"), c("https://example.org/p?a=1&b=2"));
+   assert.notEqual(c("https://example.org/p?id=1"), c("https://example.org/p?id=2"));
+   assert.notEqual(c("https://example.org/a"), c("https://example.org/b"));
++  const article = c("https://www.chabad.org/library/article_cdo/aid/1/jewish/Name.htm");
++  assert.equal(article, c("https://beta.chabad.org/library/article_cdo/aid/1/jewish/Other-Name.htm"));
++  assert.equal(article, c("https://www.chabad.org/library/article_cdo/aid/1"));
++  assert.notEqual(article, c("https://www.chabad.org/library/article_cdo/aid/12/jewish/Name.htm"));
++  assert.equal(c("https://m.youtube.com/playlist?list=A"), c("https://www.youtube.com/playlist?list=A"));
++  assert.notEqual(c("https://www.youtube.com/playlist?list=A"), c("https://www.youtube.com/playlist?list=a"));
++  assert.equal(c("https://podcasts.apple.com/us/podcast/id1?uo=4"), c("https://podcasts.apple.com/us/podcast/id1"));
+ });
+ 
+ test("the validator rejects a second resource at a re-spelled address", () => {
+diff --git a/src/lib/library/validate.ts b/src/lib/library/validate.ts
+index ff7a006..bb29b6f 100644
+--- a/src/lib/library/validate.ts
++++ b/src/lib/library/validate.ts
+@@ -71,15 +71,17 @@ export function bindingOf(r: Resource): string {
+   return hash53(stable({ url: r.url, title: r.title, provider: r.provider, format: r.format, language: r.language, languages: r.languages ?? null, associations: r.associations }));
+ }
+ 
+-/** One address, however it is spelled: host case and a leading www, percent-encoding, trailing slash, fragment, tracking parameters and query order never make a second resource. */
++/** One address, however it is spelled: host case and a leading www, beta or m, percent-encoding, trailing slash, fragment, tracking parameters and query order never make a second resource. Nor do the descriptive words after a Chabad.org article number. */
+ export function canonicalUrl(raw: string): string {
+   try {
+     const u = new URL(raw.trim());
+-    const host = u.hostname.toLowerCase().replace(/^www\./, "");
++    const host = u.hostname.toLowerCase().replace(/^(?:www|beta|m)\./, "");
+     let path = u.pathname;
+     try { path = decodeURIComponent(path); } catch { /* keep as written */ }
+     path = path.replace(/\/+$/, "");
+-    const keep = [...u.searchParams.entries()].filter(([k]) => !/^utm_/i.test(k) && !["fbclid", "si", "feature"].includes(k.toLowerCase()));
++    const article = host === "chabad.org" ? /\/aid\/(\d+)(?:\/|$)/.exec(path) : null;
++    if (article) path = `/aid/${article[1]}`;
++    const keep = [...u.searchParams.entries()].filter(([k]) => !/^utm_/i.test(k) && !["fbclid", "gclid", "si", "uo", "feature"].includes(k.toLowerCase()));
+     keep.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+     return `${host}${path}${keep.length ? "?" + keep.map(([k, v]) => `${k}=${v}`).join("&") : ""}`;
+   } catch {

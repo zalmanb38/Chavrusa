@@ -1,0 +1,148 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M9-0015",
+   "url": "https://neirot.com/wp-content/uploads/2024/05/Imrei-Binah-The-Gateway-To-Understanding-Final.pdf",
+   "title": "Imrei Binah: The Gateway to Understanding, the opening gate in English (Neirot)",
+   "provider": "Neirot",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0147",
+     "relationship": "text_selection",
+     "referenceLabel": "Opening gate",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 98015
+  },
+  {
+   "id": "TMP-M9-0016",
+   "url": "https://neirot.com/wp-content/uploads/2024/09/Derech-Chayim-The-Path-of-Life.pdf",
+   "title": "Derech Chaim: The Path of Life, Shaar HaTeshuvah in English (Neirot)",
+   "provider": "Neirot",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0149",
+     "relationship": "text_selection",
+     "referenceLabel": "Shaar HaTeshuvah",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 98016
+  },
+  {
+   "id": "TMP-M9-0017",
+   "url": "https://neirot.com/wp-content/uploads/2024/05/Shaar-HaYichud-Hebrew-English.pdf",
+   "title": "Shaar HaYichud: The Gate of Unity, Hebrew and English (Neirot)",
+   "provider": "Neirot",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0802",
+     "relationship": "text_selection",
+     "referenceLabel": "Shaar HaYichud",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 98017
+  },
+  {
+   "id": "TMP-M9-0018",
+   "url": "https://neirot.com/wp-content/uploads/2024/11/Kuntres-HaHitpaalut-Hebrew-English.pdf",
+   "title": "Kuntres Hahispaalus: On Divine Inspiration, Hebrew and English (Neirot)",
+   "provider": "Neirot",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0151",
+     "relationship": "work_landing",
+     "edition": "The Neirot Foundation"
+    }
+   ],
+   "order": 98018
+  },
+  {
+   "id": "TMP-M9-0019",
+   "url": "https://neirot.com/wp-content/uploads/2026/06/Hemshech-Samech-Vav-Vol-1.pdf",
+   "title": "Hemshech Samech Vov in English, volume 1 (Neirot)",
+   "provider": "Neirot",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0159",
+     "relationship": "text_selection",
+     "referenceLabel": "Volume 1",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 98019
+  },
+  {
+   "id": "TMP-M9-0020",
+   "url": "https://neirot.com/wp-content/uploads/2026/07/Hemshech-Samech-Vav-Volume-2.pdf",
+   "title": "Hemshech Samech Vov in English, volume 2 (Neirot)",
+   "provider": "Neirot",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0159",
+     "relationship": "text_selection",
+     "referenceLabel": "Volume 2",
+     "scope": {
+      "scheme": "unparsed"
+     }
+    }
+   ],
+   "order": 98020
+  },
+  {
+   "id": "TMP-M9-0021",
+   "url": "https://neirot.com/wp-content/uploads/2024/05/Tzavaat-HaRivash-The-Way-of-The-Baal-Shem-Tov.pdf",
+   "title": "Tzavaas Harivash: The Way of the Baal Shem Tov, in English (Neirot)",
+   "provider": "Neirot",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0204",
+     "relationship": "work_landing",
+     "edition": "The Neirot Foundation"
+    }
+   ],
+   "order": 98021
+  },
+  {
+   "id": "TMP-M9-0022",
+   "url": "https://neirot.com/wp-content/uploads/2024/05/Shaarei-Orah-Gates-of-Light.pdf",
+   "title": "Shaarei Orah of Rabbi Yosef Gikatilla: Gates of Light, in English (Neirot)",
+   "provider": "Neirot",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0923",
+     "relationship": "work_landing",
+     "edition": "The Neirot Foundation"
+    }
+   ],
+   "order": 98022
+  }
+ ]
+}
