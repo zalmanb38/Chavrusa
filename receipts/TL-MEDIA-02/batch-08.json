@@ -1,0 +1,58 @@
+{
+ "delivery": "TL-MEDIA-02/batch-08",
+ "commit": "061d8afa4a1087aa9a9c4b86a436fb2134a0096b",
+ "branch": "release-next",
+ "pr": 238,
+ "date": "2026-12-23",
+ "records": [
+  {
+   "id": "TMP-M8-0001",
+   "status": "integrated",
+   "permanentId": "R10448"
+  },
+  {
+   "id": "TMP-M8-0002",
+   "status": "integrated",
+   "permanentId": "R10449"
+  },
+  {
+   "id": "TMP-M8-0003",
+   "status": "integrated",
+   "permanentId": "R10450"
+  },
+  {
+   "id": "TMP-M8-0004",
+   "status": "integrated",
+   "permanentId": "R10451"
+  },
+  {
+   "id": "TMP-M8-0005",
+   "status": "integrated",
+   "permanentId": "R10452"
+  },
+  {
+   "id": "TMP-M8-0006",
+   "status": "integrated",
+   "permanentId": "R10453"
+  },
+  {
+   "id": "TMP-M8-0007",
+   "status": "integrated",
+   "permanentId": "R10454"
+  },
+  {
+   "id": "TMP-M8-0008",
+   "status": "integrated",
+   "permanentId": "R10455"
+  },
+  {
+   "id": "TMP-M8-0009",
+   "status": "integrated",
+   "permanentId": "R10456"
+  }
+ ],
+ "notes": [
+  "Merged to release-next, not yet in main. R0312 (Sichos Kodesh Audio) now associated with W0815 as related_series, standalone removed, reviewed ID-ledger amendment recorded.",
+  "The nine records carry an 'additional' role (talk about the piyut or tefillah). Next free: R10457, order 87218."
+ ]
+}
