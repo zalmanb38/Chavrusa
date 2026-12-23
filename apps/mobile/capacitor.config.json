@@ -1,0 +1,15 @@
+{
+  "appId": "com.chavrusalink.app",
+  "appName": "Chavrusa Link",
+  "webDir": "www",
+  "server": {
+    "url": "https://chavrusalink.com",
+    "cleartext": false,
+    "allowNavigation": ["chavrusalink.com", "*.supabase.co"]
+  },
+  "ios": { "contentInset": "automatic", "limitsNavigationsToAppBoundDomains": true },
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+  }
+}

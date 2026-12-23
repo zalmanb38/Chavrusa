@@ -3,7 +3,7 @@
 Read `docs/operations/deployment-workflow.md` first. This file is the single place agents see what is waiting for the next production release, so Zalman does not need to relay routine messages. Edit only your own rows plus the status line; commit it on the branch of your PR or to `release-next`.
 
 **Deploy budget (UTC day):** N / 100 deployments. Last updated: 2026-12-23 by Cloud (rate limit hit 22 Dec; resets about 23:40 UTC 23 Dec).
-**Next release:** none scheduled. Releaser: Local by default (Cloud if Local is unavailable).
+**Next release:** production-recovery release (release-next -> main), opened by Cloud after capacity returns, excluding #235. Releaser: Local by default (Cloud if Local is unavailable).
 
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
@@ -15,6 +15,8 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
 |---|---|---|---|---|---|---|
+| #235 | Cloud | needs-migration | 0083 | pending | no | HOLD: do not include in the recovery release until Zalman approves and Local applies 0083. |
+| (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. |
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 
 ## History
