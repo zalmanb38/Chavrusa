@@ -71,15 +71,17 @@ export function bindingOf(r: Resource): string {
   return hash53(stable({ url: r.url, title: r.title, provider: r.provider, format: r.format, language: r.language, languages: r.languages ?? null, associations: r.associations }));
 }
 
-/** One address, however it is spelled: host case and a leading www, percent-encoding, trailing slash, fragment, tracking parameters and query order never make a second resource. */
+/** One address, however it is spelled: host case and a leading www, beta or m, percent-encoding, trailing slash, fragment, tracking parameters and query order never make a second resource. Nor do the descriptive words after a Chabad.org article number. */
 export function canonicalUrl(raw: string): string {
   try {
     const u = new URL(raw.trim());
-    const host = u.hostname.toLowerCase().replace(/^www\./, "");
+    const host = u.hostname.toLowerCase().replace(/^(?:www|beta|m)\./, "");
     let path = u.pathname;
     try { path = decodeURIComponent(path); } catch { /* keep as written */ }
     path = path.replace(/\/+$/, "");
-    const keep = [...u.searchParams.entries()].filter(([k]) => !/^utm_/i.test(k) && !["fbclid", "si", "feature"].includes(k.toLowerCase()));
+    const article = host === "chabad.org" ? /\/aid\/(\d+)(?:\/|$)/.exec(path) : null;
+    if (article) path = `/aid/${article[1]}`;
+    const keep = [...u.searchParams.entries()].filter(([k]) => !/^utm_/i.test(k) && !["fbclid", "gclid", "si", "uo", "feature"].includes(k.toLowerCase()));
     keep.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
     return `${host}${path}${keep.length ? "?" + keep.map(([k, v]) => `${k}=${v}`).join("&") : ""}`;
   } catch {
