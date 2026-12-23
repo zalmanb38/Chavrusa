@@ -39,8 +39,10 @@ export default function ProfileCardShell({
   children?: ReactNode;
 }) {
   return (
-    <li className={`royal-card flex flex-col gap-3 px-4 py-4 ${className}`}>
-      <div className="flex items-center gap-3">
+    <li
+      className={`royal-card flex flex-col gap-3.5 px-5 py-5 transition-shadow hover:shadow-[0_10px_26px_-12px_rgba(14,36,69,0.32)] ${className}`}
+    >
+      <div className="flex items-center gap-3.5">
         {photo}
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
           {header}
