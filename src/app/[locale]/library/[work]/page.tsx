@@ -21,7 +21,7 @@ import ParshiyosIndex from "@/components/library/ParshiyosIndex";
 import { findParsha, parshaRange, parshiyosOf, scopeWithinParsha } from "@/lib/library/parshiyos";
 import { unitCopyKey, unitOf } from "@/lib/library/units";
 import { FormatIcon } from "@/components/library/ResultCard";
-import { dafKey } from "@/lib/library/reference";
+import { dafKey, toHebrewNumeral } from "@/lib/library/reference";
 import { buildWorkView } from "@/lib/library/workview";
 import type { Relevance } from "@/lib/library/types";
 import { perakimOf } from "@/lib/library/perakim";
@@ -399,7 +399,14 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 <>
                   <div className="flex-1">
                     <label htmlFor="perek" className="mb-1 block text-[13.5px] text-slate-700">{t("jumpPerek")}</label>
-                    <input id="perek" name="perek" type="number" inputMode="numeric" min={1} max={150} defaultValue={req && req.scheme === "numeric" ? req.parts[0] : undefined} autoComplete="off" className="min-h-11 w-full rounded-full border border-[#d9dee6] px-4 text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]" />
+                    <input id="perek" name="perek" type="number" inputMode="numeric" min={1} max={150} {...(perekChapters > 1 ? { list: "perek-options" } : {})} defaultValue={req && req.scheme === "numeric" ? req.parts[0] : undefined} autoComplete="off" className="min-h-11 w-full rounded-full border border-[#d9dee6] px-4 text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]" />
+                                      {perekChapters > 1 ? (
+                      <datalist id="perek-options">
+                        {Array.from({ length: perekChapters }, (_, i) => i + 1).map((n) => (
+                          <option key={n} value={String(n)} label={locale === "he" ? toHebrewNumeral(n) : undefined} />
+                        ))}
+                      </datalist>
+                    ) : null}
                   </div>
                   <div className="flex-1">
                     <label htmlFor="possuk" className="mb-1 block text-[13.5px] text-slate-700">{t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}</label>
@@ -426,7 +433,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </button>
             </div>
 
-            {perekChapters > 1 ? (
+            {perekChapters > 1 && !perekFields ? (
               <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5" open={perekOpen}>
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
                   <span>{t("jumpPerek")}</span>
