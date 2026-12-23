@@ -80,7 +80,7 @@ export default function ResultCard({
   const codes = languagesOf(resource);
   const languagePrefix = codes.length === 0 ? null : t(resource.format === "text" ? "textLang" : resource.format === "mixed" ? "avail" : "taught");
   // A partial translation is named on its own line, so it is never read as one of the languages above.
-  const [partialBefore, partialAfter] = resource.partialLanguages?.length ? t("partialT").split("{languages}") : [null, null];
+  const [partialBefore, partialAfter] = resource.partialLanguages?.length ? t("partialT", { languages: "\u0001" }).split("\u0001") : [null, null];
   const partialLine =
     partialBefore === null ? null : (
       <>

@@ -1,14 +1,6 @@
-# Standing directive and continuation record
+# Local continuation record
 
-Index for any new session, agent or worktree. Details stay in the existing records: `RELEASE-QUEUE.md` (releases, migrations, Cloud coordination), `production-refinement.md` (design checkpoint), and the owner's master register (kept privately).
-
-## Standing directive (owner, 23 December 2026; in force until the owner changes it)
-- Finishing one assignment is not finishing the project. While authorized work remains, take the next highest-priority item without waiting to be told. Routine development, design, research, testing and implementation decisions are delegated.
-- On any interruption (usage, context or service limit): preserve work, record the exact next action here, keep unfinished items and their order, and resume when capacity returns where the platform supports it. Never bypass limits, create paid usage, poll aggressively or use unsupported sign-in methods.
-- Priority: 1 security and launch-critical defects; 2 functionality and design completion; 3 mobile and cross-device; 4 independent visual and technical QA; 5 Torah Library; 6 AI Chavrusa; 7 accessibility and Yiddish; 8 performance and scale. If blocked, move to the next independent item. No invented work.
-- Passing tests is not acceptance: look at the rendered page. Report implemented, tested, independently validated, integrated, deployed and production-verified as different things.
-- One implementation owner per task across Claude Code Local, Cloud and Codex. Consolidated reports; interrupt the owner only for a consequential decision or a real blocker.
-- Separate owner approval is still required for consequential security or database changes, destructive operations, spending, external communication, app-store publication and unreleased feature activation. Automatic resumption authorizes none of these.
+Local's checkpoint. The standing directive is in [CONTINUOUS-DEVELOPMENT.md](./CONTINUOUS-DEVELOPMENT.md); releases and migrations are in `RELEASE-QUEUE.md`. Cloud's status board is not readable from Local.
 
 ## Automatic resumption: what is actually available (checked 23 December)
 | Mechanism | State |
@@ -24,9 +16,9 @@ Until a timed task exists, resumption needs one message from the owner. Any sess
 ## Current state (23 December, night)
 - **Released:** `main` = 10dbe19 (live). Migration 0086 applied and verified in production; staging pending.
 - **On `release-next`, not released:** Hebrew titles and search, library batches, caching, suspension enforcement, 0086 files, and tonight's design fixes.
-- **Assigned:** Local: visual quality and design completion of all pages; releases. Cloud: its open PRs (#235, #240, #242, #251, #257); please no design work on pages without saying so in the queue. Library media session: catalogue.
+- **Assigned:** Local: Library pages, My Learning, My Shelf, Profile, Admin, releases and visual acceptance. Cloud: Browse, Suggested, Requests, mobile navigation and its open PRs. Library media session: catalogue.
 - **In progress:** 49-item reconciliation fixes, starting with regressions, then banners and filters, navigation selectors, page-by-page audit.
 - **Pending validation:** visual check of every design fix on desktop, phone, dark, Hebrew, French, Spanish; independent review.
 - **Required approvals:** recurring resume task; 0082, 0084, 0085, 0087, 0088; frequency choices 4 to 6 (database change); staging 0086.
 - **Blockers:** "Section K" of Cloud's security script not received; the owner-approved "Option A" wording was never located.
-- **Exact next action:** finish and visually check the subject-page fixes, commit, then banners and All Resources filters.
+- **Exact next action:** (1) build release-next and look at subject pages, All Resources, Browse and the new mobile bar in 4 languages, phone and desktop, dark (Cloud's #264-#268 are merged but not seen by Local); (2) reference navigation selectors (Tanach Perek/Possuk, Mishnayos, Daf/Amud, Rambam); (3) Profile, My Shelf, Admin audit; (4) release after that visual pass.

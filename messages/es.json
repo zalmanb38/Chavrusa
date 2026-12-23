@@ -1049,7 +1049,9 @@
     "countryUnavailableHint": "Los mensajes de texto aún no están disponibles para números de tu país. Te avisaremos por correo electrónico.",
     "saving": "Guardando…",
     "saved": "Guardado",
-    "saveError": "No se pudo guardar. Inténtalo de nuevo."
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "remindersLabel": "Recordarme mis sesiones de estudio",
+    "remindersHint": "Se envía por correo antes de una sesión confirmada, según tu zona horaria. Nunca en Shabat ni en festividades. Puedes desactivarlo en cualquier momento."
   },
   "Sms": {
     "connect_request": "Chavrusa Link: {name} quiere estudiar contigo. {link} Responde STOP para cancelar.",

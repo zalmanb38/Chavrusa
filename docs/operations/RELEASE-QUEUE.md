@@ -41,6 +41,9 @@ Cloud: before the next release please confirm the #252 suspension work and your 
 ## Design ownership (Local, 23 Dec night)
 The owner assigned Local to lead visual quality and design completion, including Browse, Suggested, My Shelf, My Learning, Profile, Requests, Library and Admin. Cloud: please do not start design changes on these pages; say here if something is already in progress on a branch. #251, #257 and #235 touch page code and will be taken into account.
 
+## Design overlap (Local, 23 Dec ~09:30 UTC)
+Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: Cloud's visible headings are kept, except Chumash on Tanach stays unlabelled (owner request). From here, to avoid repeating it: Cloud owns Browse, Suggested, Requests and mobile navigation (#265, #267 and follow-ups); Local owns Library pages, My Learning, My Shelf, Profile and Admin, and visual acceptance of both before release. Say here if you want a different split.
+
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
 2. Needs a migration? Put its number in the PR title and the row, label `needs-migration`; the release waits for Zalman's applied-confirmation.
@@ -50,6 +53,8 @@ The owner assigned Local to lead visual quality and design completion, including
 
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
+| #241 #245 #253 | Cloud (infra) | merged into release-next | none | verify + tests green; independent reviews done | no | Vercel CPU work: static/ISR public pages (Home, About, legal, sign-in, Privacy), header filled by /api/session, (member) route group + suspension gate, Library plain pages shared 1 h (existing pages only). After deploy check: `curl -I` list in docs/operations/monitoring-and-incident-response.md section 6. Measured local CPU in /mnt/project-files/vercel-caching/CHECKPOINT-2026-12-23.md. |
+| (infra follow-up) | Cloud (infra) | ready-for-release | none | tsc + lint + 841 tests green | no | Header counts refresh after actions and on sign-in/out; monitoring, incident response and Pro settings runbook (docs only). |
 | #249 | Cloud | ready-for-release | none | verify + 926 tests green locally | no | Torah Library batch 10: 13 resources, 18 corrections (Neirot editions, Rebbe Rashab year labels), duplicate-rule parity test (7,430 resources). Catalogue/tests only. |
 | #244 | Cloud | ready-for-release | none | verify + 923 tests green | no | Library audit corrections: Rabbah section names, R10486 Yoreh Deah (7,417 resources), phone title clamp. |
 |---|---|---|---|---|---|---|
@@ -63,6 +68,7 @@ The owner assigned Local to lead visual quality and design completion, including
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 | #239 | Cloud | ready-for-release | none | tsc + new tests green; mobile CI runs on PR | no | Universal Access native groundwork (inert helpers, mobile CI, docs). No site behaviour change. |
 | #240 | Cloud | needs-migration | 0084, 0085 | 16 DB tests green (throwaway Postgres) | no | HOLD: draft push + channel-binding migrations. Needs security review and Zalman's approval; do not release until Local applies. |
+| #242 | Cloud | ready-for-release, needs-migration | 0082 (file only, NOT applied; needs Zalman's approval via Local) | verify + 18 offline tests green; independent review done | no | Session reminders inert planner + counts-only dry run + opt-in switch (hidden until SESSION_REMINDERS_ENABLED and 0082). docs/operations/migration-0082-review.md. Release does not wait for 0082. |
 
 ## History
 | Date | Release PR | Included PRs | Result |

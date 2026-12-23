@@ -204,7 +204,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             {groups.map((g, gi) => (
               <section key={g.collection ?? gi} id={g.collection ? planOf.get(g.collection)?.anchor : undefined} aria-labelledby={g.collection ? `coll-${gi}` : undefined} className={`scroll-mt-24 ${gi === 0 ? "" : "mt-6"}`}>
                 {g.collection ? (
-                  /* Chumash opens the Tanach page directly under the section bar, which already names it: heading for screen readers only. */
+                  // Every collection is labelled, except Chumash opening the Tanach page: the section bar already names it (owner request).
                   <div className={gi === 0 && g.collection === "Chumash" && !q ? "sr-only" : "mb-2 flex items-center"}>
                     <SectionRule id={`coll-${gi}`} title={(locale !== "he" && splitLabel(libraryCollection(locale, g.collection)).latin) || splitLabel(libraryCollection(locale, g.collection)).hebrew} />
                   </div>
@@ -212,7 +212,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (
                   <ChumashEntries works={g.works} entries={learnEntries} locale={locale} opens={t("opens")} sr={t("sr")} />
                 ) : (
-                <ul dir={TORAH_ORDER_DIR} className={fiveUpRowClass()}>
+                <ul dir={TORAH_ORDER_DIR} className={fiveUpRowClass(g.works.length)}>
             {g.works.map((w) => {
               const titles = shortWorkTitles(w);
               return (
