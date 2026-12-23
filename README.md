@@ -19,6 +19,8 @@
 | `index.json` | delivering agent | every delivery, newest first |
 | `packages/<assignment>/batch-NN/` | delivering agent | fragment, evidence, held list, `README.md`, `SHA256SUMS` |
 | `reports/<assignment>/YYYY-MM-DD-<subject>.md` | delivering agent | verification reports |
+| `patches/` | delivering agent | code changes for the integrating agent to apply, with tests |
+| `tools/` | delivering agent | checks to run on a package before delivery |
 | `status/<assignment>/batch-NN.json` | delivering agent | status of each record at delivery |
 | `receipts/<assignment>/batch-NN.json` | integrating agent | what was integrated, with permanent IDs and commit |
 
@@ -32,6 +34,8 @@ Each file has one writer, so two agents never edit the same one. A receipt overr
 | `verified` | Identity, access and, for media, playback or lesson availability were checked as the evidence describes |
 | `approved` | The owner approved publication. `approval` gives the date and scope |
 | `integrated` | On `main`, with its permanent ID |
+
+Routine, accurate resource titles are approved without individual review (owner, 2026-12-22). Bring the owner only uncertain identities, questionable sources and substantive editorial decisions.
 
 `hold` is separate from status. A record with a `hold` is not published, whatever its status. Codes: `content-review`, `identity-unconfirmed`, `rights-unclear`, `provider-review`, `playlist-content`, `not-on-the-text`.
 

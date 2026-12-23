@@ -1,0 +1,70 @@
+diff --git a/scripts/test-library.mjs b/scripts/test-library.mjs
+index e462642..2b10a77 100644
+--- a/scripts/test-library.mjs
++++ b/scripts/test-library.mjs
+@@ -231,6 +231,22 @@ test("the synthetic projection is valid", () => {
+   assert.deepEqual(plain(val.validateProjection(synthetic)), []);
+ });
+ 
++test("two resources may not share a destination", () => {
++  const withUrls = (a, b) => {
++    const p = clone(synthetic);
++    p.resources[0].url = a;
++    p.resources[1].url = b;
++    return val.validateProjection(p).filter((e) => /same destination/.test(e)).length;
++  };
++  assert.equal(withUrls("https://example.org/x", "https://example.org/x"), 1, "identical");
++  assert.equal(withUrls("https://www.example.org/x/", "https://example.org/x#top"), 1, "www, slash and fragment");
++  assert.equal(withUrls("https://example.org/x?a=1&utm_source=z", "https://example.org/x?a=1"), 1, "tracking parameter");
++  assert.equal(withUrls("https://www.chabad.org/library/article_cdo/aid/12/jewish/A.htm", "https://www.chabad.org/12/aid/12"), 1, "same Chabad.org article");
++  assert.equal(withUrls("https://example.org/x?list=1", "https://example.org/x?list=2"), 0, "different query");
++  assert.equal(withUrls("https://es.chabad.org/a/aid/12", "https://www.chabad.org/a/aid/12"), 0, "different language site");
++  assert.equal(withUrls("https://example.org/X", "https://example.org/x"), 0, "path case can matter");
++});
++
+ test("validation fails closed", () => {
+   const bad = (mut) => {
+     const p = clone(synthetic);
+diff --git a/src/lib/library/validate.ts b/src/lib/library/validate.ts
+index 78768d9..0064960 100644
+--- a/src/lib/library/validate.ts
++++ b/src/lib/library/validate.ts
+@@ -80,6 +80,20 @@ export function isSafeHttpsUrl(raw: string): boolean {
+   }
+ }
+ 
++/**
++ * One destination, one key: ignores www, beta and mobile hosts, a trailing slash, a fragment, tracking parameters, and the
++ * descriptive part of a Chabad.org article address. Used only to compare links, never to open them.
++ */
++export function destinationKey(raw: string): string {
++  let u: URL;
++  try { u = new URL(raw); } catch { return raw; }
++  const host = u.hostname.toLowerCase().replace(/^(www|beta|m)\./, "");
++  for (const k of [...u.searchParams.keys()]) if (/^(utm_.*|fbclid|gclid|si|uo)$/.test(k)) u.searchParams.delete(k);
++  u.searchParams.sort();
++  const aid = /(^|\.)chabad\.org$/.test(host) ? /\/aid\/(\d+)(?:\/|$)/.exec(u.pathname) : null;
++  return `${host}${aid ? `/aid/${aid[1]}` : u.pathname.replace(/\/+$/, "")}${u.search}`;
++}
++
+ export function validateProjection(
+   p: Projection,
+   options: {
+@@ -200,6 +214,7 @@ export function validateProjection(
+   }
+ 
+   const resIds = new Set<string>();
++  const destinations = new Map<string, string>();
+   for (const r of p.resources) {
+     if (resIds.has(r.id)) errors.push(`duplicate resource ${r.id}`);
+     resIds.add(r.id);
+@@ -209,6 +224,9 @@ export function validateProjection(
+     if (options.heldIds?.has(r.id)) errors.push(`resource ${r.id}: is on hold`);
+     if (options.withdrawnIds?.has(r.id)) errors.push(`resource ${r.id}: was withdrawn`);
+     if (!isSafeHttpsUrl(r.url)) errors.push(`resource ${r.id}: destination is not a safe https URL`);
++    const key = destinationKey(r.url), first = destinations.get(key);
++    if (first !== undefined && first !== r.id) errors.push(`resource ${r.id}: same destination as ${first}`);
++    else destinations.set(key, r.id);
+     if (!r.title) errors.push(`resource ${r.id}: missing title`);
+     if (!FORMATS.has(r.format)) errors.push(`resource ${r.id}: unknown format ${r.format}`);
+     if (r.associations.length === 0 && r.standalone !== "discovery") {

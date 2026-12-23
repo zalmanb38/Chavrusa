@@ -3,89 +3,89 @@
  "asOf": "2026-12-22",
  "main": "ce7ff60",
  "counts": {
-  "verified": 20,
+  "approved": 20,
   "withdrawn": 1
  },
  "records": [
   {
    "id": "TMP-M7-0001",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0002",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0003",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0004",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0006",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0007",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0008",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0009",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0010",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0011",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0012",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0013",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0014",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0015",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0016",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0017",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0018",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0019",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0020",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0021",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M7-0005",
@@ -93,5 +93,10 @@
    "replacedBy": "TMP-M7-0021",
    "reason": "incomplete scan"
   }
- ]
+ ],
+ "approval": {
+  "date": "2026-12-22",
+  "by": "owner",
+  "scope": "Batch 07 revision 2 and batch 08, subject to standard catalogue validation"
+ }
 }

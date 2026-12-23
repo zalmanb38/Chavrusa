@@ -3,44 +3,49 @@
  "asOf": "2026-12-22",
  "main": "ce7ff60",
  "counts": {
-  "verified": 9
+  "approved": 9
  },
  "records": [
   {
    "id": "TMP-M8-0001",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M8-0002",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M8-0003",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M8-0004",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M8-0005",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M8-0006",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M8-0007",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M8-0008",
-   "status": "verified"
+   "status": "approved"
   },
   {
    "id": "TMP-M8-0009",
-   "status": "verified"
+   "status": "approved"
   }
- ]
+ ],
+ "approval": {
+  "date": "2026-12-22",
+  "by": "owner",
+  "scope": "Batch 07 revision 2 and batch 08, subject to standard catalogue validation"
+ }
 }

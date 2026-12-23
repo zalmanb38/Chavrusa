@@ -2,17 +2,24 @@
  "note": "Newest first. See README.md for the status meanings.",
  "deliveries": [
   {
+   "id": "patches/library-duplicate-destinations",
+   "type": "patch",
+   "date": "2026-12-22",
+   "path": "patches",
+   "action": "Apply with the next integration commit. See patches/README.md."
+  },
+  {
    "id": "TL-MEDIA-02/batch-08",
    "type": "package",
    "date": "2026-12-22",
    "path": "packages/TL-MEDIA-02/batch-08",
    "status": "status/TL-MEDIA-02/batch-08.json",
    "counts": {
-    "verified": 9
+    "approved": 9
    },
    "fragment": "TL-MEDIA-02-08-fragment.json",
    "fragmentSha256": "fe6111755cc50e0fcf416e6a5b78d49d1e266fad6bd3ba908cd0385c27ea7c34",
-   "action": "Ready to integrate. Also link R0312 to W0815."
+   "action": "Approved 2026-12-22. Integrate after standard validation. Also link R0312 to W0815."
   },
   {
    "id": "TL-MEDIA-02/batch-07-r2",
@@ -22,12 +29,12 @@
    "path": "packages/TL-MEDIA-02/batch-07-r2",
    "status": "status/TL-MEDIA-02/batch-07-r2.json",
    "counts": {
-    "verified": 20,
+    "approved": 20,
     "withdrawn": 1
    },
    "fragment": "TL-MEDIA-02-07-r2-fragment.json",
    "checklist": "open-each-link-checklist.csv",
-   "action": "Ready to integrate. Clear the HebrewBooks 403 hold."
+   "action": "Approved 2026-12-22. Integrate after standard validation. The HebrewBooks 403 hold is cleared."
   },
   {
    "id": "TL-MEDIA-02/batch-07",
