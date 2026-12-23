@@ -18,6 +18,8 @@ import languagesFile from "@/content/library/languages.json";
 import languageApprovals from "@/content/library/language-approvals.json";
 import { LIVE } from "./livestructures";
 import { applyLanguages } from "./languagedata";
+import { applyHebrewTitles } from "./hebrewtitles";
+import hebrewTitlesFile from "@/content/library/hebrew-titles.json";
 import { applySections } from "./sectiondata";
 import sectionScopesFile from "@/content/library/section-scopes.json";
 import { applyRoles, usableRoles } from "./roles";
@@ -101,8 +103,9 @@ export function loadLibrary(): LoadedLibrary | null {
     const structured: Record<string, unknown> = { ...LIVE.chabad.works, ...LIVE.structures.works };
     projection = { ...projection, works: projection.works.map((w) => (!w.scheme && Object.hasOwn(structured, w.id) ? { ...w, scheme: "numeric" as const } : w)) };
     projection = applySections(projection, LIVE.structures, sectionScopesFile, LIVE.chabad);
+    projection = applyHebrewTitles(projection, hebrewTitlesFile);
   }
-  cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works) };
+  cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works, projection.resources) };
   return cached;
 }
 

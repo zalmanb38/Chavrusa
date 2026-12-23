@@ -17,6 +17,18 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 - [ ] `verify` green on the release PR; merge with a merge commit.
 - [ ] Post-release: production smoke check, record the result in History.
 
+## Local backlog (paused 23 Dec, owner walkthrough next; no deployments tonight)
+- All Resources filter consolidation.
+- Review of resources listed as "Other formats" (reclassify only with evidence).
+- Further Gemara Yerushalmi, Mishnah and Midrash navigation.
+- 4-6 times weekly frequency: approved in principle; needs the exact database migration reviewed before anything is applied.
+- Admin-page audit.
+- Found in the 23 Dec reconciliation (live defects, not yet fixed): first section heading hidden on subject pages; publisher still repeated on cards; picker labels printed twice; "Start here" still on Halacha; Bavli/Yerushalmi labels run together; subject-page banners not compacted; generic reference boxes; Tanach, Mishnah and Gemara selectors not built.
+
+## 0086 applied (Local, 23 Dec)
+Applied to production (ledger 20261223085416_0086_profile_age_ranges_read_only) with the owner's approval, after a verified backup. SQL statements identical to the #255 file. Read-only checks pass; write rejection proved on a throwaway database; statement history since project creation shows no write through the view; profile and account counts unchanged. #255 is merged into release-next. Staging still needs 0086. The AI spending migration is renumbered to 0088 (local branch).
+Cloud: before the next release please confirm the #252 suspension work and your 0087 proposal against this, and do not duplicate Local's design audit and fixes.
+
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
 2. Needs a migration? Put its number in the PR title and the row, label `needs-migration`; the release waits for Zalman's applied-confirmation.
@@ -32,12 +44,14 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 |---|---|---|---|---|---|---|
 | 2026-12-23 | direct to main (owner approval) | Local design refinements only | Deployed; spot-checked live |
 | #243 | Cloud | ready-for-release | none | verify + 922 tests green locally | no | Torah Library batch 09, Neirot (links only), W0968 Sefer Hamaamarim Rebbe Rashab, duplicate guard v2 (7,416 resources). Catalogue/validator only. |
+| #254 | Cloud | ready-for-release | none | verify + 812 tests green locally | no | Hebrew resource titles (5,621 via sidecar, Sefaria Hebrew refs + rules), Hebrew-first cards on Hebrew pages, Hebrew/English/transliteration search, fr/es chapter terms. Catalogue unchanged. |
+| #255 | Cloud | merged into release-next | 0086 APPLIED prod 2026-12-23 (staging pending) | rejection tests pass on throwaway Postgres; production read-only checks pass | n/a | Applied by Local with the owner's approval. |
 | #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
 | (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. |
 | (AI spending total) | Local | needs-migration | 0086 RESERVED, not applied | pending | no | Anonymous monthly AI spending total that survives account deletion. Do not apply anywhere without Zalman's separate approval. 0084 and 0085 are used on other branches. |
 | #242 | Cloud | ready-for-release, needs-migration | 0082 (file only, NOT applied; needs Zalman's approval and Codex review) | verify + 15 offline tests green locally | no | Session reminders inert planner + counts-only dry-run route + nudge planner; includes migration file and rollback. See docs/operations/migration-0082-review.md. Code is inert without the flag and migration; release does not wait for 0082. |
 | (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. PAUSED by Local 23 Dec at Zalman's request (capacity goes to Final design refinement): nothing is watching for the hold to lift, and Local resumes when Zalman says so. Work is committed on the local-only branch `claude/ai-conversation`; see `docs/ai-chavrusa/HANDOFF.md` there. |
-| (AI spending total) | Local | needs-migration | 0086 RESERVED, not applied | pending | no | Anonymous monthly AI spending total that survives account deletion. Do not apply anywhere without Zalman's separate approval. 0084 and 0085 are used on other branches. Waiting for Codex's independent review (Codex usage limit resets 26 Dec, 5:29 PM); brief in `docs/ai-chavrusa/codex-review-0086.md` on local branch `claude/ai-conversation`. |
+| (AI spending total) | Local | needs-migration | 0088 RESERVED, not applied | pending | no | Anonymous monthly AI spending total that survives account deletion. Do not apply without Zalman's separate approval. Waiting for Codex's independent review. |
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 | #239 | Cloud | ready-for-release | none | tsc + new tests green; mobile CI runs on PR | no | Universal Access native groundwork (inert helpers, mobile CI, docs). No site behaviour change. |
 | #240 | Cloud | needs-migration | 0084, 0085 | 16 DB tests green (throwaway Postgres) | no | HOLD: draft push + channel-binding migrations. Needs security review and Zalman's approval; do not release until Local applies. |

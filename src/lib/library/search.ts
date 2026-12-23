@@ -7,7 +7,7 @@
 // never to the reference.
 
 import { parseNumericInput, parseReferenceInput, type ParsedInput } from "./reference";
-import type { Work } from "./types";
+import type { Resource, Work } from "./types";
 
 export const MAX_QUERY = 80;
 
@@ -43,6 +43,8 @@ interface Entry {
   /** Normalized title, Hebrew title and aliases. */
   names: string[];
   other: string;
+  /** Normalized original and Hebrew titles of the work's resources: found by name, ranked below the work's own names. */
+  resourceNames: string[];
 }
 
 export interface Index {
@@ -55,9 +57,21 @@ function withSegments(title: string): string[] {
   return parts.length > 1 ? [title, parts[parts.length - 1]] : [title];
 }
 
-export function buildIndex(works: readonly Work[]): Index {
+export function buildIndex(works: readonly Work[], resources: readonly Resource[] = []): Index {
+  const byWork = new Map<string, Set<string>>();
+  for (const r of resources) {
+    for (const a of r.associations) {
+      const set = byWork.get(a.workId) ?? new Set<string>();
+      for (const t of [r.title, r.hebrewTitle ?? ""]) {
+        const n = normalizeTitle(t);
+        if (n) set.add(n);
+      }
+      byWork.set(a.workId, set);
+    }
+  }
   return {
     entries: works.map((work) => ({
+      resourceNames: [...(byWork.get(work.id) ?? [])],
       work,
       names: [...new Set([work.title, work.hebrewTitle ?? "", ...work.aliases].flatMap(withSegments))]
         .map(normalizeTitle)
@@ -76,6 +90,8 @@ function tierOf(entry: Entry, q: string, tokens: string[]): Tier | null {
     return 2;
   }
   if (entry.other && tokens.every((t) => entry.other.includes(t))) return 3;
+  // A resource's own title, original or Hebrew (a phrase, or every word starting a word of it): the work is found, ranked last.
+  if (entry.resourceNames.some((n) => n.includes(q) || tokens.every((t) => n.split(" ").some((w) => w.startsWith(t))))) return 3;
   return null;
 }
 

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
+import { requireActiveMember } from "@/lib/supabase/active-member";
 import LocalDateTime from "@/components/LocalDateTime";
 import { pageMetadata } from "@/lib/seo";
 
@@ -53,6 +54,7 @@ export default async function StudyHistoryPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
+  await requireActiveMember(locale);
   const { supabase, user } = await getRequestAuth();
   if (!user) {
     redirect({ href: "/login", locale });

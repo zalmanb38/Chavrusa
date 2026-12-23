@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
+import { requireActiveMember } from "@/lib/supabase/active-member";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
 import MatchDetailView from "@/components/MatchDetailView";
 import { MESSAGE_COLUMNS, type Message } from "@/lib/messages";
@@ -19,6 +20,7 @@ export default async function MatchDetailPage({
   const { locale, id } = await params;
   setRequestLocale(locale);
 
+  await requireActiveMember(locale);
   const { supabase, user } = await getRequestAuth();
 
   if (!user) {

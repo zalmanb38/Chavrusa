@@ -96,8 +96,8 @@ test("the Sefer page: Perek / Possuk fields use the approved wording; Parsha cou
   const want = {
     en: ["Perek", "Possuk", "Possuk (optional)", "Go to a Perek and Possuk", "No learning resources are listed for this Parsha yet."],
     he: ["פרק", "פסוק", "פסוק (לא חובה)", "מעבר לפרק ולפסוק", "עדיין לא רשומים מקורות לימוד לפרשה זו."],
-    fr: ["Perek", "Pasouk", "Pasouk (facultatif)", "Aller à un perek et un pasouk", "Aucune ressource d’étude n’est encore répertoriée pour cette Parasha."],
-    es: ["Perek", "Pasuk", "Pasuk (opcional)", "Ir a un perek y un pasuk", "Todavía no hay recursos de estudio listados para esta Parashá."],
+    fr: ["Chapitre", "Pasouk", "Pasouk (facultatif)", "Aller à un chapitre et un pasouk", "Aucune ressource d’étude n’est encore répertoriée pour cette Parasha."],
+    es: ["Capítulo", "Pasuk", "Pasuk (opcional)", "Ir a un capítulo y un pasuk", "Todavía no hay recursos de estudio listados para esta Parashá."],
   };
   for (const l of Object.keys(want)) {
     const L = copy[l].Library;
