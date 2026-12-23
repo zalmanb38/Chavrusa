@@ -114,6 +114,6 @@ export const config = {
     // asks for a font at the path it was written with, so a redirect to
     // /en/fonts/… is not followed into a usable font — the page simply
     // falls back to Georgia with no error anywhere.
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|html|txt|xml|woff2|woff|ttf|otf)$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|html|txt|xml|woff2|woff|ttf|otf|webmanifest|js)$).*)",
   ],
 };
