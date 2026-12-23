@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { buildClusters, MIN_CLUSTER, type Cluster } from "@/lib/browse-clusters";
 import { regionsFor } from "@/lib/locations";
-import { usingFallbackTiles } from "@/lib/map-tiles";
 import type { Profile } from "@/lib/profile-options";
 import type { ConnectInfo } from "@/lib/connect";
 import BrowseCard from "@/components/BrowseCard";
@@ -84,9 +83,9 @@ export default function BrowseMapView({
       </p>
 
       {viewerCity && !placeFiltered && clusters.length > 0 && (
-        <div className="flex flex-wrap gap-3" role="group" aria-label={t("mapView")}>
-          <button type="button" aria-pressed={local} onClick={() => frame(false)} className="min-h-11 rounded border px-3 aria-pressed:font-bold">{browse("filterNear")}</button>
-          <button type="button" aria-pressed={!local} onClick={() => frame(true)} className="min-h-11 rounded border px-3 aria-pressed:font-bold">{browse("all")}</button>
+        <div className="flex w-fit rounded-full border border-[#0e2445] p-0.5" role="group" aria-label={t("mapView")}>
+          <button type="button" aria-pressed={local} onClick={() => frame(false)} className="min-h-11 rounded-full px-5 text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground">{browse("filterNear")}</button>
+          <button type="button" aria-pressed={!local} onClick={() => frame(true)} className="min-h-11 rounded-full px-5 text-sm font-semibold aria-pressed:bg-primary aria-pressed:text-primary-foreground">{t("worldwide")}</button>
         </div>
       )}
       {clusters.length === 0 ? (
@@ -114,10 +113,6 @@ export default function BrowseMapView({
         <p className="text-xs text-muted">
           {t("offMap", { count: offMapCount })}
         </p>
-      )}
-
-      {usingFallbackTiles && (
-        <p className="text-xs text-muted">{t("fallbackTiles")}</p>
       )}
 
       {selected && (
