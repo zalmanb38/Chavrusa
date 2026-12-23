@@ -1,0 +1,49 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@/lib/supabase/server";
+import { loadNeedsCount } from "@/lib/in-app-notifications";
+import { aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
+
+/**
+ * What the header needs to know about the viewer, for the pages that are
+ * rendered once for everyone (see SessionNav). Display only: nothing here
+ * grants access. Every member page and every database rule still decides
+ * for itself from the session cookie, exactly as before.
+ *
+ * Never cached, and never shared between members. Reports only the
+ * viewer's own numbers and never returns an id, an email or a name.
+ */
+export const dynamic = "force-dynamic";
+
+const NO_STORE = { "Cache-Control": "private, no-store, max-age=0" };
+
+export async function GET() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return NextResponse.json({ signedIn: false }, { headers: NO_STORE });
+  }
+
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("is_admin")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  // Each number is null when its own read failed, so the bell says
+  // "unavailable" rather than showing a false zero.
+  const needs = await loadNeedsCount(supabase, user.id);
+
+  return NextResponse.json(
+    {
+      signedIn: true,
+      isAdmin: profile?.is_admin ?? false,
+      unreadMessages: needs.unreadMessages ?? 0,
+      needsCount: needs.count,
+      aiOffered: aiChavrusaOffered(user.id),
+    },
+    { headers: NO_STORE },
+  );
+}

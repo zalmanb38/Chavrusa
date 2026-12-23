@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import SuspensionGate from "@/components/SuspensionGate";
 
 /** The screen's own title; kept out of search results, like the sign-in steps behind it. */
 export async function generateMetadata({
@@ -20,5 +21,5 @@ export default function ConfirmAgeLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <SuspensionGate>{children}</SuspensionGate>;
 }
