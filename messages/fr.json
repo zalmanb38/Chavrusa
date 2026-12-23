@@ -990,7 +990,8 @@
     "shareLabel": "Partager le site",
     "copied": "Lien copié",
     "shareButton": "Partager",
-    "addToCalendar": "Ajouter au calendrier"
+    "addToCalendar": "Ajouter au calendrier",
+    "calendarNote": "Les événements téléchargés ne se mettent pas à jour automatiquement. Si l'horaire change, téléchargez à nouveau l'événement."
   },
   "AuthEmail": {
     "signupSubject": "Confirmez votre adresse e-mail",

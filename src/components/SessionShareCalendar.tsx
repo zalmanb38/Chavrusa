@@ -64,6 +64,7 @@ export default function SessionShareCalendar({ slots, fileName }: { slots: Calen
   const btn =
     "flex w-fit items-center gap-1.5 rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline";
   return (
+    <div className="flex flex-col">
     <div className="flex flex-wrap items-center gap-x-4">
       <button type="button" onClick={share} className={btn} aria-label={t("shareButton")}>
         <svg viewBox="0 0 24 24" fill="none" className="size-4" aria-hidden="true">
@@ -84,6 +85,8 @@ export default function SessionShareCalendar({ slots, fileName }: { slots: Calen
         </button>
       )}
       <span role="status" aria-live="polite" className="text-[13px] text-muted">{copied && t("copied")}</span>
+    </div>
+      {slots.length > 0 && <p className="text-[12.5px] leading-snug text-muted">{t("calendarNote")}</p>}
     </div>
   );
 }
