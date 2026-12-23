@@ -780,7 +780,7 @@ export default async function BrowsePage({
         </form>
         )}
 
-        <main className="flex flex-col gap-5 border-t border-border pt-6">
+        <section className="flex flex-col gap-5 border-t border-border pt-6">
           {suggestedView ? (
             viewerTopics.length === 0 ? (
               // Nothing to suggest from. One sentence on what happened,
@@ -948,7 +948,7 @@ export default async function BrowsePage({
           )}
             </>
           )}
-        </main>
+        </section>
       </div>
     </div>
     </>
