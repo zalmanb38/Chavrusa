@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
       // even if a crawler reaches one through a link. A header covers every
       // page under these segments without touching each page's metadata.
       {
-        source: `/:locale(en|he|fr|es)/${NOINDEX_PATH_PATTERN}`,
+        source: `/:locale(en|he|fr|es|yi)/${NOINDEX_PATH_PATTERN}`,
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
     ];
