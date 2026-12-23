@@ -184,13 +184,13 @@ select pg_temp.t('KEEP cancel a confirmed session (other side); time and note st
   $q$select status || ' ' || (scheduled_at at time zone 'utc')::date || ' ' || note from public.study_sessions where id = '20000000-0000-0000-0000-000000000001'$q$), 'cancelled 2090-01-03 Perek 3');
 select pg_temp.t('KEEP suggest an additional session', pg_temp.play(array[
   $q$A: insert into public.study_sessions (connect_request_id, proposed_by, scheduled_at) values ('10000000-0000-0000-0000-0000000000ab', '00000000-0000-0000-0000-00000000000a', '2090-02-01 20:00+00')$q$]), 'ok');
-select pg_temp.t('KEEP a weekly seder: create, move one week, skip, pause, end; one-off sessions untouched', pg_temp.play(array[
+select pg_temp.t('SUPERSEDED by 0079: the other member''s one-week move is no longer applied directly (agreement flow is tested in 0079_weekly_seder_agreement.sql)', pg_temp.play(array[
   $q$A: select public.recurring_seder_save('10000000-0000-0000-0000-0000000000ab', 'UTC', extract(dow from current_date + 7)::int, '20:00', 60, current_date)$q$,
   $q$B: select public.recurring_seder_exception(id, current_date + 7, 'move', (current_date + 8) + interval '20 hours') from public.recurring_sedarim$q$,
   $q$A: select public.recurring_seder_exception(id, current_date + 14, 'skip') from public.recurring_sedarim$q$,
   $q$B: select public.recurring_seder_pause(id, current_date + 30) from public.recurring_sedarim$q$,
   $q$A: select public.recurring_seder_end(id) from public.recurring_sedarim$q$],
-  $q$select (select count(*) from public.recurring_seder_exceptions) || ' ' || (select count(*) from public.study_sessions where updated_at > created_at)$q$), '2 0');
+  $q$select (select count(*) from public.recurring_seder_exceptions) || ' ' || (select count(*) from public.study_sessions where updated_at > created_at)$q$), 'norow@2');
 select pg_temp.t('KEEP unmatching still removes the sessions', pg_temp.play(array[
   $q$service: delete from public.connect_requests where id = '10000000-0000-0000-0000-0000000000ab'$q$],
   $q$select count(*)::text from public.study_sessions$q$), '1');
