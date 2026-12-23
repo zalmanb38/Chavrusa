@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import InviteBlock from "@/components/InviteBlock";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
+import { requireActiveMember } from "@/lib/supabase/active-member";
 import {
   LANGUAGE_CODES,
   STUDY_LANGUAGE_CODES,
@@ -142,6 +143,7 @@ export default async function BrowsePage({
   const selectedSessionLengths = toValues(filters.sessionLength);
   const selectedCountries = toValues(filters.country);
 
+  await requireActiveMember(locale);
   const { supabase, user } = await getRequestAuth();
 
   // A signed-out visitor gets the wall rather than a redirect: being

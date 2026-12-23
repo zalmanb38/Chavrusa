@@ -29,21 +29,24 @@ export async function GET() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("is_admin")
+    .select("is_admin, suspended")
     .eq("id", user.id)
     .maybeSingle();
 
   // Each number is null when its own read failed, so the bell says
   // "unavailable" rather than showing a false zero.
-  const needs = await loadNeedsCount(supabase, user.id);
+  // A suspended account gets the signed-in header and nothing about its
+  // connections: no counts, no admin or AI flags.
+  const quiet = profile?.suspended === true;
+  const needs = quiet ? { unreadMessages: 0, count: 0 } : await loadNeedsCount(supabase, user.id);
 
   return NextResponse.json(
     {
       signedIn: true,
-      isAdmin: profile?.is_admin ?? false,
+      isAdmin: quiet ? false : (profile?.is_admin ?? false),
       unreadMessages: needs.unreadMessages ?? 0,
       needsCount: needs.count,
-      aiOffered: aiChavrusaOffered(user.id),
+      aiOffered: quiet ? false : aiChavrusaOffered(user.id),
       // Whether this account may still need counting for advertising totals (false while they are switched off).
       newAccount: mayBeNewRegistration(user.created_at, user.email_confirmed_at),
     },

@@ -10,6 +10,7 @@ import { redirect } from "@/i18n/navigation";
 import { mayInteract } from "@/lib/age-confirmation";
 import { aiChavrusaConfigured, aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
+import { requireActiveMember } from "@/lib/supabase/active-member";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,7 @@ export default async function AiChavrusaPage({
   setRequestLocale(locale);
   if (!aiChavrusaConfigured()) notFound();
 
+  await requireActiveMember(locale);
   const { supabase, user } = await getRequestAuth();
   if (!user) return redirect({ href: "/login", locale });
   // Private evaluation: anyone not on the allow-list sees a plain 404.
