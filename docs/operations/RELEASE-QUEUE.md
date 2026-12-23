@@ -17,6 +17,13 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 - [ ] `verify` green on the release PR; merge with a merge commit.
 - [ ] Post-release: production smoke check, record the result in History.
 
+## Local backlog (paused 23 Dec, owner walkthrough next; no deployments tonight)
+- All Resources filter consolidation.
+- Review of resources listed as "Other formats" (reclassify only with evidence).
+- Further Gemara Yerushalmi, Mishnah and Midrash navigation.
+- 4-6 times weekly frequency: approved in principle; needs the exact database migration reviewed before anything is applied.
+- Admin-page audit.
+
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
 2. Needs a migration? Put its number in the PR title and the row, label `needs-migration`; the release waits for Zalman's applied-confirmation.
