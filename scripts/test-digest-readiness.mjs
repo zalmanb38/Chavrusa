@@ -24,12 +24,15 @@ test("launch, exit and deadline are classified without disclosing process or end
 
 test("distinguishes an open listener with stalled headers from a route redirect",async()=>{
   const {createServer}=await import("node:http");
-  for(const [mode,reason] of [["stalled","http-timeout"],["redirect","http-not-ready"]]) {
+  // Fake clock: only sleep() advances it, so the verdict never depends on how
+// fast the runner is. The limit for "stalled" is also the real fetch abort.
+for(const [mode,reason,limit] of [["stalled","http-timeout",1500],["redirect","http-not-ready",3000]]) {
+    let t=0; const clock={now:()=>t,sleep:async ms=>{t+=ms;}};
     const server=createServer((_req,res)=>{ if(mode==="redirect") res.writeHead(307,{location:"/other"}).end(); });
     await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
     try {
       const child={pid:1,exitCode:null,signalCode:null};
-      await assert.rejects(waitReady("http://127.0.0.1:"+server.address().port,child,300),{message:reason});
+      await assert.rejects(waitReady("http://127.0.0.1:"+server.address().port,child,limit,clock),{message:reason});
     } finally { server.closeAllConnections(); server.close(); }
   }
 });

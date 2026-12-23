@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ErrorNote from "@/components/ErrorNote";
+import SessionShareCalendar from "@/components/SessionShareCalendar";
 import { useBrowserTimeZone } from "@/lib/browser-time-zone";
 import { localShiftFor, occurrences, type SederSeries } from "@/lib/recurring-seder";
 import { localInputMax, localInputMin } from "@/lib/schedule-time";
@@ -271,6 +272,12 @@ export default function RecurringSeder({
         <p className="py-1 text-[14px]">
           {usual ? weekly(usual.startUtc) : dayName(series.weekday)} · {series.minutes} {t("recurringMinutes")}
         </p>
+        <SessionShareCalendar
+          fileName="chavrusa-weekly-seder"
+          slots={list
+            .filter((o) => !skips.has(o.localDate) && new Date(o.endUtc) > now)
+            .map((o) => ({ uid: `seder-${series.id}-${o.localDate}`, startUtc: o.startUtc, endUtc: o.endUtc }))}
+        />
         {weeklyRow}
         {paused && (
           <p className="text-[13px] text-muted">{t("recurringPausedUntil", { date: series.paused_until ?? "" })}</p>

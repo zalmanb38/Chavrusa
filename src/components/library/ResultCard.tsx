@@ -95,6 +95,9 @@ export default function ResultCard({
   if (compact) {
     const he = canonical?.hebrew ?? hebrew;
     const latin = canonical ? canonical.latin : hebrew ? resource.title : null;
+    // The publisher is named once: a title or edition that repeats it in brackets drops the repeat.
+    const publisher = resource.provider.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const once = (text: string) => text.replace(new RegExp(`\\s*\\(${publisher}(?: edition)?\\)`, "i"), "").trim() || text;
     const original = (canonical && (locale === "he" || resource.title.trim().toLowerCase() !== canonical.latin.toLowerCase())) || (hebrew && locale === "he") ? resource.title : null;
     const frameC = "block rounded-lg border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-3 py-1.5 shadow-[0_1px_4px_rgba(14,36,69,.05)]";
     const rowBody = (
@@ -110,13 +113,13 @@ export default function ResultCard({
                 {locale === "he" || !latin ? null : <bdi className="text-[15px] font-semibold text-[#1b2430]">{latin}</bdi>}
               </>
             ) : (
-              <bdi className="text-[15px] font-semibold text-[#1b2430]">{resource.title}</bdi>
+              <bdi className="text-[15px] font-semibold text-[#1b2430]">{once(resource.title)}</bdi>
             )}
           </h3>
           <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-[#55657c]">
             <span className="font-semibold">{resource.provider}</span>
-            {original ? <bdi>{original}</bdi> : null}
-            {association.edition && (canonical || !association.referenceLabel) ? <bdi>{association.edition}</bdi> : null}
+            {original ? <bdi>{once(original)}</bdi> : null}
+            {association.edition && (canonical || !association.referenceLabel) ? <bdi>{once(association.edition)}</bdi> : null}
             {association.referenceLabel && !canonical ? <bdi>{association.referenceLabel}</bdi> : null}
             {kicker ? <bdi className="font-semibold text-[#0e2445]">{kicker}</bdi> : null}
             {languagePrefix !== null ? (
