@@ -138,12 +138,15 @@ export default function FitStrip({
       // The town is already beside the name; only "remote" adds something here.
       { label: t("dimPlace"), value: shared("place").some((v) => v.kind === "remote") ? t("placeRemote") : "" },
     ].filter((row) => row.value);
+    // Every row here already passed the "shared" test above, so the
+    // whole box is the answer to "why this fits" — framed as one, rather
+    // than left to read as a plain fact sheet.
     return (
-      <dl className="flex flex-col gap-1">
+      <dl className="flex flex-col gap-1 border-s-2 border-brass bg-brass-tint/20 px-3 py-2">
         {rows.map((row) => (
           <div key={row.label} className="flex flex-wrap items-baseline gap-x-2">
-            <dt className="text-[12px] tracking-[0.12em] text-muted uppercase">{row.label}</dt>
-            <dd className="text-[14px] leading-snug">{row.value}</dd>
+            <dt className="text-[12px] tracking-[0.12em] text-brass-deep uppercase">{row.label}</dt>
+            <dd className="text-[14px] leading-snug font-medium">{row.value}</dd>
           </div>
         ))}
       </dl>

@@ -89,10 +89,10 @@ export default function SuggestedCard({
           <img
             src={photoUrl}
             alt=""
-            className="size-12 shrink-0 rounded-xl object-cover"
+            className="size-14 shrink-0 rounded-xl object-cover"
           />
         ) : (
-          <PhotoPlaceholder className="size-12 shrink-0" />
+          <PhotoPlaceholder className="size-14 shrink-0" />
         )
       }
       header={
