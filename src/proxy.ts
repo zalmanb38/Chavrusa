@@ -25,6 +25,16 @@ export async function proxy(request: NextRequest) {
     ? NextResponse.next()
     : handleI18nRouting(request);
 
+  // A page at a language-prefixed URL is built once and shared, and a shared
+  // cache cannot store a response that sets a cookie. next-intl would set the
+  // remembered-language cookie on every such visit, so it is dropped here and
+  // written by the browser instead (LocaleRemember). Bare-path redirects keep it.
+  if (!isAuthCallback && hasLocalePrefix(request.nextUrl.pathname, routing.locales)) {
+    const kept = response.headers.getSetCookie().filter((c) => !c.startsWith(`${LOCALE_COOKIE}=`));
+    response.headers.delete("set-cookie");
+    kept.forEach((c) => response.headers.append("set-cookie", c));
+  }
+
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,

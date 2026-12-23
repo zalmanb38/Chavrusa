@@ -444,7 +444,7 @@ test("every translation key the Learning pages use exists", () => {
       else if (/\.tsx?$/.test(f)) files.push(p);
     }
   };
-  walk("src/app/[locale]/learning");
+  walk("src/app/[locale]/(member)/learning");
   walk("src/components/learning");
   files.push("src/lib/learning-center/display.ts");
   const used = new Set();
@@ -531,7 +531,7 @@ test("every Learning API route goes through the guard and never uses the service
 });
 
 test("a member's own data page works while the feature is off; Library saved-state failures are never shown as empty", () => {
-  const page = read("src/app/[locale]/learning/your-data/page.tsx");
+  const page = read("src/app/[locale]/(member)/learning/your-data/page.tsx");
   assert.match(page, /requireOwner\(/);
   assert.doesNotMatch(page, /requireMember|learningCenterEnabled/);
   const pageLib = read("src/lib/learning-center/page.ts");
@@ -640,11 +640,11 @@ test("the Your Data link is independent of the feature flag, reuses existing tex
   assert.match(code, /t\("yourDataH"\)/);
   assert.match(code, /href="\/learning\/your-data"/);
   assert.doesNotMatch(code, /<[a-zA-Z][^>]*>\s*[A-Za-z][^<{]*</, "no hardcoded visible text");
-  for (const p of ["src/app/[locale]/profile/page.tsx", "src/app/[locale]/privacy/page.tsx", "src/app/[locale]/confirm-age/page.tsx"]) assert.match(read(p), /<YourDataLink/, p);
+  for (const p of ["src/app/[locale]/(member)/profile/page.tsx", "src/app/[locale]/privacy/page.tsx", "src/app/[locale]/(member)/confirm-age/page.tsx"]) assert.match(read(p), /<YourDataLink/, p);
   const server = read("src/lib/learning-center/server.ts");
   assert.match(server, /PGRST205/);
   assert.match(server, /isMissingStorage\(error\)\) return NextResponse\.json\(\{ error: "not_found" \}/, "functions missing before the migration answer 404, not 500");
-  assert.match(read("src/app/[locale]/learning/your-data/page.tsx"), /learningStorageState\(\)\) === "absent"\) notFound\(\)/);
+  assert.match(read("src/app/[locale]/(member)/learning/your-data/page.tsx"), /learningStorageState\(\)\) === "absent"\) notFound\(\)/);
 });
 
 const guard = loadLearning("request-guard");
@@ -724,9 +724,9 @@ test("Library pages stay public: saved state is a request-time prop, and the fea
   assert.match(work, /lc && saveLabels/);
   assert.match(read("src/components/NavBar.tsx"), /learningCenterEnabled\(\)/);
   for (const p of ["page.tsx", "shelf/page.tsx", "settings/page.tsx"]) {
-    assert.match(read(`src/app/[locale]/learning/${p}`), /requireMember\(/, p);
-    assert.match(read(`src/app/[locale]/learning/${p}`), /noindex: true/, p);
+    assert.match(read(`src/app/[locale]/(member)/learning/${p}`), /requireMember\(/, p);
+    assert.match(read(`src/app/[locale]/(member)/learning/${p}`), /noindex: true/, p);
   }
   assert.match(read("src/lib/learning-center/page.ts"), /notFound\(\)/);
-  assert.equal(existsSync(path.join(root, "src/app/[locale]/learning/layout.tsx")), true);
+  assert.equal(existsSync(path.join(root, "src/app/[locale]/(member)/learning/layout.tsx")), true);
 });
