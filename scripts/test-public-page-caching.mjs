@@ -78,7 +78,7 @@ test("static asset and image cache headers are set in next.config.ts", () => {
 
 test("library pages are shared only when nothing varies them: GET, no query string, no Set-Cookie, library path", () => {
   const proxy = read("src/proxy.ts");
-  const i = proxy.indexOf("isCacheableLibraryPath(request.nextUrl.pathname)");
+  const i = proxy.lastIndexOf("isCacheableLibraryPath(request.nextUrl.pathname)");
   const block = proxy.slice(proxy.lastIndexOf("if (", i), proxy.indexOf("}", i));
   for (const must of ['request.method === "GET"', "!request.nextUrl.search", "response.status === 200", "getSetCookie().length === 0"]) assert.ok(block.includes(must), must);
   assert.match(block, /public, s-maxage=3600, stale-while-revalidate=86400/);
@@ -88,4 +88,17 @@ test("library pages are shared only when nothing varies them: GET, no query stri
   for (const f of ["src/app/[locale]/library/page.tsx", "src/app/[locale]/library/[work]/page.tsx", "src/app/[locale]/library/subject/[slug]/page.tsx"]) {
     assert.doesNotMatch(read(f), /getRequestAuth|next\/headers|supabase\/server|cookies\(\)/, f);
   }
+});
+
+test("only library pages that exist are marked shareable: the three fixed pages and works whose id is in the catalogue", () => {
+  const proxy = read("src/proxy.ts");
+  assert.match(proxy, /CACHEABLE_WORK_IDS\.has\(id\)/);
+  assert.match(proxy, /subject and pathway pages are not shared/);
+  assert.match(proxy, /if \(!libraryEnabled\(\)\) return false/);
+  // The generated id list matches the catalogue, so a published work is not silently left out.
+  const catalogue = JSON.parse(read("src/content/library/catalogue.json"));
+  const list = read("src/lib/library/cacheable-works.ts");
+  const listed = new Set([...list.matchAll(/"(W\d+)"/g)].map((m) => m[1]));
+  for (const w of catalogue.works) assert.ok(listed.has(w.id), `${w.id} is in the cache index (run node scripts/build-library-cache-index.mjs)`);
+  assert.match(read("package.json"), /"prebuild": "node scripts\/build-library-cache-index\.mjs"/);
 });

@@ -3,12 +3,25 @@ import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
 import { countryDefaultLocale, hasLocalePrefix, LOCALE_COOKIE } from "./lib/geo-locale";
+import { CACHEABLE_WORK_IDS } from "./lib/library/cacheable-works";
+import { libraryEnabled } from "./lib/library/release";
 import { AGE_GATE_PATH, AGE_OK_COOKIE, ageGateApplies, isLibraryPath } from "./lib/age-gate";
 
-/** "/en/library", "/en/library/<work>": the same check the age gate uses for the public library. */
+/**
+ * Library pages that may be shared: the three fixed pages, and a work page only if its id is in the catalogue
+ * (so a 404 or any other error page is never marked shareable; the proxy cannot see the page's real status).
+ */
 function isCacheableLibraryPath(pathname: string): boolean {
+  if (!libraryEnabled()) return false;
   const rest = pathname.replace(/^\/(en|he|fr|es|yi)(?=\/)/, "");
-  return rest !== pathname && isLibraryPath(rest);
+  if (rest === pathname || !isLibraryPath(rest)) return false;
+  const parts = rest.split("/");
+  if (parts.length === 2) return true; // /library
+  if (parts.length !== 3) return false; // subject and pathway pages are not shared
+  const seg = parts[2];
+  if (seg === "resources" || seg === "directory") return true;
+  const id = /^(W\d+)(?:-|$)/.exec(seg)?.[1];
+  return Boolean(id && CACHEABLE_WORK_IDS.has(id));
 }
 
 const handleI18nRouting = createIntlMiddleware(routing);
