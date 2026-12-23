@@ -21,3 +21,8 @@ Adds `notification_preferences.session_reminders boolean not null default false`
 
 ## Execution package (when approved)
 Staging (`chavrusa-preview`) first, post-checks, then production after a verified backup. Exact steps and read-only checks are in the paste prompt. Nothing here enables a flag.
+
+## Independent review result (23 Dec 2026) and what was done
+Review: `/mnt/project-files/migration-review-artifacts/review-0082-0084-0085.md`. Verdict: 0082 safe to apply as is (checksum unchanged).
+Fixed in code (no SQL change): M4 dedupe key now includes the start minute, so a rescheduled session or seder gets a new reminder; M5 dry run skips suspended, deactivated and blocked pairs and counts them as `pair_inactive`; M6 dry-run rows are keyed `dry:...`, separate from real sends (`sent:...` will be used by the sender, which must never read `dry:` rows); L1 planning is per-member try/catch and a junk zone is counted as `bad_zone`; L3 the result has a `truncated` flag.
+Deferred, needs a migration change and is NOT in 0082 (checksum kept): L2 `session_reminders_at` consent timestamp, and L1 DB-side zone validation. Add them in a later migration before SMS reminders exist. L3 purge of old log rows: add to the retention route before the log can grow (delivery stage).

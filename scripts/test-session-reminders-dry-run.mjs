@@ -48,7 +48,8 @@ test("dry run counts one email, skips the unsubscribed partner, sends nothing", 
   assert.equal(r.bySkip.no_channel, 1);
   assert.equal(writes.length, 2);
   assert.ok(writes.every((w) => w.mode === "dry_run"));
-  assert.deepEqual(Object.keys(r).sort(), ["bySkip", "considered", "recorded", "wouldSend"]);
+  assert.deepEqual(Object.keys(r).sort(), ["bySkip", "considered", "recorded", "truncated", "wouldSend"]);
+  assert.ok(writes.every((w) => w.key.startsWith("dry:") && /@\d+:/.test(w.key)));
 });
 test("nobody opted in means nothing considered", async () => {
   const t = base(); t.notification_preferences = [];
@@ -66,4 +67,29 @@ test("a weekly seder occurrence is found", async () => {
   t.recurring_seder_exceptions = [];
   const r = await runReminderDryRun(fakeAdmin(t, []), now);
   assert.equal(r.wouldSend, 1);
+});
+
+test("a rescheduled session gets a new key, so its reminder is not suppressed", async () => {
+  const w1 = [], w2 = [];
+  await runReminderDryRun(fakeAdmin(base(), w1), now);
+  const t = base(); t.study_sessions[0].scheduled_at = "2026-12-24T01:05:00Z";
+  await runReminderDryRun(fakeAdmin(t, w2), now);
+  assert.notEqual(w1[0].key, w2[0].key);
+});
+test("suspended, deactivated and blocked members are never counted as sendable", async () => {
+  for (const mut of [
+    (t) => { t.profiles = [{ id: "a", suspended: true, is_active: true }]; },
+    (t) => { t.profiles = [{ id: "b", suspended: false, is_active: false }]; },
+    (t) => { t.blocks = [{ blocker_id: "b", blocked_id: "a" }]; },
+  ]) {
+    const t = base(); mut(t);
+    const r = await runReminderDryRun(fakeAdmin(t, []), now);
+    assert.equal(r.wouldSend, 0);
+    assert.ok(r.bySkip.pair_inactive >= 1);
+  }
+});
+test("a junk time zone is counted, not fatal", async () => {
+  const t = base(); t.notification_preferences[0].reminder_time_zone = "Not/AZone";
+  const r = await runReminderDryRun(fakeAdmin(t, []), now);
+  assert.ok(r.bySkip.bad_zone >= 1 || r.bySkip.calendar_unknown >= 1);
 });
