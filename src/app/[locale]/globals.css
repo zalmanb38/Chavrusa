@@ -845,3 +845,11 @@ h2.tl-rule { display: flex; align-items: center; gap: .6rem; }
   :root:not([data-theme="light"]) .tl-cols > .tl-col + .tl-col { border-color: rgba(232, 205, 138, .28); }
   :root:not([data-theme="light"]) .tl-custom { border-color: rgba(232, 205, 138, .4); }
 }
+
+/* While a signed-in member's header is being filled in (SessionNav), keep the signed-out links from flashing. */
+html[data-session="1"] [data-nav-session] { visibility: hidden; }
+
+/* Parts of a cached page that differ for members. Not yet known (auth cookie present, answer pending): show neither. */
+html[data-session="1"] [data-anon-only],
+html[data-member="1"] [data-anon-only],
+html:not([data-member="1"]) [data-member-only] { display: none !important; }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SearchablePicker from "@/components/library/SearchablePicker";
 import BannerTitle from "@/components/library/BannerTitle";
 import SectionRule from "@/components/library/SectionRule";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -105,6 +106,8 @@ function sectionGroups(items: readonly Classified[], sections: string[] | null, 
 
 /** Resources shown at first in any one list; "Show more" reveals the next page of the same size. Every resource stays reachable. */
 const PAGE = 20;
+/** Above this many, sections are a searchable list rather than a button each. */
+const MANY = 12;
 
 const headingId = (key: string) => `group-${key.replace(/[^A-Za-z]+/g, "-")}`;
 
@@ -328,10 +331,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
   return (
     <div className="library-parchment pb-16">
       <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
-        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 sm:px-10 lg:px-14">
         <BackLinks tone="dark"
           label="breadcrumb"
-          className="mb-1 sm:absolute sm:start-10 sm:top-0 sm:mb-0 lg:start-14"
+          className="max-w-full"
           items={[
             { href: "/library", label: t("crumbLib") },
             locale === "he"
@@ -340,6 +343,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
           ]}
         />
+          <div className="order-last min-w-0 basis-full lg:order-none lg:min-w-[20rem] lg:basis-0 lg:flex-1">
           {hero.kicker && locale !== "he" ? (
             <p className="text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-[#e8cd8a]">
               <bdi>{hero.kicker.en}</bdi>
@@ -359,8 +363,9 @@ export default async function WorkPage({ params, searchParams }: Props) {
               ) : null}
             </p>
           ) : null}
+          </div>
           {lc && saveLabels ? (
-            <div className="mt-2 flex flex-wrap items-start justify-center gap-2 sm:absolute sm:end-10 sm:top-0 sm:mt-0 lg:end-14">
+            <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
               <SaveControl variant="hero" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
               {bookmarkScope && lc.signedIn ? (
                 <SaveControl variant="hero" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
@@ -494,9 +499,23 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     <p className="font-semibold text-[#6b4c10]">{t("secT")}</p>
                     <p className="mt-1 text-[15px] text-[#6b4c10]">{t("secB")}</p>
                   </div>
-                ) : (
+                ) : view.sections.length > MANY ? null : (
                   <p className="text-[14px] font-semibold text-[#0e2445]">{t("secT")}</p>
                 )}
+                {view.sections.length > MANY ? (
+                  <SearchablePicker
+                    dir={TORAH_ORDER_DIR}
+                    label={t("secT")}
+                    searchLabel={t("searchGo")}
+                    items={sectionSets(view.sections, sectionGroupList).flatMap((set) => set.sections.map((s) => ({
+                      href: `${base}${stateQuery(state, { sec: view.section === s ? undefined : s })}`,
+                      label: sectionLabel(locale, s, LIVE.labels),
+                      current: view.section === s,
+                      count: hierCounts.get(s),
+                      group: set.group ? sectionLabel(locale, set.group.key, { [set.group.key]: set.group }) : undefined,
+                    })))}
+                  />
+                ) : (
                 <div dir={TORAH_ORDER_DIR} className={sectionGroupList.length ? "grid items-start gap-x-3 lg:grid-cols-2" : ""}>
                 {sectionSets(view.sections, sectionGroupList).map((set) => {
                   const total = set.sections.reduce((n, s) => n + (hierCounts.get(s) ?? 0), 0);
@@ -531,31 +550,32 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   );
                 })}
                 </div>
+                )}
                 {view.section && slugsAll && t.has("jumpPerek") ? (
                   <div className="mt-3" role="group" aria-label={t(sectionUnit)}>
                     <p className="text-[14px] font-semibold text-[#0e2445]">
                       <bdi>{sectionLabel(locale, view.section, LIVE.labels)}</bdi> · {t(sectionUnit)}
                     </p>
-                    <div dir={TORAH_ORDER_DIR} className="mt-2 flex max-h-60 flex-wrap gap-2 overflow-y-auto p-1">
-                      {/* A Siman the source does not have (0) is not offered. */}
-                      {Array.from({ length: slugsAll.list.find((s) => s.key === view.section)?.chapters ?? 0 }, (_, i) => String(i + 1)).filter((n) => sectionEntry?.chapters?.[Number(n) - 1] !== 0).map((n) => (
-                        <Link key={n} href={`${base}${stateQuery(state, { ref: n })}`} aria-current={perekNow === Number(n) ? "true" : undefined} className={`${chip(perekNow === Number(n))} min-w-10 justify-center`}>
-                          {n}
-                        </Link>
-                      ))}
-                    </div>
+                    {/* A Siman the source does not have (0) is not offered. */}
+                    <SearchablePicker
+                      grid
+                      dir={TORAH_ORDER_DIR}
+                      label={t(sectionUnit)}
+                      searchLabel={t("searchGo")}
+                      items={Array.from({ length: slugsAll.list.find((s) => s.key === view.section)?.chapters ?? 0 }, (_, i) => String(i + 1)).filter((n) => sectionEntry?.chapters?.[Number(n) - 1] !== 0).map((n) => ({ href: `${base}${stateQuery(state, { ref: n })}`, label: n, current: perekNow === Number(n) }))}
+                    />
                   </div>
                 ) : null}
                 {halachos > 0 && t.has(unitKey) ? (
                   <div className="mt-3" role="group" aria-label={t(unitKey)}>
                     <p className="text-[14px] font-semibold text-[#0e2445]">{t(sectionUnit)} <bdi>{perekNow}</bdi> · {t(unitKey)}</p>
-                    <div dir={TORAH_ORDER_DIR} className="mt-2 flex max-h-60 flex-wrap gap-2 overflow-y-auto p-1">
-                      {Array.from({ length: halachos }, (_, i) => `${perekNow}:${i + 1}`).map((ref) => (
-                        <Link key={ref} href={`${base}${stateQuery(state, { ref })}`} aria-current={refRaw === ref ? "true" : undefined} className={`${chip(refRaw === ref)} min-w-10 justify-center`}>
-                          {ref.split(":")[1]}
-                        </Link>
-                      ))}
-                    </div>
+                    <SearchablePicker
+                      grid
+                      dir={TORAH_ORDER_DIR}
+                      label={t(unitKey)}
+                      searchLabel={t("searchGo")}
+                      items={Array.from({ length: halachos }, (_, i) => `${perekNow}:${i + 1}`).map((ref) => ({ href: `${base}${stateQuery(state, { ref })}`, label: ref.split(":")[1], current: refRaw === ref }))}
+                    />
                   </div>
                 ) : null}
               </div>
@@ -701,6 +721,13 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {view.editionMatters ? (
               <div className="mt-3" role="group" aria-label={t("edT")}>
                 <p className="text-[14px] font-semibold text-[#0e2445]">{t("edT")}</p>
+                {view.editions.length > 4 ? (
+                  <SearchablePicker
+                    label={t("edT")}
+                    searchLabel={t("searchGo")}
+                    items={view.editions.map((e) => ({ href: `${base}${stateQuery(state, { ed: ed === e ? undefined : e })}`, label: e, current: ed === e }))}
+                  />
+                ) : (
                 <div className="mt-2 flex flex-wrap gap-2">
                   {view.editions.map((e) => (
                     <Link
@@ -713,6 +740,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                     </Link>
                   ))}
                 </div>
+                )}
                 <p className="mt-2 text-[13.5px] text-slate-600">{t("edB")}</p>
               </div>
             ) : null}
@@ -805,6 +833,14 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       <div key={`${g.section ?? "whole"}${g.suffix}`} className={gi === 0 ? "" : "mt-4"}>
                         {g.part ? <h3 className={g.part === "textWhole" ? "sr-only" : "mt-2 text-[13.5px] font-semibold text-[#55657c]"}>{t(g.part)}</h3> : null}
                         {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
+                        {g.part === "textParts" && g.items.length > MANY ? (
+                          <SearchablePicker
+                            dir={TORAH_ORDER_DIR}
+                            label={t("textParts")}
+                            searchLabel={t("searchGo")}
+                            items={orderRows(g.items).map((i) => ({ href: i.resource.url, label: i.resource.title, external: true }))}
+                          />
+                        ) : null}
                         <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${ROWS}`}>{page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.map((item) => card({ item }))}</ul>
                         {moreLink(`${x.role}-${g.section ?? "whole"}${g.suffix}`, `sec-${x.role}`, page(orderRows(g.items), `${x.role}-${g.section ?? "whole"}${g.suffix}`).shown.length, g.items.length)}
                       </div>

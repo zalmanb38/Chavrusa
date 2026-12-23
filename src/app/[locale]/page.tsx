@@ -5,7 +5,6 @@ import { Link } from "@/i18n/navigation";
 import ShareButton from "@/components/ShareButton";
 import HomeFaq from "@/components/HomeFaq";
 import LaunchStatsCard from "@/components/LaunchStatsCard";
-import { getRequestAuth } from "@/lib/supabase/request-auth";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
 import { metaFor } from "@/lib/page-metadata";
 import { homeStructuredData } from "@/lib/seo";
@@ -46,6 +45,9 @@ export async function generateMetadata({
   return metaFor(locale, "home", "");
 }
 
+// Rebuilt at most every five minutes; the subject counts are the only live data.
+export const revalidate = 300;
+
 export default async function HomePage({
   params,
 }: {
@@ -64,8 +66,11 @@ export default async function HomePage({
   // Real counts, not the design's sample figures. Comes from a
   // security-definer function because this page is public and profiles
   // are not — it returns counts and nothing else.
-  const { supabase, user: homeUser } = await getRequestAuth();
-  const signedIn = Boolean(homeUser);
+  // This page is built once for everyone and refreshed every few minutes, so
+  // it never reads the session. Where a member sees something different, both
+  // versions are in the page and the browser shows the right one: [data-anon-only]
+  // and [data-member-only] (see globals.css and SessionNav). Until the browser
+  // knows, a member sees neither, rather than the wrong one.
   const { data: counts, error: countsError } = await publicSubjectCounts();
   if (countsError) console.error("Subject counts unavailable", countsError);
 
@@ -137,15 +142,15 @@ export default async function HomePage({
               column: two full-width blocks stacked read as a form to work
               through rather than as a choice between two ways in. */}
           <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-            {signedIn ? (
+            <div data-member-only className="contents">
               <Link
                 href="/browse"
                 className="bg-primary px-[22px] py-[11px] text-[15px] font-semibold text-primary-foreground hover:bg-slate-600"
               >
                 {t("browseChavrusas")}
               </Link>
-            ) : (
-              <>
+            </div>
+            <div data-anon-only className="contents">
                 <Link
                   href="/signup"
                   className="bg-primary px-[22px] py-[11px] text-[15px] font-semibold text-primary-foreground hover:bg-slate-600"
@@ -158,11 +163,10 @@ export default async function HomePage({
                 >
                   {t("browseChavrusas")}
                 </Link>
-              </>
-            )}
+            </div>
           </div>
 
-          {!signedIn && <p className="text-[13px] text-muted">{t("heroReassurance")}</p>}
+          <p data-anon-only className="text-[13px] text-muted">{t("heroReassurance")}</p>
           </div>
         </div>
       </section>
@@ -284,15 +288,15 @@ export default async function HomePage({
               JavaScript. Flows below the text now rather than sitting in
               its own column, since that column is the stats card's.
             */}
-            {signedIn ? (
+            <div data-member-only className="contents">
               <Link
                 href="/browse"
                 className="mt-1.5 inline-flex min-h-[44px] w-fit items-center rounded-full bg-brass px-6 text-[15px] font-semibold whitespace-nowrap text-slate-900 hover:bg-[#e8cd8a]"
               >
                 {t("browseChavrusas")}
               </Link>
-            ) : (
-            <form
+            </div>
+            <form data-anon-only
               action={`/${locale}/signup`}
               className="mt-1.5 flex max-w-[460px] flex-col gap-2.5 sm:flex-row"
             >
@@ -313,10 +317,11 @@ export default async function HomePage({
                 {t("getStarted")}
               </button>
             </form>
-            )}
           </div>
 
-          <LaunchStatsCard signedIn={signedIn} />
+          <div data-anon-only className="contents">
+            <LaunchStatsCard />
+          </div>
         </div>
 
         {/* Below the sign-up rather than beside it: passing the site on is

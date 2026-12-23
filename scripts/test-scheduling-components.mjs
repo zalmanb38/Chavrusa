@@ -27,6 +27,7 @@ const mocks = {
   "@/lib/supabase/client": { createClient: () => state.db.client },
   "@/lib/notify": { notify: (type, id) => state.notifications.push([type, id]) },
   "@/components/ErrorNote": { default: ({ children }) => h("p", { role: "alert" }, children) },
+  "@/components/SessionShareCalendar": { default: () => null },
   "@/components/UserText": { default: ({ children }) => h("span", null, children) },
   "@/components/SafetyReminder": { default: () => null },
 };
