@@ -988,7 +988,10 @@
   "Share": {
     "inviteLine": "Vous connaissez quelqu'un avec qui vous étudiez déjà ? Invitez-le sur Chavrusa Link.",
     "shareLabel": "Partager le site",
-    "copied": "Lien copié"
+    "copied": "Lien copié",
+    "shareButton": "Partager",
+    "addToCalendar": "Ajouter au calendrier",
+    "calendarNote": "Les événements téléchargés ne se mettent pas à jour automatiquement. Si l'horaire change, téléchargez à nouveau l'événement."
   },
   "AuthEmail": {
     "signupSubject": "Confirmez votre adresse e-mail",
