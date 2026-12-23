@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 const LINK =
-  "inline-flex min-h-11 items-center text-[15px] font-medium text-accent-600 underline underline-offset-2 hover:text-accent-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600";
+  "inline-flex min-h-11 items-center text-[15px] font-medium text-[var(--heading)] underline underline-offset-2 hover:text-[#16396f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
 
 /**
  * A plain link to the member's preserved study history with former members. Shown only once there is something
