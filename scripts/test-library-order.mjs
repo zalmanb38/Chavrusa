@@ -19,7 +19,7 @@ test("page text direction is right to left in Hebrew only", () => {
 
 const must = [
   ["src/app/[locale]/library/page.tsx", [/<ul dir=\{TORAH_ORDER_DIR\} className="mt-3 grid grid-cols-2 gap-2\.5 sm:grid-cols-3 lg:grid-cols-5">/, /<ul dir=\{TORAH_ORDER_DIR\} className="grid grid-cols-2 gap-2 sm:grid-cols-4">/], "subject cards and Featured Sefarim"],
-  ["src/app/[locale]/library/subject/[slug]/page.tsx", [/<ul dir=\{TORAH_ORDER_DIR\} className=\{fiveUpRowClass\(\)\}>/, /dir=\{TORAH_ORDER_DIR\}\s+items=\{navGroups/, /<ul dir=\{TORAH_ORDER_DIR\} className="flex flex-wrap divide-x/], "Sefer tiles and the section bar"],
+  ["src/app/[locale]/library/subject/[slug]/page.tsx", [/<ul dir=\{TORAH_ORDER_DIR\} className=\{fiveUpRowClass\(g\.works\.length\)\}>/, /dir=\{TORAH_ORDER_DIR\}\s+items=\{navGroups/, /<ul dir=\{TORAH_ORDER_DIR\} className="flex flex-wrap divide-x/], "Sefer tiles and the section bar"],
   ["src/components/library/ChumashEntries.tsx", [/<ul dir=\{TORAH_ORDER_DIR\} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">/], "the five Chumashim"],
   ["src/components/library/ParshiyosIndex.tsx", [/<ul dir=\{TORAH_ORDER_DIR\}/], "Parshiyos"],
   ["src/app/[locale]/library/[work]/page.tsx", [/dir=\{TORAH_ORDER_DIR\} className="mt-2 flex flex-wrap gap-2">\s*\{set\.sections/, /dir=\{TORAH_ORDER_DIR\} className="flex flex-wrap gap-2 pb-2 pt-1" role="group" aria-label=\{t\("jumpPerek"\)\}/, /dir=\{TORAH_ORDER_DIR\} className="mt-3 flex gap-2">\s*\{\(\["a", "b"\]/], "Hilchos / Sedarim chips, Perek chips, Daf a/b"],
