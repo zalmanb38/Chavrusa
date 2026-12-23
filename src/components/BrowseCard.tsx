@@ -13,6 +13,7 @@ import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import ProfileDialog from "@/components/ProfileDialog";
 import UserText from "@/components/UserText";
 import CardMenu from "@/components/CardMenu";
+import ProfileCardShell from "@/components/ProfileCardShell";
 
 /**
  * One learner, as shown in Browse.
@@ -77,18 +78,12 @@ export default function BrowseCard({
   );
 
   return (
-    // A hairline row, not a card: "no boxes for layout — sections are
-    // separated by whitespace and, where a boundary is needed, a single
-    // 1px rule." The hover tint is the row's own, per the design.
-    //
-    // One column, so two of these fit side by side on a wide screen.
-    // The right rail this used to carry put Connect about 700px from the
-    // name it belonged to and left the other half of every row empty;
-    // the actions now sit under the words they act on.
-    <li className="royal-card flex flex-col gap-3 px-4 py-4">
-      {/* The picture sits beside the name only, so everything below has the whole card. */}
-      <div className="flex items-center gap-3">
-        {photoUrl ? (
+    // One shared card shell — Browse, Suggested and Map all build on it,
+    // so the three stay visibly one site. One column, so two of these
+    // fit side by side on a wide screen.
+    <ProfileCardShell
+      photo={
+        photoUrl ? (
           /* Signed Supabase URLs are short-lived and host-specific, so
              they don't fit next/image's remotePatterns model. */
           // eslint-disable-next-line @next/next/no-img-element
@@ -99,9 +94,10 @@ export default function BrowseCard({
           />
         ) : (
           <PhotoPlaceholder className="size-12 shrink-0" />
-        )}
-
-        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        )
+      }
+      header={
+        <>
           {/* The name is the way in: a person reading a row is already
               looking at it, so the fuller view opens from the thing they
               are looking at rather than from a control somewhere else.
@@ -133,36 +129,23 @@ export default function BrowseCard({
             subject they are listed under here, which is a subject they
             still want a chavrusa for. (Zalman, 2 Dec 2026.)
           */}
-        </div>
-      </div>
-
-        <ProfileDetails profile={profile} compact />
-
-        {/* Connect, the way to the fuller view, and everything else out
-            of the way. "More info" carries level, age, languages and
-            when they are free, so the decision to reach out can be made
-            without leaving the list. */}
-        <div className="mt-auto flex items-center gap-3 border-t border-border pt-3">
-          {connect}
-
-          <button
-            type="button"
-            onClick={() => setDetailsOpen(true)}
-            className="text-[13.5px] text-slate-600 underline underline-offset-2 hover:text-brass"
-          >
-            {t("moreInfo")}
-          </button>
-
-          <CardMenu label={tNav("menu")}>
-            <ReportButton currentUserId={currentUserId} reportedId={profile.id} />
-            <BlockButton
-              currentUserId={currentUserId}
-              blockedId={profile.id}
-              blockedName={displayName}
-            />
-          </CardMenu>
-        </div>
-
+        </>
+      }
+      middle={<ProfileDetails profile={profile} compact />}
+      connect={connect}
+      moreInfoLabel={t("moreInfo")}
+      onMoreInfo={() => setDetailsOpen(true)}
+      menu={
+        <CardMenu label={tNav("menu")}>
+          <ReportButton currentUserId={currentUserId} reportedId={profile.id} />
+          <BlockButton
+            currentUserId={currentUserId}
+            blockedId={profile.id}
+            blockedName={displayName}
+          />
+        </CardMenu>
+      }
+    >
       {detailsOpen && (
         <ProfileDialog
           profile={showName ? profile : { ...profile, username: null }}
@@ -174,6 +157,6 @@ export default function BrowseCard({
           {connect}
         </ProfileDialog>
       )}
-    </li>
+    </ProfileCardShell>
   );
 }
