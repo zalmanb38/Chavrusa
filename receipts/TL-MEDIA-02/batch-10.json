@@ -1,0 +1,75 @@
+{
+ "delivery": "TL-MEDIA-02 batch-10",
+ "commit": "squash of PR #249 on release-next",
+ "branch": "release-next",
+ "pr": 249,
+ "date": "2026-12-23",
+ "records": [
+  {
+   "id": "TMP-M10-0001",
+   "status": "integrated",
+   "permanentId": "R10487"
+  },
+  {
+   "id": "TMP-M10-0002",
+   "status": "integrated",
+   "permanentId": "R10488"
+  },
+  {
+   "id": "TMP-M10-0003",
+   "status": "integrated",
+   "permanentId": "R10489"
+  },
+  {
+   "id": "TMP-M10-0004",
+   "status": "integrated",
+   "permanentId": "R10490"
+  },
+  {
+   "id": "TMP-M10-0005",
+   "status": "integrated",
+   "permanentId": "R10491"
+  },
+  {
+   "id": "TMP-M10-0006",
+   "status": "integrated",
+   "permanentId": "R10492"
+  },
+  {
+   "id": "TMP-M10-0007",
+   "status": "integrated",
+   "permanentId": "R10493"
+  },
+  {
+   "id": "TMP-M10-0008",
+   "status": "integrated",
+   "permanentId": "R10494"
+  },
+  {
+   "id": "TMP-M10-0009",
+   "status": "integrated",
+   "permanentId": "R10495"
+  },
+  {
+   "id": "TMP-M10-0010",
+   "status": "integrated",
+   "permanentId": "R10496"
+  },
+  {
+   "id": "TMP-M10-0011",
+   "status": "integrated",
+   "permanentId": "R10497"
+  },
+  {
+   "id": "TMP-M10-0012",
+   "status": "integrated",
+   "permanentId": "R10498"
+  },
+  {
+   "id": "TMP-M10-0013",
+   "status": "integrated",
+   "permanentId": "R10499"
+  }
+ ],
+ "notes": "13 resources R10487-R10499 and 18 corrections applied; 2 Inside Chassidus year series (5665, 5669) held. Hebrew title of W0968 uses the site em-dash form. The batch tool is now scripts/apply-library-batch.mjs, which calls the validator's canonicalUrl directly (same rule by construction); test-library-duplicate-tool.mjs runs tools/duplicate-cases.json against both. Catalogue 7,430 resources / 379 works. Merged to release-next only, not deployed."
+}
