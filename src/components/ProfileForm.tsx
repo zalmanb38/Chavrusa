@@ -35,6 +35,7 @@ import type { ProfileContacts } from "@/lib/contacts";
 import LocationFields, { type LocationValue } from "@/components/LocationFields";
 import { locationRequired } from "@/lib/locations";
 import ErrorNote from "@/components/ErrorNote";
+import SubjectStartHere from "@/components/SubjectStartHere";
 import RequiredMark from "@/components/RequiredMark";
 import { ANCHORS } from "@/lib/profile-progress";
 
@@ -507,6 +508,9 @@ export default function ProfileForm({
             person wants a chavrusa for", so the instruction has to be
             read before the boxes, not after a match. (Zalman,
             2 Dec 2026.) */}
+        {topics.length === 0 && (
+          <SubjectStartHere onPick={(keys) => setTopics(keys)} />
+        )}
         <p className="text-sm leading-relaxed">{t("topicsUncheckHint")}</p>
         {/* Columns sized to the longest pair of names rather than to a
             share of the row: an even split left the two columns far

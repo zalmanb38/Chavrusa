@@ -257,7 +257,11 @@
     "lookingToggle": "Estoy buscando un chavrusa",
     "lookingHint": "Deja esta casilla marcada mientras estés abierto a estudiar con alguien nuevo: es lo que te hace aparecer al explorar y en el mapa. Si lo desactivas, tu perfil deja de verse.",
     "lookingMatchedNote": "Si ya estás estudiando con alguien, puedes dejar esto activado para encontrar un chavrusa para otro tema.",
-    "topicsUncheckHint": "¿Ya encontraste un chavrusa para un tema? Desmarca ese tema, a menos que busques otro chavrusa para el mismo tema."
+    "topicsUncheckHint": "¿Ya encontraste un chavrusa para un tema? Desmarca ese tema, a menos que busques otro chavrusa para el mismo tema.",
+    "startHereTitle": "¿No sabes por dónde empezar?",
+    "startHereDaily": "Un seder diario corto",
+    "startHereParsha": "La parashá de la semana",
+    "startHereBrowse": "Miraré la lista"
   },
   "ProfileSections": {
     "label": "Secciones del perfil",
