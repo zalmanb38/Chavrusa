@@ -15,6 +15,7 @@ import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import ProfileDialog from "@/components/ProfileDialog";
 import UserText from "@/components/UserText";
 import CardMenu from "@/components/CardMenu";
+import ProfileCardShell from "@/components/ProfileCardShell";
 
 /**
  * One suggested chavrusa.
@@ -75,14 +76,13 @@ export default function SuggestedCard({
   );
 
   return (
-    // One column, so three of these sit side by side. The right rail
-    // this used to carry cost 200px of every row to two buttons and left
-    // the same person repeated down a single column of a wide screen.
-    <li
-      className={`royal-card flex flex-col gap-3 px-4 py-4 ${className}`}
-    >
-      <div className="flex items-center gap-3">
-        {photoUrl ? (
+    // The same shared card shell as Browse — same photo/name header, same
+    // Connect / More info / menu footer — with the fit strip where Browse
+    // puts its tags. One column, so three of these sit side by side.
+    <ProfileCardShell
+      className={className}
+      photo={
+        photoUrl ? (
           /* Signed Supabase URLs are short-lived and host-specific, so
              they don't fit next/image's remotePatterns model. */
           // eslint-disable-next-line @next/next/no-img-element
@@ -93,9 +93,10 @@ export default function SuggestedCard({
           />
         ) : (
           <PhotoPlaceholder className="size-12 shrink-0" />
-        )}
-
-        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        )
+      }
+      header={
+        <>
           <h3 className="text-[17px] leading-tight font-semibold">
             <button
               type="button"
@@ -116,41 +117,30 @@ export default function SuggestedCard({
               Saying they are learning something else with somebody else
               answers a question nobody asked and reads as "don't bother".
               (Zalman, 1 Dec 2026.) */}
-        </div>
-      </div>
-
-        <FitStrip cells={suggestion.cells} leadTopic={topic} compact />
-
-        {profile.blurb && (
+        </>
+      }
+      middle={<FitStrip cells={suggestion.cells} leadTopic={topic} compact />}
+      blurb={
+        profile.blurb && (
           <p className="line-clamp-2 border-s-2 border-brass ps-3 text-[13.5px] text-muted italic">
             {profile.blurb}
           </p>
-        )}
-        {/* The strip says what the two of you have in common; "More
-            info" says everything else about them, without leaving the
-            page. Report and Block sit behind the menu, the same as on
-            Browse. */}
-        <div className="mt-auto flex items-center gap-3 border-t border-border pt-3">
-          {connect}
-
-          <button
-            type="button"
-            onClick={() => setDetailsOpen(true)}
-            className="text-[13.5px] text-slate-600 underline underline-offset-2 hover:text-brass"
-          >
-            {t("moreInfo")}
-          </button>
-
-          <CardMenu label={tNav("menu")}>
-            <ReportButton currentUserId={currentUserId} reportedId={profile.id} />
-            <BlockButton
-              currentUserId={currentUserId}
-              blockedId={profile.id}
-              blockedName={profile.name}
-            />
-          </CardMenu>
-        </div>
-
+        )
+      }
+      connect={connect}
+      moreInfoLabel={t("moreInfo")}
+      onMoreInfo={() => setDetailsOpen(true)}
+      menu={
+        <CardMenu label={tNav("menu")}>
+          <ReportButton currentUserId={currentUserId} reportedId={profile.id} />
+          <BlockButton
+            currentUserId={currentUserId}
+            blockedId={profile.id}
+            blockedName={profile.name}
+          />
+        </CardMenu>
+      }
+    >
       {detailsOpen && (
         <ProfileDialog
           profile={profile}
@@ -162,6 +152,6 @@ export default function SuggestedCard({
           {connect}
         </ProfileDialog>
       )}
-    </li>
+    </ProfileCardShell>
   );
 }

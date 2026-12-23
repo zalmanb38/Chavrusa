@@ -256,7 +256,7 @@ export default function ConnectButton({
         type="button"
         onClick={handleConnect}
         disabled={sending}
-        className="mt-1 w-fit rounded-sm border border-border px-3.5 py-1.5 text-sm font-medium hover:bg-foreground/5 disabled:opacity-50"
+        className="mt-1 w-fit rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground hover:bg-slate-600 disabled:opacity-50"
       >
         {t("connect")}
       </button>

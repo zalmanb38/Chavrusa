@@ -1,0 +1,74 @@
+"use client";
+
+import type { ReactNode } from "react";
+
+/**
+ * The shell one profile card is built from — Browse, Suggested and the
+ * Map all draw the same shape, so the three never drift into three
+ * different cards that happen to sit near each other.
+ *
+ * What differs between them lives in `middle`: Browse puts its subject
+ * and fact tags there, Suggested its fit strip. Everything around that —
+ * the photo/name header, the blurb, and the Connect / More info / menu
+ * footer — is drawn once, here.
+ */
+export default function ProfileCardShell({
+  photo,
+  header,
+  middle,
+  blurb,
+  connect,
+  moreInfoLabel,
+  onMoreInfo,
+  menu,
+  className = "",
+  children,
+}: {
+  photo: ReactNode;
+  /** Name button, handle, location — the baseline row beside the photo. */
+  header: ReactNode;
+  middle: ReactNode;
+  blurb?: ReactNode;
+  /** The Connect button (or its current-status equivalent). */
+  connect: ReactNode;
+  moreInfoLabel: string;
+  onMoreInfo: () => void;
+  menu?: ReactNode;
+  className?: string;
+  /** The "More info" dialog, rendered only while it's open. */
+  children?: ReactNode;
+}) {
+  return (
+    <li className={`royal-card flex flex-col gap-3 px-4 py-4 ${className}`}>
+      <div className="flex items-center gap-3">
+        {photo}
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
+          {header}
+        </div>
+      </div>
+
+      {middle}
+
+      {blurb}
+
+      {/* Connect is the one filled action on the row — the primary way
+          forward; everything else here is a quieter, secondary way to
+          learn more or to act on the row without leaving the list. */}
+      <div className="mt-auto flex items-center gap-3 border-t border-border pt-3">
+        {connect}
+
+        <button
+          type="button"
+          onClick={onMoreInfo}
+          className="text-[13.5px] text-slate-600 underline underline-offset-2 hover:text-brass"
+        >
+          {moreInfoLabel}
+        </button>
+
+        {menu}
+      </div>
+
+      {children}
+    </li>
+  );
+}

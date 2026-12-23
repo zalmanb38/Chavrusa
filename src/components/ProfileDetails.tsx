@@ -129,9 +129,12 @@ export default function ProfileDetails({
 
   const topics = topicLabels(profile.topics, profile.topic_other, locale);
   const list = (codes: readonly Parameters<typeof tLanguages>[0][] | null | undefined) => (codes ?? []).map((c) => tLanguages(c)).join(", ");
-  // On a list card, the language spoken and the language of the text are two labelled lines, and a blank one is left out.
+  // On a list card, the language spoken is its own labelled line; the
+  // language of the text is not repeated here — it stays a matching
+  // signal and is still shown in full in the fuller view below "More
+  // info", it just no longer costs a standalone row on every card.
   const spoken = compact ? list(profile.languages) : "";
-  const text = compact ? list(profile.study_languages) : "";
+  const text = !compact ? list(profile.study_languages) : "";
   const storedAge = visibleAgeRange(profile);
   const age = storedAge ? ageRangeLabel(storedAge, tProfile) : "";
 
@@ -192,7 +195,7 @@ export default function ProfileDetails({
       )}
 
       {spoken && <Row label={tProfile("languagesShort")}>{spoken}</Row>}
-      {text && <Row label={tProfile("studyLanguages")}>{text}</Row>}
+      {!compact && text && <Row label={tProfile("studyLanguages")}>{text}</Row>}
 
       {!compact && profile.topic_detail?.trim() && (
         <Row label={tProfile("topicDetailShort")}>
