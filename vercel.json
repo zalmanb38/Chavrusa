@@ -11,5 +11,16 @@
       "schedule": "0 15 * * *"
     }
   ],
-  "ignoreCommand": "bash scripts/vercel-ignore-build.sh"
+  "ignoreCommand": "bash scripts/vercel-ignore-build.sh",
+  "git": {
+    "deploymentEnabled": {
+      "claude/*": false,
+      "codex/*": false,
+      "research/*": false,
+      "docs/*": false,
+      "notes/*": false,
+      "codex-review/*": false,
+      "release-next": false
+    }
+  }
 }

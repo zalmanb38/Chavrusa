@@ -81,7 +81,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
 
   const he = locale === "he";
   return (
-    <li dir={he ? "rtl" : "ltr"} className="rounded-lg border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-3.5 py-2 shadow-[0_1px_4px_rgba(14,36,69,.05)]">
+    <li dir={he ? "rtl" : "ltr"} className="rounded-lg border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-3.5 py-1.5 shadow-[0_1px_4px_rgba(14,36,69,.05)]">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
           <h2 className={entry.hebrew || entry.latin ? "leading-snug" : "sr-only"}>
@@ -119,7 +119,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
       </div>
       <div className="flex flex-wrap items-center gap-x-5">
       <details className="open:basis-full">
-        <summary className="inline-flex min-h-10 cursor-pointer items-center gap-2 text-[14px] font-semibold text-[#0e2445] underline-offset-2 hover:underline">{labels.noteLabel}{entry.note ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#c48f2a]" /> : null}</summary>
+        <summary className="inline-flex min-h-8 cursor-pointer items-center gap-2 text-[14px] font-semibold text-[#0e2445] underline-offset-2 hover:underline">{labels.noteLabel}{entry.note ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#c48f2a]" /> : null}</summary>
         <div className="pb-1">
           <textarea
             value={note}
@@ -134,7 +134,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
         </div>
       </details>
       {entry.chavrusaHref ? (
-        <a href={`/${locale}${entry.chavrusaHref}`} className="inline-flex min-h-10 items-center text-[14px] font-semibold text-[#1c4b8f] underline underline-offset-2">{labels.findChavrusa}</a>
+        <a href={`/${locale}${entry.chavrusaHref}`} className="inline-flex min-h-8 items-center text-[14px] font-semibold text-[#1c4b8f] underline underline-offset-2">{labels.findChavrusa}</a>
       ) : null}
       </div>
       <p role="status" aria-live="polite" className={feedback ? "text-[13.5px] text-[#55657c]" : "sr-only"}>{feedback}</p>

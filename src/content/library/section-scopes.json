@@ -1,1 +1,30 @@
-{"schema":"chavrusa-library-section-scopes-1","_note":"Which part of a sectioned work an already-stored, numbered resource belongs to. Merged in memory; applies only at the recorded address.","scopes":{"R0338":{"url":"https://rss.com/podcasts/smicha-shiurim/2771950/","workId":"W0178","section":"Yoreh Deah","evidence":"catalogue reference label \"Yoreh Deah 87:6–10, starts during 6\""},"R0031":{"url":"https://www.chabad.org/library/article_cdo/aid/3268140/jewish/Shulchan-Aruch-Chapter-1-Laws-Relating-to-Rising-in-Morning.htm","workId":"W0143","section":"Orach Chaim","evidence":"catalogue reference label \"Orach Chaim, siman 1\""},"R0032":{"url":"https://www.chabad.org/library/article_cdo/aid/3152639/jewish/Shulchan-Aruch-Chapter-1-Laws-Relating-to-Rising-in-Morning.htm","workId":"W0143","section":"Orach Chaim","evidence":"catalogue reference label \"Orach Chaim, siman 1\""}}}
+{
+  "schema": "chavrusa-library-section-scopes-1",
+  "_note": "Which part of a sectioned work an already-stored, numbered resource belongs to. Merged in memory; applies only at the recorded address.",
+  "scopes": {
+    "R0338": {
+      "url": "https://rss.com/podcasts/smicha-shiurim/2771950/",
+      "workId": "W0178",
+      "section": "Yoreh Deah",
+      "evidence": "catalogue reference label \"Yoreh Deah 87:6–10, starts during 6\""
+    },
+    "R0031": {
+      "url": "https://www.chabad.org/library/article_cdo/aid/3268140/jewish/Shulchan-Aruch-Chapter-1-Laws-Relating-to-Rising-in-Morning.htm",
+      "workId": "W0143",
+      "section": "Orach Chaim",
+      "evidence": "catalogue reference label \"Orach Chaim, siman 1\""
+    },
+    "R0032": {
+      "url": "https://www.chabad.org/library/article_cdo/aid/3152639/jewish/Shulchan-Aruch-Chapter-1-Laws-Relating-to-Rising-in-Morning.htm",
+      "workId": "W0143",
+      "section": "Orach Chaim",
+      "evidence": "catalogue reference label \"Orach Chaim, siman 1\""
+    },
+    "R10486": {
+      "url": "https://www.sefaria.org/Shulchan_Arukh_HaRav%2C_Yoreh_Deah",
+      "workId": "W0143",
+      "section": "Yoreh Deah",
+      "evidence": "Sefaria index Shulchan Arukh HaRav, Yoreh Deah (191 simanim)"
+    }
+  }
+}

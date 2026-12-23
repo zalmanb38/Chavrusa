@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import LearningHeader from "@/components/learning/LearningHeader";
+import ShelfBooks from "@/components/learning/ShelfBooks";
 import ShelfList, { type ShelfLabels } from "@/components/learning/ShelfList";
 import { describeRow } from "@/lib/learning-center/display";
 import { requireMember } from "@/lib/learning-center/page";
@@ -29,12 +30,19 @@ export default async function ShelfPage({ params, searchParams }: Props) {
 
   const status = parseStatus(first(sp.status));
   const kind = parseKindFilter(first(sp.kind));
+  const query = (first(sp.q) ?? "").trim().slice(0, 80);
+  const byTitle = first(sp.sort) === "title";
+  const covers = first(sp.view) === "bookshelf";
   const all = await loadShelf(supabase, user.id);
   const counts = shelfCounts(all);
-  const shown = filterShelf(all, { status, kind });
-  const page = paginate(shown, parsePage(first(sp.page)), SHELF_PAGE_SIZE);
   const projection = libraryProjection();
-  const entries = page.items.map((r) => describeRow(r, projection, locale, t));
+  // Every row is named before paging, so searching and sorting cover the whole shelf, not one page of it.
+  const described = filterShelf(all, { status, kind }).map((r) => describeRow(r, projection, locale, t));
+  const needle = query.toLocaleLowerCase(locale);
+  const shown = needle ? described.filter((e) => [e.hebrew, e.latin, e.detail, e.note].some((v) => v?.toLocaleLowerCase(locale).includes(needle))) : described;
+  if (byTitle) shown.sort((a, b) => ((locale === "he" && a.hebrew) || a.latin || a.hebrew || "").localeCompare((locale === "he" && b.hebrew) || b.latin || b.hebrew || "", locale));
+  const page = paginate(shown, parsePage(first(sp.page)), SHELF_PAGE_SIZE);
+  const entries = page.items;
 
   const labels: ShelfLabels = {
     statusLabel: t("statusLabel"),
@@ -49,6 +57,9 @@ export default async function ShelfPage({ params, searchParams }: Props) {
     const p = new URLSearchParams();
     if (s) p.set("status", s);
     if (k) p.set("kind", k);
+    if (query) p.set("q", query);
+    if (byTitle) p.set("sort", "title");
+    if (covers) p.set("view", "bookshelf");
     if (changes.page && changes.page > 1) p.set("page", String(changes.page));
     const out = p.toString();
     return `/learning/shelf${out ? `?${out}` : ""}`;
@@ -57,6 +68,15 @@ export default async function ShelfPage({ params, searchParams }: Props) {
     `inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
       active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"
     }`;
+  const viewHref = (view: "list" | "bookshelf") => {
+    const [path, search = ""] = qs({ page: 1 }).split("?");
+    const p = new URLSearchParams(search);
+    if (view === "bookshelf") p.set("view", view);
+    else p.delete("view");
+    const out = p.toString();
+    return out ? `${path}?${out}` : path;
+  };
+  const field = "min-h-11 rounded-full border border-[#d9dee6] bg-white px-4 text-[14.5px] text-[#1b2430] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
   const kinds: { id: ShelfKind; label: string }[] = [
     { id: "work", label: t("kindWork") }, { id: "resource", label: t("kindResource") },
     { id: "ref", label: t("kindRef") }, { id: "pathway", label: t("kindPathway") },
@@ -78,17 +98,35 @@ export default async function ShelfPage({ params, searchParams }: Props) {
               </Link>
             ))}
           </div>
-          <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label={t("tabShelf")}>
-            <Link href={qs({ kind: null, page: 1 })} aria-current={kind === null ? "true" : undefined} className={chip(kind === null)}>{t("filterAll")}</Link>
-            {kinds.map((k) => (
-              <Link key={k.id} href={qs({ kind: k.id, page: 1 })} aria-current={kind === k.id ? "true" : undefined} className={chip(kind === k.id)}>{k.label}</Link>
-            ))}
-          </div>
+          <form action={`/${locale}/learning/shelf`} method="get" role="search" className="mt-2 flex flex-wrap items-center gap-2">
+            {status ? <input type="hidden" name="status" value={status} /> : null}
+            {covers ? <input type="hidden" name="view" value="bookshelf" /> : null}
+            <input type="search" name="q" defaultValue={query} maxLength={80} placeholder={t("shelfSearch")} aria-label={t("shelfSearch")} className={`${field} min-w-0 flex-1 basis-48`} />
+            <select name="kind" defaultValue={kind ?? ""} aria-label={t("shelfKind")} className={field}>
+              <option value="">{t("filterAll")}</option>
+              {kinds.map((k) => (
+                <option key={k.id} value={k.id}>{k.label}</option>
+              ))}
+            </select>
+            <select name="sort" defaultValue={byTitle ? "title" : ""} aria-label={t("shelfSort")} className={field}>
+              <option value="">{t("sortRecent")}</option>
+              <option value="title">{t("sortTitle")}</option>
+            </select>
+            <button type="submit" className="min-h-11 rounded-full bg-[#0e2445] px-5 text-[14.5px] font-semibold text-white">{t("shelfApply")}</button>
+          </form>
         </div>
 
-        <p className="mt-3 text-[14.5px] text-[#55657c]">{t("itemCount", { count: shown.length })}</p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[14.5px] text-[#55657c]">{t("itemCount", { count: shown.length })}</p>
+          <div className="flex gap-2" role="group" aria-label={t("shelfView")}>
+            <Link href={viewHref("list")} aria-current={covers ? undefined : "true"} className={chip(!covers)}>{t("viewList")}</Link>
+            <Link href={viewHref("bookshelf")} aria-current={covers ? "true" : undefined} className={chip(covers)}>{t("viewBookshelf")}</Link>
+          </div>
+        </div>
         <div className="mt-3">
-          {entries.length ? (
+          {entries.length && covers ? (
+            <ShelfBooks entries={entries} locale={locale} unavailable={t("unavailable")} />
+          ) : entries.length ? (
             <ShelfList entries={entries} labels={labels} locale={locale} />
           ) : (
             <div className="rounded-xl border border-dashed border-[#c48f2a] bg-white p-6 text-center">

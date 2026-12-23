@@ -357,7 +357,7 @@
     "offMap": "{count, plural, one {# persona no aparece en el mapa} other {# personas no aparecen en el mapa}}: o no han indicado ubicación, o su zona está por debajo del mínimo.",
     "areaHeading": "{area} · {count, plural, one {# persona} other {# personas}}",
     "clearSelection": "Borrar selección",
-    "fallbackTiles": "Los mosaicos del mapa usan un proveedor alternativo.",
+    "worldwide": "Todo el mundo",
     "mapFailedTitle": "No se pudo mostrar el mapa",
     "mapFailedBody": "La vista de lista tiene las mismas personas, con los mismos filtros.",
     "mapFailedDetail": "Detalles"
@@ -410,6 +410,7 @@
     "notLookingBody": "Has desactivado la búsqueda de chavrusa, así que nadie puede encontrarte aquí. Tus conexiones, tus sesiones y tus mensajes no se ven afectados.",
     "notLookingFix": "Volver a activarlo",
     "incompleteName": "Añade tu nombre para que otros miembros puedan encontrarte.",
+    "incompleteTopics": "Añade los temas que quieres estudiar para que otros miembros puedan encontrarte.",
     "incompleteCity": "Añade tu ciudad para aparecer en el mapa.",
     "incompleteFix": "Completar el perfil",
     "suggestedView": "Sugerencias",
@@ -1142,6 +1143,15 @@
     "unsubscribe": "Cancelar suscripción"
   },
   "Learning": {
+    "shelfSearch": "Buscar en Mi estante",
+    "shelfKind": "Tipo",
+    "shelfSort": "Ordenar",
+    "sortRecent": "Guardados recientemente",
+    "sortTitle": "Título",
+    "shelfApply": "Aplicar",
+    "shelfView": "Vista",
+    "viewList": "Lista",
+    "viewBookshelf": "Librero",
     "title": "Mi centro de estudio",
     "kicker": "Tu espacio privado de estudio",
     "intro": "Tu estante, tus lugares en los Sefarim y tu estudio con jevrutá, todo en un solo lugar.",

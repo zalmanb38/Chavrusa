@@ -57,3 +57,10 @@ navy-and-gold identity, existing functionality and the link-only policy.
 Vercel reports "Deployment rate limited — retry in 24 hours". Production is still at 32e8dff; everything merged after it is
 on `main` but **not live**. Until deployments succeed again: batch work instead of merging many small commits, avoid
 pushing branches that only build previews, and do not mark anything live. Upgrading the Vercel plan is the owner's decision.
+
+## Release state, 22 December, evening
+
+- **Live** (deployed with 5eb56ba; Vercel's build limit had refused 051f0c0 earlier and then lifted): homepage and gold outlines, compact banners, Browse cards and More Info, search and spoken-language labels, Profile recovery, dead-link fixes, centred single-language Library headings, shared Library title banner with back links at the upper left, Parshiyos open, My Shelf search, sort and bookshelf view.
+- **Checked on production, signed out:** homepage, Library home, Tanach subject, Brachos, Bereishis (Hebrew).
+- **Checked locally only, with invented accounts:** Browse, More Info, Profile, My Shelf.
+- **Still open:** searchable dropdowns for large works, grouped edition selection, repeated publisher names on resource cards, Bavli/Yerushalmi spacing, the full page-by-page audit with screenshots, signed-in checks on production.
