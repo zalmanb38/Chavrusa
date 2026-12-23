@@ -113,8 +113,9 @@ export default async function SubjectPage({ params, searchParams }: Props) {
   return (
     <div className="library-parchment pb-16" data-anchor-nav>
       <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
-        <div className="relative mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-          <BackLinks tone="dark" label="breadcrumb" className="sm:absolute sm:start-10 sm:top-0 lg:start-14" items={[{ href: "/library", label: t("crumbLib") }]} />
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 sm:px-10 lg:px-14">
+          <BackLinks tone="dark" label="breadcrumb" className="shrink-0 lg:w-44" items={[{ href: "/library", label: t("crumbLib") }]} />
+          <div className="order-last min-w-0 basis-full lg:order-none lg:min-w-[20rem] lg:basis-0 lg:flex-1">
           <BannerTitle locale={locale} titles={[libraryCategory("he", category), locale === "he" ? null : subject]} />
           <p className="mt-1 text-center text-[14px] text-[#e8cd8a]">{t("sefCount", { count: inSubject.length })}</p>
           <form action={`/${locale}/library/subject/${slug}`} method="get" role="search" className="mx-auto mt-2 flex max-w-xl gap-2">
@@ -137,6 +138,8 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               {t("searchGo")}
             </button>
           </form>
+        </div>
+        <span aria-hidden="true" className="hidden shrink-0 lg:block lg:w-44" />
         </div>
       </section>
 

@@ -5,11 +5,27 @@
   "server": {
     "url": "https://chavrusalink.com",
     "cleartext": false,
-    "allowNavigation": ["chavrusalink.com", "*.supabase.co"]
+    "allowNavigation": [
+      "chavrusalink.com",
+      "*.supabase.co"
+    ],
+    "errorPath": "offline.html"
   },
-  "ios": { "contentInset": "automatic", "limitsNavigationsToAppBoundDomains": true },
-  "android": { "allowMixedContent": false },
+  "ios": {
+    "contentInset": "automatic",
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "android": {
+    "allowMixedContent": false
+  },
   "plugins": {
-    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    },
+    "App": {}
   }
 }

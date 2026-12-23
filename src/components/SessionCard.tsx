@@ -9,6 +9,7 @@ import { notify } from "@/lib/notify";
 import type { SessionMove, StudySession } from "@/lib/sessions";
 import ErrorNote from "@/components/ErrorNote";
 import UserText from "@/components/UserText";
+import SessionShareCalendar from "@/components/SessionShareCalendar";
 import { useBrowserTimeZone } from "@/lib/browser-time-zone";
 import { isSessionPast, parseProposedTime, localInputMin, localInputMax } from "@/lib/schedule-time";
 
@@ -276,6 +277,14 @@ export default function SessionCard({
           >
             {t("cancel")}
           </button>
+          <SessionShareCalendar
+            fileName="chavrusa-session"
+            slots={[{
+              uid: `session-${session.id}`,
+              startUtc: session.scheduled_at,
+              endUtc: new Date(new Date(session.scheduled_at).getTime() + 3600_000).toISOString(),
+            }]}
+          />
         </div>
       )}
 
