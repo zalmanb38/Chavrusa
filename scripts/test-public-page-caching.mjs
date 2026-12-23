@@ -75,3 +75,17 @@ test("static asset and image cache headers are set in next.config.ts", () => {
   assert.match(cfg, /minimumCacheTTL/);
   for (const dir of ["photos", "fonts", "icons", "email"]) assert.match(cfg, new RegExp(`/${dir}/:path\\*`));
 });
+
+test("library pages are shared only when nothing varies them: GET, no query string, no Set-Cookie, library path", () => {
+  const proxy = read("src/proxy.ts");
+  const i = proxy.indexOf("isCacheableLibraryPath(request.nextUrl.pathname)");
+  const block = proxy.slice(proxy.lastIndexOf("if (", i), proxy.indexOf("}", i));
+  for (const must of ['request.method === "GET"', "!request.nextUrl.search", "response.status === 200", "getSetCookie().length === 0"]) assert.ok(block.includes(must), must);
+  assert.match(block, /public, s-maxage=3600, stale-while-revalidate=86400/);
+  // It must be the last thing before the response is returned, after the sign-in refresh could have set a cookie.
+  assert.ok(i > proxy.indexOf("await supabase.auth.getUser()"));
+  // The library holds nothing personal: its pages never read the session themselves.
+  for (const f of ["src/app/[locale]/library/page.tsx", "src/app/[locale]/library/[work]/page.tsx", "src/app/[locale]/library/subject/[slug]/page.tsx"]) {
+    assert.doesNotMatch(read(f), /getRequestAuth|next\/headers|supabase\/server|cookies\(\)/, f);
+  }
+});

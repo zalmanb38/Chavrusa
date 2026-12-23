@@ -3,7 +3,13 @@ import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
 import { countryDefaultLocale, hasLocalePrefix, LOCALE_COOKIE } from "./lib/geo-locale";
-import { AGE_GATE_PATH, AGE_OK_COOKIE, ageGateApplies } from "./lib/age-gate";
+import { AGE_GATE_PATH, AGE_OK_COOKIE, ageGateApplies, isLibraryPath } from "./lib/age-gate";
+
+/** "/en/library", "/en/library/<work>": the same check the age gate uses for the public library. */
+function isCacheableLibraryPath(pathname: string): boolean {
+  const rest = pathname.replace(/^\/(en|he|fr|es|yi)(?=\/)/, "");
+  return rest !== pathname && isLibraryPath(rest);
+}
 
 const handleI18nRouting = createIntlMiddleware(routing);
 
@@ -108,6 +114,22 @@ export async function proxy(request: NextRequest) {
         .forEach((cookie) => redirect.cookies.set(cookie));
       return redirect;
     }
+  }
+
+  // The Torah Library renders the same page for everyone: it holds nothing
+  // personal, and the header is filled in by the browser. Only the query string
+  // (search, filters, page) makes a library page differ, so a request with none
+  // can be shared. Anything with a query string, and every other path, is left
+  // exactly as the framework answers it.
+  if (
+    request.method === "GET" &&
+    !request.nextUrl.search &&
+    response.status === 200 &&
+    // Never share a response that sets a cookie (a refreshed sign-in, for instance).
+    response.headers.getSetCookie().length === 0 &&
+    isCacheableLibraryPath(request.nextUrl.pathname)
+  ) {
+    response.headers.set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
   }
 
   return response;
