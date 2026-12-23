@@ -12,7 +12,7 @@ the database, or any production setting.
 | `src/lib/today-learning/zone.ts` | Which civil date is "today" for a member without a saved time zone. |
 | `src/components/learning/TodayLearning.tsx` | The panel (server component). |
 | `src/components/learning/TodayZone.tsx` | Only when no time zone is saved: passes the browser's date once as `?d=` (display only) and offers "Save this time zone?"; saves only on the member's click, through the existing settings API. |
-| `src/app/[locale]/learning/page.tsx` | Mounts the panel above "Continue learning" (one query added, nothing else touched). |
+| `src/app/[locale]/(member)/learning/page.tsx` | Mounts the panel above "Continue learning" (one query added, nothing else touched). |
 | `src/components/learning/LearningHeader.tsx` | Banner made about 26% shorter on desktop (181 to 134 px) and 39% on phone (194 to 119 px). **Shared file, separate commit**, so it can be dropped or rebased if the My Learning visual-refinement work lands first. The intro line is hidden below the `sm` breakpoint. |
 | `messages/*.json` → `TodayLearning` | New wording, four languages. Labels reuse `Topics.*` and `Learning.loc*`. |
 | `scripts/test-today-learning.mjs` (+ `fixtures/today-learning-tehillim.json`) | 28 tests, run by `npm test`. |

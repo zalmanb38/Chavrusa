@@ -13,5 +13,5 @@ export async function markActivityRead(formData: FormData): Promise<void> {
   const supabase = await createClient();
   const { error } = await supabase.rpc("mark_notification_events_read", { p_ids: ids });
   if (error) console.error("mark activity read failed", error.code);
-  revalidatePath("/[locale]/notifications", "page");
+  revalidatePath("/[locale]/(member)/notifications", "page");
 }

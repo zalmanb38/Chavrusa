@@ -375,7 +375,7 @@ test("after the column is withdrawn and no function exists, nothing is shown rat
 });
 
 test("no page selects phone from the profiles table with a member session", () => {
-  for (const f of ["../src/app/[locale]/profile/page.tsx", "../src/app/[locale]/admin/profiles/[id]/page.tsx"]) {
+  for (const f of ["../src/app/[locale]/(member)/profile/page.tsx", "../src/app/[locale]/(member)/admin/profiles/[id]/page.tsx"]) {
     const src = readFileSync(new URL(f, import.meta.url), "utf8");
     const selects = [...src.matchAll(/\.select\(\s*"([^"]+)"/g)].map((m) => m[1]);
     for (const cols of selects) {
@@ -422,7 +422,7 @@ test("DeleteAccount strings exist in all four languages with the same keys and p
 });
 
 test("the delete card is shown only when the flag is on, and never names contact messages or the admin log", () => {
-  const page = readFileSync(new URL("../src/app/[locale]/profile/page.tsx", import.meta.url), "utf8");
+  const page = readFileSync(new URL("../src/app/[locale]/(member)/profile/page.tsx", import.meta.url), "utf8");
   assert.match(page, /ACCOUNT_SELF_DELETE_ENABLED === "true"[\s\S]{0,80}DeleteAccountCard|ACCOUNT_SELF_DELETE_ENABLED === "true" && user\.email/);
   const card = readFileSync(new URL("../src/components/DeleteAccountCard.tsx", import.meta.url), "utf8");
   assert.match(card, /disabled=\{!matches \|\| busy\}/, "the final button needs the typed email");

@@ -67,8 +67,8 @@ test("event wording: every kind has text in all four locales with a name, and ti
 });
 
 test("Mark all sends only displayed unread ids, at most 200, as hidden fields; the action filters and caps again", () => {
-  const page = readFileSync(new URL("../src/app/[locale]/notifications/page.tsx", import.meta.url), "utf8");
-  const action = readFileSync(new URL("../src/app/[locale]/notifications/actions.ts", import.meta.url), "utf8");
+  const page = readFileSync(new URL("../src/app/[locale]/(member)/notifications/page.tsx", import.meta.url), "utf8");
+  const action = readFileSync(new URL("../src/app/[locale]/(member)/notifications/actions.ts", import.meta.url), "utf8");
   assert.match(page, /filter\(\(i\) => i\.unread\)\.slice\(0, MAX_ACTIVITY\)/);
   assert.match(action, /slice\(0, 200\)/);
   assert.match(action, /mark_notification_events_read/);
