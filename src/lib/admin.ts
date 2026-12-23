@@ -21,11 +21,14 @@ export async function requireAdmin(locale: string) {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("is_admin")
+    .select("is_admin, suspended")
     .eq("id", user!.id)
     .maybeSingle();
 
-  if (!profile?.is_admin) {
+  // A suspended admin gets nothing, same as a non-admin. The owner account can't be
+  // suspended from the admin screen; if it ever is (a direct database edit), clear it there:
+  // update public.profiles set suspended = false where id = '<owner id>';
+  if (!profile?.is_admin || profile.suspended) {
     notFound();
   }
 

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { getRequestAuth } from "@/lib/supabase/request-auth";
+import { requireActiveMember } from "@/lib/supabase/active-member";
 import ProfileForm from "@/components/ProfileForm";
 import YourDataLink from "@/components/learning/YourDataLink";
 import StudyHistoryLink from "@/components/StudyHistoryLink";
@@ -40,6 +41,7 @@ export default async function ProfilePage({
   const tSec = await getTranslations("ProfileSections");
   const tDelete = await getTranslations("DeleteAccount");
 
+  await requireActiveMember(locale);
   const { supabase, user } = await getRequestAuth();
 
   if (!user) {

@@ -36,11 +36,11 @@ export async function requireAdminRequest(): Promise<
 
   const { data: me } = await supabase
     .from("profiles")
-    .select("is_admin")
+    .select("is_admin, suspended")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (!me?.is_admin) {
+  if (!me?.is_admin || me.suspended) {
     return {
       response: NextResponse.json({ error: "not_found" }, { status: 404 }),
     };
