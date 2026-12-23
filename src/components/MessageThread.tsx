@@ -227,7 +227,7 @@ export default function MessageThread({
           <button
             type="submit"
             disabled={sending || body.trim().length === 0}
-            className="bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-45"
+            className="min-h-11 bg-primary px-5 text-sm font-semibold text-primary-foreground disabled:opacity-45"
           >
             {sending ? t("sending") : t("send")}
           </button>

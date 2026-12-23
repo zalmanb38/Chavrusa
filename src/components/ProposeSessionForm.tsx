@@ -116,7 +116,7 @@ export default function ProposeSessionForm({
             max={inBrowser ? localInputMax(new Date()) : undefined}
             value={scheduledAt}
             onChange={(e) => setScheduledAt(e.target.value)}
-            className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
+            className="min-h-11 rounded-sm border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
           />
         </label>
 
@@ -127,7 +127,7 @@ export default function ProposeSessionForm({
             value={note}
             placeholder={t("notePlaceholder")}
             onChange={(e) => setNote(e.target.value)}
-            className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
+            className="min-h-11 rounded-sm border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
           />
         </label>
       </div>
@@ -138,7 +138,7 @@ export default function ProposeSessionForm({
         <button
           type="submit"
           disabled={saving || refreshing}
-          className="w-fit rounded-sm bg-primary px-4 py-1.5 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
+          className="min-h-11 w-fit rounded-sm bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50"
         >
           {t("proposeSubmit")}
         </button>
@@ -146,7 +146,7 @@ export default function ProposeSessionForm({
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline"
+            className="min-h-11 rounded-sm px-2 text-sm text-muted underline-offset-4 hover:underline"
           >
             {t("cancel")}
           </button>
