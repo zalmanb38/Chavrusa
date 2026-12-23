@@ -15,7 +15,7 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
 |---|---|---|---|---|---|---|
-| #235 | Cloud | needs-migration | 0083 | pending | no | HOLD: do not include in the recovery release until Zalman approves and Local applies 0083. |
+| #235 | Cloud | ready-for-release | 0083 APPLIED (prod ledger 20261223003339, backup 2026-12-22_193146, sha256 4a71294d…3ce4; staging too) | verify green | no | CLEARED by Zalman 23 Dec 00:34Z for the next release. Adds Tehillim + Pirkei Avos (21 subjects) and the beginner starting-subjects panel. 0082 stays reserved/unapplied. Needs a real-browser Connect Request check on staging (synthetic accounts, 4 languages): fold into the combined Preview, no extra deploy. |
 | (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. |
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 
