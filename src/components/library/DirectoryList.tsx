@@ -38,7 +38,7 @@ function Cards({ entries, locale, labels }: { entries: DirectoryEntry[]; locale:
                   className="flex h-full min-h-11 items-center justify-between gap-3 rounded-xl border border-[rgba(196,143,42,.42)] bg-white px-4 py-3 shadow-[0_2px_8px_rgba(14,36,69,.07)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                 >
                   <span>
-                    <bdi className="block font-serif text-[19px] leading-tight text-[#0e2445]">{locale === "he" && e.hebrew ? e.hebrew : e.name}</bdi>
+                    <span className="block font-serif text-[19px] leading-tight text-[#0e2445]"><bdi>{locale === "he" && e.hebrew ? e.hebrew : e.name}</bdi></span>
                     {e.desc ? <span className="mt-0.5 block text-[14px] leading-snug text-slate-700">{e.desc[locale] ?? e.desc.en}</span> : null}
                     {e.relationship === "partner" ? <span className="mt-1 inline-block rounded-full bg-[#0e2445] px-2 py-0.5 text-[12.5px] text-[#e8cd8a]">{labels.partner}</span> : null}
                   </span>

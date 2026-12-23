@@ -102,13 +102,14 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
     else groups.push({ subject: row.subject, rows: [row] });
   }
   const chip = (active: boolean) =>
-    `inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
+    `inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-[14.5px] sm:px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
       active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"
     }`;
 
+  // One wrapping row: formats, then the Subject and Language menus. An open menu takes the full width below.
   const filtersBlock = (
-    <>
-          <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label={t("filters")}>
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className="contents" role="group" aria-label={t("filters")}>
             {(
               [
                 ["all", "fAll"],
@@ -138,13 +139,13 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
           </div>
   
           {t.has("filtersReset") && (format !== "all" || subjectFilter !== null || langSel !== null) ? (
-            <Link href="/library/resources" className="mt-3 inline-flex min-h-11 items-center text-[14.5px] font-semibold text-[#0e2445] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
+            <Link href="/library/resources" className="order-last inline-flex min-h-11 items-center px-2 text-[14.5px] font-semibold text-[#0e2445] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
               {t("filtersReset")}
             </Link>
           ) : null}
   
           {subjects.length > 1 ? (
-            <details className="mt-3 w-fit max-w-full" open={subjectFilter !== null}>
+            <details className="max-w-full open:basis-full" open={subjectFilter !== null}>
               <summary className={`${chip(subjectFilter !== null)} cursor-pointer list-none gap-2`}>
                 <bdi>{subjectFilter === null ? t("subjectsH") : subjectFilter === "general" ? t("browseStandalone") : libraryCategory(locale, subjectFilter)}</bdi>
                 <span aria-hidden="true">▾</span>
@@ -163,7 +164,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
           ) : null}
 
           {facets.length > 1 ? (
-            <details className="mt-3 w-fit max-w-full" open={langSel !== null}>
+            <details className="max-w-full open:basis-full" open={langSel !== null}>
               <summary className={`${chip(langSel !== null)} cursor-pointer list-none gap-2`}>
                 <bdi>{langSel ? languageName(langSel) : t("langAll")}</bdi>
                 <span aria-hidden="true">▾</span>
@@ -180,7 +181,7 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             </details>
           ) : null}
   
-      </>
+    </div>
   );
 
   return (

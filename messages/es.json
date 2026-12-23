@@ -257,7 +257,15 @@
     "lookingToggle": "Estoy buscando un chavrusa",
     "lookingHint": "Deja esta casilla marcada mientras estés abierto a estudiar con alguien nuevo: es lo que te hace aparecer al explorar y en el mapa. Si lo desactivas, tu perfil deja de verse.",
     "lookingMatchedNote": "Si ya estás estudiando con alguien, puedes dejar esto activado para encontrar un chavrusa para otro tema.",
-    "topicsUncheckHint": "¿Ya encontraste un chavrusa para un tema? Desmarca ese tema, a menos que busques otro chavrusa para el mismo tema."
+    "topicsUncheckHint": "¿Ya encontraste un chavrusa para un tema? Desmarca ese tema, a menos que busques otro chavrusa para el mismo tema.",
+    "startToggle": "¿No sabes por dónde empezar?",
+    "startIntro": "Cualquier tema sirve. Estos son algunos puntos de partida sencillos; toca uno para añadirlo a tus temas.",
+    "start_chumash": "la parashá semanal, con Rashi",
+    "start_mishnah": "breve, claro y práctico",
+    "start_halacha": "leyes prácticas para la vida diaria",
+    "start_chassidus": "una primera mirada a la dimensión interior de la Torá",
+    "start_tehillim": "los Salmos, a tu ritmo",
+    "start_pirkeiAvos": "breves enseñanzas éticas, un capítulo a la vez"
   },
   "ProfileSections": {
     "label": "Secciones del perfil",
@@ -307,6 +315,8 @@
     "chovosHalevavos": "Jovot HaLevavot",
     "chitas": "Jitat",
     "mesillasYesharim": "Mesilat Yesharim",
+    "tehillim": "Tehilim",
+    "pirkeiAvos": "Pirkei Avot",
     "parsha": "Parashá",
     "smicha": "Smijá",
     "other": "Otro"
@@ -1049,7 +1059,9 @@
     "countryUnavailableHint": "Los mensajes de texto aún no están disponibles para números de tu país. Te avisaremos por correo electrónico.",
     "saving": "Guardando…",
     "saved": "Guardado",
-    "saveError": "No se pudo guardar. Inténtalo de nuevo."
+    "saveError": "No se pudo guardar. Inténtalo de nuevo.",
+    "remindersLabel": "Recordarme mis sesiones de estudio",
+    "remindersHint": "Se envía por correo antes de una sesión confirmada, según tu zona horaria. Nunca en Shabat ni en festividades. Puedes desactivarlo en cualquier momento."
   },
   "Sms": {
     "connect_request": "Chavrusa Link: {name} quiere estudiar contigo. {link} Responde STOP para cancelar.",
@@ -1077,6 +1089,7 @@
     "noSubjectsTitle": "Cuéntanos qué estudias y esta página se llenará.",
     "noSubjectsBody": "Las sugerencias se construyen con los temas de tu perfil. Añade uno o dos y podremos proponerte personas que estudian lo mismo.",
     "noSubjectsCta": "Añadir mis temas",
+    "noSubjectsStart": "¿No sabes por dónde empezar? Mira algunos temas sencillos para comenzar.",
     "emptyTitle": "Todavía no hay sugerencias.",
     "emptyBody": "Nadie en el sitio estudia aún los temas de tu perfil. Mientras tanto, explorar a todos es la forma más rápida de encontrar a alguien.",
     "emptyCta": "Explorar a todos",

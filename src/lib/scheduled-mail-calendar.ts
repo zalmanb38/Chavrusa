@@ -85,3 +85,29 @@ export function digestCalendarGate(now: Date): Gate {
     return "unknown";
   }
 }
+
+// Member-reminder gate: the recipient's own civil day in their saved zone.
+// No sunset is stored for members, so this is deliberately conservative:
+// Fridays, Shabbos, yom tov and fast days block the whole day, and the
+// afternoon before a yom tov blocks too. Anything unreadable is "unknown",
+// and a caller that cares about Shabbos must treat unknown as "do not send".
+export function memberDayGate(now: Date, timeZone: string): Gate {
+  try {
+    if (!timeZone || !Number.isFinite(now.getTime())) return "unknown";
+    if (hebrew.resolvedOptions().calendar !== "hebrew") return "unknown";
+    const today = civilDate(now, timeZone);
+    const status = dayStatus(today, true);
+    if (status !== "allowed") return status;
+    const hour = Number(new Intl.DateTimeFormat("en-US", {
+      timeZone, hourCycle: "h23", hour: "numeric",
+    }).format(now));
+    if (hour >= 15) {
+      today.setUTCDate(today.getUTCDate() + 1);
+      const incoming = dayStatus(today, false);
+      if (incoming !== "allowed") return incoming;
+    }
+    return "allowed";
+  } catch {
+    return "unknown";
+  }
+}

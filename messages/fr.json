@@ -257,7 +257,15 @@
     "lookingToggle": "Je cherche un chavrusa",
     "lookingHint": "Laissez cette case cochée tant que vous êtes ouvert à étudier avec quelqu'un de nouveau — c'est elle qui vous fait apparaître dans la recherche et sur la carte. Désactivez-la et votre profil n'est plus visible.",
     "lookingMatchedNote": "Si vous étudiez déjà avec quelqu'un, vous pouvez laisser cette option activée pour trouver un chavrusa pour un autre sujet.",
-    "topicsUncheckHint": "Vous avez déjà trouvé un chavrusa pour un sujet ? Décochez ce sujet, sauf si vous cherchez un autre chavrusa pour le même sujet."
+    "topicsUncheckHint": "Vous avez déjà trouvé un chavrusa pour un sujet ? Décochez ce sujet, sauf si vous cherchez un autre chavrusa pour le même sujet.",
+    "startToggle": "Pas sûr par où commencer ?",
+    "startIntro": "Tous les sujets conviennent. Voici quelques points de départ simples ; touchez-en un pour l'ajouter à vos sujets.",
+    "start_chumash": "la paracha de la semaine, avec Rachi",
+    "start_mishnah": "court, clair et pratique",
+    "start_halacha": "les lois pratiques du quotidien",
+    "start_chassidus": "un premier regard sur la dimension intérieure de la Torah",
+    "start_tehillim": "les Psaumes, à votre rythme",
+    "start_pirkeiAvos": "de courts enseignements éthiques, un chapitre à la fois"
   },
   "ProfileSections": {
     "label": "Sections du profil",
@@ -307,6 +315,8 @@
     "chovosHalevavos": "Hovot HaLevavot",
     "chitas": "Hitat",
     "mesillasYesharim": "Messilat Yecharim",
+    "tehillim": "Tehilim",
+    "pirkeiAvos": "Pirké Avot",
     "parsha": "Paracha",
     "smicha": "Smikha",
     "other": "Autre"
@@ -1049,7 +1059,9 @@
     "countryUnavailableHint": "Les SMS ne sont pas encore disponibles pour les numéros de votre pays. Nous vous préviendrons par e-mail.",
     "saving": "Enregistrement…",
     "saved": "Enregistré",
-    "saveError": "Impossible d'enregistrer. Veuillez réessayer."
+    "saveError": "Impossible d'enregistrer. Veuillez réessayer.",
+    "remindersLabel": "Me rappeler mes séances d'étude",
+    "remindersHint": "Envoyé par e-mail avant une séance confirmée, selon votre fuseau horaire. Jamais pendant Chabbat ni les fêtes. Vous pouvez le désactiver à tout moment."
   },
   "Sms": {
     "connect_request": "Chavrusa Link: {name} souhaite étudier avec vous. {link} Répondez STOP pour arrêter.",
@@ -1077,6 +1089,7 @@
     "noSubjectsTitle": "Dites ce que vous étudiez et cette page se remplira.",
     "noSubjectsBody": "Les suggestions se construisent à partir des sujets de votre profil. Ajoutez-en un ou deux et nous pourrons vous proposer des personnes qui étudient la même chose.",
     "noSubjectsCta": "Ajouter mes sujets",
+    "noSubjectsStart": "Pas sûr par où commencer ? Découvrez quelques sujets simples pour débuter.",
     "emptyTitle": "Pas encore de suggestions.",
     "emptyBody": "Personne sur le site n'étudie encore les sujets de votre profil. En attendant, parcourir tout le monde est le plus rapide pour trouver quelqu'un.",
     "emptyCta": "Parcourir tout le monde",

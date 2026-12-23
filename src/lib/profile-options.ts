@@ -21,6 +21,8 @@ export const TOPIC_KEYS = [
   "chovosHalevavos",
   "chitas",
   "mesillasYesharim",
+  "tehillim",
+  "pirkeiAvos",
   "parsha",
   "smicha",
   "other",

@@ -193,7 +193,11 @@ function scorePair(
   if (vLevel >= 0 && cLevel >= 0) {
     possible += 3;
     const gap = Math.abs(vLevel - cLevel);
-    const points = gap === 0 ? 3 : gap === 1 ? 1 : 0;
+    // A beginner pairs well with someone one step up, who can explain;
+    // that earns more than other one-step gaps. Advanced learners are
+    // never marked down: their score is unchanged.
+    const points =
+      gap === 0 ? 3 : gap === 1 ? (viewer.level === "beginner" ? 2 : 1) : 0;
     score += points;
     cells.push({
       dimension: "level",
