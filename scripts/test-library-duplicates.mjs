@@ -14,6 +14,13 @@ test("canonicalUrl treats spelling variants as one address", () => {
   assert.equal(c("https://example.org/p?b=2&a=1&utm_source=x#top"), c("https://example.org/p?a=1&b=2"));
   assert.notEqual(c("https://example.org/p?id=1"), c("https://example.org/p?id=2"));
   assert.notEqual(c("https://example.org/a"), c("https://example.org/b"));
+  const article = c("https://www.chabad.org/library/article_cdo/aid/1/jewish/Name.htm");
+  assert.equal(article, c("https://beta.chabad.org/library/article_cdo/aid/1/jewish/Other-Name.htm"));
+  assert.equal(article, c("https://www.chabad.org/library/article_cdo/aid/1"));
+  assert.notEqual(article, c("https://www.chabad.org/library/article_cdo/aid/12/jewish/Name.htm"));
+  assert.equal(c("https://m.youtube.com/playlist?list=A"), c("https://www.youtube.com/playlist?list=A"));
+  assert.notEqual(c("https://www.youtube.com/playlist?list=A"), c("https://www.youtube.com/playlist?list=a"));
+  assert.equal(c("https://podcasts.apple.com/us/podcast/id1?uo=4"), c("https://podcasts.apple.com/us/podcast/id1"));
 });
 
 test("the validator rejects a second resource at a re-spelled address", () => {
