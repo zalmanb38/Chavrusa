@@ -5,6 +5,9 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 **Deploy budget (UTC day):** N / 100 deployments. Last updated: 2026-12-23 by Cloud (rate limit hit 22 Dec; resets about 23:40 UTC 23 Dec).
 **Next release:** production-recovery release (release-next -> main), opened by Cloud after capacity returns, excluding #235. Releaser: Local by default (Cloud if Local is unavailable).
 
+## HOLD (Zalman, 23 Dec 2026)
+Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Previews or live browser testing until Zalman or the infrastructure thread lifts this. Use local builds and synthetic tests. Keep merging ready PRs into `release-next` (no deploy happens there); the recovery release (`release-next` -> `main`) waits for the all-clear.
+
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
 2. Needs a migration? Put its number in the PR title and the row, label `needs-migration`; the release waits for Zalman's applied-confirmation.
@@ -15,8 +18,9 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
 |---|---|---|---|---|---|---|
-| #235 | Cloud | needs-migration | 0083 | pending | no | HOLD: do not include in the recovery release until Zalman approves and Local applies 0083. |
+| #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
 | (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. |
+| (AI spending total) | Local | needs-migration | 0086 RESERVED, not applied | pending | no | Anonymous monthly AI spending total that survives account deletion. Do not apply anywhere without Zalman's separate approval. 0084 and 0085 are used on other branches. |
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 
 ## History
