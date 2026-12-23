@@ -32,6 +32,10 @@
 - Unfinished work stays with its owner, including during an agent's absence, until Zalman explicitly reassigns it. Read-only review may continue within scope. After reassignment, review the existing branch, PR, decisions, and test results before resuming.
 - Within the approved GitHub permissions, use the existing issue or PR for handoffs. Record the owner, scope, branch or commit, material decisions, test results, and any remaining action or decision. Reuse relevant findings and test evidence.
 
+## Deployments
+
+- Vercel allows 100 deployments per day, so Previews are on request only and production ships in batches. Follow [docs/operations/deployment-workflow.md](./docs/operations/deployment-workflow.md): open routine PRs against `release-next`, request a Preview with `[preview]` in the commit message, and record ready work in [docs/operations/RELEASE-QUEUE.md](./docs/operations/RELEASE-QUEUE.md). Agents coordinate there directly; do not ask Zalman to relay routine release messages.
+
 ## Preservation, testing, and review
 
 - Preserve existing functionality, design, architecture, translations, project decisions, and instructions in `AGENTS.md` and `CLAUDE.md`. Follow existing copy-approval requirements. Keep changes scoped and avoid unnecessary refactoring, dependencies, and redesigns.
