@@ -58,6 +58,7 @@ Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: 
 | #249 | Cloud | ready-for-release | none | verify + 926 tests green locally | no | Torah Library batch 10: 13 resources, 18 corrections (Neirot editions, Rebbe Rashab year labels), duplicate-rule parity test (7,430 resources). Catalogue/tests only. |
 | #244 | Cloud | ready-for-release | none | verify + 923 tests green | no | Library audit corrections: Rabbah section names, R10486 Yoreh Deah (7,417 resources), phone title clamp. |
 |---|---|---|---|---|---|---|
+| #251 | Cloud (audit) | ready-for-release | none | verify green | no | No nested main landmark on Browse and Notifications (contrast fixes already landed via Local). Element type only. |
 | 2026-12-23 | direct to main (owner approval) | Local design refinements only | Deployed; spot-checked live |
 | #243 | Cloud | ready-for-release | none | verify + 922 tests green locally | no | Torah Library batch 09, Neirot (links only), W0968 Sefer Hamaamarim Rebbe Rashab, duplicate guard v2 (7,416 resources). Catalogue/validator only. |
 | #254 | Cloud | ready-for-release | none | verify + 812 tests green locally | no | Hebrew resource titles (5,621 via sidecar, Sefaria Hebrew refs + rules), Hebrew-first cards on Hebrew pages, Hebrew/English/transliteration search, fr/es chapter terms. Catalogue unchanged. |
