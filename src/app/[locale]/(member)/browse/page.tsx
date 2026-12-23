@@ -801,6 +801,12 @@ export default async function BrowsePage({
                 >
                   {tSuggested("noSubjectsCta")}
                 </Link>
+                <Link
+                  href="/profile#sec-subjects"
+                  className="text-sm text-muted underline"
+                >
+                  {tSuggested("noSubjectsStart")}
+                </Link>
               </div>
             ) : suggestions.groups.length === 0 ? (
               <div className="flex max-w-[34em] flex-col items-start gap-4 py-6">
