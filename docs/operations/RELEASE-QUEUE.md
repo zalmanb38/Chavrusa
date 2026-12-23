@@ -19,6 +19,7 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
+| #244 | Cloud | ready-for-release | none | verify + 923 tests green | no | Library audit corrections: Rabbah section names, R10486 Yoreh Deah (7,417 resources), phone title clamp. |
 |---|---|---|---|---|---|---|
 | #243 | Cloud | ready-for-release | none | verify + 922 tests green locally | no | Torah Library batch 09, Neirot (links only), W0968 Sefer Hamaamarim Rebbe Rashab, duplicate guard v2 (7,416 resources). Catalogue/validator only. |
 | #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
