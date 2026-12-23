@@ -394,7 +394,7 @@ export default async function RequestsPage({
                       buttons take the full width of the row underneath
                       rather than squeezing the name into a column.
                     */
-                    className="royal-card flex flex-wrap items-start gap-x-4 gap-y-3 px-5 py-4 sm:flex-nowrap"
+                    className="royal-card flex flex-wrap items-start gap-x-4 gap-y-3 px-5 py-4 sm:max-w-2xl sm:flex-nowrap lg:max-w-none"
                   >
                     {photoByRequester.has(row.requester.id) ? (
                       /* Signed Supabase URLs are short-lived and
@@ -494,7 +494,7 @@ export default async function RequestsPage({
                 return (
                   <li
                     key={row.id}
-                    className="royal-card flex flex-wrap items-start gap-3 px-4 py-3"
+                    className="royal-card flex flex-wrap items-start gap-3 px-4 py-3 sm:max-w-2xl lg:max-w-none"
                   >
                     <span
                       aria-hidden

@@ -258,10 +258,14 @@
     "lookingHint": "Laissez cette case cochée tant que vous êtes ouvert à étudier avec quelqu'un de nouveau — c'est elle qui vous fait apparaître dans la recherche et sur la carte. Désactivez-la et votre profil n'est plus visible.",
     "lookingMatchedNote": "Si vous étudiez déjà avec quelqu'un, vous pouvez laisser cette option activée pour trouver un chavrusa pour un autre sujet.",
     "topicsUncheckHint": "Vous avez déjà trouvé un chavrusa pour un sujet ? Décochez ce sujet, sauf si vous cherchez un autre chavrusa pour le même sujet.",
-    "startHereTitle": "Vous ne savez pas par où commencer ?",
-    "startHereDaily": "Un court seder quotidien",
-    "startHereParsha": "La paracha de la semaine",
-    "startHereBrowse": "Je regarde la liste"
+    "startToggle": "Pas sûr par où commencer ?",
+    "startIntro": "Tous les sujets conviennent. Voici quelques points de départ simples ; touchez-en un pour l'ajouter à vos sujets.",
+    "start_chumash": "la paracha de la semaine, avec Rachi",
+    "start_mishnah": "court, clair et pratique",
+    "start_halacha": "les lois pratiques du quotidien",
+    "start_chassidus": "un premier regard sur la dimension intérieure de la Torah",
+    "start_tehillim": "les Psaumes, à votre rythme",
+    "start_pirkeiAvos": "de courts enseignements éthiques, un chapitre à la fois"
   },
   "ProfileSections": {
     "label": "Sections du profil",
@@ -311,6 +315,8 @@
     "chovosHalevavos": "Hovot HaLevavot",
     "chitas": "Hitat",
     "mesillasYesharim": "Messilat Yecharim",
+    "tehillim": "Tehilim",
+    "pirkeiAvos": "Pirké Avot",
     "parsha": "Paracha",
     "smicha": "Smikha",
     "other": "Autre"
@@ -1083,6 +1089,7 @@
     "noSubjectsTitle": "Dites ce que vous étudiez et cette page se remplira.",
     "noSubjectsBody": "Les suggestions se construisent à partir des sujets de votre profil. Ajoutez-en un ou deux et nous pourrons vous proposer des personnes qui étudient la même chose.",
     "noSubjectsCta": "Ajouter mes sujets",
+    "noSubjectsStart": "Pas sûr par où commencer ? Découvrez quelques sujets simples pour débuter.",
     "emptyTitle": "Pas encore de suggestions.",
     "emptyBody": "Personne sur le site n'étudie encore les sujets de votre profil. En attendant, parcourir tout le monde est le plus rapide pour trouver quelqu'un.",
     "emptyCta": "Parcourir tout le monde",
