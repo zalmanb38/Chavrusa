@@ -36,6 +36,24 @@ export async function POST(request: Request) {
     .maybeSingle();
 
   if (!target) {
+    // A login with no profile (nothing else lists it): only deleting it is allowed.
+    if (action === "delete" && userId !== adminId) {
+      const { data: login } = await admin.auth.admin.getUserById(userId);
+      if (login?.user) {
+        const result = await deleteMemberAccount(admin, userId);
+        if (!result.ok) {
+          return NextResponse.json({ error: result.error }, { status: 500 });
+        }
+        await logAdminAction(admin, {
+          adminId,
+          action: "orphan_login_deleted",
+          targetId: userId,
+          targetLabel: "",
+          detail: "login without a profile",
+        });
+        return NextResponse.json({ ok: true, photoCleanup: "done" });
+      }
+    }
     return NextResponse.json({ error: "not_found" }, { status: 404 });
   }
 

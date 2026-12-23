@@ -4,6 +4,9 @@ import UserText from "@/components/UserText";
 import { Link } from "@/i18n/navigation";
 import { requireAdmin } from "@/lib/admin";
 import AdminTabs from "@/components/AdminTabs";
+import AdminOrphanLogins from "@/components/AdminOrphanLogins";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { listOrphanLogins } from "@/lib/admin-orphans";
 
 interface DashboardStats {
   total_users: number;
@@ -108,6 +111,9 @@ export default async function AdminDashboardPage({
     }),
   ]);
 
+  // Service role only for this read-only check (the caller is already a verified admin); a failure just hides the section.
+  const orphans = await listOrphanLogins(createAdminClient()).catch(() => null);
+
   const s = (data ?? null) as DashboardStats | null;
   const newMembers = (newest ?? []) as NewMemberRow[];
 
@@ -190,6 +196,16 @@ export default async function AdminDashboardPage({
           <Figure value={s?.total_blocks ?? 0} label={t("statTotalBlocks")} />
         </dl>
       </section>
+
+      {orphans && orphans.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <h2 className="text-[13px] font-medium tracking-[0.1em] text-muted uppercase">
+            {t("orphanLoginsTitle")}
+          </h2>
+          <p className="text-sm text-muted">{t("orphanLoginsIntro")}</p>
+          <AdminOrphanLogins rows={orphans} locale={locale} />
+        </section>
+      )}
 
       {newMembers.length > 0 && (
         <section className="flex flex-col gap-2">

@@ -569,6 +569,8 @@
     "phoneNotVerified": "(no verificado)",
     "dashboardTitle": "Panel",
     "usersTitle": "Usuarios",
+    "orphanLoginsTitle": "Inicios de sesión sin perfil",
+    "orphanLoginsIntro": "Estos inicios de sesión no tienen perfil, por lo que no aparecen en Usuarios. Normalmente esto no ocurre. Revísalos y elimina los que no reconozcas.",
     "blocksTitle": "Bloqueos",
     "statTotalUsers": "Miembros",
     "statSignupsThisWeek": "Se unieron esta semana",

@@ -569,6 +569,8 @@
     "phoneNotVerified": "(non vérifié)",
     "dashboardTitle": "Tableau de bord",
     "usersTitle": "Utilisateurs",
+    "orphanLoginsTitle": "Connexions sans profil",
+    "orphanLoginsIntro": "Ces connexions n’ont pas de profil et n’apparaissent donc pas dans Utilisateurs. Cela ne devrait normalement pas arriver. Vérifiez-les, puis supprimez celles que vous ne reconnaissez pas.",
     "blocksTitle": "Blocages",
     "statTotalUsers": "Membres",
     "statSignupsThisWeek": "Inscrits cette semaine",

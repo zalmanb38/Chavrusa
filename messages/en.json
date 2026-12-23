@@ -569,6 +569,8 @@
     "phoneNotVerified": "(not verified)",
     "dashboardTitle": "Dashboard",
     "usersTitle": "Users",
+    "orphanLoginsTitle": "Logins without a profile",
+    "orphanLoginsIntro": "These sign-ins have no profile, so they cannot appear in Users. Normally this does not happen. Check them, then delete any you do not recognise.",
     "blocksTitle": "Blocks",
     "statTotalUsers": "Members",
     "statSignupsThisWeek": "Joined this week",
