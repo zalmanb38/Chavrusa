@@ -27,7 +27,7 @@ export async function GET() {
     return NextResponse.json({ signedIn: false }, { headers: NO_STORE });
   }
 
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("is_admin, suspended")
     .eq("id", user.id)
@@ -37,7 +37,8 @@ export async function GET() {
   // "unavailable" rather than showing a false zero.
   // A suspended account gets the signed-in header and nothing about its
   // connections: no counts, no admin or AI flags.
-  const quiet = profile?.suspended === true;
+  // If the standing cannot be read, treat it as suspended: nothing is returned.
+  const quiet = profileError !== null || profile?.suspended === true;
   const needs = quiet ? { unreadMessages: 0, count: 0 } : await loadNeedsCount(supabase, user.id);
 
   return NextResponse.json(
