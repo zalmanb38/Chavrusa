@@ -38,6 +38,11 @@ function applyFilters(rows, params) {
 let DELAY = 0; // /__ctl?delay=ms slows every response, to capture loading states
 http.createServer((req, res) => {
   const u = new URL(req.url, "http://x"); const p = u.pathname;
+  // Browser-side Supabase calls (for example sign-out) come from the page's origin, so they need CORS like the real API.
+  res.setHeader("Access-Control-Allow-Origin", req.headers.origin || "*");
+  res.setHeader("Access-Control-Allow-Headers", "authorization, apikey, content-type, x-client-info, x-supabase-api-version, prefer");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+  if (req.method === "OPTIONS") { res.statusCode = 204; return res.end(); }
   let body = ""; req.on("data", (c) => (body += c)); req.on("end", async () => {
     if (p === "/__ctl") { DELAY = Number(u.searchParams.get("delay") || 0); return send(res, 200, { delay: DELAY }); }
     if (DELAY) await new Promise((r) => setTimeout(r, DELAY));
