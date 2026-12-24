@@ -1,0 +1,229 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M25-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1643012921?i=1000619026335",
+   "title": "Maamar Veyadaata 5657 of the Rebbe Rashab with Rabbi Gad Vankert (Yeshivat Ramat Gan, opening lesson)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Veyadaata 5657, lesson 1"
+    }
+   ],
+   "order": 100501
+  },
+  {
+   "id": "TMP-M25-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1643012921?i=1000645898790",
+   "title": "Likkutei Halachos, Hilchos Nefilas Apayim, with Rabbi Gad Vankert (Yeshivat Ramat Gan, opening lesson)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0939",
+     "relationship": "related_material",
+     "referenceLabel": "Hilchos Nefilas Apayim, lesson 1"
+    }
+   ],
+   "order": 100502
+  },
+  {
+   "id": "TMP-M25-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1643012921?i=1000775958031",
+   "title": "Sippurei Maasiyos with Rabbi Gad Vankert (Yeshivat Ramat Gan, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0940",
+     "relationship": "related_material",
+     "referenceLabel": "The Lost Princess, lesson 1"
+    }
+   ],
+   "order": 100503
+  },
+  {
+   "id": "TMP-M25-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1624389591?i=1000677077254",
+   "title": "Noam Elimelech on Parshas Vayeira with Rabbi Oury Cherki",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0207",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Vayeira"
+    }
+   ],
+   "order": 100504
+  },
+  {
+   "id": "TMP-M25-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1624389591?i=1000760610646",
+   "title": "Bnei Yissaschar on the month of Iyar with Rabbi Oury Cherki",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0932",
+     "relationship": "related_material",
+     "referenceLabel": "Chodesh Iyar"
+    }
+   ],
+   "order": 100505
+  },
+  {
+   "id": "TMP-M25-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1565729858?i=1000700473676",
+   "title": "Tzidkas HaTzadik on strengths and weaknesses with Rabbi Shmuel Zucker",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0936",
+     "relationship": "related_material",
+     "referenceLabel": "A single lesson"
+    }
+   ],
+   "order": 100506
+  },
+  {
+   "id": "TMP-M25-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1896822889?i=1000769815122",
+   "title": "Rabbi Yosef Karo and the Beis Yosef, with Rabbi Noam Samet (Yeshivat Siach Yitzchak)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0183",
+     "relationship": "related_material",
+     "referenceLabel": "On the sefer and its author"
+    }
+   ],
+   "order": 100507
+  },
+  {
+   "id": "TMP-M25-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1896822889?i=1000772983864",
+   "title": "The Taz, with Rabbi Noam Samet (Yeshivat Siach Yitzchak)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0185",
+     "relationship": "related_material",
+     "referenceLabel": "On the sefer and its author"
+    }
+   ],
+   "order": 100508
+  },
+  {
+   "id": "TMP-M25-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1896822889?i=1000773862377",
+   "title": "The Shach, part 1, with Rabbi Noam Samet (Yeshivat Siach Yitzchak)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0186",
+     "relationship": "related_material",
+     "referenceLabel": "On the sefer and its author"
+    }
+   ],
+   "order": 100509
+  },
+  {
+   "id": "TMP-M25-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1896822889?i=1000784156098",
+   "title": "The Magen Avraham, with Rabbi Noam Samet (Yeshivat Siach Yitzchak)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0184",
+     "relationship": "related_material",
+     "referenceLabel": "On the sefer and its author"
+    }
+   ],
+   "order": 100510
+  },
+  {
+   "id": "TMP-M25-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1896822889?i=1000769814915",
+   "title": "The Shelah and Shenei Luchos HaBris, with Rabbi Noam Samet (Yeshivat Siach Yitzchak)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0953",
+     "relationship": "related_material",
+     "referenceLabel": "On the sefer and its author"
+    }
+   ],
+   "order": 100511
+  },
+  {
+   "id": "TMP-M25-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1875209737?i=1000748870628",
+   "title": "Mishneh Torah, a perek a day, with Rabbi Moti Novick (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0187",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction, part 1"
+    }
+   ],
+   "order": 100512
+  },
+  {
+   "id": "TMP-M25-0013",
+   "url": "https://podcasts.apple.com/us/podcast/id1687194576?i=1000612399120",
+   "title": "Mishneh Torah with Rabbi David Fialkoff (Yeshivat Tekoa, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0187",
+     "relationship": "related_material",
+     "referenceLabel": "The Rambam's introduction"
+    }
+   ],
+   "order": 100513
+  },
+  {
+   "id": "TMP-M25-0014",
+   "url": "https://podcasts.apple.com/us/podcast/id1604266724?i=1000547474816",
+   "title": "Introduction to Ein Yaakov, part 1, with Rabbi Shlomo Katz (Silver Spring)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0910",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction, part 1"
+    }
+   ],
+   "order": 100514
+  }
+ ]
+}

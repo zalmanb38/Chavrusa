@@ -1,0 +1,184 @@
+[
+ {
+  "id": "TMP-M25-0001",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Gad Vankert",
+  "coverage": "57 minutes. Seven lessons on this maamar.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0002",
+  "works": [
+   {
+    "workId": "W0939",
+    "work": "Likkutei Halachos"
+   }
+  ],
+  "teacher": "Rabbi Gad Vankert",
+  "coverage": "60 minutes. The podcast also covers Shabbos, Milah, Minchah and other sections.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0003",
+  "works": [
+   {
+    "workId": "W0940",
+    "work": "Sippurei Maasiyos"
+   }
+  ],
+  "teacher": "Rabbi Gad Vankert",
+  "coverage": "58 minutes. About 40 lessons on the stories, one story after another.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0004",
+  "works": [
+   {
+    "workId": "W0207",
+    "work": "Noam Elimelech"
+   }
+  ],
+  "teacher": "Rabbi Oury Cherki",
+  "coverage": "13 minutes. One lesson; the listing gives Noam Elimelech, Vayeira, as the source.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0005",
+  "works": [
+   {
+    "workId": "W0932",
+    "work": "Bnei Yissaschar"
+   }
+  ],
+  "teacher": "Rabbi Oury Cherki",
+  "coverage": "21 minutes. The podcast has about a dozen more on other months.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0006",
+  "works": [
+   {
+    "workId": "W0936",
+    "work": "Tzidkas HaTzadik"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Zucker",
+  "coverage": "20 minutes. One lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0007",
+  "works": [
+   {
+    "workId": "W0183",
+    "work": "Beis Yosef"
+   }
+  ],
+  "teacher": "Rabbi Noam Samet",
+  "coverage": "31 minutes. Episode 3. From a 32-episode series on the sefarim of the Acharonim; a talk about the sefer, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0008",
+  "works": [
+   {
+    "workId": "W0185",
+    "work": "Taz"
+   }
+  ],
+  "teacher": "Rabbi Noam Samet",
+  "coverage": "26 minutes. Episode 21. From a 32-episode series on the sefarim of the Acharonim; a talk about the sefer, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0009",
+  "works": [
+   {
+    "workId": "W0186",
+    "work": "Shach"
+   }
+  ],
+  "teacher": "Rabbi Noam Samet",
+  "coverage": "32 minutes. Episode 22; episode 23 continues. From a 32-episode series on the sefarim of the Acharonim; a talk about the sefer, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0010",
+  "works": [
+   {
+    "workId": "W0184",
+    "work": "Magen Avraham"
+   }
+  ],
+  "teacher": "Rabbi Noam Samet",
+  "coverage": "21 minutes. Episode 25. From a 32-episode series on the sefarim of the Acharonim; a talk about the sefer, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0011",
+  "works": [
+   {
+    "workId": "W0953",
+    "work": "Shenei Luchos HaBris"
+   }
+  ],
+  "teacher": "Rabbi Noam Samet",
+  "coverage": "28 minutes. Episode 17. From a 32-episode series on the sefarim of the Acharonim; a talk about the sefer, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0012",
+  "works": [
+   {
+    "workId": "W0187",
+    "work": "Mishneh Torah"
+   }
+  ],
+  "teacher": "Rabbi Moti Novick",
+  "coverage": "21 minutes. 319 lessons, reaching Hilchos Shevuos on 24 December 2026.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0013",
+  "works": [
+   {
+    "workId": "W0187",
+    "work": "Mishneh Torah"
+   }
+  ],
+  "teacher": "Rabbi David Fialkoff",
+  "coverage": "17 minutes. 145 lessons, ending with Hilchos Melachim and a hadran.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M25-0014",
+  "works": [
+   {
+    "workId": "W0910",
+    "work": "Ein Yaakov"
+   }
+  ],
+  "teacher": "Rabbi Shlomo Katz",
+  "coverage": "31 minutes. Four lessons: three of introduction and one on Sanhedrin 90a.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
