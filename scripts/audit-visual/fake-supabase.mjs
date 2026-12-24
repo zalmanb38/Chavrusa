@@ -52,6 +52,8 @@ http.createServer((req, res) => {
     }
     if (p.startsWith("/rest/v1/")) {
       const t = p.slice("/rest/v1/".length); const rows = FIX.tables?.[t] ?? [];
+      // A conditional DELETE answers with the rows it WOULD remove (not persisted), so conditional deletes can be exercised.
+      if (req.method === "DELETE") return send(res, 200, applyFilters(rows, u.searchParams));
       if (req.method !== "GET" && req.method !== "HEAD") return send(res, 201, []);
       let out = applyFilters(rows, u.searchParams);
       const sel = u.searchParams.get("select") || "";
