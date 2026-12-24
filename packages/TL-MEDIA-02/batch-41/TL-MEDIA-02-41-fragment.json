@@ -1,0 +1,234 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M41-0001",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz45ZKU2fUl2E4F5BafnjIxp",
+   "title": "Mishnah Yoma, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0059",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102101
+  },
+  {
+   "id": "TMP-M41-0002",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz55nosxcTgNn8L1giiP54Ig",
+   "title": "Mishnah Shekalim, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0058",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102102
+  },
+  {
+   "id": "TMP-M41-0003",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz4Fgx_pPQ3JKzTUo_Hi19C_",
+   "title": "Mishnah Sukkah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0061",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102103
+  },
+  {
+   "id": "TMP-M41-0004",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz7Yb_u-r3MRapFOuT8bnugo",
+   "title": "Mishnah Beitzah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0063",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102104
+  },
+  {
+   "id": "TMP-M41-0005",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz7i98WEc1dtB1TBf5c1PgKR",
+   "title": "Mishnah Yevamos, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0075",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102105
+  },
+  {
+   "id": "TMP-M41-0006",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz6KmByHpDgG2roZYSDZS07_",
+   "title": "Mishnah Sotah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0083",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102106
+  },
+  {
+   "id": "TMP-M41-0007",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz5k2cENkUuVE5MOcQwbcG5y",
+   "title": "Mishnah Kiddushin, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0087",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102107
+  },
+  {
+   "id": "TMP-M41-0008",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz7h97LhqGeFMhzWXH0TV9_f",
+   "title": "Mishnah Bava Basra, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0093",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102108
+  },
+  {
+   "id": "TMP-M41-0009",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz5rsqSEFl-BgEP-g4Numn-y",
+   "title": "Mishnah Shevuos, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0099",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102109
+  },
+  {
+   "id": "TMP-M41-0010",
+   "url": "https://www.youtube.com/playlist?list=PLN1c99ADotXeivsJ4WyWZ4jfwQbjEK49M",
+   "title": "Mishnah Shabbos, from the first three perakim, with Rabbi Avraham Farkash",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0052",
+     "relationship": "related_series",
+     "referenceLabel": "Selected Mishnayos from perakim 1 to 3"
+    }
+   ],
+   "order": 102110
+  },
+  {
+   "id": "TMP-M41-0011",
+   "url": "https://www.youtube.com/playlist?list=PLerHb3CmOtGXRq8yNBzY_HvzUlkarTcPd",
+   "title": "Hemshech Ayin Beis, sections 1 to 52, with Rabbi Tidhar Eilon",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0160",
+     "relationship": "related_series",
+     "referenceLabel": "Beshaah Shehikdimu, sections 1 to 52"
+    }
+   ],
+   "order": 102111
+  },
+  {
+   "id": "TMP-M41-0012",
+   "url": "https://www.youtube.com/watch?v=pCRsOZY3W_8",
+   "title": "The maamar Ad Sheyafuach Hayom 5633 of the Rebbe Maharash with Rabbi Menachem Dobruskin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0157",
+     "relationship": "related_material",
+     "referenceLabel": "Ad Sheyafuach Hayom 5633"
+    }
+   ],
+   "order": 102112
+  },
+  {
+   "id": "TMP-M41-0013",
+   "url": "https://www.youtube.com/watch?v=jJSzD1w9Xb0",
+   "title": "The maamar Hu Echad Ve'ein Sheini Lo 5628 of the Rebbe Maharash with Rabbi Menachem Dobruskin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0157",
+     "relationship": "related_material",
+     "referenceLabel": "Hu Echad 5628"
+    }
+   ],
+   "order": 102113
+  },
+  {
+   "id": "TMP-M41-0014",
+   "url": "https://www.youtube.com/playlist?list=PLMWXhEO9MAFymOsemFQRNwWm7dQz1Ffd7",
+   "title": "Ovadiah with Rabbi Oury Cherki (Machon Meir)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0018",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102114
+  },
+  {
+   "id": "TMP-M41-0015",
+   "url": "https://www.youtube.com/watch?v=f1XWzu4HbkY",
+   "title": "Iggeres HaRamban for today, with Rabbi Hagai Lundin (Machon Meir)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0957",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 102115
+  }
+ ]
+}

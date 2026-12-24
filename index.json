@@ -2,6 +2,19 @@
  "note": "Newest first. See README.md for the status meanings.",
  "deliveries": [
   {
+   "id": "TL-MEDIA-02/batch-41",
+   "type": "package",
+   "date": "2026-12-24",
+   "path": "packages/TL-MEDIA-02/batch-41",
+   "status": "status/TL-MEDIA-02/batch-41.json",
+   "counts": {
+    "verified": 15
+   },
+   "fragment": "TL-MEDIA-02-41-fragment.json",
+   "fragmentSha256": "5b28803ef3efe1b8f3ed6eebca47e92d0a7f6a1b46d5a47bdb406cf5479fab6e",
+   "action": "Integrate after batch 40, with your next normal release. No separate deployment."
+  },
+  {
    "id": "TL-MEDIA-02/batch-40",
    "type": "package",
    "date": "2026-12-24",
