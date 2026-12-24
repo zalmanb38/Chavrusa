@@ -1,20 +1,15 @@
-# TL-MEDIA-02: open leads after batch 13
+# TL-MEDIA-02: open leads after batch 14
 
 Status on 2026-12-23. This replaces the 2026-12-22 list as the place to resume. Its access rules and holds stay in force.
 
-- Batches 11, 12 and 13 are delivered; no receipt for them yet.
-- Works without audio or video: **49**. List: `packages/TL-MEDIA-02/batch-13/still-without-media.json`.
-- Next free temporary IDs: `TMP-M14-0001`, order 99401.
+- Batches 11 to 14 are delivered; no receipt for them yet.
+- Works without audio or video: **49**. List: `packages/TL-MEDIA-02/batch-14/still-without-media.json`.
+- Next free temporary IDs: `TMP-M15-0001`, order 99501.
 
 ## Resume here
 
 | Work | Lead | What is left to do |
 |---|---|---|
-| Sefer Hamaamarim, Frierdiker Rebbe W0165 | YouTube playlists PLvisQpquxB2BCPRwHbsHXeBLfZ_mWAkja (5695, 18 videos) and PLvisQpquxB2DRCIx_JNOELiiKHVQrFzVo (5703, 11 videos) | Teacher, playback |
-| Derech Chaim, Shaar HaTeshuvah | YouTube playlist PLvisQpquxB2DcAyM9B-UOtQhBbA-jmKhy (31 videos) | Teacher, playback, overlap |
-| Derech Mitzvosecha W0152 | YouTube playlist PLvisQpquxB2BS-Ksle5kF0fIkwWofNaoZ (hashbasas chametz, 10 videos) | Teacher, playback |
-| Likkutei Dibburim W0167 | Chabad.org aid 3387638, 3387639, 3387640 (English, volumes 4, 5 and 3) | Compare with R0241 |
-| Sefer Hamaamarim, the Rebbe W0173 | Chabad.org aid 3373869 (Basi LeGani 5714), 3373867, 3373870, 3387630 | Teacher, playback |
 | Shenei Luchos HaBris W0953 | TorahCafe, lesson 13 of Intro to Kabbalah | Approved for investigation. Not played |
 | Magen Avraham W0184 | OU Torah, "The Start of the Yomim Noraim" | Confirm it teaches the Sefer |
 | Reishis Chochmah W0922 | YouTube d15wgxy_xIs, lesson 13 | Teacher is not named |
@@ -35,12 +30,16 @@ Status on 2026-12-23. This replaces the 2026-12-22 list as the place to resume. 
 | Pardes Rimonim W0942, beithazohar.com | provider-review | New provider |
 | Midreshei Halachah (W0200, W0201, W0209, W0210), Seforimchatter 1000802695373 | content-review | The page does not say which midrashim it covers |
 | Pesikta qpj1r4yyUPU; Ohev Yisrael BGzli5jXVIg and 4sCnloyhrSQ; Bahir ep4F5Qvn-Vo | content-review | |
+| Apple Podcasts id1682490737: episodes about Magen Avraham, Semag, Yereim, Yalkut Shimoni, Degel Machaneh Efraim and others | content-review | The show notes say at least some of the audio is made with an AI tool. Owner decision |
+| Apple Podcasts id1376833321, three sessions on the Ramak (1000615766973, 1000617737663, 1000619161947) | content-review | The Sefer is not named, so not linked to Pardes Rimonim |
 | Seder Mechiras Chametz, Apple Podcasts 1000556082952 | not-on-the-text | A general shtar |
 | Piskei Dinim, Apple Podcasts 1000598304784 | not-on-the-text | |
 | Sefer Hasichos, Frierdiker Rebbe, YouTube 06o_1W6ePuc | not-on-the-text | A historic recording |
 
 ## Already covered, do not add
 
+- YouTube PLvisQpquxB2DcAyM9B-UOtQhBbA-jmKhy, Derech Chaim: already R10459. All nine playlists of that channel are now used.
+- Likkutei Dibburim, volumes 3 to 5: R0241 already opens a page that links all five volumes.
 - Chabad.org aid 3553686 and 3387633, Chassidic Discourses in two volumes: the same collection as R0076 (aid 82895).
 - Chabad.org aid 3373866, the maamar on prayer of 1931: already R10244.
 - Chabad.org `article_cdo` pages 3373850 to 3373871 are second addresses. Use the canonical `video_cdo` ones, as in batch 13.

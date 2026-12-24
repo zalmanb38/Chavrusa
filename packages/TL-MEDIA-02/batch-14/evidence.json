@@ -1,0 +1,262 @@
+[
+ {
+  "id": "TMP-M14-0001",
+  "works": [
+   {
+    "workId": "W0205",
+    "work": "Kesser Shem Tov"
+   }
+  ],
+  "teacher": "Rabbi Itiel Giladi",
+  "coverage": "96 minutes. About ten episodes of this podcast name Kesser Shem Tov.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0002",
+  "works": [
+   {
+    "workId": "W0205",
+    "work": "Kesser Shem Tov"
+   }
+  ],
+  "teacher": "Rabbi Eli Engelson",
+  "coverage": "21 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0003",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "coverage": "18 videos, from Zeh Hayom Techilas Maasecha to Min Hameitzar.",
+  "spokenLanguage": "unverified",
+  "check": "part 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0004",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "coverage": "11 videos: Yom Tov shel Rosh Hashanah, Adon Olam and the start of Shir Hamaalos.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0005",
+  "works": [
+   {
+    "workId": "W0152",
+    "work": "Derech Mitzvosecha"
+   }
+  ],
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "coverage": "10 videos on this one mitzvah.",
+  "spokenLanguage": "unverified",
+  "check": "part 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0006",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Translated by Rabbi Eliyahu Touger",
+  "coverage": "One maamar, in the Sichos In English collection.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and read, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0007",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yehoshua B. Gordon",
+  "coverage": "69 minutes, one class.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0008",
+  "works": [
+   {
+    "workId": "W0932",
+    "work": "Bnei Yissaschar"
+   }
+  ],
+  "teacher": "Rabbi Michael Lahiani (spelled from the Hebrew)",
+  "coverage": "51 minutes. Later parts are in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0009",
+  "works": [
+   {
+    "workId": "W0932",
+    "work": "Bnei Yissaschar"
+   }
+  ],
+  "teacher": "Rabbi Chagai Mazor",
+  "coverage": "54 minutes. The podcast also has Bnei Yissaschar for other times of the year.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0010",
+  "works": [
+   {
+    "workId": "W0964",
+    "work": "Sefer Charedim"
+   }
+  ],
+  "teacher": "Not named on the page, so not named in the title",
+  "coverage": "28 minutes, one class.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0011",
+  "works": [
+   {
+    "workId": "W0948",
+    "work": "Sefer HaIkarim"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "61 minutes, a history class. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0012",
+  "works": [
+   {
+    "workId": "W0953",
+    "work": "Shenei Luchos HaBris"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "60 minutes, a history class. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0013",
+  "works": [
+   {
+    "workId": "W0770",
+    "work": "Birkas Hamazon"
+   }
+  ],
+  "teacher": "Rabbi Gershon Schaffel",
+  "coverage": "41 minutes. The series continues brachah by brachah in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0014",
+  "works": [
+   {
+    "workId": "W0773",
+    "work": "Hallel"
+   }
+  ],
+  "teacher": "Rabbi Matt Schneeweiss",
+  "coverage": "61 minutes. The podcast has further shiurim on Hallel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0015",
+  "works": [
+   {
+    "workId": "W0774",
+    "work": "Kabbolas Shabbos"
+   }
+  ],
+  "teacher": "Rabbi Blackman, JLC Sydney",
+  "coverage": "52 minutes, one class.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0016",
+  "works": [
+   {
+    "workId": "W0780",
+    "work": "Perek Shirah"
+   }
+  ],
+  "teacher": "Rabbi Avraham Arieh Trugman",
+  "coverage": "39 minutes, one class.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0017",
+  "works": [
+   {
+    "workId": "W0780",
+    "work": "Perek Shirah"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Kraines",
+  "coverage": "7 minutes. The podcast has short talks by different teachers on many of the songs.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0018",
+  "works": [
+   {
+    "workId": "W0769",
+    "work": "Akdamut Milin"
+   }
+  ],
+  "teacher": "Rabbi Sariel Malitzky",
+  "coverage": "40 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0019",
+  "works": [
+   {
+    "workId": "W0769",
+    "work": "Akdamut Milin"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Rapoport",
+  "coverage": "39 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M14-0020",
+  "works": [
+   {
+    "workId": "W0769",
+    "work": "Akdamut Milin"
+   }
+  ],
+  "teacher": "Mordechai Dinerman",
+  "coverage": "75 minutes, a history class.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ }
+]

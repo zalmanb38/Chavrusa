@@ -1,0 +1,322 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M14-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1671022223?i=1000655601394",
+   "title": "Kesser Shem Tov, sections 141, 144 and 145, with Rabbi Itiel Giladi",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0205",
+     "relationship": "related_material",
+     "referenceLabel": "Sections 141, 144 and 145"
+    }
+   ],
+   "order": 99401
+  },
+  {
+   "id": "TMP-M14-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1850778545?i=1000735248765",
+   "title": "Kesser Shem Tov, part 1, with Rabbi Eli Engelson",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0205",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1"
+    }
+   ],
+   "order": 99402
+  },
+  {
+   "id": "TMP-M14-0003",
+   "url": "https://www.youtube.com/playlist?list=PLvisQpquxB2BCPRwHbsHXeBLfZ_mWAkja",
+   "title": "Maamarim for Rosh Hashanah 5695 of the Frierdiker Rebbe with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99403
+  },
+  {
+   "id": "TMP-M14-0004",
+   "url": "https://www.youtube.com/playlist?list=PLvisQpquxB2DRCIx_JNOELiiKHVQrFzVo",
+   "title": "Maamarim for Rosh Hashanah 5703 of the Frierdiker Rebbe with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99404
+  },
+  {
+   "id": "TMP-M14-0005",
+   "url": "https://www.youtube.com/playlist?list=PLvisQpquxB2BS-Ksle5kF0fIkwWofNaoZ",
+   "title": "Derech Mitzvosecha: Hashbasas Chametz and Achilas Matzah with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0152",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99405
+  },
+  {
+   "id": "TMP-M14-0006",
+   "url": "https://www.chabad.org/library/article_cdo/aid/85424/jewish/Maamar-VeYadaata.htm",
+   "title": "The maamar Veyadaata of the Rebbe Rashab, in English",
+   "provider": "Chabad.org",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Veyadaata"
+    }
+   ],
+   "order": 99406
+  },
+  {
+   "id": "TMP-M14-0007",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/2452110/jewish/Maamar-Basi-LeGani-5714.htm",
+   "title": "Basi LeGani 5714 of the Rebbe with Rabbi Yehoshua B. Gordon",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Basi LeGani 5714"
+    }
+   ],
+   "order": 99407
+  },
+  {
+   "id": "TMP-M14-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1548352219?i=1000636745979",
+   "title": "Bnei Yissaschar on Chanukah, part 1, with Rabbi Michael Lahiani",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0932",
+     "relationship": "related_material",
+     "referenceLabel": "Chanukah, part 1"
+    }
+   ],
+   "order": 99408
+  },
+  {
+   "id": "TMP-M14-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1658055052?i=1000612028594",
+   "title": "Bnei Yissaschar on Lag BaOmer with Rabbi Chagai Mazor",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0932",
+     "relationship": "related_material",
+     "referenceLabel": "Lag BaOmer"
+    }
+   ],
+   "order": 99409
+  },
+  {
+   "id": "TMP-M14-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1552829535?i=1000510165661",
+   "title": "Sefer Charedim, chapter 66 (The Salant Foundation)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0964",
+     "relationship": "related_material",
+     "referenceLabel": "Chapter 66:114-117"
+    }
+   ],
+   "order": 99410
+  },
+  {
+   "id": "TMP-M14-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000577347456",
+   "title": "Rabbi Yosef Albo and his Sefer HaIkarim with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0948",
+     "relationship": "related_material",
+     "referenceLabel": "The author and the Sefer"
+    }
+   ],
+   "order": 99411
+  },
+  {
+   "id": "TMP-M14-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000544603212",
+   "title": "The life of the Shelah with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0953",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 99412
+  },
+  {
+   "id": "TMP-M14-0013",
+   "url": "https://podcasts.apple.com/us/podcast/id1545962419?i=1000712770614",
+   "title": "Birkas Hamazon Illuminated, introduction, part 1, with Rabbi Gershon Schaffel",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0770",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction, part 1"
+    }
+   ],
+   "order": 99413
+  },
+  {
+   "id": "TMP-M14-0014",
+   "url": "https://podcasts.apple.com/us/podcast/id1548193224?i=1000650679083",
+   "title": "Hallel, Tehillim 113, part 1, with Rabbi Matt Schneeweiss",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0773",
+     "relationship": "related_material",
+     "referenceLabel": "Tehillim 113, part 1"
+    }
+   ],
+   "order": 99414
+  },
+  {
+   "id": "TMP-M14-0015",
+   "url": "https://podcasts.apple.com/us/podcast/id1519038258?i=1000488566643",
+   "title": "Appreciating Lecha Dodi with Rabbi Blackman (JLC Sydney)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0774",
+     "relationship": "related_material",
+     "referenceLabel": "Lecha Dodi"
+    }
+   ],
+   "order": 99415
+  },
+  {
+   "id": "TMP-M14-0016",
+   "url": "https://podcasts.apple.com/us/podcast/id1575132887?i=1000542879252",
+   "title": "Perek Shirah, the song of creation, with Rabbi Avraham Arieh Trugman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0780",
+     "relationship": "related_material",
+     "referenceLabel": "One class"
+    }
+   ],
+   "order": 99416
+  },
+  {
+   "id": "TMP-M14-0017",
+   "url": "https://podcasts.apple.com/us/podcast/id1493461821?i=1000461410997",
+   "title": "Perek Shirah: a short introduction with Rabbi Shmuel Kraines",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0780",
+     "relationship": "related_material",
+     "referenceLabel": "Short introduction"
+    }
+   ],
+   "order": 99417
+  },
+  {
+   "id": "TMP-M14-0018",
+   "url": "https://podcasts.apple.com/us/podcast/id1713451680?i=1000766718162",
+   "title": "Akdamus: what it is and why we say it, with Rabbi Sariel Malitzky",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0769",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 99418
+  },
+  {
+   "id": "TMP-M14-0019",
+   "url": "https://podcasts.apple.com/us/podcast/id1537800381?i=1000658197018",
+   "title": "Akdamus: its history and halachos with Rabbi Eliyahu Rapoport",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0769",
+     "relationship": "related_material",
+     "referenceLabel": "History and halachah"
+    }
+   ],
+   "order": 99419
+  },
+  {
+   "id": "TMP-M14-0020",
+   "url": "https://podcasts.apple.com/us/podcast/id1613408539?i=1000564893833",
+   "title": "The history of Akdamus and an early machzor with Mordechai Dinerman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0769",
+     "relationship": "related_material",
+     "referenceLabel": "History"
+    }
+   ],
+   "order": 99420
+  }
+ ]
+}
