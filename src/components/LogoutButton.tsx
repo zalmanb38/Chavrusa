@@ -25,7 +25,7 @@ export default function LogoutButton({
     <button
       type="button"
       onClick={handleLogout}
-      className={className}
+      className={`${className ?? ""} whitespace-nowrap`}
     >
       {t("logout")}
     </button>
