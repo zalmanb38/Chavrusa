@@ -1,0 +1,362 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M39-0001",
+   "url": "https://www.youtube.com/watch?v=31LhdGu9dpw",
+   "title": "The Magen Avraham: Rabbi Avraham Gombiner and his commentary, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0184",
+     "relationship": "related_material",
+     "referenceLabel": "About the author, with passages from the commentary"
+    }
+   ],
+   "order": 101901
+  },
+  {
+   "id": "TMP-M39-0002",
+   "url": "https://www.youtube.com/watch?v=2YBR1rrs3t4",
+   "title": "The Shach: Rabbi Shabsai HaKohen and his commentary, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0186",
+     "relationship": "related_material",
+     "referenceLabel": "About the author and his commentary"
+    }
+   ],
+   "order": 101902
+  },
+  {
+   "id": "TMP-M39-0003",
+   "url": "https://www.youtube.com/watch?v=NP0CQtHmJUQ",
+   "title": "The Taz: Rabbi David HaLevi Segal and his commentary, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0185",
+     "relationship": "related_material",
+     "referenceLabel": "About the author and his commentary"
+    }
+   ],
+   "order": 101903
+  },
+  {
+   "id": "TMP-M39-0004",
+   "url": "https://www.youtube.com/watch?v=hgvFw5OrhPs",
+   "title": "The Shelah: Rabbi Yeshayah HaLevi Horowitz and his sefer, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0953",
+     "relationship": "related_material",
+     "referenceLabel": "About the author, with passages from the sefer"
+    }
+   ],
+   "order": 101904
+  },
+  {
+   "id": "TMP-M39-0005",
+   "url": "https://www.youtube.com/watch?v=CIJnGAixYG0",
+   "title": "The Tur: Rabbi Yaakov ben Asher and his work, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0182",
+     "relationship": "related_material",
+     "referenceLabel": "About the author and his work"
+    }
+   ],
+   "order": 101905
+  },
+  {
+   "id": "TMP-M39-0006",
+   "url": "https://www.youtube.com/watch?v=rZylt2TDPo0",
+   "title": "Rabbi Yosef Karo, author of the Beis Yosef, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0183",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 101906
+  },
+  {
+   "id": "TMP-M39-0007",
+   "url": "https://www.youtube.com/watch?v=qmo5gVP6Ro8",
+   "title": "Rabbi Yaakov ibn Chaviv, compiler of Ein Yaakov, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0910",
+     "relationship": "related_material",
+     "referenceLabel": "About the author and his work"
+    }
+   ],
+   "order": 101907
+  },
+  {
+   "id": "TMP-M39-0008",
+   "url": "https://www.youtube.com/watch?v=S90_Vm8j8Jc",
+   "title": "Rabbi Yehudah HaChassid and Sefer Chasidim, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0959",
+     "relationship": "related_material",
+     "referenceLabel": "About the author and the sefer"
+    }
+   ],
+   "order": 101908
+  },
+  {
+   "id": "TMP-M39-0009",
+   "url": "https://www.youtube.com/playlist?list=PL_RtiI0h4DI_JM4fGAyqUW0z5r75vKsEv",
+   "title": "Tur and Beis Yosef, halachah in practice, with Rabbi Reuven Golan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0182",
+     "relationship": "related_series",
+     "referenceLabel": "Orach Chaim, simanim 1 and 2, and siman 318, se'if 18"
+    },
+    {
+     "workId": "W0183",
+     "relationship": "related_series",
+     "referenceLabel": "Orach Chaim, simanim 1 and 2, and siman 318, se'if 18"
+    }
+   ],
+   "order": 101909
+  },
+  {
+   "id": "TMP-M39-0010",
+   "url": "https://www.youtube.com/watch?v=OwKeHV8Zw4w",
+   "title": "Tur and Beis Yosef, Hilchos Tzitzis, siman 9, with Rabbi Alon Atia",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0182",
+     "relationship": "related_material",
+     "referenceLabel": "Orach Chaim, siman 9"
+    },
+    {
+     "workId": "W0183",
+     "relationship": "related_material",
+     "referenceLabel": "Orach Chaim, siman 9"
+    }
+   ],
+   "order": 101910
+  },
+  {
+   "id": "TMP-M39-0011",
+   "url": "https://www.youtube.com/watch?v=yhVwEEApS-s",
+   "title": "Ein Yaakov, Berachos 2a, lesson 1, with Rabbi Meir Fogel",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0910",
+     "relationship": "related_material",
+     "referenceLabel": "Berachos, daf 2a, with an introduction"
+    }
+   ],
+   "order": 101911
+  },
+  {
+   "id": "TMP-M39-0012",
+   "url": "https://www.youtube.com/playlist?list=PLMWXhEO9MAFyGcJBYTnwAlVJiXcPXXYGG",
+   "title": "Moreh Nevuchim with Rabbi Oury Cherki (Machon Meir)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0190",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101912
+  },
+  {
+   "id": "TMP-M39-0013",
+   "url": "https://www.youtube.com/playlist?list=PLQtajx7DQyXjEbU4xzdSCdx9v6TSNVM23",
+   "title": "Moreh Nevuchim, perek by perek, with Rabbi Yitzchok Lowy",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0190",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101913
+  },
+  {
+   "id": "TMP-M39-0014",
+   "url": "https://www.youtube.com/playlist?list=PL5BSD7xsdKHTlzOoqy-naoEkmX7ZlPhcd",
+   "title": "Shem MiShmuel on the parshah with Rabbi Chananya Rakel (Yeshivat Avinoam)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0933",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101914
+  },
+  {
+   "id": "TMP-M39-0015",
+   "url": "https://www.youtube.com/watch?v=ySGL5UAjKZE",
+   "title": "A Moment of Sefas Emes: Parshas Bereishis, with Rabbi Aharon Bek (Yeshivat Sderot)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0934",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Bereishis"
+    }
+   ],
+   "order": 101915
+  },
+  {
+   "id": "TMP-M39-0016",
+   "url": "https://www.youtube.com/playlist?list=PLzJFlp-jHCGhNFBmykSjj5ssLUhN5ABz3",
+   "title": "Likkutei Halachos on the parshah with Rabbi Yaakov Yosef Cohen",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0939",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101916
+  },
+  {
+   "id": "TMP-M39-0017",
+   "url": "https://www.youtube.com/watch?v=e6oBQEjB1fY",
+   "title": "An introduction to learning Likkutei Halachos, with Rabbi Yiftach Shmilovitz",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0939",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 101917
+  },
+  {
+   "id": "TMP-M39-0018",
+   "url": "https://www.youtube.com/playlist?list=PLmotie7lbYGIe5LFPdaKOOtfBI9w0j0bx",
+   "title": "The parshah through Pri Tzadik with Rabbi Ohad Tirosh (Bnei David)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0937",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101918
+  },
+  {
+   "id": "TMP-M39-0019",
+   "url": "https://www.youtube.com/watch?v=nL6oCAd9AJ8",
+   "title": "How sins become merits: Tzidkas HaTzadik for Elul and Tishrei, with Rabbi Eyal Vered (Machon Meir)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0936",
+     "relationship": "related_material",
+     "referenceLabel": "On teshuvah"
+    }
+   ],
+   "order": 101919
+  },
+  {
+   "id": "TMP-M39-0020",
+   "url": "https://www.youtube.com/playlist?list=PLQtajx7DQyXjfWxCHLIckrq8livzr9khc",
+   "title": "Kedushas Levi for Chanukah with Rabbi Yitzchok Lowy",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0927",
+     "relationship": "related_series",
+     "referenceLabel": "Kedushos for Chanukah"
+    }
+   ],
+   "order": 101920
+  },
+  {
+   "id": "TMP-M39-0021",
+   "url": "https://www.youtube.com/watch?v=6FkD_69FA38",
+   "title": "The Rebbe's reshimah of 17 Sivan 5701, written in Lisbon, with Rabbi YY Jacobson",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0175",
+     "relationship": "related_material",
+     "referenceLabel": "Reshimah of 17 Sivan 5701"
+    }
+   ],
+   "order": 101921
+  },
+  {
+   "id": "TMP-M39-0022",
+   "url": "https://www.youtube.com/watch?v=F2EbAHsyN9I",
+   "title": "The Rogatchover, author of Tzafnas Paneach, and his way of learning, with Rabbi Eliezer Shenvald",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0926",
+     "relationship": "related_material",
+     "referenceLabel": "About the author and his method"
+    }
+   ],
+   "order": 101922
+  }
+ ]
+}
