@@ -1,0 +1,132 @@
+[
+ {
+  "id": "TMP-M20-0001",
+  "works": [
+   {
+    "workId": "W0090",
+    "work": "Talmud Bavli: Bava Kamma"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Leib Schapiro",
+  "coverage": "Perek 1, 14 entries from daf 2. Perek 8 (Hachovel) is a separate page, aid 706161. In-depth classes on the text, about a daf in each.",
+  "spokenLanguage": "unverified",
+  "check": "one lesson of this perek or masechta played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M20-0002",
+  "works": [
+   {
+    "workId": "W0092",
+    "work": "Talmud Bavli: Bava Metzia"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Leib Schapiro",
+  "coverage": "Perek 2, dapim 21 to 32. In-depth classes on the text, about a daf in each.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and its list read; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M20-0003",
+  "works": [
+   {
+    "workId": "W0088",
+    "work": "Talmud Bavli: Kiddushin"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Leib Schapiro",
+  "coverage": "Part of perek 1, dapim 29 to 36. In-depth classes on the text, about a daf in each.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and its list read; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M20-0004",
+  "works": [
+   {
+    "workId": "W0096",
+    "work": "Talmud Bavli: Sanhedrin"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Leib Schapiro",
+  "coverage": "Perek 1, dapim 2 to 17. Perek 2 (Kohen Gadol) is a separate page, aid 719095. In-depth classes on the text, about a daf in each.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and its list read; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M20-0005",
+  "works": [
+   {
+    "workId": "W0103",
+    "work": "Talmud Bavli: Avodah Zarah"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Leib Schapiro",
+  "coverage": "Perek 2, dapim 22 to 40. Perek 4 is a separate page, aid 723711. In-depth classes on the text, about a daf in each.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and its list read; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M20-0006",
+  "works": [
+   {
+    "workId": "W0086",
+    "work": "Talmud Bavli: Gittin"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Leib Schapiro",
+  "coverage": "Perek 4, 15 entries from daf 32. In-depth classes on the text, about a daf in each.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and its list read; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M20-0007",
+  "works": [
+   {
+    "workId": "W0084",
+    "work": "Talmud Bavli: Sotah"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Leib Schapiro",
+  "coverage": "Perek 2, dapim 14 to 18. Perek 3 is a separate page, aid 717099. In-depth classes on the text, about a daf in each.",
+  "spokenLanguage": "unverified",
+  "check": "one lesson of this perek or masechta played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M20-0008",
+  "works": [
+   {
+    "workId": "W0100",
+    "work": "Talmud Bavli: Shevuos"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Leib Schapiro",
+  "coverage": "Perakim 7 and 8, dapim 45 to 49. The page itself calls them chapters 6 and 7. In-depth classes on the text, about a daf in each.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and its list read; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M20-0009",
+  "works": [
+   {
+    "workId": "W0106",
+    "work": "Talmud Bavli: Horayos"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Leib Schapiro",
+  "coverage": "11 classes of 42 to 57 minutes, daf 2 to 14; no classes titled daf 4 or 9.",
+  "spokenLanguage": "unverified",
+  "check": "one lesson of this perek or masechta played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M20-0010",
+  "works": [
+   {
+    "workId": "W0171",
+    "work": "Toras Menachem"
+   }
+  ],
+  "teacher": "Rabbi Moshe B. Perlstein",
+  "coverage": "24 minutes. About 398 lessons: maamarim from Toras Menachem and from Maamarim Melukatim, each over several lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

@@ -1,0 +1,164 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M20-0001",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/694989/jewish/Bava-Kama-chapter-1.htm",
+   "title": "Bava Kamma, Perek Arba Avos, in depth with Rabbi Yehuda Leib Schapiro",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0090",
+     "relationship": "related_series",
+     "referenceLabel": "Perek Arba Avos"
+    }
+   ],
+   "order": 100001
+  },
+  {
+   "id": "TMP-M20-0002",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/697158/jewish/Bava-Metzia-chapter-2.htm",
+   "title": "Bava Metzia, Perek Eilu Metzios, in depth with Rabbi Yehuda Leib Schapiro",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0092",
+     "relationship": "related_series",
+     "referenceLabel": "Perek Eilu Metzios"
+    }
+   ],
+   "order": 100002
+  },
+  {
+   "id": "TMP-M20-0003",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/695045/jewish/Kiddushin-chapter-1.htm",
+   "title": "Kiddushin, Perek HaIshah Nikneis, in depth with Rabbi Yehuda Leib Schapiro",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0088",
+     "relationship": "related_series",
+     "referenceLabel": "Perek HaIshah Nikneis"
+    }
+   ],
+   "order": 100003
+  },
+  {
+   "id": "TMP-M20-0004",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/699883/jewish/Sanhedrin-chapter-1.htm",
+   "title": "Sanhedrin, Perek Dinei Mamonos, in depth with Rabbi Yehuda Leib Schapiro",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0096",
+     "relationship": "related_series",
+     "referenceLabel": "Perek Dinei Mamonos"
+    }
+   ],
+   "order": 100004
+  },
+  {
+   "id": "TMP-M20-0005",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/711145/jewish/Avodah-Zorah-chapter-2.htm",
+   "title": "Avodah Zarah, Perek Ein Maamidin, in depth with Rabbi Yehuda Leib Schapiro",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0103",
+     "relationship": "related_series",
+     "referenceLabel": "Perek Ein Maamidin"
+    }
+   ],
+   "order": 100005
+  },
+  {
+   "id": "TMP-M20-0006",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/715142/jewish/Gittin-chapter-4.htm",
+   "title": "Gittin, Perek HaSholeach, in depth with Rabbi Yehuda Leib Schapiro",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0086",
+     "relationship": "related_series",
+     "referenceLabel": "Perek HaSholeach"
+    }
+   ],
+   "order": 100006
+  },
+  {
+   "id": "TMP-M20-0007",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/717089/jewish/Sotah-chapter-2.htm",
+   "title": "Sotah, perek 2, in depth with Rabbi Yehuda Leib Schapiro",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0084",
+     "relationship": "related_series",
+     "referenceLabel": "perek 2"
+    }
+   ],
+   "order": 100007
+  },
+  {
+   "id": "TMP-M20-0008",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/703957/jewish/Shavuot-chapter-6-7.htm",
+   "title": "Shevuos, Kol HaNishba'in and Arba'ah Shomrin, in depth with Rabbi Yehuda Leib Schapiro",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0100",
+     "relationship": "related_series",
+     "referenceLabel": "Kol HaNishba'in and Arba'ah Shomrin"
+    }
+   ],
+   "order": 100008
+  },
+  {
+   "id": "TMP-M20-0009",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/705699/jewish/Horiyot.htm",
+   "title": "Horayos in depth with Rabbi Yehuda Leib Schapiro",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0106",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 100009
+  },
+  {
+   "id": "TMP-M20-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1837335117?i=1000724678971",
+   "title": "Maamarim in Toras Menachem with Rabbi Moshe B. Perlstein: Shabbos Parshas Re'eh 5712, part 1",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0171",
+     "relationship": "related_material",
+     "referenceLabel": "Shabbos Parshas Re'eh 5712, part 1"
+    }
+   ],
+   "order": 100010
+  }
+ ]
+}
