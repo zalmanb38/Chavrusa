@@ -1,0 +1,117 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M31-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1714814655?i=1000633474674",
+   "title": "The Rambam's commentary on Avos with Rabbi Yitzchak Shilat (Yeshivat Birkat Moshe, opening lesson)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0189",
+     "relationship": "related_material",
+     "referenceLabel": "Avos 1:1"
+    }
+   ],
+   "order": 101101
+  },
+  {
+   "id": "TMP-M31-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1859930469?i=1000740382782",
+   "title": "Shemonah Perakim of the Rambam with Rabbi Yitzchak Jamal (Yeshivat Kerem B'Yavneh, introduction)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0189",
+     "relationship": "related_material",
+     "referenceLabel": "Shemonah Perakim, introduction"
+    }
+   ],
+   "order": 101102
+  },
+  {
+   "id": "TMP-M31-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1649608628?i=1000582451726",
+   "title": "Nesivos Olam with Rabbi Yonatan Rozin (Yeshivat Birkat Moshe): Nesiv HaAvodah, lesson 1",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0951",
+     "relationship": "related_material",
+     "referenceLabel": "Nesiv HaAvodah, perek 1"
+    }
+   ],
+   "order": 101103
+  },
+  {
+   "id": "TMP-M31-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id6824134740?i=1000796876238",
+   "title": "Shemiras Halashon in a month, part 1 (Otzar HaTorah)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0196",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1"
+    }
+   ],
+   "order": 101104
+  },
+  {
+   "id": "TMP-M31-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1850988962?i=1000735412429",
+   "title": "Kuzari with Rabbi Shlomi Shapira (Yeshivat Ramat Gan): an overview",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0918",
+     "relationship": "related_material",
+     "referenceLabel": "Overview of the Kuzari"
+    }
+   ],
+   "order": 101105
+  },
+  {
+   "id": "TMP-M31-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1627201775?i=1000581768328",
+   "title": "Koheles with Rabbi David Sabato (Yeshivat Birkat Moshe): introduction",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0033",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 101106
+  },
+  {
+   "id": "TMP-M31-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1724312205?i=1000648110582",
+   "title": "Zechariah with Rabbi David Sabato (Yeshivat Birkat Moshe): introduction and the first nevuah",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0025",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction and the first nevuah"
+    }
+   ],
+   "order": 101107
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+[
+ {
+  "id": "TMP-M31-0001",
+  "works": [
+   {
+    "workId": "W0189",
+    "work": "Pirush Hamishnayos"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Shilat",
+  "coverage": "14 minutes. 71 lessons; the last covers 5:14 to 5:19.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M31-0002",
+  "works": [
+   {
+    "workId": "W0189",
+    "work": "Pirush Hamishnayos"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Jamal",
+  "coverage": "44 minutes. 31 lessons. The spelling of the teacher's name is mine; the listing gives it in Hebrew.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M31-0003",
+  "works": [
+   {
+    "workId": "W0951",
+    "work": "Netivos Olam"
+   }
+  ],
+  "teacher": "Rabbi Yonatan Rozin",
+  "coverage": "39 minutes. 205 lessons, by nesiv, still continuing. The earliest lesson in the listing.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M31-0004",
+  "works": [
+   {
+    "workId": "W0196",
+    "work": "Shemiras Halashon"
+   }
+  ],
+  "teacher": null,
+  "coverage": "3 minutes. A series of 28 very short parts. The listing does not name the reader.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M31-0005",
+  "works": [
+   {
+    "workId": "W0918",
+    "work": "Kuzari"
+   }
+  ],
+  "teacher": "Rabbi Shlomi Shapira",
+  "coverage": "57 minutes, lesson 1 of the current series. 26 lessons listed.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M31-0006",
+  "works": [
+   {
+    "workId": "W0033",
+    "work": "Koheles"
+   }
+  ],
+  "teacher": "Rabbi David Sabato",
+  "coverage": "49 minutes. Eight lessons on Koheles.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M31-0007",
+  "works": [
+   {
+    "workId": "W0025",
+    "work": "Zechariah"
+   }
+  ],
+  "teacher": "Rabbi David Sabato",
+  "coverage": "45 minutes. Ten lessons on Zechariah in this listing.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
