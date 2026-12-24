@@ -28,6 +28,18 @@ import type { ProfileContacts } from "@/lib/contacts";
 import { ANCHORS, profileProgress } from "@/lib/profile-progress";
 import { attachAgeRanges } from "@/lib/age-ranges";
 import { readOwnPhone, type PhoneReader } from "@/lib/own-phone";
+import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/seo";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Nav" });
+  return { title: `${t("profile")} | ${SITE_NAME}`, robots: { index: false, follow: true } };
+}
 
 export default async function ProfilePage({
   params,
