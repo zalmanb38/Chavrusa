@@ -1,0 +1,167 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M37-0001",
+   "url": "https://www.youtube.com/playlist?list=PL3ztb-GMFoApAIGePncPiw2mwN4LhGuNa",
+   "title": "Tzavaas Harivash with Rabbi Daniel Stavsky (Beis HaBaal Shem Tov)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0204",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101701
+  },
+  {
+   "id": "TMP-M37-0002",
+   "url": "https://www.youtube.com/watch?v=YGODw3lxERA",
+   "title": "Kesser Shem Tov: the letter of the Baal Shem Tov, part 1, with Rabbi Gil Nissim Damari",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0205",
+     "relationship": "related_material",
+     "referenceLabel": "The letter to Rabbi Gershon of Kitov, which opens the sefer"
+    }
+   ],
+   "order": 101702
+  },
+  {
+   "id": "TMP-M37-0003",
+   "url": "https://www.youtube.com/watch?v=GUdJYzqtJXc",
+   "title": "Rabbi Yaakov Yosef of Polonne, author of the Toldos, with Rabbi Sheinfeld",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0929",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    },
+    {
+     "workId": "W0925",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 101703
+  },
+  {
+   "id": "TMP-M37-0004",
+   "url": "https://www.youtube.com/watch?v=TGT7J44wepo",
+   "title": "Me'or Einayim on Parshas Naso with Rabbi Dovid Moshe Blau",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0928",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Naso"
+    }
+   ],
+   "order": 101704
+  },
+  {
+   "id": "TMP-M37-0005",
+   "url": "https://www.youtube.com/watch?v=8N9s-qRM0xg",
+   "title": "Mei HaShiloach on Parshas Pinchas with Rabbi Dovid Moshe Blau",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0935",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Pinchas"
+    }
+   ],
+   "order": 101705
+  },
+  {
+   "id": "TMP-M37-0006",
+   "url": "https://www.youtube.com/watch?v=-uKKHLoh5hg",
+   "title": "Rabbi Moshe Cordovero, the Ramak, with Rabbi Sheinfeld",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0942",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 101706
+  },
+  {
+   "id": "TMP-M37-0007",
+   "url": "https://www.youtube.com/watch?v=WL0S7ybjRlM",
+   "title": "Rabbi Tzvi Elimelech of Dinov, author of Bnei Yissaschar, with Rabbi Sheinfeld",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0932",
+     "relationship": "related_material",
+     "referenceLabel": "About the author, with counsel from his sefer Igra DePirka"
+    }
+   ],
+   "order": 101707
+  },
+  {
+   "id": "TMP-M37-0008",
+   "url": "https://www.youtube.com/watch?v=ESj8IW-xQ1I",
+   "title": "Rabbi Elimelech of Lizhensk, author of Noam Elimelech, with Rabbi Sheinfeld",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0207",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 101708
+  },
+  {
+   "id": "TMP-M37-0009",
+   "url": "https://www.youtube.com/playlist?list=PLlPOLipTZscco6osJ59JJSLvpgNVlAv5p",
+   "title": "Hemshech Tishrei 5664 of the Rebbe Rashab: the maamar Tiku, with Rabbi Asher Farkash",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101709
+  },
+  {
+   "id": "TMP-M37-0010",
+   "url": "https://www.youtube.com/playlist?list=PLHxbLdUJuqg0",
+   "title": "Hemshech Shavuos 5665 of the Rebbe Rashab with Rabbi Asher Farkash",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101710
+  }
+ ]
+}

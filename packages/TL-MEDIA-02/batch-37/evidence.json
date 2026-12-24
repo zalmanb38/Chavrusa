@@ -1,0 +1,136 @@
+[
+ {
+  "id": "TMP-M37-0001",
+  "works": [
+   {
+    "workId": "W0204",
+    "work": "Tzavaas Harivash"
+   }
+  ],
+  "teacher": "Rabbi Daniel Stavsky",
+  "coverage": "A playlist of 131 lessons by section, in the edition \"Sefer Tzavaos MeRivash Tov\". The list is not in order: lesson 2 of a newer round (w7GF_Uoj6as) comes first, then its introduction (1uwNmlWMA-8), then earlier lessons with later sections first. Checked by playing the first item in the list.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M37-0002",
+  "works": [
+   {
+    "workId": "W0205",
+    "work": "Kesser Shem Tov"
+   }
+  ],
+  "teacher": "Rabbi Gil Nissim Damari",
+  "coverage": "14 minutes. Part 2 and lessons on later sections are on the same channel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M37-0003",
+  "works": [
+   {
+    "workId": "W0929",
+    "work": "Toldos Yaakov Yosef"
+   },
+   {
+    "workId": "W0925",
+    "work": "Tzofnas Paneach (R. Yaakov Yosef of Polonne)"
+   }
+  ],
+  "teacher": "Rabbi Sheinfeld",
+  "coverage": "51 minutes. A talk for the yahrzeit, from a series on the lives of authors. A talk about the author, not a class through the sefer. The channel gives no first name.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M37-0004",
+  "works": [
+   {
+    "workId": "W0928",
+    "work": "Me'or Einayim"
+   }
+  ],
+  "teacher": "Rabbi Dovid Moshe Blau",
+  "coverage": "71 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M37-0005",
+  "works": [
+   {
+    "workId": "W0935",
+    "work": "Mei HaShiloach"
+   }
+  ],
+  "teacher": "Rabbi Dovid Moshe Blau",
+  "coverage": "58 minutes. Mei HaShiloach as explained in the writings of the students of its author.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M37-0006",
+  "works": [
+   {
+    "workId": "W0942",
+    "work": "Pardes Rimonim"
+   }
+  ],
+  "teacher": "Rabbi Sheinfeld",
+  "coverage": "50 minutes. A talk for the yahrzeit, from a series on the lives of authors. A talk about the author, not a class through the sefer. The channel gives no first name.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M37-0007",
+  "works": [
+   {
+    "workId": "W0932",
+    "work": "Bnei Yissaschar"
+   }
+  ],
+  "teacher": "Rabbi Sheinfeld",
+  "coverage": "62 minutes. A talk for the yahrzeit, from a series on the lives of authors. A talk about the author, not a class through the sefer. The channel gives no first name.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M37-0008",
+  "works": [
+   {
+    "workId": "W0207",
+    "work": "Noam Elimelech"
+   }
+  ],
+  "teacher": "Rabbi Sheinfeld",
+  "coverage": "29 minutes. A talk for the yahrzeit, from a series on the lives of authors. A talk about the author, not a class through the sefer. The channel gives no first name.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M37-0009",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Asher Farkash",
+  "coverage": "A playlist of 10 lessons, newest first; part 1 is HGO6fxq857Q, 40 minutes. No other recording in the library covers 5664.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M37-0010",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Asher Farkash",
+  "coverage": "A playlist of 21 recordings, newest first: the maamarim Vechol Haam Roim and Veel Mi Sedamyuni. Part 1 is IOr7BHvwasE, 36 minutes. One item in the list is a summary of a 5717 maamar. No other recording in the library covers 5665.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
