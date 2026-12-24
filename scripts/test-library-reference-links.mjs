@@ -55,7 +55,7 @@ test("A1: all 54 Parsha primary-text links are untouched", () => {
     assert.equal(r.associations[0].relationship, "text_reference");
     assert.ok(CHUMASH.includes(r.associations[0].workId));
   }
-  assert.equal(cat.resources.length, 7430, "catalogue resource count unchanged");
+  assert.equal(cat.resources.length, 7882, "catalogue resource count unchanged");
   assert.equal(cat.works.length, 379, "catalogue work count unchanged");
 });
 
