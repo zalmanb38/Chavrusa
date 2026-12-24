@@ -1,0 +1,162 @@
+[
+ {
+  "id": "TMP-M19-0001",
+  "works": [
+   {
+    "workId": "W0815",
+    "work": "Sichos Kodesh"
+   }
+  ],
+  "teacher": "Mendel Lipskier",
+  "coverage": "9 minutes. 72 lessons; most take one sicha at a time, and some are on a Maamar.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0002",
+  "works": [
+   {
+    "workId": "W0743",
+    "work": "Pesach Haggadah"
+   }
+  ],
+  "teacher": "Rabbi Yochanan Cohen",
+  "coverage": "26 minutes. 15 numbered lessons in a larger podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0003",
+  "works": [
+   {
+    "workId": "W0743",
+    "work": "Pesach Haggadah"
+   }
+  ],
+  "teacher": "Rabbi Yossi Michalowicz",
+  "coverage": "34 minutes. Numbered lessons up to 15, section by section. The podcast also has lessons on Megillas Esther.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0004",
+  "works": [
+   {
+    "workId": "W0743",
+    "work": "Pesach Haggadah"
+   }
+  ],
+  "teacher": "Z. Kraines",
+  "coverage": "4 minutes. 17 short lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0005",
+  "works": [
+   {
+    "workId": "W0773",
+    "work": "Hallel"
+   }
+  ],
+  "teacher": "Rabbi Moshe Rothman",
+  "coverage": "50 minutes. Lessons 150 to 158 of the podcast go through Hallel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0006",
+  "works": [
+   {
+    "workId": "W0774",
+    "work": "Kabbolas Shabbos"
+   },
+   {
+    "workId": "W0765",
+    "work": "Lecha Dodi"
+   }
+  ],
+  "teacher": "Rabbi Moshe Rothman",
+  "coverage": "39 minutes. Lesson 109 of a series on the whole Siddur.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0007",
+  "works": [
+   {
+    "workId": "W0776",
+    "work": "Kinos for Tisha B'Av (Ashkenaz)"
+   }
+  ],
+  "teacher": "Rabbi Avi Wiesenfeld",
+  "coverage": "12 minutes. About 12 short lessons, each on one Kinnah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0008",
+  "works": [
+   {
+    "workId": "W0736",
+    "work": "Siddur Eidos HaMizrach"
+   }
+  ],
+  "teacher": "Malkiel Iskhakov",
+  "coverage": "17 minutes. 33 lessons; the last one is marked final.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0009",
+  "works": [
+   {
+    "workId": "W0783",
+    "work": "Tikkun HaKlali"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Weinrib",
+  "coverage": "37 minutes. At least 9 numbered lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0010",
+  "works": [
+   {
+    "workId": "W0937",
+    "work": "Pri Tzadik"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Weinrib",
+  "coverage": "21 minutes. Part of a weekly series on Pri Tzadik; more than 20 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0011",
+  "works": [
+   {
+    "workId": "W0935",
+    "work": "Mei HaShiloach"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Weinrib",
+  "coverage": "27 minutes. A single lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M19-0012",
+  "works": [
+   {
+    "workId": "W0178",
+    "work": "Shulchan Aruch"
+   }
+  ],
+  "teacher": "Rav Yaakov Thaler",
+  "coverage": "16 minutes. 522 lessons, from siman 113; the latest are on siman 286.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

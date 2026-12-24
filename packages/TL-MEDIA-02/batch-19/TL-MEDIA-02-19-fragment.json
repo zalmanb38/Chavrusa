@@ -1,0 +1,202 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M19-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1499159036?i=1000465632127",
+   "title": "The Rebbe's Sichos explained with Mendel Lipskier: Yud Shvat 5720, sichos 1 and 2 (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0815",
+     "relationship": "related_material",
+     "referenceLabel": "Yud Shvat 5720, sichos 1 and 2"
+    }
+   ],
+   "order": 99901
+  },
+  {
+   "id": "TMP-M19-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id6828497385?i=1000798740905",
+   "title": "The Haggadah with Rabbi Yochanan Cohen (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0743",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1"
+    }
+   ],
+   "order": 99902
+  },
+  {
+   "id": "TMP-M19-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1672101222?i=1000603986193",
+   "title": "The Haggadah with Rabbi Yossi Michalowicz (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0743",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1, introduction"
+    }
+   ],
+   "order": 99903
+  },
+  {
+   "id": "TMP-M19-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1457709998?i=1000433493930",
+   "title": "The Haggadah in short lessons with Z. Kraines (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0743",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1"
+    }
+   ],
+   "order": 99904
+  },
+  {
+   "id": "TMP-M19-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1721482156?i=1000770386143",
+   "title": "Hallel with Rabbi Moshe Rothman (opening lesson of the section)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0773",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction to Hallel"
+    }
+   ],
+   "order": 99905
+  },
+  {
+   "id": "TMP-M19-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1721482156?i=1000721347290",
+   "title": "Lecha Dodi with Rabbi Moshe Rothman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0774",
+     "relationship": "related_material",
+     "referenceLabel": "Lecha Dodi"
+    },
+    {
+     "workId": "W0765",
+     "relationship": "related_material",
+     "referenceLabel": "Lecha Dodi"
+    }
+   ],
+   "order": 99906
+  },
+  {
+   "id": "TMP-M19-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1472364727?i=1000665160713",
+   "title": "Kinnos explained with Rabbi Avi Wiesenfeld (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0776",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction and Kinnah 7"
+    }
+   ],
+   "order": 99907
+  },
+  {
+   "id": "TMP-M19-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id6835764186?i=1000802419050",
+   "title": "The Sephardic Siddur with Malkiel Iskhakov (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0736",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1"
+    }
+   ],
+   "order": 99908
+  },
+  {
+   "id": "TMP-M19-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1542268079?i=1000675810764",
+   "title": "Tikkun HaKlali with Rabbi Binyomin Weinrib (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0783",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1"
+    }
+   ],
+   "order": 99909
+  },
+  {
+   "id": "TMP-M19-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1542268079?i=1000797827885",
+   "title": "Pri Tzadik on Parshas Lech Lecha with Rabbi Binyomin Weinrib",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0937",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Lech Lecha"
+    }
+   ],
+   "order": 99910
+  },
+  {
+   "id": "TMP-M19-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1542268079?i=1000807970199",
+   "title": "Mei HaShiloach with Rabbi Binyomin Weinrib",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0935",
+     "relationship": "related_material",
+     "referenceLabel": "For the yahrzeit of the Mei HaShiloach"
+    }
+   ],
+   "order": 99911
+  },
+  {
+   "id": "TMP-M19-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1713079025?i=1000632186645",
+   "title": "Shulchan Aruch, Yoreh Deah, with Rav Yaakov Thaler (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0178",
+     "relationship": "related_material",
+     "referenceLabel": "Yoreh Deah 113:1"
+    }
+   ],
+   "order": 99912
+  }
+ ]
+}
