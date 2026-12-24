@@ -367,19 +367,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
   return (
     <div className="library-parchment pb-16">
       <section className="library-pattern border-b-2 border-[#c48f2a] py-2 text-white">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 sm:px-10 lg:px-14">
-        <BackLinks tone="dark"
-          label="breadcrumb"
-          className="max-w-full"
-          items={[
-            { href: "/library", label: t("crumbLib") },
-            locale === "he"
-              ? { href: `/library/subject/${subjectSlug(work.category)}`, label: libraryCategory("he", work.category) }
-              : { href: `/library/subject/${subjectSlug(work.category)}`, hebrew: libraryCategory("he", work.category), label: libraryCategory(locale, work.category) },
-            ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
-          ]}
-        />
-          <div className="order-last min-w-0 basis-full lg:order-none lg:min-w-[20rem] lg:basis-0 lg:flex-1">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-y-1 px-6 sm:px-10 lg:px-14">
+          <div className="w-full min-w-0">
           {hero.kicker && locale !== "he" ? (
             <p className="text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-[#e8cd8a]">
               <bdi>{hero.kicker.en}</bdi>
@@ -401,7 +390,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
           ) : null}
           </div>
           {lc && saveLabels ? (
-            <div className="flex max-w-full flex-wrap items-center justify-center gap-2 sm:shrink-0 sm:justify-end">
+            <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
               <SaveControl variant="hero" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
               {bookmarkScope && lc.signedIn ? (
                 <SaveControl variant="hero" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
@@ -412,6 +401,17 @@ export default async function WorkPage({ params, searchParams }: Props) {
       </section>
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
+        <BackLinks
+          label="breadcrumb"
+          className="mt-3 max-w-full"
+          items={[
+            { href: "/library", label: t("crumbLib") },
+            locale === "he"
+              ? { href: `/library/subject/${subjectSlug(work.category)}`, label: libraryCategory("he", work.category) }
+              : { href: `/library/subject/${subjectSlug(work.category)}`, hebrew: libraryCategory("he", work.category), label: libraryCategory(locale, work.category) },
+            ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
+          ]}
+        />
         {view.box ? (
           <form
             action={`/${locale}${base}`}

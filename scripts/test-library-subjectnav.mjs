@@ -105,11 +105,11 @@ test("the Sefer page: Perek / Possuk fields use the approved wording; Parsha cou
   }
 });
 
-test("Library and subject navigation sits at the upper start of the Sefer banner", () => {
-  // Owner, 22 December: back navigation at the upper left (upper right in Hebrew), not below the reference box.
+test("Library and subject navigation sits below the Sefer banner, above the reference box", () => {
+  // Owner, 24 December (replaces 22 December): navigation outside the blue header.
   const p = src("src/app/[locale]/library/[work]/page.tsx");
   const crumb = p.indexOf("<BackLinks");
-  assert.ok(crumb > 0 && crumb < p.indexOf("<BannerTitle"), "back links come before the title");
+  assert.ok(crumb > p.indexOf("</section>", p.indexOf("<BannerTitle")) && crumb < p.indexOf("{view.box ?"), "back links sit between banner and reference box");
   assert.equal((p.match(/<BackLinks/g) ?? []).length, 1, "one set of back links, no duplicate");
   assert.ok(!p.includes('<nav aria-label="breadcrumb"'), "no small text breadcrumb left");
 });

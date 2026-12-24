@@ -40,11 +40,11 @@ export default async function DirectoryPage({ params, searchParams }: Props) {
       <section className="library-pattern border-b-2 border-[#c48f2a] py-3 text-white">
         <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
           <h1 className="text-center font-serif text-3xl">{t("dirH")}</h1>
-          <BackLinks tone="dark" align="center" label="breadcrumb" className="mt-2" items={[{ href: "/library", label: t("crumbLib") }]} />
         </div>
       </section>
-      <div className="mx-auto max-w-6xl px-6 pt-6 sm:px-10 lg:px-14">
-        <nav aria-label={t("filters")} className="flex flex-wrap gap-2">
+      <div className="mx-auto max-w-6xl px-6 pt-3 sm:px-10 lg:px-14">
+        <BackLinks label="breadcrumb" items={[{ href: "/library", label: t("crumbLib") }]} />
+        <nav aria-label={t("filters")} className="mt-4 flex flex-wrap gap-2">
           <Link href={href(null)} aria-current={kind === null ? "true" : undefined} className={chip(kind === null)}>{t("fAll")}</Link>
           {present.map((k) => (
             <Link key={k} href={href(k)} aria-current={kind === k ? "true" : undefined} className={chip(kind === k)}>{t(`dirK${k}`)}</Link>

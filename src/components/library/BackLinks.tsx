@@ -1,4 +1,4 @@
-// "Back" navigation at the upper start corner of the Library banner (owner, 22 December): clear, tappable pills rather than a small breadcrumb.
+// "Back" navigation for Library pages: clear, tappable pills below the title and search, outside the blue header (owner, 24 December).
 // Torah Library first, then the subject, then (for a commentary or similar) the parent Sefer. The current page is not repeated.
 import { Link } from "@/i18n/navigation";
 
@@ -14,11 +14,8 @@ function Chevron() {
   );
 }
 
-export default function BackLinks({ items, label, tone = "light", align = "start", className = "" }: { items: BackLinkItem[]; label: string; tone?: "light" | "dark"; align?: "start" | "center"; className?: string }) {
-  const pill =
-    tone === "dark"
-      ? "border-[#e8cd8a] bg-[#0e2445] text-white focus-visible:outline-[#e8cd8a]"
-      : "border-[#c48f2a] bg-[#0e2445] text-white hover:bg-[#12305c] focus-visible:outline-[#1c4b8f]";
+export default function BackLinks({ items, label, align = "start", className = "" }: { items: BackLinkItem[]; label: string; align?: "start" | "center"; className?: string }) {
+  const pill = "border-[#c48f2a] bg-[#0e2445] text-white hover:bg-[#12305c] focus-visible:outline-[#1c4b8f]";
   return (
     <nav aria-label={label} className={className}>
       <ul className={`flex flex-wrap items-center gap-2 ${align === "center" ? "justify-center" : "justify-start"}`}>

@@ -91,11 +91,10 @@ test("smooth scrolling is only for visitors who have not asked for reduced motio
   assert.equal((css.match(/scroll-behavior/g) ?? []).length, 1, "no unconditional smooth scrolling anywhere");
 });
 
-test("subject pages: the return link sits at the upper start of the banner; no tiny duplicate breadcrumb", () => {
-  // Owner, 22 December: Torah Library back navigation consistently at the upper left (upper right in Hebrew).
+test("subject pages: the return link sits below the banner and its search; no tiny duplicate breadcrumb", () => {
+  // Owner, 24 December (replaces 22 December): navigation below the search area, outside the blue header.
   const back = subject.indexOf("<BackLinks");
-  assert.ok(back > 0 && back < subject.indexOf("<BannerTitle"));
-  assert.match(subject.slice(back - 200, back), /flex-wrap items-center justify-between/, "a flex row, so the link never covers the title");
+  assert.ok(back > subject.indexOf('role="search"') && back > subject.indexOf("</section>", subject.indexOf("<BannerTitle")));
   assert.ok(!subject.includes('<nav aria-label="breadcrumb" className="text-[14px]'));
   const comp = src("src/components/library/BackLinks.tsx");
   assert.match(comp, /min-h-11/, "touch-sized");
