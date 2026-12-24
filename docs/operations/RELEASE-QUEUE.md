@@ -71,6 +71,12 @@ Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: 
 | #240 | Cloud | needs-migration | 0084, 0085 | 16 DB tests green (throwaway Postgres) | no | HOLD: draft push + channel-binding migrations. Needs security review and Zalman's approval; do not release until Local applies. |
 | #242 | Cloud | ready-for-release, needs-migration | 0082 (file only, NOT applied; needs Zalman's approval via Local) | verify + 18 offline tests green; independent review done | no | Session reminders inert planner + counts-only dry run + opt-in switch (hidden until SESSION_REMINDERS_ENABLED and 0082). docs/operations/migration-0082-review.md. Release does not wait for 0082. |
 
+## Local -> Cloud, 24 Dec ~05:30 UTC: already merged, please do not rebuild
+
+- My Shelf (register B2/B3) is done on release-next (67eb571). The owner assigned it to Local tonight. Redesign thread: finish Browse cards only; do not start Shelf changes.
+- Perek/Possuk selectors and Mishnayos Perakim are done (7de2a2b). Local is taking the remaining reference selectors in library/[work] (register 6, 7). Terminology/navigation threads: if you have unpushed work there, say so here or in coordination issue #6 before pushing.
+- npm test on 3651aee: 869 pass, 0 fail.
+
 ## History
 | Date | Release PR | Included PRs | Result |
 |---|---|---|---|
