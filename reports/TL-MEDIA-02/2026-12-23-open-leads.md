@@ -30,11 +30,15 @@ Status on 2026-12-23. This replaces the 2026-12-22 list as the place to resume. 
 | Pardes Rimonim W0942, beithazohar.com | provider-review | New provider |
 | Midreshei Halachah (W0200, W0201, W0209, W0210), Seforimchatter 1000802695373 | content-review | The page does not say which midrashim it covers |
 | Pesikta qpj1r4yyUPU; Ohev Yisrael BGzli5jXVIg and 4sCnloyhrSQ; Bahir ep4F5Qvn-Vo | content-review | |
-| Apple Podcasts id1682490737: episodes about Magen Avraham, Semag, Yereim, Yalkut Shimoni, Degel Machaneh Efraim and others | content-review | The show notes say at least some of the audio is made with an AI tool. Owner decision |
+| Apple Podcasts id1682490737: episodes about Magen Avraham, Semag, Yereim, Yalkut Shimoni, Degel Machaneh Efraim and others | excluded | The show notes say at least some of the audio is made with an AI tool. See the rule below |
 | Apple Podcasts id1376833321, three sessions on the Ramak (1000615766973, 1000617737663, 1000619161947) | content-review | The Sefer is not named, so not linked to Pardes Rimonim |
 | Seder Mechiras Chametz, Apple Podcasts 1000556082952 | not-on-the-text | A general shtar |
 | Piskei Dinim, Apple Podcasts 1000598304784 | not-on-the-text | |
 | Sefer Hasichos, Frierdiker Rebbe, YouTube 06o_1W6ePuc | not-on-the-text | A historic recording |
+
+## Owner decision, 2026-12-23
+
+AI-generated audio stays out of the library. Do not add it, even for a work with no other media.
 
 ## Already covered, do not add
 
