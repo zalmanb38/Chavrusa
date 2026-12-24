@@ -1,0 +1,114 @@
+[
+ {
+  "id": "TMP-M23-0001",
+  "works": [
+   {
+    "workId": "W0908",
+    "work": "Yalkut Shimoni on Torah"
+   },
+   {
+    "workId": "W0909",
+    "work": "Yalkut Shimoni on Nach"
+   }
+  ],
+  "teacher": "Rabbi Gershon Avtzon",
+  "coverage": "12 minutes. Lesson 9 of a 20-lesson series, each on a different sefer or author, in a podcast on Moshiach and Geulah. The listing names Yalkut Shimoni only, without saying Torah or Nach.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M23-0002",
+  "works": [
+   {
+    "workId": "W0370",
+    "work": "Netzach Yisrael"
+   }
+  ],
+  "teacher": "Rabbi Gershon Avtzon",
+  "coverage": "9 minutes. Lesson 16 of the same 20-lesson series.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M23-0003",
+  "works": [
+   {
+    "workId": "W0921",
+    "work": "Sefer HaBahir"
+   }
+  ],
+  "teacher": "Rav DovBer Pinson",
+  "coverage": "42 minutes. A single lecture given in February 2022.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M23-0004",
+  "works": [
+   {
+    "workId": "W0184",
+    "work": "Magen Avraham"
+   }
+  ],
+  "teacher": "Rabbi Daniel Glatstein",
+  "coverage": "21 minutes. One lesson in the Mishnah Berurah series Daf Hashavua, on whether one must follow the view of the Magen Avraham.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M23-0005",
+  "works": [
+   {
+    "workId": "W0958",
+    "work": "Kav HaYashar"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "46 minutes. A history lecture.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M23-0006",
+  "works": [
+   {
+    "workId": "W0950",
+    "work": "Akeidas Yitzchak"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "70 minutes. A history lecture.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M23-0007",
+  "works": [
+   {
+    "workId": "W0757",
+    "work": "Selichos Nusach Ashkenaz Lita"
+   },
+   {
+    "workId": "W0756",
+    "work": "Selichos Eidos HaMizrach"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "40 minutes. A history lecture on Selichos in general; no nusach is named.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M23-0008",
+  "works": [
+   {
+    "workId": "W0949",
+    "work": "Emunos VeDeos"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "56 minutes. A history lecture on his life; the listing does not name Emunos VeDeos.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

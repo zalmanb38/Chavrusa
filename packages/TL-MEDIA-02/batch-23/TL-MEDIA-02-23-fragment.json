@@ -1,0 +1,143 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M23-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1562710933?i=1000592808540",
+   "title": "Yalkut Shimoni with Rabbi Gershon Avtzon (The Moshiach Podcast)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0908",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson"
+    },
+    {
+     "workId": "W0909",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson"
+    }
+   ],
+   "order": 100301
+  },
+  {
+   "id": "TMP-M23-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1562710933?i=1000592808513",
+   "title": "Netzach Yisrael with Rabbi Gershon Avtzon (The Moshiach Podcast)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0370",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson"
+    }
+   ],
+   "order": 100302
+  },
+  {
+   "id": "TMP-M23-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1642994559?i=1000639849741",
+   "title": "Exploring Sefer HaBahir with Rav DovBer Pinson",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0921",
+     "relationship": "related_material",
+     "referenceLabel": "Introductory lecture"
+    }
+   ],
+   "order": 100303
+  },
+  {
+   "id": "TMP-M23-0004",
+   "url": "https://outorah.org/p/182208",
+   "title": "The Magen Avraham's zman Krias Shema, siman 58:1, with Rabbi Daniel Glatstein",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0184",
+     "relationship": "related_material",
+     "referenceLabel": "Orach Chaim 58:1"
+    }
+   ],
+   "order": 100304
+  },
+  {
+   "id": "TMP-M23-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000628646021",
+   "title": "Rabbi Tzvi Hirsch Kaidenover and his Kav HaYashar with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0958",
+     "relationship": "related_material",
+     "referenceLabel": "About the sefer and its author"
+    }
+   ],
+   "order": 100305
+  },
+  {
+   "id": "TMP-M23-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000511051674",
+   "title": "Rabbi Yitzchak Arama, author of Akeidas Yitzchak, with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0950",
+     "relationship": "related_material",
+     "referenceLabel": "About the sefer and its author"
+    }
+   ],
+   "order": 100306
+  },
+  {
+   "id": "TMP-M23-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000532736421",
+   "title": "The origins and development of Selichos with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0757",
+     "relationship": "related_material",
+     "referenceLabel": "About Selichos"
+    },
+    {
+     "workId": "W0756",
+     "relationship": "related_material",
+     "referenceLabel": "About Selichos"
+    }
+   ],
+   "order": 100307
+  },
+  {
+   "id": "TMP-M23-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000478348495",
+   "title": "Rabbi Saadya Gaon, author of Emunos VeDeos, with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0949",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 100308
+  }
+ ]
+}
