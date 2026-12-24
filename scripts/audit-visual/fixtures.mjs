@@ -32,10 +32,13 @@ export function buildFixtures() {
     profiles, age_confirmations: [{ user_id: ME }, { user_id: USERS.admin.id }, { user_id: USERS.suspended.id }],
     connect_requests: [
       { id: "c1", created_at: now, status: "pending", topics: ["gemara"], requester_id: id(2), recipient_id: ME },
-      { id: "c2", created_at: now, status: "pending", topics: ["tanya"], requester_id: ME, recipient_id: id(3) },
+      { id: "00000000-0000-4000-8000-0000000000e2", created_at: now, status: "pending", topics: ["tanya"], requester_id: ME, recipient_id: id(3) },
       { id: "c3", created_at: now, updated_at: now, status: "accepted", topics: ["chumash"], requester_id: ME, recipient_id: id(4) },
       { id: "c4", created_at: now, status: "pending", topics: ["halacha"], requester_id: id(5), recipient_id: ME },
       { id: "c5", created_at: now, updated_at: now, status: "accepted", topics: ["tanya"], requester_id: id(6), recipient_id: ME },
+      // A request waiting more than 21 days (shows the "no reply yet" hint) and a fresh connection with no session or message yet.
+      { id: "00000000-0000-4000-8000-0000000000e6", created_at: "2026-11-10T12:00:00Z", status: "pending", topics: ["gemara"], requester_id: ME, recipient_id: id(8) },
+      { id: "c7", created_at: now, updated_at: now, status: "accepted", topics: ["halacha"], requester_id: ME, recipient_id: id(9) },
     ],
     study_sessions: [
       { id: "s1", match_id: "c3", connect_request_id: "c3", proposer_id: ME, proposed_by: ME, scheduled_at: "2026-12-28T23:00:00Z", duration_minutes: 60, status: "confirmed", created_at: now },

@@ -11,7 +11,7 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 Vercel is on **Pro** (confirmed 24 Dec via the Vercel API: team plan "pro"), so the Hobby 100-deployments-per-day cap and Hobby CPU allowance no longer apply. The earlier hold is lifted as a capacity constraint. What remains: **no production deploy without Zalman's explicit release go** and the exact release-candidate evidence (see `docs/operations/launch-release-plan.md`). Keep the daily deployment count and Active CPU usage as separate checks. The deployment-conserving workflow (no Previews from working branches, `preview/<topic>` on request, batched releases) stays in force because it also limits CPU and noise.
 
 ## Release checklist (add to every release PR)
-- [ ] `LEARNING_CENTER` is set in the Vercel **build** environment (the header's "My Learning" link is decided at build time). Check the setting exists; never print values.
+- [x] `LEARNING_CENTER=1` set for Production by Zalman (24 Dec). The header's "My Learning" link is decided at build time, so the release must be a fresh build; post-deploy smoke includes the Learning Center (see launch-release-plan.md).
 - [ ] Migrations for included PRs are applied and recorded (`needs-migration` rows).
 - [ ] Zalman's release go is recorded (see HOLD status above) and no unexplained spike in today's deployments or Active CPU.
 - [ ] `verify` green on the release PR; merge with a merge commit.

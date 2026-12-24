@@ -36,6 +36,24 @@ export const FLOWS = [
     await t.ba("Decline first incoming", () => t.page.getByRole("button", { name: /^decline/i }).first().click(), async () => { await t.page.waitForTimeout(900); });
     await t.page.goto(t.base + "/en/requests"); await t.page.waitForTimeout(500);
     await t.ba("Withdraw outgoing", () => t.page.getByRole("button", { name: /withdraw/i }).first().click(), async () => { await t.page.waitForTimeout(900); }); } },
+  { id: "MEMBER-WITHDRAW", title: "Requests: withdraw your own pending request (confirm step, atomic server route, no-reply hint)", user: "member", vp: "desktop", path: "/en/requests", run: async (t) => {
+    await t.page.setViewportSize({ width: 1440, height: 1900 }); // tall, so the outgoing section is inside the captured viewport
+    await t.page.waitForTimeout(600);
+    await t.step("an old pending request shows the no-reply hint", async () => t.expect(await t.page.getByText("No reply yet. You can withdraw and ask someone else.").count() >= 1, "hint visible once on the 3-week-old request only"));
+    await t.page.locator("#requests-outgoing").scrollIntoViewIfNeeded();
+    await t.ba("click Withdraw (asks to confirm first)", () => t.page.locator("#requests-outgoing").getByRole("button", { name: /^withdraw$/i }).first().click(), async () => t.expect(await t.page.getByText("Withdraw this request?").first().isVisible(), "confirmation shown"));
+    await t.ba("choose Keep it (nothing is sent)", () => t.page.getByRole("button", { name: /keep it/i }).first().click(), async () => t.expect(await t.page.getByText("Withdraw this request?").count() === 0, "confirmation closed"));
+    await t.page.locator("#requests-outgoing").getByRole("button", { name: /^withdraw$/i }).first().click();
+    let status = 0;
+    await t.ba("confirm: Yes, withdraw", async () => { const r = t.page.waitForResponse((x) => x.url().includes("/api/requests/withdraw")); await t.page.getByRole("button", { name: /yes, withdraw/i }).first().click(); status = (await r).status(); }, async () => { await t.page.waitForTimeout(600); t.expect(status === 200, "server answered 200 for a pending request of the signed-in member (status " + status + ")"); }); } },
+  { id: "MEMBER-FIRST-CONNECTION", title: "Match page: first-connection hint until a session or message exists", user: "member", vp: "mobile", path: "/en/matches/c7", run: async (t) => {
+    await t.page.waitForTimeout(600);
+    await t.step("hint is shown on a new connection", async () => t.expect(await t.page.getByText("You're connected. Say hello, or suggest a time to learn together.").count() === 1, "hint present"));
+    await t.page.goto(t.base + "/en/matches/c3"); await t.page.waitForTimeout(500);
+    await t.step("hint is absent once a session exists", async () => t.expect(await t.page.getByText("You're connected. Say hello").count() === 0, "hint absent on c3")); } },
+  { id: "MEMBER-BROWSE-INVITE", title: "Browse: a search with no results offers the invite link", user: "member", vp: "desktop", path: "/en/browse?q=zzzqqqnothing", run: async (t) => {
+    await t.page.waitForTimeout(600);
+    await t.step("invite line and share button shown", async () => { t.expect(await t.page.getByText("Know someone you already learn with? Invite them to Chavrusa Link.").count() >= 1, "invite line present"); t.expect(await t.page.getByRole("button", { name: /share/i }).count() >= 1, "share button present"); }); } },
   { id: "SCHEDULE-SUGGEST", title: "Match page: suggest a first time; share", user: "member", vp: "desktop", path: "/en/matches/c3", run: async (t) => {
     await t.step("page shows the scheduling form", async () => t.expect(await t.page.getByRole("button", { name: /^suggest/i }).count() > 0, "Suggest button present"));
     await t.ba("Suggest a time", () => t.page.getByRole("button", { name: /^suggest$/i }).click(), async () => { await t.page.waitForTimeout(900); });
