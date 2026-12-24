@@ -128,7 +128,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               type="search"
               maxLength={MAX_QUERY}
               defaultValue={q}
-              placeholder={t("subjSearch", { subject })}
+              placeholder={t("subjSearchShort")}
               className="min-h-11 w-full rounded-full border border-[#d9b25f] bg-white px-5 text-[16px] text-[#1b2430] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a]"
             />
             <button

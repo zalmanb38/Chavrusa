@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SearchablePicker from "@/components/library/SearchablePicker";
+import PerekPossukFields from "@/components/library/PerekPossukFields";
 import BannerTitle from "@/components/library/BannerTitle";
 import SectionRule from "@/components/library/SectionRule";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -395,7 +396,16 @@ export default async function WorkPage({ params, searchParams }: Props) {
               </label>
             )}
             <div className={`mt-2 flex gap-2 ${perekFields ? "items-end" : ""}`} {...(perekFields ? { role: "group", "aria-labelledby": "ref-h" } : {})}>
-              {perekFields ? (
+              {perekFields && entryNow && "chapters" in entryNow && Array.isArray(entryNow.chapters) ? (
+                <PerekPossukFields
+                  verses={entryNow.chapters}
+                  perek={req && req.scheme === "numeric" ? req.parts[0] : undefined}
+                  possuk={req && req.scheme === "numeric" ? req.parts[1] : undefined}
+                  hebrewOnly={locale === "he"}
+                  perekLabel={t("jumpPerek")}
+                  possukLabel={t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}
+                />
+              ) : perekFields ? (
                 <>
                   <div className="flex-1">
                     <label htmlFor="perek" className="mb-1 block text-[13.5px] text-slate-700">{t("jumpPerek")}</label>
@@ -434,7 +444,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             </div>
 
             {perekChapters > 1 && !perekFields ? (
-              <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5" open={perekOpen}>
+              <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5" open={perekOpen || work.category === "Mishnah"}>
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
                   <span>{t("jumpPerek")}</span>
                   <span className="text-[13px] font-normal text-slate-600">{perekNow !== null && perekNow >= 1 && perekNow <= perekChapters ? <><bdi className="font-semibold text-[#0e2445]">{perekNow}</bdi>{" · "}</> : null}1–{perekChapters} <span aria-hidden="true">▾</span></span>
