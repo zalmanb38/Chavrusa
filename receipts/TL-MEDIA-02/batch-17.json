@@ -1,0 +1,140 @@
+{
+ "delivery": "TL-MEDIA-02 batch-17",
+ "commit": "PR #293 (branch claude/project-thread-1f68bl), not yet merged",
+ "branch": "release-next (pending)",
+ "pr": 293,
+ "date": "2026-12-24",
+ "records": [
+  {
+   "id": "TMP-M17-0001",
+   "status": "integrated",
+   "permanentId": "R10735"
+  },
+  {
+   "id": "TMP-M17-0002",
+   "status": "integrated",
+   "permanentId": "R10736"
+  },
+  {
+   "id": "TMP-M17-0003",
+   "status": "integrated",
+   "permanentId": "R10737"
+  },
+  {
+   "id": "TMP-M17-0004",
+   "status": "integrated",
+   "permanentId": "R10738"
+  },
+  {
+   "id": "TMP-M17-0005",
+   "status": "integrated",
+   "permanentId": "R10739"
+  },
+  {
+   "id": "TMP-M17-0006",
+   "status": "integrated",
+   "permanentId": "R10740"
+  },
+  {
+   "id": "TMP-M17-0007",
+   "status": "integrated",
+   "permanentId": "R10741"
+  },
+  {
+   "id": "TMP-M17-0008",
+   "status": "integrated",
+   "permanentId": "R10742"
+  },
+  {
+   "id": "TMP-M17-0009",
+   "status": "integrated",
+   "permanentId": "R10743"
+  },
+  {
+   "id": "TMP-M17-0010",
+   "status": "integrated",
+   "permanentId": "R10744"
+  },
+  {
+   "id": "TMP-M17-0011",
+   "status": "integrated",
+   "permanentId": "R10745"
+  },
+  {
+   "id": "TMP-M17-0012",
+   "status": "integrated",
+   "permanentId": "R10746"
+  },
+  {
+   "id": "TMP-M17-0013",
+   "status": "integrated",
+   "permanentId": "R10747"
+  },
+  {
+   "id": "TMP-M17-0014",
+   "status": "integrated",
+   "permanentId": "R10748"
+  },
+  {
+   "id": "TMP-M17-0015",
+   "status": "integrated",
+   "permanentId": "R10749"
+  },
+  {
+   "id": "TMP-M17-0016",
+   "status": "integrated",
+   "permanentId": "R10750"
+  },
+  {
+   "id": "TMP-M17-0017",
+   "status": "integrated",
+   "permanentId": "R10751"
+  },
+  {
+   "id": "TMP-M17-0018",
+   "status": "integrated",
+   "permanentId": "R10752"
+  },
+  {
+   "id": "TMP-M17-0019",
+   "status": "integrated",
+   "permanentId": "R10753"
+  },
+  {
+   "id": "TMP-M17-0020",
+   "status": "integrated",
+   "permanentId": "R10754"
+  },
+  {
+   "id": "TMP-M17-0021",
+   "status": "integrated",
+   "permanentId": "R10755"
+  },
+  {
+   "id": "TMP-M17-0022",
+   "status": "integrated",
+   "permanentId": "R10756"
+  },
+  {
+   "id": "TMP-M17-0023",
+   "status": "integrated",
+   "permanentId": "R10757"
+  },
+  {
+   "id": "TMP-M17-0024",
+   "status": "integrated",
+   "permanentId": "R10758"
+  },
+  {
+   "id": "TMP-M17-0025",
+   "status": "integrated",
+   "permanentId": "R10759"
+  },
+  {
+   "id": "TMP-M17-0026",
+   "status": "integrated",
+   "permanentId": "R10760"
+  }
+ ],
+ "notes": "Integrated together as batches 11-31; ids R10500-R10951; duplicate rule via scripts/apply-library-batch.mjs; language null."
+}

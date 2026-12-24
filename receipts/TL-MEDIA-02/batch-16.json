@@ -1,0 +1,420 @@
+{
+ "delivery": "TL-MEDIA-02 batch-16",
+ "commit": "PR #293 (branch claude/project-thread-1f68bl), not yet merged",
+ "branch": "release-next (pending)",
+ "pr": 293,
+ "date": "2026-12-24",
+ "records": [
+  {
+   "id": "TMP-M16-0001",
+   "status": "integrated",
+   "permanentId": "R10653"
+  },
+  {
+   "id": "TMP-M16-0002",
+   "status": "integrated",
+   "permanentId": "R10654"
+  },
+  {
+   "id": "TMP-M16-0003",
+   "status": "integrated",
+   "permanentId": "R10655"
+  },
+  {
+   "id": "TMP-M16-0004",
+   "status": "integrated",
+   "permanentId": "R10656"
+  },
+  {
+   "id": "TMP-M16-0005",
+   "status": "integrated",
+   "permanentId": "R10657"
+  },
+  {
+   "id": "TMP-M16-0006",
+   "status": "integrated",
+   "permanentId": "R10658"
+  },
+  {
+   "id": "TMP-M16-0007",
+   "status": "integrated",
+   "permanentId": "R10659"
+  },
+  {
+   "id": "TMP-M16-0008",
+   "status": "integrated",
+   "permanentId": "R10660"
+  },
+  {
+   "id": "TMP-M16-0009",
+   "status": "integrated",
+   "permanentId": "R10661"
+  },
+  {
+   "id": "TMP-M16-0010",
+   "status": "integrated",
+   "permanentId": "R10662"
+  },
+  {
+   "id": "TMP-M16-0011",
+   "status": "integrated",
+   "permanentId": "R10663"
+  },
+  {
+   "id": "TMP-M16-0012",
+   "status": "integrated",
+   "permanentId": "R10664"
+  },
+  {
+   "id": "TMP-M16-0013",
+   "status": "integrated",
+   "permanentId": "R10665"
+  },
+  {
+   "id": "TMP-M16-0014",
+   "status": "integrated",
+   "permanentId": "R10666"
+  },
+  {
+   "id": "TMP-M16-0015",
+   "status": "integrated",
+   "permanentId": "R10667"
+  },
+  {
+   "id": "TMP-M16-0016",
+   "status": "integrated",
+   "permanentId": "R10668"
+  },
+  {
+   "id": "TMP-M16-0017",
+   "status": "integrated",
+   "permanentId": "R10669"
+  },
+  {
+   "id": "TMP-M16-0018",
+   "status": "integrated",
+   "permanentId": "R10670"
+  },
+  {
+   "id": "TMP-M16-0019",
+   "status": "integrated",
+   "permanentId": "R10671"
+  },
+  {
+   "id": "TMP-M16-0020",
+   "status": "integrated",
+   "permanentId": "R10672"
+  },
+  {
+   "id": "TMP-M16-0021",
+   "status": "integrated",
+   "permanentId": "R10673"
+  },
+  {
+   "id": "TMP-M16-0022",
+   "status": "integrated",
+   "permanentId": "R10674"
+  },
+  {
+   "id": "TMP-M16-0023",
+   "status": "integrated",
+   "permanentId": "R10675"
+  },
+  {
+   "id": "TMP-M16-0024",
+   "status": "integrated",
+   "permanentId": "R10676"
+  },
+  {
+   "id": "TMP-M16-0025",
+   "status": "integrated",
+   "permanentId": "R10677"
+  },
+  {
+   "id": "TMP-M16-0026",
+   "status": "integrated",
+   "permanentId": "R10678"
+  },
+  {
+   "id": "TMP-M16-0027",
+   "status": "integrated",
+   "permanentId": "R10679"
+  },
+  {
+   "id": "TMP-M16-0028",
+   "status": "integrated",
+   "permanentId": "R10680"
+  },
+  {
+   "id": "TMP-M16-0029",
+   "status": "integrated",
+   "permanentId": "R10681"
+  },
+  {
+   "id": "TMP-M16-0030",
+   "status": "integrated",
+   "permanentId": "R10682"
+  },
+  {
+   "id": "TMP-M16-0031",
+   "status": "integrated",
+   "permanentId": "R10683"
+  },
+  {
+   "id": "TMP-M16-0032",
+   "status": "integrated",
+   "permanentId": "R10684"
+  },
+  {
+   "id": "TMP-M16-0033",
+   "status": "integrated",
+   "permanentId": "R10685"
+  },
+  {
+   "id": "TMP-M16-0034",
+   "status": "integrated",
+   "permanentId": "R10686"
+  },
+  {
+   "id": "TMP-M16-0035",
+   "status": "integrated",
+   "permanentId": "R10687"
+  },
+  {
+   "id": "TMP-M16-0036",
+   "status": "integrated",
+   "permanentId": "R10688"
+  },
+  {
+   "id": "TMP-M16-0037",
+   "status": "integrated",
+   "permanentId": "R10689"
+  },
+  {
+   "id": "TMP-M16-0038",
+   "status": "integrated",
+   "permanentId": "R10690"
+  },
+  {
+   "id": "TMP-M16-0039",
+   "status": "integrated",
+   "permanentId": "R10691"
+  },
+  {
+   "id": "TMP-M16-0040",
+   "status": "integrated",
+   "permanentId": "R10692"
+  },
+  {
+   "id": "TMP-M16-0041",
+   "status": "integrated",
+   "permanentId": "R10693"
+  },
+  {
+   "id": "TMP-M16-0042",
+   "status": "integrated",
+   "permanentId": "R10694"
+  },
+  {
+   "id": "TMP-M16-0043",
+   "status": "integrated",
+   "permanentId": "R10695"
+  },
+  {
+   "id": "TMP-M16-0044",
+   "status": "integrated",
+   "permanentId": "R10696"
+  },
+  {
+   "id": "TMP-M16-0045",
+   "status": "integrated",
+   "permanentId": "R10697"
+  },
+  {
+   "id": "TMP-M16-0046",
+   "status": "integrated",
+   "permanentId": "R10698"
+  },
+  {
+   "id": "TMP-M16-0047",
+   "status": "integrated",
+   "permanentId": "R10699"
+  },
+  {
+   "id": "TMP-M16-0048",
+   "status": "integrated",
+   "permanentId": "R10700"
+  },
+  {
+   "id": "TMP-M16-0049",
+   "status": "integrated",
+   "permanentId": "R10701"
+  },
+  {
+   "id": "TMP-M16-0050",
+   "status": "integrated",
+   "permanentId": "R10702"
+  },
+  {
+   "id": "TMP-M16-0051",
+   "status": "integrated",
+   "permanentId": "R10703"
+  },
+  {
+   "id": "TMP-M16-0052",
+   "status": "integrated",
+   "permanentId": "R10704"
+  },
+  {
+   "id": "TMP-M16-0053",
+   "status": "integrated",
+   "permanentId": "R10705"
+  },
+  {
+   "id": "TMP-M16-0054",
+   "status": "integrated",
+   "permanentId": "R10706"
+  },
+  {
+   "id": "TMP-M16-0055",
+   "status": "integrated",
+   "permanentId": "R10707"
+  },
+  {
+   "id": "TMP-M16-0056",
+   "status": "integrated",
+   "permanentId": "R10708"
+  },
+  {
+   "id": "TMP-M16-0057",
+   "status": "integrated",
+   "permanentId": "R10709"
+  },
+  {
+   "id": "TMP-M16-0058",
+   "status": "integrated",
+   "permanentId": "R10710"
+  },
+  {
+   "id": "TMP-M16-0059",
+   "status": "integrated",
+   "permanentId": "R10711"
+  },
+  {
+   "id": "TMP-M16-0060",
+   "status": "integrated",
+   "permanentId": "R10712"
+  },
+  {
+   "id": "TMP-M16-0061",
+   "status": "integrated",
+   "permanentId": "R10713"
+  },
+  {
+   "id": "TMP-M16-0062",
+   "status": "integrated",
+   "permanentId": "R10714"
+  },
+  {
+   "id": "TMP-M16-0063",
+   "status": "integrated",
+   "permanentId": "R10715"
+  },
+  {
+   "id": "TMP-M16-0064",
+   "status": "integrated",
+   "permanentId": "R10716"
+  },
+  {
+   "id": "TMP-M16-0065",
+   "status": "integrated",
+   "permanentId": "R10717"
+  },
+  {
+   "id": "TMP-M16-0066",
+   "status": "integrated",
+   "permanentId": "R10718"
+  },
+  {
+   "id": "TMP-M16-0067",
+   "status": "integrated",
+   "permanentId": "R10719"
+  },
+  {
+   "id": "TMP-M16-0068",
+   "status": "integrated",
+   "permanentId": "R10720"
+  },
+  {
+   "id": "TMP-M16-0069",
+   "status": "integrated",
+   "permanentId": "R10721"
+  },
+  {
+   "id": "TMP-M16-0070",
+   "status": "integrated",
+   "permanentId": "R10722"
+  },
+  {
+   "id": "TMP-M16-0071",
+   "status": "integrated",
+   "permanentId": "R10723"
+  },
+  {
+   "id": "TMP-M16-0072",
+   "status": "integrated",
+   "permanentId": "R10724"
+  },
+  {
+   "id": "TMP-M16-0073",
+   "status": "integrated",
+   "permanentId": "R10725"
+  },
+  {
+   "id": "TMP-M16-0074",
+   "status": "integrated",
+   "permanentId": "R10726"
+  },
+  {
+   "id": "TMP-M16-0075",
+   "status": "integrated",
+   "permanentId": "R10727"
+  },
+  {
+   "id": "TMP-M16-0076",
+   "status": "integrated",
+   "permanentId": "R10728"
+  },
+  {
+   "id": "TMP-M16-0077",
+   "status": "integrated",
+   "permanentId": "R10729"
+  },
+  {
+   "id": "TMP-M16-0078",
+   "status": "integrated",
+   "permanentId": "R10730"
+  },
+  {
+   "id": "TMP-M16-0079",
+   "status": "integrated",
+   "permanentId": "R10731"
+  },
+  {
+   "id": "TMP-M16-0080",
+   "status": "integrated",
+   "permanentId": "R10732"
+  },
+  {
+   "id": "TMP-M16-0081",
+   "status": "integrated",
+   "permanentId": "R10733"
+  },
+  {
+   "id": "TMP-M16-0082",
+   "status": "integrated",
+   "permanentId": "R10734"
+  }
+ ],
+ "notes": "Integrated together as batches 11-31; ids R10500-R10951; duplicate rule via scripts/apply-library-batch.mjs; language null."
+}

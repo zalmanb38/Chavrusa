@@ -1,0 +1,215 @@
+{
+ "delivery": "TL-MEDIA-02 batch-13",
+ "commit": "PR #293 (branch claude/project-thread-1f68bl), not yet merged",
+ "branch": "release-next (pending)",
+ "pr": 293,
+ "date": "2026-12-24",
+ "records": [
+  {
+   "id": "TMP-M13-0001",
+   "status": "integrated",
+   "permanentId": "R10543"
+  },
+  {
+   "id": "TMP-M13-0002",
+   "status": "integrated",
+   "permanentId": "R10544"
+  },
+  {
+   "id": "TMP-M13-0003",
+   "status": "integrated",
+   "permanentId": "R10545"
+  },
+  {
+   "id": "TMP-M13-0004",
+   "status": "integrated",
+   "permanentId": "R10546"
+  },
+  {
+   "id": "TMP-M13-0005",
+   "status": "integrated",
+   "permanentId": "R10547"
+  },
+  {
+   "id": "TMP-M13-0006",
+   "status": "integrated",
+   "permanentId": "R10548"
+  },
+  {
+   "id": "TMP-M13-0007",
+   "status": "integrated",
+   "permanentId": "R10549"
+  },
+  {
+   "id": "TMP-M13-0008",
+   "status": "integrated",
+   "permanentId": "R10550"
+  },
+  {
+   "id": "TMP-M13-0009",
+   "status": "integrated",
+   "permanentId": "R10551"
+  },
+  {
+   "id": "TMP-M13-0010",
+   "status": "integrated",
+   "permanentId": "R10552"
+  },
+  {
+   "id": "TMP-M13-0011",
+   "status": "integrated",
+   "permanentId": "R10553"
+  },
+  {
+   "id": "TMP-M13-0012",
+   "status": "integrated",
+   "permanentId": "R10554"
+  },
+  {
+   "id": "TMP-M13-0013",
+   "status": "integrated",
+   "permanentId": "R10555"
+  },
+  {
+   "id": "TMP-M13-0014",
+   "status": "integrated",
+   "permanentId": "R10556"
+  },
+  {
+   "id": "TMP-M13-0015",
+   "status": "integrated",
+   "permanentId": "R10557"
+  },
+  {
+   "id": "TMP-M13-0016",
+   "status": "integrated",
+   "permanentId": "R10558"
+  },
+  {
+   "id": "TMP-M13-0017",
+   "status": "integrated",
+   "permanentId": "R10559"
+  },
+  {
+   "id": "TMP-M13-0018",
+   "status": "integrated",
+   "permanentId": "R10560"
+  },
+  {
+   "id": "TMP-M13-0019",
+   "status": "integrated",
+   "permanentId": "R10561"
+  },
+  {
+   "id": "TMP-M13-0020",
+   "status": "integrated",
+   "permanentId": "R10562"
+  },
+  {
+   "id": "TMP-M13-0021",
+   "status": "integrated",
+   "permanentId": "R10563"
+  },
+  {
+   "id": "TMP-M13-0022",
+   "status": "integrated",
+   "permanentId": "R10564"
+  },
+  {
+   "id": "TMP-M13-0023",
+   "status": "integrated",
+   "permanentId": "R10565"
+  },
+  {
+   "id": "TMP-M13-0024",
+   "status": "integrated",
+   "permanentId": "R10566"
+  },
+  {
+   "id": "TMP-M13-0025",
+   "status": "integrated",
+   "permanentId": "R10567"
+  },
+  {
+   "id": "TMP-M13-0026",
+   "status": "integrated",
+   "permanentId": "R10568"
+  },
+  {
+   "id": "TMP-M13-0027",
+   "status": "integrated",
+   "permanentId": "R10569"
+  },
+  {
+   "id": "TMP-M13-0028",
+   "status": "integrated",
+   "permanentId": "R10570"
+  },
+  {
+   "id": "TMP-M13-0029",
+   "status": "integrated",
+   "permanentId": "R10571"
+  },
+  {
+   "id": "TMP-M13-0030",
+   "status": "integrated",
+   "permanentId": "R10572"
+  },
+  {
+   "id": "TMP-M13-0031",
+   "status": "integrated",
+   "permanentId": "R10573"
+  },
+  {
+   "id": "TMP-M13-0032",
+   "status": "integrated",
+   "permanentId": "R10574"
+  },
+  {
+   "id": "TMP-M13-0033",
+   "status": "integrated",
+   "permanentId": "R10575"
+  },
+  {
+   "id": "TMP-M13-0034",
+   "status": "integrated",
+   "permanentId": "R10576"
+  },
+  {
+   "id": "TMP-M13-0035",
+   "status": "integrated",
+   "permanentId": "R10577"
+  },
+  {
+   "id": "TMP-M13-0036",
+   "status": "integrated",
+   "permanentId": "R10578"
+  },
+  {
+   "id": "TMP-M13-0037",
+   "status": "integrated",
+   "permanentId": "R10579"
+  },
+  {
+   "id": "TMP-M13-0038",
+   "status": "integrated",
+   "permanentId": "R10580"
+  },
+  {
+   "id": "TMP-M13-0039",
+   "status": "integrated",
+   "permanentId": "R10581"
+  },
+  {
+   "id": "TMP-M13-0040",
+   "status": "integrated",
+   "permanentId": "R10582"
+  },
+  {
+   "id": "TMP-M13-0041",
+   "status": "integrated",
+   "permanentId": "R10583"
+  }
+ ],
+ "notes": "Integrated together as batches 11-31; ids R10500-R10951; duplicate rule via scripts/apply-library-batch.mjs; language null."
+}

@@ -1,0 +1,80 @@
+{
+ "delivery": "TL-MEDIA-02 batch-25",
+ "commit": "PR #293 (branch claude/project-thread-1f68bl), not yet merged",
+ "branch": "release-next (pending)",
+ "pr": 293,
+ "date": "2026-12-24",
+ "records": [
+  {
+   "id": "TMP-M25-0001",
+   "status": "integrated",
+   "permanentId": "R10866"
+  },
+  {
+   "id": "TMP-M25-0002",
+   "status": "integrated",
+   "permanentId": "R10867"
+  },
+  {
+   "id": "TMP-M25-0003",
+   "status": "integrated",
+   "permanentId": "R10868"
+  },
+  {
+   "id": "TMP-M25-0004",
+   "status": "integrated",
+   "permanentId": "R10869"
+  },
+  {
+   "id": "TMP-M25-0005",
+   "status": "integrated",
+   "permanentId": "R10870"
+  },
+  {
+   "id": "TMP-M25-0006",
+   "status": "integrated",
+   "permanentId": "R10871"
+  },
+  {
+   "id": "TMP-M25-0007",
+   "status": "integrated",
+   "permanentId": "R10872"
+  },
+  {
+   "id": "TMP-M25-0008",
+   "status": "integrated",
+   "permanentId": "R10873"
+  },
+  {
+   "id": "TMP-M25-0009",
+   "status": "integrated",
+   "permanentId": "R10874"
+  },
+  {
+   "id": "TMP-M25-0010",
+   "status": "integrated",
+   "permanentId": "R10875"
+  },
+  {
+   "id": "TMP-M25-0011",
+   "status": "integrated",
+   "permanentId": "R10876"
+  },
+  {
+   "id": "TMP-M25-0012",
+   "status": "integrated",
+   "permanentId": "R10877"
+  },
+  {
+   "id": "TMP-M25-0013",
+   "status": "integrated",
+   "permanentId": "R10878"
+  },
+  {
+   "id": "TMP-M25-0014",
+   "status": "integrated",
+   "permanentId": "R10879"
+  }
+ ],
+ "notes": "Integrated together as batches 11-31; ids R10500-R10951; duplicate rule via scripts/apply-library-batch.mjs; language null."
+}
