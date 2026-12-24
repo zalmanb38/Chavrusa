@@ -83,6 +83,7 @@ Working master register item 20 (nav/filter/form/title decluttering), I pushed a
 ## History
 | Date | Release PR | Included PRs | Result |
 |---|---|---|---|
+| 24 Dec 2026 | release-next -> main, merge 9b2d699 (Local, direct merge push; gh not installed) | #295, #296, Library Save-button phone wrap | Zalman approved. npm test 871/0 and verify passed on afa2722; Vercel build succeeded; 32 public pages 200; signed-out phone Library page no sideways scroll. Signed-in phone state not rechecked on production (browser was signed out). No migrations. |
 | #282 | Cloud | ready-for-release | none | axe contrast clean on tab bar (audit:visual before/after) | no | CSS fix: phone tab bar labels/icons were near-invisible in light mode (header link colour leaked in). |
 | #257 | Cloud | ready-for-release | none | tsc + i18n parity green; axe landmark checks | no | Accessible names on header and footer navigation in 4 languages (standing approval for routine accessibility labels). |
 | #259 | Cloud | ready-for-release | none | scripts/test-library.mjs green | no | Adds /library/directory to the sitemap. |
