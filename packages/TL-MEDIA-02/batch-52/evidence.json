@@ -1,0 +1,145 @@
+[
+ {
+  "id": "TMP-M52-0001",
+  "works": [
+   {
+    "workId": "W0042",
+    "work": "Mishnah Peah"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 8 lessons. All 8 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0002",
+  "works": [
+   {
+    "workId": "W0050",
+    "work": "Mishnah Orlah"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 3 lessons. All 3 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0003",
+  "works": [
+   {
+    "workId": "W0059",
+    "work": "Mishnah Yoma"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 8 lessons. All 8 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0004",
+  "works": [
+   {
+    "workId": "W0095",
+    "work": "Mishnah Sanhedrin"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 11 lessons. All 11 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0005",
+  "works": [
+   {
+    "workId": "W0107",
+    "work": "Mishnah Zevachim"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 18 lessons. All 14 Perakim, after 4 introductory lessons on the korbanos.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0006",
+  "works": [
+   {
+    "workId": "W0044",
+    "work": "Mishnah Kilayim"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 9 lessons. All 9 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0007",
+  "works": [
+   {
+    "workId": "W0046",
+    "work": "Mishnah Terumos"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 11 lessons. All 11 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0008",
+  "works": [
+   {
+    "workId": "W0047",
+    "work": "Mishnah Maasros"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 5 lessons. All 5 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0009",
+  "works": [
+   {
+    "workId": "W0048",
+    "work": "Mishnah Maaser Sheni"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 5 lessons. All 5 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0010",
+  "works": [
+   {
+    "workId": "W0051",
+    "work": "Mishnah Bikkurim"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 4 lessons. All 4 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M52-0011",
+  "works": [
+   {
+    "workId": "W0091",
+    "work": "Mishnah Bava Metzia"
+   }
+  ],
+  "teacher": "Rabbi Boaz Shalom",
+  "coverage": "Playlist of 10 lessons. All 10 Perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
