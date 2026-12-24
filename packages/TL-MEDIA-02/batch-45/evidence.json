@@ -1,0 +1,162 @@
+[
+ {
+  "id": "TMP-M45-0001",
+  "works": [
+   {
+    "workId": "W0902",
+    "work": "Pesikta DeRav Kahana"
+   }
+  ],
+  "teacher": "Prof. Arnon Atzmon",
+  "coverage": "A playlist of 5 lectures, listed newest first. Lecture 1 is qLt_-Iq_LIo, 45 minutes, played.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0002",
+  "works": [
+   {
+    "workId": "W0901",
+    "work": "Midrash Tehillim"
+   },
+   {
+    "workId": "W0902",
+    "work": "Pesikta DeRav Kahana"
+   }
+  ],
+  "teacher": "Dr. Arnon Atzmon",
+  "coverage": "One conference lecture, 26 minutes, from March 2018.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0003",
+  "works": [
+   {
+    "workId": "W0198",
+    "work": "Midrash Tanchuma"
+   }
+  ],
+  "teacher": "Prof. Marc Bregman",
+  "coverage": "One lecture, 39 minutes, the first of a series.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0004",
+  "works": [
+   {
+    "workId": "W0197",
+    "work": "Midrash Rabbah"
+   }
+  ],
+  "teacher": "Dr. David Sabato",
+  "coverage": "A playlist of 4 lectures, listed newest first. Lecture 1 is 5G5gfFXlbuA, 42 minutes, played.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0005",
+  "works": [
+   {
+    "workId": "W0949",
+    "work": "Emunos VeDeos"
+   }
+  ],
+  "teacher": "Rabbi Aharon Levi",
+  "coverage": "A long series in order. Lesson 1 is mkqCzVzIYMY, 39 minutes, played. The first 100 entries were read, to lesson 100.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0006",
+  "works": [
+   {
+    "workId": "W0923",
+    "work": "Shaarei Orah (Gikatilla)"
+   }
+  ],
+  "teacher": "Yakov Kirsh",
+  "coverage": "A playlist of 53 lessons in order. The first is 4MlEW0A_LFk, 82 minutes, played.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0007",
+  "works": [
+   {
+    "workId": "W0946",
+    "work": "Derech Etz Chaim (Ramchal)"
+   }
+  ],
+  "teacher": "Rabbi Yehoshua Zuckerman",
+  "coverage": "One lesson, 59 minutes, given at Yeshivat Birkat Yosef, Elon Moreh.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0008",
+  "works": [
+   {
+    "workId": "W0325",
+    "work": "Sefer Yetzirah"
+   }
+  ],
+  "teacher": "Rabbi Yoram Rosenberg",
+  "coverage": "One lesson, 47 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0009",
+  "works": [
+   {
+    "workId": "W0944",
+    "work": "Shaar HaKavanos"
+   }
+  ],
+  "teacher": "Rabbi Yoram Rosenberg",
+  "coverage": "One lesson, 50 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0010",
+  "works": [
+   {
+    "workId": "W0920",
+    "work": "Pri Etz Chaim"
+   }
+  ],
+  "teacher": null,
+  "coverage": "One lesson, 68 minutes. The page does not name the teacher; other lessons on the same channel are by Rabbi Yoram Rosenberg. Part 1 was not found.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0011",
+  "works": [
+   {
+    "workId": "W0762",
+    "work": "Unesaneh Tokef"
+   }
+  ],
+  "teacher": "Rabbi Avraham Sharar",
+  "coverage": "One shiur, 45 minutes, from Elul 5781.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M45-0012",
+  "works": [
+   {
+    "workId": "W0756",
+    "work": "Selichos Eidos HaMizrach"
+   }
+  ],
+  "teacher": "Avihu Elbaz",
+  "coverage": "A playlist of 58 recordings. The first is gkhzCQtMIRc, 78 seconds, played.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

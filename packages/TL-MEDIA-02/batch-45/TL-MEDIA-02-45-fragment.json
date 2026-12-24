@@ -1,0 +1,202 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M45-0001",
+   "url": "https://www.youtube.com/playlist?list=PLSgTWXAO2zic",
+   "title": "Pesikta DeRav Kahana: from Bein HaMetzarim to consolation, with Prof. Arnon Atzmon (Beit Avi Chai)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0902",
+     "relationship": "related_series",
+     "referenceLabel": "Five lectures on the piskaos of Bein HaMetzarim and the weeks of consolation"
+    }
+   ],
+   "order": 102501
+  },
+  {
+   "id": "TMP-M45-0002",
+   "url": "https://www.youtube.com/watch?v=smE1D4S9vhY",
+   "title": "The making of Midrash Tehillim and the Pesikta, with Dr. Arnon Atzmon (Bar-Ilan University)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0901",
+     "relationship": "related_material",
+     "referenceLabel": "An academic lecture on how these midrashim were formed"
+    },
+    {
+     "workId": "W0902",
+     "relationship": "related_material",
+     "referenceLabel": "An academic lecture on how these midrashim were formed"
+    }
+   ],
+   "order": 102502
+  },
+  {
+   "id": "TMP-M45-0003",
+   "url": "https://www.youtube.com/watch?v=WIs8cPYfuj0",
+   "title": "Introduction to the Tanchuma-Yelammedenu midrashim, lecture 1, with Prof. Marc Bregman (Beit Avi Chai)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0198",
+     "relationship": "related_material",
+     "referenceLabel": "Lecture 1 of a series"
+    }
+   ],
+   "order": 102503
+  },
+  {
+   "id": "TMP-M45-0004",
+   "url": "https://www.youtube.com/playlist?list=PLZw0iG-Pbzc4",
+   "title": "Yehudah and Rome in Bereishis Rabbah, with Dr. David Sabato (Beit Avi Chai)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0197",
+     "relationship": "related_series",
+     "referenceLabel": "Four lectures on passages of Bereishis Rabbah"
+    }
+   ],
+   "order": 102504
+  },
+  {
+   "id": "TMP-M45-0005",
+   "url": "https://www.youtube.com/playlist?list=PLqEUP7R33EabsuwDSb8-4ABFaW7RVXjTs",
+   "title": "Emunos VeDeos of Rav Saadya Gaon with Rabbi Aharon Levi",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0949",
+     "relationship": "related_series",
+     "referenceLabel": "From lesson 1"
+    }
+   ],
+   "order": 102505
+  },
+  {
+   "id": "TMP-M45-0006",
+   "url": "https://www.youtube.com/playlist?list=PL4liHFF6vAIqXM2LU0f56kKsnn7GQRdn7",
+   "title": "Shaarei Orah of Rabbi Yosef Gikatilla with Yakov Kirsh (Conscious Judaism)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0923",
+     "relationship": "related_series",
+     "referenceLabel": "From the introduction"
+    }
+   ],
+   "order": 102506
+  },
+  {
+   "id": "TMP-M45-0007",
+   "url": "https://www.youtube.com/watch?v=pB5z2vKm89I",
+   "title": "Derech Etz Chaim of the Ramchal: how to approach learning Torah, with Rabbi Yehoshua Zuckerman",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0946",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson"
+    }
+   ],
+   "order": 102507
+  },
+  {
+   "id": "TMP-M45-0008",
+   "url": "https://www.youtube.com/watch?v=UaatZ3jiIrc",
+   "title": "Sefer Yetzirah, lesson 1, with Rabbi Yoram Rosenberg",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0325",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1 of a series"
+    }
+   ],
+   "order": 102508
+  },
+  {
+   "id": "TMP-M45-0009",
+   "url": "https://www.youtube.com/watch?v=gtoTK_39_o0",
+   "title": "Shaar HaKavanos, lesson 1, with Rabbi Yoram Rosenberg",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0944",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1 of a series"
+    }
+   ],
+   "order": 102509
+  },
+  {
+   "id": "TMP-M45-0010",
+   "url": "https://www.youtube.com/watch?v=vWh9kN5p7MY",
+   "title": "Pri Etz Chaim, Shaar HaShofar, part 2 (HaMerkaz LeLimudei Kabbalah BeYisrael)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0920",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson on Shaar HaShofar"
+    }
+   ],
+   "order": 102510
+  },
+  {
+   "id": "TMP-M45-0011",
+   "url": "https://www.youtube.com/watch?v=IeBnvLkv3NM",
+   "title": "Unesaneh Tokef: a shiur with Rabbi Avraham Sharar",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0762",
+     "relationship": "related_material",
+     "referenceLabel": "One shiur"
+    }
+   ],
+   "order": 102511
+  },
+  {
+   "id": "TMP-M45-0012",
+   "url": "https://www.youtube.com/playlist?list=PLLhReRhRTOE9Ed_Zww4PnDZKMfteYNyAe",
+   "title": "Selichos in the Moroccan nusach, sung piyut by piyut, with Avihu Elbaz",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0756",
+     "relationship": "related_series",
+     "referenceLabel": "Recitation in the Moroccan nusach"
+    }
+   ],
+   "order": 102512
+  }
+ ]
+}
