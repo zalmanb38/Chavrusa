@@ -195,9 +195,9 @@ export default function SessionNav({
   return (
     <>
       {attribution && <AdTotals newAccount={session.newAccount} />}
-      <div className="nav-bar-row hidden items-center gap-6 xl:flex 2xl:gap-8" data-nav-session>
-        <div className="flex items-center gap-6 2xl:gap-8">{renderLinks()}</div>
-        <div className="flex items-center gap-3 border-s border-border/70 ps-5">
+      <div className="nav-bar-row hidden items-center gap-4 xl:flex" data-nav-session>
+        <div className="flex items-center gap-4">{renderLinks()}</div>
+        <div className="flex items-center gap-3 border-s border-border/70 ps-3">
           {signedIn ? <NotificationBell count={session.needsCount} /> : null}
           {signedIn ? <LogoutButton /> : null}
           <LocaleSwitcher />

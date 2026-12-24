@@ -118,6 +118,19 @@ export const FLOWS = [
   { id: "SHELF-FILTERS", title: "My Shelf: status filter with no results offers a way back", user: "member", vp: "mobile", path: "/en/learning/shelf", run: async (t) => {
     await t.ba("choose Done", () => t.page.getByRole("link", { name: /^done/i }).first().click(), async () => { await t.page.waitForURL(/status=done/); t.expect(await t.page.getByRole("link", { name: /clear filters/i }).count() === 1, "Clear filters offered"); });
     await t.ba("Clear filters", () => t.page.getByRole("link", { name: /clear filters/i }).click(), async () => { await t.page.waitForURL((u) => !u.search.includes("status")); await t.page.waitForTimeout(500); t.expect(await t.page.getByRole("button", { name: /^remove$/i }).count() === 3, "all three items back"); }); } },
+  { id: "NAV-WIDTH", title: "Header: the signed-in menu fits laptop and desktop widths in all four languages", user: "member", vp: "desktop", path: "/en/browse", run: async (t) => {
+    const over = [];
+    await t.step("measure 1280 to 1680 in en, he, fr, es", async () => {
+      for (const l of ["en", "he", "fr", "es"]) {
+        await t.page.goto(t.base + "/" + l + "/browse"); await t.page.locator(".nav-bar-row button").first().waitFor({ state: "attached" }); await t.page.waitForTimeout(900);
+        for (const w of [1280, 1300, 1320, 1366, 1440, 1536, 1580, 1680]) {
+          await t.page.setViewportSize({ width: w, height: 800 }); await t.page.waitForTimeout(120);
+          const px = await t.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+          if (px > 0) over.push(l + "@" + w + ":" + px);
+        }
+      }
+      t.expect(over.length === 0, over.length ? "sideways scroll " + over.join(" ") : "no sideways scroll at any width");
+    }); } },
   { id: "SUSPENDED-GATE", title: "Access control: a suspended member opens Requests", user: "suspended", vp: "desktop", path: null, run: async (t) => {
     await t.ba("open /en/requests as suspended", () => t.page.goto(t.base + "/en/requests"), async () => { await t.page.waitForTimeout(600); t.expect(/suspend/.test(lc(await t.page.locator("body").innerText())), "suspension notice shown"); }); } },
 ];
