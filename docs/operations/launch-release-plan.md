@@ -1,12 +1,12 @@
 # Consolidated launch release plan (release-next -> main)
 
-Target: Thursday 24 Dec 2026 (Friday contingency). Owner: the audit thread (release owner); Cloud deploy-workflow thread prepared this plan. A deploy still needs Zalman's explicit release go, and the Vercel hold in RELEASE-QUEUE.md must be lifted first. No paid upgrade.
+Target: Thursday 24 Dec 2026 (Friday contingency). Owner: the audit thread (release owner); Cloud deploy-workflow thread prepared this plan. A deploy still needs Zalman's explicit release go, Vercel is already on Pro (confirmed 24 Dec), so the Hobby limits no longer constrain this release; the explicit release go is the remaining gate. Aligned with LAUNCH-SPRINT-01 (zalmanb38/chavrusa-coordination Issue #6).
 
 State when written (24 Dec 04:00 UTC): `release-next` is 89 commits / 196 files ahead of `main`. Open PRs against release-next: #278 admin logins without profile, #263 mobile safe areas/back button, #240 DRAFT migrations 0084/0085 (needs-migration, not releasable until approved and applied).
 
 ## Before opening the release PR
 1. Freeze: announce in RELEASE-QUEUE.md (no new merges into `release-next` except fixes found in verification).
-2. Fix known red: `scripts/test-library-duplicate-tool.mjs` (hebrewbooks pair) must pass on release-next.
+2. Known red `scripts/test-library-duplicate-tool.mjs` fixed (Windows path in the test; `fileURLToPath`). Re-run on the final head.
 3. Migrations: list every migration included; each must be applied and recorded in production (0083 and 0086 done; confirm 0084/0085/0087/0088 are NOT required by included code, or hold the PRs that need them). Code that needs an unapplied migration must not ship.
 4. Build env: `LEARNING_CENTER` present in the Vercel build environment (check existence only, never print values); activation flags stay OFF unless Zalman set them.
 5. Local gate: `npm ci && npm test && npm run verify` on the release-next head, plus the `scripts/browser-*` synthetic checks that run locally (no hosted browser load).
