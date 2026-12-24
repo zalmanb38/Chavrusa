@@ -401,7 +401,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
           ) : null}
           </div>
           {lc && saveLabels ? (
-            <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+            <div className="flex max-w-full flex-wrap items-center justify-center gap-2 sm:shrink-0 sm:justify-end">
               <SaveControl variant="hero" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
               {bookmarkScope && lc.signedIn ? (
                 <SaveControl variant="hero" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />

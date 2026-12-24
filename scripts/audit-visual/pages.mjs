@@ -62,6 +62,7 @@ export const PAGES = [
   { id: "LIB-RES-STANDALONE", path: "/library/resources?scope=standalone", user: "anon" },
   { id: "LIB-DIRECTORY", path: "/library/directory", user: "anon" },
   { id: "LIB-WORK-BAVLI-SAVE", path: "/library/W0041-talmud-bavli-brachos?ref=2a", user: "member" },
+  { id: "LIB-WORK-BAVLI-UNSAVED", path: "/library/W0041-talmud-bavli-brachos?daf=3&amud=a", user: "member", key: true },
   { id: "ADM-DASH", path: "/admin", user: "admin", key: true },
   { id: "ADM-USERS", path: "/admin/users", user: "admin" },
   { id: "ADM-USER-DETAIL", path: "/admin/profiles/00000000-0000-4000-8000-000000000002", user: "admin" },
