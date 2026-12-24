@@ -1,0 +1,664 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M13-0001",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/3305869/jewish/The-Tzemach-Tzedek-and-the-Jewish-Philosophic-Tradition.htm",
+   "title": "Sefer HaChakirah: the Tzemach Tzedek and Jewish philosophy, with Dr. Naftali Loewenthal",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0806",
+     "relationship": "related_material",
+     "referenceLabel": "Overview of the Sefer"
+    }
+   ],
+   "order": 99301
+  },
+  {
+   "id": "TMP-M13-0002",
+   "url": "https://outorah.org/p/117954/",
+   "title": "Seder Olam Rabbah and Zuta: a short overview with Dr. Henry Abramson",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0904",
+     "relationship": "related_material",
+     "referenceLabel": "Short overview"
+    },
+    {
+     "workId": "W0905",
+     "relationship": "related_material",
+     "referenceLabel": "Short overview"
+    }
+   ],
+   "order": 99302
+  },
+  {
+   "id": "TMP-M13-0003",
+   "url": "https://outorah.org/p/44745/",
+   "title": "The Shelah on Parshas Chayei Sarah with Rabbi Daniel Glatstein",
+   "provider": "OU Torah",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0953",
+     "relationship": "related_material",
+     "referenceLabel": "Chayei Sarah"
+    }
+   ],
+   "order": 99303
+  },
+  {
+   "id": "TMP-M13-0004",
+   "url": "https://outorah.org/p/84053/",
+   "title": "The Shelah on the power of speech with Rabbi Daniel Glatstein",
+   "provider": "OU Torah",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0953",
+     "relationship": "related_material",
+     "referenceLabel": "The power of speech"
+    }
+   ],
+   "order": 99304
+  },
+  {
+   "id": "TMP-M13-0005",
+   "url": "https://www.youtube.com/watch?v=V3y6gUT9NLo",
+   "title": "The Alter Rebbe's Seder Mechiras Chametz, part 1, with Rabbi Sholom Ber Shuchat",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0812",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1"
+    }
+   ],
+   "order": 99305
+  },
+  {
+   "id": "TMP-M13-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1670169956?i=1000611203287",
+   "title": "The Alter Rebbe's Seder Mechiras Chametz, part 2a, with Rabbi Sholom Ber Shuchat",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0812",
+     "relationship": "related_material",
+     "referenceLabel": "Part 2a"
+    }
+   ],
+   "order": 99306
+  },
+  {
+   "id": "TMP-M13-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1670169956?i=1000611203307",
+   "title": "The Alter Rebbe's Seder Mechiras Chametz, part 2b, with Rabbi Sholom Ber Shuchat",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0812",
+     "relationship": "related_material",
+     "referenceLabel": "Part 2b"
+    }
+   ],
+   "order": 99307
+  },
+  {
+   "id": "TMP-M13-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1670169956?i=1000611202152",
+   "title": "The Alter Rebbe's Seder Mechiras Chametz, part 3, with Rabbi Sholom Ber Shuchat",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0812",
+     "relationship": "related_material",
+     "referenceLabel": "Part 3"
+    }
+   ],
+   "order": 99308
+  },
+  {
+   "id": "TMP-M13-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1670169956?i=1000598304802",
+   "title": "Piskei Dinim of the Tzemach Tzedek on Hilchos Niddah, siman 189, with Rabbi Sholom Ber Shuchat",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0155",
+     "relationship": "related_material",
+     "referenceLabel": "Yoreh Deah, siman 189"
+    }
+   ],
+   "order": 99309
+  },
+  {
+   "id": "TMP-M13-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1670169956?i=1000598304709",
+   "title": "Piskei Dinim and responsa of the Tzemach Tzedek on tolaim, with Rabbi Sholom Ber Shuchat",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0155",
+     "relationship": "related_material",
+     "referenceLabel": "Laws of tolaim"
+    }
+   ],
+   "order": 99310
+  },
+  {
+   "id": "TMP-M13-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000579824112",
+   "title": "Selichos and their history with Rabbi Dr. Jacob J. Schacter (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0759",
+     "relationship": "related_material",
+     "referenceLabel": "General introduction to Selichos"
+    }
+   ],
+   "order": 99311
+  },
+  {
+   "id": "TMP-M13-0012",
+   "url": "https://www.youtube.com/watch?v=Bgafl6HOaA0",
+   "title": "The Mitteler Rebbe's foundational Sefarim, with Rabbi Naftali Loewenthal",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0144",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    },
+    {
+     "workId": "W0146",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    },
+    {
+     "workId": "W0802",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 99312
+  },
+  {
+   "id": "TMP-M13-0013",
+   "url": "https://www.youtube.com/watch?v=Ha5cWxnkOvg",
+   "title": "The Torah of the Mitteler Rebbe: a survey with Rabbi Asher Farkash",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0805",
+     "relationship": "related_material",
+     "referenceLabel": "General survey"
+    }
+   ],
+   "order": 99313
+  },
+  {
+   "id": "TMP-M13-0014",
+   "url": "https://www.youtube.com/watch?v=gPLW2dk5QD8",
+   "title": "The maamar Shuva Yisrael 5578 of the Mitteler Rebbe with Rabbi Menachem Dobruskin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0805",
+     "relationship": "related_material",
+     "referenceLabel": "Shuva Yisrael 5578"
+    }
+   ],
+   "order": 99314
+  },
+  {
+   "id": "TMP-M13-0015",
+   "url": "https://www.youtube.com/playlist?list=PLmvcr0z-BN1RcNsiEAv8QbpueAQAqLBxN",
+   "title": "Derech Mitzvosecha with Rabbi Yosef Klein",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0152",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99315
+  },
+  {
+   "id": "TMP-M13-0016",
+   "url": "https://www.youtube.com/playlist?list=PLe82LneyjC2Q",
+   "title": "Derech Mitzvosecha: Achdus Hashem with Rabbi Naftali Erlanger",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0152",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99316
+  },
+  {
+   "id": "TMP-M13-0017",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/1390249/jewish/Chassidic-Discourse-on-Repentance.htm",
+   "title": "Derech Mitzvosecha: Mitzvas Viduy uTeshuvah with Rabbi Shais Taub",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0152",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99317
+  },
+  {
+   "id": "TMP-M13-0018",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/1339117/jewish/Chassidic-Discourse-on-Refining-the-Inner-Animal.htm",
+   "title": "Likkutei Torah: the maamar Adam Ki Yakriv with Rabbi Nissan Dovid Dubov",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0142",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99318
+  },
+  {
+   "id": "TMP-M13-0019",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/1402434/jewish/Learning-Torah-Ohr.htm",
+   "title": "Torah Or, advanced classes, with Rabbi Zalman Kaplan",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0141",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99319
+  },
+  {
+   "id": "TMP-M13-0020",
+   "url": "https://www.youtube.com/playlist?list=PLXpUGeb0VDjc",
+   "title": "Torah Or with Rabbi Lima Wilhelm",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0141",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99320
+  },
+  {
+   "id": "TMP-M13-0021",
+   "url": "https://www.youtube.com/playlist?list=PLUB9GAtEJPck",
+   "title": "Hemshech Samech Vov with Rabbi Shmuel Presman",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0159",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99321
+  },
+  {
+   "id": "TMP-M13-0022",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/2589274/jewish/Maamar-Samach-Vav-Vayolech-Havayah.htm",
+   "title": "Hemshech Samech Vov: the maamar Vayolech Havayah with Rabbi Binyomin Bitton",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0159",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99322
+  },
+  {
+   "id": "TMP-M13-0023",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/1404968/jewish/Maamar-Basi-LeGani-5710.htm",
+   "title": "Basi LeGani 5710 of the Frierdiker Rebbe with Rabbi Nissan Dovid Dubov",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99323
+  },
+  {
+   "id": "TMP-M13-0024",
+   "url": "https://www.chabad.org/library/article_cdo/aid/97823/jewish/Reishit-Goyim-Amalek.htm",
+   "title": "The maamar Reishis Goyim Amalek 5680 of the Frierdiker Rebbe, in English",
+   "provider": "Chabad.org",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Reishis Goyim Amalek 5680"
+    }
+   ],
+   "order": 99324
+  },
+  {
+   "id": "TMP-M13-0025",
+   "url": "https://www.chabad.org/library/article_cdo/aid/2330428/jewish/Mastery-Over-Self.htm",
+   "title": "Mastery Over Self: the maamarim Ki Imcha HaSelichah and Ani Ledodi 5709, in English",
+   "provider": "Chabad.org",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Ki Imcha HaSelichah and Ani Ledodi 5709"
+    }
+   ],
+   "order": 99325
+  },
+  {
+   "id": "TMP-M13-0026",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/2475233/jewish/Maamar-Veatah-Tetzaveh.htm",
+   "title": "The maamar Veatah Tetzaveh of the Rebbe with Rabbi Yehoshua B. Gordon",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99326
+  },
+  {
+   "id": "TMP-M13-0027",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/2543542/jewish/As-in-the-Days-of-Your-Exodus.htm",
+   "title": "The maamar Kimei Tzeischa 5712 of the Rebbe with Rabbi Tzvi Freeman",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99327
+  },
+  {
+   "id": "TMP-M13-0028",
+   "url": "https://www.chabad.org/multimedia/video_cdo/aid/4861423/jewish/Chassidic-Discourse-on-Resurrection.htm",
+   "title": "The maamar Lehavin Inyan Techiyas HaMeisim 5746 of the Rebbe with Rabbi Ari Shishler",
+   "provider": "Chabad.org",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99328
+  },
+  {
+   "id": "TMP-M13-0029",
+   "url": "https://podcasts.apple.com/us/podcast/id1521182392?i=1000713276307",
+   "title": "The Reshimos and the reshimah on Meisei Midbar, with Rabbi Asher Farkash",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0175",
+     "relationship": "related_material",
+     "referenceLabel": "Background, and Meisei Midbar"
+    }
+   ],
+   "order": 99329
+  },
+  {
+   "id": "TMP-M13-0030",
+   "url": "https://podcasts.apple.com/us/podcast/id1521182392?i=1000543627524",
+   "title": "Reshimos, booklet 1, Chanukah 5700, with Rabbi Asher Farkash",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0175",
+     "relationship": "related_material",
+     "referenceLabel": "Booklet 1, Chanukah 5700"
+    }
+   ],
+   "order": 99330
+  },
+  {
+   "id": "TMP-M13-0031",
+   "url": "https://podcasts.apple.com/us/podcast/id1521182392?i=1000587036041",
+   "title": "Inyana Shel Toras HaChassidus, part 1, with Rabbi Asher Farkash",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0809",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1 of 12"
+    }
+   ],
+   "order": 99331
+  },
+  {
+   "id": "TMP-M13-0032",
+   "url": "https://podcasts.apple.com/us/podcast/id1670169956?i=1000598304761",
+   "title": "Newly found sections of Shulchan Aruch Harav, with Rabbi Avraham Alashvili",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0143",
+     "relationship": "related_material",
+     "referenceLabel": "Sections found in manuscript"
+    }
+   ],
+   "order": 99332
+  },
+  {
+   "id": "TMP-M13-0033",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000766064563",
+   "title": "Introduction to the Zohar with Rabbi Joey Rosenfeld (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0202",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction to the Sefer"
+    }
+   ],
+   "order": 99333
+  },
+  {
+   "id": "TMP-M13-0034",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000688188123",
+   "title": "The reception of the Zohar, part 1, with J.J. Kimche (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0202",
+     "relationship": "related_material",
+     "referenceLabel": "History, part 1 of 5"
+    }
+   ],
+   "order": 99334
+  },
+  {
+   "id": "TMP-M13-0035",
+   "url": "https://podcasts.apple.com/us/podcast/id1865760546?i=1000743450758",
+   "title": "The introductions to Sefer HaChinuch and Minchas Chinuch with Rabbi Itiel Sofer",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0900",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 99335
+  },
+  {
+   "id": "TMP-M13-0036",
+   "url": "https://podcasts.apple.com/us/podcast/id1865760546?i=1000754880505",
+   "title": "The introductions of the Bach and Aruch Hashulchan with Rabbi Itiel Sofer",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0181",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 99336
+  },
+  {
+   "id": "TMP-M13-0037",
+   "url": "https://podcasts.apple.com/us/podcast/id1865760546?i=1000774722837",
+   "title": "The introduction to the Tur with Rabbi Itiel Sofer",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0182",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 99337
+  },
+  {
+   "id": "TMP-M13-0038",
+   "url": "https://podcasts.apple.com/us/podcast/id1865760546?i=1000766074178",
+   "title": "Rabbi Chaim Vital's introduction to Etz Chaim with Rabbi Itiel Sofer",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0919",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 99338
+  },
+  {
+   "id": "TMP-M13-0039",
+   "url": "https://podcasts.apple.com/us/podcast/id1849156813?i=1000737064867",
+   "title": "Shaar HaKavanos, Krias Shema, derush 6, with Rabbi Eliyahu Chalimi",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0944",
+     "relationship": "related_material",
+     "referenceLabel": "Krias Shema, derush 6"
+    }
+   ],
+   "order": 99339
+  },
+  {
+   "id": "TMP-M13-0040",
+   "url": "https://www.youtube.com/watch?v=mSR4wEG9TRE",
+   "title": "Shem MiShmuel on Parshas Pekudei with Rabbi Eli Sheinfeld",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0933",
+     "relationship": "related_material",
+     "referenceLabel": "Pekudei"
+    }
+   ],
+   "order": 99340
+  },
+  {
+   "id": "TMP-M13-0041",
+   "url": "https://podcasts.apple.com/us/podcast/id1848692463?i=1000733551619",
+   "title": "The Rebbe of Piaseczna, author of Esh Kodesh, part 1, with Rav Shlomo Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0941",
+     "relationship": "related_material",
+     "referenceLabel": "About the author, part 1 of 7"
+    }
+   ],
+   "order": 99341
+  }
+ ]
+}

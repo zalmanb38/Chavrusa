@@ -1,0 +1,547 @@
+[
+ {
+  "id": "TMP-M13-0001",
+  "works": [
+   {
+    "workId": "W0806",
+    "work": "Sefer HaChakirah"
+   }
+  ],
+  "teacher": "Dr. Naftali (Tali) Loewenthal",
+  "coverage": "40 minutes, an overview of the Sefer. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0002",
+  "works": [
+   {
+    "workId": "W0904",
+    "work": "Seder Olam Rabbah"
+   },
+   {
+    "workId": "W0905",
+    "work": "Seder Olam Zutta"
+   }
+  ],
+  "teacher": "Dr. Henry Abramson",
+  "coverage": "About 3 minutes, an overview given for Yevamos 82.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0003",
+  "works": [
+   {
+    "workId": "W0953",
+    "work": "Shenei Luchos HaBris"
+   }
+  ],
+  "teacher": "Rabbi Daniel Glatstein",
+  "coverage": "55 minutes, one shiur.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0004",
+  "works": [
+   {
+    "workId": "W0953",
+    "work": "Shenei Luchos HaBris"
+   }
+  ],
+  "teacher": "Rabbi Daniel Glatstein",
+  "coverage": "30 minutes, one shiur.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0005",
+  "works": [
+   {
+    "workId": "W0812",
+    "work": "Seder Mechiras Chametz Lefi Takanas Rabbosainu"
+   }
+  ],
+  "teacher": "Rabbi Sholom Ber Shuchat",
+  "coverage": "61 minutes: the seder hamechirah, She'eris Yehudah siman 11, and the sale of 5690.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0006",
+  "works": [
+   {
+    "workId": "W0812",
+    "work": "Seder Mechiras Chametz Lefi Takanas Rabbosainu"
+   }
+  ],
+  "teacher": "Rabbi Sholom Ber Shuchat. The episode page does not name him; other notices of the shiur do.",
+  "coverage": "64 minutes: the kinyanim, with the Tzemach Tzedek.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0007",
+  "works": [
+   {
+    "workId": "W0812",
+    "work": "Seder Mechiras Chametz Lefi Takanas Rabbosainu"
+   }
+  ],
+  "teacher": "Rabbi Sholom Ber Shuchat, as for part 2a",
+  "coverage": "55 minutes: handing over keys and listing the rooms.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0008",
+  "works": [
+   {
+    "workId": "W0812",
+    "work": "Seder Mechiras Chametz Lefi Takanas Rabbosainu"
+   }
+  ],
+  "teacher": "Rabbi Sholom Ber Shuchat, as for part 2a",
+  "coverage": "55 minutes: selling a chametz business.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0009",
+  "works": [
+   {
+    "workId": "W0155",
+    "work": "Piskei Dinim"
+   }
+  ],
+  "teacher": "Rabbi Sholom Ber Shuchat",
+  "coverage": "47 minutes, lesson 5 of a Hilchos Niddah series. Learns the Alter Rebbe together with Piskei Dinim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0010",
+  "works": [
+   {
+    "workId": "W0155",
+    "work": "Piskei Dinim"
+   }
+  ],
+  "teacher": "Rabbi Sholom Ber Shuchat",
+  "coverage": "46 minutes, one shiur.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0011",
+  "works": [
+   {
+    "workId": "W0759",
+    "work": "Selichos Nusach Polin"
+   }
+  ],
+  "teacher": "Rabbi Dr. Jacob J. Schacter",
+  "coverage": "61 minutes, a conversation on Selichos in general and on his edition. The nusach is not stated.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0012",
+  "works": [
+   {
+    "workId": "W0144",
+    "work": "Siddur Im Dach"
+   },
+   {
+    "workId": "W0146",
+    "work": "Shaarei Orah — Mitteler Rebbe"
+   },
+   {
+    "workId": "W0802",
+    "work": "Ner Mitzvah V’Torah Or"
+   }
+  ],
+  "teacher": "Rabbi Naftali Loewenthal",
+  "coverage": "33 minutes, an interview on Shaar HaYichud, Shaarei Orah and Siddur Im Dach. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0013",
+  "works": [
+   {
+    "workId": "W0805",
+    "work": "Maamarei Admor HaEmtzai"
+   }
+  ],
+  "teacher": "Rabbi Asher Farkash",
+  "coverage": "37 minutes, a general survey.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0014",
+  "works": [
+   {
+    "workId": "W0805",
+    "work": "Maamarei Admor HaEmtzai"
+   }
+  ],
+  "teacher": "Rabbi Menachem Dobruskin",
+  "coverage": "19 minutes, one class.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0015",
+  "works": [
+   {
+    "workId": "W0152",
+    "work": "Derech Mitzvosecha"
+   }
+  ],
+  "teacher": "Rabbi Yosef Klein",
+  "coverage": "30 videos on selected mitzvos, among them tzitzis, ahavas Yisrael, masa haaron and Shoresh Mitzvas HaTefillah.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0016",
+  "works": [
+   {
+    "workId": "W0152",
+    "work": "Derech Mitzvosecha"
+   }
+  ],
+  "teacher": "Rabbi Naftali Erlanger",
+  "coverage": "7 videos on this one mitzvah.",
+  "spokenLanguage": "unverified",
+  "check": "part 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0017",
+  "works": [
+   {
+    "workId": "W0152",
+    "work": "Derech Mitzvosecha"
+   }
+  ],
+  "teacher": "Rabbi Shais Taub",
+  "coverage": "15 lessons on this one mitzvah.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0018",
+  "works": [
+   {
+    "workId": "W0142",
+    "work": "Likkutei Torah"
+   }
+  ],
+  "teacher": "Rabbi Nissan Dovid Dubov",
+  "coverage": "6 lessons on this one maamar. The page of R0311, his audio series, does not list it.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0019",
+  "works": [
+   {
+    "workId": "W0141",
+    "work": "Torah Or"
+   }
+  ],
+  "teacher": "Rabbi Zalman Kaplan",
+  "coverage": "51 lessons on 11 parshiyos: Noach, Lech Lecha, Vayeira, Chayei Sarah, Vayeitzei, Vayeishev, Mikeitz, Vayigash, Shemos, Vaeira and Beshalach.",
+  "spokenLanguage": "unverified",
+  "check": "one lesson played (Beshalach, part 4), 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0020",
+  "works": [
+   {
+    "workId": "W0141",
+    "work": "Torah Or"
+   }
+  ],
+  "teacher": "Rabbi Lima Wilhelm",
+  "coverage": "11 videos. The playlist name also mentions Likkutei Torah, but the lessons seen are Torah Or, Bereishis to Vayechi.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0021",
+  "works": [
+   {
+    "workId": "W0159",
+    "work": "Hemshech Samech Vov"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Presman",
+  "coverage": "7 videos: Yom Tov shel Rosh Hashanah, parts 1 to 5, and Ki Savou, parts 1 and 2.",
+  "spokenLanguage": "unverified",
+  "check": "part 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0022",
+  "works": [
+   {
+    "workId": "W0159",
+    "work": "Hemshech Samech Vov"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Bitton",
+  "coverage": "13 lessons on this one maamar, marked advanced.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0023",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Nissan Dovid Dubov",
+  "coverage": "5 lessons on this one maamar.",
+  "spokenLanguage": "unverified",
+  "check": "part 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0024",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Translation in the Sichos In English collection",
+  "coverage": "Foreword and four chapters.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and read, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0025",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Translated by Eli Touger and Sholom B. Wineberg",
+  "coverage": "Two maamarim, at least 7 sections.",
+  "spokenLanguage": "unverified",
+  "check": "contents page opened, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0026",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yehoshua B. Gordon",
+  "coverage": "3 lessons on this one maamar.",
+  "spokenLanguage": "unverified",
+  "check": "part 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0027",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Tzvi Freeman",
+  "coverage": "4 lessons on this one maamar.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0028",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Ari Shishler",
+  "coverage": "6 classes on this one maamar.",
+  "spokenLanguage": "unverified",
+  "check": "class 1 played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0029",
+  "works": [
+   {
+    "workId": "W0175",
+    "work": "Reshimos"
+   }
+  ],
+  "teacher": "Rabbi Asher Farkash",
+  "coverage": "22 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0030",
+  "works": [
+   {
+    "workId": "W0175",
+    "work": "Reshimos"
+   }
+  ],
+  "teacher": "Rabbi Asher Farkash",
+  "coverage": "40 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0031",
+  "works": [
+   {
+    "workId": "W0809",
+    "work": "Inyana Shel Toras HaChassidus"
+   }
+  ],
+  "teacher": "Rabbi Asher Farkash",
+  "coverage": "39 minutes. The other parts are in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0032",
+  "works": [
+   {
+    "workId": "W0143",
+    "work": "Shulchan Aruch Harav"
+   }
+  ],
+  "teacher": "Rabbi Avraham Alashvili",
+  "coverage": "69 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0033",
+  "works": [
+   {
+    "workId": "W0202",
+    "work": "Zohar"
+   }
+  ],
+  "teacher": "Rabbi Joey Rosenfeld",
+  "coverage": "22 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0034",
+  "works": [
+   {
+    "workId": "W0202",
+    "work": "Zohar"
+   }
+  ],
+  "teacher": "J.J. Kimche",
+  "coverage": "76 minutes, on history. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0035",
+  "works": [
+   {
+    "workId": "W0900",
+    "work": "Sefer HaChinuch"
+   }
+  ],
+  "teacher": "Rabbi Itiel Sofer, Yeshivat Kerem B'Yavneh",
+  "coverage": "43 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0036",
+  "works": [
+   {
+    "workId": "W0181",
+    "work": "Aruch Hashulchan"
+   }
+  ],
+  "teacher": "Rabbi Itiel Sofer",
+  "coverage": "48 minutes. Aruch Hashulchan is one of two introductions learned.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0037",
+  "works": [
+   {
+    "workId": "W0182",
+    "work": "Tur"
+   }
+  ],
+  "teacher": "Rabbi Itiel Sofer",
+  "coverage": "44 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0038",
+  "works": [
+   {
+    "workId": "W0919",
+    "work": "Etz Chaim (Arizal)"
+   }
+  ],
+  "teacher": "Rabbi Itiel Sofer",
+  "coverage": "45 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0039",
+  "works": [
+   {
+    "workId": "W0944",
+    "work": "Shaar HaKavanos"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Chalimi",
+  "coverage": "126 minutes, one lesson of a long series.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0040",
+  "works": [
+   {
+    "workId": "W0933",
+    "work": "Shem MiShmuel"
+   }
+  ],
+  "teacher": "Rabbi Eli Sheinfeld",
+  "coverage": "10 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ },
+ {
+  "id": "TMP-M13-0041",
+  "works": [
+   {
+    "workId": "W0941",
+    "work": "Esh Kodesh"
+   }
+  ],
+  "teacher": "Rav Shlomo Katz",
+  "coverage": "84 minutes, on the Rebbe and his teachings. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-23"
+ }
+]
