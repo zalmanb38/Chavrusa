@@ -1,0 +1,97 @@
+[
+ {
+  "id": "TMP-M21-0001",
+  "works": [
+   {
+    "workId": "W0906",
+    "work": "Tanna DeVei Eliyahu Rabbah"
+   }
+  ],
+  "teacher": "Rabbi Shimon Tubul",
+  "coverage": "21 minutes. The series runs to at least lesson 108, perek 30. Channel: Yeshivat Benayahu ben Yehoyada.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M21-0002",
+  "works": [
+   {
+    "workId": "W0907",
+    "work": "Tanna DeVei Eliyahu Zuta"
+   }
+  ],
+  "teacher": "Rabbi Shimon Tubul",
+  "coverage": "21 minutes. The series runs to at least lesson 39, perek 25. The channel is named HaRav Yaakov.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M21-0003",
+  "works": [
+   {
+    "workId": "W0325",
+    "work": "Sefer Yetzirah"
+   }
+  ],
+  "teacher": "Rabbi Michael Shoshan",
+  "coverage": "28 minutes. More than 200 lessons on Sefer Yetzirah in the podcast. This lesson opens a supplement of sections missing from the main series; the podcast does not include the start of the main series.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M21-0004",
+  "works": [
+   {
+    "workId": "W0203",
+    "work": "Tikkunei Zohar"
+   },
+   {
+    "workId": "W0943",
+    "work": "Shaar HaGilgulim"
+   }
+  ],
+  "teacher": "Rabbi Shimon Yaakov Dahan",
+  "coverage": "68 minutes. One class on both sefarim. The podcast has Tikkunei Zohar lessons to 24 and Shaar HaGilgulim lessons 36 to 92.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M21-0005",
+  "works": [
+   {
+    "workId": "W0204",
+    "work": "Tzavaas Harivash"
+   }
+  ],
+  "teacher": "Rav Shagar",
+  "coverage": "59 minutes. One lesson in a 7-lesson series on tefillah in Chassidus.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M21-0006",
+  "works": [
+   {
+    "workId": "W0927",
+    "work": "Kedushas Levi"
+   }
+  ],
+  "teacher": "Rabbi Chaim Wolfson",
+  "coverage": "13 minutes. From a weekly series on his teachings, 11 lessons from Bereishis to Vayigash. The titles name the author, not the sefer.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M21-0007",
+  "works": [
+   {
+    "workId": "W0369",
+    "work": "Gevuros Hashem"
+   }
+  ],
+  "teacher": "Rabbi David Turner",
+  "coverage": "50 minutes. 20 lessons, reaching perek 22. From Yeshivat Maaleh Eliyahu.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

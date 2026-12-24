@@ -1,0 +1,122 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M21-0001",
+   "url": "https://www.youtube.com/watch?v=AulW0SgpNb4",
+   "title": "Tanna DeVei Eliyahu Rabbah with Rabbi Shimon Tubul (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0906",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1, lesson 1"
+    }
+   ],
+   "order": 100101
+  },
+  {
+   "id": "TMP-M21-0002",
+   "url": "https://www.youtube.com/watch?v=o6FdluPS-sI",
+   "title": "Tanna DeVei Eliyahu Zuta with Rabbi Shimon Tubul (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0907",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1, lesson 1"
+    }
+   ],
+   "order": 100102
+  },
+  {
+   "id": "TMP-M21-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1834157595?i=1000772678055",
+   "title": "Sefer Yetzirah with the commentary Yotzer HaMeoros, with Rabbi Michael Shoshan (supplementary lesson 1)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0325",
+     "relationship": "related_material",
+     "referenceLabel": "Supplementary lesson 1"
+    }
+   ],
+   "order": 100103
+  },
+  {
+   "id": "TMP-M21-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1828291886?i=1000784395634",
+   "title": "Tikkunei Zohar, lesson 3, and Shaar HaGilgulim, lesson 81, with Rabbi Shimon Yaakov Dahan",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0203",
+     "relationship": "related_material",
+     "referenceLabel": "Tikkunei Zohar 3; Shaar HaGilgulim 81"
+    },
+    {
+     "workId": "W0943",
+     "relationship": "related_material",
+     "referenceLabel": "Tikkunei Zohar 3; Shaar HaGilgulim 81"
+    }
+   ],
+   "order": 100104
+  },
+  {
+   "id": "TMP-M21-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1665939952?i=1000594963110",
+   "title": "Tefillah in Tzavaas HaRivash with Rav Shagar",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0204",
+     "relationship": "related_material",
+     "referenceLabel": "On tefillah"
+    }
+   ],
+   "order": 100105
+  },
+  {
+   "id": "TMP-M21-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1589405755?i=1000801505408",
+   "title": "Rabbi Levi Yitzchak of Berditchev on Parshas Toldos, with Rabbi Chaim Wolfson (Yeshivat Hesder Yerucham)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0927",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Toldos"
+    }
+   ],
+   "order": 100106
+  },
+  {
+   "id": "TMP-M21-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1896814644?i=1000769620840",
+   "title": "Gevuros Hashem with Rabbi David Turner (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0369",
+     "relationship": "related_material",
+     "referenceLabel": "First hakdamah, lesson 1"
+    }
+   ],
+   "order": 100107
+  }
+ ]
+}
