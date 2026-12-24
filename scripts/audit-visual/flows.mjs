@@ -16,6 +16,25 @@ export const FLOWS = [
   { id: "LANG-SWITCH-HE", title: "Switch language to Hebrew (RTL)", user: "anon", vp: "desktop", path: "/en/about", run: async (t) => {
     await t.ba("open language menu", () => t.page.getByRole("button", { name: /language/i }).click());
     await t.ba("choose Hebrew", () => t.page.getByText("עברית").first().click(), async () => { await t.page.waitForURL(/\/he\//, { timeout: 8000 }); t.expect(await t.page.evaluate(() => document.documentElement.dir) === "rtl", "html dir=rtl"); }); } },
+  { id: "LOGOUT-HOME", title: "Log out from the home page: header returns to signed-out at once", user: "member", vp: "desktop", path: "/en", run: async (t) => {
+    await t.page.waitForSelector("button:has-text('Log Out')", { timeout: 8000 });
+    await t.ba("click Log Out", () => t.page.getByRole("button", { name: /log out/i }).first().click(), async () => {
+      await t.page.waitForTimeout(2500);
+      t.expect(await t.page.getByRole("button", { name: /log out/i }).count() === 0, "no Log Out control remains");
+      t.expect(await t.page.getByRole("link", { name: /log in/i }).first().isVisible(), "Log In link is shown");
+      t.expect(!(await t.page.evaluate(() => document.cookie)).includes("sb-127-auth-token"), "auth cookie cleared");
+    }); } },
+  { id: "LOGOUT-BROWSE", title: "Log out from Browse: lands on a public page, signed-out header", user: "member", vp: "desktop", path: "/en/browse", run: async (t) => {
+    await t.page.waitForSelector("button:has-text('Log Out')", { timeout: 8000 });
+    await t.ba("click Log Out", () => t.page.getByRole("button", { name: /log out/i }).first().click(), async () => {
+      await t.page.waitForTimeout(3000);
+      t.expect(await t.page.getByRole("button", { name: /log out/i }).count() === 0, "no Log Out control remains");
+      t.expect(await t.page.getByRole("link", { name: /log in/i }).first().isVisible(), "Log In link is shown");
+    });
+    await t.ba("browser back does not reveal member content", () => t.page.goBack(), async () => {
+      await t.page.waitForTimeout(1500);
+      t.expect(await t.page.getByRole("button", { name: /log out/i }).count() === 0, "still signed out after back");
+    }); } },
   { id: "BROWSE-VIEWS", title: "Browse: Suggested, Map, List views", user: "member", vp: "desktop", path: "/en/browse", run: async (t) => {
     await t.ba("Suggested", () => t.page.getByRole("link", { name: "Suggested" }).click(), async () => { await t.page.waitForURL(/view=suggested/); });
     await t.ba("Map", () => t.page.getByRole("link", { name: "Map", exact: true }).click(), async () => { await t.page.waitForURL(/view=map/); await t.page.waitForSelector(".leaflet-container", { timeout: 8000 }).catch(() => {}); t.expect(await t.page.locator(".leaflet-container").count() > 0, "map container rendered (tiles are blocked offline)"); });
