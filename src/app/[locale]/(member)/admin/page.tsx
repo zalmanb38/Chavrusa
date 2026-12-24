@@ -4,8 +4,6 @@ import UserText from "@/components/UserText";
 import { Link } from "@/i18n/navigation";
 import { requireAdmin } from "@/lib/admin";
 import AdminTabs from "@/components/AdminTabs";
-import type { Metadata } from "next";
-import { SITE_NAME } from "@/lib/seo";
 
 interface DashboardStats {
   total_users: number;
@@ -72,16 +70,6 @@ function Figure({ value, label }: { value: number; label: string }) {
       </dd>
     </div>
   );
-}
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Nav" });
-  return { title: `${t("admin")} | ${SITE_NAME}`, robots: { index: false, follow: true } };
 }
 
 export default async function AdminDashboardPage({

@@ -630,7 +630,7 @@ export default function ProfileForm({
         </div>
       </fieldset>
 
-      <div className="grid gap-4 border-t border-border pt-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-3">
         <label className="flex flex-col gap-1.5 text-sm">
           {t("frequency")}
           <select
@@ -682,7 +682,7 @@ export default function ProfileForm({
 
       <label
         id={ANCHORS.blurb}
-        className="flex scroll-mt-20 flex-col gap-1.5 border-t border-border pt-4 text-sm"
+        className="flex scroll-mt-20 flex-col gap-1.5 text-sm"
       >
         {t("blurb")}
         <textarea
@@ -716,7 +716,7 @@ export default function ProfileForm({
         </div>
       </fieldset>
 
-      <div id={ANCHORS.location} className="scroll-mt-20 border-t border-border pt-4">
+      <div id={ANCHORS.location} className="scroll-mt-20">
         <LocationFields
           value={location}
           onChange={setLocation}
@@ -724,7 +724,7 @@ export default function ProfileForm({
         />
       </div>
 
-      <label className="flex flex-col gap-1.5 border-t border-border pt-4 text-sm">
+      <label className="flex flex-col gap-1.5 text-sm">
         {t("availability")}
         <textarea
           value={availability}
