@@ -1,0 +1,133 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M47-0001",
+   "url": "https://www.youtube.com/watch?v=ClISo-U0XII",
+   "title": "The Rebbe's Hadran on Shas, part 1, with Rabbi Moishe New (Montreal Torah Center)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1; Sefer HaSichos 5748, volume 2, page 645"
+    }
+   ],
+   "order": 102701
+  },
+  {
+   "id": "TMP-M47-0002",
+   "url": "https://www.youtube.com/watch?v=HnsmQ8ISaXg",
+   "title": "The Rebbe's Hadran on Maseches Shabbos, part 1, with Rabbi YY Jacobson",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1 of 2"
+    }
+   ],
+   "order": 102702
+  },
+  {
+   "id": "TMP-M47-0003",
+   "url": "https://www.youtube.com/watch?v=KK-sTO4nw4A",
+   "title": "The Rebbe's Hadran on Maseches Shabbos, part 2, with Rabbi YY Jacobson",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Part 2 of 2"
+    }
+   ],
+   "order": 102703
+  },
+  {
+   "id": "TMP-M47-0004",
+   "url": "https://www.youtube.com/watch?v=4EZUIiz3e_Y",
+   "title": "The Rebbe's siyum on Maseches Sheviis, with Rabbi YY Jacobson",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Likkutei Sichos, volume 17, Parshas Behar"
+    }
+   ],
+   "order": 102704
+  },
+  {
+   "id": "TMP-M47-0005",
+   "url": "https://www.youtube.com/watch?v=LZU-JI7KTMk",
+   "title": "The Hadran recited at a Siyum HaShas, led by Rabbi Nagel (Young Israel of Houston)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0771",
+     "relationship": "related_material",
+     "referenceLabel": "A recitation, about 3 minutes"
+    }
+   ],
+   "order": 102705
+  },
+  {
+   "id": "TMP-M47-0006",
+   "url": "https://www.youtube.com/watch?v=ikF7w1xwLmY",
+   "title": "A sicha of the Frierdiker Rebbe: the mem before and the mem after, with Rabbi Eliezer Zaklikovsky",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0166",
+     "relationship": "related_material",
+     "referenceLabel": "A short talk, about 4 minutes"
+    }
+   ],
+   "order": 102706
+  },
+  {
+   "id": "TMP-M47-0007",
+   "url": "https://www.youtube.com/watch?v=iQ8OGN7wXEo",
+   "title": "Gram kibbui on Shabbos and Yom Tov, with Rabbi Ovadia Yosef, grandson of the Rishon LeZion",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0791",
+     "relationship": "related_material",
+     "referenceLabel": "Orach Chaim 334:22-24 and 514; general halachah"
+    }
+   ],
+   "order": 102707
+  },
+  {
+   "id": "TMP-M47-0008",
+   "url": "https://www.youtube.com/watch?v=6b6jV00kPYY",
+   "title": "Gram kibbui: a shiur klali in Maseches Beitzah with Rabbi Moshe Lichtenstein (Yeshivat Har Etzion)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0791",
+     "relationship": "related_material",
+     "referenceLabel": "Gemara, Tosafos and grama on Shabbos; general halachah"
+    }
+   ],
+   "order": 102708
+  }
+ ]
+}

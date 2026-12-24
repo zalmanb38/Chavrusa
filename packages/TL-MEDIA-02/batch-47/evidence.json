@@ -1,0 +1,106 @@
+[
+ {
+  "id": "TMP-M47-0001",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi Moishe New",
+  "coverage": "One advanced class, 42 minutes. Part 2 was not found.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M47-0002",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi YY Jacobson",
+  "coverage": "One class, 88 minutes, on the Rebbe's hadran of Shabbos Parshas Shlach 5722.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M47-0003",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi YY Jacobson",
+  "coverage": "One class, 123 minutes, on the Rebbe's hadran of Shabbos Parshas Shlach 5722.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M47-0004",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi YY Jacobson",
+  "coverage": "One text-based class, 181 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M47-0005",
+  "works": [
+   {
+    "workId": "W0771",
+    "work": "Hadran"
+   }
+  ],
+  "teacher": "Rabbi Nagel",
+  "coverage": "One recording, 190 seconds, from February 20, 2010. The page gives only the surname.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M47-0006",
+  "works": [
+   {
+    "workId": "W0166",
+    "work": "Sefer Hasichos — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Eliezer Zaklikovsky",
+  "coverage": "One short talk, 235 seconds. The page does not say in which volume the sicha is printed.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M47-0007",
+  "works": [
+   {
+    "workId": "W0791",
+    "work": "Causing a Fire to Ignite or Extinguish on Shabbos"
+   }
+  ],
+  "teacher": "Rabbi Ovadia Yosef (son of Rabbi Yaakov Yosef)",
+  "coverage": "One shiur, 35 minutes. The teacher is the grandson of Rabbi Ovadia Yosef, the Rishon LeZion, and has the same name. General halachah; the page does not mention this kuntres. The shiur also covers erasing Hashem's name.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M47-0008",
+  "works": [
+   {
+    "workId": "W0791",
+    "work": "Causing a Fire to Ignite or Extinguish on Shabbos"
+   }
+  ],
+  "teacher": "Rabbi Moshe Lichtenstein",
+  "coverage": "One shiur, 107 minutes. The page does not mention this kuntres.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
