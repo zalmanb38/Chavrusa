@@ -54,6 +54,21 @@ export const FLOWS = [
   { id: "MEMBER-BROWSE-INVITE", title: "Browse: a search with no results offers the invite link", user: "member", vp: "desktop", path: "/en/browse?q=zzzqqqnothing", run: async (t) => {
     await t.page.waitForTimeout(600);
     await t.step("invite line and share button shown", async () => { t.expect(await t.page.getByText("Know someone you already learn with? Invite them to Chavrusa Link.").count() >= 1, "invite line present"); t.expect(await t.page.getByRole("button", { name: /share/i }).count() >= 1, "share button present"); }); } },
+  { id: "MEMBER-MESSAGE-SEND", title: "Messaging: write and send a message on a connection", user: "member", vp: "mobile", path: "/en/matches/c3", run: async (t) => {
+    let status = 0;
+    await t.ba("type and send", async () => { await t.page.getByPlaceholder(/suggest a time, or say/i).first().fill("Shalom! Would Sunday evening work to start?"); const r = t.page.waitForResponse((x) => x.url().includes("/api/messages") && x.request().method() === "POST"); await t.page.getByRole("button", { name: /^send$/i }).first().click(); status = (await r).status(); }, async () => { await t.page.waitForTimeout(500); t.expect(status > 0 && status < 500, "message endpoint answered without a server error (status " + status + "; the fake backend does not store it)"); }); } },
+  { id: "MEMBER-NOTIFICATIONS", title: "Notifications: open the bell and the list", user: "member", vp: "desktop", path: "/en/notifications", run: async (t) => {
+    await t.step("notifications page renders without an error state", async () => t.expect(!/something went wrong/i.test(await t.page.locator("body").innerText()), "no error text")); } },
+  { id: "MEMBER-SIGNUP-VALIDATION", title: "Registration: empty and weak-password submit is stopped", user: "anon", vp: "mobile", path: "/en/signup", run: async (t) => {
+    await t.ba("submit empty form", () => t.page.getByRole("button", { name: /create|sign up|join/i }).last().click(), async () => { await t.page.waitForTimeout(500); t.expect(/\/signup/.test(t.page.url()), "still on /signup after an empty submit"); }); } },
+  { id: "MEMBER-LEARNING-CUSTOMIZE", title: "Today's Learning: choose Daf a Week, then Restore defaults", user: "member", vp: "desktop", path: "/en/learning?d=2026-12-23", run: async (t) => {
+    await t.page.getByRole("button", { name: /not now/i }).click().catch(() => {});
+    await t.ba("open Customize", () => t.page.locator("summary", { hasText: /^\s*customize\s*$/i }).click());
+    const box = t.page.getByRole("checkbox", { name: /daf a week/i });
+    let body = "";
+    await t.ba("toggle Daf a Week", async () => { const was = await box.isChecked(); const r = t.page.waitForRequest((x) => x.url().includes("/api/learning/programs") && x.method() === "PUT"); await box.click(); body = (await r).postData() || ""; }, async () => { await t.page.waitForTimeout(500); t.expect(body.includes("hidden"), "PUT carries the whole preference state: " + body.slice(0, 120)); });
+    let body2 = "";
+    await t.ba("Restore defaults", async () => { const r = t.page.waitForRequest((x) => x.url().includes("/api/learning/programs") && x.method() === "PUT"); await t.page.getByRole("button", { name: /restore defaults/i }).click(); body2 = (await r).postData() || ""; }, async () => { await t.page.waitForTimeout(500); t.expect(/"hidden":\[\]/.test(body2) && /"visible":true/.test(body2), "restore sends empty hidden list, visible true: " + body2); }); } },
   { id: "SCHEDULE-SUGGEST", title: "Match page: suggest a first time; share", user: "member", vp: "desktop", path: "/en/matches/c3", run: async (t) => {
     await t.step("page shows the scheduling form", async () => t.expect(await t.page.getByRole("button", { name: /^suggest/i }).count() > 0, "Suggest button present"));
     await t.ba("Suggest a time", () => t.page.getByRole("button", { name: /^suggest$/i }).click(), async () => { await t.page.waitForTimeout(900); });

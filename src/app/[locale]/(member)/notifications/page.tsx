@@ -14,7 +14,7 @@ import { markActivityRead } from "./actions";
 
 export async function generateMetadata() {
   const t = await getTranslations("InAppNotifications");
-  return { title: t("title") };
+  return { title: t("title"), robots: { index: false, follow: true } };
 }
 
 // First-strong isolates keep a Latin name (or a time) from reordering a
