@@ -1,0 +1,1068 @@
+[
+ {
+  "id": "TMP-M16-0001",
+  "works": [
+   {
+    "workId": "W0040",
+    "work": "Mishnah Brachos"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "15 minutes. Page title: Berachos 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0002",
+  "works": [
+   {
+    "workId": "W0043",
+    "work": "Mishnah Demai"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "15 minutes. Page title: Demai 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0003",
+  "works": [
+   {
+    "workId": "W0044",
+    "work": "Mishnah Kilayim"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "4 minutes. Page title: Kilayim 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0004",
+  "works": [
+   {
+    "workId": "W0045",
+    "work": "Mishnah Sheviis"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "4 minutes. Page title: Sheviis 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0005",
+  "works": [
+   {
+    "workId": "W0046",
+    "work": "Mishnah Terumos"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "6 minutes. Page title: Terumos 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0006",
+  "works": [
+   {
+    "workId": "W0047",
+    "work": "Mishnah Maasros"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "6 minutes. Page title: Maasros 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0007",
+  "works": [
+   {
+    "workId": "W0048",
+    "work": "Mishnah Maaser Sheni"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "6 minutes. Page title: Maaser Sheni 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0008",
+  "works": [
+   {
+    "workId": "W0049",
+    "work": "Mishnah Challah"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "7 minutes. Page title: Challah 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0009",
+  "works": [
+   {
+    "workId": "W0050",
+    "work": "Mishnah Orlah"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "3 minutes. Page title: Orlah 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0010",
+  "works": [
+   {
+    "workId": "W0051",
+    "work": "Mishnah Bikkurim"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "8 minutes. Page title: Bikkurim 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0011",
+  "works": [
+   {
+    "workId": "W0111",
+    "work": "Mishnah Chullin"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "10 minutes. Page title: Chulin 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0012",
+  "works": [
+   {
+    "workId": "W0113",
+    "work": "Mishnah Bechoros"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "11 minutes. Page title: Bechoros 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0013",
+  "works": [
+   {
+    "workId": "W0115",
+    "work": "Mishnah Arachin"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "10 minutes. Page title: Arachin 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0014",
+  "works": [
+   {
+    "workId": "W0117",
+    "work": "Mishnah Temurah"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "10 minutes. Page title: Temura 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0015",
+  "works": [
+   {
+    "workId": "W0119",
+    "work": "Mishnah Kerisos"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "11 minutes. Page title: Kereisos 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0016",
+  "works": [
+   {
+    "workId": "W0121",
+    "work": "Mishnah Meilah"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "16 minutes. Page title: Meilah 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0017",
+  "works": [
+   {
+    "workId": "W0123",
+    "work": "Mishnah Tamid"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "11 minutes. Page title: Tamid 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0018",
+  "works": [
+   {
+    "workId": "W0125",
+    "work": "Mishnah Middos"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "10 minutes. Page title: Middos 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0019",
+  "works": [
+   {
+    "workId": "W0126",
+    "work": "Mishnah Kinnim"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "9 minutes. Page title: Kinnim 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0020",
+  "works": [
+   {
+    "workId": "W0127",
+    "work": "Mishnah Keilim"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "13 minutes. Page title: Keilim 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0021",
+  "works": [
+   {
+    "workId": "W0128",
+    "work": "Mishnah Ohalos"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "8 minutes. Page title: Oholos 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0022",
+  "works": [
+   {
+    "workId": "W0129",
+    "work": "Mishnah Negaim"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "9 minutes. Page title: Negaim 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0023",
+  "works": [
+   {
+    "workId": "W0130",
+    "work": "Mishnah Parah"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "13 minutes. Page title: Parah 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0024",
+  "works": [
+   {
+    "workId": "W0131",
+    "work": "Mishnah Taharos"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "13 minutes. Page title: Tohoros 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0025",
+  "works": [
+   {
+    "workId": "W0132",
+    "work": "Mishnah Mikvaos"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "16 minutes. Page title: Mikvaos 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0026",
+  "works": [
+   {
+    "workId": "W0133",
+    "work": "Mishnah Niddah"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "13 minutes. Page title: Niddah 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0027",
+  "works": [
+   {
+    "workId": "W0135",
+    "work": "Mishnah Machshirin"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "8 minutes. Page title: Machshirin 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0028",
+  "works": [
+   {
+    "workId": "W0136",
+    "work": "Mishnah Zavim"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "13 minutes. Page title: Zavim 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0029",
+  "works": [
+   {
+    "workId": "W0137",
+    "work": "Mishnah Tevul Yom"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "13 minutes. Page title: Tevul Yom 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0030",
+  "works": [
+   {
+    "workId": "W0138",
+    "work": "Mishnah Yadayim"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "12 minutes. Page title: Yadayim 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0031",
+  "works": [
+   {
+    "workId": "W0139",
+    "work": "Mishnah Uktzin"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Wise",
+  "coverage": "6 minutes. Page title: Uktzin 1:1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0032",
+  "works": [
+   {
+    "workId": "W0079",
+    "work": "Mishnah Nedarim"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "6 minutes. Page title: Nedarim Perek 1 Mishnah 1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0033",
+  "works": [
+   {
+    "workId": "W0081",
+    "work": "Mishnah Nazir"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "7 minutes. Page title: Nazir Perek 1 Mishnah 1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0034",
+  "works": [
+   {
+    "workId": "W0083",
+    "work": "Mishnah Sotah"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "4 minutes. Page title: Sotah Perek 1 Mishnah 1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0035",
+  "works": [
+   {
+    "workId": "W0085",
+    "work": "Mishnah Gittin"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "5 minutes. Page title: Gittin Perek 1 Mishnah 1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0036",
+  "works": [
+   {
+    "workId": "W0087",
+    "work": "Mishnah Kiddushin"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "7 minutes. Page title: Kiddushin Perek 1 Mishnah 1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0037",
+  "works": [
+   {
+    "workId": "W0089",
+    "work": "Mishnah Bava Kamma"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "12 minutes. Page title: Bava Kamma Perek 1 Mishnah 1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0038",
+  "works": [
+   {
+    "workId": "W0091",
+    "work": "Mishnah Bava Metzia"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "7 minutes. Page title: Bava Metzia Perek 1 Mishnah 1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0039",
+  "works": [
+   {
+    "workId": "W0093",
+    "work": "Mishnah Bava Basra"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "6 minutes. Page title: Bava Basra Perek 1 Mishnah 1. The feed reaches perek 9, mishnah 6.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0040",
+  "works": [
+   {
+    "workId": "W0097",
+    "work": "Mishnah Makkos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "12 minutes. Page title: Makkos 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0041",
+  "works": [
+   {
+    "workId": "W0099",
+    "work": "Mishnah Shevuos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "8 minutes. Page title: Shevuos 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0042",
+  "works": [
+   {
+    "workId": "W0101",
+    "work": "Mishnah Eduyos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "14 minutes. Page title: Eduyos 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0043",
+  "works": [
+   {
+    "workId": "W0102",
+    "work": "Mishnah Avodah Zarah"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "4 minutes. Page title: Avodah Zarah 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0044",
+  "works": [
+   {
+    "workId": "W0104",
+    "work": "Mishnah Avos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "3 minutes. Page title: Avos 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0045",
+  "works": [
+   {
+    "workId": "W0105",
+    "work": "Mishnah Horayos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "7 minutes. Page title: Horayos 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0046",
+  "works": [
+   {
+    "workId": "W0107",
+    "work": "Mishnah Zevachim"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "12 minutes. Page title: Zevachim 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0047",
+  "works": [
+   {
+    "workId": "W0109",
+    "work": "Mishnah Menachos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "10 minutes. Page title: Menachos 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0048",
+  "works": [
+   {
+    "workId": "W0111",
+    "work": "Mishnah Chullin"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "8 minutes. Page title: Chullin 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0049",
+  "works": [
+   {
+    "workId": "W0113",
+    "work": "Mishnah Bechoros"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "7 minutes. Page title: Bechoros 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0050",
+  "works": [
+   {
+    "workId": "W0115",
+    "work": "Mishnah Arachin"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "12 minutes. Page title: Erchin 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0051",
+  "works": [
+   {
+    "workId": "W0117",
+    "work": "Mishnah Temurah"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "10 minutes. Page title: Temurah 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0052",
+  "works": [
+   {
+    "workId": "W0119",
+    "work": "Mishnah Kerisos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "14 minutes. Page title: Kereisos 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0053",
+  "works": [
+   {
+    "workId": "W0121",
+    "work": "Mishnah Meilah"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "14 minutes. Page title: Me'ilah 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0054",
+  "works": [
+   {
+    "workId": "W0123",
+    "work": "Mishnah Tamid"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "11 minutes. Page title: Tamid 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0055",
+  "works": [
+   {
+    "workId": "W0125",
+    "work": "Mishnah Middos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "10 minutes. Page title: Middos 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0056",
+  "works": [
+   {
+    "workId": "W0126",
+    "work": "Mishnah Kinnim"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "9 minutes. Page title: Kinnim 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0057",
+  "works": [
+   {
+    "workId": "W0127",
+    "work": "Mishnah Keilim"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "11 minutes. Page title: Keilim 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0058",
+  "works": [
+   {
+    "workId": "W0128",
+    "work": "Mishnah Ohalos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "5 minutes. Page title: Oholos 1,1. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0059",
+  "works": [
+   {
+    "workId": "W0129",
+    "work": "Mishnah Negaim"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "8 minutes. Page title: Negaim 1,1. Still being recorded: the feed has reached perek 11.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0060",
+  "works": [
+   {
+    "workId": "W0040",
+    "work": "Mishnah Brachos"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "7 minutes. Page title: Berachot 1:1-2. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0061",
+  "works": [
+   {
+    "workId": "W0042",
+    "work": "Mishnah Peah"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "15 minutes. Page title: Berachot 9:5-Peah 1:1. It begins with the last mishnah of Berachot. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0062",
+  "works": [
+   {
+    "workId": "W0043",
+    "work": "Mishnah Demai"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "11 minutes. Page title: Demai 1:1-2. The feed has perek 1 to perek 4, and the end of perek 7.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0063",
+  "works": [
+   {
+    "workId": "W0044",
+    "work": "Mishnah Kilayim"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "7 minutes. Page title: Demai 7:8-Kilayim 1:1. It begins with the last mishnah of Demai. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0064",
+  "works": [
+   {
+    "workId": "W0045",
+    "work": "Mishnah Sheviis"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "6 minutes. Page title: Shevi'it 1:1-2. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0065",
+  "works": [
+   {
+    "workId": "W0046",
+    "work": "Mishnah Terumos"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "5 minutes. Page title: Shevi'it 10:9-Terumot 1:1. It begins with the last mishnah of Shevi'it. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0066",
+  "works": [
+   {
+    "workId": "W0052",
+    "work": "Mishnah Shabbos"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "8 minutes. Page title: Shabbat 1:1-2. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0067",
+  "works": [
+   {
+    "workId": "W0054",
+    "work": "Mishnah Eruvin"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "6 minutes. Page title: Eruvin 1:1-2. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0068",
+  "works": [
+   {
+    "workId": "W0056",
+    "work": "Mishnah Pesachim"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "4 minutes. Page title: Pesachim 1:1-2. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0069",
+  "works": [
+   {
+    "workId": "W0061",
+    "work": "Mishnah Sukkah"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "3 minutes. Page title: Sukkah 1:1-2. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0070",
+  "works": [
+   {
+    "workId": "W0063",
+    "work": "Mishnah Beitzah"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "4 minutes. Page title: Sukkah 5:8-Beitzah 1:1. It begins with the last mishnah of Sukkah. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0071",
+  "works": [
+   {
+    "workId": "W0065",
+    "work": "Mishnah Rosh Hashanah"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "3 minutes. Page title: Beitzah 5:7-Rosh Hashanah 1:1. It begins with the last mishnah of Beitzah. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0072",
+  "works": [
+   {
+    "workId": "W0077",
+    "work": "Mishnah Kesubos"
+   }
+  ],
+  "teacher": "Rabbi Dov Winston",
+  "coverage": "5 minutes. Page title: Ketubot 1:1-2. The feed continues through the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0073",
+  "works": [
+   {
+    "workId": "W0058",
+    "work": "Mishnah Shekalim"
+   }
+  ],
+  "teacher": "Eliezer Poupko",
+  "coverage": "4 minutes. Page title: Mishnah #2 for April 28. Two mishnayos a day, titled by date; the masechta is named on the page.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0074",
+  "works": [
+   {
+    "workId": "W0059",
+    "work": "Mishnah Yoma"
+   }
+  ],
+  "teacher": "Eliezer Poupko",
+  "coverage": "3 minutes. Page title: Mishnah # 2 for May 24- First of Yoma!. Two mishnayos a day, titled by date; the masechta is named on the page.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0075",
+  "works": [
+   {
+    "workId": "W0067",
+    "work": "Mishnah Taanis"
+   }
+  ],
+  "teacher": "Eliezer Poupko",
+  "coverage": "4 minutes. Page title: Mishnayos for August 28. Two mishnayos a day, titled by date; the masechta is named on the page.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0076",
+  "works": [
+   {
+    "workId": "W0069",
+    "work": "Mishnah Megillah"
+   }
+  ],
+  "teacher": "Eliezer Poupko",
+  "coverage": "4 minutes. Page title: Mishnayos for September 14- MEGILLAH. Two mishnayos a day, titled by date; the masechta is named on the page.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0077",
+  "works": [
+   {
+    "workId": "W0071",
+    "work": "Mishnah Moed Katan"
+   }
+  ],
+  "teacher": "Eliezer Poupko",
+  "coverage": "2 minutes. Page title: Mishnah # 2 for September 30. Two mishnayos a day, titled by date; the masechta is named on the page.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0078",
+  "works": [
+   {
+    "workId": "W0073",
+    "work": "Mishnah Chagigah"
+   }
+  ],
+  "teacher": "Eliezer Poupko",
+  "coverage": "3 minutes. Page title: Mishnah # 2 for October 12. Two mishnayos a day, titled by date; the masechta is named on the page.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0079",
+  "works": [
+   {
+    "workId": "W0075",
+    "work": "Mishnah Yevamos"
+   }
+  ],
+  "teacher": "Eliezer Poupko",
+  "coverage": "10 minutes. Page title: Mishnayos for October 24- Seder Nashim!. Two mishnayos a day, titled by date; the masechta is named on the page.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0080",
+  "works": [
+   {
+    "workId": "W0095",
+    "work": "Mishnah Sanhedrin"
+   }
+  ],
+  "teacher": "Eliezer Poupko",
+  "coverage": "4 minutes. Page title: Mishnayos for Dec. 19,20. Two mishnayos a day, titled by date; the masechta is named on the page.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0081",
+  "works": [
+   {
+    "workId": "W0924",
+    "work": "Zohar Chadash"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Lavi (spelled from the Hebrew)",
+  "coverage": "One shiur.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M16-0082",
+  "works": [
+   {
+    "workId": "W0557",
+    "work": "Ner Mitzvah"
+   }
+  ],
+  "teacher": "Rabbi Moshe Chaim Blate",
+  "coverage": "More classes on Ner Mitzvah are in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

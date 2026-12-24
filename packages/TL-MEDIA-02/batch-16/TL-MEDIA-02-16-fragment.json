@@ -1,0 +1,1317 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M16-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000739310411",
+   "title": "Mishnah Berachos with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0040",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99601
+  },
+  {
+   "id": "TMP-M16-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000742515568",
+   "title": "Mishnah Demai with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0043",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99602
+  },
+  {
+   "id": "TMP-M16-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000743203281",
+   "title": "Mishnah Kilayim with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0044",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99603
+  },
+  {
+   "id": "TMP-M16-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000744692808",
+   "title": "Mishnah Sheviis with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0045",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99604
+  },
+  {
+   "id": "TMP-M16-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000747593814",
+   "title": "Mishnah Terumos with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0046",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99605
+  },
+  {
+   "id": "TMP-M16-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000749465437",
+   "title": "Mishnah Maasros with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0047",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99606
+  },
+  {
+   "id": "TMP-M16-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000751242039",
+   "title": "Mishnah Maaser Sheni with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0048",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99607
+  },
+  {
+   "id": "TMP-M16-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000751808257",
+   "title": "Mishnah Challah with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0049",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99608
+  },
+  {
+   "id": "TMP-M16-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000754706989",
+   "title": "Mishnah Orlah with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0050",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99609
+  },
+  {
+   "id": "TMP-M16-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000755435413",
+   "title": "Mishnah Bikkurim with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0051",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99610
+  },
+  {
+   "id": "TMP-M16-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000700747457",
+   "title": "Mishnah Chullin with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0111",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99611
+  },
+  {
+   "id": "TMP-M16-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000704196660",
+   "title": "Mishnah Bechoros with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0113",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99612
+  },
+  {
+   "id": "TMP-M16-0013",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000706864048",
+   "title": "Mishnah Arachin with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0115",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99613
+  },
+  {
+   "id": "TMP-M16-0014",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000706886666",
+   "title": "Mishnah Temurah with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0117",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99614
+  },
+  {
+   "id": "TMP-M16-0015",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000706974741",
+   "title": "Mishnah Kerisos with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0119",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99615
+  },
+  {
+   "id": "TMP-M16-0016",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000706982110",
+   "title": "Mishnah Meilah with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0121",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99616
+  },
+  {
+   "id": "TMP-M16-0017",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000708007502",
+   "title": "Mishnah Tamid with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0123",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99617
+  },
+  {
+   "id": "TMP-M16-0018",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000708010782",
+   "title": "Mishnah Middos with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0125",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99618
+  },
+  {
+   "id": "TMP-M16-0019",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000708144602",
+   "title": "Mishnah Kinnim with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0126",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99619
+  },
+  {
+   "id": "TMP-M16-0020",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000708151412",
+   "title": "Mishnah Keilim with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0127",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99620
+  },
+  {
+   "id": "TMP-M16-0021",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000713647582",
+   "title": "Mishnah Ohalos with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0128",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99621
+  },
+  {
+   "id": "TMP-M16-0022",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000717597885",
+   "title": "Mishnah Negaim with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0129",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99622
+  },
+  {
+   "id": "TMP-M16-0023",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000720245260",
+   "title": "Mishnah Parah with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0130",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99623
+  },
+  {
+   "id": "TMP-M16-0024",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000724787035",
+   "title": "Mishnah Taharos with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0131",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99624
+  },
+  {
+   "id": "TMP-M16-0025",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000729168143",
+   "title": "Mishnah Mikvaos with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0132",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99625
+  },
+  {
+   "id": "TMP-M16-0026",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000729557014",
+   "title": "Mishnah Niddah with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0133",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99626
+  },
+  {
+   "id": "TMP-M16-0027",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000736676131",
+   "title": "Mishnah Machshirin with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0135",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99627
+  },
+  {
+   "id": "TMP-M16-0028",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000736792431",
+   "title": "Mishnah Zavim with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0136",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99628
+  },
+  {
+   "id": "TMP-M16-0029",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000736793703",
+   "title": "Mishnah Tevul Yom with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0137",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99629
+  },
+  {
+   "id": "TMP-M16-0030",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000738197510",
+   "title": "Mishnah Yadayim with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0138",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99630
+  },
+  {
+   "id": "TMP-M16-0031",
+   "url": "https://podcasts.apple.com/us/podcast/id1635639196?i=1000738438795",
+   "title": "Mishnah Uktzin with Rabbi Shmuel Wise (Real Clear Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0139",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99631
+  },
+  {
+   "id": "TMP-M16-0032",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000685092598",
+   "title": "Mishnah Nedarim with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0079",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99632
+  },
+  {
+   "id": "TMP-M16-0033",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000685092712",
+   "title": "Mishnah Nazir with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0081",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99633
+  },
+  {
+   "id": "TMP-M16-0034",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000685092680",
+   "title": "Mishnah Sotah with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0083",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99634
+  },
+  {
+   "id": "TMP-M16-0035",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000685092672",
+   "title": "Mishnah Gittin with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0085",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99635
+  },
+  {
+   "id": "TMP-M16-0036",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000685092538",
+   "title": "Mishnah Kiddushin with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0087",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99636
+  },
+  {
+   "id": "TMP-M16-0037",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000685092508",
+   "title": "Mishnah Bava Kamma with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0089",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99637
+  },
+  {
+   "id": "TMP-M16-0038",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000685092547",
+   "title": "Mishnah Bava Metzia with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0091",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99638
+  },
+  {
+   "id": "TMP-M16-0039",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000685092059",
+   "title": "Mishnah Bava Basra with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0093",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99639
+  },
+  {
+   "id": "TMP-M16-0040",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000685507439",
+   "title": "Mishnah Makkos with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0097",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99640
+  },
+  {
+   "id": "TMP-M16-0041",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000690563572",
+   "title": "Mishnah Shevuos with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0099",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99641
+  },
+  {
+   "id": "TMP-M16-0042",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000698880936",
+   "title": "Mishnah Eduyos with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0101",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99642
+  },
+  {
+   "id": "TMP-M16-0043",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000703992576",
+   "title": "Mishnah Avodah Zarah with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0102",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99643
+  },
+  {
+   "id": "TMP-M16-0044",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000708312546",
+   "title": "Mishnah Avos with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0104",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99644
+  },
+  {
+   "id": "TMP-M16-0045",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000715968232",
+   "title": "Mishnah Horayos with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0105",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99645
+  },
+  {
+   "id": "TMP-M16-0046",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000717511414",
+   "title": "Mishnah Zevachim with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0107",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99646
+  },
+  {
+   "id": "TMP-M16-0047",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000725138491",
+   "title": "Mishnah Menachos with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0109",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99647
+  },
+  {
+   "id": "TMP-M16-0048",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000732803815",
+   "title": "Mishnah Chullin with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0111",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99648
+  },
+  {
+   "id": "TMP-M16-0049",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000738663305",
+   "title": "Mishnah Bechoros with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0113",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99649
+  },
+  {
+   "id": "TMP-M16-0050",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000743502730",
+   "title": "Mishnah Arachin with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0115",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99650
+  },
+  {
+   "id": "TMP-M16-0051",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000747004333",
+   "title": "Mishnah Temurah with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0117",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99651
+  },
+  {
+   "id": "TMP-M16-0052",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000749583613",
+   "title": "Mishnah Kerisos with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0119",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99652
+  },
+  {
+   "id": "TMP-M16-0053",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000753861266",
+   "title": "Mishnah Meilah with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0121",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99653
+  },
+  {
+   "id": "TMP-M16-0054",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000757686756",
+   "title": "Mishnah Tamid with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0123",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99654
+  },
+  {
+   "id": "TMP-M16-0055",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000761078836",
+   "title": "Mishnah Middos with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0125",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99655
+  },
+  {
+   "id": "TMP-M16-0056",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000764686441",
+   "title": "Mishnah Kinnim with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0126",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99656
+  },
+  {
+   "id": "TMP-M16-0057",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000766602713",
+   "title": "Mishnah Keilim with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0127",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99657
+  },
+  {
+   "id": "TMP-M16-0058",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000789026842",
+   "title": "Mishnah Ohalos with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0128",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99658
+  },
+  {
+   "id": "TMP-M16-0059",
+   "url": "https://podcasts.apple.com/us/podcast/id1792096974?i=1000802457363",
+   "title": "Mishnah Negaim with Shimy Klein (Mishnah Yomi Explained, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0129",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99659
+  },
+  {
+   "id": "TMP-M16-0060",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000772031472",
+   "title": "Mishnah Berachos with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0040",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99660
+  },
+  {
+   "id": "TMP-M16-0061",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000772031443",
+   "title": "Mishnah Peah with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0042",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99661
+  },
+  {
+   "id": "TMP-M16-0062",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000772301291",
+   "title": "Mishnah Demai with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0043",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99662
+  },
+  {
+   "id": "TMP-M16-0063",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000772128753",
+   "title": "Mishnah Kilayim with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0044",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99663
+  },
+  {
+   "id": "TMP-M16-0064",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000772372843",
+   "title": "Mishnah Sheviis with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0045",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99664
+  },
+  {
+   "id": "TMP-M16-0065",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000772376721",
+   "title": "Mishnah Terumos with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0046",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99665
+  },
+  {
+   "id": "TMP-M16-0066",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000773043084",
+   "title": "Mishnah Shabbos with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0052",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99666
+  },
+  {
+   "id": "TMP-M16-0067",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000773049261",
+   "title": "Mishnah Eruvin with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0054",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99667
+  },
+  {
+   "id": "TMP-M16-0068",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000773146549",
+   "title": "Mishnah Pesachim with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0056",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99668
+  },
+  {
+   "id": "TMP-M16-0069",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000773148372",
+   "title": "Mishnah Sukkah with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0061",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99669
+  },
+  {
+   "id": "TMP-M16-0070",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000773149814",
+   "title": "Mishnah Beitzah with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0063",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99670
+  },
+  {
+   "id": "TMP-M16-0071",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000773149918",
+   "title": "Mishnah Rosh Hashanah with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0065",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99671
+  },
+  {
+   "id": "TMP-M16-0072",
+   "url": "https://podcasts.apple.com/us/podcast/id1756994303?i=1000773300102",
+   "title": "Mishnah Kesubos with Rabbi Dov Winston (Daily Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0077",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99672
+  },
+  {
+   "id": "TMP-M16-0073",
+   "url": "https://podcasts.apple.com/us/podcast/id1601740597?i=1000610664534",
+   "title": "Mishnah Shekalim with Eliezer Poupko (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0058",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99673
+  },
+  {
+   "id": "TMP-M16-0074",
+   "url": "https://podcasts.apple.com/us/podcast/id1601740597?i=1000613895133",
+   "title": "Mishnah Yoma with Eliezer Poupko (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0059",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99674
+  },
+  {
+   "id": "TMP-M16-0075",
+   "url": "https://podcasts.apple.com/us/podcast/id1601740597?i=1000625812661",
+   "title": "Mishnah Taanis with Eliezer Poupko (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0067",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99675
+  },
+  {
+   "id": "TMP-M16-0076",
+   "url": "https://podcasts.apple.com/us/podcast/id1601740597?i=1000626982320",
+   "title": "Mishnah Megillah with Eliezer Poupko (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0069",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99676
+  },
+  {
+   "id": "TMP-M16-0077",
+   "url": "https://podcasts.apple.com/us/podcast/id1601740597?i=1000629528428",
+   "title": "Mishnah Moed Katan with Eliezer Poupko (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0071",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99677
+  },
+  {
+   "id": "TMP-M16-0078",
+   "url": "https://podcasts.apple.com/us/podcast/id1601740597?i=1000630845766",
+   "title": "Mishnah Chagigah with Eliezer Poupko (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0073",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99678
+  },
+  {
+   "id": "TMP-M16-0079",
+   "url": "https://podcasts.apple.com/us/podcast/id1601740597?i=1000632323487",
+   "title": "Mishnah Yevamos with Eliezer Poupko (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0075",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99679
+  },
+  {
+   "id": "TMP-M16-0080",
+   "url": "https://podcasts.apple.com/us/podcast/id1601740597?i=1000680842210",
+   "title": "Mishnah Sanhedrin with Eliezer Poupko (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0095",
+     "relationship": "related_material",
+     "referenceLabel": "Opening lesson"
+    }
+   ],
+   "order": 99680
+  },
+  {
+   "id": "TMP-M16-0081",
+   "url": "https://podcasts.apple.com/us/podcast/id1465665202?i=1000625685948",
+   "title": "Zohar Chadash on Ki Seitzei with Rabbi Yitzchak Lavi",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0924",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Ki Seitzei"
+    }
+   ],
+   "order": 99681
+  },
+  {
+   "id": "TMP-M16-0082",
+   "url": "https://podcasts.apple.com/us/podcast/id1644839709?i=1000739843546",
+   "title": "Ner Mitzvah of the Maharal, Chanukah class 3, with Rabbi Moshe Chaim Blate",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0557",
+     "relationship": "related_material",
+     "referenceLabel": "Class 3"
+    }
+   ],
+   "order": 99682
+  }
+ ]
+}
