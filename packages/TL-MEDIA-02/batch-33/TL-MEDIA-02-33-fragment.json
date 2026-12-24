@@ -1,0 +1,101 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M33-0001",
+   "url": "https://outorah.org/p/34074",
+   "title": "Yerushalmi Sanhedrin, daf 1, with Rabbi Yosef Grossman (opening lesson of the series)",
+   "provider": "OU Torah",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0244",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 1"
+    }
+   ],
+   "order": 101301
+  },
+  {
+   "id": "TMP-M33-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1515644306?i=1000779764617",
+   "title": "Netzach Yisrael, perek 18, part 1, with Rabbi Avi Zakutinsky (Hashevaynu)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0370",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 18, part 1"
+    }
+   ],
+   "order": 101302
+  },
+  {
+   "id": "TMP-M33-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1518313724?i=1000485282094",
+   "title": "Golus and Geulah in the Maharal: Netzach Yisrael, perek 30, with Rabbi Aaron Lopiansky",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0370",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 30"
+    }
+   ],
+   "order": 101303
+  },
+  {
+   "id": "TMP-M33-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1702770554?i=1000677215349",
+   "title": "Pri Tzadik on Parshas Vayeira with Rav Chaim Kanterovitz (Yeshivat Orayta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0937",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Vayeira"
+    }
+   ],
+   "order": 101304
+  },
+  {
+   "id": "TMP-M33-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1603814624?i=1000802554719",
+   "title": "Shem MiShmuel on Parshas Vayeitzei with Rabbi Fyvel Shuster",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0933",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Vayeitzei"
+    }
+   ],
+   "order": 101305
+  },
+  {
+   "id": "TMP-M33-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1456561554?i=1000433221002",
+   "title": "Esh Kodesh on Parshas Chukas 5702 with Rabbi Ami Silver",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0941",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Chukas 5702"
+    }
+   ],
+   "order": 101306
+  }
+ ]
+}

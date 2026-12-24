@@ -1,0 +1,80 @@
+[
+ {
+  "id": "TMP-M33-0001",
+  "works": [
+   {
+    "workId": "W0244",
+    "work": "Talmud Yerushalmi: Sanhedrin"
+   }
+  ],
+  "teacher": "Rabbi Yosef Grossman",
+  "coverage": "60 minutes. A lesson on each daf, 1 to 33. The same series has his complete Yerushalmi Brachos, not added because that masechta already has eight.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24, 2026-12-24"
+ },
+ {
+  "id": "TMP-M33-0002",
+  "works": [
+   {
+    "workId": "W0370",
+    "work": "Netzach Yisrael"
+   }
+  ],
+  "teacher": "Rabbi Avi Zakutinsky",
+  "coverage": "22 minutes. Three lessons in the listing, on perakim 18 and 19.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M33-0003",
+  "works": [
+   {
+    "workId": "W0370",
+    "work": "Netzach Yisrael"
+   }
+  ],
+  "teacher": "Rabbi Aaron Lopiansky",
+  "coverage": "45 minutes. The same podcast also has his lesson on perek 5.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M33-0004",
+  "works": [
+   {
+    "workId": "W0937",
+    "work": "Pri Tzadik"
+   }
+  ],
+  "teacher": "Rav Chaim Kanterovitz",
+  "coverage": "24 minutes. Three lessons in the listing name Pri Tzadik. The teacher is named on the podcast, not on this lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M33-0005",
+  "works": [
+   {
+    "workId": "W0933",
+    "work": "Shem MiShmuel"
+   }
+  ],
+  "teacher": "Rabbi Fyvel Shuster",
+  "coverage": "28 minutes. Several other lessons in this podcast also use Shem MiShmuel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M33-0006",
+  "works": [
+   {
+    "workId": "W0941",
+    "work": "Esh Kodesh"
+   }
+  ],
+  "teacher": "Rabbi Ami Silver",
+  "coverage": "1 hour 14 minutes. The lesson gives its source as Esh Kodesh, Chukas 5702.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
