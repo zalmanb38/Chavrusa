@@ -213,7 +213,7 @@ export default async function AdminProfileDetailPage({
             {p.phone_verified ? t("badgeVerified") : t("badgeUnverified")}
           </span>
           {p.suspended && (
-            <span className={`${badgeClass} border-clay/40 text-clay-text`}>
+            <span className={`${badgeClass} border-clay/40 text-clay`}>
               {t("badgeSuspended")}
             </span>
           )}

@@ -877,3 +877,9 @@ html[data-session="1"] [data-nav-session] { visibility: hidden; }
 html[data-session="1"] [data-anon-only],
 html[data-member="1"] [data-anon-only],
 html:not([data-member="1"]) [data-member-only] { display: none !important; }
+
+/* Dark mode: the clay accent is too dim as text on the dark surface. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .text-clay { color: #fb923c; }
+}
+:root[data-theme="dark"] .text-clay { color: #fb923c; }
