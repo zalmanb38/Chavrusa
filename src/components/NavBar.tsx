@@ -56,10 +56,7 @@ export default async function NavBar() {
             { href: "/browse", label: t("browse") },
             { href: "/requests", label: t("requests"), key: "requests" },
           ]}
-          memberTail={[
-            { href: "/profile", label: t("profile") },
-            { href: "/#faq", label: t("faq") },
-          ]}
+          memberTail={[{ href: "/profile", label: t("profile") }]}
           libraryLink={libraryLink}
           learningLink={learningLink}
           aiLink={aiLink}
