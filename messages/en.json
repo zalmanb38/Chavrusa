@@ -1163,6 +1163,9 @@
   "Learning": {
     "shelfSearch": "Search My Shelf",
     "shelfKind": "Type",
+    "kindAll": "All types",
+    "clearFilters": "Clear filters",
+    "removeConfirm": "Remove this item and its note?",
     "shelfSort": "Sort",
     "sortRecent": "Recently saved",
     "sortTitle": "Title",

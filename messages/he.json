@@ -1164,6 +1164,9 @@
   "Learning": {
     "shelfSearch": "חיפוש במדף שלי",
     "shelfKind": "סוג",
+    "kindAll": "כל הסוגים",
+    "clearFilters": "ניקוי הסינון",
+    "removeConfirm": "להסיר את הפריט ואת ההערה?",
     "shelfSort": "מיון",
     "sortRecent": "נשמרו לאחרונה",
     "sortTitle": "שם",
