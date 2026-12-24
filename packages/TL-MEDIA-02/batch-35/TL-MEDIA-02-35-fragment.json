@@ -1,0 +1,292 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M35-0001",
+   "url": "https://www.youtube.com/watch?v=hgCw7LTtphI",
+   "title": "Rabbi Moshe of Coucy, author of Sefer Mitzvos Gadol, in two minutes with Meir Asulin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0962",
+     "relationship": "related_material",
+     "referenceLabel": "The author, a short introduction"
+    }
+   ],
+   "order": 101501
+  },
+  {
+   "id": "TMP-M35-0002",
+   "url": "https://www.youtube.com/watch?v=LwvyAebXXGM",
+   "title": "Sefer HaYashar: days of love and days of hatred, with Nadav Nisan Ben Israel",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0956",
+     "relationship": "related_material",
+     "referenceLabel": "Days of love, days of hatred"
+    }
+   ],
+   "order": 101502
+  },
+  {
+   "id": "TMP-M35-0003",
+   "url": "https://www.youtube.com/watch?v=VsmMZCRQzVA",
+   "title": "The halachic Midrashim and the source of the halachos, with Rabbi Aharon Levy (Introduction to the Talmud, lesson 3)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0209",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction to the halachic Midrashim"
+    },
+    {
+     "workId": "W0210",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction to the halachic Midrashim"
+    },
+    {
+     "workId": "W0201",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction to the halachic Midrashim"
+    },
+    {
+     "workId": "W0200",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction to the halachic Midrashim"
+    }
+   ],
+   "order": 101503
+  },
+  {
+   "id": "TMP-M35-0004",
+   "url": "https://www.youtube.com/watch?v=B8gs6obs6ak",
+   "title": "The halachic prenuptial agreement: a short talk with Rabbi Michael Whitman",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0792",
+     "relationship": "related_material",
+     "referenceLabel": "The halachic prenuptial agreement"
+    }
+   ],
+   "order": 101504
+  },
+  {
+   "id": "TMP-M35-0005",
+   "url": "https://www.youtube.com/watch?v=IGLWH4K63r0",
+   "title": "Kesser Malchus, lesson 1: introduction, with Dr. Ariel Zinder (Beit Avi Chai)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0764",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 101505
+  },
+  {
+   "id": "TMP-M35-0006",
+   "url": "https://www.youtube.com/watch?v=JXrqCF-lSvA",
+   "title": "Seder Olam and how Chazal recorded history, with Prof. Isaiah Gafni (Bar-Ilan University)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0904",
+     "relationship": "related_material",
+     "referenceLabel": "Seder Olam and history"
+    }
+   ],
+   "order": 101506
+  },
+  {
+   "id": "TMP-M35-0007",
+   "url": "https://www.youtube.com/watch?v=jXdNzKH76jM",
+   "title": "Rabbi Peretz of Corbeil, author of the glosses on the Semak, with Prof. Judah Galinsky (Bar-Ilan University)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0967",
+     "relationship": "related_material",
+     "referenceLabel": "Rabbi Peretz of Corbeil"
+    }
+   ],
+   "order": 101507
+  },
+  {
+   "id": "TMP-M35-0008",
+   "url": "https://www.youtube.com/watch?v=pc2r9Ei-8jU",
+   "title": "Sefer HaBahir, chapter 1: Aleph, Beis, Gimmel, with Rabbi Naftali Citron",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0921",
+     "relationship": "related_material",
+     "referenceLabel": "Chapter 1"
+    }
+   ],
+   "order": 101508
+  },
+  {
+   "id": "TMP-M35-0009",
+   "url": "https://www.youtube.com/watch?v=lF87KVSdNW0",
+   "title": "Sefer HaBahir, lesson 4: truth, peace and wholeness, with Rabbi Yakov Nagen (Yeshivat Otniel)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0921",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 4, from section 59"
+    }
+   ],
+   "order": 101509
+  },
+  {
+   "id": "TMP-M35-0010",
+   "url": "https://www.youtube.com/watch?v=YNxhMuk2gRo",
+   "title": "Pardes Rimonim, lesson 1, with Rabbi Yaakov Yosef Cohen",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0942",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1"
+    }
+   ],
+   "order": 101510
+  },
+  {
+   "id": "TMP-M35-0011",
+   "url": "https://www.youtube.com/watch?v=dO-v7othbDs",
+   "title": "Pri Etz Chaim on the kavanos of Chanukah, lesson 3, with Rabbi Yoel Chakun",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0920",
+     "relationship": "related_material",
+     "referenceLabel": "The kavanos of Chanukah"
+    }
+   ],
+   "order": 101511
+  },
+  {
+   "id": "TMP-M35-0012",
+   "url": "https://www.youtube.com/watch?v=hfyNNrWNfyY",
+   "title": "Zohar Chadash on Megillas Rus, part 8, with Rabbi Gil Nissim Damari",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0924",
+     "relationship": "related_material",
+     "referenceLabel": "Megillas Rus, part 8"
+    }
+   ],
+   "order": 101512
+  },
+  {
+   "id": "TMP-M35-0013",
+   "url": "https://www.youtube.com/playlist?list=PL4tycQwvTjAVLYv6ORQLqRo_lyOprsBVf",
+   "title": "Tikkunei Zohar from the first Tikkun with Rabbi Daniel Ashur",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0203",
+     "relationship": "related_series",
+     "referenceLabel": "From the first Tikkun"
+    }
+   ],
+   "order": 101513
+  },
+  {
+   "id": "TMP-M35-0014",
+   "url": "https://www.youtube.com/watch?v=bO5XQWCgdvI",
+   "title": "Shaar HaGilgulim, hakdamah 27, with Rabbi Yuval Nagar",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0943",
+     "relationship": "related_material",
+     "referenceLabel": "Hakdamah 27"
+    }
+   ],
+   "order": 101514
+  },
+  {
+   "id": "TMP-M35-0015",
+   "url": "https://www.youtube.com/watch?v=VxM7J3a-Gt8",
+   "title": "Talmud Eser HaSefiros, part 2, lesson 1, with Rabbi Avraham Mordechai Gottlieb",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0546",
+     "relationship": "related_material",
+     "referenceLabel": "Part 2, os 1"
+    }
+   ],
+   "order": 101515
+  },
+  {
+   "id": "TMP-M35-0016",
+   "url": "https://www.youtube.com/watch?v=oLDv2xI3IWY",
+   "title": "The Tzetl Katan of Noam Elimelech, os 11, with Rabbi Tal Shaulian (Yeshivat Holon)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0207",
+     "relationship": "related_material",
+     "referenceLabel": "Tzetl Katan, os 11"
+    }
+   ],
+   "order": 101516
+  },
+  {
+   "id": "TMP-M35-0017",
+   "url": "https://www.youtube.com/watch?v=-tq2p9UDkYM",
+   "title": "Midrash Tanchuma on Parshas Noach, os 1 and 2, with Rabbi Shaked Bohadana",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0198",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Noach, os 1 and 2"
+    }
+   ],
+   "order": 101517
+  }
+ ]
+}

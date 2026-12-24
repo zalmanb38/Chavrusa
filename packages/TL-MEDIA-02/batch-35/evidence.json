@@ -1,0 +1,235 @@
+[
+ {
+  "id": "TMP-M35-0001",
+  "works": [
+   {
+    "workId": "W0962",
+    "work": "Sefer Mitzvos Gadol"
+   }
+  ],
+  "teacher": "Meir Asulin",
+  "coverage": "2 minutes 28 seconds, on the author.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0002",
+  "works": [
+   {
+    "workId": "W0956",
+    "work": "Sefer HaYashar (Ethical Work)"
+   }
+  ],
+  "teacher": "Nadav Nisan Ben Israel",
+  "coverage": "12 minutes. One lesson. The teacher is named on the recording itself, not in the page text. The page attributes the sefer to Rabbeinu Tam; the title here does not.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0003",
+  "works": [
+   {
+    "workId": "W0209",
+    "work": "Mechilta DeRabbi Yishmael"
+   },
+   {
+    "workId": "W0210",
+    "work": "Mechilta DeRabbi Shimon Ben Yochai"
+   },
+   {
+    "workId": "W0201",
+    "work": "Sifrei"
+   },
+   {
+    "workId": "W0200",
+    "work": "Sifra"
+   }
+  ],
+  "teacher": "Rabbi Aharon Levy",
+  "coverage": "52 minutes. On the halachic Midrashim as a group, not on the text of any one of them.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0004",
+  "works": [
+   {
+    "workId": "W0792",
+    "work": "Prenuptial Agreement (halachic essay)"
+   }
+  ],
+  "teacher": "Rabbi Michael Whitman",
+  "coverage": "10 minutes. On the subject, not on the essay in the library.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0005",
+  "works": [
+   {
+    "workId": "W0764",
+    "work": "Kesser Malchus"
+   }
+  ],
+  "teacher": "Dr. Ariel Zinder",
+  "coverage": "40 minutes. Opening lesson of a series on the whole piyut.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0006",
+  "works": [
+   {
+    "workId": "W0904",
+    "work": "Seder Olam Rabbah"
+   }
+  ],
+  "teacher": "Prof. Isaiah Gafni",
+  "coverage": "31 minutes. A 2014 lecture marking Prof. Chaim Milikowsky's edition of Seder Olam.",
+  "spokenLanguage": "unverified",
+  "check": "played past the opening advert, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0007",
+  "works": [
+   {
+    "workId": "W0967",
+    "work": "Sefer Mitzvos Katan"
+   }
+  ],
+  "teacher": "Prof. Judah Galinsky",
+  "coverage": "29 minutes. Three notes on his life; the page does not say how far the Semak itself is discussed.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0008",
+  "works": [
+   {
+    "workId": "W0921",
+    "work": "Sefer HaBahir"
+   }
+  ],
+  "teacher": "Rabbi Naftali Citron",
+  "coverage": "1 hour 4 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0009",
+  "works": [
+   {
+    "workId": "W0921",
+    "work": "Sefer HaBahir"
+   }
+  ],
+  "teacher": "Rabbi Yakov Nagen",
+  "coverage": "46 minutes. The earlier lessons were not found.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0010",
+  "works": [
+   {
+    "workId": "W0942",
+    "work": "Pardes Rimonim"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Yosef Cohen",
+  "coverage": "45 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0011",
+  "works": [
+   {
+    "workId": "W0920",
+    "work": "Pri Etz Chaim"
+   }
+  ],
+  "teacher": "Rabbi Yoel Chakun",
+  "coverage": "1 hour 17 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0012",
+  "works": [
+   {
+    "workId": "W0924",
+    "work": "Zohar Chadash"
+   }
+  ],
+  "teacher": "Rabbi Gil Nissim Damari",
+  "coverage": "23 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0013",
+  "works": [
+   {
+    "workId": "W0203",
+    "work": "Tikkunei Zohar"
+   }
+  ],
+  "teacher": "Rabbi Daniel Ashur",
+  "coverage": "53 lessons listed, the first 15 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0014",
+  "works": [
+   {
+    "workId": "W0943",
+    "work": "Shaar HaGilgulim"
+   }
+  ],
+  "teacher": "Rabbi Yuval Nagar",
+  "coverage": "51 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0015",
+  "works": [
+   {
+    "workId": "W0546",
+    "work": "Talmud Eser HaSefiros"
+   }
+  ],
+  "teacher": "Rabbi Avraham Mordechai Gottlieb",
+  "coverage": "48 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0016",
+  "works": [
+   {
+    "workId": "W0207",
+    "work": "Noam Elimelech"
+   }
+  ],
+  "teacher": "Rabbi Tal Shaulian",
+  "coverage": "31 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M35-0017",
+  "works": [
+   {
+    "workId": "W0198",
+    "work": "Midrash Tanchuma"
+   }
+  ],
+  "teacher": "Rabbi Shaked Bohadana",
+  "coverage": "12 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
