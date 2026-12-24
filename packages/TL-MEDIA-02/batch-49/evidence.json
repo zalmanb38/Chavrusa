@@ -1,0 +1,136 @@
+[
+ {
+  "id": "TMP-M49-0001",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "coverage": "Playlist of 9 numbered lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M49-0002",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "coverage": "Playlist of 9 numbered lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M49-0003",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "coverage": "Playlist of 7 numbered lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M49-0004",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   },
+   {
+    "workId": "W0171",
+    "work": "Toras Menachem"
+   }
+  ],
+  "teacher": "Rabbi Menachem Dobruskin",
+  "coverage": "Playlist of 4 numbered lessons. The page cites Toras Menachem 5713, page 197.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M49-0005",
+  "works": [
+   {
+    "workId": "W0153",
+    "work": "Ohr Hatorah"
+   }
+  ],
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "coverage": "Playlist of 6 numbered lessons. Lessons 5 and 6 name the teacher on their pages; lesson 1 does not.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M49-0006",
+  "works": [
+   {
+    "workId": "W0142",
+    "work": "Likkutei Torah"
+   }
+  ],
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "coverage": "Playlist of 7 numbered lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M49-0007",
+  "works": [
+   {
+    "workId": "W0142",
+    "work": "Likkutei Torah"
+   }
+  ],
+  "teacher": "Rabbi Chaim Shalom Deitsch",
+  "coverage": "Playlist of parts 1 to 9 without part 4. It opens at part 9.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M49-0008",
+  "works": [
+   {
+    "workId": "W0141",
+    "work": "Torah Or"
+   }
+  ],
+  "teacher": "Rabbi Yoel Kahn",
+  "coverage": "One lesson, 55 minutes, 5773. Yiddish is stated in the title.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M49-0009",
+  "works": [
+   {
+    "workId": "W0141",
+    "work": "Torah Or"
+   }
+  ],
+  "teacher": "Rabbi Yoel Kahn",
+  "coverage": "One lesson, 50 minutes, 5773. Yiddish is stated in the title.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M49-0010",
+  "works": [
+   {
+    "workId": "W0915",
+    "work": "Tomer Devorah"
+   }
+  ],
+  "teacher": "Rabbi Uri Sherki",
+  "coverage": "Playlist of numbered lessons, up to number 51.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

@@ -1,0 +1,170 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M49-0001",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHIfCYgScbAmJvhXG5PlDjgO",
+   "title": "The maamar Vekibel Hayehudim 5711 of the Rebbe with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_series",
+     "referenceLabel": "9 lessons"
+    }
+   ],
+   "order": 102901
+  },
+  {
+   "id": "TMP-M49-0002",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHLJ1P_kjW9RELK-f4DMPQIy",
+   "title": "The maamar Nosata Liyreiacha Nes 5711 of the Rebbe with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_series",
+     "referenceLabel": "9 lessons, for Yud Beis Tammuz"
+    }
+   ],
+   "order": 102902
+  },
+  {
+   "id": "TMP-M49-0003",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHJv9kVtSDw9hYiQFvHZK12l",
+   "title": "Basi LeGani 5714 of the Rebbe with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_series",
+     "referenceLabel": "7 lessons"
+    }
+   ],
+   "order": 102903
+  },
+  {
+   "id": "TMP-M49-0004",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHKzaENF4mlwH3ELgStvVtvQ",
+   "title": "The maamar Padah BeShalom Nafshi 5713 of the Rebbe with Rabbi Menachem Dobruskin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_series",
+     "referenceLabel": "4 lessons; Toras Menachem 5713, page 197"
+    },
+    {
+     "workId": "W0171",
+     "relationship": "related_series",
+     "referenceLabel": "4 lessons; Toras Menachem 5713, page 197"
+    }
+   ],
+   "order": 102904
+  },
+  {
+   "id": "TMP-M49-0005",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHLLLceaEqrvGrwMpGzRsA01",
+   "title": "The maamar Vayisu MiMarah from Ohr Hatorah with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0153",
+     "relationship": "related_series",
+     "referenceLabel": "6 lessons, for the Three Weeks"
+    }
+   ],
+   "order": 102905
+  },
+  {
+   "id": "TMP-M49-0006",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHLvcorWUCzhU0KH5OiwAPtd",
+   "title": "The maamar Tiku BaChodesh Shofar from Likkutei Torah with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0142",
+     "relationship": "related_series",
+     "referenceLabel": "7 lessons, for Rosh Hashanah"
+    }
+   ],
+   "order": 102906
+  },
+  {
+   "id": "TMP-M49-0007",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHLHZsGaFZvdAyui5cwWopfn",
+   "title": "The maamar Ani LeDodi from Likkutei Torah with Rabbi Chaim Shalom Deitsch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0142",
+     "relationship": "related_series",
+     "referenceLabel": "8 lessons for Elul, listed from last to first; part 4 is missing"
+    }
+   ],
+   "order": 102907
+  },
+  {
+   "id": "TMP-M49-0008",
+   "url": "https://www.youtube.com/watch?v=CuCpGmoEXXQ",
+   "title": "The maamar Chayav Inish from Torah Or, part 1, with Rabbi Yoel Kahn, in Yiddish",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0141",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1 of 2; Megillas Esther"
+    }
+   ],
+   "order": 102908
+  },
+  {
+   "id": "TMP-M49-0009",
+   "url": "https://www.youtube.com/watch?v=n2Lmq1GWs6U",
+   "title": "The maamar Chayav Inish from Torah Or, part 2, with Rabbi Yoel Kahn, in Yiddish",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0141",
+     "relationship": "related_material",
+     "referenceLabel": "Part 2 of 2; Megillas Esther"
+    }
+   ],
+   "order": 102909
+  },
+  {
+   "id": "TMP-M49-0010",
+   "url": "https://www.youtube.com/playlist?list=PLx5aaz-HtQPAUIy19RglmAbWmCIduQMWe",
+   "title": "Tomer Devorah, short daily lessons with Rabbi Uri Sherki",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0915",
+     "relationship": "related_series",
+     "referenceLabel": "About 50 lessons of 10 minutes"
+    }
+   ],
+   "order": 102910
+  }
+ ]
+}
