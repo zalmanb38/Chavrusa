@@ -74,6 +74,7 @@ Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: 
 ## History
 | Date | Release PR | Included PRs | Result |
 |---|---|---|---|
+| #282 | Cloud | ready-for-release | none | axe contrast clean on tab bar (audit:visual before/after) | no | CSS fix: phone tab bar labels/icons were near-invisible in light mode (header link colour leaked in). |
 | #257 | Cloud | ready-for-release | none | tsc + i18n parity green; axe landmark checks | no | Accessible names on header and footer navigation in 4 languages (standing approval for routine accessibility labels). |
 | #259 | Cloud | ready-for-release | none | scripts/test-library.mjs green | no | Adds /library/directory to the sitemap. |
 | #261 | Cloud | ready-for-release | none | i18n parity green | no | fr/es home meta descriptions shortened (<170 chars). |
