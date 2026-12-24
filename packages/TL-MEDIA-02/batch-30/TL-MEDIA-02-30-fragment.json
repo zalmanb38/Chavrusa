@@ -1,0 +1,165 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M30-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1663396189?i=1000634916824",
+   "title": "The maamar Asher Bara 5689 of the Frierdiker Rebbe with Rabbi Lipsker (part 1 of 7)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Asher Bara 5689"
+    }
+   ],
+   "order": 101001
+  },
+  {
+   "id": "TMP-M30-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1663396189?i=1000619944411",
+   "title": "The maamar Mah Tovu 5689 of the Frierdiker Rebbe with Rabbi Lipsker (part 1 of 9)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Mah Tovu 5689"
+    }
+   ],
+   "order": 101002
+  },
+  {
+   "id": "TMP-M30-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1663396189?i=1000682058644",
+   "title": "The maamar Mai Chanukah 5701 of the Frierdiker Rebbe with Rabbi Lipsker (part 1 of 4)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Mai Chanukah 5701"
+    }
+   ],
+   "order": 101003
+  },
+  {
+   "id": "TMP-M30-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1663396189?i=1000621848376",
+   "title": "A maamar of the Frierdiker Rebbe on Krias Shema at bedtime with Rabbi Lipsker (part 1 of 10)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Krias Shema she'al hamitah"
+    }
+   ],
+   "order": 101004
+  },
+  {
+   "id": "TMP-M30-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1663396189?i=1000592794503",
+   "title": "Basi LeGani 5743 of the Rebbe with Rabbi Lipsker (part 1 of 15)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Basi LeGani 5743"
+    }
+   ],
+   "order": 101005
+  },
+  {
+   "id": "TMP-M30-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1689639064?i=1000622099929",
+   "title": "Eruvin, siman 355, with a teshuvah of the Tzemach Tzedek on a bridge, with Rabbi Sholom Ber Shuchat",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0156",
+     "relationship": "related_material",
+     "referenceLabel": "Orach Chaim, siman 355"
+    }
+   ],
+   "order": 101006
+  },
+  {
+   "id": "TMP-M30-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1689639064?i=1000622104216",
+   "title": "Eruvin, siman 363, to se'if 29 in the Alter Rebbe's Shulchan Aruch, with Rabbi Sholom Ber Shuchat",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0143",
+     "relationship": "related_material",
+     "referenceLabel": "Orach Chaim, siman 363, to se'if 29"
+    }
+   ],
+   "order": 101007
+  },
+  {
+   "id": "TMP-M30-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1604262878?i=1000563573382",
+   "title": "Tiferes Yisrael of the Maharal with Rabbi Aaron Lopiansky (hakdamah, first lesson listed)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0371",
+     "relationship": "related_material",
+     "referenceLabel": "Hakdamah"
+    }
+   ],
+   "order": 101008
+  },
+  {
+   "id": "TMP-M30-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1689352711?i=1000614267035",
+   "title": "Nesiv HaTorah of the Maharal with Rabbi Meir Bulman (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0951",
+     "relationship": "related_material",
+     "referenceLabel": "Nesiv HaTorah, perek 1"
+    }
+   ],
+   "order": 101009
+  },
+  {
+   "id": "TMP-M30-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1635847891?i=1000570829866",
+   "title": "Minchas Chinuch in two minutes with Shai Goldman (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0900",
+     "relationship": "related_material",
+     "referenceLabel": "Minchas Chinuch, Parshas Vayakhel-Pekudei"
+    }
+   ],
+   "order": 101010
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+[
+ {
+  "id": "TMP-M30-0001",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Lipsker",
+  "coverage": "11 minutes. Seven short lessons on this maamar.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M30-0002",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Lipsker",
+  "coverage": "10 minutes. Nine short lessons on this maamar.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M30-0003",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Lipsker",
+  "coverage": "11 minutes. Four short lessons on this maamar.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M30-0004",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Lipsker",
+  "coverage": "10 minutes. Ten short lessons. The listing does not give the year of the maamar.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M30-0005",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Lipsker",
+  "coverage": "10 minutes. Fifteen short lessons. The podcast covers 42 maamarim, most of them of the Rebbe.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M30-0006",
+  "works": [
+   {
+    "workId": "W0156",
+    "work": "Responsa"
+   }
+  ],
+  "teacher": "Rabbi Sholom Ber Shuchat",
+  "coverage": "1 hour 1 minute. The teshuvah is one part of the shiur; lesson 16 in a series on Hilchos Eruvin.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M30-0007",
+  "works": [
+   {
+    "workId": "W0143",
+    "work": "Shulchan Aruch Harav"
+   }
+  ],
+  "teacher": "Rabbi Sholom Ber Shuchat",
+  "coverage": "1 hour 1 minute. Lesson 10 in a series of 28 on Hilchos Eruvin.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M30-0008",
+  "works": [
+   {
+    "workId": "W0371",
+    "work": "Tiferet Yisrael"
+   }
+  ],
+  "teacher": "Rabbi Aaron Lopiansky",
+  "coverage": "36 minutes. 144 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M30-0009",
+  "works": [
+   {
+    "workId": "W0951",
+    "work": "Netivos Olam"
+   }
+  ],
+  "teacher": "Rabbi Meir Bulman",
+  "coverage": "19 minutes. Eight lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M30-0010",
+  "works": [
+   {
+    "workId": "W0900",
+    "work": "Sefer HaChinuch"
+   }
+  ],
+  "teacher": "Shai Goldman",
+  "coverage": "2 minutes. 301 short lessons, by Parsha, on the commentary to Sefer HaChinuch.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
