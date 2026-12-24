@@ -1,0 +1,97 @@
+[
+ {
+  "id": "TMP-M32-0001",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Elie Estrin",
+  "coverage": "62 minutes. Six parts, studied from the text. The listing says only that this is the maamar a chosson says at his wedding. By Chabad custom that is Lecha Dodi 5689 of the Frierdiker Rebbe, so it is filed there; the Rebbe's maamar of the same name is from 5714.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M32-0002",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Shais Taub",
+  "coverage": "2 hours 34 minutes. Three parts, given for kallos. The listing says only that this is the maamar a chosson says at his wedding. By Chabad custom that is Lecha Dodi 5689 of the Frierdiker Rebbe, so it is filed there; the Rebbe's maamar of the same name is from 5714.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M32-0003",
+  "works": [
+   {
+    "workId": "W0556",
+    "work": "Be'er HaGolah"
+   }
+  ],
+  "teacher": "Rabbi Eli Reingold",
+  "coverage": "39 minutes. Learned with Pesachim 94a and 94b; a second part of 19 minutes follows.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M32-0004",
+  "works": [
+   {
+    "workId": "W0949",
+    "work": "Emunos VeDeos"
+   }
+  ],
+  "teacher": "Rabbi Shnayor Burton",
+  "coverage": "57 minutes. A survey of the sefer in four parts.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M32-0005",
+  "works": [
+   {
+    "workId": "W0935",
+    "work": "Mei HaShiloach"
+   }
+  ],
+  "teacher": "Rabbi Efraim Arnberg",
+  "coverage": "19 minutes. Sixteen lessons in the listing name Mei HaShiloach. The spelling of the teacher's name is mine; the listing gives it in Hebrew.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M32-0006",
+  "works": [
+   {
+    "workId": "W0767",
+    "work": "Shir HaKavod"
+   }
+  ],
+  "teacher": "Rabbi Yehoshua Eisenberg",
+  "coverage": "43 minutes. A single talk from a workshop for those who lead davening.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M32-0007",
+  "works": [
+   {
+    "workId": "W0774",
+    "work": "Kabbolas Shabbos"
+   },
+   {
+    "workId": "W0765",
+    "work": "Lecha Dodi"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Klein",
+  "coverage": "56 minutes. Lesson 37 of a longer series on Shabbos, and the first on Lecha Dodi. The teacher is named on the series pages, not on this lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

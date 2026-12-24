@@ -1,0 +1,121 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M32-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1546132079?i=1000720741023",
+   "title": "The wedding maamar Lecha Dodi of the Frierdiker Rebbe with Rabbi Elie Estrin (part 1)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Lecha Dodi 5689, part 1"
+    }
+   ],
+   "order": 101201
+  },
+  {
+   "id": "TMP-M32-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1546132079?i=1000589906577",
+   "title": "The wedding maamar Lecha Dodi of the Frierdiker Rebbe with Rabbi Shais Taub (part 1)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Lecha Dodi 5689, part 1"
+    }
+   ],
+   "order": 101202
+  },
+  {
+   "id": "TMP-M32-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1604268920?i=1000547477044",
+   "title": "Be'er HaGolah of the Maharal, sixth be'er, perek 1, with Rabbi Eli Reingold (Amud Yomi)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0556",
+     "relationship": "related_material",
+     "referenceLabel": "Be'er 6, perek 1"
+    }
+   ],
+   "order": 101203
+  },
+  {
+   "id": "TMP-M32-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1493232233?i=1000546173882",
+   "title": "Emunos VeDeos with Rabbi Shnayor Burton, part 1: introduction and creation",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0949",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction and first maamar"
+    }
+   ],
+   "order": 101204
+  },
+  {
+   "id": "TMP-M32-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1671022397?i=1000598938987",
+   "title": "Mei HaShiloach on the parsha with Rabbi Efraim Arnberg: Bereishis",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0935",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Bereishis"
+    }
+   ],
+   "order": 101205
+  },
+  {
+   "id": "TMP-M32-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1537849139?i=1000525906142",
+   "title": "Shir HaKavod (Anim Zemiros): its meaning and how it is said, with Rabbi Yehoshua Eisenberg",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0767",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 101206
+  },
+  {
+   "id": "TMP-M32-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1790406502?i=1000683922872",
+   "title": "The minhag of Lecha Dodi with Rabbi Yaakov Klein (Inner Dimension of Shabbos)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0774",
+     "relationship": "related_material",
+     "referenceLabel": "Lecha Dodi, opening lesson"
+    },
+    {
+     "workId": "W0765",
+     "relationship": "related_material",
+     "referenceLabel": "Lecha Dodi, opening lesson"
+    }
+   ],
+   "order": 101207
+  }
+ ]
+}
