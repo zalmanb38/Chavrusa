@@ -59,7 +59,7 @@ export const FLOWS = [
     await t.ba("Suggest a time", () => t.page.getByRole("button", { name: /^suggest$/i }).click(), async () => { await t.page.waitForTimeout(900); });
     await t.ba("Share", () => t.page.getByRole("button", { name: /^share/i }).click(), async () => { await t.page.waitForTimeout(500); }); } },
   { id: "LIB-REFERENCE-NAV", title: "Library: jump to a daf, Next link, format filter", user: "anon", vp: "desktop", path: "/en/library/W0041-talmud-bavli-brachos?ref=2a", run: async (t) => {
-    await t.ba("go to 5b", async () => { await t.page.locator("input[value='2a']").first().fill("5b"); await t.page.getByRole("button", { name: /^go$/i }).click(); }, async () => { await t.page.waitForURL(/ref=5b/); });
+    await t.ba("go to 5b", async () => { await t.page.selectOption("#daf", "5"); await t.page.selectOption("#amud", "b"); await t.page.getByRole("button", { name: /^go$/i }).click(); }, async () => { await t.page.waitForURL(/daf=5&amud=b/); });
     await t.ba("Next reference", () => t.page.getByRole("link", { name: /^next/i }).first().click(), async () => { await t.page.waitForURL(/ref=6a/); });
     await t.ba("Listen filter", () => t.page.getByRole("link", { name: /^listen/i }).first().click(), async () => { await t.page.waitForTimeout(600); t.expect(/format=/.test(t.page.url()), "format filter in URL: " + t.page.url()); }); } },
   { id: "LIB-RESOURCE-FILTERS", title: "Library: All Resources format, subject, language filters", user: "anon", vp: "desktop", path: "/en/library/resources", run: async (t) => {
@@ -90,6 +90,14 @@ export const FLOWS = [
     await t.ba("start delete", () => t.page.getByRole("button", { name: /delete account/i }).first().click(), async () => t.expect(await t.page.getByText(/delete orphan@example.invalid completely/i).count() > 0, "confirmation names the login (nothing is deleted yet)")); } },
   { id: "ADMIN-DENIED-MEMBER", title: "Access control: a non-admin member opens /admin", user: "member", vp: "desktop", path: null, run: async (t) => {
     await t.ba("open /en/admin as a member", () => t.page.goto(t.base + "/en/admin"), async () => { await t.page.waitForTimeout(600); const txt = lc(await t.page.locator("body").innerText()); t.expect(!/pending photos|community health|needs you/.test(txt), "no admin dashboard content shown (url " + t.page.url().replace(t.base, "") + ")"); }); } },
+  { id: "SHELF-REMOVE-CONFIRM", title: "My Shelf: removing an item that has a note asks first, and declining sends nothing", user: "member", vp: "mobile", path: "/en/learning/shelf", run: async (t) => {
+    let deletes = 0;
+    t.page.on("request", (r) => { if (r.method() === "DELETE" && r.url().includes("/api/learning/shelf")) deletes++; });
+    const row = t.page.locator("li", { has: t.page.getByRole("button", { name: /^remove$/i }) }).filter({ has: t.page.locator("summary span[aria-hidden]") });
+    await t.ba("Remove on a noted item, then decline", () => row.first().getByRole("button", { name: /^remove$/i }).click(), async () => { await t.page.waitForTimeout(600); t.expect(deletes === 0 && await row.count() === 1, "no delete request; item still listed"); }); } },
+  { id: "SHELF-FILTERS", title: "My Shelf: status filter with no results offers a way back", user: "member", vp: "mobile", path: "/en/learning/shelf", run: async (t) => {
+    await t.ba("choose Done", () => t.page.getByRole("link", { name: /^done/i }).first().click(), async () => { await t.page.waitForURL(/status=done/); t.expect(await t.page.getByRole("link", { name: /clear filters/i }).count() === 1, "Clear filters offered"); });
+    await t.ba("Clear filters", () => t.page.getByRole("link", { name: /clear filters/i }).click(), async () => { await t.page.waitForURL((u) => !u.search.includes("status")); await t.page.waitForTimeout(500); t.expect(await t.page.getByRole("button", { name: /^remove$/i }).count() === 3, "all three items back"); }); } },
   { id: "SUSPENDED-GATE", title: "Access control: a suspended member opens Requests", user: "suspended", vp: "desktop", path: null, run: async (t) => {
     await t.ba("open /en/requests as suspended", () => t.page.goto(t.base + "/en/requests"), async () => { await t.page.waitForTimeout(600); t.expect(/suspend/.test(lc(await t.page.locator("body").innerText())), "suspension notice shown"); }); } },
 ];
