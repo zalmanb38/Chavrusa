@@ -1,0 +1,163 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M54-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1597396843",
+   "title": "Maamarim of the Rebbe Rashab with Rabbi Dovid Faiden",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "Includes maamarim of 5665, 5670 and 5660; also a few on other maamarim"
+    }
+   ],
+   "order": 103401
+  },
+  {
+   "id": "TMP-M54-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1597396843?i=1000743313322",
+   "title": "The maamar Vayomer Lo Yehonasan 5670 of the Rebbe Rashab with Rabbi Dovid Faiden (lesson 1)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1 of 22"
+    }
+   ],
+   "order": 103402
+  },
+  {
+   "id": "TMP-M54-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1597396843?i=1000631777755",
+   "title": "The maamar Tuv Taam 5665 of the Rebbe Rashab with Rabbi Dovid Faiden (lesson 1)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1 of 22"
+    }
+   ],
+   "order": 103403
+  },
+  {
+   "id": "TMP-M54-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1597396843?i=1000785642928",
+   "title": "The maamar Min Hameitzar 5660 of the Rebbe Rashab with Rabbi Dovid Faiden (lesson 1)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1 of 9"
+    }
+   ],
+   "order": 103404
+  },
+  {
+   "id": "TMP-M54-0005",
+   "url": "https://www.youtube.com/watch?v=FJ3eSCOn3g8",
+   "title": "The maamar Ein HaKadosh Baruch Hu Ba BeTrunya of the Rebbe Rashab with Rabbi Moshe Genuth (part 1)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1; goes through the whole maamar"
+    }
+   ],
+   "order": 103405
+  },
+  {
+   "id": "TMP-M54-0006",
+   "url": "https://www.youtube.com/playlist?list=PLgb1H0aCM126Bm7C9dL_jnzjkgexYz5sR",
+   "title": "Ohr Hatorah, Vayakhel: the maamar Vayakhel Moshe with Rabbi Mendy Greenstein",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0153",
+     "relationship": "related_series",
+     "referenceLabel": "15 lessons on the fourth maamar of Vayakhel; the last video is on another maamar"
+    }
+   ],
+   "order": 103406
+  },
+  {
+   "id": "TMP-M54-0007",
+   "url": "https://www.youtube.com/playlist?list=PLgb1H0aCM126IRCofCb3S98jpeKcVhJNw",
+   "title": "Ohr Hatorah, Bamidbar: the maamar Vayedaber Hashem with Rabbi Mendy Greenstein",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0153",
+     "relationship": "related_series",
+     "referenceLabel": "3 lessons"
+    }
+   ],
+   "order": 103407
+  },
+  {
+   "id": "TMP-M54-0008",
+   "url": "https://www.youtube.com/playlist?list=PLgb1H0aCM124Mdqr0LRhkdrFgmmNe4Fbi",
+   "title": "Ohr Hatorah, Beshalach: the maamar Vachamushim Alu with Rabbi Mendy Greenstein",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0153",
+     "relationship": "related_series",
+     "referenceLabel": "4 lessons"
+    }
+   ],
+   "order": 103408
+  },
+  {
+   "id": "TMP-M54-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1613408539?i=1000553490270",
+   "title": "Newly found passages of the Alter Rebbe's Shulchan Aruch: Beis Din and censorship, with Mordechai Dinerman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0143",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 103409
+  },
+  {
+   "id": "TMP-M54-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1613408539?i=1000553360568",
+   "title": "Newly found passages of the Alter Rebbe's Shulchan Aruch: the status of other religions, with Mordechai Dinerman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0143",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 103410
+  }
+ ]
+}

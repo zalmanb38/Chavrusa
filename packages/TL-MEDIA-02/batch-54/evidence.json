@@ -1,0 +1,132 @@
+[
+ {
+  "id": "TMP-M54-0001",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Dovid Faiden",
+  "coverage": "Podcast of 326 episodes; the newest 200 were read. Their titles mark the years as 65, Eter and Taf Reish Samech. A few are on other maamarim, such as Ani LeDodi 5732 of the Rebbe.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M54-0002",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Dovid Faiden",
+  "coverage": "First of 22 lessons on this maamar in the same podcast. 32 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M54-0003",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Dovid Faiden",
+  "coverage": "First of 22 lessons, lettered a to v, in the same podcast. 26 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M54-0004",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Dovid Faiden",
+  "coverage": "First of 9 lessons on this maamar in the same podcast. 21 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M54-0005",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Moshe Genuth",
+  "coverage": "One lesson, 82 minutes. The page says it goes over the whole maamar. This page dates the maamar 5658; the page of part 5 dates it 5648, so no year is given in the title.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M54-0006",
+  "works": [
+   {
+    "workId": "W0153",
+    "work": "Ohr Hatorah"
+   }
+  ],
+  "teacher": "Rabbi Mendy Greenstein",
+  "coverage": "Playlist of 16 videos: 15 numbered lessons on this maamar, then one lesson on a maamar of Bamidbar.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M54-0007",
+  "works": [
+   {
+    "workId": "W0153",
+    "work": "Ohr Hatorah"
+   }
+  ],
+  "teacher": "Rabbi Mendy Greenstein",
+  "coverage": "Playlist of 3 numbered lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M54-0008",
+  "works": [
+   {
+    "workId": "W0153",
+    "work": "Ohr Hatorah"
+   }
+  ],
+  "teacher": "Rabbi Mendy Greenstein",
+  "coverage": "Playlist of 4 numbered lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M54-0009",
+  "works": [
+   {
+    "workId": "W0143",
+    "work": "Shulchan Aruch Harav"
+   }
+  ],
+  "teacher": "Mordechai Dinerman",
+  "coverage": "One class, 56 minutes, on newly found passages and why they were censored.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M54-0010",
+  "works": [
+   {
+    "workId": "W0143",
+    "work": "Shulchan Aruch Harav"
+   }
+  ],
+  "teacher": "Mordechai Dinerman",
+  "coverage": "One class, 63 minutes, on a newly found manuscript.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
