@@ -74,4 +74,4 @@ Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: 
 ## History
 | Date | Release PR | Included PRs | Result |
 |---|---|---|---|
-| #279 | Cloud | ready-for-release | none | axe contrast clean on tab bar (audit:visual before/after) | no | CSS fix: phone tab bar labels/icons were near-invisible in light mode (header link colour leaked in). |
+| #282 | Cloud | ready-for-release | none | axe contrast clean on tab bar (audit:visual before/after) | no | CSS fix: phone tab bar labels/icons were near-invisible in light mode (header link colour leaked in). |
