@@ -40,7 +40,7 @@
   "Meta": {
     "description": "Trouvez le bon Chavrusa — en personne, par téléphone ou en visio.",
     "homeTitle": "Trouver un Chavrusa en ligne ou en personne | Chavrusa Link",
-    "homeDescription": "Trouvez le bon Chavrusa pour la Guemara, la Hassidout, le Tanya, la Halakha et plus. Étudiez avec des personnes qui partagent vos intérêts, en personne, par téléphone ou en visio.",
+    "homeDescription": "Trouvez le bon Chavrusa pour la Guemara, la Hassidout, le Tanya, la Halakha et plus. Étudiez en personne, par téléphone ou en visio.",
     "aboutTitle": "Notre mission — trouver le bon Chavrusa",
     "aboutDescription": "Chavrusa Link aide les membres de la communauté juive à trouver plus facilement le bon Chavrusa (havrouta) pour étudier la Torah, en personne, par téléphone ou en visio.",
     "browseTitle": "Parcourir les personnes en quête d’un Chavrusa",
@@ -58,6 +58,7 @@
   },
   "Nav": {
     "skipToContent": "Aller au contenu principal",
+    "primaryNavLabel": "Navigation principale",
     "home": "Accueil",
     "browse": "Parcourir",
     "profile": "Mon profil",
@@ -804,6 +805,7 @@
     "verdict_error": "La vérification automatique n'a pas pu s'exécuter"
   },
   "Footer": {
+    "navLabel": "Navigation du pied de page",
     "about": "À propos",
     "privacy": "Confidentialité",
     "terms": "Conditions",

@@ -97,7 +97,7 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
   ]);
 
   return (
-    <main className="mx-auto flex w-full max-w-[46rem] flex-col gap-6 px-6 py-6 sm:px-14">
+    <div className="mx-auto flex w-full max-w-[46rem] flex-col gap-6 px-6 py-6 sm:px-14">
       <h1 className="text-[1.5rem] font-semibold">{t("title")}</h1>
 
       {result.status === "unavailable" ? (
@@ -213,6 +213,6 @@ export default async function NotificationsPage({ params }: { params: Promise<{ 
           </p>
         </>
       )}
-    </main>
+    </div>
   );
 }

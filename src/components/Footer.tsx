@@ -14,7 +14,7 @@ export default async function Footer() {
           © {new Date().getFullYear()} {common("appName")}
         </p>
 
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-0 sm:gap-y-2">
+        <nav aria-label={t("navLabel")} className="flex flex-wrap items-center gap-x-5 gap-y-0 sm:gap-y-2">
           <Link href="/about" className="inline-flex min-h-[44px] items-center text-[#e8cd8a] hover:text-white sm:min-h-0">
             {t("about")}
           </Link>

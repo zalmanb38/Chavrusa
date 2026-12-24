@@ -832,7 +832,7 @@ export default function ProfileForm({
         <button
           type="submit"
           disabled={saving}
-          className="fixed bottom-4 end-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#d9b25f] px-5 text-sm font-semibold text-[#0a1a31] shadow-lg ring-1 ring-[#0a1a31]/20 disabled:opacity-50"
+          className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] end-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#d9b25f] px-5 text-sm font-semibold text-[#0a1a31] shadow-lg ring-1 ring-[#0a1a31]/20 disabled:opacity-50"
         >
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#0a1a31]" />
           {t("saveChanges")}

@@ -138,6 +138,10 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
             })}
           </div>
   
+          {t.has("formatNote") && counts.audio > 0 && counts.video > 0 ? (
+            <p className="basis-full text-[13px] text-slate-600">{t("formatNote")}</p>
+          ) : null}
+
           {t.has("filtersReset") && (format !== "all" || subjectFilter !== null || langSel !== null) ? (
             <Link href="/library/resources" className="order-last inline-flex min-h-11 items-center px-2 text-[14.5px] font-semibold text-[#0e2445] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
               {t("filtersReset")}

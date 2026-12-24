@@ -24,7 +24,9 @@ Investigated 23 Dec 2026. Claude Code Cloud offers **scheduled tasks** (cron or 
 - The harness itself resumes an interrupted turn once capacity is available, for the same session, without a new scheduled task.
 - Whenever a limit's reset time is known (a 5-hour window or the weekly reset both post a stated reset time), schedule a one-shot wake at that exact time rather than polling for it — this is what the demonstration scheduled task in this thread does. Do not create a recurring/polling schedule to "check" whether the limit lifted; schedule the single wake at the known time instead.
 
-Local (the owner's own machine) has no scheduler of its own beyond whatever the owner sets up outside Claude Code; it is not addressed by this doc.
+**Local, verified 24 Dec:** the Claude desktop app itself restarted the same Local session after usage limits (five times on 22-23 Dec; the session log marks those messages as sent by the app, not typed). It needs the app open and only continues a session that the limit interrupted. So Local does not use a separate scheduled task.
+
+Cross-agent claims: private repo `zalmanb38/chavrusa-coordination` (`claims/<TASK-ID>.json`, see its PROTOCOL.md). Local can read and push files there but cannot reach its Issues (no `gh`).
 
 ## 4. One shared continuation record, not a second register
 

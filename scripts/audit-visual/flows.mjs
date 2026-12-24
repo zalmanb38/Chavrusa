@@ -1,0 +1,77 @@
+// Interaction flows. Each flow records pass/fail steps and before/after screenshots. They check that controls WORK (state changes,
+// dialogs open, URLs update); they do not judge visual quality. The fake backend accepts writes but does not persist them.
+// t: { page, base, shot(label), ba(name, action, check?), step(name, fn), expect(cond, msg), ctl(delayMs) }
+const lc = (s) => String(s || "").toLowerCase();
+export const FLOWS = [
+  { id: "NAV-MOBILE-MENU-ANON", title: "Open the mobile menu (signed out)", user: "anon", vp: "mobile", path: "/en", run: async (t) => {
+    await t.ba("open menu", () => t.page.getByText("Menu", { exact: true }).first().click(), async () => t.expect(await t.page.getByRole("link", { name: /log in/i }).first().isVisible(), "Log In link visible in menu")); } },
+  { id: "NAV-MOBILE-MENU-MEMBER", title: "Open the mobile menu (member)", user: "member", vp: "mobile", path: "/en/about", run: async (t) => {
+    await t.page.waitForTimeout(800);
+    await t.ba("open menu", () => t.page.getByText("Menu", { exact: true }).first().click(), async () => { t.expect(await t.page.getByRole("button", { name: /log out/i }).first().isVisible(), "Log Out visible"); t.expect(await t.page.getByRole("link", { name: /^browse$/i }).first().isVisible(), "Browse link visible"); }); } },
+  { id: "THEME-TOGGLE", title: "Switch between light and dark mode", user: "anon", vp: "desktop", path: "/en/about", run: async (t) => {
+    const bg = () => t.page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const before = await bg();
+    await t.ba("switch to dark", () => t.page.getByRole("button", { name: /dark mode/i }).click(), async () => { await t.page.waitForTimeout(300); t.expect((await bg()) !== before, `background changed (${before} -> ${await bg()})`); });
+    await t.ba("switch back to light", () => t.page.getByRole("button", { name: /light mode/i }).click(), async () => { await t.page.waitForTimeout(300); t.expect((await bg()) === before, "background restored"); }); } },
+  { id: "LANG-SWITCH-HE", title: "Switch language to Hebrew (RTL)", user: "anon", vp: "desktop", path: "/en/about", run: async (t) => {
+    await t.ba("open language menu", () => t.page.getByRole("button", { name: /language/i }).click());
+    await t.ba("choose Hebrew", () => t.page.getByText("עברית").first().click(), async () => { await t.page.waitForURL(/\/he\//, { timeout: 8000 }); t.expect(await t.page.evaluate(() => document.documentElement.dir) === "rtl", "html dir=rtl"); }); } },
+  { id: "BROWSE-VIEWS", title: "Browse: Suggested, Map, List views", user: "member", vp: "desktop", path: "/en/browse", run: async (t) => {
+    await t.ba("Suggested", () => t.page.getByRole("link", { name: "Suggested" }).click(), async () => { await t.page.waitForURL(/view=suggested/); });
+    await t.ba("Map", () => t.page.getByRole("link", { name: "Map", exact: true }).click(), async () => { await t.page.waitForURL(/view=map/); await t.page.waitForSelector(".leaflet-container", { timeout: 8000 }).catch(() => {}); t.expect(await t.page.locator(".leaflet-container").count() > 0, "map container rendered (tiles are blocked offline)"); });
+    await t.ba("List", () => t.page.getByRole("link", { name: "List", exact: true }).click(), async () => { await t.page.waitForTimeout(600); t.expect(!/view=/.test(t.page.url()), "back on list view"); }); } },
+  { id: "BROWSE-FILTER", title: "Browse: choose a topic filter and apply", user: "member", vp: "desktop", path: "/en/browse", run: async (t) => {
+    await t.ba("open Topic filter", () => t.page.getByRole("button", { name: /^topic/i }).click());
+    await t.ba("pick first topic", async () => { await t.page.locator("[role=listbox] [role=option], [role=menu] [role=menuitemcheckbox], input[type=checkbox]:visible").first().click(); });
+    await t.ba("Apply filters", () => t.page.getByRole("button", { name: /apply filters/i }).click(), async () => { await t.page.waitForTimeout(800); t.expect(/topic=/.test(t.page.url()), "URL carries topic filter: " + t.page.url()); }); } },
+  { id: "BROWSE-MORE-INFO", title: "Browse: open and close a More info dialog", user: "member", vp: "desktop", path: "/en/browse", run: async (t) => {
+    await t.ba("open More info", () => t.page.getByRole("button", { name: /more info/i }).first().click(), async () => t.expect(await t.page.getByRole("dialog").first().isVisible(), "dialog visible"));
+    await t.ba("close with Escape", () => t.page.keyboard.press("Escape"), async () => { await t.page.waitForTimeout(300); t.expect(await t.page.getByRole("dialog").count() === 0, "dialog closed"); }); } },
+  { id: "BROWSE-CONNECT", title: "Browse: open the Connect dialog and send a request", user: "member", vp: "desktop", path: "/en/browse", run: async (t) => {
+    await t.ba("open Connect", () => t.page.getByRole("button", { name: /^connect/i }).first().click(), async () => t.expect(await t.page.getByRole("dialog").first().isVisible(), "dialog visible"));
+    await t.ba("submit (fake backend does not persist)", async () => { await t.page.getByRole("dialog").locator("input[type=checkbox]").first().check(); await t.page.getByRole("dialog").getByRole("button", { name: /send/i }).first().click(); }, async () => { await t.page.waitForTimeout(900); }); } },
+  { id: "REQUESTS-RESPOND", title: "Requests: accept, decline, withdraw", user: "member", vp: "desktop", path: "/en/requests", run: async (t) => {
+    await t.ba("Accept first incoming", () => t.page.getByRole("button", { name: /^accept/i }).first().click(), async () => { await t.page.waitForTimeout(900); });
+    await t.page.goto(t.base + "/en/requests"); await t.page.waitForTimeout(500);
+    await t.ba("Decline first incoming", () => t.page.getByRole("button", { name: /^decline/i }).first().click(), async () => { await t.page.waitForTimeout(900); });
+    await t.page.goto(t.base + "/en/requests"); await t.page.waitForTimeout(500);
+    await t.ba("Withdraw outgoing", () => t.page.getByRole("button", { name: /withdraw/i }).first().click(), async () => { await t.page.waitForTimeout(900); }); } },
+  { id: "SCHEDULE-SUGGEST", title: "Match page: suggest a first time; share", user: "member", vp: "desktop", path: "/en/matches/c3", run: async (t) => {
+    await t.step("page shows the scheduling form", async () => t.expect(await t.page.getByRole("button", { name: /^suggest/i }).count() > 0, "Suggest button present"));
+    await t.ba("Suggest a time", () => t.page.getByRole("button", { name: /^suggest$/i }).click(), async () => { await t.page.waitForTimeout(900); });
+    await t.ba("Share", () => t.page.getByRole("button", { name: /^share/i }).click(), async () => { await t.page.waitForTimeout(500); }); } },
+  { id: "LIB-REFERENCE-NAV", title: "Library: jump to a daf, Next link, format filter", user: "anon", vp: "desktop", path: "/en/library/W0041-talmud-bavli-brachos?ref=2a", run: async (t) => {
+    await t.ba("go to 5b", async () => { await t.page.locator("input[value='2a']").first().fill("5b"); await t.page.getByRole("button", { name: /^go$/i }).click(); }, async () => { await t.page.waitForURL(/ref=5b/); });
+    await t.ba("Next reference", () => t.page.getByRole("link", { name: /^next/i }).first().click(), async () => { await t.page.waitForURL(/ref=6a/); });
+    await t.ba("Listen filter", () => t.page.getByRole("link", { name: /^listen/i }).first().click(), async () => { await t.page.waitForTimeout(600); t.expect(/format=/.test(t.page.url()), "format filter in URL: " + t.page.url()); }); } },
+  { id: "LIB-RESOURCE-FILTERS", title: "Library: All Resources format, subject, language filters", user: "anon", vp: "desktop", path: "/en/library/resources", run: async (t) => {
+    await t.ba("Listen", () => t.page.getByRole("link", { name: /^listen/i }).first().click(), async () => { await t.page.waitForURL(/format=audio/); });
+    await t.ba("Gemara subject", async () => { await t.page.locator("summary:visible", { hasText: /explore by sefer/i }).first().click(); await t.page.locator("a[href*='subject=gemara']:visible").first().click(); }, async () => { await t.page.waitForURL(/subject=gemara/); });
+    await t.ba("English language", async () => { await t.page.locator("summary:visible", { hasText: /all languages/i }).first().click(); await t.page.locator("a[href*='lang=en']:visible").first().click(); }, async () => { await t.page.waitForURL(/lang=en/); }); } },
+  { id: "LIB-SEARCH", title: "Library: search with results and with no results", user: "anon", vp: "desktop", path: "/en/library", run: async (t) => {
+    await t.ba("search Tanya", async () => { await t.page.getByPlaceholder(/search/i).first().fill("Tanya"); await t.page.keyboard.press("Enter"); }, async () => { await t.page.waitForURL(/q=Tanya/); t.expect(await t.page.locator("a[href*='/library/W']").count() > 0, "results listed"); });
+    await t.ba("search with no results", async () => { await t.page.goto(t.base + "/en/library"); await t.page.getByPlaceholder(/search/i).first().fill("zzzxqj"); await t.page.keyboard.press("Enter"); }, async () => { await t.page.waitForURL(/q=zzzxqj/); }); } },
+  { id: "LEARNING-TODAY", title: "My Learning: dismiss time-zone prompt, change day", user: "member", vp: "desktop", path: "/en/learning?d=2026-12-23", run: async (t) => {
+    await t.ba("Not now", () => t.page.getByRole("button", { name: /not now/i }).click());
+    await t.ba("Next day", () => t.page.getByRole("link", { name: /next day/i }).click(), async () => { await t.page.waitForURL(/d=2026-12-24/); }); } },
+  { id: "PROFILE-EDIT-SAVE", title: "Profile: edit a field and save", user: "member", vp: "desktop", path: "/en/profile", run: async (t) => {
+    await t.ba("edit name", () => t.page.locator("input[value='Synthetic One']").first().fill("Synthetic One Edited"));
+    await t.ba("Save", () => t.page.getByRole("button", { name: /^save/i }).first().click(), async () => { await t.page.waitForTimeout(1000); }); } },
+  { id: "ERR-SESSION-API", title: "Error state: session endpoint fails, header falls back", user: "member", vp: "desktop", path: null, run: async (t) => {
+    await t.page.route("**/api/session", (r) => r.fulfill({ status: 500, body: "x" }));
+    await t.ba("load page with failing /api/session", () => t.page.goto(t.base + "/en/about"), async () => { await t.page.waitForTimeout(1200); t.expect(await t.page.getByRole("link", { name: /log in/i }).count() > 0, "header falls back to signed-out links"); }); } },
+  { id: "LOADING-STATE", title: "Loading state: slow data on Requests", user: "member", vp: "desktop", path: null, run: async (t) => {
+    if (!(await t.ctl(3000))) return t.skip("backend delay control unavailable (external base URL)");
+    await t.ba("navigate with 3s backend delay", async () => { await t.page.goto(t.base + "/en/requests", { waitUntil: "commit" }); await t.page.waitForTimeout(900); });
+    await t.ctl(0); await t.page.waitForLoadState("load").catch(() => {}); } },
+  { id: "ADMIN-USERS", title: "Admin: filter users, open a member record", user: "admin", vp: "desktop", path: "/en/admin/users", run: async (t) => {
+    await t.ba("search a member", async () => { await t.page.getByRole("textbox", { name: /search/i }).first().fill("Dovid"); await t.page.getByRole("button", { name: /apply/i }).click(); }, async () => { await t.page.waitForTimeout(800); });
+    await t.ba("open first member", () => t.page.locator("a[href*='/admin/profiles/']").first().click(), async () => { await t.page.waitForURL(/\/admin\/profiles\//); }); } },
+  { id: "ADMIN-ORPHAN-LOGIN", title: "Admin: a login without a profile is listed and has a two-step delete", user: "admin", vp: "desktop", path: "/en/admin", run: async (t) => {
+    await t.step("section lists the orphan login", async () => t.expect(await t.page.getByText("orphan@example.invalid").count() > 0, "orphan@example.invalid listed"));
+    await t.ba("start delete", () => t.page.getByRole("button", { name: /delete account/i }).first().click(), async () => t.expect(await t.page.getByText(/delete orphan@example.invalid completely/i).count() > 0, "confirmation names the login (nothing is deleted yet)")); } },
+  { id: "ADMIN-DENIED-MEMBER", title: "Access control: a non-admin member opens /admin", user: "member", vp: "desktop", path: null, run: async (t) => {
+    await t.ba("open /en/admin as a member", () => t.page.goto(t.base + "/en/admin"), async () => { await t.page.waitForTimeout(600); const txt = lc(await t.page.locator("body").innerText()); t.expect(!/pending photos|community health|needs you/.test(txt), "no admin dashboard content shown (url " + t.page.url().replace(t.base, "") + ")"); }); } },
+  { id: "SUSPENDED-GATE", title: "Access control: a suspended member opens Requests", user: "suspended", vp: "desktop", path: null, run: async (t) => {
+    await t.ba("open /en/requests as suspended", () => t.page.goto(t.base + "/en/requests"), async () => { await t.page.waitForTimeout(600); t.expect(/suspend/.test(lc(await t.page.locator("body").innerText())), "suspension notice shown"); }); } },
+];

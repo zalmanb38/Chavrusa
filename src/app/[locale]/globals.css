@@ -514,6 +514,17 @@ header.royal-header .bg-slate-100 {
 header.royal-header svg {
   color: #e8cd8a;
 }
+/* The phone tab bar is rendered inside the header element, so the navy-header link and icon colours above would make its
+   labels near-white on a near-white bar. Give it its own theme-aware colours (axe measured 1.1:1 before this). */
+header.royal-header .mobile-tab-bar a:not([class*="bg-primary"]) {
+  color: var(--muted);
+}
+header.royal-header .mobile-tab-bar a[aria-current="page"] {
+  color: var(--primary);
+}
+header.royal-header .mobile-tab-bar svg {
+  color: inherit;
+}
 .library-pattern {
   background-image:
     repeating-linear-gradient(45deg, rgba(232, 205, 138, 0.05) 0 1px, transparent 1px 34px),
@@ -866,3 +877,23 @@ html[data-session="1"] [data-nav-session] { visibility: hidden; }
 html[data-session="1"] [data-anon-only],
 html[data-member="1"] [data-anon-only],
 html:not([data-member="1"]) [data-member-only] { display: none !important; }
+
+/* ── Safe areas ───────────────────────────────────────────────────────
+   The viewport is viewport-fit=cover, so in the native app and an installed
+   PWA the page runs under the notch, the status bar, the home indicator and,
+   in landscape, the rounded sides. Inset by exactly those amounts; they are
+   0 in an ordinary browser tab, so nothing changes there. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+header.royal-header {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Dark mode: the clay accent is too dim as text on the dark surface. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .text-clay { color: #fb923c; }
+}
+:root[data-theme="dark"] .text-clay { color: #fb923c; }

@@ -46,7 +46,7 @@ export default function SectionNavBar({ items, label, dir }: { items: SectionNav
     };
   }, [items]);
   return (
-    <nav aria-label={label} className={`${barFrame} sticky top-[3.6rem] z-10`}>
+    <nav aria-label={label} className={`${barFrame} sticky top-[calc(3.6rem+env(safe-area-inset-top))] z-10`}>
       <ul dir={dir} className="flex overflow-x-auto divide-x divide-[#e8dcc0] rtl:divide-x-reverse">
         {items.map((it) => {
           const on = active === it.anchor;
