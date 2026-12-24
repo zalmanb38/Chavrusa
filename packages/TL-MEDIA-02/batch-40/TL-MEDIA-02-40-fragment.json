@@ -1,0 +1,183 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M40-0001",
+   "url": "https://www.youtube.com/playlist?list=PLCMv_38l1LXE",
+   "title": "The maamar Yom Tov shel Rosh Hashanah 5665 of the Rebbe Rashab with Rabbi Asher Farkash",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "The maamar Yom Tov shel Rosh Hashanah 5665"
+    }
+   ],
+   "order": 102001
+  },
+  {
+   "id": "TMP-M40-0002",
+   "url": "https://www.youtube.com/playlist?list=PLlPOLipTZsccDoI3B7OBCQE9wAuhoXuZQ",
+   "title": "The maamar Anochi Anochi 5669 of the Rebbe Rashab with Rabbi Asher Farkash",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "The maamar Anochi Anochi 5669"
+    }
+   ],
+   "order": 102002
+  },
+  {
+   "id": "TMP-M40-0003",
+   "url": "https://www.youtube.com/watch?v=stMn4jbW2-Y",
+   "title": "Hallel in the teaching of the Tzemach Tzedek, with Rabbi Shlomi Shapira (Yeshivat Ramat Gan)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0773",
+     "relationship": "related_material",
+     "referenceLabel": "On the meaning of Hallel, from Derech Mitzvosecha"
+    },
+    {
+     "workId": "W0152",
+     "relationship": "related_material",
+     "referenceLabel": "On the meaning of Hallel, from Derech Mitzvosecha"
+    }
+   ],
+   "order": 102003
+  },
+  {
+   "id": "TMP-M40-0004",
+   "url": "https://www.youtube.com/watch?v=miZ1EoEoO0M",
+   "title": "Maor VaShemesh on Parshas Mishpatim with Arbel Even-Chen",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0938",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Mishpatim"
+    }
+   ],
+   "order": 102004
+  },
+  {
+   "id": "TMP-M40-0005",
+   "url": "https://www.youtube.com/watch?v=iZK6KAYm9ms",
+   "title": "Sippurei Maasiyos: The Lost Princess, with Rabbi Maoz Shokron",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0940",
+     "relationship": "related_material",
+     "referenceLabel": "The first story, the Lost Princess"
+    }
+   ],
+   "order": 102005
+  },
+  {
+   "id": "TMP-M40-0006",
+   "url": "https://www.youtube.com/playlist?list=PL3RASrR4vBCAAbl4k4_oWlvWPLb_2FDEi",
+   "title": "The Zohar in the order of the parshah with Rabbi Gil Nissim Damari",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0202",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102006
+  },
+  {
+   "id": "TMP-M40-0007",
+   "url": "https://www.youtube.com/playlist?list=PL3RASrR4vBCA_Uv3x-j3mWZiZ0AuUUxgv",
+   "title": "Shaar HaGilgulim with Rabbi Gil Nissim Damari",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0943",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102007
+  },
+  {
+   "id": "TMP-M40-0008",
+   "url": "https://www.youtube.com/watch?v=kkCoiCq05p8",
+   "title": "Reishis Chochmah, Gate of Fear, with Rabbi Ronen Shaulov",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0922",
+     "relationship": "related_material",
+     "referenceLabel": "Shaar HaYirah"
+    }
+   ],
+   "order": 102008
+  },
+  {
+   "id": "TMP-M40-0009",
+   "url": "https://www.youtube.com/watch?v=9ZwUGjhjYEg",
+   "title": "Tanna DeVei Eliyahu, perek 1, with Rabbi Ronen Shaulov",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0906",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1, as the page labels it"
+    }
+   ],
+   "order": 102009
+  },
+  {
+   "id": "TMP-M40-0010",
+   "url": "https://www.youtube.com/playlist?list=PL1eUbXJ7wm2Z8M8ngWwkwsl8lBjjdsmy0",
+   "title": "Cheshbon HaNefesh in short lessons with Rabbi Avi Slansky (Hachzek)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0954",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102010
+  },
+  {
+   "id": "TMP-M40-0011",
+   "url": "https://www.youtube.com/watch?v=MhQ3VfIkFqQ",
+   "title": "Ahavas Chesed of the Chofetz Chaim, lesson 1, with Rabbi Eliyahu Shear",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0966",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1, with an introduction"
+    }
+   ],
+   "order": 102011
+  }
+ ]
+}
