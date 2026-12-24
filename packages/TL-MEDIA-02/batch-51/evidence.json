@@ -1,0 +1,118 @@
+[
+ {
+  "id": "TMP-M51-0001",
+  "works": [
+   {
+    "workId": "W0805",
+    "work": "Maamarei Admor HaEmtzai"
+   }
+  ],
+  "teacher": "Rabbi Mendy Greenstein",
+  "coverage": "One lesson, 23 minutes, in English according to the page. Later lessons, at least up to 6, are on the same channel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M51-0002",
+  "works": [
+   {
+    "workId": "W0799",
+    "work": "Igros Kodesh — Mitteler Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Shais Taub",
+  "coverage": "One class, 41 minutes, on chapter 2.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M51-0003",
+  "works": [
+   {
+    "workId": "W0799",
+    "work": "Igros Kodesh — Mitteler Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Shais Taub",
+  "coverage": "One class, 44 minutes, on chapters 7 and 8.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M51-0004",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Menachem Dobruskin",
+  "coverage": "One lesson, 49 minutes. The page calls it a continuation of the maamar.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M51-0005",
+  "works": [
+   {
+    "workId": "W0141",
+    "work": "Torah Or"
+   },
+   {
+    "workId": "W0142",
+    "work": "Likkutei Torah"
+   }
+  ],
+  "teacher": "Rabbi Chaim Yosef Ginzburg",
+  "coverage": "Playlist of 14 lessons: nine on Torah Or and five on Likkutei Torah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M51-0006",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   },
+   {
+    "workId": "W0171",
+    "work": "Toras Menachem"
+   }
+  ],
+  "teacher": "Rabbi Chaim Yosef Ginzburg",
+  "coverage": "Playlist of 2 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M51-0007",
+  "works": [
+   {
+    "workId": "W0925",
+    "work": "Tzofnas Paneach (R. Yaakov Yosef of Polonne)"
+   },
+   {
+    "workId": "W0929",
+    "work": "Toldos Yaakov Yosef"
+   }
+  ],
+  "teacher": "Rabbi Sheinfeld",
+  "coverage": "One shiur, 46 minutes, for the yahrzeit.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M51-0008",
+  "works": [
+   {
+    "workId": "W0902",
+    "work": "Pesikta DeRav Kahana"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Meir Faivelson",
+  "coverage": "One shiur, 23 minutes. It opens with a passage of the Pesikta and goes on to the theme of teshuvah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

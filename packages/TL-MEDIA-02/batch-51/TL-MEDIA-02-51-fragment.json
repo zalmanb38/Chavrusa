@@ -1,0 +1,148 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M51-0001",
+   "url": "https://www.youtube.com/watch?v=WzENmOyPFyA",
+   "title": "On visiting the resting place of a tzaddik: a maamar of the Mitteler Rebbe with Rabbi Mendy Greenstein (lesson 1)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0805",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1 of a series; from Maamarei Admor HaEmtzai, Kuntreisim"
+    }
+   ],
+   "order": 103101
+  },
+  {
+   "id": "TMP-M51-0002",
+   "url": "https://www.youtube.com/watch?v=1CPnLyBVD_k",
+   "title": "Baad Kodesh, the letter of the Mitteler Rebbe, with Rabbi Shais Taub (class 2 of 5)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0799",
+     "relationship": "related_material",
+     "referenceLabel": "Chapter 2: the Sefiros and government"
+    }
+   ],
+   "order": 103102
+  },
+  {
+   "id": "TMP-M51-0003",
+   "url": "https://www.youtube.com/watch?v=8q_Gc28jRfw",
+   "title": "Baad Kodesh, the letter of the Mitteler Rebbe, with Rabbi Shais Taub (class 5 of 5)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0799",
+     "relationship": "related_material",
+     "referenceLabel": "Chapters 7 and 8, the end of the letter"
+    }
+   ],
+   "order": 103103
+  },
+  {
+   "id": "TMP-M51-0004",
+   "url": "https://www.youtube.com/watch?v=esO-5KuC8TM",
+   "title": "The maamar Veyasfu Anavim 5697 of the Frierdiker Rebbe with Rabbi Menachem Dobruskin (a middle lesson)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson from the middle of the maamar"
+    }
+   ],
+   "order": 103104
+  },
+  {
+   "id": "TMP-M51-0005",
+   "url": "https://www.youtube.com/playlist?list=PLSZ2Gn-1SqIw",
+   "title": "Maamarim from Torah Or and Likkutei Torah explained by Rabbi Chaim Yosef Ginzburg",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0141",
+     "relationship": "related_series",
+     "referenceLabel": "14 lessons; later parts are listed first"
+    },
+    {
+     "workId": "W0142",
+     "relationship": "related_series",
+     "referenceLabel": "14 lessons; later parts are listed first"
+    }
+   ],
+   "order": 103105
+  },
+  {
+   "id": "TMP-M51-0006",
+   "url": "https://www.youtube.com/playlist?list=PLZe86370lAnA",
+   "title": "The maamar Padah BeShalom Nafshi 5736 of the Rebbe with Rabbi Chaim Yosef Ginzburg",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_series",
+     "referenceLabel": "2 lessons; part 2 is listed first"
+    },
+    {
+     "workId": "W0171",
+     "relationship": "related_series",
+     "referenceLabel": "2 lessons; part 2 is listed first"
+    }
+   ],
+   "order": 103106
+  },
+  {
+   "id": "TMP-M51-0007",
+   "url": "https://www.youtube.com/watch?v=qjjem8W80JY",
+   "title": "Rabbi Yaakov Yosef of Polonne: a second yahrzeit shiur with Rabbi Sheinfeld (5783)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0925",
+     "relationship": "related_material",
+     "referenceLabel": "About the author, for the yahrzeit; not a lesson in the text"
+    },
+    {
+     "workId": "W0929",
+     "relationship": "related_material",
+     "referenceLabel": "About the author, for the yahrzeit; not a lesson in the text"
+    }
+   ],
+   "order": 103107
+  },
+  {
+   "id": "TMP-M51-0008",
+   "url": "https://www.youtube.com/watch?v=Q1Ifjz2qiSY",
+   "title": "Acharei Mos and Yom Kippur, opening with the Pesikta DeRav Kahana, with Rabbi Eliyahu Meir Faivelson",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0902",
+     "relationship": "related_material",
+     "referenceLabel": "A parsha shiur that starts from the Pesikta on Acharei Mos"
+    }
+   ],
+   "order": 103108
+  }
+ ]
+}
