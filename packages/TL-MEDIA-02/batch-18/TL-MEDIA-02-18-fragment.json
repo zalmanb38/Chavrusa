@@ -1,0 +1,616 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M18-0001",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/967532/jewish/Chumash-and-Rashi-with-Rabbi-Gordon.htm",
+   "title": "Chumash with Rashi, by daily portion, with Rabbi Yehoshua B. Gordon",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0001",
+     "relationship": "related_series"
+    },
+    {
+     "workId": "W0002",
+     "relationship": "related_series"
+    },
+    {
+     "workId": "W0003",
+     "relationship": "related_series"
+    },
+    {
+     "workId": "W0004",
+     "relationship": "related_series"
+    },
+    {
+     "workId": "W0005",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99801
+  },
+  {
+   "id": "TMP-M18-0002",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6029026/jewish/Book-of-Bereishit.htm",
+   "title": "Bereishis by Aliyah with Rabbi Levi Avtzon (Daily Chumash)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0001",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99802
+  },
+  {
+   "id": "TMP-M18-0003",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6065288/jewish/Book-Of-Shemot.htm",
+   "title": "Shemos by Aliyah with Rabbi Levi Avtzon (Daily Chumash)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0002",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99803
+  },
+  {
+   "id": "TMP-M18-0004",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6068440/jewish/Book-Of-Vayikra.htm",
+   "title": "Vayikra by Aliyah with Rabbi Levi Avtzon (Daily Chumash)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0003",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99804
+  },
+  {
+   "id": "TMP-M18-0005",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6076941/jewish/Book-Of-Bamidbar.htm",
+   "title": "Bamidbar by Aliyah with Rabbi Levi Avtzon (Daily Chumash)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0004",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99805
+  },
+  {
+   "id": "TMP-M18-0006",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6029035/jewish/Book-Of-Devarim.htm",
+   "title": "Devarim by Aliyah with Rabbi Levi Avtzon (Daily Chumash)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0005",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99806
+  },
+  {
+   "id": "TMP-M18-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1721482250?i=1000638647114",
+   "title": "Bereishis with Rashi, by Aliyah, with Rabbi Moshe Rothman (opening lesson of the Sefer)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0001",
+     "relationship": "related_material",
+     "referenceLabel": "First Aliyah of the Sefer"
+    }
+   ],
+   "order": 99807
+  },
+  {
+   "id": "TMP-M18-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1721482250?i=1000639153331",
+   "title": "Shemos with Rashi, by Aliyah, with Rabbi Moshe Rothman (opening lesson of the Sefer)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0002",
+     "relationship": "related_material",
+     "referenceLabel": "First Aliyah of the Sefer"
+    }
+   ],
+   "order": 99808
+  },
+  {
+   "id": "TMP-M18-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1721482250?i=1000649444222",
+   "title": "Vayikra with Rashi, by Aliyah, with Rabbi Moshe Rothman (opening lesson of the Sefer)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0003",
+     "relationship": "related_material",
+     "referenceLabel": "First Aliyah of the Sefer"
+    }
+   ],
+   "order": 99809
+  },
+  {
+   "id": "TMP-M18-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1721482250?i=1000657205081",
+   "title": "Bamidbar with Rashi, by Aliyah, with Rabbi Moshe Rothman (opening lesson of the Sefer)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0004",
+     "relationship": "related_material",
+     "referenceLabel": "First Aliyah of the Sefer"
+    }
+   ],
+   "order": 99810
+  },
+  {
+   "id": "TMP-M18-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1721482250?i=1000663950567",
+   "title": "Devarim with Rashi, by Aliyah, with Rabbi Moshe Rothman (opening lesson of the Sefer)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0005",
+     "relationship": "related_material",
+     "referenceLabel": "First Aliyah of the Sefer"
+    }
+   ],
+   "order": 99811
+  },
+  {
+   "id": "TMP-M18-0012",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/5971167/jewish/Book-of-Yehoshua-Joshua.htm",
+   "title": "Yehoshua, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0006",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99812
+  },
+  {
+   "id": "TMP-M18-0013",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/5972325/jewish/Book-of-Shoftim-Judges.htm",
+   "title": "Shoftim, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0007",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99813
+  },
+  {
+   "id": "TMP-M18-0014",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6008911/jewish/Book-of-Shmuel-1-Samuel-I.htm",
+   "title": "Shmuel I, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0008",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99814
+  },
+  {
+   "id": "TMP-M18-0015",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6008954/jewish/Book-of-Shmuel-2-Samuel-II.htm",
+   "title": "Shmuel II, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0009",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99815
+  },
+  {
+   "id": "TMP-M18-0016",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6009043/jewish/Book-of-Melachim-1-Kings-I.htm",
+   "title": "Melachim I, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0010",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99816
+  },
+  {
+   "id": "TMP-M18-0017",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6009044/jewish/Book-of-Melachim-2-Kings-II.htm",
+   "title": "Melachim II, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0011",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99817
+  },
+  {
+   "id": "TMP-M18-0018",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6020090/jewish/Book-of-Yeshayahu-Isaiah.htm",
+   "title": "Yeshayahu, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0012",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99818
+  },
+  {
+   "id": "TMP-M18-0019",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6184854/jewish/Book-of-Yirmiyahu-Jeremiah.htm",
+   "title": "Yirmiyahu, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0013",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99819
+  },
+  {
+   "id": "TMP-M18-0020",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6543140/jewish/Book-of-Yechezkel-Ezekiel.htm",
+   "title": "Yechezkel, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0014",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99820
+  },
+  {
+   "id": "TMP-M18-0021",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6772753/jewish/Book-of-Hoshea-Hosea.htm",
+   "title": "Hoshea, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0015",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99821
+  },
+  {
+   "id": "TMP-M18-0022",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6810812/jewish/Book-of-Yoel-Joel.htm",
+   "title": "Yoel, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0016",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99822
+  },
+  {
+   "id": "TMP-M18-0023",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6903292/jewish/Book-of-Amos.htm",
+   "title": "Amos, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0017",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99823
+  },
+  {
+   "id": "TMP-M18-0024",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6903595/jewish/Book-of-Ovadiah-Obadiah.htm",
+   "title": "Ovadiah, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0018",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99824
+  },
+  {
+   "id": "TMP-M18-0025",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/6962472/jewish/Book-of-Yonah-Jonah.htm",
+   "title": "Yonah, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0019",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99825
+  },
+  {
+   "id": "TMP-M18-0026",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/7093282/jewish/Book-of-Michah-Micah.htm",
+   "title": "Michah, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0020",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99826
+  },
+  {
+   "id": "TMP-M18-0027",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/7093299/jewish/Book-of-Nachum-Nahum.htm",
+   "title": "Nachum, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0021",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99827
+  },
+  {
+   "id": "TMP-M18-0028",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/7113895/jewish/Book-of-Chavakuk-Habakkuk.htm",
+   "title": "Chavakuk, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0022",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99828
+  },
+  {
+   "id": "TMP-M18-0029",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/7113950/jewish/Book-of-Tzefaniah-Zephaniah.htm",
+   "title": "Tzefaniah, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0023",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99829
+  },
+  {
+   "id": "TMP-M18-0030",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/7252912/jewish/Book-of-Chaggai-Haggai.htm",
+   "title": "Chaggai, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0024",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99830
+  },
+  {
+   "id": "TMP-M18-0031",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/7252928/jewish/Book-of-Zechariah.htm",
+   "title": "Zechariah, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0025",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99831
+  },
+  {
+   "id": "TMP-M18-0032",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/7252937/jewish/Book-of-Malachi.htm",
+   "title": "Malachi, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0026",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99832
+  },
+  {
+   "id": "TMP-M18-0033",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/7254298/jewish/Book-of-Tehillim-Psalms.htm",
+   "title": "Tehillim, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0027",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99833
+  },
+  {
+   "id": "TMP-M18-0034",
+   "url": "https://www.chabad.org/multimedia/audio_cdo/aid/7584244/jewish/Book-of-Mishlei-Proverbs.htm",
+   "title": "Mishlei, perek by perek, with Rabbi Levi Avtzon (Tanach Project)",
+   "provider": "Chabad.org",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0028",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 99834
+  },
+  {
+   "id": "TMP-M18-0035",
+   "url": "https://podcasts.apple.com/us/podcast/id1639192465?i=1000577600386",
+   "title": "Shulchan Aruch Yomi: Orach Chaim 1 and 2 with Yosef Miller (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0178",
+     "relationship": "related_material",
+     "referenceLabel": "Orach Chaim 1:1 to 2:6"
+    }
+   ],
+   "order": 99835
+  },
+  {
+   "id": "TMP-M18-0036",
+   "url": "https://podcasts.apple.com/us/podcast/id1602085109?i=1000546108633",
+   "title": "Shulchan Aruch, Choshen Mishpat, siman by siman, with Ofer Livnat (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0178",
+     "relationship": "related_material",
+     "referenceLabel": "Choshen Mishpat, siman 1"
+    }
+   ],
+   "order": 99836
+  },
+  {
+   "id": "TMP-M18-0037",
+   "url": "https://podcasts.apple.com/us/podcast/id1691447299?i=1000615945395",
+   "title": "Nesivos Olam with Rabbi Aryeh Shulman (introduction to the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0951",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 99837
+  },
+  {
+   "id": "TMP-M18-0038",
+   "url": "https://podcasts.apple.com/us/podcast/id1808718228?i=1000703616148",
+   "title": "Tzidkas HaTzadik with Moshe Rubin (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0936",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1"
+    }
+   ],
+   "order": 99838
+  },
+  {
+   "id": "TMP-M18-0039",
+   "url": "https://podcasts.apple.com/us/podcast/id6842647769?i=1000805542706",
+   "title": "Likkutei Halachos, Sefiras HaOmer 1, with Rav Yosef Chaim Hadad",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0939",
+     "relationship": "related_material",
+     "referenceLabel": "Hilchos Sefiras HaOmer 1"
+    }
+   ],
+   "order": 99839
+  }
+ ]
+}

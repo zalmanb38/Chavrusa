@@ -1,0 +1,525 @@
+[
+ {
+  "id": "TMP-M18-0001",
+  "works": [
+   {
+    "workId": "W0001",
+    "work": "Bereishis"
+   },
+   {
+    "workId": "W0002",
+    "work": "Shemos"
+   },
+   {
+    "workId": "W0003",
+    "work": "Vayikra"
+   },
+   {
+    "workId": "W0004",
+    "work": "Bamidbar"
+   },
+   {
+    "workId": "W0005",
+    "work": "Devarim"
+   }
+  ],
+  "teacher": "Rabbi Yehoshua B. Gordon",
+  "coverage": "The whole Chumash, Bereishis to Vezos Haberachah, arranged by Parshah.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and its full list read; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0002",
+  "works": [
+   {
+    "workId": "W0001",
+    "work": "Bereishis"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each Aliyah, based on Rashi.",
+  "spokenLanguage": "unverified",
+  "check": "page opened; two lessons of the same collection (Yehoshua, perek 1 and Bereishis, part 1) played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0003",
+  "works": [
+   {
+    "workId": "W0002",
+    "work": "Shemos"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each Aliyah, based on Rashi.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0004",
+  "works": [
+   {
+    "workId": "W0003",
+    "work": "Vayikra"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each Aliyah, based on Rashi.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0005",
+  "works": [
+   {
+    "workId": "W0004",
+    "work": "Bamidbar"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each Aliyah, based on Rashi.",
+  "spokenLanguage": "unverified",
+  "check": "page opened; two lessons of the same collection (Yehoshua, perek 1 and Bereishis, part 1) played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0006",
+  "works": [
+   {
+    "workId": "W0005",
+    "work": "Devarim"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each Aliyah, based on Rashi.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0007",
+  "works": [
+   {
+    "workId": "W0001",
+    "work": "Bereishis"
+   }
+  ],
+  "teacher": "Rabbi Moshe Rothman",
+  "coverage": "33 minutes. The podcast has nearly every Aliyah of the Chumash, 336 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0008",
+  "works": [
+   {
+    "workId": "W0002",
+    "work": "Shemos"
+   }
+  ],
+  "teacher": "Rabbi Moshe Rothman",
+  "coverage": "12 minutes. The podcast has nearly every Aliyah of the Chumash, 336 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0009",
+  "works": [
+   {
+    "workId": "W0003",
+    "work": "Vayikra"
+   }
+  ],
+  "teacher": "Rabbi Moshe Rothman",
+  "coverage": "18 minutes. The podcast has nearly every Aliyah of the Chumash, 336 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0010",
+  "works": [
+   {
+    "workId": "W0004",
+    "work": "Bamidbar"
+   }
+  ],
+  "teacher": "Rabbi Moshe Rothman",
+  "coverage": "4 minutes. The podcast has nearly every Aliyah of the Chumash, 336 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0011",
+  "works": [
+   {
+    "workId": "W0005",
+    "work": "Devarim"
+   }
+  ],
+  "teacher": "Rabbi Moshe Rothman",
+  "coverage": "16 minutes. The podcast has nearly every Aliyah of the Chumash, 336 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0012",
+  "works": [
+   {
+    "workId": "W0006",
+    "work": "Yehoshua"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0013",
+  "works": [
+   {
+    "workId": "W0007",
+    "work": "Shoftim"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0014",
+  "works": [
+   {
+    "workId": "W0008",
+    "work": "Shmuel I"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0015",
+  "works": [
+   {
+    "workId": "W0009",
+    "work": "Shmuel II"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0016",
+  "works": [
+   {
+    "workId": "W0010",
+    "work": "Melachim I"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0017",
+  "works": [
+   {
+    "workId": "W0011",
+    "work": "Melachim II"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0018",
+  "works": [
+   {
+    "workId": "W0012",
+    "work": "Yeshayahu"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0019",
+  "works": [
+   {
+    "workId": "W0013",
+    "work": "Yirmiyahu"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0020",
+  "works": [
+   {
+    "workId": "W0014",
+    "work": "Yechezkel"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0021",
+  "works": [
+   {
+    "workId": "W0015",
+    "work": "Hoshea"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0022",
+  "works": [
+   {
+    "workId": "W0016",
+    "work": "Yoel"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0023",
+  "works": [
+   {
+    "workId": "W0017",
+    "work": "Amos"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "page opened; two lessons of the same collection (Yehoshua, perek 1 and Bereishis, part 1) played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0024",
+  "works": [
+   {
+    "workId": "W0018",
+    "work": "Ovadiah"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0025",
+  "works": [
+   {
+    "workId": "W0019",
+    "work": "Yonah"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0026",
+  "works": [
+   {
+    "workId": "W0020",
+    "work": "Michah"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0027",
+  "works": [
+   {
+    "workId": "W0021",
+    "work": "Nachum"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0028",
+  "works": [
+   {
+    "workId": "W0022",
+    "work": "Chavakuk"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0029",
+  "works": [
+   {
+    "workId": "W0023",
+    "work": "Tzefaniah"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0030",
+  "works": [
+   {
+    "workId": "W0024",
+    "work": "Chaggai"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0031",
+  "works": [
+   {
+    "workId": "W0025",
+    "work": "Zechariah"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0032",
+  "works": [
+   {
+    "workId": "W0026",
+    "work": "Malachi"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A short class on each perek.",
+  "spokenLanguage": "unverified",
+  "check": "listed on the collection page that was opened; not opened itself, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0033",
+  "works": [
+   {
+    "workId": "W0027",
+    "work": "Tehillim"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "A collection of about 175 lessons, including introductions.",
+  "spokenLanguage": "unverified",
+  "check": "page opened; two lessons of the same collection (Yehoshua, perek 1 and Bereishis, part 1) played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0034",
+  "works": [
+   {
+    "workId": "W0028",
+    "work": "Mishlei"
+   }
+  ],
+  "teacher": "Rabbi Levi Avtzon",
+  "coverage": "22 lessons so far; not yet the whole Sefer.",
+  "spokenLanguage": "unverified",
+  "check": "page opened; two lessons of the same collection (Yehoshua, perek 1 and Bereishis, part 1) played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0035",
+  "works": [
+   {
+    "workId": "W0178",
+    "work": "Shulchan Aruch"
+   }
+  ],
+  "teacher": "Yosef Miller",
+  "coverage": "24 minutes. About 1,036 lessons; the latest are in Yoreh Deah 331.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0036",
+  "works": [
+   {
+    "workId": "W0178",
+    "work": "Shulchan Aruch"
+   }
+  ],
+  "teacher": "Ofer Livnat",
+  "coverage": "4 minutes. 364 short lessons, reaching siman 20.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0037",
+  "works": [
+   {
+    "workId": "W0951",
+    "work": "Netivos Olam"
+   }
+  ],
+  "teacher": "Rabbi Aryeh Shulman",
+  "coverage": "8 minutes. 106 lessons, arranged by Nesiv.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0038",
+  "works": [
+   {
+    "workId": "W0936",
+    "work": "Tzidkas HaTzadik"
+   }
+  ],
+  "teacher": "Moshe Rubin",
+  "coverage": "21 minutes. 12 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M18-0039",
+  "works": [
+   {
+    "workId": "W0939",
+    "work": "Likkutei Halachos"
+   }
+  ],
+  "teacher": "Rav Yosef Chaim Hadad",
+  "coverage": "66 minutes. 95 lessons in the podcast, titled in Hebrew by topic.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

@@ -1,0 +1,171 @@
+{
+ "delivery": "TL-MEDIA-02/batch-18",
+ "asOf": "2026-12-24",
+ "base": "release-next 884b945 + batches 11 to 17",
+ "counts": {
+  "verified": 39
+ },
+ "records": [
+  {
+   "id": "TMP-M18-0001",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0002",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0003",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0004",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0005",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0006",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0007",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0008",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0009",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0010",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0011",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0012",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0013",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0014",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0015",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0016",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0017",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0018",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0019",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0020",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0021",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0022",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0023",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0024",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0025",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0026",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0027",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0028",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0029",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0030",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0031",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0032",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0033",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0034",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0035",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0036",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0037",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0038",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M18-0039",
+   "status": "verified"
+  }
+ ],
+ "approval": {
+  "date": "2026-12-24",
+  "by": "owner",
+  "scope": "Standing approval for verified resources from approved providers"
+ }
+}
