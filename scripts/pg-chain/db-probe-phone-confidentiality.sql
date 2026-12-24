@@ -37,7 +37,8 @@ select pg_temp.attempt('authenticated','00000000-0000-0000-0000-0000000000c1','s
 select pg_temp.attempt('authenticated','00000000-0000-0000-0000-0000000000c1','select id from public.profiles order by phone','order by phone');
 select pg_temp.attempt('authenticated','00000000-0000-0000-0000-0000000000c1','update public.profiles set blurb=blurb where id=''00000000-0000-0000-0000-0000000000c1'' returning phone','returning phone');
 select pg_temp.attempt('authenticated','00000000-0000-0000-0000-0000000000c1','select count(*) from public.profiles where phone is not null','aggregate on phone');
-select pg_temp.attempt('authenticated','00000000-0000-0000-0000-0000000000c1','select name, phone_verified, is_looking, age_range, hidden_fields, photo_public from public.profiles','permitted columns');
+select pg_temp.attempt('authenticated','00000000-0000-0000-0000-0000000000c1','select name, phone_verified, is_looking, hidden_fields, photo_public from public.profiles','permitted columns');
+select pg_temp.attempt('authenticated','00000000-0000-0000-0000-0000000000c1','select age_range from public.profiles','raw age_range column (revoked by 0072)');
 select pg_temp.attempt('authenticated','00000000-0000-0000-0000-0000000000c1','select id from public.profile_photos','photo policy still evaluates');
 select pg_temp.attempt('anon',null,'select id from public.profiles','anon reads profiles');
 select pg_temp.attempt('anon',null,'select * from public.my_phone()','anon calls my_phone');
@@ -50,7 +51,7 @@ insert into expected values
  ('select * on profiles','denied'),('filter by phone (enumeration)','denied'),('order by phone','denied'),
  ('returning phone','denied'),('aggregate on phone','denied'),('permitted columns','allowed'),
  ('photo policy still evaluates','allowed'),('anon reads profiles','denied'),('anon calls my_phone','denied'),
- ('anon preview cards (must stay allowed)','allowed'),('service role reads phone (must stay allowed)','allowed');
+ ('raw age_range column (revoked by 0072)','denied'),('anon preview cards (must stay allowed)','allowed'),('service role reads phone (must stay allowed)','allowed');
 select r.step, r.outcome, e.outcome as expected, case when r.outcome=e.outcome then 'ok' else 'MISMATCH' end as verdict
 from probe_result r join expected e using (step) order by 1;
 do $$ begin

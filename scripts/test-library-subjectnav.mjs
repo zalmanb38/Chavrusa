@@ -96,8 +96,8 @@ test("the Sefer page: Perek / Possuk fields use the approved wording; Parsha cou
   const want = {
     en: ["Perek", "Possuk", "Possuk (optional)", "Go to a Perek and Possuk", "No learning resources are listed for this Parsha yet."],
     he: ["פרק", "פסוק", "פסוק (לא חובה)", "מעבר לפרק ולפסוק", "עדיין לא רשומים מקורות לימוד לפרשה זו."],
-    fr: ["Perek", "Pasouk", "Pasouk (facultatif)", "Aller à un perek et un pasouk", "Aucune ressource d’étude n’est encore répertoriée pour cette Parasha."],
-    es: ["Perek", "Pasuk", "Pasuk (opcional)", "Ir a un perek y un pasuk", "Todavía no hay recursos de estudio listados para esta Parashá."],
+    fr: ["Chapitre", "Pasouk", "Pasouk (facultatif)", "Aller à un chapitre et un pasouk", "Aucune ressource d’étude n’est encore répertoriée pour cette Parasha."],
+    es: ["Capítulo", "Pasuk", "Pasuk (opcional)", "Ir a un capítulo y un pasuk", "Todavía no hay recursos de estudio listados para esta Parashá."],
   };
   for (const l of Object.keys(want)) {
     const L = copy[l].Library;
@@ -115,12 +115,22 @@ test("Library and subject navigation sits at the upper start of the Sefer banner
 });
 
 test("signed-in navigation order: Browse, Requests, Torah Library, My Profile, FAQ, then admin", () => {
+  // The header is prepared by NavBar (words) and ordered by SessionNav (who is signed in).
   const nav = src("src/components/NavBar.tsx");
-  const block = nav.slice(nav.indexOf("const links"), nav.indexOf("    : [", nav.indexOf("const links")));
-  const order = ["/browse", "/requests", "...libraryLink", "/profile", "/#faq", "/admin"].map((k) => block.indexOf(k));
-  assert.ok(order.every((i) => i > 0), "all entries present");
-  assert.deepEqual([...order].sort((a, b) => a - b), order, "in the requested order");
+  const head = nav.indexOf("memberHead={[");
+  const tail = nav.indexOf("memberTail={[");
+  const inHead = ["/browse", "/requests"].map((k) => nav.indexOf(`"${k}"`, head));
+  const inTail = ["/profile", "/#faq"].map((k) => nav.indexOf(`"${k}"`, tail));
+  assert.ok([...inHead, ...inTail].every((i) => i > 0), "all entries present");
+  assert.deepEqual([...inHead], [...inHead].sort((x, y) => x - y), "Browse before Requests");
+  assert.deepEqual([...inTail], [...inTail].sort((x, y) => x - y), "My Profile before FAQ");
+  const session = src("src/components/SessionNav.tsx");
+  const block = session.slice(session.indexOf("const links"), session.indexOf("    : anonLinks"));
+  const order = ["memberHead", "libraryLink", "learningLink", "aiLink", "memberTail", "adminLink"].map((k) => block.indexOf(k));
+  assert.ok(order.every((i) => i > 0), "all groups present");
+  assert.deepEqual([...order].sort((x, y) => x - y), order, "in the requested order");
 });
+
 
 
 test("Tosefta uses six Sedarim and Ketanos is a distinct kind, with safe URL fallback", () => {

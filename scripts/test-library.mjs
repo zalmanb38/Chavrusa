@@ -335,6 +335,7 @@ test("sitemap paths list the library and only works that have resources", () => 
   p.works.push({ id: "S-W99", title: "Empty", hebrewTitle: null, category: "x", collection: null, author: null, scheme: null, aliases: [], order: 9 });
   const list = [...paths.libraryPathsFor(p)];
   assert.ok(list.includes("/library"));
+  assert.ok(list.includes("/library/directory"));
   assert.ok(list.includes("/library/S-W1-talmud-bavli-berachos"));
   assert.ok(!list.some((x) => x.includes("S-W99")));
 });
@@ -497,7 +498,7 @@ test("exposure: committed library content is synthetic or draft copy only", () =
   const dir = join(root, "src/content/library");
   const files = readdirSync(dir).filter((f) => statSync(join(dir, f)).isFile());
   // The only real content allowed here is the release catalogue, and only with a release manifest that names its authorization.
-  assert.deepEqual(files.filter((f) => f !== "catalogue.json").sort(), ["bavli-perakim.json", "chabad-structures.json", "commentary-order.json", "directory.json", "draft-copy.json", "language-approvals.json", "languages.json", "learning.json", "proposed-structures.json", "roles.json", "section-scopes.json", "structure-approvals.json", "structures.json", "synthetic.json", "withdrawals.json"]);
+  assert.deepEqual(files.filter((f) => f !== "catalogue.json").sort(), ["aramaic-targumim.json", "bavli-perakim.json", "chabad-structures.json", "commentary-order.json", "directory.json", "draft-copy.json", "hebrew-titles.json", "language-approvals.json", "languages.json", "learning.json", "proposed-structures.json", "roles.json", "section-scopes.json", "structure-approvals.json", "structures.json", "synthetic.json", "withdrawals.json"]);
   // learning.json holds the four owner-approved Chumash learning entries, none a catalogue record (ID/URL binding: test-library-ux03b04bc.mjs).
   assert.equal(JSON.parse(readFileSync(join(dir, "learning.json"), "utf8")).entries.length, 4);
   if (files.includes("catalogue.json")) {
@@ -1500,6 +1501,22 @@ test("canonical card titles: Hebrew and transliterated units always correspond (
     checked++;
   }
   assert.ok(checked > 50, "checked " + checked);
+});
+
+test("a chapter range on a Halacha work reads Simanim, not Perakim (master audit item C1)", () => {
+  const work = { id: "wx", title: "Test Shulchan Aruch", hebrewTitle: "שולחן ערוך בדיקה", category: "Halacha" };
+  const association = { workId: "wx", relationship: "exact", scope: { scheme: "numeric", from: [8], to: [10] } };
+  const c = view.canonicalCardTitle(work, association);
+  assert.equal(c.hebrew, "שולחן ערוך בדיקה — סימנים ח׳–י׳");
+  assert.equal(c.latin, "Test Shulchan Aruch — Simanim 8–10");
+});
+
+test("a chapter range on a Tanach/default work still reads Perakim (unchanged)", () => {
+  const work = { id: "wy", title: "Test Chumash", hebrewTitle: "חומש בדיקה", category: "Tanach" };
+  const association = { workId: "wy", relationship: "exact", scope: { scheme: "numeric", from: [8], to: [10] } };
+  const c = view.canonicalCardTitle(work, association);
+  assert.equal(c.hebrew, "חומש בדיקה — פרקים ח׳–י׳");
+  assert.equal(c.latin, "Test Chumash — Perakim 8–10");
 });
 
 // Owner-approved legacy scope corrections; exercise the actual committed catalogue, not the optional private projection.

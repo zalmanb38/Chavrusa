@@ -7,19 +7,39 @@ import { SITE_URL } from "@/lib/site";
 // four languages instead of four.
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: [
-        "/api/",
-        "/*/admin",
-        "/*/profile",
-        "/*/requests",
-        "/*/matches",
-        "/*/reset-password",
-        "/*/forgot-password",
-      ],
-    },
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: [
+          "/api/",
+          "/*/admin",
+          "/*/profile",
+          "/*/requests",
+          "/*/matches",
+          "/*/notifications",
+          "/*/reset-password",
+          "/*/forgot-password",
+        ],
+      },
+      // Bulk scrapers and SEO-tool crawlers that send no visitors. Search
+      // engines, social previews and AI search/assistant bots stay allowed.
+      {
+        userAgent: [
+          "Amazonbot",
+          "Bytespider",
+          "PetalBot",
+          "AhrefsBot",
+          "SemrushBot",
+          "MJ12bot",
+          "DotBot",
+          "DataForSeoBot",
+          "ImagesiftBot",
+          "Barkrowler",
+        ],
+        disallow: "/",
+      },
+    ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

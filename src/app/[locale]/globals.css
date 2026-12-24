@@ -472,6 +472,19 @@ header nav details::details-content {
   display: none;
 }
 
+/* Compact mobile tab bar (phone widths only; see MobileTabBar.tsx). Its own
+   safe-area padding keeps the labels clear of the home indicator; the body
+   padding keeps page content and the footer from sitting underneath the
+   fixed bar. Both are no-ops from sm up, where the bar is hidden. */
+.mobile-tab-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (max-width: 639px) {
+  body:has(.mobile-tab-bar) {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* Torah Library: navy header treatment. Scoped to pages that render the
    library wrapper, so the shared navigation keeps its markup, links and
    account controls everywhere else exactly as they are. */
@@ -500,6 +513,17 @@ header.royal-header .bg-slate-100 {
 }
 header.royal-header svg {
   color: #e8cd8a;
+}
+/* The phone tab bar is rendered inside the header element, so the navy-header link and icon colours above would make its
+   labels near-white on a near-white bar. Give it its own theme-aware colours (axe measured 1.1:1 before this). */
+header.royal-header .mobile-tab-bar a:not([class*="bg-primary"]) {
+  color: var(--muted);
+}
+header.royal-header .mobile-tab-bar a[aria-current="page"] {
+  color: var(--primary);
+}
+header.royal-header .mobile-tab-bar svg {
+  color: inherit;
 }
 .library-pattern {
   background-image:
@@ -845,3 +869,37 @@ h2.tl-rule { display: flex; align-items: center; gap: .6rem; }
   :root:not([data-theme="light"]) .tl-cols > .tl-col + .tl-col { border-color: rgba(232, 205, 138, .28); }
   :root:not([data-theme="light"]) .tl-custom { border-color: rgba(232, 205, 138, .4); }
 }
+
+/* While a signed-in member's header is being filled in (SessionNav), keep the signed-out links from flashing. */
+html[data-session="1"] [data-nav-session] { visibility: hidden; }
+
+/* Parts of a cached page that differ for members. Not yet known (auth cookie present, answer pending): show neither. */
+html[data-session="1"] [data-anon-only],
+html[data-member="1"] [data-anon-only],
+html:not([data-member="1"]) [data-member-only] { display: none !important; }
+
+/* ── Safe areas ───────────────────────────────────────────────────────
+   The viewport is viewport-fit=cover, so in the native app and an installed
+   PWA the page runs under the notch, the status bar, the home indicator and,
+   in landscape, the rounded sides. Inset by exactly those amounts; they are
+   0 in an ordinary browser tab, so nothing changes there. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+header.royal-header {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Dark mode: the clay accent is too dim as text on the dark surface. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .text-clay { color: #fb923c; }
+}
+:root[data-theme="dark"] .text-clay { color: #fb923c; }
+
+/* Library in dark mode: the Daf stepper pill and unavailable format chips stayed light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-library] .bg-\[\#eef1f6\], :root:not([data-theme="light"]) [data-library] .bg-\[\#f1f3f6\] { background-color: #1b2f52; border-color: #33476b; }
+}
+:root[data-theme="dark"] [data-library] .bg-\[\#eef1f6\], :root[data-theme="dark"] [data-library] .bg-\[\#f1f3f6\] { background-color: #1b2f52; border-color: #33476b; }

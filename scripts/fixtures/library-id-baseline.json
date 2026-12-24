@@ -1513,6 +1513,10 @@
   "W0967": {
    "fp": "95e1a085ce001cbc",
    "label": "Sefer Mitzvos Katan"
+  },
+  "W0968": {
+   "fp": "b6060bea4bc1a7a4",
+   "label": "Sefer Hamaamarim — Rebbe Rashab"
   }
  },
  "resources": {
@@ -7400,33 +7404,321 @@
    "fp": "1b711937f837ece2",
    "label": "YouTube: Shaar Ruach HaKodesh with Rav Shaked Bohadana"
   },
+  "R10428": {
+   "fp": "4ce6e78e8dcebcc5",
+   "label": "HebrewBooks: Siddur Im Dach, part 1 (HebrewBooks, 2019 edition)"
+  },
+  "R10429": {
+   "fp": "13d51b57fd0c25ea",
+   "label": "HebrewBooks: Siddur Im Dach, part 2 (HebrewBooks, 2019 edition)"
+  },
   "R1043": {
    "fp": "e72373a8ee52b5f7",
    "label": "Sefaria: Tosafot Rid on Bavli Moed Katan"
+  },
+  "R10430": {
+   "fp": "9a125bf252dc97b6",
+   "label": "HebrewBooks: Derech Chaim of the Mitteler Rebbe (HebrewBooks, 2013 edition)"
+  },
+  "R10431": {
+   "fp": "5e26ddaa4a346a0b",
+   "label": "HebrewBooks: Derech Chaim of the Mitteler Rebbe, early printing (HebrewBooks, Kapust)"
+  },
+  "R10432": {
+   "fp": "7fde7f611d3a2d45",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Alef, to Ahavah VeYirah (HebrewBooks)"
+  },
+  "R10433": {
+   "fp": "1385f177d2195c60",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Gimel (HebrewBooks)"
+  },
+  "R10434": {
+   "fp": "e510398e7d999ff4",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Ches, to Chochmah (HebrewBooks)"
+  },
+  "R10435": {
+   "fp": "3e58c533ed7ccbf7",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Yud, Yosef to Yaakov (HebrewBooks)"
+  },
+  "R10436": {
+   "fp": "0054e35b89b9eecf",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Kaf and Lamed (HebrewBooks)"
+  },
+  "R10437": {
+   "fp": "69d41cf7aafb5712",
+   "label": "HebrewBooks: Sefer Halikkutim of the Tzemach Tzedek: Mem, Mitzvos to Matanah (HebrewBooks)"
+  },
+  "R10438": {
+   "fp": "26dfd09b28b3712f",
+   "label": "HebrewBooks: Piskei Dinim of the Tzemach Tzedek, volume 1 (HebrewBooks)"
+  },
+  "R10439": {
+   "fp": "b98570146db8fc0e",
+   "label": "HebrewBooks: Hemshech Vekacha 5637 (HebrewBooks, Toras Shmuel 5637, volume 2)"
   },
   "R1044": {
    "fp": "4ae8c5abc5f9fec8",
    "label": "Sefaria: Chidushei Agadot on Bavli Chagigah"
   },
+  "R10440": {
+   "fp": "ee4d4f1fdd86f5d8",
+   "label": "HebrewBooks: Hemshech Samech Vov (HebrewBooks, 1991 edition)"
+  },
+  "R10441": {
+   "fp": "e79e0b434b5ed684",
+   "label": "HebrewBooks: Sefer HaMaamarim 5666, with Hemshech Samech Vov (HebrewBooks)"
+  },
+  "R10442": {
+   "fp": "10b0d39dc41d98a6",
+   "label": "HebrewBooks: Kuntres Haavodah of the Rebbe Rashab (HebrewBooks)"
+  },
+  "R10443": {
+   "fp": "93a2f7f37c08157c",
+   "label": "HebrewBooks: Tzafnas Paneach on the Rambam, volumes 1 and 2 (HebrewBooks)"
+  },
+  "R10444": {
+   "fp": "69fd1c7d70f3fbd7",
+   "label": "HebrewBooks: Tzafnas Paneach, volume 3 (HebrewBooks)"
+  },
+  "R10445": {
+   "fp": "cc889ff28e630d19",
+   "label": "HebrewBooks: Tzafnas Paneach on Hilchos Terumos of the Rambam (HebrewBooks)"
+  },
+  "R10446": {
+   "fp": "ac5383c89d493f96",
+   "label": "HebrewBooks: Tzafnas Paneach on the Rambam (HebrewBooks, Dvinsk 1930)"
+  },
+  "R10447": {
+   "fp": "76b7adaafee22aa1",
+   "label": "HebrewBooks: Ateres Rosh of the Mitteler Rebbe, early printing (HebrewBooks)"
+  },
+  "R10448": {
+   "fp": "3aee84fc0687ee80",
+   "label": "OU Torah: Unesaneh Tokef with Rabbi Dr. Aaron Adler"
+  },
+  "R10449": {
+   "fp": "d4405b9498484ad7",
+   "label": "Chabad.org: The Story of 'Unesaneh Tokef' with Pamela Brenner"
+  },
   "R1045": {
    "fp": "252266309bd065da",
    "label": "Sefaria: Chidushei Halachot on Bavli Chagigah"
+  },
+  "R10450": {
+   "fp": "62b8c4b052053a8f",
+   "label": "Chabad.org: Behind the 'Shalom Aleichem' Song with Rabbi Pinchas Taylor"
+  },
+  "R10451": {
+   "fp": "fb5400f77accbf14",
+   "label": "OU Torah: Anim Zemiros with Rabbi Dr. Aaron Adler, part 1"
+  },
+  "R10452": {
+   "fp": "da487c45aed9590f",
+   "label": "OU Torah: Anim Zemiros with Rabbi Dr. Aaron Adler, part 2"
+  },
+  "R10453": {
+   "fp": "0a986a6d6ba8e583",
+   "label": "OU Torah: Yedid Nefesh with Rabbi Dr. Aaron Adler"
+  },
+  "R10454": {
+   "fp": "946f37ce4e03fb21",
+   "label": "OU Torah: Akdamus with Rabbi Dr. Aaron Adler"
+  },
+  "R10455": {
+   "fp": "affb17c15be19175",
+   "label": "OU Torah: Lecha Dodi with Rabbi Dr. Aaron Adler, part 1"
+  },
+  "R10456": {
+   "fp": "baa65745402af799",
+   "label": "OU Torah: Lecha Dodi with Rabbi Dr. Aaron Adler, part 2"
+  },
+  "R10457": {
+   "fp": "34204e0b297940f0",
+   "label": "YouTube: Siddur Im Dach: Shaar HaPurim with Rabbi Chaim Shalom Deitsch"
+  },
+  "R10458": {
+   "fp": "f370aeee6eee7365",
+   "label": "YouTube: Siddur Im Dach: Shaar HaPesach, Avadim Hayinu, with Rabbi Chaim Shalom Deitsch"
+  },
+  "R10459": {
+   "fp": "a38c916bd6e4764d",
+   "label": "YouTube: Derech Chaim: introduction and Shaar HaTeshuvah with Rabbi Chaim Shalom Deitsch"
   },
   "R1046": {
    "fp": "abcc6c56161f74f4",
    "label": "Sefaria: Meiri on Bavli Chagigah"
   },
+  "R10460": {
+   "fp": "a9698c42f1c49cdf",
+   "label": "YouTube: Toras Shmuel 5634, HaOseh Sukaso, with Rabbi Chaim Shalom Deitsch"
+  },
+  "R10461": {
+   "fp": "88dbe790d05eb1bb",
+   "label": "YouTube: Shaar HaYichud (Kuntres HaHisbonenus) with Rabbi Chaim Shalom Deitsch (opening lesson of the series)"
+  },
+  "R10462": {
+   "fp": "2a7e3308b90f2902",
+   "label": "YouTube: Kuntres Etz Hachaim with Rabbi Menachem Dobruskin (opening lesson of the series)"
+  },
+  "R10463": {
+   "fp": "b025b7fa101f8795",
+   "label": "YouTube: The maamar Domeh Dodi of the Mitteler Rebbe with Rabbi Menachem Dobruskin (opening lesson of the series)"
+  },
+  "R10464": {
+   "fp": "13a68fffb56db0d8",
+   "label": "YouTube: Midrash Rabbah (Bimsilas HaTorah)"
+  },
+  "R10465": {
+   "fp": "bd269439f5ac457f",
+   "label": "YouTube: Mishnah Yevamos with Rabbi Shaked Bohadana"
+  },
+  "R10466": {
+   "fp": "0f71cbf0e8ee0817",
+   "label": "YouTube: Mishnah Sotah with Rabbi Shaked Bohadana"
+  },
+  "R10467": {
+   "fp": "716ab70ee5dbe2e7",
+   "label": "YouTube: Mishnah Kiddushin with Rabbi Shaked Bohadana"
+  },
+  "R10468": {
+   "fp": "0d3ebcf35a2e1782",
+   "label": "YouTube: Mishnah Bava Metzia with Rabbi Shaked Bohadana"
+  },
+  "R10469": {
+   "fp": "3363c014d4027c3b",
+   "label": "YouTube: Mishnah Bava Basra, Perek 1 to 5, with Rabbi Shaked Bohadana"
+  },
   "R1047": {
    "fp": "fbf3c71466dd06b6",
    "label": "Sefaria: Rabbeinu Chananel on Bavli Chagigah"
+  },
+  "R10470": {
+   "fp": "11c9fe3b2a435862",
+   "label": "Apple Podcasts: Sefer HaMitzvos HaKatzar, the positive mitzvos, with Rabbi Moshe Walter (opening lesson of the series)"
+  },
+  "R10471": {
+   "fp": "3d17d6dde0c86d9e",
+   "label": "YouTube: Shaarei Orah of the Mitteler Rebbe with Rabbi Yaron Amit"
+  },
+  "R10472": {
+   "fp": "8102d902248eaf4a",
+   "label": "YouTube: Ner Mitzvah V'Torah Or: Shaar HaEmunah with Rabbi Yaron Amit"
+  },
+  "R10473": {
+   "fp": "a48819b6857c9f1c",
+   "label": "YouTube: Ner Mitzvah V'Torah Or: Shaar HaYichud with Rabbi Yaron Amit"
+  },
+  "R10474": {
+   "fp": "1aeb8f14fad409f7",
+   "label": "YouTube: Derech Chaim: Shaar HaTefillah with Rabbi Yaron Amit"
+  },
+  "R10475": {
+   "fp": "e2bd20616f24da43",
+   "label": "YouTube: Peirush HaMilos with Rabbi Yaron Amit (lesson on chapter 40)"
+  },
+  "R10476": {
+   "fp": "4bcbcbc9c8335e13",
+   "label": "Neirot: Imrei Binah: The Gateway to Understanding, the opening gate in English (Neirot)"
+  },
+  "R10477": {
+   "fp": "a312b6733d97fafe",
+   "label": "Neirot: Derech Chaim: The Path of Life, Shaar HaTeshuvah in English (Neirot)"
+  },
+  "R10478": {
+   "fp": "67acaff9ea78090a",
+   "label": "Neirot: Shaar HaYichud: The Gate of Unity, Hebrew and English (Neirot)"
+  },
+  "R10479": {
+   "fp": "9e493121c9f6fa34",
+   "label": "Neirot: Kuntres Hahispaalus: On Divine Inspiration, Hebrew and English (Neirot)"
   },
   "R1048": {
    "fp": "f7f108f0a6831f5b",
    "label": "Sefaria: Rashi on Bavli Chagigah"
   },
+  "R10480": {
+   "fp": "98c0d7c0a65a6adf",
+   "label": "Neirot: Hemshech Samech Vov in English, volume 1 (Neirot)"
+  },
+  "R10481": {
+   "fp": "8de60212d72f393e",
+   "label": "Neirot: Hemshech Samech Vov in English, volume 2 (Neirot)"
+  },
+  "R10482": {
+   "fp": "821e323e6a24a1ed",
+   "label": "Neirot: Tzavaas Harivash: The Way of the Baal Shem Tov, in English (Neirot)"
+  },
+  "R10483": {
+   "fp": "ee8eb3dc2bd70e61",
+   "label": "Neirot: Shaarei Orah of Rabbi Yosef Gikatilla: Gates of Light, in English (Neirot)"
+  },
+  "R10484": {
+   "fp": "47e90b8f3b3851b6",
+   "label": "YouTube: Maamar of the Rebbe Rashab, 5655, with Rabbi Chaim Shalom Deitsch"
+  },
+  "R10485": {
+   "fp": "fc6e490c3532611e",
+   "label": "YouTube: Maamar Ve'avar Hashem Lingof 5678 of the Rebbe Rashab with Rabbi Chaim Shalom Deitsch"
+  },
+  "R10486": {
+   "fp": "c861a63f0272e549",
+   "label": "Sefaria: Shulchan Aruch Harav, Yoreh Deah"
+  },
+  "R10487": {
+   "fp": "9691dd3dcdc0e177",
+   "label": "Inside Chassidus: Inside Chassidus: Rebbe Rashab, maamarim of 5643, with V'yadata"
+  },
+  "R10488": {
+   "fp": "38e51505a3a6aaa9",
+   "label": "Inside Chassidus: Inside Chassidus: Rebbe Rashab, Samach Tisamach 5657"
+  },
+  "R10489": {
+   "fp": "f69e7befce8bb451",
+   "label": "Inside Chassidus: Inside Chassidus: Rebbe Rashab, the 5659 hemshech (Ranat)"
+  },
   "R1049": {
    "fp": "fdbc2ec0d95459f3",
    "label": "Sefaria: Steinsaltz on Bavli Chagigah"
+  },
+  "R10490": {
+   "fp": "7bb9c20adf18950d",
+   "label": "Inside Chassidus: Inside Chassidus: Rebbe Rashab, maamarim of 5660"
+  },
+  "R10491": {
+   "fp": "0d519f402fdd2922",
+   "label": "Inside Chassidus: Inside Chassidus: Rebbe Rashab, maamarim of 5661"
+  },
+  "R10492": {
+   "fp": "2b49f348d2091a7a",
+   "label": "Inside Chassidus: Inside Chassidus: Rebbe Rashab, maamarim of 5662"
+  },
+  "R10493": {
+   "fp": "4a8c73a9cbbfc608",
+   "label": "Inside Chassidus: Inside Chassidus: Rebbe Rashab, maamarim of 5668"
+  },
+  "R10494": {
+   "fp": "fa69c65b0b14c77f",
+   "label": "ChassidusHub: Sefer Hamaamarim — Rebbe Rashab: ChassidusHub"
+  },
+  "R10495": {
+   "fp": "07128b2011c8e652",
+   "label": "ChassidusHub: Farbrengens of the Rebbe by year and day, with original recordings"
+  },
+  "R10496": {
+   "fp": "4785219f2e90da79",
+   "label": "ChassidusHub: Farbrengen of the Rebbe, 10 Teves 5749, with a Hadran on the Rambam"
+  },
+  "R10497": {
+   "fp": "94b11d425f471872",
+   "label": "ChassidusHub: Igros Kodesh — Frierdiker Rebbe: ChassidusHub"
+  },
+  "R10498": {
+   "fp": "76e860447b258120",
+   "label": "ChassidusHub: Igros Kodesh — Rebbe Rashab: ChassidusHub"
+  },
+  "R10499": {
+   "fp": "cc53c61df57e4cc6",
+   "label": "Apple Podcasts: Shemiras Halashon in short daily lessons with Rabbi Nochum Malinowitz (ChafetzChaim4Life)"
   },
   "R1050": {
    "fp": "6c8951a90fc54d35",

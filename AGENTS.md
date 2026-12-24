@@ -28,8 +28,14 @@ Follow [AI_COLLABORATION.md](./AI_COLLABORATION.md) for task ownership, approval
 
 ## Deployments and releases
 
-Follow [docs/operations/deployment-workflow.md](./docs/operations/deployment-workflow.md) and record ready work in [docs/operations/RELEASE-QUEUE.md](./docs/operations/RELEASE-QUEUE.md). Routine PRs target `release-next`; Previews only with `[preview]` in the commit message; hotfixes go to `main` with the `hotfix` label.
+Follow [docs/operations/deployment-workflow.md](./docs/operations/deployment-workflow.md) and record ready work in [docs/operations/RELEASE-QUEUE.md](./docs/operations/RELEASE-QUEUE.md). Routine PRs target `release-next`; Previews only from a `preview/<topic>` branch (`git push origin HEAD:refs/heads/preview/<topic>`); hotfixes go to `main` with the `hotfix` label.
 
 ## Design and development standards
 
 Follow [docs/STANDARDS.md](./docs/STANDARDS.md) for visual tokens, patterns, terminology, four-language, RTL and dark-mode requirements, the link-only resource policy, and the checklist for adding a Sefer or resource.
+
+## Continuous development and automatic resumption
+
+Follow [docs/operations/CONTINUOUS-DEVELOPMENT.md](./docs/operations/CONTINUOUS-DEVELOPMENT.md): move to the next authorized assignment instead of waiting to be told "continue," leave a checkpoint in the shared continuation record before stopping, and use scheduled tasks for resumption only within its stated limits. This does not loosen any approval boundary above.
+
+Local's current state and exact next action: [docs/operations/CONTINUATION.md](./docs/operations/CONTINUATION.md).

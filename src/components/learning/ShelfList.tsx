@@ -31,6 +31,7 @@ export interface ShelfLabels {
   unavailable: string;
   failed: string;
   findChavrusa: string;
+  removeConfirm: string;
 }
 
 const STATUS_STYLE: Record<ShelfStatus, string> = {
@@ -68,6 +69,8 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
 
   async function remove() {
     if (busy) return;
+    // Removing also discards the private note, which cannot be recovered.
+    if (entry.note && !window.confirm(labels.removeConfirm)) return;
     setBusy(true);
     try {
       const res = await fetch(`/api/learning/shelf?id=${encodeURIComponent(entry.id)}`, { method: "DELETE" });

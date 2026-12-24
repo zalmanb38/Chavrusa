@@ -185,7 +185,8 @@ test("the source is never put in a cookie, an address, the sign-up details or a 
   const signup = read("src/app/[locale]/signup/page.tsx");
   assert.match(signup, /data: \{ locale, age_confirmed: true \}/);
   for (const f of ["src/lib/auth-return.ts", "src/app/auth/callback/route.ts", "src/components/GoogleSignInButton.tsx"]) assert.doesNotMatch(read(f), /attribution|utm_/, f);
-  assert.match(read("src/app/[locale]/layout.tsx"), /\{attributionStart\(\) && <AdTotals/);
+  assert.match(read("src/components/SessionNav.tsx"), /\{attribution && <AdTotals/);
+  assert.match(read("src/components/NavBar.tsx"), /attribution=\{Boolean\(process\.env\.ATTRIBUTION_START\)\}/);
 });
 const { summarise, reportMonths } = load("src/lib/attribution/report.ts", { "@/lib/attribution/tags": tags });
 const row = (section, month, source, visits, registrations = null, content = null) => ({ section, month, source, content, visits, registrations });

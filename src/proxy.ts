@@ -3,7 +3,26 @@ import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { routing } from "./i18n/routing";
 import { countryDefaultLocale, hasLocalePrefix, LOCALE_COOKIE } from "./lib/geo-locale";
-import { AGE_GATE_PATH, AGE_OK_COOKIE, ageGateApplies } from "./lib/age-gate";
+import { CACHEABLE_WORK_IDS } from "./lib/library/cacheable-works";
+import { libraryEnabled } from "./lib/library/release";
+import { AGE_GATE_PATH, AGE_OK_COOKIE, ageGateApplies, isLibraryPath } from "./lib/age-gate";
+
+/**
+ * Library pages that may be shared: the three fixed pages, and a work page only if its id is in the catalogue
+ * (so a 404 or any other error page is never marked shareable; the proxy cannot see the page's real status).
+ */
+function isCacheableLibraryPath(pathname: string): boolean {
+  if (!libraryEnabled()) return false;
+  const rest = pathname.replace(/^\/(en|he|fr|es|yi)(?=\/)/, "");
+  if (rest === pathname || !isLibraryPath(rest)) return false;
+  const parts = rest.split("/");
+  if (parts.length === 2) return true; // /library
+  if (parts.length !== 3) return false; // subject and pathway pages are not shared
+  const seg = parts[2];
+  if (seg === "resources" || seg === "directory") return true;
+  const id = /^(W\d+)(?:-|$)/.exec(seg)?.[1];
+  return Boolean(id && CACHEABLE_WORK_IDS.has(id));
+}
 
 const handleI18nRouting = createIntlMiddleware(routing);
 
@@ -24,6 +43,16 @@ export async function proxy(request: NextRequest) {
   const response = isAuthCallback
     ? NextResponse.next()
     : handleI18nRouting(request);
+
+  // A page at a language-prefixed URL is built once and shared, and a shared
+  // cache cannot store a response that sets a cookie. next-intl would set the
+  // remembered-language cookie on every such visit, so it is dropped here and
+  // written by the browser instead (LocaleRemember). Bare-path redirects keep it.
+  if (!isAuthCallback && hasLocalePrefix(request.nextUrl.pathname, routing.locales)) {
+    const kept = response.headers.getSetCookie().filter((c) => !c.startsWith(`${LOCALE_COOKIE}=`));
+    response.headers.delete("set-cookie");
+    kept.forEach((c) => response.headers.append("set-cookie", c));
+  }
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -100,6 +129,22 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // The Torah Library renders the same page for everyone: it holds nothing
+  // personal, and the header is filled in by the browser. Only the query string
+  // (search, filters, page) makes a library page differ, so a request with none
+  // can be shared. Anything with a query string, and every other path, is left
+  // exactly as the framework answers it.
+  if (
+    request.method === "GET" &&
+    !request.nextUrl.search &&
+    response.status === 200 &&
+    // Never share a response that sets a cookie (a refreshed sign-in, for instance).
+    response.headers.getSetCookie().length === 0 &&
+    isCacheableLibraryPath(request.nextUrl.pathname)
+  ) {
+    response.headers.set("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+  }
+
   return response;
 }
 
@@ -114,6 +159,6 @@ export const config = {
     // asks for a font at the path it was written with, so a redirect to
     // /en/fonts/… is not followed into a usable font — the page simply
     // falls back to Georgia with no error anywhere.
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|html|txt|xml|woff2|woff|ttf|otf|webmanifest|js)$).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|html|txt|xml|json|pdf|map|woff2|woff|ttf|otf|webmanifest|js)$).*)",
   ],
 };

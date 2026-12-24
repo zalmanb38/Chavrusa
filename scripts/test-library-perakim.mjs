@@ -48,3 +48,12 @@ test("section names typed into the reference box choose the section; unit words 
   assert.deepEqual(r.splitSectionInput("Bereshit 1", ["Bereishis", "Shemos"]), { section: "Bereishis", rest: "1" });
   assert.equal(r.stripUnitWord("Siman 3"), "3");
 });
+
+test("Midrash Rabbah: Bereishis / Bereshit / Genesis, with or without Rabbah, choose Bereishit Rabbah", () => {
+  const r = loadLib("reference");
+  const S = ["Bereishit Rabbah", "Shemot Rabbah"];
+  for (const t of ["Bereishis 1", "Bereshit 1", "Genesis 1", "Bereishit Rabbah 1", "bereishis rabba 1"]) {
+    assert.deepEqual(r.splitSectionInput(t, S), { section: "Bereishit Rabbah", rest: "1" }, t);
+  }
+  assert.deepEqual(r.splitSectionInput("Exodus 3", S), { section: "Shemot Rabbah", rest: "3" });
+});

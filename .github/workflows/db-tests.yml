@@ -1,0 +1,28 @@
+name: DB tests
+
+# Runs supabase/tests/*.sql and scripts/pg-chain/db-probe-*.sql against a throwaway Postgres built from the full migration chain.
+# Probes listed in scripts/pg-chain/stale-db-tests.txt are reported as STALE and not counted. No secrets, no network, no real database.
+on:
+  pull_request:
+    paths:
+      - 'supabase/**'
+      - 'scripts/pg-chain/**'
+      - '.github/workflows/db-tests.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-tests-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  db-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Run DB tests on a throwaway Postgres
+        run: bash scripts/pg-chain/run-db-tests.sh

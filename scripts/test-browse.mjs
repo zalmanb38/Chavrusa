@@ -73,6 +73,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/lib/supabase/server": { createClient: () => ({
       from: db.from.bind(db), auth: { getUser: () => ({ data: { user: anonymous ? null : { id: "viewer" } } }) },
     }) },
+    "@/lib/supabase/active-member": { requireActiveMember: async () => {} },
     "@/lib/supabase/request-auth": { getRequestAuth: async () => {
       const client = {
         from: db.from.bind(db), auth: { getUser: () => ({ data: { user: anonymous ? null : { id: "viewer" } } }) },
@@ -92,7 +93,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/lib/seo": {},
     "@/lib/page-metadata": {},
   };
-  const page = loadSource("app/[locale]/browse/page.tsx", dependencies).default;
+  const page = loadSource("app/[locale]/(member)/browse/page.tsx", dependencies).default;
   return { requests, connectRequests, render: (searchParams = { city: "Nowhere" }, locale = "en") => page({ params: { locale }, searchParams }) };
 }
 

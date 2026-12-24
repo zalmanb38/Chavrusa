@@ -508,6 +508,31 @@ export default function ProfileForm({
             read before the boxes, not after a match. (Zalman,
             2 Dec 2026.) */}
         <p className="text-sm leading-relaxed">{t("topicsUncheckHint")}</p>
+        {/* Optional, collapsed and easy to ignore: gentle first subjects for
+            someone unsure what to pick. Tapping one only adds it; every
+            subject stays freely choosable. */}
+        {(topics.length === 0 || level === "beginner") && (
+          <details className="rounded-lg border border-border px-3 py-2 text-sm">
+            <summary className="cursor-pointer font-medium">{t("startToggle")}</summary>
+            <p className="mt-2 leading-relaxed text-muted">{t("startIntro")}</p>
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {(["chumash", "tehillim", "mishnah", "pirkeiAvos", "halacha", "chassidus"] as const).map((key) => (
+                <li key={key}>
+                  <button
+                    type="button"
+                    onClick={() => setTopics((prev) => (prev.includes(key) ? prev : toggle(prev, key)))}
+                    className="text-start underline-offset-2 hover:underline"
+                  >
+                    <span className="font-medium">{topicName(key, locale)}</span>
+                    {" — "}
+                    {t(`start_${key}`)}
+                    {topics.includes(key) ? " ✓" : ""}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
         {/* Columns sized to the longest pair of names rather than to a
             share of the row: an even split left the two columns far
             apart, with every label trailing white space. One column on a
@@ -807,7 +832,7 @@ export default function ProfileForm({
         <button
           type="submit"
           disabled={saving}
-          className="fixed bottom-4 end-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#d9b25f] px-5 text-sm font-semibold text-[#0a1a31] shadow-lg ring-1 ring-[#0a1a31]/20 disabled:opacity-50"
+          className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] end-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#d9b25f] px-5 text-sm font-semibold text-[#0a1a31] shadow-lg ring-1 ring-[#0a1a31]/20 disabled:opacity-50"
         >
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#0a1a31]" />
           {t("saveChanges")}

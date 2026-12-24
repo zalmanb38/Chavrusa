@@ -9,6 +9,7 @@ import { notify } from "@/lib/notify";
 import type { SessionMove, StudySession } from "@/lib/sessions";
 import ErrorNote from "@/components/ErrorNote";
 import UserText from "@/components/UserText";
+import SessionShareCalendar from "@/components/SessionShareCalendar";
 import { useBrowserTimeZone } from "@/lib/browser-time-zone";
 import { isSessionPast, parseProposedTime, localInputMin, localInputMax } from "@/lib/schedule-time";
 
@@ -233,7 +234,7 @@ export default function SessionCard({
             type="button"
             onClick={() => runUpdate("confirm", { status: "confirmed" })}
             disabled={loading !== null || refreshing || isSessionPast(session.scheduled_at, new Date())}
-            className="rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
+            className="min-h-11 rounded-sm bg-primary px-3 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
           >
             {t("confirm")}
           </button>
@@ -241,7 +242,7 @@ export default function SessionCard({
             type="button"
             onClick={() => setShowCounter(true)}
             disabled={loading !== null || refreshing}
-            className="rounded-sm border border-border px-3 py-1 text-[13.5px] font-medium hover:bg-foreground/5 disabled:opacity-50"
+            className="min-h-11 rounded-sm border border-border px-3 text-[13.5px] font-medium hover:bg-foreground/5 disabled:opacity-50"
           >
             {t("suggestDifferentTime")}
           </button>
@@ -249,7 +250,7 @@ export default function SessionCard({
             type="button"
             onClick={() => runUpdate("cancel", { status: "cancelled" })}
             disabled={loading !== null || refreshing}
-            className="rounded-sm px-2 py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
+            className="min-h-11 rounded-sm px-2 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
           >
             {t("cancel")}
           </button>
@@ -263,7 +264,7 @@ export default function SessionCard({
               type="button"
               onClick={() => setShowCounter(true)}
               disabled={loading !== null || refreshing}
-              className="w-fit rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
+              className="min-h-11 w-fit rounded-sm text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
             >
               {t("suggestDifferentTime")}
             </button>
@@ -272,10 +273,18 @@ export default function SessionCard({
             type="button"
             onClick={() => setAskCancel(true)}
             disabled={loading !== null || refreshing}
-            className="w-fit rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
+            className="min-h-11 w-fit rounded-sm text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
           >
             {t("cancel")}
           </button>
+          <SessionShareCalendar
+            fileName="chavrusa-session"
+            slots={[{
+              uid: `session-${session.id}`,
+              startUtc: session.scheduled_at,
+              endUtc: new Date(new Date(session.scheduled_at).getTime() + 3600_000).toISOString(),
+            }]}
+          />
         </div>
       )}
 
@@ -287,7 +296,7 @@ export default function SessionCard({
             type="button"
             onClick={() => runUpdate("cancel", { status: "cancelled" })}
             disabled={loading !== null || refreshing}
-            className="rounded-sm border border-border px-3 py-1 text-[13.5px] font-medium hover:bg-foreground/5 disabled:opacity-50"
+            className="min-h-11 rounded-sm border border-border px-3 text-[13.5px] font-medium hover:bg-foreground/5 disabled:opacity-50"
           >
             {t("cancelSessionYes")}
           </button>
@@ -296,7 +305,7 @@ export default function SessionCard({
             autoFocus
             onClick={() => setAskCancel(false)}
             disabled={loading !== null || refreshing}
-            className="rounded-sm px-2 py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
+            className="min-h-11 rounded-sm px-2 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
           >
             {t("cancelSessionKeep")}
           </button>
@@ -317,20 +326,20 @@ export default function SessionCard({
               max={localInputMax(new Date())}
               value={counterTime}
               onChange={(e) => setCounterTime(e.target.value)}
-              className="rounded-sm border border-border bg-transparent px-3 py-1.5 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
+              className="min-h-11 rounded-sm border border-border bg-transparent px-3 text-[13.5px] focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none"
             />
           </label>
           <button
             type="submit"
             disabled={loading !== null || refreshing}
-            className="rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
+            className="min-h-11 rounded-sm bg-primary px-3 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50"
           >
             {t("proposeSubmit")}
           </button>
           <button
             type="button"
             onClick={() => setShowCounter(false)}
-            className="rounded-sm px-2 py-1 text-[13.5px] text-muted"
+            className="min-h-11 rounded-sm px-2 text-[13.5px] text-muted"
           >
             {t("cancel")}
           </button>
@@ -342,7 +351,7 @@ export default function SessionCard({
           type="button"
           onClick={() => runUpdate("cancel", { status: "cancelled" })}
           disabled={loading !== null || refreshing}
-          className="w-fit rounded-sm py-1 text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
+          className="min-h-11 w-fit rounded-sm text-[13.5px] text-muted underline-offset-4 hover:underline disabled:opacity-50"
         >
           {t("withdraw")}
         </button>

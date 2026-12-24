@@ -17,12 +17,16 @@ import rolesFile from "@/content/library/roles.json";
 import languagesFile from "@/content/library/languages.json";
 import languageApprovals from "@/content/library/language-approvals.json";
 import { LIVE } from "./livestructures";
-import { applyLanguages } from "./languagedata";
+import { applyAramaic, applyLanguages } from "./languagedata";
+import aramaicFile from "@/content/library/aramaic-targumim.json";
+import { applyHebrewTitles } from "./hebrewtitles";
+import hebrewTitlesFile from "@/content/library/hebrew-titles.json";
 import { applySections } from "./sectiondata";
 import sectionScopesFile from "@/content/library/section-scopes.json";
 import { applyRoles, usableRoles } from "./roles";
 import { libraryMode, type LibraryMode } from "./release";
 import { buildIndex, type Index } from "./search";
+import draftCopy from "@/content/library/draft-copy.json";
 import { findWorkBySegment, workSlug } from "./view";
 import type { Projection, Resource } from "./types";
 import { validateProjection } from "./validate";
@@ -36,6 +40,15 @@ export interface LoadedLibrary {
   withdrawn: Resource[];
   index: Index;
 }
+
+/** Subject names in every locale, so a Hebrew, French or Spanish word for a subject ("רמב״ם") finds its works as well. */
+const CATEGORY_NAMES: Record<string, string[]> = (() => {
+  const out: Record<string, string[]> = {};
+  for (const d of Object.values(draftCopy as unknown as Record<string, { Library?: { cat?: Record<string, string> } }>)) {
+    for (const [k, v] of Object.entries(d.Library?.cat ?? {})) (out[k] ??= []).push(...v.split("—").map((x) => x.trim()));
+  }
+  return out;
+})();
 
 let cached: LoadedLibrary | null = null;
 
@@ -96,13 +109,14 @@ export function loadLibrary(): LoadedLibrary | null {
     if (problems.length > 0) console.warn(`Torah Library roles: ${problems.length} entries ignored: ${problems.slice(0, 3).join("; ")}`);
     projection = applyRoles(projection, { roles });
     // Learning languages, the same way, and only from batches the release owner has explicitly approved.
-    projection = applyLanguages(projection, languagesFile, languageApprovals);
+    projection = applyAramaic(applyLanguages(projection, languagesFile, languageApprovals), aramaicFile);
     // A Sefer with a verified chapter structure gets the reference boxes, without touching the catalogue.
     const structured: Record<string, unknown> = { ...LIVE.chabad.works, ...LIVE.structures.works };
     projection = { ...projection, works: projection.works.map((w) => (!w.scheme && Object.hasOwn(structured, w.id) ? { ...w, scheme: "numeric" as const } : w)) };
     projection = applySections(projection, LIVE.structures, sectionScopesFile, LIVE.chabad);
+    projection = applyHebrewTitles(projection, hebrewTitlesFile);
   }
-  cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works) };
+  cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works, projection.resources, CATEGORY_NAMES) };
   return cached;
 }
 

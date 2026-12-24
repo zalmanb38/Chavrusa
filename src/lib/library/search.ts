@@ -7,7 +7,7 @@
 // never to the reference.
 
 import { parseNumericInput, parseReferenceInput, type ParsedInput } from "./reference";
-import type { Work } from "./types";
+import type { Resource, Work } from "./types";
 
 export const MAX_QUERY = 80;
 
@@ -22,11 +22,29 @@ export function normalizeTitle(input: string): string {
     .trim();
 }
 
+/**
+ * A spelling-independent key for one Latin word, so common transliterations meet: Berachos / Brachos / Berakhot, Shabbos / Shabbat,
+ * Chanukah / Hanukkah. Consonant skeleton after folding kh/ch/h, ck/k, tz/ts, doubled letters and a final -os/-ot/-as/-at. Hebrew
+ * and other scripts are returned unchanged, so this never touches a Hebrew query.
+ */
+export function translitKey(word: string): string {
+  if (!/^[a-z]+$/.test(word)) return word;
+  const w = word
+    .replace(/(?:ois|os|ot|as|at|ath|oth)$/, "S")
+    .replace(/kh|ch|h/g, "c")
+    .replace(/ck|q|k/g, "k")
+    .replace(/ts|tz|z/g, "z")
+    .replace(/(.)\1+/g, "$1");
+  return w.replace(/[aeiouy]/g, "");
+}
+
 interface Entry {
   work: Work;
   /** Normalized title, Hebrew title and aliases. */
   names: string[];
   other: string;
+  /** Normalized original and Hebrew titles of the work's resources: found by name, ranked below the work's own names. */
+  resourceNames: string[];
 }
 
 export interface Index {
@@ -39,19 +57,31 @@ function withSegments(title: string): string[] {
   return parts.length > 1 ? [title, parts[parts.length - 1]] : [title];
 }
 
-export function buildIndex(works: readonly Work[]): Index {
+export function buildIndex(works: readonly Work[], resources: readonly Resource[] = [], categoryNames: Readonly<Record<string, readonly string[]>> = {}): Index {
+  const byWork = new Map<string, Set<string>>();
+  for (const r of resources) {
+    for (const a of r.associations) {
+      const set = byWork.get(a.workId) ?? new Set<string>();
+      for (const t of [r.title, r.hebrewTitle ?? ""]) {
+        const n = normalizeTitle(t);
+        if (n) set.add(n);
+      }
+      byWork.set(a.workId, set);
+    }
+  }
   return {
     entries: works.map((work) => ({
+      resourceNames: [...(byWork.get(work.id) ?? [])],
       work,
       names: [...new Set([work.title, work.hebrewTitle ?? "", ...work.aliases].flatMap(withSegments))]
         .map(normalizeTitle)
         .filter(Boolean),
-      other: normalizeTitle([work.author ?? "", work.collection ?? "", work.category].join(" ")),
+      other: normalizeTitle([work.author ?? "", work.collection ?? "", work.category, ...(categoryNames[work.category] ?? [])].join(" ")),
     })),
   };
 }
 
-type Tier = 0 | 1 | 2 | 3;
+type Tier = 0 | 1 | 2 | 3 | 4;
 
 function tierOf(entry: Entry, q: string, tokens: string[]): Tier | null {
   if (entry.names.includes(q)) return 0;
@@ -60,6 +90,8 @@ function tierOf(entry: Entry, q: string, tokens: string[]): Tier | null {
     return 2;
   }
   if (entry.other && tokens.every((t) => entry.other.includes(t))) return 3;
+  // A resource's own title, original or Hebrew (a phrase, or every word starting a word of it): the work is found, ranked last.
+  if (entry.resourceNames.some((n) => n.includes(q) || tokens.every((t) => n.split(" ").some((w) => w.startsWith(t))))) return 4;
   return null;
 }
 
@@ -71,6 +103,19 @@ export function searchWorks(index: Index, query: string): Work[] {
   for (const entry of index.entries) {
     const tier = tierOf(entry, q, tokens);
     if (tier !== null) hits.push({ entry, tier });
+  }
+  if (hits.length === 0) {
+    // No exact, prefix, token or author match: try the same words in other common transliterations (never fuzzy, never Hebrew).
+    const qk = tokens.map(translitKey);
+    if (qk.every((k) => k.length >= 2)) {
+      for (const entry of index.entries) {
+        const hit = entry.names.some((n) => {
+          const nk = n.split(" ").map(translitKey);
+          return qk.every((k) => nk.includes(k));
+        });
+        if (hit) hits.push({ entry, tier: 3 });
+      }
+    }
   }
   hits.sort(
     (a, b) =>

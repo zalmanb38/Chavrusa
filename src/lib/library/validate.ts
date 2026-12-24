@@ -71,6 +71,24 @@ export function bindingOf(r: Resource): string {
   return hash53(stable({ url: r.url, title: r.title, provider: r.provider, format: r.format, language: r.language, languages: r.languages ?? null, associations: r.associations }));
 }
 
+/** One address, however it is spelled: host case and a leading www, beta or m, percent-encoding, trailing slash, fragment, tracking parameters and query order never make a second resource. Nor do the descriptive words after a Chabad.org article number. */
+export function canonicalUrl(raw: string): string {
+  try {
+    const u = new URL(raw.trim());
+    const host = u.hostname.toLowerCase().replace(/^(?:www|beta|m)\./, "");
+    let path = u.pathname;
+    try { path = decodeURIComponent(path); } catch { /* keep as written */ }
+    path = path.replace(/\/+$/, "");
+    const article = host === "chabad.org" ? /\/aid\/(\d+)(?:\/|$)/.exec(path) : null;
+    if (article) path = `/aid/${article[1]}`;
+    const keep = [...u.searchParams.entries()].filter(([k]) => !/^utm_/i.test(k) && !["fbclid", "gclid", "si", "uo", "feature"].includes(k.toLowerCase()));
+    keep.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    return `${host}${path}${keep.length ? "?" + keep.map(([k, v]) => `${k}=${v}`).join("&") : ""}`;
+  } catch {
+    return raw;
+  }
+}
+
 export function isSafeHttpsUrl(raw: string): boolean {
   try {
     const u = new URL(raw);
@@ -200,9 +218,14 @@ export function validateProjection(
   }
 
   const resIds = new Set<string>();
+  const urlOwner = new Map<string, string>();
   for (const r of p.resources) {
     if (resIds.has(r.id)) errors.push(`duplicate resource ${r.id}`);
     resIds.add(r.id);
+    const canon = canonicalUrl(r.url);
+    const seenAt = urlOwner.get(canon);
+    if (seenAt) errors.push(`resource ${r.id}: same address as ${seenAt}`);
+    else urlOwner.set(canon, r.id);
     if (options.approvedIds && !options.approvedIds.has(r.id)) {
       errors.push(`resource ${r.id}: not in the approval register`);
     }

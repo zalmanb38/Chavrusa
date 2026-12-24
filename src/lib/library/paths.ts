@@ -9,6 +9,7 @@ export function libraryPathsFor(p: Projection): string[] {
   const subjects = [...new Set(p.works.filter((w) => withResources.has(w.id)).map((w) => w.category))];
   return [
     "/library",
+    "/library/directory",
     ...(p.pathways ?? []).map((pw) => `/library/pathway/${pw.id}`),
     ...subjects.map((c) => `/library/subject/${subjectSlug(c)}`),
     ...p.works.filter((w) => withResources.has(w.id)).map((w) => `/library/${workSlug(w)}`),

@@ -4,12 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build-library-cache-index.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "check:rsc": "node scripts/check-server-props.mjs",
     "test": "node --test \"scripts/test-*.mjs\"",
-    "verify": "tsc --noEmit && npm run lint && npm run check:rsc && npm run build"
+    "verify": "tsc --noEmit && npm run lint && npm run check:rsc && npm run build && node scripts/check-public-pages-static.mjs",
+    "audit:visual": "node scripts/audit-visual/run.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",

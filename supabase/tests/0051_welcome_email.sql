@@ -3,13 +3,11 @@
 -- raises at the end if anything failed.
 \set ON_ERROR_STOP 1
 set client_min_messages = warning;
-create schema auth;
-create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz,
+create schema if not exists auth;
+create table if not exists auth.users (id uuid primary key, email text, email_confirmed_at timestamptz,
   created_at timestamptz default now(), deleted_at timestamptz, banned_until timestamptz,
   raw_user_meta_data jsonb default '{}');
-create table public.profiles (id uuid primary key, suspended boolean not null default false);
-create table public.notification_preferences (id uuid primary key, new_member_emails boolean not null default true);
-create table public.age_confirmations (user_id uuid primary key);
+-- (public.profiles, notification_preferences and age_confirmations come from the full migration chain)
 do $$ begin create role service_role; exception when duplicate_object then null; end $$;
 do $$ begin create role anon; exception when duplicate_object then null; end $$;
 do $$ begin create role authenticated; exception when duplicate_object then null; end $$;
@@ -18,16 +16,16 @@ do $$ begin create role authenticated; exception when duplicate_object then null
 insert into auth.users (id,email,email_confirmed_at,created_at) values
  ('00000000-0000-0000-0000-0000000000a1','legacy@x.test',now(),now()-interval '30 days'),
  ('00000000-0000-0000-0000-0000000000a2','legacyfresh@x.test',now(),now()-interval '1 minute');
-insert into public.profiles values ('00000000-0000-0000-0000-0000000000a1'),('00000000-0000-0000-0000-0000000000a2');
-insert into public.age_confirmations values ('00000000-0000-0000-0000-0000000000a1'),('00000000-0000-0000-0000-0000000000a2');
+insert into public.profiles (id) values ('00000000-0000-0000-0000-0000000000a1'),('00000000-0000-0000-0000-0000000000a2') on conflict (id) do nothing;
+insert into public.age_confirmations (user_id) values ('00000000-0000-0000-0000-0000000000a1'),('00000000-0000-0000-0000-0000000000a2') on conflict do nothing;
 
 \i supabase/migrations/0051_welcome_email.sql
 \i supabase/migrations/0051_welcome_email.sql
 
 -- before activation nothing is claimable, even a perfect new account
 insert into auth.users (id,email,email_confirmed_at,created_at) values ('00000000-0000-0000-0000-0000000000b1','pre@x.test',now(),now());
-insert into public.profiles values ('00000000-0000-0000-0000-0000000000b1');
-insert into public.age_confirmations values ('00000000-0000-0000-0000-0000000000b1');
+insert into public.profiles (id) values ('00000000-0000-0000-0000-0000000000b1') on conflict (id) do nothing;
+insert into public.age_confirmations (user_id) values ('00000000-0000-0000-0000-0000000000b1') on conflict do nothing;
 select 'unarmed claim count: ' || count(*) from public.claim_welcome_email('00000000-0000-0000-0000-0000000000b1');
 select pg_sleep(0.1);
 select 'armed at ' || public.arm_welcome_email();
@@ -43,9 +41,9 @@ declare u uuid := ('00000000-0000-0000-0000-0000000001' || lpad(n::text,2,'0')):
 begin
   insert into auth.users (id,email,email_confirmed_at,created_at,raw_user_meta_data)
    values (u,'u'||n||'@x.test', case when confirmed then now() end, now() + interval '1 second', meta);
-  insert into public.profiles values (u, susp);
-  if age then insert into public.age_confirmations values (u); end if;
-  if not pref then insert into public.notification_preferences values (u,false); end if;
+  insert into public.profiles (id, suspended) values (u, susp) on conflict (id) do update set suspended = excluded.suspended;
+  if age then insert into public.age_confirmations (user_id) values (u) on conflict do nothing; end if;
+  if not pref then insert into public.notification_preferences (id, new_member_emails) values (u,false) on conflict (id) do update set new_member_emails = false; end if;
   return u;
 end $$;
 create function pg_temp.claims(u uuid) returns int language sql as
