@@ -1,0 +1,85 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M55-0001",
+   "url": "https://www.youtube.com/playlist?list=PLJJaUHzqMfI-eUmEdA8bLvDhtkdt9Wz4N",
+   "title": "Mishnah Tamid in depth with Rabbi Avie Walfish (Drisha)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0123",
+     "relationship": "related_series",
+     "referenceLabel": "4 lessons, last lesson listed first"
+    }
+   ],
+   "order": 103501
+  },
+  {
+   "id": "TMP-M55-0002",
+   "url": "https://www.youtube.com/playlist?list=PLJJaUHzqMfI8AnKS_MQw-iEXrMxESLQ0A",
+   "title": "Mishnah Middos in depth with Rabbi Avie Walfish (Drisha)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0125",
+     "relationship": "related_series",
+     "referenceLabel": "2 lessons, last lesson listed first; lesson 1 follows the end of Tamid in the same video"
+    }
+   ],
+   "order": 103502
+  },
+  {
+   "id": "TMP-M55-0003",
+   "url": "https://www.youtube.com/playlist?list=PLJJaUHzqMfI93uIP3Q378u7y5ZErdyRlq",
+   "title": "Mishnah Kerisos in depth with Rabbi David Silber (Drisha)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0119",
+     "relationship": "related_series",
+     "referenceLabel": "3 lessons"
+    }
+   ],
+   "order": 103503
+  },
+  {
+   "id": "TMP-M55-0004",
+   "url": "https://www.youtube.com/playlist?list=PLTpvRg1R6379TwOw4PpEG2SjR7rQMSCWv",
+   "title": "Nesivos Olam: Nesiv HaLashon with Rabbi Bezalel Daniel (Yeshivat Birkat Moshe)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0951",
+     "relationship": "related_series",
+     "referenceLabel": "12 lessons, last lesson listed first"
+    }
+   ],
+   "order": 103504
+  },
+  {
+   "id": "TMP-M55-0005",
+   "url": "https://www.youtube.com/watch?v=1LCOu_vZgXc",
+   "title": "Tzidkas HaTzadik, sections 91 and 94, with Rabbi Yuval Regev",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0936",
+     "relationship": "related_material",
+     "referenceLabel": "Sections 91 and 94"
+    }
+   ],
+   "order": 103505
+  }
+ ]
+}

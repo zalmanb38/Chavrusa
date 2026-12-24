@@ -1,0 +1,67 @@
+[
+ {
+  "id": "TMP-M55-0001",
+  "works": [
+   {
+    "workId": "W0123",
+    "work": "Mishnah Tamid"
+   }
+  ],
+  "teacher": "Rabbi Avie Walfish",
+  "coverage": "Playlist of 4 lessons, parts 1 to 4 of 4. The video of part 4 also holds part 1 on Middos.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M55-0002",
+  "works": [
+   {
+    "workId": "W0125",
+    "work": "Mishnah Middos"
+   }
+  ],
+  "teacher": "Rabbi Avie Walfish",
+  "coverage": "Playlist of 2 lessons, parts 1 and 2 of 2.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M55-0003",
+  "works": [
+   {
+    "workId": "W0119",
+    "work": "Mishnah Kerisos"
+   }
+  ],
+  "teacher": "Rabbi David Silber",
+  "coverage": "Playlist of 3 lessons, parts 1 to 3 of 3.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M55-0004",
+  "works": [
+   {
+    "workId": "W0951",
+    "work": "Netivos Olam"
+   }
+  ],
+  "teacher": "Rabbi Bezalel Daniel",
+  "coverage": "Playlist of 12 numbered lessons, with an introduction as lesson 1.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M55-0005",
+  "works": [
+   {
+    "workId": "W0936",
+    "work": "Tzidkas HaTzadik"
+   }
+  ],
+  "teacher": "Rabbi Yuval Regev",
+  "coverage": "One lesson, 76 minutes. The title gives the sections as 91 and 94; the page names the teacher.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
