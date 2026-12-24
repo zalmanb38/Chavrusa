@@ -1,0 +1,179 @@
+[
+ {
+  "id": "TMP-M38-0001",
+  "works": [
+   {
+    "workId": "W0369",
+    "work": "Gevuros Hashem"
+   }
+  ],
+  "teacher": "Rabbi Shlomi Shapira",
+  "coverage": "17 minutes, given over Zoom.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0002",
+  "works": [
+   {
+    "workId": "W0369",
+    "work": "Gevuros Hashem"
+   }
+  ],
+  "teacher": "Rabbi Avraham Wasserman",
+  "coverage": "29 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0003",
+  "works": [
+   {
+    "workId": "W0371",
+    "work": "Tiferet Yisrael"
+   }
+  ],
+  "teacher": "Rabbi Noam Maman",
+  "coverage": "A playlist of 34 lessons in order, from the hakdamah (part 1 is UPi3OLQoCG8) to perek 16.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0004",
+  "works": [
+   {
+    "workId": "W0194",
+    "work": "Orchos Tzaddikim"
+   }
+  ],
+  "teacher": "Rabbi Moshe Chaim Har-Noy",
+  "coverage": "41 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0005",
+  "works": [
+   {
+    "workId": "W0208",
+    "work": "Shaar Habitachon"
+   },
+   {
+    "workId": "W0191",
+    "work": "Chovos Halevavos"
+   }
+  ],
+  "teacher": "Rabbi Yosef Ben Porat",
+  "coverage": "A playlist of 25 lessons in order; lesson 1 is bLRL6NjuTk0, 21 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0006",
+  "works": [
+   {
+    "workId": "W0325",
+    "work": "Sefer Yetzirah"
+   }
+  ],
+  "teacher": "Rabbi Yakov Nagen",
+  "coverage": "19 minutes. The next lesson, on mishnayos 2 and 3, is on the same channel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0007",
+  "works": [
+   {
+    "workId": "W0944",
+    "work": "Shaar HaKavanos"
+   }
+  ],
+  "teacher": "Rabbi Ephraim Goldstein",
+  "coverage": "85 minutes. The page marks the class as advanced.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0008",
+  "works": [
+   {
+    "workId": "W0906",
+    "work": "Tanna DeVei Eliyahu Rabbah"
+   }
+  ],
+  "teacher": "Rabbi Shalom Farkash",
+  "coverage": "14 minutes. A talk about the sefer, not a class through it.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0009",
+  "works": [
+   {
+    "workId": "W0145",
+    "work": "Maamarei Admur Hazaken"
+   }
+  ],
+  "teacher": "Rabbi Baruch Shenhav",
+  "coverage": "A playlist of 20 lessons; lesson 1 is iowJQFAFag4, 33 minutes. The page says the Alter Rebbe said the maamar and links a separate HebrewBooks scan (32930) as its text. Whether it is also printed in Maamarei Admur Hazaken was not checked, so it is related material.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0010",
+  "works": [
+   {
+    "workId": "W0780",
+    "work": "Perek Shirah"
+   }
+  ],
+  "teacher": "Rabbi Daniel Glatstein",
+  "coverage": "54 minutes, on the Hidabroot channel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0011",
+  "works": [
+   {
+    "workId": "W0780",
+    "work": "Perek Shirah"
+   }
+  ],
+  "teacher": "Rabbi Michael Skobac",
+  "coverage": "15 minutes, on the Jews for Judaism channel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0012",
+  "works": [
+   {
+    "workId": "W0950",
+    "work": "Akeidas Yitzchak"
+   }
+  ],
+  "teacher": "Meir Asulin",
+  "coverage": "A two-minute talk.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M38-0013",
+  "works": [
+   {
+    "workId": "W0964",
+    "work": "Sefer Charedim"
+   },
+   {
+    "workId": "W0768",
+    "work": "Yedid Nefesh"
+   }
+  ],
+  "teacher": "Meir Asulin",
+  "coverage": "A two-minute talk.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

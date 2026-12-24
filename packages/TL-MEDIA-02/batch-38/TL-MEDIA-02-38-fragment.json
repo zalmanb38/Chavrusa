@@ -1,0 +1,222 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M38-0001",
+   "url": "https://www.youtube.com/watch?v=fxKMdYYYJ0U",
+   "title": "Gevuros Hashem of the Maharal, lesson 1, with Rabbi Shlomi Shapira (Yeshivat Ramat Gan)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0369",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1"
+    }
+   ],
+   "order": 101801
+  },
+  {
+   "id": "TMP-M38-0002",
+   "url": "https://www.youtube.com/watch?v=RGGpjTehO54",
+   "title": "Gevuros Hashem of the Maharal, perek 5: Avraham and Ur Kasdim, with Rabbi Avraham Wasserman (Yeshivat Ramat Gan)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0369",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 5"
+    }
+   ],
+   "order": 101802
+  },
+  {
+   "id": "TMP-M38-0003",
+   "url": "https://www.youtube.com/playlist?list=PLdRUE7P9zJSK8nuBCtUaTLKoMZYhFlIdR",
+   "title": "Tiferes Yisrael of the Maharal with Rabbi Noam Maman",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0371",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101803
+  },
+  {
+   "id": "TMP-M38-0004",
+   "url": "https://www.youtube.com/watch?v=XXKnEGAjfUs",
+   "title": "Orchos Tzaddikim, Shaar HaGaavah, with Rabbi Moshe Chaim Har-Noy",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0194",
+     "relationship": "related_material",
+     "referenceLabel": "Shaar HaGaavah"
+    }
+   ],
+   "order": 101804
+  },
+  {
+   "id": "TMP-M38-0005",
+   "url": "https://www.youtube.com/playlist?list=PL1UXoGgU_M3QLQ1XIBzvssw9Y6s77tYGM",
+   "title": "Shaar HaBitachon of Chovos HaLevavos with Rabbi Yosef Ben Porat",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0208",
+     "relationship": "related_series",
+     "referenceLabel": "Shaar HaBitachon"
+    },
+    {
+     "workId": "W0191",
+     "relationship": "related_series",
+     "referenceLabel": "Shaar HaBitachon"
+    }
+   ],
+   "order": 101805
+  },
+  {
+   "id": "TMP-M38-0006",
+   "url": "https://www.youtube.com/watch?v=NaykMbvBZS0",
+   "title": "Sefer Yetzirah, perek 1, mishnah 1, with Rabbi Yakov Nagen (Yeshivat Otniel)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0325",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1, mishnah 1"
+    }
+   ],
+   "order": 101806
+  },
+  {
+   "id": "TMP-M38-0007",
+   "url": "https://www.youtube.com/watch?v=E2dWDkFJKGY",
+   "title": "Shaar HaKavanos and the Siddur of the Rashash: Shavuos, part 1, with Rabbi Ephraim Goldstein",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0944",
+     "relationship": "related_material",
+     "referenceLabel": "Shavuos"
+    }
+   ],
+   "order": 101807
+  },
+  {
+   "id": "TMP-M38-0008",
+   "url": "https://www.youtube.com/watch?v=H9L222fcDFk",
+   "title": "The merit of learning Tanna DeVei Eliyahu, with Rabbi Shalom Farkash",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0906",
+     "relationship": "related_material",
+     "referenceLabel": "About the sefer"
+    }
+   ],
+   "order": 101808
+  },
+  {
+   "id": "TMP-M38-0009",
+   "url": "https://www.youtube.com/playlist?list=PLXIV3z5zKjFgfNPv_jAnX3kiQzV9hLCmX",
+   "title": "The maamar Keitzad Merakdin of the Alter Rebbe with Rabbi Baruch Shenhav",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0145",
+     "relationship": "related_series",
+     "referenceLabel": "The maamar Keitzad Merakdin, on the wedding of his granddaughter"
+    }
+   ],
+   "order": 101809
+  },
+  {
+   "id": "TMP-M38-0010",
+   "url": "https://www.youtube.com/watch?v=vLqXi4W0g9k",
+   "title": "Perek Shirah: What Do Animals Do All Day? with Rabbi Daniel Glatstein",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0780",
+     "relationship": "related_material",
+     "referenceLabel": "About the sefer"
+    }
+   ],
+   "order": 101810
+  },
+  {
+   "id": "TMP-M38-0011",
+   "url": "https://www.youtube.com/watch?v=zni83vRtsnE",
+   "title": "The Song of Nature: an introduction to Perek Shirah with Rabbi Michael Skobac",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0780",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 101811
+  },
+  {
+   "id": "TMP-M38-0012",
+   "url": "https://www.youtube.com/watch?v=x9SBmQM2oHI",
+   "title": "Rabbi Yitzchak Arama, author of Akeidas Yitzchak, in two minutes with Meir Asulin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0950",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 101812
+  },
+  {
+   "id": "TMP-M38-0013",
+   "url": "https://www.youtube.com/watch?v=QAL7xvsgwHU",
+   "title": "Rabbi Elazar Azikri, author of Sefer Charedim and Yedid Nefesh, in two minutes with Meir Asulin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0964",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    },
+    {
+     "workId": "W0768",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 101813
+  }
+ ]
+}
