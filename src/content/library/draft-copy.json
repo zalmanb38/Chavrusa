@@ -91,6 +91,8 @@
         "Tosefta": "Tosefta"
       },
       "dafL": "Daf",
+      "amudL": "Amud",
+      "jumpTitleBavli": "Go to a Daf and Amud",
       "perekNA": "Navigation by perek is not available for this Sefer yet. Try a daf, such as 2a.",
       "jumpPhNum": "Enter a reference, e.g. 3 or 3:2",
       "showing": "Showing {shown} of {total}",
@@ -311,6 +313,8 @@
         "Tosefta": "תוספתא"
       },
       "dafL": "דף",
+      "amudL": "עמוד",
+      "jumpTitleBavli": "מעבר לדף ולעמוד",
       "perekNA": "המעבר לפי פרקים עדיין אינו זמין בספר זה. נסו לפי דף ועמוד, למשל ב׳ ע״א.",
       "jumpPhNum": "הקלידו מראה מקום, למשל 3 או 3:2",
       "showing": "מוצגים {shown} מתוך {total}",
@@ -531,6 +535,8 @@
         "Tosefta": "Tossefta"
       },
       "dafL": "Daf",
+      "amudL": "Amud",
+      "jumpTitleBavli": "Accéder à un Daf et un Amud",
       "perekNA": "La navigation par chapitre n’est pas encore disponible pour ce Sefer. Essayez un daf, par exemple 2a.",
       "jumpPhNum": "Saisissez une référence, par ex. 3 ou 3:2",
       "showing": "{shown} affichés sur {total}",
@@ -751,6 +757,8 @@
         "Tosefta": "Tosefta"
       },
       "dafL": "Daf",
+      "amudL": "Amud",
+      "jumpTitleBavli": "Ir a un Daf y un Amud",
       "perekNA": "La navegación por capítulo todavía no está disponible para este Sefer. Prueba con un daf, por ejemplo 2a.",
       "jumpPhNum": "Escribe una referencia, p. ej. 3 o 3:2",
       "showing": "Mostrando {shown} de {total}",
