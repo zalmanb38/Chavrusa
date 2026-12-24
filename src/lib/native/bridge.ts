@@ -57,6 +57,38 @@ export function onDeepLink(navigate: (path: string) => void): () => void {
   return () => void Promise.resolve(handle).then((h) => h?.remove?.());
 }
 
+type Listener = { remove?: () => void } | Promise<{ remove?: () => void }>;
+type AppPlugin = {
+  addListener?: (e: string, f: (d: never) => void) => Listener;
+  minimizeApp?: () => void;
+  exitApp?: () => void;
+};
+const appPlugin = () => cap()?.Plugins?.App as AppPlugin | undefined;
+const unsubscribe = (h: Listener) => () => void Promise.resolve(h).then((x) => x?.remove?.());
+
+/**
+ * Android's system back button. Goes back one page while there is one; at the
+ * first page of the session it sends the app to the background (never quits it,
+ * which would throw away the signed-in page). iOS has no such button.
+ */
+export function onBackButton(goBack: () => void, canGoBack: () => boolean): () => void {
+  const App = appPlugin();
+  if (!isNativeApp() || !App?.addListener) return () => {};
+  return unsubscribe(
+    App.addListener("backButton", () => {
+      if (canGoBack()) goBack();
+      else App.minimizeApp?.();
+    }),
+  );
+}
+
+/** Calls `refresh()` when the app returns to the foreground, so a stale page picks up new messages and sessions. */
+export function onAppResume(refresh: () => void): () => void {
+  const App = appPlugin();
+  if (!isNativeApp() || !App?.addListener) return () => {};
+  return unsubscribe(App.addListener("appStateChange", ((d: { isActive: boolean }) => d.isActive && refresh()) as (d: never) => void));
+}
+
 /**
  * Asks for notification permission and returns the device token, or null. Does NOT send the token anywhere:
  * registering it with the server needs migration 0084 and Zalman's approval.
