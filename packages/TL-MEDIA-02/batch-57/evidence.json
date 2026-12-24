@@ -1,0 +1,123 @@
+[
+ {
+  "id": "TMP-M57-0001",
+  "works": [
+   {
+    "workId": "W0148",
+    "work": "Toras Chaim"
+   }
+  ],
+  "teacher": "Yoni Rendler",
+  "coverage": "One lesson, 27 minutes, from January 2020.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M57-0002",
+  "works": [
+   {
+    "workId": "W0148",
+    "work": "Toras Chaim"
+   }
+  ],
+  "teacher": "Yoni Rendler",
+  "coverage": "Part 1, 10 minutes, from November 2020. Parts 2 and 3 are in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M57-0003",
+  "works": [
+   {
+    "workId": "W0148",
+    "work": "Toras Chaim"
+   }
+  ],
+  "teacher": "Yoni Rendler",
+  "coverage": "Part 1, 21 minutes, from January 2020. Part 2 is in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M57-0004",
+  "works": [
+   {
+    "workId": "W0804",
+    "work": "Shaarei Teshuvah — Mitteler Rebbe"
+   }
+  ],
+  "teacher": "Yoni Rendler",
+  "coverage": "Part 1, 25 minutes, from December 2020.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M57-0005",
+  "works": [
+   {
+    "workId": "W0804",
+    "work": "Shaarei Teshuvah — Mitteler Rebbe"
+   }
+  ],
+  "teacher": "Yoni Rendler",
+  "coverage": "One lesson, 21 minutes, from November 2021.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M57-0006",
+  "works": [
+   {
+    "workId": "W0144",
+    "work": "Siddur Im Dach"
+   }
+  ],
+  "teacher": "Yoni Rendler",
+  "coverage": "One lesson, 21 minutes, from May 2020.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M57-0007",
+  "works": [
+   {
+    "workId": "W0802",
+    "work": "Ner Mitzvah V’Torah Or"
+   }
+  ],
+  "teacher": "Rabbi Joey Rosenfeld",
+  "coverage": "Lesson 1, introduction, 54 minutes. Lessons numbered up to 20 were found in the same podcast; the podcast also holds other series.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M57-0008",
+  "works": [
+   {
+    "workId": "W0170",
+    "work": "Likkutei Sichos"
+   },
+   {
+    "workId": "W0172",
+    "work": "Sefer Hasichos — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yossi Paltiel",
+  "coverage": "Introduction, 25 minutes. The podcast has 152 lessons, mostly on sichos in Likkutei Sichos, some in Sefer HaSichos 5752 and a few on maamarim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M57-0009",
+  "works": [
+   {
+    "workId": "W0172",
+    "work": "Sefer Hasichos — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yossi Paltiel",
+  "coverage": "Part 1, 49 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

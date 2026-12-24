@@ -1,0 +1,154 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M57-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1494702997?i=1000462686304",
+   "title": "Toras Chaim on Parshas Vayigash with Yoni Rendler",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0148",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson, Parshas Vayigash"
+    }
+   ],
+   "order": 103701
+  },
+  {
+   "id": "TMP-M57-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1494702997?i=1000500437551",
+   "title": "Toras Chaim on Parshas Vayeitzei, part 1, with Yoni Rendler",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0148",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1 of 3"
+    }
+   ],
+   "order": 103702
+  },
+  {
+   "id": "TMP-M57-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1494702997?i=1000463517053",
+   "title": "Toras Chaim on Parshas Shemos, part 1, with Yoni Rendler",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0148",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1 of 2"
+    }
+   ],
+   "order": 103703
+  },
+  {
+   "id": "TMP-M57-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1494702997?i=1000501528482",
+   "title": "The maamar Padah BeShalom from Shaarei Teshuvah, part 1, with Yoni Rendler",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0804",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1; part 2 is in the same podcast"
+    }
+   ],
+   "order": 103704
+  },
+  {
+   "id": "TMP-M57-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1494702997?i=1000541881556",
+   "title": "Padah BeShalom from Shaarei Teshuvah, for Yud Kislev, with Yoni Rendler",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0804",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson for Yud Kislev"
+    }
+   ],
+   "order": 103705
+  },
+  {
+   "id": "TMP-M57-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1494702997?i=1000474688634",
+   "title": "Siddur Im Dach on Lag BaOmer with Yoni Rendler",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0144",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson, Lag BaOmer"
+    }
+   ],
+   "order": 103706
+  },
+  {
+   "id": "TMP-M57-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1451557365?i=1000683083953",
+   "title": "Shaar HaYichud of the Mitteler Rebbe with Rabbi Joey Rosenfeld (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0802",
+     "relationship": "related_series",
+     "referenceLabel": "Shaar HaYichud, lesson 1; later lessons are in the same podcast"
+    }
+   ],
+   "order": 103707
+  },
+  {
+   "id": "TMP-M57-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1720942674?i=1000638304899",
+   "title": "Our History Through Sichos with Rabbi Yossi Paltiel (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0170",
+     "relationship": "related_series",
+     "referenceLabel": "Introduction; the series learns sichos on the Avos, Golus Mitzrayim and the Geulah"
+    },
+    {
+     "workId": "W0172",
+     "relationship": "related_series",
+     "referenceLabel": "Introduction; the series learns sichos on the Avos, Golus Mitzrayim and the Geulah"
+    }
+   ],
+   "order": 103708
+  },
+  {
+   "id": "TMP-M57-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1720942674?i=1000768520583",
+   "title": "Sefer HaSichos 5752 on the Midbar, part 1, with Rabbi Yossi Paltiel",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0172",
+     "relationship": "related_material",
+     "referenceLabel": "Volume 1, page 308; part 1 of 3"
+    }
+   ],
+   "order": 103709
+  }
+ ]
+}
