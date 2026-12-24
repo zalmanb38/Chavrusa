@@ -1,0 +1,264 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M42-0001",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz55AEMNTQCxDpZ6nrw5dYVs",
+   "title": "Mishnah Peah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0042",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102201
+  },
+  {
+   "id": "TMP-M42-0002",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz60hYiABWzhz9Jx4d-aM-g_",
+   "title": "Mishnah Kilayim, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0044",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102202
+  },
+  {
+   "id": "TMP-M42-0003",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz5W2M2A78BnKbsweMjHVKq0",
+   "title": "Mishnah Terumos, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0046",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102203
+  },
+  {
+   "id": "TMP-M42-0004",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz4EDFYa7C9Yk2TCiZsJK8Px",
+   "title": "Mishnah Maasros, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0047",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102204
+  },
+  {
+   "id": "TMP-M42-0005",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz7-DB7yywPR2WkQqSH0UYFg",
+   "title": "Mishnah Orlah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0050",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102205
+  },
+  {
+   "id": "TMP-M42-0006",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz47WbxpzIzVFiT7dRXCcA2y",
+   "title": "Mishnah Bikkurim, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0051",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102206
+  },
+  {
+   "id": "TMP-M42-0007",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz5zlQbXlTfkW4HUY24T6IzO",
+   "title": "Mishnah Shabbos, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0052",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102207
+  },
+  {
+   "id": "TMP-M42-0008",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz75sw_RwTLov__BlMWfJCqP",
+   "title": "Mishnah Eruvin, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0054",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102208
+  },
+  {
+   "id": "TMP-M42-0009",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz6LgMSZ-66ZfnIT5WdDl0zm",
+   "title": "Mishnah Pesachim, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0056",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102209
+  },
+  {
+   "id": "TMP-M42-0010",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz5od4MPecBxKxIjaWyqczIS",
+   "title": "Mishnah Rosh Hashanah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0065",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102210
+  },
+  {
+   "id": "TMP-M42-0011",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz4bV9q_EA9Xpx5cbsRmoy4G",
+   "title": "Mishnah Taanis, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0067",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102211
+  },
+  {
+   "id": "TMP-M42-0012",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz42_Ah8p3uOfSDstGNxg1Sg",
+   "title": "Mishnah Megillah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0069",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102212
+  },
+  {
+   "id": "TMP-M42-0013",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz7PGQyZL2pPxaukncYWzwc0",
+   "title": "Mishnah Chagigah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0073",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102213
+  },
+  {
+   "id": "TMP-M42-0014",
+   "url": "https://www.youtube.com/watch?v=T_YWfPlqn_8",
+   "title": "Talmud Bavli Tamid 27 with Rabbi Meir Shprecher (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0124",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 27"
+    }
+   ],
+   "order": 102214
+  },
+  {
+   "id": "TMP-M42-0015",
+   "url": "https://www.youtube.com/watch?v=t2B7d_MScfU",
+   "title": "Talmud Bavli Tamid 27 with Rabbi Efraim Segal (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0124",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 27"
+    }
+   ],
+   "order": 102215
+  },
+  {
+   "id": "TMP-M42-0016",
+   "url": "https://www.youtube.com/playlist?list=PLh7PIVFHGvzVTzs-rRSohNMcwjxRha6QR",
+   "title": "Kuntres Umaayan with Rabbi Boaz Aharon",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0161",
+     "relationship": "related_series",
+     "referenceLabel": "From maamarim 1 to 5"
+    }
+   ],
+   "order": 102216
+  },
+  {
+   "id": "TMP-M42-0017",
+   "url": "https://www.youtube.com/watch?v=g7TYZhfgT9A",
+   "title": "Inyana Shel Toras HaChassidus, section 12, part 2, with Rabbi Yair Calev",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0809",
+     "relationship": "related_material",
+     "referenceLabel": "Section 12, part 2"
+    }
+   ],
+   "order": 102217
+  }
+ ]
+}
