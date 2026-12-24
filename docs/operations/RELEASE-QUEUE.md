@@ -75,3 +75,9 @@ Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: 
 | Date | Release PR | Included PRs | Result |
 |---|---|---|---|
 | #282 | Cloud | ready-for-release | none | axe contrast clean on tab bar (audit:visual before/after) | no | CSS fix: phone tab bar labels/icons were near-invisible in light mode (header link colour leaked in). |
+| #257 | Cloud | ready-for-release | none | tsc + i18n parity green; axe landmark checks | no | Accessible names on header and footer navigation in 4 languages (standing approval for routine accessibility labels). |
+| #259 | Cloud | ready-for-release | none | scripts/test-library.mjs green | no | Adds /library/directory to the sitemap. |
+| #261 | Cloud | ready-for-release | none | i18n parity green | no | fr/es home meta descriptions shortened (<170 chars). |
+| #274 | Cloud | ready-for-release | none | 12 DB tests pass on throwaway Postgres | no | DB test runner + CI job; refreshed stale tests; two probes listed as stale. |
+| #276 | Cloud | ready-for-release | none | axe contrast re-check pending next audit | no | Contrast: card menu dots, dark-mode Suggest button. |
+| #277 | Cloud | ready-for-release | none | Full baseline run, 315 captures | no | npm run audit:visual (tooling only, no app change). |
