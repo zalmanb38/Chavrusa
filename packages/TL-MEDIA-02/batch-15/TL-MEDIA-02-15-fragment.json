@@ -1,0 +1,799 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M15-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1097405596?i=1000470036894",
+   "title": "Cheshbon HaNefesh, shiur 1, with Rabbi Yehuda Shmidman (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0954",
+     "relationship": "related_material",
+     "referenceLabel": "Shiur 1 of 12"
+    }
+   ],
+   "order": 99501
+  },
+  {
+   "id": "TMP-M15-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1637292611?i=1000574453335",
+   "title": "Talmud Eser HaSefiros, part 1, page 1, with Rabbi Adam Sinai (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0546",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1, page 1"
+    }
+   ],
+   "order": 99502
+  },
+  {
+   "id": "TMP-M15-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1465665202?i=1000452738420",
+   "title": "Tikkunei Zohar, daf 143, on Kol Nidrei, with Rabbi Yitzchak Lavi",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0203",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 143"
+    }
+   ],
+   "order": 99503
+  },
+  {
+   "id": "TMP-M15-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1465665202?i=1000490141454",
+   "title": "Zohar Chadash on Ki Savo with Rabbi Yitzchak Lavi",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0924",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Ki Savo"
+    }
+   ],
+   "order": 99504
+  },
+  {
+   "id": "TMP-M15-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1545083808?i=1000511952537",
+   "title": "The Degel Machaneh Efraim with Rabbi Michel Twerski",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0930",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 99505
+  },
+  {
+   "id": "TMP-M15-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1545083808?i=1000512022370",
+   "title": "Rabbi Avraham Yehoshua Heshel of Apta, author of Ohev Yisrael, with Rabbi Michel Twerski",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0931",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 99506
+  },
+  {
+   "id": "TMP-M15-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1545083808?i=1000511952531",
+   "title": "The views of the Toldos Yaakov Yosef with Rabbi Michel Twerski",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0929",
+     "relationship": "related_material",
+     "referenceLabel": "About the author and his views"
+    },
+    {
+     "workId": "W0925",
+     "relationship": "related_material",
+     "referenceLabel": "About the author and his views"
+    }
+   ],
+   "order": 99507
+  },
+  {
+   "id": "TMP-M15-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1545083808?i=1000512022380",
+   "title": "The views of Rabbi Nachum of Chernobyl, author of Me'or Einayim, with Rabbi Michel Twerski",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0928",
+     "relationship": "related_material",
+     "referenceLabel": "About the author and his views"
+    }
+   ],
+   "order": 99508
+  },
+  {
+   "id": "TMP-M15-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000561511197",
+   "title": "Rabbi Aharon ben Chaim, author of Korban Aharon on the Sifra, with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0200",
+     "relationship": "related_material",
+     "referenceLabel": "About a commentator on the Sifra"
+    }
+   ],
+   "order": 99509
+  },
+  {
+   "id": "TMP-M15-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000564607545",
+   "title": "The Azharos of ibn Gabirol for Shavuos with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0763",
+     "relationship": "related_material",
+     "referenceLabel": "One class"
+    }
+   ],
+   "order": 99510
+  },
+  {
+   "id": "TMP-M15-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000728321976",
+   "title": "Famous cases of penance in Sefer Chasidim with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0959",
+     "relationship": "related_material",
+     "referenceLabel": "Selected cases"
+    }
+   ],
+   "order": 99511
+  },
+  {
+   "id": "TMP-M15-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000466288281",
+   "title": "Rabbi Shabsai Cohen, the Shach, with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0186",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 99512
+  },
+  {
+   "id": "TMP-M15-0013",
+   "url": "https://podcasts.apple.com/us/podcast/id1509886644?i=1000500706687",
+   "title": "Pachim Ketanim, Parshas Vayishlach, in the teachings of the Rogatchover, with Rabbi Y.Y. Yehoshua Hecht",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0926",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Vayishlach"
+    }
+   ],
+   "order": 99513
+  },
+  {
+   "id": "TMP-M15-0014",
+   "url": "https://podcasts.apple.com/us/podcast/id338478452?i=1000062670921",
+   "title": "Ner Mitzvah of the Maharal, second series, shiur 1, with Rabbi Hartman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0557",
+     "relationship": "related_material",
+     "referenceLabel": "Second series, shiur 1"
+    }
+   ],
+   "order": 99514
+  },
+  {
+   "id": "TMP-M15-0015",
+   "url": "https://podcasts.apple.com/us/podcast/id1458318261?i=1000639748372",
+   "title": "The author of Sefer Charedim and Yedid Nefesh, with Rabbi Dovid A. Gross",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0964",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    },
+    {
+     "workId": "W0768",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 99515
+  },
+  {
+   "id": "TMP-M15-0016",
+   "url": "https://www.chabad.org/library/article_cdo/aid/2333305/jewish/Defiance-and-Devotion.htm",
+   "title": "Defiance and Devotion: five maamarim of the Frierdiker Rebbe, 5687 and 5688, in English",
+   "provider": "Chabad.org",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "scoped_collection",
+     "referenceLabel": "Five maamarim, 5687 and 5688"
+    }
+   ],
+   "order": 99516
+  },
+  {
+   "id": "TMP-M15-0017",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238626",
+   "title": "Yehoshua, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0006",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99517
+  },
+  {
+   "id": "TMP-M15-0018",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238388",
+   "title": "Shoftim, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0007",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99518
+  },
+  {
+   "id": "TMP-M15-0019",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238836",
+   "title": "Shmuel I, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0008",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99519
+  },
+  {
+   "id": "TMP-M15-0020",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238748",
+   "title": "Shmuel II, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0009",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99520
+  },
+  {
+   "id": "TMP-M15-0021",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238572",
+   "title": "Melachim I, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0010",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99521
+  },
+  {
+   "id": "TMP-M15-0022",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238375",
+   "title": "Melachim II, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0011",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99522
+  },
+  {
+   "id": "TMP-M15-0023",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238565",
+   "title": "Yeshayahu, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0012",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99523
+  },
+  {
+   "id": "TMP-M15-0024",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238137",
+   "title": "Yirmiyahu, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0013",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99524
+  },
+  {
+   "id": "TMP-M15-0025",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238290",
+   "title": "Yechezkel, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0014",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99525
+  },
+  {
+   "id": "TMP-M15-0026",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238312",
+   "title": "Hoshea, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0015",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99526
+  },
+  {
+   "id": "TMP-M15-0027",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238253",
+   "title": "Yoel, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0016",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99527
+  },
+  {
+   "id": "TMP-M15-0028",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238103",
+   "title": "Amos, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0017",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99528
+  },
+  {
+   "id": "TMP-M15-0029",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238251",
+   "title": "Ovadiah, perek 1, with Rabbi Shalom Rosner (Nach Yomi, one lesson)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0018",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99529
+  },
+  {
+   "id": "TMP-M15-0030",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238159",
+   "title": "Yonah, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0019",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99530
+  },
+  {
+   "id": "TMP-M15-0031",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238308",
+   "title": "Michah, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0020",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99531
+  },
+  {
+   "id": "TMP-M15-0032",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238351",
+   "title": "Nachum, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0021",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99532
+  },
+  {
+   "id": "TMP-M15-0033",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238438",
+   "title": "Chavakuk, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0022",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99533
+  },
+  {
+   "id": "TMP-M15-0034",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238247",
+   "title": "Tzefaniah, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0023",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99534
+  },
+  {
+   "id": "TMP-M15-0035",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238305",
+   "title": "Chaggai, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0024",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99535
+  },
+  {
+   "id": "TMP-M15-0036",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238349",
+   "title": "Zechariah, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0025",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99536
+  },
+  {
+   "id": "TMP-M15-0037",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238125",
+   "title": "Malachi, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0026",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99537
+  },
+  {
+   "id": "TMP-M15-0038",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238071",
+   "title": "Tehillim, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0027",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99538
+  },
+  {
+   "id": "TMP-M15-0039",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238244",
+   "title": "Iyov, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0029",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99539
+  },
+  {
+   "id": "TMP-M15-0040",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238043",
+   "title": "Shir Hashirim, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0030",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99540
+  },
+  {
+   "id": "TMP-M15-0041",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238116",
+   "title": "Rus, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0031",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99541
+  },
+  {
+   "id": "TMP-M15-0042",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806237932",
+   "title": "Eichah, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0032",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99542
+  },
+  {
+   "id": "TMP-M15-0043",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238086",
+   "title": "Koheles, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0033",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99543
+  },
+  {
+   "id": "TMP-M15-0044",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238015",
+   "title": "Esther, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0034",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99544
+  },
+  {
+   "id": "TMP-M15-0045",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806237979",
+   "title": "Daniel, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0035",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99545
+  },
+  {
+   "id": "TMP-M15-0046",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806237928",
+   "title": "Ezra, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0036",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99546
+  },
+  {
+   "id": "TMP-M15-0047",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238009",
+   "title": "Nechemiah, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0037",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99547
+  },
+  {
+   "id": "TMP-M15-0048",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806238031",
+   "title": "Divrei Hayamim I, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0038",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99548
+  },
+  {
+   "id": "TMP-M15-0049",
+   "url": "https://podcasts.apple.com/us/podcast/id6844223191?i=1000806237942",
+   "title": "Divrei Hayamim II, perek 1, with Rabbi Shalom Rosner (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0039",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 99549
+  }
+ ]
+}

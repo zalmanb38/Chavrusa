@@ -1,0 +1,647 @@
+[
+ {
+  "id": "TMP-M15-0001",
+  "works": [
+   {
+    "workId": "W0954",
+    "work": "Cheshbon HaNefesh"
+   }
+  ],
+  "teacher": "Rabbi Yehuda Shmidman",
+  "coverage": "31 minutes. The podcast has 12 shiurim on this Sefer.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0002",
+  "works": [
+   {
+    "workId": "W0546",
+    "work": "Talmud Eser HaSefiros"
+   }
+  ],
+  "teacher": "Rabbi Adam Sinai, Hasulam Beis Midrash",
+  "coverage": "54 minutes. The feed has about 290 lessons and reaches part 7.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0003",
+  "works": [
+   {
+    "workId": "W0203",
+    "work": "Tikkunei Zohar"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Lavi (spelled from the Hebrew)",
+  "coverage": "32 minutes, one shiur.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0004",
+  "works": [
+   {
+    "workId": "W0924",
+    "work": "Zohar Chadash"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Lavi (spelled from the Hebrew)",
+  "coverage": "51 minutes, one shiur.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0005",
+  "works": [
+   {
+    "workId": "W0930",
+    "work": "Degel Machaneh Efraim"
+   }
+  ],
+  "teacher": "Rabbi Michel Twerski",
+  "coverage": "75 minutes. A class about the author. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0006",
+  "works": [
+   {
+    "workId": "W0931",
+    "work": "Ohev Yisrael"
+   }
+  ],
+  "teacher": "Rabbi Michel Twerski",
+  "coverage": "87 minutes. A class about the author. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0007",
+  "works": [
+   {
+    "workId": "W0929",
+    "work": "Toldos Yaakov Yosef"
+   },
+   {
+    "workId": "W0925",
+    "work": "Tzofnas Paneach (R. Yaakov Yosef of Polonne)"
+   }
+  ],
+  "teacher": "Rabbi Michel Twerski",
+  "coverage": "67 minutes. For Tzofnas Paneach the link is only that it has the same author.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0008",
+  "works": [
+   {
+    "workId": "W0928",
+    "work": "Me'or Einayim"
+   }
+  ],
+  "teacher": "Rabbi Michel Twerski",
+  "coverage": "74 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0009",
+  "works": [
+   {
+    "workId": "W0200",
+    "work": "Sifra"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "44 minutes, a history class. Not a shiur in the Sifra.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0010",
+  "works": [
+   {
+    "workId": "W0763",
+    "work": "Azharos of Solomon ibn Gabirol"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "36 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0011",
+  "works": [
+   {
+    "workId": "W0959",
+    "work": "Sefer Chasidim"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "41 minutes, a history class. Also covers responsa of the Maharam of Lublin.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0012",
+  "works": [
+   {
+    "workId": "W0186",
+    "work": "Shach"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "60 minutes, a history class. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0013",
+  "works": [
+   {
+    "workId": "W0926",
+    "work": "Tzafnas Paneach (Rogatchover Gaon)"
+   }
+  ],
+  "teacher": "Rabbi Y.Y. Yehoshua Hecht, Melbourne",
+  "coverage": "51 minutes. The podcast has about 210 classes on the Rogatchover.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0014",
+  "works": [
+   {
+    "workId": "W0557",
+    "work": "Ner Mitzvah"
+   }
+  ],
+  "teacher": "Rabbi Hartman, as the page names him",
+  "coverage": "50 minutes. Shiur 3 is in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0015",
+  "works": [
+   {
+    "workId": "W0964",
+    "work": "Sefer Charedim"
+   },
+   {
+    "workId": "W0768",
+    "work": "Yedid Nefesh"
+   }
+  ],
+  "teacher": "Rabbi Dovid A. Gross",
+  "coverage": "43 minutes. Not a shiur in the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0016",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Translated by Rabbi Eliyahu Touger",
+  "coverage": "Found by Dot (PT-09); contents and one section opened and read here.",
+  "spokenLanguage": "unverified",
+  "check": "page opened and read, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0017",
+  "works": [
+   {
+    "workId": "W0006",
+    "work": "Yehoshua"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 24 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0018",
+  "works": [
+   {
+    "workId": "W0007",
+    "work": "Shoftim"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 21 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0019",
+  "works": [
+   {
+    "workId": "W0008",
+    "work": "Shmuel I"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 31 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0020",
+  "works": [
+   {
+    "workId": "W0009",
+    "work": "Shmuel II"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 24 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0021",
+  "works": [
+   {
+    "workId": "W0010",
+    "work": "Melachim I"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 22 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0022",
+  "works": [
+   {
+    "workId": "W0011",
+    "work": "Melachim II"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 25 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0023",
+  "works": [
+   {
+    "workId": "W0012",
+    "work": "Yeshayahu"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 66 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0024",
+  "works": [
+   {
+    "workId": "W0013",
+    "work": "Yirmiyahu"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 52 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0025",
+  "works": [
+   {
+    "workId": "W0014",
+    "work": "Yechezkel"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 48 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0026",
+  "works": [
+   {
+    "workId": "W0015",
+    "work": "Hoshea"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 14 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0027",
+  "works": [
+   {
+    "workId": "W0016",
+    "work": "Yoel"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 4 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0028",
+  "works": [
+   {
+    "workId": "W0017",
+    "work": "Amos"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 9 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0029",
+  "works": [
+   {
+    "workId": "W0018",
+    "work": "Ovadiah"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 1 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0030",
+  "works": [
+   {
+    "workId": "W0019",
+    "work": "Yonah"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 4 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0031",
+  "works": [
+   {
+    "workId": "W0020",
+    "work": "Michah"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 7 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0032",
+  "works": [
+   {
+    "workId": "W0021",
+    "work": "Nachum"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 3 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0033",
+  "works": [
+   {
+    "workId": "W0022",
+    "work": "Chavakuk"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 3 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0034",
+  "works": [
+   {
+    "workId": "W0023",
+    "work": "Tzefaniah"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 3 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0035",
+  "works": [
+   {
+    "workId": "W0024",
+    "work": "Chaggai"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 2 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0036",
+  "works": [
+   {
+    "workId": "W0025",
+    "work": "Zechariah"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 14 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0037",
+  "works": [
+   {
+    "workId": "W0026",
+    "work": "Malachi"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 3 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0038",
+  "works": [
+   {
+    "workId": "W0027",
+    "work": "Tehillim"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has perakim 1 to 68 only.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0039",
+  "works": [
+   {
+    "workId": "W0029",
+    "work": "Iyov"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 42 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0040",
+  "works": [
+   {
+    "workId": "W0030",
+    "work": "Shir Hashirim"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 8 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0041",
+  "works": [
+   {
+    "workId": "W0031",
+    "work": "Rus"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 4 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0042",
+  "works": [
+   {
+    "workId": "W0032",
+    "work": "Eichah"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 5 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0043",
+  "works": [
+   {
+    "workId": "W0033",
+    "work": "Koheles"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 12 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0044",
+  "works": [
+   {
+    "workId": "W0034",
+    "work": "Esther"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 10 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0045",
+  "works": [
+   {
+    "workId": "W0035",
+    "work": "Daniel"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 12 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0046",
+  "works": [
+   {
+    "workId": "W0036",
+    "work": "Ezra"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 10 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0047",
+  "works": [
+   {
+    "workId": "W0037",
+    "work": "Nechemiah"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 13 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0048",
+  "works": [
+   {
+    "workId": "W0038",
+    "work": "Divrei Hayamim I"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 29 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M15-0049",
+  "works": [
+   {
+    "workId": "W0039",
+    "work": "Divrei Hayamim II"
+   }
+  ],
+  "teacher": "Rabbi Shalom Rosner",
+  "coverage": "The feed has all 36 perakim.",
+  "spokenLanguage": "unverified",
+  "check": "episode confirmed in the feed; the series was played in Yehoshua, Hoshea and Divrei Hayamim I, 2026-12-24"
+ }
+]
