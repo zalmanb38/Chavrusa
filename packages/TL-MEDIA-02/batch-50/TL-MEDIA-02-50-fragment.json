@@ -1,0 +1,133 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M50-0001",
+   "url": "https://www.youtube.com/playlist?list=PL582-Eqh1a6h5jmkP4-ricBMNs_xAc3rK",
+   "title": "Maamarim of the Frierdiker Rebbe with Rabbi Mendel Wachter",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_series",
+     "referenceLabel": "Lessons on many maamarim, about 300 in all"
+    }
+   ],
+   "order": 103001
+  },
+  {
+   "id": "TMP-M50-0002",
+   "url": "https://www.youtube.com/playlist?list=PL582-Eqh1a6iNqD2j_Ztj6mlE4H1Lvddc",
+   "title": "Maamarim of the Rebbe Rashab with Rabbi Mendel Wachter",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "51 lessons, including Vayedaber Elokim 5679 and Padah BeShalom 5668; not all in order"
+    }
+   ],
+   "order": 103002
+  },
+  {
+   "id": "TMP-M50-0003",
+   "url": "https://www.youtube.com/playlist?list=PL582-Eqh1a6hMZh-XQKmrBbhvvvqlIWts",
+   "title": "Ohr Hatorah: the maamarim for Pesach with Rabbi Mendel Wachter",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0153",
+     "relationship": "related_series",
+     "referenceLabel": "11 lessons"
+    }
+   ],
+   "order": 103003
+  },
+  {
+   "id": "TMP-M50-0004",
+   "url": "https://www.youtube.com/playlist?list=PLgb1H0aCM124g2X4mIWVD3fdL_gRqfsuR",
+   "title": "Ohr Hatorah on Megillas Esther: the maamar Vayikach Haman with Rabbi Mendy Greenstein",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0153",
+     "relationship": "related_series",
+     "referenceLabel": "9 lessons; maamar 27"
+    }
+   ],
+   "order": 103004
+  },
+  {
+   "id": "TMP-M50-0005",
+   "url": "https://www.youtube.com/playlist?list=PL582-Eqh1a6hXsDPt-6r-gQeW3ZrO0Hx1",
+   "title": "Torah Or through the year with Rabbi Mendel Wachter (5778)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0141",
+     "relationship": "related_series",
+     "referenceLabel": "96 lessons, by parsha; not all in order"
+    }
+   ],
+   "order": 103005
+  },
+  {
+   "id": "TMP-M50-0006",
+   "url": "https://www.youtube.com/playlist?list=PL582-Eqh1a6im0Lykl_eiorWTCbCczXsd",
+   "title": "Likkutei Torah through the year with Rabbi Mendel Wachter (5778)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0142",
+     "relationship": "related_series",
+     "referenceLabel": "93 lessons, by parsha, opening with Parshas Tazria"
+    }
+   ],
+   "order": 103006
+  },
+  {
+   "id": "TMP-M50-0007",
+   "url": "https://www.youtube.com/watch?v=Rmur6jNmOj8",
+   "title": "Rosh Hashanah Musaf, nusach Sefard, for the baal tefillah, with Sagi Ben Baruch",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0749",
+     "relationship": "related_material",
+     "referenceLabel": "Musaf; two short passages are missing"
+    }
+   ],
+   "order": 103007
+  },
+  {
+   "id": "TMP-M50-0008",
+   "url": "https://www.youtube.com/watch?v=bo2GCd9arOM",
+   "title": "The Pesach Haggadah read in the tradition of the Jews of Aden",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0744",
+     "relationship": "related_material",
+     "referenceLabel": "Most of the Haggadah, up to the piyut Atah Gaalta"
+    }
+   ],
+   "order": 103008
+  }
+ ]
+}
