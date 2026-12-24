@@ -72,6 +72,26 @@ export const FLOWS = [
   { id: "LEARNING-TODAY", title: "My Learning: dismiss time-zone prompt, change day", user: "member", vp: "desktop", path: "/en/learning?d=2026-12-23", run: async (t) => {
     await t.ba("Not now", () => t.page.getByRole("button", { name: /not now/i }).click());
     await t.ba("Next day", () => t.page.getByRole("link", { name: /next day/i }).click(), async () => { await t.page.waitForURL(/d=2026-12-24/); }); } },
+  { id: "LEARNING-CUSTOMIZE", title: "Today's Learning: the four newer programs are off by default; switch one on, off, and Restore", user: "member", vp: "desktop", path: "/en/learning?d=2026-12-23", run: async (t) => {
+    await t.page.getByRole("button", { name: /not now/i }).click().catch(() => {});
+    const card = t.page.locator("section[aria-labelledby=today-h]");
+    await t.step("default panel does not show the opt-in programs", async () => { const txt = await card.innerText(); t.expect(!/Daf a Week|Yerushalmi Yomi|Arukh HaShulchan|929/.test(txt) && /Daf Yomi/.test(txt), "default panel has Daf Yomi and none of the four newer programs"); });
+    const put = () => t.page.waitForRequest((r) => r.url().includes("/api/learning/programs") && r.method() === "PUT");
+    await t.ba("open Customize", () => card.locator("summary", { hasText: /customi[sz]e/i }).click());
+    const box = (name) => t.page.getByRole("checkbox", { name });
+    await t.step("the four are unchecked, the older programs checked", async () => { t.expect(!(await box("Daf a Week").isChecked()) && !(await box("929 · Tanakh").isChecked()) && (await box("Daf Yomi").isChecked()), "opt-in unchecked, Daf Yomi checked"); });
+    let waited = put();
+    await t.ba("switch on Daf a Week", () => box("Daf a Week").check());
+    const on = await waited; t.expect(JSON.stringify(on.postDataJSON()) === JSON.stringify({ hidden: ["dafWeekly"], visible: true }), "PUT body " + on.postData());
+    waited = put();
+    await t.ba("switch it off again", () => box("Daf a Week").uncheck());
+    const off = await waited; t.expect(JSON.stringify(off.postDataJSON()) === JSON.stringify({ hidden: [], visible: true }), "PUT body " + off.postData());
+    waited = put();
+    await t.ba("hide Daf Yomi", () => box("Daf Yomi").uncheck());
+    const hid = await waited; t.expect(JSON.stringify(hid.postDataJSON()) === JSON.stringify({ hidden: ["dafYomi"], visible: true }), "PUT body " + hid.postData());
+    waited = put();
+    await t.ba("Restore", () => t.page.getByRole("button", { name: /restore/i }).click());
+    const restore = await waited; t.expect(JSON.stringify(restore.postDataJSON()) === JSON.stringify({ hidden: [], visible: true }), "Restore PUT body " + restore.postData()); } },
   { id: "PROFILE-EDIT-SAVE", title: "Profile: edit a field and save", user: "member", vp: "desktop", path: "/en/profile", run: async (t) => {
     await t.ba("edit name", () => t.page.locator("input[value='Synthetic One']").first().fill("Synthetic One Edited"));
     await t.ba("Save", () => t.page.getByRole("button", { name: /^save/i }).first().click(), async () => { await t.page.waitForTimeout(1000); }); } },
