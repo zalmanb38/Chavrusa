@@ -1,0 +1,275 @@
+[
+ {
+  "id": "TMP-M28-0001",
+  "works": [
+   {
+    "workId": "W0143",
+    "work": "Shulchan Aruch Harav"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Glazer",
+  "coverage": "56 minutes. From a 71-lesson series on the Acharonim; a talk about the author, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0002",
+  "works": [
+   {
+    "workId": "W0183",
+    "work": "Beis Yosef"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Glazer",
+  "coverage": "61 minutes. From a 71-lesson series on the Acharonim; a talk about the author, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0003",
+  "works": [
+   {
+    "workId": "W0184",
+    "work": "Magen Avraham"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Glazer",
+  "coverage": "60 minutes. From a 71-lesson series on the Acharonim; a talk about the author, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0004",
+  "works": [
+   {
+    "workId": "W0185",
+    "work": "Taz"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Glazer",
+  "coverage": "52 minutes. From a 71-lesson series on the Acharonim; a talk about the author, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0005",
+  "works": [
+   {
+    "workId": "W0186",
+    "work": "Shach"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Glazer",
+  "coverage": "59 minutes. From a 71-lesson series on the Acharonim; a talk about the author, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0006",
+  "works": [
+   {
+    "workId": "W0181",
+    "work": "Aruch Hashulchan"
+   }
+  ],
+  "teacher": "Rabbi Shmuel Glazer",
+  "coverage": "59 minutes. From a 71-lesson series on the Acharonim; a talk about the author, not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0007",
+  "works": [
+   {
+    "workId": "W0179",
+    "work": "Kitzur Shulchan Aruch"
+   }
+  ],
+  "teacher": "Rabbi Asher Sova",
+  "coverage": "7 minutes. About 355 short lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0008",
+  "works": [
+   {
+    "workId": "W0139",
+    "work": "Mishnah Uktzin"
+   }
+  ],
+  "teacher": null,
+  "coverage": "22 minutes. One of the themes of the masechta, not perek by perek. The listing does not name the teacher.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0009",
+  "works": [
+   {
+    "workId": "W0137",
+    "work": "Mishnah Tevul Yom"
+   }
+  ],
+  "teacher": null,
+  "coverage": "37 minutes. One of the themes of the masechta, not perek by perek. The listing does not name the teacher.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0010",
+  "works": [
+   {
+    "workId": "W0136",
+    "work": "Mishnah Zavim"
+   }
+  ],
+  "teacher": null,
+  "coverage": "31 minutes. One of the themes of the masechta, not perek by perek. The listing does not name the teacher.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0011",
+  "works": [
+   {
+    "workId": "W0135",
+    "work": "Mishnah Machshirin"
+   }
+  ],
+  "teacher": null,
+  "coverage": "31 minutes. One of the themes of the masechta, not perek by perek. The listing does not name the teacher.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0012",
+  "works": [
+   {
+    "workId": "W0138",
+    "work": "Mishnah Yadayim"
+   }
+  ],
+  "teacher": null,
+  "coverage": "30 minutes. One of the themes of the masechta, not perek by perek. The listing does not name the teacher.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0013",
+  "works": [
+   {
+    "workId": "W0133",
+    "work": "Mishnah Niddah"
+   }
+  ],
+  "teacher": null,
+  "coverage": "26 minutes. The podcast has one more on Niddah. One of the themes of the masechta, not perek by perek. The listing does not name the teacher.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0014",
+  "works": [
+   {
+    "workId": "W0130",
+    "work": "Mishnah Parah"
+   }
+  ],
+  "teacher": null,
+  "coverage": "29 minutes. The podcast has two more on Parah. One of the themes of the masechta, not perek by perek. The listing does not name the teacher.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0015",
+  "works": [
+   {
+    "workId": "W0063",
+    "work": "Mishnah Beitzah"
+   }
+  ],
+  "teacher": "Rabbi Yosef Katz",
+  "coverage": "4 minutes. The lesson begins with the last mishnah of Sukkah. The series covers the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0016",
+  "works": [
+   {
+    "workId": "W0073",
+    "work": "Mishnah Chagigah"
+   }
+  ],
+  "teacher": "Rabbi Yosef Katz",
+  "coverage": "3 minutes. The lesson begins with the last mishnah of Moed Katan. The series covers the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0017",
+  "works": [
+   {
+    "workId": "W0065",
+    "work": "Mishnah Rosh Hashanah"
+   }
+  ],
+  "teacher": "Rabbi Judah Dardik",
+  "coverage": "7 minutes. 35 lessons, the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0018",
+  "works": [
+   {
+    "workId": "W0061",
+    "work": "Mishnah Sukkah"
+   }
+  ],
+  "teacher": "Rabbi Judah Dardik",
+  "coverage": "5 minutes. 53 lessons, the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0019",
+  "works": [
+   {
+    "workId": "W0105",
+    "work": "Mishnah Horayos"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "7 minutes. 20 lessons, the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0020",
+  "works": [
+   {
+    "workId": "W0129",
+    "work": "Mishnah Negaim"
+   }
+  ],
+  "teacher": "Shimy Klein",
+  "coverage": "8 minutes. About 75 lessons, reaching perek 11 on 24 December 2026.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M28-0021",
+  "works": [
+   {
+    "workId": "W0107",
+    "work": "Mishnah Zevachim"
+   }
+  ],
+  "teacher": "Shloimie Friedman",
+  "coverage": "6 minutes. The lesson begins with the last mishnah of Horayos. The series covers the whole masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

@@ -1,0 +1,341 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M28-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1771306095?i=1000724554758",
+   "title": "The Alter Rebbe's Shulchan Aruch, with Rabbi Shmuel Glazer (Yeshivat Hesder Yerucham)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0143",
+     "relationship": "related_material",
+     "referenceLabel": "On the author and the sefer"
+    }
+   ],
+   "order": 100801
+  },
+  {
+   "id": "TMP-M28-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1771306095?i=1000671188232",
+   "title": "Rabbi Yosef Karo, author of the Beis Yosef, with Rabbi Shmuel Glazer (Yeshivat Hesder Yerucham)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0183",
+     "relationship": "related_material",
+     "referenceLabel": "On the author and the sefer"
+    }
+   ],
+   "order": 100802
+  },
+  {
+   "id": "TMP-M28-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1771306095?i=1000684588098",
+   "title": "The author of the Magen Avraham, with Rabbi Shmuel Glazer (Yeshivat Hesder Yerucham)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0184",
+     "relationship": "related_material",
+     "referenceLabel": "On the author and the sefer"
+    }
+   ],
+   "order": 100803
+  },
+  {
+   "id": "TMP-M28-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1771306095?i=1000682756649",
+   "title": "The author of the Taz, with Rabbi Shmuel Glazer (Yeshivat Hesder Yerucham)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0185",
+     "relationship": "related_material",
+     "referenceLabel": "On the author and the sefer"
+    }
+   ],
+   "order": 100804
+  },
+  {
+   "id": "TMP-M28-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1771306095?i=1000683677346",
+   "title": "The author of the Shach, with Rabbi Shmuel Glazer (Yeshivat Hesder Yerucham)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0186",
+     "relationship": "related_material",
+     "referenceLabel": "On the author and the sefer"
+    }
+   ],
+   "order": 100805
+  },
+  {
+   "id": "TMP-M28-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1771306095?i=1000755629447",
+   "title": "The author of the Aruch Hashulchan, with Rabbi Shmuel Glazer (Yeshivat Hesder Yerucham)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0181",
+     "relationship": "related_material",
+     "referenceLabel": "On the author and the sefer"
+    }
+   ],
+   "order": 100806
+  },
+  {
+   "id": "TMP-M28-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1775762553?i=1000674198308",
+   "title": "Kitzur Shulchan Aruch, daily, with Rabbi Asher Sova (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0179",
+     "relationship": "related_material",
+     "referenceLabel": "Siman 1:1 to 1:4"
+    }
+   ],
+   "order": 100807
+  },
+  {
+   "id": "TMP-M28-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1716244191?i=1000673918855",
+   "title": "Mishnah Uktzin: an overview (Yeshivat Tekoa)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0139",
+     "relationship": "related_material",
+     "referenceLabel": "Overview of the masechta"
+    }
+   ],
+   "order": 100808
+  },
+  {
+   "id": "TMP-M28-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1716244191?i=1000672683810",
+   "title": "Mishnah Tevul Yom: an overview (Yeshivat Tekoa)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0137",
+     "relationship": "related_material",
+     "referenceLabel": "Overview of the masechta"
+    }
+   ],
+   "order": 100809
+  },
+  {
+   "id": "TMP-M28-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1716244191?i=1000672040703",
+   "title": "Mishnah Zavim: an overview (Yeshivat Tekoa)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0136",
+     "relationship": "related_material",
+     "referenceLabel": "Overview of the masechta"
+    }
+   ],
+   "order": 100810
+  },
+  {
+   "id": "TMP-M28-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1716244191?i=1000670918658",
+   "title": "Mishnah Machshirin: an overview (Yeshivat Tekoa)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0135",
+     "relationship": "related_material",
+     "referenceLabel": "Overview of the masechta"
+    }
+   ],
+   "order": 100811
+  },
+  {
+   "id": "TMP-M28-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1716244191?i=1000673191183",
+   "title": "Mishnah Yadayim: an overview (Yeshivat Tekoa)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0138",
+     "relationship": "related_material",
+     "referenceLabel": "Overview of the masechta"
+    }
+   ],
+   "order": 100812
+  },
+  {
+   "id": "TMP-M28-0013",
+   "url": "https://podcasts.apple.com/us/podcast/id1716244191?i=1000670095012",
+   "title": "Mishnah Niddah: an overview (Yeshivat Tekoa)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0133",
+     "relationship": "related_material",
+     "referenceLabel": "Overview of the masechta"
+    }
+   ],
+   "order": 100813
+  },
+  {
+   "id": "TMP-M28-0014",
+   "url": "https://podcasts.apple.com/us/podcast/id1716244191?i=1000663368212",
+   "title": "Mishnah Parah: an overview (Yeshivat Tekoa)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0130",
+     "relationship": "related_material",
+     "referenceLabel": "Overview of the masechta"
+    }
+   ],
+   "order": 100814
+  },
+  {
+   "id": "TMP-M28-0015",
+   "url": "https://podcasts.apple.com/us/podcast/id1603641393?i=1000621729391",
+   "title": "Mishnah Beitzah with Rabbi Yosef Katz (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0063",
+     "relationship": "related_material",
+     "referenceLabel": "Mishnah 1:1"
+    }
+   ],
+   "order": 100815
+  },
+  {
+   "id": "TMP-M28-0016",
+   "url": "https://podcasts.apple.com/us/podcast/id1603641393?i=1000631502269",
+   "title": "Mishnah Chagigah with Rabbi Yosef Katz (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0073",
+     "relationship": "related_material",
+     "referenceLabel": "Mishnah 1:1"
+    }
+   ],
+   "order": 100816
+  },
+  {
+   "id": "TMP-M28-0017",
+   "url": "https://podcasts.apple.com/us/podcast/id1540508862?i=1000787157054",
+   "title": "Mishnah Rosh Hashanah with Rabbi Judah Dardik (Yeshivat Orayta) (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0065",
+     "relationship": "related_material",
+     "referenceLabel": "Mishnah 1:1"
+    }
+   ],
+   "order": 100817
+  },
+  {
+   "id": "TMP-M28-0018",
+   "url": "https://podcasts.apple.com/us/podcast/id1540508862?i=1000626912812",
+   "title": "Mishnah Sukkah with Rabbi Judah Dardik (Yeshivat Orayta) (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0061",
+     "relationship": "related_material",
+     "referenceLabel": "Mishnah 1:1"
+    }
+   ],
+   "order": 100818
+  },
+  {
+   "id": "TMP-M28-0019",
+   "url": "https://podcasts.apple.com/us/podcast/id1731192776?i=1000715968636",
+   "title": "Mishnah Horayos with Shimy Klein (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0105",
+     "relationship": "related_material",
+     "referenceLabel": "Mishnah 1:1"
+    }
+   ],
+   "order": 100819
+  },
+  {
+   "id": "TMP-M28-0020",
+   "url": "https://podcasts.apple.com/us/podcast/id1731192776?i=1000802458192",
+   "title": "Mishnah Negaim with Shimy Klein (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0129",
+     "relationship": "related_material",
+     "referenceLabel": "Mishnah 1:1"
+    }
+   ],
+   "order": 100820
+  },
+  {
+   "id": "TMP-M28-0021",
+   "url": "https://podcasts.apple.com/us/podcast/id1723112800?i=1000717462148",
+   "title": "Mishnah Zevachim with Shloimie Friedman (Mishnah Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0107",
+     "relationship": "related_material",
+     "referenceLabel": "Mishnah 1:1"
+    }
+   ],
+   "order": 100821
+  }
+ ]
+}
