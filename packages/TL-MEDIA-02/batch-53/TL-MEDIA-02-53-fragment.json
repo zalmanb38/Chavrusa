@@ -1,0 +1,165 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M53-0001",
+   "url": "https://www.youtube.com/playlist?list=PLOc0CxNzrWsXLPhNU4Xaj2AxJ7ogzco0n",
+   "title": "Mishnah Sukkah, a Perek at a time, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0061",
+     "relationship": "related_series",
+     "referenceLabel": "5 lessons, one for each Perek"
+    }
+   ],
+   "order": 103301
+  },
+  {
+   "id": "TMP-M53-0002",
+   "url": "https://www.youtube.com/playlist?list=PLOc0CxNzrWsUw1QrvWK-pR4fSaDNCrk36",
+   "title": "Mishnah Beitzah, a Perek at a time, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0063",
+     "relationship": "related_series",
+     "referenceLabel": "5 lessons, one for each Perek"
+    }
+   ],
+   "order": 103302
+  },
+  {
+   "id": "TMP-M53-0003",
+   "url": "https://www.youtube.com/playlist?list=PLOc0CxNzrWsUb-t7JQPwClZPsDlhI9tk1",
+   "title": "Mishnah Rosh Hashanah, a Perek at a time, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0065",
+     "relationship": "related_series",
+     "referenceLabel": "4 lessons, one for each Perek; Perek 3 is listed first"
+    }
+   ],
+   "order": 103303
+  },
+  {
+   "id": "TMP-M53-0004",
+   "url": "https://www.youtube.com/playlist?list=PLOc0CxNzrWsWgSqTv1m-ZEfX4GQ5tMhJm",
+   "title": "Mishnah Taanis, a Perek at a time, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0067",
+     "relationship": "related_series",
+     "referenceLabel": "4 lessons, one for each Perek; Perek 3 is listed before Perek 2"
+    }
+   ],
+   "order": 103304
+  },
+  {
+   "id": "TMP-M53-0005",
+   "url": "https://www.youtube.com/playlist?list=PLOc0CxNzrWsV1-KIsFF0gu8NYBS_Ekv_d",
+   "title": "Mishnah Megillah, a Perek at a time, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0069",
+     "relationship": "related_series",
+     "referenceLabel": "4 lessons, one for each Perek"
+    }
+   ],
+   "order": 103305
+  },
+  {
+   "id": "TMP-M53-0006",
+   "url": "https://www.youtube.com/playlist?list=PLOc0CxNzrWsWpexk7BkKSmsbA-oVWH-Dq",
+   "title": "Mishnah Chagigah, a Perek at a time, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0073",
+     "relationship": "related_series",
+     "referenceLabel": "3 lessons, one for each Perek"
+    }
+   ],
+   "order": 103306
+  },
+  {
+   "id": "TMP-M53-0007",
+   "url": "https://www.youtube.com/playlist?list=PLOc0CxNzrWsVMnE2IZyk8nNvLINDWsJbB",
+   "title": "Mishnah Yevamos, a Perek at a time, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0075",
+     "relationship": "related_series",
+     "referenceLabel": "17 lessons: one for each Perek and an introduction; not in order"
+    }
+   ],
+   "order": 103307
+  },
+  {
+   "id": "TMP-M53-0008",
+   "url": "https://www.youtube.com/playlist?list=PLOc0CxNzrWsUiaRQcTGa8dz4m1t77UEiz",
+   "title": "Mishnah Bava Kamma, a Perek at a time, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0089",
+     "relationship": "related_series",
+     "referenceLabel": "10 lessons, one for each Perek; Perek 6 is out of order"
+    }
+   ],
+   "order": 103308
+  },
+  {
+   "id": "TMP-M53-0009",
+   "url": "https://www.youtube.com/playlist?list=PLDsWS92tRudc",
+   "title": "Mishnah Makkos, a Perek at a time, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0097",
+     "relationship": "related_series",
+     "referenceLabel": "3 lessons, one for each Perek; the last Perek is listed first"
+    }
+   ],
+   "order": 103309
+  },
+  {
+   "id": "TMP-M53-0010",
+   "url": "https://www.youtube.com/watch?v=mGDFQIsDVpM",
+   "title": "Mishnah Pesachim, Perek 1, with Rabbi Boaz Shalom",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0056",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1 only"
+    }
+   ],
+   "order": 103310
+  }
+ ]
+}
