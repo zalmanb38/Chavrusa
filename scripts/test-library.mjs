@@ -335,6 +335,7 @@ test("sitemap paths list the library and only works that have resources", () => 
   p.works.push({ id: "S-W99", title: "Empty", hebrewTitle: null, category: "x", collection: null, author: null, scheme: null, aliases: [], order: 9 });
   const list = [...paths.libraryPathsFor(p)];
   assert.ok(list.includes("/library"));
+  assert.ok(list.includes("/library/directory"));
   assert.ok(list.includes("/library/S-W1-talmud-bavli-berachos"));
   assert.ok(!list.some((x) => x.includes("S-W99")));
 });
@@ -497,7 +498,7 @@ test("exposure: committed library content is synthetic or draft copy only", () =
   const dir = join(root, "src/content/library");
   const files = readdirSync(dir).filter((f) => statSync(join(dir, f)).isFile());
   // The only real content allowed here is the release catalogue, and only with a release manifest that names its authorization.
-  assert.deepEqual(files.filter((f) => f !== "catalogue.json").sort(), ["bavli-perakim.json", "chabad-structures.json", "commentary-order.json", "directory.json", "draft-copy.json", "hebrew-titles.json", "language-approvals.json", "languages.json", "learning.json", "proposed-structures.json", "roles.json", "section-scopes.json", "structure-approvals.json", "structures.json", "synthetic.json", "withdrawals.json"]);
+  assert.deepEqual(files.filter((f) => f !== "catalogue.json").sort(), ["aramaic-targumim.json", "bavli-perakim.json", "chabad-structures.json", "commentary-order.json", "directory.json", "draft-copy.json", "hebrew-titles.json", "language-approvals.json", "languages.json", "learning.json", "proposed-structures.json", "roles.json", "section-scopes.json", "structure-approvals.json", "structures.json", "synthetic.json", "withdrawals.json"]);
   // learning.json holds the four owner-approved Chumash learning entries, none a catalogue record (ID/URL binding: test-library-ux03b04bc.mjs).
   assert.equal(JSON.parse(readFileSync(join(dir, "learning.json"), "utf8")).entries.length, 4);
   if (files.includes("catalogue.json")) {

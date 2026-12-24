@@ -58,6 +58,7 @@
   },
   "Nav": {
     "skipToContent": "Skip to main content",
+    "primaryNavLabel": "Main",
     "home": "Home",
     "browse": "Browse",
     "profile": "My Profile",
@@ -804,6 +805,7 @@
     "verdict_error": "Automated check failed to run"
   },
   "Footer": {
+    "navLabel": "Footer",
     "about": "About",
     "privacy": "Privacy",
     "terms": "Terms",
