@@ -138,7 +138,7 @@ export default function AdminUserActions({
           className={
             isSuspended
               ? buttonClass
-              : `${buttonClass} border-clay/40 text-clay hover:bg-clay/5`
+              : `${buttonClass} border-clay/40 text-clay-text hover:bg-clay/5`
           }
         >
           {isSuspended ? t("unsuspendUser") : t("suspendUser")}

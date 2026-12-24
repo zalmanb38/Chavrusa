@@ -147,7 +147,7 @@ export default async function AdminMessagesPage({
               <span
                 className={`rounded-sm border px-1.5 py-px text-[12px] ${
                   m.topic === "safety"
-                    ? "border-clay/40 text-clay"
+                    ? "border-clay/40 text-clay-text"
                     : "border-border text-muted"
                 }`}
               >

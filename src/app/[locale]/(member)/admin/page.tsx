@@ -217,7 +217,7 @@ export default async function AdminDashboardPage({
                   </span>
                 )}
                 {m.suspended && (
-                  <span className="rounded-sm border border-clay/40 px-1.5 py-px text-[12px] text-clay">
+                  <span className="rounded-sm border border-clay/40 px-1.5 py-px text-[12px] text-clay-text">
                     {t("badgeSuspended")}
                   </span>
                 )}
