@@ -35,9 +35,6 @@ export default async function EndorsementsPage({
   return (
     <div className="mx-auto w-full max-w-[1240px] px-6 pt-10 pb-16 sm:px-14">
       <div className="flex flex-col items-center gap-3 text-center">
-        <span className="text-[12px] font-semibold tracking-[0.22em] text-brass-deep uppercase">
-          {t("kicker")}
-        </span>
         <h1 className="text-[2.125rem] leading-[1.1] font-semibold text-[var(--heading)] sm:text-[2.75rem]">
           {t("heading")}
         </h1>

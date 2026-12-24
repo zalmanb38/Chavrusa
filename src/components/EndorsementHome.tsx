@@ -54,7 +54,7 @@ export default async function EndorsementHome({
               <span aria-hidden className="text-brass">”</span>
             </p>
           </blockquote>
-          <figcaption className="text-[15px] tracking-wide text-brass-deep">
+          <figcaption dir={quoteDir} className="text-[15px] tracking-wide text-brass-deep">
             <span aria-hidden>— </span>{attribution}
           </figcaption>
           {readFull}
@@ -70,9 +70,6 @@ export default async function EndorsementHome({
     >
       <div className="royal-card relative grid gap-6 overflow-hidden px-6 py-8 sm:px-12 sm:py-12 lg:grid-cols-[0.8fr_1.6fr] lg:gap-14">
         <div className="flex flex-col justify-center gap-3 ">
-          <span className="text-[12px] font-semibold tracking-[0.22em] text-brass-deep uppercase">
-            {t("kicker")}
-          </span>
           <h2 id="endorse-h" className="text-[30px] leading-[1.15] font-semibold text-balance text-[var(--heading)] sm:text-[34px]">
             {t("heading")}
           </h2>

@@ -55,8 +55,8 @@
     "termsDescription": "התנאים החלים על השימוש ב-Chavrusa Link.",
     "safetyTitle": "הנחיות בטיחות ללימוד בחברותא",
     "safetyDescription": "עצות מעשיות ללמוד יחד בבטחה: להכיר קודם, לשמור על הפרטיות ולקבוע את המפגש הראשון במקום ציבורי.",
-    "endorsementsTitle": "דברי עידוד",
-    "endorsementsDescription": "דברי עידוד ל-Chavrusa Link ממנהיגי תורה."
+    "endorsementsTitle": "מכתבי תמיכה",
+    "endorsementsDescription": "מכתבי תמיכה ב-Chavrusa Link ממנהיגי תורה."
   },
   "Nav": {
     "skipToContent": "דלגו לתוכן הראשי",
@@ -1365,8 +1365,7 @@
     "aiGo": "ללמוד"
   },
   "Endorsements": {
-    "kicker": "הסכמה",
-    "heading": "דברי עידוד",
+    "heading": "מכתבי תמיכה",
     "readFull": "לקריאת המכתב המלא",
     "shownInOriginal": "המכתב מוצג בשפת המקור, אנגלית.",
     "originalLetter": "המכתב המקורי (באנגלית)"
