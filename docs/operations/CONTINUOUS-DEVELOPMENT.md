@@ -28,6 +28,19 @@ Investigated 23 Dec 2026. Claude Code Cloud offers **scheduled tasks** (cron or 
 
 Cross-agent claims: private repo `zalmanb38/chavrusa-coordination` (`claims/<TASK-ID>.json`, see its PROTOCOL.md). Local can read and push files there but cannot reach its Issues (no `gh`).
 
+## 3a. Why a thread goes idle despite outstanding work, and what to do before stopping
+
+Investigated again 24 Dec 2026, after Zalman reported threads sitting idle with real work still open. Root cause: **a recorded assignment is not an executing agent.** Filing a register row, a `CONTINUATION.md` line, or a coordination-repo issue only describes work — nothing then goes and does it unless one of these actually happens:
+- a person writes in the thread,
+- a subscribed PR gets a review/CI/merge event (`subscribe_pr_activity` — genuinely push-based, no polling, but only covers PRs that thread opened or was asked to watch),
+- a scheduled task that thread itself created earlier fires.
+
+There is no fourth mechanism. In particular: **there is no GitHub-triggered workflow that wakes an arbitrary Claude session on a new issue, comment, or label in the coordination repo** — Issues have no push-subscription equivalent here (see the coordination repo's `PROTOCOL.md` §3). There is no persistent background loop or daemon separate from a session's own scheduled tasks. A thread cannot schedule a wake inside a *different* thread's session from the outside; each thread has to set up its own before it stops.
+
+**So the fix is procedural, not a new capability:** before a Cloud thread ends a turn with nothing further for a human to do (not blocked, not waiting on review, just "nothing left right now"), it should schedule its own next check-in instead of simply going idle — a one-shot wake, not a recurring poll, with a back-off: if that check-in finds nothing newly unblocked, schedule the next one further out (e.g. a few hours, then same-day-later, then next morning), capped at a small number of consecutive empty check-ins (e.g. 3) before it stops scheduling and genuinely goes idle until a human or a PR event wakes it. This keeps "no aggressive polling" while closing the real gap: work appearing after a thread's last active turn (a new register item, a coordination-repo issue, another thread's finished dependency) that nothing currently notices.
+
+This cannot be retrofitted into threads that are already idle from outside — each thread (or whoever re-opens it) has to apply this when it next runs. It is written here so every new and resumed thread picks it up.
+
 ## 4. One shared continuation record, not a second register
 
 `/mnt/project-files/handoff/CONTINUATION.md` is the single cross-thread status board (current priorities, active assignment owners, completed/pending/outstanding-validation, blockers, required approvals, exact next actions, latest verified release status). It is built from, and must stay reconciled with, `/mnt/project-files/master-audit/REGISTER.md` (the single source for item-level status) and `/mnt/project-files/handoff/CHATGPT-HANDOFF.md` (the ChatGPT-facing summary). Do not start a competing tracking file; update the existing one.
