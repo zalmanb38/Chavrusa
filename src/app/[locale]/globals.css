@@ -878,6 +878,20 @@ html[data-session="1"] [data-anon-only],
 html[data-member="1"] [data-anon-only],
 html:not([data-member="1"]) [data-member-only] { display: none !important; }
 
+/* ── Safe areas ───────────────────────────────────────────────────────
+   The viewport is viewport-fit=cover, so in the native app and an installed
+   PWA the page runs under the notch, the status bar, the home indicator and,
+   in landscape, the rounded sides. Inset by exactly those amounts; they are
+   0 in an ordinary browser tab, so nothing changes there. */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+header.royal-header {
+  padding-top: env(safe-area-inset-top);
+}
+
 /* Dark mode: the clay accent is too dim as text on the dark surface. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .text-clay { color: #fb923c; }

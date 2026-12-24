@@ -56,7 +56,8 @@ jobs:
       - name: Build for the iOS Simulator (unsigned)
         working-directory: apps/mobile/ios/App
         run: |
-          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+          set -o pipefail
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO build | tail -n 40
       - name: Zip the simulator app
