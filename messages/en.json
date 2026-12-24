@@ -54,7 +54,9 @@
     "termsTitle": "Terms of Service",
     "termsDescription": "The terms that apply when you use Chavrusa Link.",
     "safetyTitle": "Safety Guidelines for Chavrusa Learning",
-    "safetyDescription": "Practical guidance for learning together safely: get acquainted first, protect your privacy and arrange your first meeting in a public place."
+    "safetyDescription": "Practical guidance for learning together safely: get acquainted first, protect your privacy and arrange your first meeting in a public place.",
+    "endorsementsTitle": "Words of Encouragement",
+    "endorsementsDescription": "Words of encouragement for Chavrusa Link from Torah leaders."
   },
   "Nav": {
     "skipToContent": "Skip to main content",
@@ -1360,5 +1362,12 @@
     "aiTitle": "Learn with AI Chavrusa",
     "aiSub": "Independent learning · Seder preparation · Chazarah",
     "aiGo": "Learn"
+  },
+  "Endorsements": {
+    "kicker": "Endorsement",
+    "heading": "Words of Encouragement",
+    "readFull": "Read the full letter",
+    "shownInOriginal": "This letter is presented in its original English.",
+    "originalLetter": "Original letter (English)"
   }
 }

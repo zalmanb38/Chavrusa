@@ -54,7 +54,9 @@
     "termsTitle": "Conditions d’utilisation",
     "termsDescription": "Les conditions qui s’appliquent à l’utilisation de Chavrusa Link.",
     "safetyTitle": "Conseils de sécurité pour l’étude en Chavrusa",
-    "safetyDescription": "Des conseils pratiques pour étudier ensemble en toute sécurité : faire connaissance d’abord, protéger sa vie privée et fixer une première rencontre dans un lieu public."
+    "safetyDescription": "Des conseils pratiques pour étudier ensemble en toute sécurité : faire connaissance d’abord, protéger sa vie privée et fixer une première rencontre dans un lieu public.",
+    "endorsementsTitle": "Paroles d'encouragement",
+    "endorsementsDescription": "Paroles d'encouragement de responsables de la Torah pour Chavrusa Link."
   },
   "Nav": {
     "skipToContent": "Aller au contenu principal",
@@ -1360,5 +1362,12 @@
     "aiTitle": "Étudier avec Chavrouta IA",
     "aiSub": "Étude autonome · Préparation du séder · Révision (chazarah)",
     "aiGo": "Étudier"
+  },
+  "Endorsements": {
+    "kicker": "Recommandation",
+    "heading": "Paroles d'encouragement",
+    "readFull": "Lire la lettre complète",
+    "shownInOriginal": "Cette lettre est présentée dans sa langue originale, l'anglais.",
+    "originalLetter": "Lettre originale (en anglais)"
   }
 }

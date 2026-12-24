@@ -54,7 +54,9 @@
     "termsTitle": "תנאי שימוש",
     "termsDescription": "התנאים החלים על השימוש ב-Chavrusa Link.",
     "safetyTitle": "הנחיות בטיחות ללימוד בחברותא",
-    "safetyDescription": "עצות מעשיות ללמוד יחד בבטחה: להכיר קודם, לשמור על הפרטיות ולקבוע את המפגש הראשון במקום ציבורי."
+    "safetyDescription": "עצות מעשיות ללמוד יחד בבטחה: להכיר קודם, לשמור על הפרטיות ולקבוע את המפגש הראשון במקום ציבורי.",
+    "endorsementsTitle": "דברי עידוד",
+    "endorsementsDescription": "דברי עידוד ל-Chavrusa Link ממנהיגי תורה."
   },
   "Nav": {
     "skipToContent": "דלגו לתוכן הראשי",
@@ -1361,5 +1363,12 @@
     "aiTitle": "ללמוד עם חברותא AI",
     "aiSub": "לימוד עצמאי · הכנה לסדר · חזרה",
     "aiGo": "ללמוד"
+  },
+  "Endorsements": {
+    "kicker": "הסכמה",
+    "heading": "דברי עידוד",
+    "readFull": "לקריאת המכתב המלא",
+    "shownInOriginal": "המכתב מוצג בשפת המקור, אנגלית.",
+    "originalLetter": "המכתב המקורי (באנגלית)"
   }
 }

@@ -54,7 +54,9 @@
     "termsTitle": "Términos del servicio",
     "termsDescription": "Los términos que se aplican al usar Chavrusa Link.",
     "safetyTitle": "Consejos de seguridad para el estudio en Chavrusa",
-    "safetyDescription": "Consejos prácticos para estudiar juntos con seguridad: conocerse primero, proteger tu privacidad y acordar el primer encuentro en un lugar público."
+    "safetyDescription": "Consejos prácticos para estudiar juntos con seguridad: conocerse primero, proteger tu privacidad y acordar el primer encuentro en un lugar público.",
+    "endorsementsTitle": "Palabras de aliento",
+    "endorsementsDescription": "Palabras de aliento para Chavrusa Link de líderes de la Torá."
   },
   "Nav": {
     "skipToContent": "Saltar al contenido principal",
@@ -1360,5 +1362,12 @@
     "aiTitle": "Estudiar con Javruta IA",
     "aiSub": "Estudio independiente · Preparación del séder · Repaso (jazará)",
     "aiGo": "Estudiar"
+  },
+  "Endorsements": {
+    "kicker": "Recomendación",
+    "heading": "Palabras de aliento",
+    "readFull": "Leer la carta completa",
+    "shownInOriginal": "Esta carta se presenta en su idioma original, el inglés.",
+    "originalLetter": "Carta original (en inglés)"
   }
 }

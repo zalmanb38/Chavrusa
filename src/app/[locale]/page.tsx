@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ShareButton from "@/components/ShareButton";
 import HomeFaq from "@/components/HomeFaq";
+import EndorsementHome from "@/components/EndorsementHome";
+import { getFeaturedEndorsement, localize } from "@/lib/endorsements/registry";
 import LaunchStatsCard from "@/components/LaunchStatsCard";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
 import { metaFor } from "@/lib/page-metadata";
@@ -50,10 +52,21 @@ export const revalidate = 300;
 
 export default async function HomePage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ endorsement?: string }>;
 }) {
   const { locale } = await params;
+  // Design review only: ?endorsement=editorial picks the second concept when
+  // a local preview file is loaded. Published entries always use "compact"
+  // until the owner chooses.
+  const { endorsement: endorsementParam } = await searchParams;
+  const featured = getFeaturedEndorsement();
+  const endorsementVariant =
+    process.env.ENDORSEMENTS_PREVIEW_FILE && endorsementParam === "editorial"
+      ? "editorial"
+      : "compact";
   setRequestLocale(locale);
 
   const t = await getTranslations("Home");
@@ -264,6 +277,11 @@ export default async function HomePage({
 
       {/* ── Frequently asked questions ───────────────────────────────── */}
       <HomeFaq />
+
+      {/* ── Words of Encouragement (renders nothing without a published entry) */}
+      {featured && (
+        <EndorsementHome item={localize(featured, locale)} variant={endorsementVariant} />
+      )}
 
       {/* ── Closing CTA: the one full-bleed colour band on the page ──── */}
       <section className="royal-band royal-lattice border-t-2 border-brass bg-[#0e2445] text-ivory">
