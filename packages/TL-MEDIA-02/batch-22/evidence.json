@@ -1,0 +1,71 @@
+[
+ {
+  "id": "TMP-M22-0001",
+  "works": [
+   {
+    "workId": "W0942",
+    "work": "Pardes Rimonim"
+   }
+  ],
+  "teacher": "Rabbi Ben Zion Uriel",
+  "coverage": "73 minutes. From a 51-lesson survey of Jewish thought from Rabbi Saadya Gaon to Rav Kook. An overview of the Ramak; the listing does not name Pardes Rimonim, so this is not a class on the text. The next lesson continues it.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M22-0002",
+  "works": [
+   {
+    "workId": "W0920",
+    "work": "Pri Etz Chaim"
+   },
+   {
+    "workId": "W0919",
+    "work": "Etz Chaim (Arizal)"
+   }
+  ],
+  "teacher": "Rabbi Ben Zion Uriel",
+  "coverage": "90 minutes. From a 51-lesson survey of Jewish thought from Rabbi Saadya Gaon to Rav Kook. Background on the writings as a whole; the listing does not name individual sefarim. The next lesson covers how the writings spread.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M22-0003",
+  "works": [
+   {
+    "workId": "W0923",
+    "work": "Shaarei Orah (Gikatilla)"
+   }
+  ],
+  "teacher": "Rabbi Ben Zion Uriel",
+  "coverage": "66 minutes. From a 51-lesson survey of Jewish thought from Rabbi Saadya Gaon to Rav Kook. An overview of the author; the listing does not name Shaarei Orah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M22-0004",
+  "works": [
+   {
+    "workId": "W0945",
+    "work": "Shaar Ruach HaKodesh"
+   }
+  ],
+  "teacher": "Rabbi Meir Moalem",
+  "coverage": "62 minutes. One lesson on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M22-0005",
+  "works": [
+   {
+    "workId": "W0944",
+    "work": "Shaar HaKavanos"
+   }
+  ],
+  "teacher": "Rabbi Meir Moalem",
+  "coverage": "60 minutes. Two more Yom Kippur lessons follow it, and there is one for Simchas Torah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

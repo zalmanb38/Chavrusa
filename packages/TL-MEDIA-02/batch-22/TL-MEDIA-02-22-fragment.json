@@ -1,0 +1,90 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M22-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id6824283984?i=1000803594467",
+   "title": "The teachings of the Ramak, author of Pardes Rimonim, with Rabbi Ben Zion Uriel (part 1)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0942",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 100201
+  },
+  {
+   "id": "TMP-M22-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id6824283984?i=1000804675715",
+   "title": "The writings of the Arizal and his students, with Rabbi Ben Zion Uriel",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0920",
+     "relationship": "related_material",
+     "referenceLabel": "About the writings"
+    },
+    {
+     "workId": "W0919",
+     "relationship": "related_material",
+     "referenceLabel": "About the writings"
+    }
+   ],
+   "order": 100202
+  },
+  {
+   "id": "TMP-M22-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id6824283984?i=1000800042787",
+   "title": "The teachings of Rabbi Yosef Gikatilla, author of Shaarei Orah, with Rabbi Ben Zion Uriel",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0923",
+     "relationship": "related_material",
+     "referenceLabel": "About the author"
+    }
+   ],
+   "order": 100203
+  },
+  {
+   "id": "TMP-M22-0004",
+   "url": "https://www.youtube.com/watch?v=fpvyYwitLrs",
+   "title": "Yichud HaZechirah in Shaar Ruach HaKodesh with Rabbi Meir Moalem",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0945",
+     "relationship": "related_material",
+     "referenceLabel": "Yichud HaZechirah"
+    }
+   ],
+   "order": 100204
+  },
+  {
+   "id": "TMP-M22-0005",
+   "url": "https://www.youtube.com/watch?v=TT9A3Gl9I1A",
+   "title": "Shaar HaKavanos and the Siddur of the Rashash: the kavanos of Yom Kippur, with Rabbi Meir Moalem (introduction)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0944",
+     "relationship": "related_material",
+     "referenceLabel": "Yom Kippur, introduction"
+    }
+   ],
+   "order": 100205
+  }
+ ]
+}
