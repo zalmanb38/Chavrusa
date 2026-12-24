@@ -1,0 +1,421 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M17-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1474695154?i=1000673035535",
+   "title": "The maamar Hatzur Tamim 5627 of the Rebbe Maharash with Rabbi Moshe Levin",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0157",
+     "relationship": "related_material",
+     "referenceLabel": "One maamar, 5627"
+    }
+   ],
+   "order": 99701
+  },
+  {
+   "id": "TMP-M17-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1436555520?i=1000419939773",
+   "title": "Sefer Hamaamarim 5668 of the Rebbe Rashab, page by page, with Levi Gelb (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "5668, page 1"
+    }
+   ],
+   "order": 99702
+  },
+  {
+   "id": "TMP-M17-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1436555520?i=1000641762754",
+   "title": "Sefer Hamaamarim 5669 of the Rebbe Rashab with Levi Gelb (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "5669, page 1"
+    }
+   ],
+   "order": 99703
+  },
+  {
+   "id": "TMP-M17-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1474695154?i=1000621025542",
+   "title": "The maamar Heichaltzu 5659 of the Rebbe Rashab with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Heichaltzu 5659"
+    }
+   ],
+   "order": 99704
+  },
+  {
+   "id": "TMP-M17-0005",
+   "url": "https://www.buzzsprout.com/264977/episodes/4463267",
+   "title": "The maamar Veyadaata (Moscow) of the Rebbe Rashab with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Chassidus In Depth",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Veyadaata, Moscow"
+    }
+   ],
+   "order": 99705
+  },
+  {
+   "id": "TMP-M17-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id6815777727?i=1000798231163",
+   "title": "The maamar Tanu Rabbanan Ner Chanukah 5643 with Rabbi Sholom Kesselman (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Tanu Rabbanan 5643"
+    }
+   ],
+   "order": 99706
+  },
+  {
+   "id": "TMP-M17-0007",
+   "url": "https://www.chabad.org/library/article_cdo/aid/83594/jewish/Lessons-in-Heichaltzu.htm",
+   "title": "Lessons in Heichaltzu: the maamar of the Rebbe Rashab on Ahavas Yisrael, in English",
+   "provider": "Chabad.org",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Heichaltzu"
+    }
+   ],
+   "order": 99707
+  },
+  {
+   "id": "TMP-M17-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1474695154?i=1000571480693",
+   "title": "Hemshech Samech Vov: the maamar Mikneh Rav 5666 with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0159",
+     "relationship": "related_material",
+     "referenceLabel": "Mikneh Rav 5666"
+    }
+   ],
+   "order": 99708
+  },
+  {
+   "id": "TMP-M17-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1436555520?i=1000490709403",
+   "title": "Sefer Hamaamarim 5701 of the Frierdiker Rebbe, page by page, with Levi Gelb (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "5701, page 1"
+    }
+   ],
+   "order": 99709
+  },
+  {
+   "id": "TMP-M17-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1474695154?i=1000714514234",
+   "title": "The maamar Min Hameitzar 5687 of the Frierdiker Rebbe with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Min Hameitzar 5687"
+    }
+   ],
+   "order": 99710
+  },
+  {
+   "id": "TMP-M17-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1474695154?i=1000596962844",
+   "title": "The maamar Vayachalom 5694 of the Frierdiker Rebbe with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Vayachalom 5694"
+    }
+   ],
+   "order": 99711
+  },
+  {
+   "id": "TMP-M17-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1474695154?i=1000588189206",
+   "title": "The maamar Veyasfu Anavim 5697 of the Frierdiker Rebbe with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Veyasfu Anavim 5697"
+    }
+   ],
+   "order": 99712
+  },
+  {
+   "id": "TMP-M17-0013",
+   "url": "https://www.buzzsprout.com/264977/episodes/2041995",
+   "title": "The maamar Vayita Eshel 5701 of the Frierdiker Rebbe with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Chassidus In Depth",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Vayita Eshel 5701"
+    }
+   ],
+   "order": 99713
+  },
+  {
+   "id": "TMP-M17-0014",
+   "url": "https://www.buzzsprout.com/264977/episodes/8443685",
+   "title": "The maamar Betach BaHashem 5702 of the Frierdiker Rebbe with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Chassidus In Depth",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Betach BaHashem 5702"
+    }
+   ],
+   "order": 99714
+  },
+  {
+   "id": "TMP-M17-0015",
+   "url": "https://podcasts.apple.com/us/podcast/id1638222951?i=1000611548322",
+   "title": "Derech Mitzvosecha: Mitzvas Sefiras HaOmer with Rabbi Meir Neiman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0152",
+     "relationship": "related_material",
+     "referenceLabel": "Mitzvas Sefiras HaOmer"
+    }
+   ],
+   "order": 99715
+  },
+  {
+   "id": "TMP-M17-0016",
+   "url": "https://podcasts.apple.com/us/podcast/id1638222951?i=1000575066418",
+   "title": "Torah Ohr, Vayakhel, with Rabbi Meir Neiman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0141",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Vayakhel"
+    }
+   ],
+   "order": 99716
+  },
+  {
+   "id": "TMP-M17-0017",
+   "url": "https://podcasts.apple.com/us/podcast/id1474695154?i=1000803640372",
+   "title": "The Rebbe's Farbrengen of Yud Tes Kislev 5733 with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0171",
+     "relationship": "related_material",
+     "referenceLabel": "Yud Tes Kislev 5733"
+    }
+   ],
+   "order": 99717
+  },
+  {
+   "id": "TMP-M17-0018",
+   "url": "https://podcasts.apple.com/us/podcast/id1756144399?i=1000695497717",
+   "title": "The maamar Vekibel Hayehudim 5711 of the Rebbe with Rabbi Yonah Pruss (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Vekibel Hayehudim 5711"
+    }
+   ],
+   "order": 99718
+  },
+  {
+   "id": "TMP-M17-0019",
+   "url": "https://podcasts.apple.com/us/podcast/id1756144399?i=1000662964322",
+   "title": "The maamar Tzav 5711 of the Rebbe with Rabbi Yonah Pruss (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Tzav 5711"
+    }
+   ],
+   "order": 99719
+  },
+  {
+   "id": "TMP-M17-0020",
+   "url": "https://podcasts.apple.com/us/podcast/id1756144399?i=1000666100248",
+   "title": "The maamar Vehaya Eikev 5711 of the Rebbe with Rabbi Yonah Pruss (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Vehaya Eikev 5711"
+    }
+   ],
+   "order": 99720
+  },
+  {
+   "id": "TMP-M17-0021",
+   "url": "https://podcasts.apple.com/us/podcast/id1756144399?i=1000669131932",
+   "title": "The maamar Atem Nitzavim 5711 of the Rebbe with Rabbi Yonah Pruss (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Atem Nitzavim 5711"
+    }
+   ],
+   "order": 99721
+  },
+  {
+   "id": "TMP-M17-0022",
+   "url": "https://podcasts.apple.com/us/podcast/id1756144399?i=1000661640568",
+   "title": "The maamar Mi Mono 5712 of the Rebbe with Rabbi Yonah Pruss (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Mi Mono 5712"
+    }
+   ],
+   "order": 99722
+  },
+  {
+   "id": "TMP-M17-0023",
+   "url": "https://podcasts.apple.com/us/podcast/id1756144399?i=1000667295092",
+   "title": "The maamar Ani Ledodi 5712 of the Rebbe with Rabbi Yonah Pruss (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Ani Ledodi 5712"
+    }
+   ],
+   "order": 99723
+  },
+  {
+   "id": "TMP-M17-0024",
+   "url": "https://podcasts.apple.com/us/podcast/id1601295432?i=1000769641867",
+   "title": "Basi LeGani 5717 of the Rebbe with Rabbi Oster (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Basi LeGani 5717"
+    }
+   ],
+   "order": 99724
+  },
+  {
+   "id": "TMP-M17-0025",
+   "url": "https://podcasts.apple.com/us/podcast/id6815777727?i=1000791507878",
+   "title": "The maamar Venacha 5714 of the Rebbe with Rabbi Sholom Kesselman (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Venacha 5714"
+    }
+   ],
+   "order": 99725
+  },
+  {
+   "id": "TMP-M17-0026",
+   "url": "https://podcasts.apple.com/us/podcast/id1740999756?i=1000676127963",
+   "title": "Basi LeGani 5744 of the Rebbe with Rabbi Mendel Kaplan (introduction, first of 6 lessons)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Basi LeGani 5744, introduction"
+    }
+   ],
+   "order": 99726
+  }
+ ]
+}

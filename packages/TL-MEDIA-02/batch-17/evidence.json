@@ -1,0 +1,340 @@
+[
+ {
+  "id": "TMP-M17-0001",
+  "works": [
+   {
+    "workId": "W0157",
+    "work": "Toras Shmuel"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "24 minutes. One shiur.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0002",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Levi Gelb",
+  "coverage": "16 minutes. About 216 lessons, titled by page.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0003",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Levi Gelb",
+  "coverage": "16 minutes. 9 lessons only.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0004",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "28 minutes. About 30 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0005",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "27 minutes. 15 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0006",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Sholom Kesselman",
+  "coverage": "31 minutes. 4 lessons, inside the text. The page gives the year and does not name the Rebbe; 5643 is in the Rebbe Rashab's maamarim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0007",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "",
+  "coverage": "Sichos in English edition. The canonical address; aid 3387629 is a second address for the same page.",
+  "spokenLanguage": "unverified",
+  "check": "opened and read, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0008",
+  "works": [
+   {
+    "workId": "W0159",
+    "work": "Hemshech Samech Vov"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "31 minutes. 6 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0009",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Levi Gelb",
+  "coverage": "31 minutes. 44 lessons, titled by page.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0010",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "26 minutes. 3 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0011",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "24 minutes. About 5 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0012",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "21 minutes. 5 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0013",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "27 minutes. 8 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0014",
+  "works": [
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "27 minutes. 13 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0015",
+  "works": [
+   {
+    "workId": "W0152",
+    "work": "Derech Mitzvosecha"
+   }
+  ],
+  "teacher": "Rabbi Meir Neiman (spelled from the Hebrew)",
+  "coverage": "56 minutes. The page says it is from the Sefer Hamitzvos of the Tzemach Tzedek.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0016",
+  "works": [
+   {
+    "workId": "W0141",
+    "work": "Torah Or"
+   }
+  ],
+  "teacher": "Rabbi Meir Neiman (spelled from the Hebrew)",
+  "coverage": "36 minutes. One shiur, marked as the first.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0017",
+  "works": [
+   {
+    "workId": "W0171",
+    "work": "Toras Menachem"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "28 minutes. 6 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0018",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yonah Pruss, of blessed memory",
+  "coverage": "21 minutes. 14 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0019",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yonah Pruss, of blessed memory",
+  "coverage": "25 minutes. 10 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0020",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yonah Pruss, of blessed memory",
+  "coverage": "17 minutes. 7 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0021",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yonah Pruss, of blessed memory",
+  "coverage": "29 minutes. 8 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0022",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yonah Pruss, of blessed memory",
+  "coverage": "27 minutes. 9 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0023",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Yonah Pruss, of blessed memory",
+  "coverage": "11 minutes. 8 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "confirmed in the feed and by exact title and number, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0024",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Oster, as the page names him",
+  "coverage": "24 minutes. The podcast has about 1,295 lessons on the Rebbe's maamarim, mostly 5716 to 5718.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0025",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Sholom Kesselman",
+  "coverage": "25 minutes. 4 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M17-0026",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Mendel Kaplan",
+  "coverage": "88 minutes. 6 lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
