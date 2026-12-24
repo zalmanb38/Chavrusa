@@ -1,0 +1,181 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M26-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1577833407?i=1000588548621",
+   "title": "Degel Machaneh Efraim on Parshas Vayeitzei with Rabbi Gavriel Horan",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0930",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Vayeitzei"
+    }
+   ],
+   "order": 100601
+  },
+  {
+   "id": "TMP-M26-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1577833407?i=1000584282155",
+   "title": "The Apter Rav and Rabbi Yitzchak Kalish on Parshas Noach, with Rabbi Gavriel Horan",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0931",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Noach"
+    }
+   ],
+   "order": 100602
+  },
+  {
+   "id": "TMP-M26-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1577833407?i=1000601484844",
+   "title": "Maor VaShemesh on Parshas Terumah with Rabbi Gavriel Horan",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0938",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Terumah"
+    }
+   ],
+   "order": 100603
+  },
+  {
+   "id": "TMP-M26-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1577833407?i=1000595781862",
+   "title": "Esh Kodesh on Parshas Vaeira with Rabbi Gavriel Horan",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0941",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Vaeira"
+    }
+   ],
+   "order": 100604
+  },
+  {
+   "id": "TMP-M26-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1789046414?i=1000777644637",
+   "title": "Reishis Chochmah, Gate of Love, with Rabbi Shaked Bohadana",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0922",
+     "relationship": "related_material",
+     "referenceLabel": "Gate of Love"
+    }
+   ],
+   "order": 100605
+  },
+  {
+   "id": "TMP-M26-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1140133658?i=1000527746728",
+   "title": "Rabbi Moshe Cordovero, the Ramak, with Rabbi Binyamin Tabory (KMTT)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0942",
+     "relationship": "related_material",
+     "referenceLabel": "On the author"
+    }
+   ],
+   "order": 100606
+  },
+  {
+   "id": "TMP-M26-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1140133658?i=1000540055727",
+   "title": "Birkas Hamazon: why, what, where and when, part 1, with Rabbi Dovid Gottlieb (KMTT)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0770",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1"
+    }
+   ],
+   "order": 100607
+  },
+  {
+   "id": "TMP-M26-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1896875226?i=1000771020662",
+   "title": "Birkas Hamazon with Rabbi Oury Cherki (opening lesson of the section)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0770",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1"
+    }
+   ],
+   "order": 100608
+  },
+  {
+   "id": "TMP-M26-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1523682676?i=1000507300832",
+   "title": "Anim Zemiros with Rabbi Elchanan Adler (Seforimchatter)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0767",
+     "relationship": "related_material",
+     "referenceLabel": "Interview"
+    }
+   ],
+   "order": 100609
+  },
+  {
+   "id": "TMP-M26-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id6822849098?i=1000796352243",
+   "title": "The meaning behind Shalom Aleichem, part 1, with Kalman Flaks",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0766",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1"
+    }
+   ],
+   "order": 100610
+  },
+  {
+   "id": "TMP-M26-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1771493815?i=1000671336040",
+   "title": "Unesaneh Tokef: a short talk with Rabbi Yaakov Medan (Yeshivat Har Etzion)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0762",
+     "relationship": "related_material",
+     "referenceLabel": "Short talk"
+    }
+   ],
+   "order": 100611
+  }
+ ]
+}

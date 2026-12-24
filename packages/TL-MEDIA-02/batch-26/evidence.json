@@ -1,0 +1,145 @@
+[
+ {
+  "id": "TMP-M26-0001",
+  "works": [
+   {
+    "workId": "W0930",
+    "work": "Degel Machaneh Efraim"
+   }
+  ],
+  "teacher": "Rabbi Gavriel Horan",
+  "coverage": "16 minutes. One lesson in a series on the parsha through Chassidic masters.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0002",
+  "works": [
+   {
+    "workId": "W0931",
+    "work": "Ohev Yisrael"
+   }
+  ],
+  "teacher": "Rabbi Gavriel Horan",
+  "coverage": "14 minutes. The listing names the Apter Rav, author of Ohev Yisrael, but not the sefer.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0003",
+  "works": [
+   {
+    "workId": "W0938",
+    "work": "Maor VaShemesh"
+   }
+  ],
+  "teacher": "Rabbi Gavriel Horan",
+  "coverage": "19 minutes. One lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0004",
+  "works": [
+   {
+    "workId": "W0941",
+    "work": "Esh Kodesh"
+   }
+  ],
+  "teacher": "Rabbi Gavriel Horan",
+  "coverage": "23 minutes. One lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0005",
+  "works": [
+   {
+    "workId": "W0922",
+    "work": "Reshis Chochmah"
+   }
+  ],
+  "teacher": "Rabbi Shaked Bohadana",
+  "coverage": "27 minutes. One lesson; the podcast has one more on this sefer.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0006",
+  "works": [
+   {
+    "workId": "W0942",
+    "work": "Pardes Rimonim"
+   }
+  ],
+  "teacher": "Rabbi Binyamin Tabory",
+  "coverage": "16 minutes. A talk for the yahrzeit of the author, not a class on Pardes Rimonim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0007",
+  "works": [
+   {
+    "workId": "W0770",
+    "work": "Birkas Hamazon"
+   }
+  ],
+  "teacher": "Rabbi Dovid Gottlieb",
+  "coverage": "56 minutes. At least two parts.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0008",
+  "works": [
+   {
+    "workId": "W0770",
+    "work": "Birkas Hamazon"
+   }
+  ],
+  "teacher": "Rabbi Oury Cherki",
+  "coverage": "10 minutes. 15 lessons on Birkas Hamazon in a longer series on tefillah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0009",
+  "works": [
+   {
+    "workId": "W0767",
+    "work": "Shir HaKavod"
+   }
+  ],
+  "teacher": "Rabbi Elchanan Adler",
+  "coverage": "69 minutes. A conversation on his book about Shir HaKavod.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0010",
+  "works": [
+   {
+    "workId": "W0766",
+    "work": "Shalom Aleichem"
+   }
+  ],
+  "teacher": "Kalman Flaks",
+  "coverage": "13 minutes. No later part is listed yet.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M26-0011",
+  "works": [
+   {
+    "workId": "W0762",
+    "work": "Unesaneh Tokef"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Medan",
+  "coverage": "5 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
