@@ -1,0 +1,232 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M34-0001",
+   "url": "https://www.youtube.com/watch?v=K59sf7JNS_w",
+   "title": "Baad Kodesh, the letter of the Mitteler Rebbe, with Rabbi Shais Taub (class 1 of 5)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0799",
+     "relationship": "related_material",
+     "referenceLabel": "Baad Kodesh, perek 1"
+    }
+   ],
+   "order": 101401
+  },
+  {
+   "id": "TMP-M34-0002",
+   "url": "https://www.chabad.org/library/article_cdo/aid/2329506/jewish/A-Judgment-of-Truth-and-Mercy.htm",
+   "title": "Baad Kodesh: the letter of the Mitteler Rebbe in English (A Judgment of Truth and Mercy)",
+   "provider": "Chabad.org",
+   "format": "text",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0799",
+     "relationship": "related_material",
+     "referenceLabel": "Baad Kodesh, in English"
+    }
+   ],
+   "order": 101402
+  },
+  {
+   "id": "TMP-M34-0003",
+   "url": "https://www.youtube.com/playlist?list=PLgb1H0aCM124IvqaG8DO91-wFNSkjozM5",
+   "title": "The maamar Pizar Nosan of the Frierdiker Rebbe, from older editions of Maaneh Lashon, with Rabbi Mendy Greenstein",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0778",
+     "relationship": "related_material",
+     "referenceLabel": "Maamar Pizar Nosan"
+    },
+    {
+     "workId": "W0165",
+     "relationship": "related_material",
+     "referenceLabel": "Maamar Pizar Nosan"
+    }
+   ],
+   "order": 101403
+  },
+  {
+   "id": "TMP-M34-0004",
+   "url": "https://www.youtube.com/playlist?list=PLgb1H0aCM126QWsYO23j_7N9fmLiFGwTN",
+   "title": "The maamar on visiting the grave of a Tzaddik, of the Mitteler Rebbe, with Rabbi Mendy Greenstein",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0805",
+     "relationship": "related_material",
+     "referenceLabel": "Kuntreisim, Lehavin Inyan HaHishtatchus"
+    }
+   ],
+   "order": 101404
+  },
+  {
+   "id": "TMP-M34-0005",
+   "url": "https://www.youtube.com/watch?v=xeJaaqHkD-g",
+   "title": "Maamarei Admur Hazaken, the short maamarim, with Prof. Maoz Kahana (Beit Avi Chai)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0145",
+     "relationship": "related_material",
+     "referenceLabel": "The short maamarim"
+    }
+   ],
+   "order": 101405
+  },
+  {
+   "id": "TMP-M34-0006",
+   "url": "https://www.youtube.com/playlist?list=PL582-Eqh1a6ha7tl_ADwbrVMME7JJoo6Z",
+   "title": "Maamarim of the Rebbe Maharash with Rabbi Mendel Wachter",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0157",
+     "relationship": "related_material",
+     "referenceLabel": "Vayigash 5634, Tiku BaChodesh Shofar 5629, Gozer Yam Suf"
+    }
+   ],
+   "order": 101406
+  },
+  {
+   "id": "TMP-M34-0007",
+   "url": "https://www.youtube.com/playlist?list=PL582-Eqh1a6gsjUE0A3a26rZdaalwY_ng",
+   "title": "The maamar Kamti Ani Liftoach LeDodi of the Tzemach Tzedek with Rabbi Mendel Wachter",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0153",
+     "relationship": "related_material",
+     "referenceLabel": "Shir HaShirim, maamar Kamti Ani"
+    }
+   ],
+   "order": 101407
+  },
+  {
+   "id": "TMP-M34-0008",
+   "url": "https://www.youtube.com/playlist?list=PL582-Eqh1a6jFZ4DR6uvsmFUHxGTqrAq_",
+   "title": "Kuntres Haavodah with Rabbi Mendel Wachter",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0162",
+     "relationship": "related_series",
+     "referenceLabel": "Through perek 3"
+    }
+   ],
+   "order": 101408
+  },
+  {
+   "id": "TMP-M34-0009",
+   "url": "https://www.youtube.com/watch?v=EP7vDmoF5tI",
+   "title": "Kuntres Haavodah, perek 1, part 9, with Rabbi Yosef Yitzchak Ofen",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0162",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1, part 9"
+    }
+   ],
+   "order": 101409
+  },
+  {
+   "id": "TMP-M34-0010",
+   "url": "https://www.youtube.com/playlist?list=PL582-Eqh1a6hAikVJ8fWRsigDmEQwD6nY",
+   "title": "Kuntres Etz Hachaim with Rabbi Mendel Wachter",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0164",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 101410
+  },
+  {
+   "id": "TMP-M34-0011",
+   "url": "https://www.youtube.com/playlist?list=PLi9TIrxrRvwpQCdWBc1DkgUYH8KXZFSpy",
+   "title": "Pirkei DeRabbi Eliezer, the opening perakim, with Rabbi Yisrael Abergel",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0903",
+     "relationship": "related_series",
+     "referenceLabel": "From perek 1"
+    }
+   ],
+   "order": 101411
+  },
+  {
+   "id": "TMP-M34-0012",
+   "url": "https://www.youtube.com/watch?v=OMrmavyk8SY",
+   "title": "Pirkei DeRabbi Eliezer, perek 3: the name of Moshiach, with Rabbi Yaakov Yadid (Orot Karmiel)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0903",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 3"
+    }
+   ],
+   "order": 101412
+  },
+  {
+   "id": "TMP-M34-0013",
+   "url": "https://www.youtube.com/watch?v=nG42UWxlgUw",
+   "title": "Pirkei DeRabbi Eliezer, lesson 107: the end of Haman and Zeresh, with Rabbi Lior Raviav",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0903",
+     "relationship": "related_material",
+     "referenceLabel": "The end of Haman and Zeresh"
+    }
+   ],
+   "order": 101413
+  },
+  {
+   "id": "TMP-M34-0014",
+   "url": "https://www.youtube.com/watch?v=NrdED_tkBPs",
+   "title": "Derech Etz Chaim of the Ramchal with Rabbi Yosef Ben Porat (one class)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0946",
+     "relationship": "related_material"
+    }
+   ],
+   "order": 101414
+  }
+ ]
+}

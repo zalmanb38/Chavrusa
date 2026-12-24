@@ -1,0 +1,188 @@
+[
+ {
+  "id": "TMP-M34-0001",
+  "works": [
+   {
+    "workId": "W0799",
+    "work": "Igros Kodesh — Mitteler Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Shais Taub",
+  "coverage": "42 minutes. Five classes on the whole letter. The letter was not located in the pages checked of the printed Igros Kodesh, so it is linked as related material.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0002",
+  "works": [
+   {
+    "workId": "W0799",
+    "work": "Igros Kodesh — Mitteler Rebbe"
+   }
+  ],
+  "teacher": null,
+  "coverage": "The full letter in eight sections, with a foreword and two appendices, from Sichos in English.",
+  "spokenLanguage": "unverified",
+  "check": "page and section 1 opened, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0003",
+  "works": [
+   {
+    "workId": "W0778",
+    "work": "Ma'aneh Lashon Chabad"
+   },
+   {
+    "workId": "W0165",
+    "work": "Sefer Hamaamarim — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Mendy Greenstein",
+  "coverage": "8 lessons, the first 15 minutes. The teacher says it is printed in older editions of Maaneh Lashon. The lesson gives two different years, so no year is stated.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0004",
+  "works": [
+   {
+    "workId": "W0805",
+    "work": "Maamarei Admor HaEmtzai"
+   }
+  ],
+  "teacher": "Rabbi Mendy Greenstein",
+  "coverage": "7 lessons, the first 23 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0005",
+  "works": [
+   {
+    "workId": "W0145",
+    "work": "Maamarei Admur Hazaken"
+   }
+  ],
+  "teacher": "Prof. Maoz Kahana",
+  "coverage": "35 minutes. One talk, not a series on the sefer.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0006",
+  "works": [
+   {
+    "workId": "W0157",
+    "work": "Toras Shmuel"
+   }
+  ],
+  "teacher": "Rabbi Mendel Wachter",
+  "coverage": "5 lessons on three maamarim, not every part of each. The lesson on Gozer Yam Suf names Toras Shmuel.",
+  "spokenLanguage": "unverified",
+  "check": "two lessons played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0007",
+  "works": [
+   {
+    "workId": "W0153",
+    "work": "Ohr Hatorah"
+   }
+  ],
+  "teacher": "Rabbi Mendel Wachter",
+  "coverage": "6 lessons; the playlist runs from the last to the first. Not linked to Maamarei Admor Tzemach Tzedek, which is only the 5615 volume. The printed source is not named.",
+  "spokenLanguage": "unverified",
+  "check": "part 1 played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0008",
+  "works": [
+   {
+    "workId": "W0162",
+    "work": "Kuntres Haavodah"
+   }
+  ],
+  "teacher": "Rabbi Mendel Wachter",
+  "coverage": "14 lessons listed, the first 52 minutes, on the opening perakim.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0009",
+  "works": [
+   {
+    "workId": "W0162",
+    "work": "Kuntres Haavodah"
+   }
+  ],
+  "teacher": "Rabbi Yosef Yitzchak Ofen",
+  "coverage": "1 hour 7 minutes. The opening parts were not found.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0010",
+  "works": [
+   {
+    "workId": "W0164",
+    "work": "Kuntres Etz Hachaim"
+   }
+  ],
+  "teacher": "Rabbi Mendel Wachter",
+  "coverage": "5 lessons, the first 43 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0011",
+  "works": [
+   {
+    "workId": "W0903",
+    "work": "Pirkei DeRabbi Eliezer"
+   }
+  ],
+  "teacher": "Rabbi Yisrael Abergel",
+  "coverage": "6 lessons, the first 57 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "lesson 1 played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0012",
+  "works": [
+   {
+    "workId": "W0903",
+    "work": "Pirkei DeRabbi Eliezer"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Yadid",
+  "coverage": "42 minutes. The channel has two more lessons on perek 3.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0013",
+  "works": [
+   {
+    "workId": "W0903",
+    "work": "Pirkei DeRabbi Eliezer"
+   }
+  ],
+  "teacher": "Rabbi Lior Raviav",
+  "coverage": "15 minutes. From a series of over 110 lessons with no playlist; the opening lesson was not found.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M34-0014",
+  "works": [
+   {
+    "workId": "W0946",
+    "work": "Derech Etz Chaim (Ramchal)"
+   }
+  ],
+  "teacher": "Rabbi Yosef Ben Porat",
+  "coverage": "16 minutes. One class.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
