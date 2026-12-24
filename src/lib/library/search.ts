@@ -57,7 +57,7 @@ function withSegments(title: string): string[] {
   return parts.length > 1 ? [title, parts[parts.length - 1]] : [title];
 }
 
-export function buildIndex(works: readonly Work[], resources: readonly Resource[] = []): Index {
+export function buildIndex(works: readonly Work[], resources: readonly Resource[] = [], categoryNames: Readonly<Record<string, readonly string[]>> = {}): Index {
   const byWork = new Map<string, Set<string>>();
   for (const r of resources) {
     for (const a of r.associations) {
@@ -76,12 +76,12 @@ export function buildIndex(works: readonly Work[], resources: readonly Resource[
       names: [...new Set([work.title, work.hebrewTitle ?? "", ...work.aliases].flatMap(withSegments))]
         .map(normalizeTitle)
         .filter(Boolean),
-      other: normalizeTitle([work.author ?? "", work.collection ?? "", work.category].join(" ")),
+      other: normalizeTitle([work.author ?? "", work.collection ?? "", work.category, ...(categoryNames[work.category] ?? [])].join(" ")),
     })),
   };
 }
 
-type Tier = 0 | 1 | 2 | 3;
+type Tier = 0 | 1 | 2 | 3 | 4;
 
 function tierOf(entry: Entry, q: string, tokens: string[]): Tier | null {
   if (entry.names.includes(q)) return 0;
@@ -91,7 +91,7 @@ function tierOf(entry: Entry, q: string, tokens: string[]): Tier | null {
   }
   if (entry.other && tokens.every((t) => entry.other.includes(t))) return 3;
   // A resource's own title, original or Hebrew (a phrase, or every word starting a word of it): the work is found, ranked last.
-  if (entry.resourceNames.some((n) => n.includes(q) || tokens.every((t) => n.split(" ").some((w) => w.startsWith(t))))) return 3;
+  if (entry.resourceNames.some((n) => n.includes(q) || tokens.every((t) => n.split(" ").some((w) => w.startsWith(t))))) return 4;
   return null;
 }
 
