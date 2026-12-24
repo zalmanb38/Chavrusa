@@ -1,0 +1,181 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M44-0001",
+   "url": "https://www.youtube.com/playlist?list=PLMDMbbokb_iikkwBctrq_ZsY8RPgqMmav",
+   "title": "Classes in the Alter Rebbe's Shulchan Aruch with Rabbi Levi Y. New (Montreal Torah Center)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0143",
+     "relationship": "related_series",
+     "referenceLabel": "Selected simanim, in the order of the Shulchan Aruch"
+    }
+   ],
+   "order": 102401
+  },
+  {
+   "id": "TMP-M44-0002",
+   "url": "https://www.youtube.com/watch?v=zrxa_idbG8g",
+   "title": "A Sukkos maamar of the Rebbe Maharash, on the shade of the sechach, with Rabbi Menachem Dobruskin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0157",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson"
+    }
+   ],
+   "order": 102402
+  },
+  {
+   "id": "TMP-M44-0003",
+   "url": "https://www.youtube.com/watch?v=UcjKb50kscs",
+   "title": "The Alter Rebbe's Siddur and what it introduced, with Rabbi Levi Yitzchak Raskin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0741",
+     "relationship": "related_material",
+     "referenceLabel": "A lecture on the nusach of the Siddur"
+    }
+   ],
+   "order": 102403
+  },
+  {
+   "id": "TMP-M44-0004",
+   "url": "https://www.youtube.com/watch?v=7WF_m1_PhJA",
+   "title": "The Alter Rebbe's Siddur and the Siddur of the Arizal, with Rabbi Shlomo Levi Yitzchak Journo",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0741",
+     "relationship": "related_material",
+     "referenceLabel": "A lecture on how the Siddur was arranged"
+    }
+   ],
+   "order": 102404
+  },
+  {
+   "id": "TMP-M44-0005",
+   "url": "https://www.youtube.com/watch?v=I6QU8YT9N9Y",
+   "title": "The nusach of the Shabbos tefillos in the Alter Rebbe's Siddur, with Rabbi Mordechai Shmuel Ashkenazi",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0741",
+     "relationship": "related_material",
+     "referenceLabel": "A lecture on the Shabbos nusach"
+    }
+   ],
+   "order": 102405
+  },
+  {
+   "id": "TMP-M44-0006",
+   "url": "https://www.youtube.com/watch?v=ASk7Y3ATSNw",
+   "title": "Tikkunei Zohar, class 1, with Rabbi Yakov Yitzhok Abrahams",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0203",
+     "relationship": "related_material",
+     "referenceLabel": "Class 1 of a series"
+    }
+   ],
+   "order": 102406
+  },
+  {
+   "id": "TMP-M44-0007",
+   "url": "https://www.youtube.com/watch?v=vBFfiwwluOI",
+   "title": "Zohar Chadash, Midrash Rus, with Rabbi Shimon Cohen",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0924",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson on Megillas Rus"
+    }
+   ],
+   "order": 102407
+  },
+  {
+   "id": "TMP-M44-0008",
+   "url": "https://www.youtube.com/watch?v=FjyCmH_S5Ts",
+   "title": "Zohar Chadash on Megillas Eichah with the Sulam commentary, lesson 1 (Beit Midrash HaSulam)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0924",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1, sections 1 to 3"
+    }
+   ],
+   "order": 102408
+  },
+  {
+   "id": "TMP-M44-0009",
+   "url": "https://www.youtube.com/playlist?list=PLTApufyh6qOwgFxXitF2XCYFdqiamLNWk",
+   "title": "Talmud Eser HaSefiros in ten minutes, page by page, with Rabbi Yochai Yemini",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0546",
+     "relationship": "related_series",
+     "referenceLabel": "From part 1, page 1"
+    }
+   ],
+   "order": 102409
+  },
+  {
+   "id": "TMP-M44-0010",
+   "url": "https://www.youtube.com/playlist?list=PLXwkRfKh4ONqs5COceK32m-ypwd3Iztos",
+   "title": "Talmud Eser HaSefiros, part 1, with Rabbi David Agmon",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0546",
+     "relationship": "related_series",
+     "referenceLabel": "Part 1; the newest lesson is listed first"
+    }
+   ],
+   "order": 102410
+  },
+  {
+   "id": "TMP-M44-0011",
+   "url": "https://www.youtube.com/playlist?list=PLbQ9-hrnPkhZooLOi4fzn0ohNmgnsaZdK",
+   "title": "Shemiras Halashon: short lessons on the laws of speech with Rabbi Duvi Bensoussan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0195",
+     "relationship": "related_material",
+     "referenceLabel": "Short lessons by topic, not in order"
+    }
+   ],
+   "order": 102411
+  }
+ ]
+}

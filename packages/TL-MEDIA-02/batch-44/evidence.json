@@ -1,0 +1,145 @@
+[
+ {
+  "id": "TMP-M44-0001",
+  "works": [
+   {
+    "workId": "W0143",
+    "work": "Shulchan Aruch Harav"
+   }
+  ],
+  "teacher": "Rabbi Levi Y. New",
+  "coverage": "A playlist arranged by siman. The first is on siman 128 (4iZYErNbbEM, 40 minutes, played). The first 100 entries were read, to siman 475.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0002",
+  "works": [
+   {
+    "workId": "W0157",
+    "work": "Toras Shmuel"
+   }
+  ],
+  "teacher": "Rabbi Menachem Dobruskin",
+  "coverage": "One lesson, 37 minutes. The page does not give the year of the maamar.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0003",
+  "works": [
+   {
+    "workId": "W0741",
+    "work": "Weekday Siddur Chabad"
+   }
+  ],
+  "teacher": "Rabbi Levi Yitzchak Raskin",
+  "coverage": "One lecture, 62 minutes, on the siddurim of the Arizal, the changes of the Alter Rebbe and the early printings.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0004",
+  "works": [
+   {
+    "workId": "W0741",
+    "work": "Weekday Siddur Chabad"
+   }
+  ],
+  "teacher": "Rabbi Shlomo Levi Yitzchak Journo",
+  "coverage": "One lecture, 89 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0005",
+  "works": [
+   {
+    "workId": "W0741",
+    "work": "Weekday Siddur Chabad"
+   }
+  ],
+  "teacher": "Rabbi Mordechai Shmuel Ashkenazi",
+  "coverage": "One lecture, 21 minutes, from a Yarchei Kallah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0006",
+  "works": [
+   {
+    "workId": "W0203",
+    "work": "Tikkunei Zohar"
+   }
+  ],
+  "teacher": "Rabbi Yakov Yitzhok Abrahams",
+  "coverage": "The first class of a series, 60 minutes. Only class 1 was checked.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0007",
+  "works": [
+   {
+    "workId": "W0924",
+    "work": "Zohar Chadash"
+   }
+  ],
+  "teacher": "Rabbi Shimon Cohen",
+  "coverage": "One lesson, 89 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0008",
+  "works": [
+   {
+    "workId": "W0924",
+    "work": "Zohar Chadash"
+   }
+  ],
+  "teacher": null,
+  "coverage": "One lesson, 32 minutes, from the study hall headed by Rabbi Adam Sinai. The page does not say who gives the lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0009",
+  "works": [
+   {
+    "workId": "W0546",
+    "work": "Talmud Eser HaSefiros"
+   }
+  ],
+  "teacher": "Rabbi Yochai Yemini",
+  "coverage": "A playlist of short lessons in page order. The first is TdSdXDDHri8, 10 minutes, played. The first 100 entries were read, to page 128.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0010",
+  "works": [
+   {
+    "workId": "W0546",
+    "work": "Talmud Eser HaSefiros"
+   }
+  ],
+  "teacher": "Rabbi David Agmon",
+  "coverage": "A playlist of 34 videos, almost all on part 1. Lesson 1 is at the end of the list (XXwKGJbEtoY, 60 minutes, played).",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M44-0011",
+  "works": [
+   {
+    "workId": "W0195",
+    "work": "Chofetz Chaim"
+   }
+  ],
+  "teacher": "Rabbi Duvi Bensoussan",
+  "coverage": "A playlist of 33 lessons of about five minutes. The introduction is FImNdFefCQ8, played. The titles follow the topics of the Chofetz Chaim; the pages do not name a sefer.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
