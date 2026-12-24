@@ -8,7 +8,7 @@ State when written (24 Dec 04:00 UTC): `release-next` is 89 commits / 196 files 
 1. Freeze: announce in RELEASE-QUEUE.md (no new merges into `release-next` except fixes found in verification).
 2. Known red `scripts/test-library-duplicate-tool.mjs` fixed (Windows path in the test; `fileURLToPath`). Re-run on the final head.
 3. Migrations: list every migration included; each must be applied and recorded in production (0083 and 0086 done; confirm 0084/0085/0087/0088 are NOT required by included code, or hold the PRs that need them). Code that needs an unapplied migration must not ship.
-4. Build env: `LEARNING_CENTER` present in the Vercel build environment (check existence only, never print values); activation flags stay OFF unless Zalman set them.
+4. Build env: `LEARNING_CENTER=1` is set for Production (Zalman, 24 Dec; it was previously empty/disabled and Preview-only). The flag is read at build time, so the release build must be a fresh build, not a promote of an older deployment. Other activation flags stay OFF unless Zalman set them.
 5. Local gate: `npm ci && npm test && npm run verify` on the release-next head, plus the `scripts/browser-*` synthetic checks that run locally (no hosted browser load).
 
 ## Release
@@ -20,6 +20,7 @@ State when written (24 Dec 04:00 UTC): `release-next` is 89 commits / 196 files 
 - Skipped-build behavior: a docs-only push to `main` or a `claude/*` push creates no deployment record.
 - A `preview/<topic>` push builds once (only if Zalman wants Preview evidence).
 - Deployment count for the day stays below 70; keep daily deployment limit and 30-day Active CPU allowance as separate checks.
+- Learning Center: signed-out `/en/learning` redirects to sign-in (no content leak); with Zalman's own account (or a staging synthetic account on a requested Preview) confirm the header shows "My Learning", `/en/learning` opens, and the Privacy page shows the learning-data link. If "My Learning" is missing, the build did not see `LEARNING_CENTER=1`: redeploy without build cache.
 - Smoke check signed-in flows only with synthetic staging accounts, never real members.
 
 ## Hotfix and rollback
