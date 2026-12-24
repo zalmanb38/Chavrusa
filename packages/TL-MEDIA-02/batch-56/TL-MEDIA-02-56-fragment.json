@@ -1,0 +1,133 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M56-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1210204812?i=1000678526093",
+   "title": "Yerushalmi Shabbos with Rabbi Shimon Spitzer (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0222",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 1; the podcast continues daf by daf to daf 49"
+    }
+   ],
+   "order": 103601
+  },
+  {
+   "id": "TMP-M56-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1210204812?i=1000759995997",
+   "title": "Yerushalmi Taanis with Rabbi Shimon Spitzer (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0230",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 1; the podcast continues daf by daf to daf 31"
+    }
+   ],
+   "order": 103602
+  },
+  {
+   "id": "TMP-M56-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1210204812?i=1000767039568",
+   "title": "Yerushalmi Megillah with Rabbi Shimon Spitzer (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0231",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 1; the podcast continues daf by daf to daf 41"
+    }
+   ],
+   "order": 103603
+  },
+  {
+   "id": "TMP-M56-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1210204812?i=1000773710026",
+   "title": "Yerushalmi Chagigah with Rabbi Shimon Spitzer (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0233",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 1; the podcast continues daf by daf to daf 27"
+    }
+   ],
+   "order": 103604
+  },
+  {
+   "id": "TMP-M56-0005",
+   "url": "https://www.youtube.com/watch?v=-0ARDScSnX8",
+   "title": "Kesser Malchus, selections in the Yemenite tradition, recited by Rabbi Shalom Yemini",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0764",
+     "relationship": "related_material",
+     "referenceLabel": "Selections, not the whole text"
+    }
+   ],
+   "order": 103605
+  },
+  {
+   "id": "TMP-M56-0006",
+   "url": "https://www.youtube.com/watch?v=QZuqQbgtQwM",
+   "title": "The Pesach Haggadah in the Yemenite tradition, read by Adir Vashdi",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0744",
+     "relationship": "related_material",
+     "referenceLabel": "Includes Kiddush"
+    }
+   ],
+   "order": 103606
+  },
+  {
+   "id": "TMP-M56-0007",
+   "url": "https://www.youtube.com/watch?v=Cd30qIcrq_I",
+   "title": "The power of Tikkun HaKlali with Gedale Fenster",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0783",
+     "relationship": "related_material",
+     "referenceLabel": "One lecture about Tikkun HaKlali"
+    }
+   ],
+   "order": 103607
+  },
+  {
+   "id": "TMP-M56-0008",
+   "url": "https://www.youtube.com/watch?v=FwFEiLdZ1Mg",
+   "title": "Azharos of Solomon ibn Gabirol, a short excerpt in the Moroccan tradition",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0763",
+     "relationship": "related_material",
+     "referenceLabel": "Short excerpt from the opening reshus"
+    }
+   ],
+   "order": 103608
+  }
+ ]
+}

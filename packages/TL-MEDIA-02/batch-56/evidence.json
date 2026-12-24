@@ -1,0 +1,106 @@
+[
+ {
+  "id": "TMP-M56-0001",
+  "works": [
+   {
+    "workId": "W0222",
+    "work": "Talmud Yerushalmi: Shabbos"
+   }
+  ],
+  "teacher": "Rabbi Shimon Spitzer",
+  "coverage": "Lesson on daf 1, 28 minutes. The podcast feed has 61 lessons on this masechta, the last on daf 49, so it is not complete.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M56-0002",
+  "works": [
+   {
+    "workId": "W0230",
+    "work": "Talmud Yerushalmi: Taanis"
+   }
+  ],
+  "teacher": "Rabbi Shimon Spitzer",
+  "coverage": "Lesson on daf 1, 34 minutes. The podcast feed has 31 lessons on this masechta, to daf 31.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M56-0003",
+  "works": [
+   {
+    "workId": "W0231",
+    "work": "Talmud Yerushalmi: Megillah"
+   }
+  ],
+  "teacher": "Rabbi Shimon Spitzer",
+  "coverage": "Lesson on daf 1, 32 minutes. The podcast feed has 40 lessons on this masechta, the last on daf 41.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M56-0004",
+  "works": [
+   {
+    "workId": "W0233",
+    "work": "Talmud Yerushalmi: Chagigah"
+   }
+  ],
+  "teacher": "Rabbi Shimon Spitzer",
+  "coverage": "Lesson on daf 1, 29 minutes. The podcast feed has 26 lessons on this masechta, the last on daf 27.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M56-0005",
+  "works": [
+   {
+    "workId": "W0764",
+    "work": "Kesser Malchus"
+   }
+  ],
+  "teacher": "Rabbi Shalom Yemini",
+  "coverage": "Selections from Kesser Malchus, 32 minutes. The page gives the name as Rabbi Shalom ben Mori Chaim Yemini.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M56-0006",
+  "works": [
+   {
+    "workId": "W0744",
+    "work": "Pesach Haggadah Eidos HaMizrach"
+   }
+  ],
+  "teacher": "Adir Vashdi",
+  "coverage": "Reading of the Haggadah, 54 minutes. The page says it follows the nusach of the Haggadah Adas Kedoshim of Rabbi Ratzabi and includes Kiddush.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M56-0007",
+  "works": [
+   {
+    "workId": "W0783",
+    "work": "Tikkun HaKlali"
+   }
+  ],
+  "teacher": "Gedale Fenster",
+  "coverage": "One lecture, 52 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M56-0008",
+  "works": [
+   {
+    "workId": "W0763",
+    "work": "Azharos of Solomon ibn Gabirol"
+   }
+  ],
+  "teacher": null,
+  "coverage": "Excerpt of two and a half minutes from the reshus Emun Yom Zeh. The page names no reciter; the channel playlist is headed with the name of Rabbi Shmuel Danino.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
