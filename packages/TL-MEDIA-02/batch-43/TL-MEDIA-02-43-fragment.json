@@ -1,0 +1,156 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M43-0001",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz5Pf2Pi-qTP_70tU9B02rfu",
+   "title": "Mishnah Uktzin, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0139",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102301
+  },
+  {
+   "id": "TMP-M43-0002",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz4a1iIfynr7rfLnAShQgMWY",
+   "title": "Mishnah Yadayim, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0138",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102302
+  },
+  {
+   "id": "TMP-M43-0003",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz43IwZ7ML5wLvEnttNojTqu",
+   "title": "Mishnah Tevul Yom, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0137",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102303
+  },
+  {
+   "id": "TMP-M43-0004",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz6hLxGECNreH-PHPdzjR6-1",
+   "title": "Mishnah Zavim, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0136",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102304
+  },
+  {
+   "id": "TMP-M43-0005",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz5lM-Y1VwHVCEhiLhn57Ct1",
+   "title": "Mishnah Machshirin, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0135",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102305
+  },
+  {
+   "id": "TMP-M43-0006",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz5Yfc36TEhjaKafY08CfIS-",
+   "title": "Mishnah Niddah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0133",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102306
+  },
+  {
+   "id": "TMP-M43-0007",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz57D9xGB8bBLFizrUdyz3N1",
+   "title": "Mishnah Mikvaos, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0132",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102307
+  },
+  {
+   "id": "TMP-M43-0008",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz4KJy_P74QbKU3SXb-48z1H",
+   "title": "Mishnah Taharos, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0131",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102308
+  },
+  {
+   "id": "TMP-M43-0009",
+   "url": "https://www.youtube.com/playlist?list=PLtkSHT-ldiz51cNiNpUnP_7I_hI5QzbZB",
+   "title": "Mishnah Parah, one Mishnah at a time, with Rabbi Yishai Avidan",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0130",
+     "relationship": "related_series"
+    }
+   ],
+   "order": 102309
+  },
+  {
+   "id": "TMP-M43-0010",
+   "url": "https://www.youtube.com/playlist?list=PLD8G4dKEOeZyOajCsdjaH5ORui2N9jDox",
+   "title": "Bereishis Rabbah with Rabbi Zeev Sultanovich (Yeshivat Har Bracha)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0197",
+     "relationship": "related_series",
+     "referenceLabel": "Bereishis Rabbah, from the first parshah"
+    }
+   ],
+   "order": 102310
+  }
+ ]
+}
