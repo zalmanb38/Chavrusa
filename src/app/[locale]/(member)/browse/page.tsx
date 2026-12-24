@@ -782,7 +782,7 @@ export default async function BrowsePage({
         </form>
         )}
 
-        <main className="flex flex-col gap-5 border-t border-border pt-6">
+        <section className="flex flex-col gap-5 border-t border-border pt-6">
           {suggestedView ? (
             viewerTopics.length === 0 ? (
               // Nothing to suggest from. One sentence on what happened,
@@ -800,6 +800,12 @@ export default async function BrowsePage({
                   className="bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-slate-600"
                 >
                   {tSuggested("noSubjectsCta")}
+                </Link>
+                <Link
+                  href="/profile#sec-subjects"
+                  className="text-sm text-muted underline"
+                >
+                  {tSuggested("noSubjectsStart")}
                 </Link>
               </div>
             ) : suggestions.groups.length === 0 ? (
@@ -950,7 +956,7 @@ export default async function BrowsePage({
           )}
             </>
           )}
-        </main>
+        </section>
       </div>
     </div>
     </>

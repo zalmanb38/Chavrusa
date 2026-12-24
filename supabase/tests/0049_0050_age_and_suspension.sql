@@ -167,8 +167,8 @@ select pg_temp.check('L can still block',
   pg_temp.run(:'L', format('insert into public.blocks (blocker_id, blocked_id) values (%L, %L)', :'L', :'A')), 'ok:1');
 select pg_temp.check('L can still cancel a session',
   pg_temp.run(:'L', $q$ update public.study_sessions set status = 'cancelled' where connect_request_id = '10000000-0000-0000-0000-0000000000a1' $q$), 'ok:1');
-select pg_temp.check('L can still delete own account row',
-  pg_temp.run(:'L', 'delete from public.profiles where id = auth.uid()'), 'ok:1');
+select pg_temp.check('L cannot delete the profile row directly (0053 removed the self-delete policy; deletion goes through the account-delete API)',
+  pg_temp.run(:'L', 'delete from public.profiles where id = auth.uid()'), 'ok:0');
 
 -- ─── 0050: confirmed members toward a legacy member ─────────────────────
 select pg_temp.check('A still sees legacy L in Browse',

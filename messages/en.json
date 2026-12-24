@@ -58,6 +58,7 @@
   },
   "Nav": {
     "skipToContent": "Skip to main content",
+    "primaryNavLabel": "Main",
     "home": "Home",
     "browse": "Browse",
     "profile": "My Profile",
@@ -257,7 +258,15 @@
     "lookingToggle": "I'm looking for a Chavrusa",
     "lookingHint": "Leave this checked while you're open to learning with someone new — it's what puts you in Browse and on the map. Turn it off and your profile is hidden.",
     "lookingMatchedNote": "If you're already learning with someone, you can leave this on to find a Chavrusa for a different subject.",
-    "topicsUncheckHint": "Already have a Chavrusa for a subject? Uncheck it unless you're looking for another."
+    "topicsUncheckHint": "Already have a Chavrusa for a subject? Uncheck it unless you're looking for another.",
+    "startToggle": "Not sure where to start?",
+    "startIntro": "Any subject is fine. These are gentle places to begin; tap one to add it to your subjects.",
+    "start_chumash": "the weekly parsha, with Rashi",
+    "start_mishnah": "short, clear and practical",
+    "start_halacha": "practical laws for daily life",
+    "start_chassidus": "a first look at the inner dimension of Torah",
+    "start_tehillim": "the Psalms, at your own pace",
+    "start_pirkeiAvos": "short ethical teachings, one chapter at a time"
   },
   "ProfileSections": {
     "label": "Sections of your profile",
@@ -307,6 +316,8 @@
     "chovosHalevavos": "Chovos Halevavos",
     "chitas": "Chitas",
     "mesillasYesharim": "Mesillas Yesharim",
+    "tehillim": "Tehillim",
+    "pirkeiAvos": "Pirkei Avos",
     "parsha": "Parsha",
     "smicha": "Smicha",
     "other": "Other"
@@ -794,6 +805,7 @@
     "verdict_error": "Automated check failed to run"
   },
   "Footer": {
+    "navLabel": "Footer",
     "about": "About",
     "privacy": "Privacy",
     "terms": "Terms",
@@ -1049,7 +1061,9 @@
     "countryUnavailableHint": "Text messages aren't available for numbers in your country yet. We will email you instead.",
     "saving": "Saving…",
     "saved": "Saved",
-    "saveError": "Couldn't save that. Please try again."
+    "saveError": "Couldn't save that. Please try again.",
+    "remindersLabel": "Remind me before my learning sessions",
+    "remindersHint": "Sent by email before a confirmed session, using your time zone. Never on Shabbos or Yom Tov. Turn it off any time."
   },
   "Sms": {
     "connect_request": "Chavrusa Link: {name} would like to learn with you. {link} Reply STOP to stop.",
@@ -1077,6 +1091,7 @@
     "noSubjectsTitle": "Tell us what you learn and this page fills up.",
     "noSubjectsBody": "Suggestions are built from the subjects on your profile. Add one or two and we can line you up with people learning the same thing.",
     "noSubjectsCta": "Add my subjects",
+    "noSubjectsStart": "Not sure where to start? See a few gentle first subjects.",
     "emptyTitle": "No suggestions yet.",
     "emptyBody": "Nobody on the site learns the subjects on your profile yet. Browsing everyone is the quickest way to find somebody in the meantime.",
     "emptyCta": "Browse everyone",

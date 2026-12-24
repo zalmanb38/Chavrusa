@@ -51,7 +51,7 @@ export default function CardMenu({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className="px-2 py-1 text-[17px] leading-none tracking-[0.12em] text-neutral-400 hover:text-foreground"
+        className="px-2 py-1 text-[17px] leading-none tracking-[0.12em] text-muted hover:text-foreground"
       >
         <span aria-hidden>···</span>
       </button>

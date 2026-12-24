@@ -71,7 +71,7 @@ export default async function StudyHistoryPage({ params }: Props) {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 px-6 py-10 sm:px-10">
-      <h1 className="text-2xl font-semibold">{t("title")}</h1>
+      <h1 className="border-b-2 border-[#c48f2a] pb-2 font-serif text-2xl font-semibold text-[var(--heading)]">{t("title")}</h1>
       <p className="max-w-[65ch] text-[15px] text-muted">{t("intro")}</p>
       {rows.length === 0 ? (
         <p className="text-[15px]">{t("empty")}</p>

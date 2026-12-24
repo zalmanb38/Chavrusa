@@ -12,6 +12,7 @@ import {
   type Frequency,
   type TimeOfDay,
   ageRangeLabel,
+  isTopicKey,
 } from "@/lib/profile-options";
 import { topicLabels } from "@/lib/topic-names";
 import { formatLocationShort } from "@/lib/locations";
@@ -72,16 +73,18 @@ function Tag({
   lang,
 }: {
   children: React.ReactNode;
-  tone?: "subject" | "neutral";
+  tone?: "subject" | "shared" | "neutral";
   lang?: string;
 }) {
   return (
     <span
       lang={lang}
       className={`px-2 py-0.5 text-[13px] leading-snug ${
-        tone === "subject"
-          ? "bg-slate-100 text-slate-700"
-          : "bg-neutral-200 text-neutral-800"
+        tone === "shared"
+          ? "bg-brass-tint/60 font-medium text-brass-deep"
+          : tone === "subject"
+            ? "bg-slate-100 text-slate-700"
+            : "bg-neutral-200 text-neutral-800"
       }`}
     >
       <UserText>{children}</UserText>
@@ -113,25 +116,46 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
  *
  * `compact` is for lists, where the job is scanning many people rather
  * than reading one — so it shows the subjects (in the reader's language and
- * Hebrew), how the two of you would meet, and the two languages, and leaves
- * the rest to the fuller view behind "More info".
+ * Hebrew, shared ones first and tinted when `viewerTopics` is passed), how
+ * often and when they'd meet, how the two of you would meet, and the
+ * language spoken, leaving the rest — level, age, the language of the
+ * text, the free-text note — to the fuller view behind "More info".
  */
 export default function ProfileDetails({
   profile,
   compact = false,
+  viewerTopics,
 }: {
   profile: ProfileDetailFields;
   compact?: boolean;
+  /** The viewer's own subjects, so a shared one can be told apart from the rest. */
+  viewerTopics?: readonly string[];
 }) {
   const tProfile = useTranslations("Profile");
   const tLanguages = useTranslations("Languages");
   const locale = useLocale();
 
   const topics = topicLabels(profile.topics, profile.topic_other, locale);
+  const topicKeys = (profile.topics ?? []).filter(isTopicKey);
+  const sharedTopicSet = new Set(viewerTopics ?? []);
+  const topicPairs = topicKeys.map((key, i) => ({
+    key,
+    label: topics[i],
+    shared: sharedTopicSet.has(key),
+  }));
+  // Shared subjects first — the reason this person is worth a second
+  // look belongs at the start of the row, not wherever it happened to
+  // fall in their own list.
+  const orderedTopics = viewerTopics
+    ? [...topicPairs].sort((a, b) => Number(b.shared) - Number(a.shared))
+    : topicPairs;
   const list = (codes: readonly Parameters<typeof tLanguages>[0][] | null | undefined) => (codes ?? []).map((c) => tLanguages(c)).join(", ");
-  // On a list card, the language spoken and the language of the text are two labelled lines, and a blank one is left out.
+  // On a list card, the language spoken is its own labelled line; the
+  // language of the text is not repeated here — it stays a matching
+  // signal and is still shown in full in the fuller view below "More
+  // info", it just no longer costs a standalone row on every card.
   const spoken = compact ? list(profile.languages) : "";
-  const text = compact ? list(profile.study_languages) : "";
+  const text = !compact ? list(profile.study_languages) : "";
   const storedAge = visibleAgeRange(profile);
   const age = storedAge ? ageRangeLabel(storedAge, tProfile) : "";
 
@@ -168,16 +192,19 @@ export default function ProfileDetails({
       tProfile("sessionLengthValue", {
         minutes: Number(profile.session_length),
       }),
-    profile.availability?.trim(),
+    // The free-text note is left for the fuller view: it can run long,
+    // and the three structured facts above already answer "would our
+    // schedules work" on the card itself.
+    !compact && profile.availability?.trim(),
   ].filter(Boolean) as string[];
 
   return (
     <div className={`flex flex-col ${compact ? "gap-1.5" : "gap-2.5"}`}>
-      {topics.length > 0 && (
+      {orderedTopics.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
-          {topics.map((topic) => (
-            <Tag key={topic} tone="subject">
-              {topic}
+          {orderedTopics.map(({ key, label, shared }) => (
+            <Tag key={key} tone={shared ? "shared" : "subject"}>
+              {label}
             </Tag>
           ))}
         </div>
@@ -192,7 +219,7 @@ export default function ProfileDetails({
       )}
 
       {spoken && <Row label={tProfile("languagesShort")}>{spoken}</Row>}
-      {text && <Row label={tProfile("studyLanguages")}>{text}</Row>}
+      {!compact && text && <Row label={tProfile("studyLanguages")}>{text}</Row>}
 
       {!compact && profile.topic_detail?.trim() && (
         <Row label={tProfile("topicDetailShort")}>
@@ -200,7 +227,7 @@ export default function ProfileDetails({
         </Row>
       )}
 
-      {!compact && available.length > 0 && (
+      {available.length > 0 && (
         <Row label={tProfile("availableShort")}>{available.join(" · ")}</Row>
       )}
 

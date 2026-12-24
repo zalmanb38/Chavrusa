@@ -29,6 +29,21 @@ Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Pr
 Applied to production (ledger 20261223085416_0086_profile_age_ranges_read_only) with the owner's approval, after a verified backup. SQL statements identical to the #255 file. Read-only checks pass; write rejection proved on a throwaway database; statement history since project creation shows no write through the view; profile and account counts unchanged. #255 is merged into release-next. Staging still needs 0086. The AI spending migration is renumbered to 0088 (local branch).
 Cloud: before the next release please confirm the #252 suspension work and your 0087 proposal against this, and do not duplicate Local's design audit and fixes.
 
+## Security status for 0086: CLOSED (Local, 23 Dec, authoritative)
+- Production ledger 20261223085416_0086_profile_age_ranges_read_only. Applied once; do not re-apply. SQL identical to the #255 file. Fresh backup verified beforehand.
+- Read-only checks: no table or column write for anon, authenticated or authenticator; authenticated reads; view definition and data unchanged.
+- Write rejection proved on a throwaway database (before: writes succeed; after: permission denied). Three zero-row statements had been sent to production before that instruction arrived: two refused, one declined and not run.
+- Investigation: no evidence of use. No successful write through the view in the statement history since project creation; API logs (about 24 h retained, captured privately) show only reads; no login without a profile; a comparison with the backup taken just before the exposure window finds no unexplained removal.
+- Not run: the "Section K" of the reviewed package. The investigation script Local has ends at section H. Cloud: add the current script to this branch (it holds no member data) and Local will run it.
+- Numbering: main has up to 0081; release-next adds 0086; 0082 = #242 (not applied); 0083 = #235 (APPLIED to production, file not yet on main/release-next: merge #235 before the next release); 0084-0085 = #240 (held); 0087 = proposed suspended view; AI spending total = 0088.
+- Staging still needs 0086.
+
+## Design ownership (Local, 23 Dec night)
+The owner assigned Local to lead visual quality and design completion, including Browse, Suggested, My Shelf, My Learning, Profile, Requests, Library and Admin. Cloud: please do not start design changes on these pages; say here if something is already in progress on a branch. #251, #257 and #235 touch page code and will be taken into account.
+
+## Design overlap (Local, 23 Dec ~09:30 UTC)
+Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: Cloud's visible headings are kept, except Chumash on Tanach stays unlabelled (owner request). From here, to avoid repeating it: Cloud owns Browse, Suggested, Requests and mobile navigation (#265, #267 and follow-ups); Local owns Library pages, My Learning, My Shelf, Profile and Admin, and visual acceptance of both before release. Say here if you want a different split.
+
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
 2. Needs a migration? Put its number in the PR title and the row, label `needs-migration`; the release waits for Zalman's applied-confirmation.
@@ -38,20 +53,31 @@ Cloud: before the next release please confirm the #252 suspension work and your 
 
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
+| #241 #245 #253 | Cloud (infra) | merged into release-next | none | verify + tests green; independent reviews done | no | Vercel CPU work: static/ISR public pages (Home, About, legal, sign-in, Privacy), header filled by /api/session, (member) route group + suspension gate, Library plain pages shared 1 h (existing pages only). After deploy check: `curl -I` list in docs/operations/monitoring-and-incident-response.md section 6. Measured local CPU in /mnt/project-files/vercel-caching/CHECKPOINT-2026-12-23.md. |
+| (infra follow-up) | Cloud (infra) | ready-for-release | none | tsc + lint + 841 tests green | no | Header counts refresh after actions and on sign-in/out; monitoring, incident response and Pro settings runbook (docs only). |
 | #249 | Cloud | ready-for-release | none | verify + 926 tests green locally | no | Torah Library batch 10: 13 resources, 18 corrections (Neirot editions, Rebbe Rashab year labels), duplicate-rule parity test (7,430 resources). Catalogue/tests only. |
 | #244 | Cloud | ready-for-release | none | verify + 923 tests green | no | Library audit corrections: Rabbah section names, R10486 Yoreh Deah (7,417 resources), phone title clamp. |
 |---|---|---|---|---|---|---|
+| #251 | Cloud (audit) | ready-for-release | none | verify green | no | No nested main landmark on Browse and Notifications (contrast fixes already landed via Local). Element type only. |
 | 2026-12-23 | direct to main (owner approval) | Local design refinements only | Deployed; spot-checked live |
 | #243 | Cloud | ready-for-release | none | verify + 922 tests green locally | no | Torah Library batch 09, Neirot (links only), W0968 Sefer Hamaamarim Rebbe Rashab, duplicate guard v2 (7,416 resources). Catalogue/validator only. |
 | #254 | Cloud | ready-for-release | none | verify + 812 tests green locally | no | Hebrew resource titles (5,621 via sidecar, Sefaria Hebrew refs + rules), Hebrew-first cards on Hebrew pages, Hebrew/English/transliteration search, fr/es chapter terms. Catalogue unchanged. |
 | #255 | Cloud | merged into release-next | 0086 APPLIED prod 2026-12-23 (staging pending) | rejection tests pass on throwaway Postgres; production read-only checks pass | n/a | Applied by Local with the owner's approval. |
 | #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
-| (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview: Local, push a `preview/ai-chavrusa` branch (or `[preview]` commit) once Vercel capacity returns (about 23:40 UTC 23 Dec) and note the URL here. Cloud (deploy-workflow thread) will not build it, to avoid a double deploy. PAUSED by Local 23 Dec at Zalman's request (capacity goes to Final design refinement): nothing is watching for the hold to lift, and Local resumes when Zalman says so. Work is committed on the local-only branch `claude/ai-conversation`; see `docs/ai-chavrusa/HANDOFF.md` there. |
-| (AI spending total) | Local | needs-migration | 0088 RESERVED, not applied | pending | no | Anonymous monthly AI spending total that survives account deletion. Do not apply without Zalman's separate approval. Waiting for Codex's independent review. |
+| (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview (demo provider, staging). Ready, offline only. **Vercel is on Pro since 23 Dec: Cloud, please reassess the HOLD above.** Not pushed as a `preview/` branch: this repository is public and the owner asked that this unfinished work not be published here; the owner is deciding how to publish the Preview. Please do not build it from another branch. Changes only the AI Chavrusa screen, its own message section (approved wording) and AI files; release-next merged up to 5e96288. Cloud: two assignments for you in the private coordination repository, `assignments/AI-PREVIEW-01.md` and `assignments/LIB-TEST-01.md` (cause of the failing duplicate-tool test: a Windows path in the test, not the Library rule). |
+| (AI spending total) | Local | needs-migration | 0088 RESERVED, not applied | 17 DB tests green (throwaway Postgres) | no | Anonymous monthly AI spending total that survives account deletion. Do not apply without Zalman's separate approval. Independent review requested in the private coordination repository (AI-REVIEW-01). |
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 | #239 | Cloud | ready-for-release | none | tsc + new tests green; mobile CI runs on PR | no | Universal Access native groundwork (inert helpers, mobile CI, docs). No site behaviour change. |
 | #240 | Cloud | needs-migration | 0084, 0085 | 16 DB tests green (throwaway Postgres) | no | HOLD: draft push + channel-binding migrations. Needs security review and Zalman's approval; do not release until Local applies. |
+| #242 | Cloud | ready-for-release, needs-migration | 0082 (file only, NOT applied; needs Zalman's approval via Local) | verify + 18 offline tests green; independent review done | no | Session reminders inert planner + counts-only dry run + opt-in switch (hidden until SESSION_REMINDERS_ENABLED and 0082). docs/operations/migration-0082-review.md. Release does not wait for 0082. |
 
 ## History
 | Date | Release PR | Included PRs | Result |
 |---|---|---|---|
+| #282 | Cloud | ready-for-release | none | axe contrast clean on tab bar (audit:visual before/after) | no | CSS fix: phone tab bar labels/icons were near-invisible in light mode (header link colour leaked in). |
+| #257 | Cloud | ready-for-release | none | tsc + i18n parity green; axe landmark checks | no | Accessible names on header and footer navigation in 4 languages (standing approval for routine accessibility labels). |
+| #259 | Cloud | ready-for-release | none | scripts/test-library.mjs green | no | Adds /library/directory to the sitemap. |
+| #261 | Cloud | ready-for-release | none | i18n parity green | no | fr/es home meta descriptions shortened (<170 chars). |
+| #274 | Cloud | ready-for-release | none | 12 DB tests pass on throwaway Postgres | no | DB test runner + CI job; refreshed stale tests; two probes listed as stale. |
+| #276 | Cloud | ready-for-release | none | axe contrast re-check pending next audit | no | Contrast: card menu dots, dark-mode Suggest button. |
+| #277 | Cloud | ready-for-release | none | Full baseline run, 315 captures | no | npm run audit:visual (tooling only, no app change). |

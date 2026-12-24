@@ -205,7 +205,7 @@ export default async function LibraryHome({ params, searchParams }: Props) {
             {resourceHits.length > 0 ? (
               <>
                 <h3 className="mt-8 font-serif text-xl text-[#0e2445]">{t("resRes")}</h3>
-                <ul className="mt-3 grid gap-2">
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                   {resourceHits.map((r) => (
                     <li key={r.id}>
                       <a

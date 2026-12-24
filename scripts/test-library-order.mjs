@@ -19,7 +19,7 @@ test("page text direction is right to left in Hebrew only", () => {
 
 const must = [
   ["src/app/[locale]/library/page.tsx", [/<ul dir=\{TORAH_ORDER_DIR\} className="mt-3 grid grid-cols-2 gap-2\.5 sm:grid-cols-3 lg:grid-cols-5">/, /<ul dir=\{TORAH_ORDER_DIR\} className="grid grid-cols-2 gap-2 sm:grid-cols-4">/], "subject cards and Featured Sefarim"],
-  ["src/app/[locale]/library/subject/[slug]/page.tsx", [/<ul dir=\{TORAH_ORDER_DIR\} className=\{fiveUpRowClass\(\)\}>/, /dir=\{TORAH_ORDER_DIR\}\s+items=\{navGroups/, /<ul dir=\{TORAH_ORDER_DIR\} className="flex flex-wrap divide-x/], "Sefer tiles and the section bar"],
+  ["src/app/[locale]/library/subject/[slug]/page.tsx", [/<ul dir=\{TORAH_ORDER_DIR\} className=\{fiveUpRowClass\(g\.works\.length\)\}>/, /dir=\{TORAH_ORDER_DIR\}\s+items=\{navGroups/, /<ul dir=\{TORAH_ORDER_DIR\} className="flex flex-wrap divide-x/], "Sefer tiles and the section bar"],
   ["src/components/library/ChumashEntries.tsx", [/<ul dir=\{TORAH_ORDER_DIR\} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">/], "the five Chumashim"],
   ["src/components/library/ParshiyosIndex.tsx", [/<ul dir=\{TORAH_ORDER_DIR\}/], "Parshiyos"],
   ["src/app/[locale]/library/[work]/page.tsx", [/dir=\{TORAH_ORDER_DIR\} className="mt-2 flex flex-wrap gap-2">\s*\{set\.sections/, /dir=\{TORAH_ORDER_DIR\} className="flex flex-wrap gap-2 pb-2 pt-1" role="group" aria-label=\{t\("jumpPerek"\)\}/, /dir=\{TORAH_ORDER_DIR\} className="mt-3 flex gap-2">\s*\{\(\["a", "b"\]/], "Hilchos / Sedarim chips, Perek chips, Daf a/b"],
@@ -46,8 +46,15 @@ test("the section bar takes its direction from its caller, which passes the cons
 });
 
 test("resource card collections flow right to left too (the text of each card keeps its own direction)", () => {
-  assert.match(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{ROWS\}`\}>/);
-  assert.match(src("src/app/[locale]/library/resources/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{ROWS\}`\}>/);
-  assert.doesNotMatch(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{dir\} className=\{`mt-3 \$\{ROWS\}`\}>/);
+  assert.match(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{rowsClass\(/);
+  assert.match(src("src/app/[locale]/library/resources/page.tsx"), /<ul dir=\{TORAH_ORDER_DIR\} className=\{`mt-3 \$\{rowsClass\(/);
+  assert.doesNotMatch(src("src/app/[locale]/library/[work]/page.tsx"), /<ul dir=\{dir\} className=\{`mt-3 \$\{rowsClass\(/);
   assert.match(src("src/components/library/ResultCard.tsx"), /<li dir=\{locale === "he" \? "rtl" : "ltr"\}/);
+});
+
+test("a single resource card never renders in a two-column grid at half width (master audit item 9)", () => {
+  const g = loadLib("grid");
+  assert.ok(!g.rowsClass(1).includes("grid-cols-[repeat(2"));
+  assert.ok(g.rowsClass(2).includes("grid-cols-[repeat(2"));
+  assert.ok(g.rowsClass(0).includes("grid-cols-[repeat(2"), "an empty list is never shown, so its class doesn't matter, but it must not throw");
 });

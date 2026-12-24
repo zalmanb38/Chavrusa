@@ -70,3 +70,19 @@ export function applyLanguages(p: Projection, file: unknown, approvals: unknown)
     }),
   };
 }
+
+/** Targumim are Aramaic, though Sefaria tags their Hebrew-script source "he". For the listed resources, at the reviewed address, an approved "he" becomes "arc"; every other language is kept. */
+export function applyAramaic(p: Projection, file: unknown): Projection {
+  const f = file as { schema?: string; resources?: Record<string, string> } | null;
+  if (!f || f.schema !== "chavrusa-library-aramaic-1" || !f.resources || typeof f.resources !== "object") return p;
+  const swap = (c: string) => (c === "he" ? "arc" : c);
+  return {
+    ...p,
+    resources: p.resources.map((r) => {
+      if (f.resources![r.id] !== r.url) return r;
+      if (r.language === "he") return { ...r, language: "arc" };
+      if (r.languages?.includes("he")) return { ...r, languages: r.languages.map(swap) };
+      return r;
+    }),
+  };
+}

@@ -1,0 +1,4 @@
+# DB probes known to be out of date. They are reported as STALE (not as passing) and are NOT counted by CI.
+# Each needs rewriting, not deleting; remove the line when the probe is fixed.
+db-probe-recurring-seder        Written before 0079: tests direct skip/move/pause of a weekly seder by one member. 0079 turned changes into suggestions the other member must agree to (covered by supabase/tests/0079_weekly_seder_agreement.sql). Needs a rewrite around the agreement flow.
+db-probe-notification-events    Same cause: its series_* notification checks call recurring_seder_exception directly (raises not_found after 0079). Rewrite after the seder agreement notification kinds are final.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { refreshSessionCounts } from "@/lib/session-refresh";
 import { useFormatter, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -92,6 +93,7 @@ export default function ConnectButton({
     setCurrentRequestId(live.requestId);
     onStatusChange?.(live.status);
     router.refresh();
+    refreshSessionCounts();
   }
 
   async function lookUpLiveRequest(
@@ -187,6 +189,7 @@ export default function ConnectButton({
     setStatus("pending_sent");
     onStatusChange?.("pending_sent");
     router.refresh();
+    refreshSessionCounts();
   }
 
   if (status === "matched") {
@@ -253,7 +256,7 @@ export default function ConnectButton({
         type="button"
         onClick={handleConnect}
         disabled={sending}
-        className="mt-1 w-fit rounded-sm border border-border px-3.5 py-1.5 text-sm font-medium hover:bg-foreground/5 disabled:opacity-50"
+        className="mt-1 w-fit rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground hover:bg-slate-600 disabled:opacity-50"
       >
         {t("connect")}
       </button>
