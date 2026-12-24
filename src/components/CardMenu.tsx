@@ -25,6 +25,7 @@ export default function CardMenu({
 }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
 
   useEffect(() => {
@@ -33,7 +34,10 @@ export default function CardMenu({
       if (!containerRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -46,12 +50,13 @@ export default function CardMenu({
   return (
     <div ref={containerRef} className="relative">
       <button
+        ref={buttonRef}
         type="button"
         aria-label={label}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className="px-2 py-1 text-[17px] leading-none tracking-[0.12em] text-muted hover:text-foreground"
+        className="flex min-h-11 min-w-11 items-center justify-center text-[17px] leading-none tracking-[0.12em] text-muted hover:text-foreground"
       >
         <span aria-hidden>···</span>
       </button>
