@@ -1,0 +1,340 @@
+[
+ {
+  "id": "TMP-M24-0001",
+  "works": [
+   {
+    "workId": "W0036",
+    "work": "Ezra"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "12 minutes. The podcast covers the whole sefer, 10 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0002",
+  "works": [
+   {
+    "workId": "W0037",
+    "work": "Nechemiah"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "12 minutes. The podcast covers the whole sefer, 13 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0003",
+  "works": [
+   {
+    "workId": "W0038",
+    "work": "Divrei Hayamim I"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "11 minutes. The podcast covers the whole sefer, 29 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0004",
+  "works": [
+   {
+    "workId": "W0039",
+    "work": "Divrei Hayamim II"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "11 minutes. The podcast covers the whole sefer, 36 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0005",
+  "works": [
+   {
+    "workId": "W0029",
+    "work": "Iyov"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "14 minutes. The podcast covers the whole sefer, 42 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0006",
+  "works": [
+   {
+    "workId": "W0015",
+    "work": "Hoshea"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "10 minutes. The podcast covers the whole sefer, 14 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0007",
+  "works": [
+   {
+    "workId": "W0016",
+    "work": "Yoel"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "14 minutes. The podcast covers the whole sefer, 4 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0008",
+  "works": [
+   {
+    "workId": "W0017",
+    "work": "Amos"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "10 minutes. The podcast covers the whole sefer, 9 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0009",
+  "works": [
+   {
+    "workId": "W0020",
+    "work": "Michah"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "11 minutes. The podcast covers the whole sefer, 7 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0010",
+  "works": [
+   {
+    "workId": "W0021",
+    "work": "Nachum"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "10 minutes. The podcast covers the whole sefer, 3 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0011",
+  "works": [
+   {
+    "workId": "W0022",
+    "work": "Chavakuk"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "12 minutes. The podcast covers the whole sefer, 3 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0012",
+  "works": [
+   {
+    "workId": "W0023",
+    "work": "Tzefaniah"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "8 minutes. The podcast covers the whole sefer, 3 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0013",
+  "works": [
+   {
+    "workId": "W0024",
+    "work": "Chaggai"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "13 minutes. The podcast covers the whole sefer, 2 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0014",
+  "works": [
+   {
+    "workId": "W0026",
+    "work": "Malachi"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "13 minutes. The podcast covers the whole sefer, 3 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0015",
+  "works": [
+   {
+    "workId": "W0030",
+    "work": "Shir Hashirim"
+   }
+  ],
+  "teacher": "Rabbi Yaakov Trump",
+  "coverage": "12 minutes. The podcast covers the whole sefer, 8 perakim, one lesson each.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0016",
+  "works": [
+   {
+    "workId": "W0036",
+    "work": "Ezra"
+   }
+  ],
+  "teacher": "Rabbi Dr. Jonathan Schwartz",
+  "coverage": "9 minutes. An idea from each perek; the podcast goes through Nach, and this link opens one lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0017",
+  "works": [
+   {
+    "workId": "W0037",
+    "work": "Nechemiah"
+   }
+  ],
+  "teacher": "Rabbi Dr. Jonathan Schwartz",
+  "coverage": "6 minutes. An idea from each perek; the podcast goes through Nach, and this link opens one lesson.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0018",
+  "works": [
+   {
+    "workId": "W0038",
+    "work": "Divrei Hayamim I"
+   }
+  ],
+  "teacher": "Rabbi Dr. Jonathan Schwartz",
+  "coverage": "9 minutes. An idea from each perek; the podcast goes through Nach, and this link opens one lesson.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0019",
+  "works": [
+   {
+    "workId": "W0039",
+    "work": "Divrei Hayamim II"
+   }
+  ],
+  "teacher": "Rabbi Dr. Jonathan Schwartz",
+  "coverage": "9 minutes. An idea from each perek; the podcast goes through Nach, and this link opens one lesson.",
+  "spokenLanguage": "unverified",
+  "check": "episode ID, length and full list of perakim read from the podcast listing; not played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0020",
+  "works": [
+   {
+    "workId": "W0029",
+    "work": "Iyov"
+   }
+  ],
+  "teacher": "Rabbi Moshe Lichtenstein",
+  "coverage": "29 minutes. 39 lessons, to the end of the sefer.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0021",
+  "works": [
+   {
+    "workId": "W0204",
+    "work": "Tzavaas Harivash"
+   }
+  ],
+  "teacher": "Rabbi Yehoshua Gerzi",
+  "coverage": "3 minutes. 20 lessons of two to three minutes each.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0022",
+  "works": [
+   {
+    "workId": "W0205",
+    "work": "Kesser Shem Tov"
+   }
+  ],
+  "teacher": "Rabbi Yehoshua Rubenstein",
+  "coverage": "45 minutes. 30 lessons by subject; the listing does not name Kesser Shem Tov, so this is not a class on the text.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0023",
+  "works": [
+   {
+    "workId": "W0928",
+    "work": "Me'or Einayim"
+   }
+  ],
+  "teacher": "Rabbi Menachem Goldberger",
+  "coverage": "47 minutes. The podcast has one more, on Parshas Tzav.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0024",
+  "works": [
+   {
+    "workId": "W0927",
+    "work": "Kedushas Levi"
+   }
+  ],
+  "teacher": "Rabbi Menachem Goldberger",
+  "coverage": "50 minutes. One lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0025",
+  "works": [
+   {
+    "workId": "W0206",
+    "work": "Likkutei Moharan"
+   }
+  ],
+  "teacher": "Rabbi Yehoshua Shapira",
+  "coverage": "33 minutes. 40 lessons, on Torah 64 and Torah 54.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M24-0026",
+  "works": [
+   {
+    "workId": "W0206",
+    "work": "Likkutei Moharan"
+   }
+  ],
+  "teacher": "Rabbi Shuki Friedman",
+  "coverage": "56 minutes. 69 lessons, reaching Torah 20.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

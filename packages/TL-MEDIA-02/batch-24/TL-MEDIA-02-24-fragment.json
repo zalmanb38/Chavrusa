@@ -1,0 +1,421 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M24-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id6821187966?i=1000794563944",
+   "title": "Ezra, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0036",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100401
+  },
+  {
+   "id": "TMP-M24-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id6821187932?i=1000794563998",
+   "title": "Nechemiah, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0037",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100402
+  },
+  {
+   "id": "TMP-M24-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id6821402909?i=1000795119992",
+   "title": "Divrei Hayamim I, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0038",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100403
+  },
+  {
+   "id": "TMP-M24-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id6821402921?i=1000795106461",
+   "title": "Divrei Hayamim II, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0039",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100404
+  },
+  {
+   "id": "TMP-M24-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id6821439116?i=1000795172564",
+   "title": "Iyov, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0029",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100405
+  },
+  {
+   "id": "TMP-M24-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id6821153424?i=1000794533178",
+   "title": "Hoshea, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0015",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100406
+  },
+  {
+   "id": "TMP-M24-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id6821155778?i=1000794534400",
+   "title": "Yoel, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0016",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100407
+  },
+  {
+   "id": "TMP-M24-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id6821156804?i=1000794540562",
+   "title": "Amos, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0017",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100408
+  },
+  {
+   "id": "TMP-M24-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id6821155761?i=1000794533959",
+   "title": "Michah, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0020",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100409
+  },
+  {
+   "id": "TMP-M24-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id6821156334?i=1000794539458",
+   "title": "Nachum, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0021",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100410
+  },
+  {
+   "id": "TMP-M24-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id6821155837?i=1000794534811",
+   "title": "Chavakuk, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0022",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100411
+  },
+  {
+   "id": "TMP-M24-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id6821153669?i=1000794533042",
+   "title": "Tzefaniah, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0023",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100412
+  },
+  {
+   "id": "TMP-M24-0013",
+   "url": "https://podcasts.apple.com/us/podcast/id6821156342?i=1000794534408",
+   "title": "Chaggai, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0024",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100413
+  },
+  {
+   "id": "TMP-M24-0014",
+   "url": "https://podcasts.apple.com/us/podcast/id6821153393?i=1000794533539",
+   "title": "Malachi, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0026",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100414
+  },
+  {
+   "id": "TMP-M24-0015",
+   "url": "https://podcasts.apple.com/us/podcast/id6821185872?i=1000794563234",
+   "title": "Shir Hashirim, perek 1, with Rabbi Yaakov Trump (Nach Yomi, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0030",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100415
+  },
+  {
+   "id": "TMP-M24-0016",
+   "url": "https://podcasts.apple.com/us/podcast/id1756971420?i=1000737455556",
+   "title": "Ezra, perek 1, with Rabbi Dr. Jonathan Schwartz (Nach Yomi: A Deeper Look)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0036",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100416
+  },
+  {
+   "id": "TMP-M24-0017",
+   "url": "https://podcasts.apple.com/us/podcast/id1756971420?i=1000738585343",
+   "title": "Nechemiah, perek 1, with Rabbi Dr. Jonathan Schwartz (Nach Yomi: A Deeper Look)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0037",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100417
+  },
+  {
+   "id": "TMP-M24-0018",
+   "url": "https://podcasts.apple.com/us/podcast/id1756971420?i=1000741752810",
+   "title": "Divrei Hayamim I, perek 1, with Rabbi Dr. Jonathan Schwartz (Nach Yomi: A Deeper Look)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0038",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100418
+  },
+  {
+   "id": "TMP-M24-0019",
+   "url": "https://podcasts.apple.com/us/podcast/id1756971420?i=1000746579476",
+   "title": "Divrei Hayamim II, perek 1, with Rabbi Dr. Jonathan Schwartz (Nach Yomi: A Deeper Look)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0039",
+     "relationship": "related_material",
+     "referenceLabel": "Perek 1"
+    }
+   ],
+   "order": 100419
+  },
+  {
+   "id": "TMP-M24-0020",
+   "url": "https://podcasts.apple.com/us/podcast/id1570231162?i=1000523762100",
+   "title": "Iyov with Rabbi Moshe Lichtenstein (Yeshivat Har Etzion, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0029",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 100420
+  },
+  {
+   "id": "TMP-M24-0021",
+   "url": "https://podcasts.apple.com/us/podcast/id1777607291?i=1000675463451",
+   "title": "Tzavaas Harivash in short lessons with Rabbi Yehoshua Gerzi (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0204",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1, on tefillah"
+    }
+   ],
+   "order": 100421
+  },
+  {
+   "id": "TMP-M24-0022",
+   "url": "https://podcasts.apple.com/us/podcast/id1627354531?i=1000564897466",
+   "title": "Foundations of the teachings of the Baal Shem Tov with Rabbi Yehoshua Rubenstein (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0205",
+     "relationship": "related_material",
+     "referenceLabel": "On the teachings of the Baal Shem Tov"
+    }
+   ],
+   "order": 100422
+  },
+  {
+   "id": "TMP-M24-0023",
+   "url": "https://podcasts.apple.com/us/podcast/id1540458942?i=1000498628088",
+   "title": "Me'or Einayim on Parshas Vayeitzei with Rabbi Menachem Goldberger",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0928",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Vayeitzei"
+    }
+   ],
+   "order": 100423
+  },
+  {
+   "id": "TMP-M24-0024",
+   "url": "https://podcasts.apple.com/us/podcast/id1540458942?i=1000498628116",
+   "title": "Kedushas Levi on Parshas Lech Lecha with Rabbi Menachem Goldberger",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0927",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Lech Lecha"
+    }
+   ],
+   "order": 100424
+  },
+  {
+   "id": "TMP-M24-0025",
+   "url": "https://podcasts.apple.com/us/podcast/id1656536459?i=1000587561547",
+   "title": "Likkutei Moharan, Torah 64, with Rabbi Yehoshua Shapira (Yeshivat Ramat Gan, opening lesson)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0206",
+     "relationship": "related_material",
+     "referenceLabel": "Torah 64, lesson 1"
+    }
+   ],
+   "order": 100425
+  },
+  {
+   "id": "TMP-M24-0026",
+   "url": "https://podcasts.apple.com/us/podcast/id1796770536?i=1000692963369",
+   "title": "Likkutei Moharan with Rabbi Shuki Friedman (Yeshivat Tekoa, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0206",
+     "relationship": "related_material",
+     "referenceLabel": "Torah 1, part 1"
+    }
+   ],
+   "order": 100426
+  }
+ ]
+}
