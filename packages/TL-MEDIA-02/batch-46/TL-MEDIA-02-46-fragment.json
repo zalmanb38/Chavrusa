@@ -1,0 +1,165 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M46-0001",
+   "url": "https://www.youtube.com/watch?v=Sno2kyTvhO0",
+   "title": "Yahel Ohr of the Tzemach Tzedek for Parshas Vayigash, with Rabbi Yosef Avraham Pizem",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0807",
+     "relationship": "related_material",
+     "referenceLabel": "A short thought, about 4 minutes"
+    }
+   ],
+   "order": 102601
+  },
+  {
+   "id": "TMP-M46-0002",
+   "url": "https://www.youtube.com/watch?v=fdnQKDQS-ik",
+   "title": "Yahel Ohr of the Tzemach Tzedek for Parshas Mikeitz, with Rabbi Yosef Avraham Pizem",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0807",
+     "relationship": "related_material",
+     "referenceLabel": "A short thought, about 3 minutes"
+    }
+   ],
+   "order": 102602
+  },
+  {
+   "id": "TMP-M46-0003",
+   "url": "https://www.youtube.com/watch?v=grxZemLavsM",
+   "title": "The Alter Rebbe's letter after his release on Yud Tes Kislev, with Rabbi Asher Farkash",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0798",
+     "relationship": "related_material",
+     "referenceLabel": "One talk on one letter"
+    }
+   ],
+   "order": 102603
+  },
+  {
+   "id": "TMP-M46-0004",
+   "url": "https://www.youtube.com/playlist?list=PLpRGbVzsMllFNG8R0P98uePZB0AsVXMNp",
+   "title": "Hilchos Mikvaos and how a mikveh is built, with Rabbi Levi Yitzchak Garelik (Rabbinical Center of Europe)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0793",
+     "relationship": "related_series",
+     "referenceLabel": "Three shiurim on the general halachos"
+    }
+   ],
+   "order": 102604
+  },
+  {
+   "id": "TMP-M46-0005",
+   "url": "https://www.youtube.com/watch?v=xxO5HoObtiw",
+   "title": "What is a mikveh built bor al gabei bor? With Rabbi Shlomo Goldfarb (Stump the Rabbi)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0793",
+     "relationship": "related_material",
+     "referenceLabel": "A short answer, about 7 minutes"
+    }
+   ],
+   "order": 102605
+  },
+  {
+   "id": "TMP-M46-0006",
+   "url": "https://www.youtube.com/watch?v=uLGfLYXVB78",
+   "title": "Hilchos Shidduchin, with Rabbi Eliyahu Bar Shalom (Rabbinical Center of Europe)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0795",
+     "relationship": "related_material",
+     "referenceLabel": "Shiur 1 of 6 on chuppah and kiddushin; general halachah"
+    }
+   ],
+   "order": 102606
+  },
+  {
+   "id": "TMP-M46-0007",
+   "url": "https://www.youtube.com/watch?v=_jAb6TWnqmE",
+   "title": "The parts of a Jewish marriage, with Rabbi Eliyahu Bar Shalom (Rabbinical Center of Europe)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0795",
+     "relationship": "related_material",
+     "referenceLabel": "Shiur 5 of 6 on chuppah and kiddushin; general halachah"
+    }
+   ],
+   "order": 102607
+  },
+  {
+   "id": "TMP-M46-0008",
+   "url": "https://www.youtube.com/watch?v=0mk8vbw2azs",
+   "title": "Shemitas kesafim according to Sefer Yereim, with Rabbi Ehrenreich (Eretz Hemdah)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0963",
+     "relationship": "related_material",
+     "referenceLabel": "One shiur on one topic in the sefer"
+    }
+   ],
+   "order": 102608
+  },
+  {
+   "id": "TMP-M46-0009",
+   "url": "https://www.youtube.com/watch?v=NVtD_x6EvQA",
+   "title": "The Rebbe's explanation of the wording of the Haggadah: a shiur in Likkutei Sichos, volume 17",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0810",
+     "relationship": "related_material",
+     "referenceLabel": "Second Pesach sicha, se'ifim 9 to 17"
+    }
+   ],
+   "order": 102609
+  },
+  {
+   "id": "TMP-M46-0010",
+   "url": "https://www.youtube.com/watch?v=fr8dv5_U63k",
+   "title": "Iggeres HaRamban with Rabbi Noam Tzachor",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0957",
+     "relationship": "related_material",
+     "referenceLabel": "One short shiur, about 9 minutes"
+    }
+   ],
+   "order": 102610
+  }
+ ]
+}

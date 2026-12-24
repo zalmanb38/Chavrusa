@@ -1,0 +1,132 @@
+[
+ {
+  "id": "TMP-M46-0001",
+  "works": [
+   {
+    "workId": "W0807",
+    "work": "Yahel Ohr on Tehillim"
+   }
+  ],
+  "teacher": "Rabbi Yosef Avraham Pizem",
+  "coverage": "One short talk, 220 seconds. The page names Yahel Ohr on Tehillim as the source.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M46-0002",
+  "works": [
+   {
+    "workId": "W0807",
+    "work": "Yahel Ohr on Tehillim"
+   }
+  ],
+  "teacher": "Rabbi Yosef Avraham Pizem",
+  "coverage": "One short talk, 187 seconds. The page names Yahel Ohr on Tehillim as the source.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M46-0003",
+  "works": [
+   {
+    "workId": "W0798",
+    "work": "Igros Kodesh — Alter Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Asher Farkash",
+  "coverage": "One talk, 28 minutes, on the Alter Rebbe's letter after his release from imprisonment, applied to current events.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M46-0004",
+  "works": [
+   {
+    "workId": "W0793",
+    "work": "Seder Tikkunei Mikvaos according to the Chabad Rebbeim"
+   }
+  ],
+  "teacher": "Rabbi Levi Yitzchak Garelik",
+  "coverage": "A playlist of 3 shiurim: sources and history, concepts and methods of building, and different methods of building. Shiur 1 is gcgWvqJ99FM, 54 minutes, played. The pages do not mention this kuntres.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M46-0005",
+  "works": [
+   {
+    "workId": "W0793",
+    "work": "Seder Tikkunei Mikvaos according to the Chabad Rebbeim"
+   }
+  ],
+  "teacher": "Rabbi Shlomo Goldfarb",
+  "coverage": "One question and answer, 399 seconds. The page does not mention this kuntres.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M46-0006",
+  "works": [
+   {
+    "workId": "W0795",
+    "work": "Tenaim, Vort, Eirusin U'Nissuin According to Chabad Minhag"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Bar Shalom",
+  "coverage": "One shiur, 69 minutes. General halachah; the page does not mention Chabad minhagim. The single shiur is linked because the playlist also holds an unrelated song.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M46-0007",
+  "works": [
+   {
+    "workId": "W0795",
+    "work": "Tenaim, Vort, Eirusin U'Nissuin According to Chabad Minhag"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Bar Shalom",
+  "coverage": "One shiur, 63 minutes. General halachah; the page does not mention Chabad minhagim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M46-0008",
+  "works": [
+   {
+    "workId": "W0963",
+    "work": "Sefer Yereim"
+   }
+  ],
+  "teacher": "Rabbi Ehrenreich",
+  "coverage": "One shiur, 51 minutes, from Sivan 5782, on Sefer Yereim, its commentary Toafos Re'em and Rav Kook. The page gives only the surname.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M46-0009",
+  "works": [
+   {
+    "workId": "W0810",
+    "work": "Likkutei Taamim UMinhagim LeHaggadah Shel Pesach"
+   }
+  ],
+  "teacher": null,
+  "coverage": "One shiur, 63 minutes, the second part. It teaches a sicha on the Haggadah, not the Haggadah volume itself. The page does not name the teacher; the channel is Menachem Feldman.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M46-0010",
+  "works": [
+   {
+    "workId": "W0957",
+    "work": "Iggeres HaRamban"
+   }
+  ],
+  "teacher": "Rabbi Noam Tzachor",
+  "coverage": "One shiur, 547 seconds.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
