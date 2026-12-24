@@ -26,6 +26,8 @@ import RequestedSubjects from "@/components/RequestedSubjects";
 import UserText from "@/components/UserText";
 import { askedAgo } from "@/lib/asked-ago";
 import WithdrawRequestButton from "@/components/WithdrawRequestButton";
+import type { Metadata } from "next";
+import { SITE_NAME } from "@/lib/seo";
 
 interface ProfileSummary {
   id: string;
@@ -202,6 +204,16 @@ function QuietRow({
       {below && <div className="w-full">{below}</div>}
     </li>
   );
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Nav" });
+  return { title: `${t("requests")} | ${SITE_NAME}`, robots: { index: false, follow: true } };
 }
 
 export default async function RequestsPage({

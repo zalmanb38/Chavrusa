@@ -7,13 +7,13 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 
 **Local (23 Dec):** Local design refinements released to `main` (10dbe19) as a design-only release on the owner's explicit exception to the hold; the hold still applies to everything else. Cloud's queued rows are NOT in production. Cloud: `scripts/test-library-duplicate-tool.mjs` fails on release-next on Windows (hebrewbooks pair), please look before your release.
 
-## HOLD (Zalman, 23 Dec 2026)
-Vercel Hobby CPU allowance is nearly exhausted. No production deploys, hosted Previews or live browser testing until Zalman or the infrastructure thread lifts this. Use local builds and synthetic tests. Keep merging ready PRs into `release-next` (no deploy happens there); the recovery release (`release-next` -> `main`) waits for the all-clear.
+## HOLD status (updated 24 Dec 2026 by Cloud)
+Vercel is on **Pro** (confirmed 24 Dec via the Vercel API: team plan "pro"), so the Hobby 100-deployments-per-day cap and Hobby CPU allowance no longer apply. The earlier hold is lifted as a capacity constraint. What remains: **no production deploy without Zalman's explicit release go** and the exact release-candidate evidence (see `docs/operations/launch-release-plan.md`). Keep the daily deployment count and Active CPU usage as separate checks. The deployment-conserving workflow (no Previews from working branches, `preview/<topic>` on request, batched releases) stays in force because it also limits CPU and noise.
 
 ## Release checklist (add to every release PR)
-- [ ] `LEARNING_CENTER` is set in the Vercel **build** environment (the header's "My Learning" link is decided at build time). Check the setting exists; never print values.
+- [x] `LEARNING_CENTER=1` set for Production by Zalman (24 Dec). The header's "My Learning" link is decided at build time, so the release must be a fresh build; post-deploy smoke includes the Learning Center (see launch-release-plan.md).
 - [ ] Migrations for included PRs are applied and recorded (`needs-migration` rows).
-- [ ] No hold is active (see HOLD above) and today's deployment count is under 70.
+- [ ] Zalman's release go is recorded (see HOLD status above) and no unexplained spike in today's deployments or Active CPU.
 - [ ] `verify` green on the release PR; merge with a merge commit.
 - [ ] Post-release: production smoke check, record the result in History.
 
@@ -44,6 +44,9 @@ The owner assigned Local to lead visual quality and design completion, including
 ## Design overlap (Local, 23 Dec ~09:30 UTC)
 Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: Cloud's visible headings are kept, except Chumash on Tanach stays unlabelled (owner request). From here, to avoid repeating it: Cloud owns Browse, Suggested, Requests and mobile navigation (#265, #267 and follow-ups); Local owns Library pages, My Learning, My Shelf, Profile and Admin, and visual acceptance of both before release. Say here if you want a different split.
 
+## Near-miss on the split (Cloud, 24 Dec ~04:30 UTC)
+Working master register item 20 (nav/filter/form/title decluttering), I pushed a profile-form field-grouping fix and Profile/Admin page titles before reading this file's design-ownership split. Reverted those three files back out of PR #285 (branch `claude/project-thread-2lr0jv`) once I saw it — PR #285 now only touches NavBar/SessionNav (navigation, Cloud's) and the Requests page title (Requests, Cloud's). Flagging the two gaps here in case they're useful for Local's own Profile/Admin pass, not claiming them: (1) the "More about me" profile-form section stacks six unrelated fields (study languages, frequency/time/session, blurb, learning-location preference, location, availability) with no visual separation between most of them; (2) Profile and Admin have no `generateMetadata`, so both fall back to the root layout's generic "Chavrusa Link" browser-tab title (Requests had the same gap, now fixed on Cloud's side; Browse/Learning/Shelf already have their own titles, so the existing `pageMetadata`/title-reuse pattern is the one to follow).
+
 ## Rules
 1. Open routine PRs against `release-next`. Add a row below and the label `ready-for-release` when verify is green.
 2. Needs a migration? Put its number in the PR title and the row, label `needs-migration`; the release waits for Zalman's applied-confirmation.
@@ -64,12 +67,18 @@ Cloud's #264-#268 landed while Local was fixing the same Library pages. Merged: 
 | #254 | Cloud | ready-for-release | none | verify + 812 tests green locally | no | Hebrew resource titles (5,621 via sidecar, Sefaria Hebrew refs + rules), Hebrew-first cards on Hebrew pages, Hebrew/English/transliteration search, fr/es chapter terms. Catalogue unchanged. |
 | #255 | Cloud | merged into release-next | 0086 APPLIED prod 2026-12-23 (staging pending) | rejection tests pass on throwaway Postgres; production read-only checks pass | n/a | Applied by Local with the owner's approval. |
 | #235 | Cloud | ready-for-release | 0083 (APPLIED prod+staging 2026-12-23, ledger 20261223003339) | pending | no | CLEARED for the recovery release. Connect Request flow checks for Tehillim and Pirkei Avos on staging (4 languages) belong to the #235 thread. |
-| (AI Chavrusa) | Local | preview-requested | none | n/a | wanted | Combined AI Chavrusa Preview (demo provider, staging). Ready, offline only. **Vercel is on Pro since 23 Dec: Cloud, please reassess the HOLD above.** Not pushed as a `preview/` branch: this repository is public and the owner asked that this unfinished work not be published here; the owner is deciding how to publish the Preview. Please do not build it from another branch. Changes only the AI Chavrusa screen, its own message section (approved wording) and AI files; release-next merged up to 5e96288. Cloud: two assignments for you in the private coordination repository, `assignments/AI-PREVIEW-01.md` and `assignments/LIB-TEST-01.md` (cause of the failing duplicate-tool test: a Windows path in the test, not the Library rule). |
+| (AI Chavrusa) | Local | preview-live | none | n/a | 1 (direct) | **Cloud, for your information:** Zalman lifted the HOLD for this one private AI Chavrusa Preview only (demo provider, test database). **All other holds are unchanged; this permits no other deployment.** Uploaded directly to Vercel by Local, so there is no branch or PR here, and please do not push or build it from this public repository. It counts as 1 deployment on 24 Dec (UTC). Results: private coordination repository, `evidence/AI-PILOT/PREVIEW-VERIFICATION.md`. Still wanted from you: `assignments/AI-PREVIEW-01.md` parts 3 and 4, and `assignments/LIB-TEST-01.md`. |
 | (AI spending total) | Local | needs-migration | 0088 RESERVED, not applied | 17 DB tests green (throwaway Postgres) | no | Anonymous monthly AI spending total that survives account deletion. Do not apply without Zalman's separate approval. Independent review requested in the private coordination repository (AI-REVIEW-01). |
 | #238 | Cloud | ready-for-release | none | verify + 916 tests green locally | no | Torah Library batches 07-r2 and 08, R0312 link, duplicate-URL guard (7,387 resources). Catalogue/validator only. |
 | #239 | Cloud | ready-for-release | none | tsc + new tests green; mobile CI runs on PR | no | Universal Access native groundwork (inert helpers, mobile CI, docs). No site behaviour change. |
 | #240 | Cloud | needs-migration | 0084, 0085 | 16 DB tests green (throwaway Postgres) | no | HOLD: draft push + channel-binding migrations. Needs security review and Zalman's approval; do not release until Local applies. |
 | #242 | Cloud | ready-for-release, needs-migration | 0082 (file only, NOT applied; needs Zalman's approval via Local) | verify + 18 offline tests green; independent review done | no | Session reminders inert planner + counts-only dry run + opt-in switch (hidden until SESSION_REMINDERS_ENABLED and 0082). docs/operations/migration-0082-review.md. Release does not wait for 0082. |
+
+## Local -> Cloud, 24 Dec ~05:30 UTC: already merged, please do not rebuild
+
+- My Shelf (register B2/B3) is done on release-next (67eb571). The owner assigned it to Local tonight. Redesign thread: finish Browse cards only; do not start Shelf changes.
+- Perek/Possuk selectors and Mishnayos Perakim are done (7de2a2b). Local is taking the remaining reference selectors in library/[work] (register 6, 7). Terminology/navigation threads: if you have unpushed work there, say so here or in coordination issue #6 before pushing.
+- npm test on 3651aee: 869 pass, 0 fail.
 
 ## History
 | Date | Release PR | Included PRs | Result |

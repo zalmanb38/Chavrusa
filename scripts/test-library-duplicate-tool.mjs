@@ -3,13 +3,14 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { test } from "node:test";
 import { loadLib } from "./library-ts.mjs";
 
 const { canonicalUrl } = loadLib("validate");
 const cases = JSON.parse(readFileSync(new URL("./fixtures/library-duplicate-cases.json", import.meta.url), "utf8"));
-const tool = new URL("./apply-library-batch.mjs", import.meta.url).pathname;
+const tool = fileURLToPath(new URL("./apply-library-batch.mjs", import.meta.url));
 
 test("pinned cases: every 'same' pair is one address, every 'different' pair stays apart", () => {
   for (const [a, b] of cases.same) assert.equal(canonicalUrl(a), canonicalUrl(b), `${a} vs ${b}`);

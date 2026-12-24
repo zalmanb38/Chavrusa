@@ -897,3 +897,9 @@ header.royal-header {
   :root:not([data-theme="light"]) .text-clay { color: #fb923c; }
 }
 :root[data-theme="dark"] .text-clay { color: #fb923c; }
+
+/* Library in dark mode: the Daf stepper pill and unavailable format chips stayed light. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) [data-library] .bg-\[\#eef1f6\], :root:not([data-theme="light"]) [data-library] .bg-\[\#f1f3f6\] { background-color: #1b2f52; border-color: #33476b; }
+}
+:root[data-theme="dark"] [data-library] .bg-\[\#eef1f6\], :root[data-theme="dark"] [data-library] .bg-\[\#f1f3f6\] { background-color: #1b2f52; border-color: #33476b; }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import SearchablePicker from "@/components/library/SearchablePicker";
+import DafAmudFields from "@/components/library/DafAmudFields";
+import PerekPossukFields from "@/components/library/PerekPossukFields";
 import BannerTitle from "@/components/library/BannerTitle";
 import SectionRule from "@/components/library/SectionRule";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -155,13 +157,19 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const perekRaw = (first(sp.perek) ?? "").trim();
   const possukRaw = (first(sp.possuk) ?? "").trim();
   const composed = /^[0-9]{1,3}$/.test(perekRaw) ? (/^[0-9]{1,3}$/.test(possukRaw) ? `${perekRaw}:${possukRaw}` : perekRaw) : "";
-  const refRaw = ((first(sp.ref) ?? "") || composed).slice(0, 40);
+  // Bavli Daf / Amud selectors compose the same reference too; a chosen Daf replaces what the address already held.
+  const dafRaw = (first(sp.daf) ?? "").trim();
+  const amudRaw = (first(sp.amud) ?? "").trim();
+  const composedDaf = /^[0-9]{1,3}$/.test(dafRaw) ? `${dafRaw}${amudRaw === "a" || amudRaw === "b" ? amudRaw : ""}` : "";
+  const refRaw = (composedDaf || (first(sp.ref) ?? "") || composed).slice(0, 40);
   const format = parseFormatFilter(first(sp.format));
   const lang = many(sp.lang).slice(0, 6);
   const ed = (first(sp.ed) ?? "").slice(0, 80);
   const sec = (first(sp.sec) ?? "").slice(0, 80);
   const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const entryNow = LIVE.structures.works[work.id] as { kind?: string; chapters?: number[] } | undefined;
+  const bavli = work.category !== "Mishnah" ? (LIVE.structures.works[work.id] as { kind?: string; first?: [number, string]; last?: [number, string] } | undefined) : undefined;
+  const dafFields = bavli?.kind === "amud" && bavli.first && bavli.last && t.has("amudL") ? { first: bavli.first[0], last: bavli.last[0] } : null;
   const perekChapters = (perekFields || work.category === "Mishnah") && t.has("jumpPerek") && entryNow && entryNow.kind !== "amud" && entryNow.kind !== "sections" && Array.isArray(entryNow.chapters) ? entryNow.chapters.length : 0;
   const bavliPerakim = work.scheme === "bavli" ? perakimOf(PERAKIM, work.id) : null;
   const perekNow = /^[0-9]{1,3}/.test(refRaw) ? Number.parseInt(refRaw, 10) : null;
@@ -219,6 +227,33 @@ export default async function WorkPage({ params, searchParams }: Props) {
     `inline-flex min-h-10 items-center rounded-full border px-3.5 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
       active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"
     }`;
+  // Languages sit in the same row as the formats, so all filtering is in one place.
+  const langFilter = view.facets.length > 0 ? (
+              <details className="relative w-fit open:basis-full" open={lang.length > 0}>
+                <summary className={`${chip(lang.length > 0)} cursor-pointer list-none`}>
+                  <bdi>{lang.length ? lang.map(languageName).join(" · ") : t("langAll")}</bdi>
+                  <span aria-hidden="true" className="ms-2 text-[12px]">▾</span>
+                </summary>
+                <div className="mt-2 flex max-w-xl flex-wrap items-center gap-2 rounded-2xl border border-[#d9dee6] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)]" role="group" aria-label={t("langAll")}>
+                  <Link href={`${base}${stateQuery(state, { lang: [] })}`} className={chip(lang.length === 0)}>
+                    {t("langAll")}
+                  </Link>
+                  {view.facets.map((f) => (
+                    <Link
+                      key={f.code}
+                      href={`${base}${stateQuery(state, {
+                        lang: lang.includes(f.code) ? lang.filter((l) => l !== f.code) : [...lang, f.code],
+                      })}`}
+                      aria-current={lang.includes(f.code) ? "true" : undefined}
+                      className={chip(lang.includes(f.code))}
+                    >
+                      <bdi>{languageName(f.code)}</bdi>
+                    </Link>
+                  ))}
+                  {view.unknownPresent ? <p className="basis-full text-[13.5px] text-slate-600">{t("langNote")}</p> : null}
+                </div>
+              </details>
+            ) : null;
   const filterChips = (
     <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label={t("filters")}>
       {(
@@ -257,6 +292,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
           </Link>
         );
       })}
+      {langFilter}
     </div>
   );
   // Parshiyos index of a Chumash (shown only once its heading wording is approved; until then the page is as before).
@@ -387,15 +423,36 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {lang.map((l) => (
               <input key={l} type="hidden" name="lang" value={l} />
             ))}
-            {perekFields ? (
+            {dafFields ? (
+              <p id="ref-h" className="block text-[14px] font-semibold text-[#0e2445]">{t("jumpTitleBavli")}</p>
+            ) : perekFields ? (
               <p id="ref-h" className="block text-[14px] font-semibold text-[#0e2445]">{t.has("jumpTitleTanach") ? t("jumpTitleTanach") : t("jumpT")}</p>
             ) : (
               <label htmlFor="ref" className="block text-[14px] font-semibold text-[#0e2445]">
                 {t("jumpT")}
               </label>
             )}
-            <div className={`mt-2 flex gap-2 ${perekFields ? "items-end" : ""}`} {...(perekFields ? { role: "group", "aria-labelledby": "ref-h" } : {})}>
-              {perekFields ? (
+            <div className={`mt-2 flex gap-2 ${perekFields || dafFields ? "items-end" : ""}`} {...(perekFields || dafFields ? { role: "group", "aria-labelledby": "ref-h" } : {})}>
+              {dafFields ? (
+                <DafAmudFields
+                  first={dafFields.first}
+                  last={dafFields.last}
+                  daf={req && req.scheme === "bavli" ? req.daf : view.ambiguousDaf ?? undefined}
+                  amud={req && req.scheme === "bavli" ? req.amud : undefined}
+                  hebrewOnly={locale === "he"}
+                  dafLabel={t("dafL")}
+                  amudLabel={t("amudL")}
+                />
+              ) : perekFields && entryNow && "chapters" in entryNow && Array.isArray(entryNow.chapters) ? (
+                <PerekPossukFields
+                  verses={entryNow.chapters}
+                  perek={req && req.scheme === "numeric" ? req.parts[0] : undefined}
+                  possuk={req && req.scheme === "numeric" ? req.parts[1] : undefined}
+                  hebrewOnly={locale === "he"}
+                  perekLabel={t("jumpPerek")}
+                  possukLabel={t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}
+                />
+              ) : perekFields ? (
                 <>
                   <div className="flex-1">
                     <label htmlFor="perek" className="mb-1 block text-[13.5px] text-slate-700">{t("jumpPerek")}</label>
@@ -434,7 +491,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
             </div>
 
             {perekChapters > 1 && !perekFields ? (
-              <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5" open={perekOpen}>
+              <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5" open={perekOpen || work.category === "Mishnah"}>
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
                   <span>{t("jumpPerek")}</span>
                   <span className="text-[13px] font-normal text-slate-600">{perekNow !== null && perekNow >= 1 && perekNow <= perekChapters ? <><bdi className="font-semibold text-[#0e2445]">{perekNow}</bdi>{" · "}</> : null}1–{perekChapters} <span aria-hidden="true">▾</span></span>
@@ -694,32 +751,6 @@ export default async function WorkPage({ params, searchParams }: Props) {
           <>
             {!view.box ? filterChips : null}
 
-            {view.facets.length > 0 ? (
-              <details className="relative mt-3 w-fit" open={lang.length > 0}>
-                <summary className={`${chip(lang.length > 0)} cursor-pointer list-none`}>
-                  <bdi>{lang.length ? lang.map(languageName).join(" · ") : t("langAll")}</bdi>
-                  <span aria-hidden="true" className="ms-2 text-[12px]">▾</span>
-                </summary>
-                <div className="mt-2 flex max-w-xl flex-wrap items-center gap-2 rounded-2xl border border-[#d9dee6] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)]" role="group" aria-label={t("langAll")}>
-                  <Link href={`${base}${stateQuery(state, { lang: [] })}`} className={chip(lang.length === 0)}>
-                    {t("langAll")}
-                  </Link>
-                  {view.facets.map((f) => (
-                    <Link
-                      key={f.code}
-                      href={`${base}${stateQuery(state, {
-                        lang: lang.includes(f.code) ? lang.filter((l) => l !== f.code) : [...lang, f.code],
-                      })}`}
-                      aria-current={lang.includes(f.code) ? "true" : undefined}
-                      className={chip(lang.includes(f.code))}
-                    >
-                      <bdi>{languageName(f.code)}</bdi>
-                    </Link>
-                  ))}
-                  {view.unknownPresent ? <p className="basis-full text-[13.5px] text-slate-600">{t("langNote")}</p> : null}
-                </div>
-              </details>
-            ) : null}
 
             {view.editionMatters ? (
               <div className="mt-3" role="group" aria-label={t("edT")}>

@@ -1163,6 +1163,9 @@
   "Learning": {
     "shelfSearch": "Buscar en Mi estante",
     "shelfKind": "Tipo",
+    "kindAll": "Todos los tipos",
+    "clearFilters": "Borrar filtros",
+    "removeConfirm": "¿Quitar este elemento y su nota?",
     "shelfSort": "Ordenar",
     "sortRecent": "Guardados recientemente",
     "sortTitle": "Título",

@@ -135,7 +135,7 @@ function SuggestedSection({
           glance while scrolling past four of them. */}
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 rounded-xl border-t-2 border-brass bg-surface px-4 py-2.5">
         <h2 className="text-[19px] leading-tight font-semibold">{subject}</h2>
-        <div className="flex items-baseline gap-4">
+        <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-1 sm:w-auto sm:flex-nowrap sm:items-baseline">
           <span className="text-[13px] text-muted">
             {t("sectionCount", { count: group.total })}
           </span>
@@ -149,7 +149,7 @@ function SuggestedSection({
               cards: over a card they would cover somebody's photo at the
               one size — the phone — where the carousel matters most. */}
           {arrows && (
-            <div className="flex items-center gap-1.5 self-center">
+            <div className="ms-auto flex items-center gap-1.5 self-center sm:ms-0">
               <CarouselArrow
                 label={t("carouselPrev")}
                 disabled={!canScrollBack}

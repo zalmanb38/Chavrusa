@@ -48,7 +48,7 @@ export default async function ShelfPage({ params, searchParams }: Props) {
     statusLabel: t("statusLabel"),
     statuses: { saved: t("statusSaved"), learning: t("statusLearning"), done: t("statusDone") },
     noteLabel: t("noteLabel"), notePlaceholder: t("notePlaceholder"), noteSave: t("noteSave"), noteSaved: t("noteSaved"),
-    remove: t("remove"), open: t("open"), unavailable: t("unavailable"), failed: t("failed"), findChavrusa: t("findChavrusa"),
+    remove: t("remove"), open: t("open"), unavailable: t("unavailable"), failed: t("failed"), findChavrusa: t("findChavrusa"), removeConfirm: t("removeConfirm"),
   };
 
   const qs = (changes: { status?: ShelfStatus | null; kind?: ShelfKind | null; page?: number }) => {
@@ -65,7 +65,7 @@ export default async function ShelfPage({ params, searchParams }: Props) {
     return `/learning/shelf${out ? `?${out}` : ""}`;
   };
   const chip = (active: boolean) =>
-    `inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
+    `inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border px-2 text-[14px] sm:gap-2 sm:px-4 sm:text-[14.5px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
       active ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#d9dee6] bg-white text-[#1b2430]"
     }`;
   const viewHref = (view: "list" | "bookshelf") => {
@@ -91,24 +91,24 @@ export default async function ShelfPage({ params, searchParams }: Props) {
       <LearningHeader active="shelf" title={t("shelfTitle")} />
       <div className="mx-auto max-w-4xl px-6 sm:px-10">
         <div className="mt-3 rounded-2xl border border-t-[3px] border-[rgba(196,143,42,.42)] border-t-[#c48f2a] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)]">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t("statusLabel")}>
+          <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="group" aria-label={t("statusLabel")}>
             {statusChips.map((c) => (
               <Link key={c.label} href={qs({ status: c.id, page: 1 })} aria-current={status === c.id ? "true" : undefined} className={chip(status === c.id)}>
                 {c.label} <span className="text-[13px] opacity-80">{c.n}</span>
               </Link>
             ))}
           </div>
-          <form action={`/${locale}/learning/shelf`} method="get" role="search" className="mt-2 flex flex-wrap items-center gap-2">
+          <form action={`/${locale}/learning/shelf`} method="get" role="search" className="mt-2 grid grid-cols-2 items-center gap-2 sm:flex">
             {status ? <input type="hidden" name="status" value={status} /> : null}
             {covers ? <input type="hidden" name="view" value="bookshelf" /> : null}
-            <input type="search" name="q" defaultValue={query} maxLength={80} placeholder={t("shelfSearch")} aria-label={t("shelfSearch")} className={`${field} min-w-0 flex-1 basis-48`} />
-            <select name="kind" defaultValue={kind ?? ""} aria-label={t("shelfKind")} className={field}>
-              <option value="">{t("filterAll")}</option>
+            <input type="search" name="q" defaultValue={query} maxLength={80} placeholder={t("shelfSearch")} aria-label={t("shelfSearch")} className={`${field} col-span-2 min-w-0 sm:flex-1`} />
+            <select name="kind" defaultValue={kind ?? ""} aria-label={t("shelfKind")} className={`${field} w-full min-w-0 sm:w-auto`}>
+              <option value="">{t("kindAll")}</option>
               {kinds.map((k) => (
                 <option key={k.id} value={k.id}>{k.label}</option>
               ))}
             </select>
-            <select name="sort" defaultValue={byTitle ? "title" : ""} aria-label={t("shelfSort")} className={field}>
+            <select name="sort" defaultValue={byTitle ? "title" : ""} aria-label={t("shelfSort")} className={`${field} col-span-2 w-full min-w-0 sm:w-auto`}>
               <option value="">{t("sortRecent")}</option>
               <option value="title">{t("sortTitle")}</option>
             </select>
@@ -131,7 +131,7 @@ export default async function ShelfPage({ params, searchParams }: Props) {
           ) : (
             <div className="rounded-xl border border-dashed border-[#c48f2a] bg-white p-6 text-center">
               <p className="text-[16px] text-[#55657c]">{counts.all === 0 ? t("shelfEmpty") : t("emptyFiltered")}</p>
-              {counts.all === 0 ? <p className="mt-3"><Link href="/library" className="inline-flex min-h-11 items-center rounded-full bg-[#0e2445] px-5 text-[15px] font-semibold text-white">{t("browseLibrary")}</Link></p> : null}
+              <p className="mt-3">{counts.all === 0 ? <Link href="/library" className="inline-flex min-h-11 items-center rounded-full bg-[#0e2445] px-5 text-[15px] font-semibold text-white">{t("browseLibrary")}</Link> : <Link href={covers ? "/learning/shelf?view=bookshelf" : "/learning/shelf"} className={chip(false)}>{t("clearFilters")}</Link>}</p>
             </div>
           )}
         </div>

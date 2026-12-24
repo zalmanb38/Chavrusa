@@ -36,12 +36,30 @@ export const FLOWS = [
     await t.ba("Decline first incoming", () => t.page.getByRole("button", { name: /^decline/i }).first().click(), async () => { await t.page.waitForTimeout(900); });
     await t.page.goto(t.base + "/en/requests"); await t.page.waitForTimeout(500);
     await t.ba("Withdraw outgoing", () => t.page.getByRole("button", { name: /withdraw/i }).first().click(), async () => { await t.page.waitForTimeout(900); }); } },
+  { id: "MEMBER-WITHDRAW", title: "Requests: withdraw your own pending request (confirm step, atomic server route, no-reply hint)", user: "member", vp: "desktop", path: "/en/requests", run: async (t) => {
+    await t.page.setViewportSize({ width: 1440, height: 1900 }); // tall, so the outgoing section is inside the captured viewport
+    await t.page.waitForTimeout(600);
+    await t.step("an old pending request shows the no-reply hint", async () => t.expect(await t.page.getByText("No reply yet. You can withdraw and ask someone else.").count() >= 1, "hint visible once on the 3-week-old request only"));
+    await t.page.locator("#requests-outgoing").scrollIntoViewIfNeeded();
+    await t.ba("click Withdraw (asks to confirm first)", () => t.page.locator("#requests-outgoing").getByRole("button", { name: /^withdraw$/i }).first().click(), async () => t.expect(await t.page.getByText("Withdraw this request?").first().isVisible(), "confirmation shown"));
+    await t.ba("choose Keep it (nothing is sent)", () => t.page.getByRole("button", { name: /keep it/i }).first().click(), async () => t.expect(await t.page.getByText("Withdraw this request?").count() === 0, "confirmation closed"));
+    await t.page.locator("#requests-outgoing").getByRole("button", { name: /^withdraw$/i }).first().click();
+    let status = 0;
+    await t.ba("confirm: Yes, withdraw", async () => { const r = t.page.waitForResponse((x) => x.url().includes("/api/requests/withdraw")); await t.page.getByRole("button", { name: /yes, withdraw/i }).first().click(); status = (await r).status(); }, async () => { await t.page.waitForTimeout(600); t.expect(status === 200, "server answered 200 for a pending request of the signed-in member (status " + status + ")"); }); } },
+  { id: "MEMBER-FIRST-CONNECTION", title: "Match page: first-connection hint until a session or message exists", user: "member", vp: "mobile", path: "/en/matches/c7", run: async (t) => {
+    await t.page.waitForTimeout(600);
+    await t.step("hint is shown on a new connection", async () => t.expect(await t.page.getByText("You're connected. Say hello, or suggest a time to learn together.").count() === 1, "hint present"));
+    await t.page.goto(t.base + "/en/matches/c3"); await t.page.waitForTimeout(500);
+    await t.step("hint is absent once a session exists", async () => t.expect(await t.page.getByText("You're connected. Say hello").count() === 0, "hint absent on c3")); } },
+  { id: "MEMBER-BROWSE-INVITE", title: "Browse: a search with no results offers the invite link", user: "member", vp: "desktop", path: "/en/browse?q=zzzqqqnothing", run: async (t) => {
+    await t.page.waitForTimeout(600);
+    await t.step("invite line and share button shown", async () => { t.expect(await t.page.getByText("Know someone you already learn with? Invite them to Chavrusa Link.").count() >= 1, "invite line present"); t.expect(await t.page.getByRole("button", { name: /share/i }).count() >= 1, "share button present"); }); } },
   { id: "SCHEDULE-SUGGEST", title: "Match page: suggest a first time; share", user: "member", vp: "desktop", path: "/en/matches/c3", run: async (t) => {
     await t.step("page shows the scheduling form", async () => t.expect(await t.page.getByRole("button", { name: /^suggest/i }).count() > 0, "Suggest button present"));
     await t.ba("Suggest a time", () => t.page.getByRole("button", { name: /^suggest$/i }).click(), async () => { await t.page.waitForTimeout(900); });
     await t.ba("Share", () => t.page.getByRole("button", { name: /^share/i }).click(), async () => { await t.page.waitForTimeout(500); }); } },
   { id: "LIB-REFERENCE-NAV", title: "Library: jump to a daf, Next link, format filter", user: "anon", vp: "desktop", path: "/en/library/W0041-talmud-bavli-brachos?ref=2a", run: async (t) => {
-    await t.ba("go to 5b", async () => { await t.page.locator("input[value='2a']").first().fill("5b"); await t.page.getByRole("button", { name: /^go$/i }).click(); }, async () => { await t.page.waitForURL(/ref=5b/); });
+    await t.ba("go to 5b", async () => { await t.page.selectOption("#daf", "5"); await t.page.selectOption("#amud", "b"); await t.page.getByRole("button", { name: /^go$/i }).click(); }, async () => { await t.page.waitForURL(/daf=5&amud=b/); });
     await t.ba("Next reference", () => t.page.getByRole("link", { name: /^next/i }).first().click(), async () => { await t.page.waitForURL(/ref=6a/); });
     await t.ba("Listen filter", () => t.page.getByRole("link", { name: /^listen/i }).first().click(), async () => { await t.page.waitForTimeout(600); t.expect(/format=/.test(t.page.url()), "format filter in URL: " + t.page.url()); }); } },
   { id: "LIB-RESOURCE-FILTERS", title: "Library: All Resources format, subject, language filters", user: "anon", vp: "desktop", path: "/en/library/resources", run: async (t) => {
@@ -54,6 +72,26 @@ export const FLOWS = [
   { id: "LEARNING-TODAY", title: "My Learning: dismiss time-zone prompt, change day", user: "member", vp: "desktop", path: "/en/learning?d=2026-12-23", run: async (t) => {
     await t.ba("Not now", () => t.page.getByRole("button", { name: /not now/i }).click());
     await t.ba("Next day", () => t.page.getByRole("link", { name: /next day/i }).click(), async () => { await t.page.waitForURL(/d=2026-12-24/); }); } },
+  { id: "LEARNING-CUSTOMIZE", title: "Today's Learning: the four newer programs are off by default; switch one on, off, and Restore", user: "member", vp: "desktop", path: "/en/learning?d=2026-12-23", run: async (t) => {
+    await t.page.getByRole("button", { name: /not now/i }).click().catch(() => {});
+    const card = t.page.locator("section[aria-labelledby=today-h]");
+    await t.step("default panel does not show the opt-in programs", async () => { const txt = await card.innerText(); t.expect(!/Daf a Week|Yerushalmi Yomi|Arukh HaShulchan|929/.test(txt) && /Daf Yomi/.test(txt), "default panel has Daf Yomi and none of the four newer programs"); });
+    const put = () => t.page.waitForRequest((r) => r.url().includes("/api/learning/programs") && r.method() === "PUT");
+    await t.ba("open Customize", () => card.locator("summary", { hasText: /customi[sz]e/i }).click());
+    const box = (name) => t.page.getByRole("checkbox", { name });
+    await t.step("the four are unchecked, the older programs checked", async () => { t.expect(!(await box("Daf a Week").isChecked()) && !(await box("929 · Tanakh").isChecked()) && (await box("Daf Yomi").isChecked()), "opt-in unchecked, Daf Yomi checked"); });
+    let waited = put();
+    await t.ba("switch on Daf a Week", () => box("Daf a Week").check());
+    const on = await waited; t.expect(JSON.stringify(on.postDataJSON()) === JSON.stringify({ hidden: ["dafWeekly"], visible: true }), "PUT body " + on.postData());
+    waited = put();
+    await t.ba("switch it off again", () => box("Daf a Week").uncheck());
+    const off = await waited; t.expect(JSON.stringify(off.postDataJSON()) === JSON.stringify({ hidden: [], visible: true }), "PUT body " + off.postData());
+    waited = put();
+    await t.ba("hide Daf Yomi", () => box("Daf Yomi").uncheck());
+    const hid = await waited; t.expect(JSON.stringify(hid.postDataJSON()) === JSON.stringify({ hidden: ["dafYomi"], visible: true }), "PUT body " + hid.postData());
+    waited = put();
+    await t.ba("Restore", () => t.page.getByRole("button", { name: /restore/i }).click());
+    const restore = await waited; t.expect(JSON.stringify(restore.postDataJSON()) === JSON.stringify({ hidden: [], visible: true }), "Restore PUT body " + restore.postData()); } },
   { id: "PROFILE-EDIT-SAVE", title: "Profile: edit a field and save", user: "member", vp: "desktop", path: "/en/profile", run: async (t) => {
     await t.ba("edit name", () => t.page.locator("input[value='Synthetic One']").first().fill("Synthetic One Edited"));
     await t.ba("Save", () => t.page.getByRole("button", { name: /^save/i }).first().click(), async () => { await t.page.waitForTimeout(1000); }); } },
@@ -72,6 +110,14 @@ export const FLOWS = [
     await t.ba("start delete", () => t.page.getByRole("button", { name: /delete account/i }).first().click(), async () => t.expect(await t.page.getByText(/delete orphan@example.invalid completely/i).count() > 0, "confirmation names the login (nothing is deleted yet)")); } },
   { id: "ADMIN-DENIED-MEMBER", title: "Access control: a non-admin member opens /admin", user: "member", vp: "desktop", path: null, run: async (t) => {
     await t.ba("open /en/admin as a member", () => t.page.goto(t.base + "/en/admin"), async () => { await t.page.waitForTimeout(600); const txt = lc(await t.page.locator("body").innerText()); t.expect(!/pending photos|community health|needs you/.test(txt), "no admin dashboard content shown (url " + t.page.url().replace(t.base, "") + ")"); }); } },
+  { id: "SHELF-REMOVE-CONFIRM", title: "My Shelf: removing an item that has a note asks first, and declining sends nothing", user: "member", vp: "mobile", path: "/en/learning/shelf", run: async (t) => {
+    let deletes = 0;
+    t.page.on("request", (r) => { if (r.method() === "DELETE" && r.url().includes("/api/learning/shelf")) deletes++; });
+    const row = t.page.locator("li", { has: t.page.getByRole("button", { name: /^remove$/i }) }).filter({ has: t.page.locator("summary span[aria-hidden]") });
+    await t.ba("Remove on a noted item, then decline", () => row.first().getByRole("button", { name: /^remove$/i }).click(), async () => { await t.page.waitForTimeout(600); t.expect(deletes === 0 && await row.count() === 1, "no delete request; item still listed"); }); } },
+  { id: "SHELF-FILTERS", title: "My Shelf: status filter with no results offers a way back", user: "member", vp: "mobile", path: "/en/learning/shelf", run: async (t) => {
+    await t.ba("choose Done", () => t.page.getByRole("link", { name: /^done/i }).first().click(), async () => { await t.page.waitForURL(/status=done/); t.expect(await t.page.getByRole("link", { name: /clear filters/i }).count() === 1, "Clear filters offered"); });
+    await t.ba("Clear filters", () => t.page.getByRole("link", { name: /clear filters/i }).click(), async () => { await t.page.waitForURL((u) => !u.search.includes("status")); await t.page.waitForTimeout(500); t.expect(await t.page.getByRole("button", { name: /^remove$/i }).count() === 3, "all three items back"); }); } },
   { id: "SUSPENDED-GATE", title: "Access control: a suspended member opens Requests", user: "suspended", vp: "desktop", path: null, run: async (t) => {
     await t.ba("open /en/requests as suspended", () => t.page.goto(t.base + "/en/requests"), async () => { await t.page.waitForTimeout(600); t.expect(/suspend/.test(lc(await t.page.locator("body").innerText())), "suspension notice shown"); }); } },
 ];
