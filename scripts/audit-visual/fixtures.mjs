@@ -33,9 +33,9 @@ export function buildFixtures() {
     connect_requests: [
       { id: "c1", created_at: now, status: "pending", topics: ["gemara"], requester_id: id(2), recipient_id: ME },
       { id: "c2", created_at: now, status: "pending", topics: ["tanya"], requester_id: ME, recipient_id: id(3) },
-      { id: "c3", created_at: now, status: "accepted", topics: ["chumash"], requester_id: ME, recipient_id: id(4) },
+      { id: "c3", created_at: now, updated_at: now, status: "accepted", topics: ["chumash"], requester_id: ME, recipient_id: id(4) },
       { id: "c4", created_at: now, status: "pending", topics: ["halacha"], requester_id: id(5), recipient_id: ME },
-      { id: "c5", created_at: now, status: "accepted", topics: ["tanya"], requester_id: id(6), recipient_id: ME },
+      { id: "c5", created_at: now, updated_at: now, status: "accepted", topics: ["tanya"], requester_id: id(6), recipient_id: ME },
     ],
     study_sessions: [
       { id: "s1", match_id: "c3", connect_request_id: "c3", proposer_id: ME, proposed_by: ME, scheduled_at: "2026-12-28T23:00:00Z", duration_minutes: 60, status: "confirmed", created_at: now },

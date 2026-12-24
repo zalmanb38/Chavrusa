@@ -97,7 +97,7 @@ export default function ResultCard({
 
   if (compact) {
     const he = canonical?.hebrew ?? hebrew;
-    const latin = canonical ? canonical.latin : hebrew ? resource.title : null;
+    const latin = canonical ? canonical.latin : hebrew ? publisherOnce(resource.title, resource.provider) || resource.title : null;
     // The publisher is named once: a title or edition that repeats it in brackets drops the repeat.
     const once = (text: string) => publisherOnce(text, resource.provider);
     const original = (canonical && (locale === "he" || resource.title.trim().toLowerCase() !== canonical.latin.toLowerCase())) || (hebrew && locale === "he") ? resource.title : null;

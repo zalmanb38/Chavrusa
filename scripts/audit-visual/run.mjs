@@ -61,7 +61,7 @@ function selectPages() {
 
 // ---- server lifecycle (only when no --base-url)
 const procs = [];
-function start(cmd, a, env, name) { const p = spawn(cmd, a, { cwd: ROOT, env: { ...process.env, ...env }, stdio: ["ignore", "pipe", "pipe"], detached: process.platform !== "win32", shell: process.platform === "win32" }); p.stdout.on("data", () => {}); p.stderr.on("data", () => {}); procs.push(p); p.name = name; return p; }
+function start(cmd, a, env, name) { const p = spawn(cmd, a, { cwd: ROOT, env: { ...process.env, ...env }, stdio: ["ignore", "pipe", "pipe"], detached: process.platform !== "win32", shell: false }); p.stdout.on("data", () => {}); p.stderr.on("data", () => {}); procs.push(p); p.name = name; return p; }
 async function waitFor(url, ms = 120000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const r = await fetch(url); if (r.status < 500) return true; } catch {} await sleep(500); } return false; }
 const stopAll = () => { for (const p of procs) { try { process.platform === "win32" ? spawnSync("taskkill", ["/PID", String(p.pid), "/T", "/F"]) : process.kill(-p.pid, "SIGTERM"); } catch {} } };
 process.on("exit", stopAll); process.on("SIGINT", () => { stopAll(); process.exit(130); });
@@ -119,7 +119,7 @@ const DIFF = async ({ a, b, mime }) => { const load = async (x) => { const i = n
   fs.rmSync(OUT, { recursive: true, force: true });
   for (const d of ["screenshots", "thumbs", "interactions", "comparisons", "reports"]) fs.mkdirSync(path.join(OUT, d), { recursive: true });
   await bringUp();
-  const browser = await pw.chromium.launch(); const helperCtx = await browser.newContext(); const helper = await helperCtx.newPage();
+  const browser = await pw.chromium.launch(process.env.AUDIT_CHANNEL ? { channel: process.env.AUDIT_CHANNEL } : {}); const helperCtx = await browser.newContext(); const helper = await helperCtx.newPage();
   const manifest = []; const t0 = Date.now();
   const thumb = async (buf, id, w = 360) => { const b64 = await helper.evaluate(THUMB, { b64: buf.toString("base64"), w, h: w < 500 ? 520 : 1400 }); fs.writeFileSync(path.join(OUT, "thumbs", id + ".jpg"), Buffer.from(b64, "base64")); };
   const saveShot = async (page, id, dir, full = true) => {
