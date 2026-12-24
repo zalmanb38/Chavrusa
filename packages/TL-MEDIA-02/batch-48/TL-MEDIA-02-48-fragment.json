@@ -1,0 +1,165 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M48-0001",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHLl3JV_87Q9b5BaQS8O3Cvd",
+   "title": "Shaar HaYichud VehaEmunah with Rabbi Yoel Kahn, in Yiddish",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0140",
+     "relationship": "related_series",
+     "referenceLabel": "Introduction to perek 10, 21 lessons; one part of perek 7 is missing"
+    }
+   ],
+   "order": 102801
+  },
+  {
+   "id": "TMP-M48-0002",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHKgkk2dMr3IJGnWuPzIDgbg",
+   "title": "Iggeres HaTeshuvah with Rabbi Yoel Kahn, in Yiddish",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0140",
+     "relationship": "related_series",
+     "referenceLabel": "Perakim 1 to 4, 7 lessons"
+    }
+   ],
+   "order": 102802
+  },
+  {
+   "id": "TMP-M48-0003",
+   "url": "https://www.youtube.com/playlist?list=PLoyDYWcaVBHKc8nNRHY9EEkxp7wBv_oFP",
+   "title": "The maamar Heichaltzu 5659 of the Rebbe Rashab with Rabbi Menachem Dobruskin",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_series",
+     "referenceLabel": "12 lessons"
+    }
+   ],
+   "order": 102803
+  },
+  {
+   "id": "TMP-M48-0004",
+   "url": "https://www.youtube.com/watch?v=TI14YH6XDtA",
+   "title": "The maamar Heichaltzu of the Rebbe Rashab, class 1, with Rabbi YY Jacobson",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Class 1"
+    }
+   ],
+   "order": 102804
+  },
+  {
+   "id": "TMP-M48-0005",
+   "url": "https://www.youtube.com/watch?v=XWjH2Pk4qN0",
+   "title": "Kuntres Etz Hachaim: what is in it, with Rabbi Shais Taub",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0164",
+     "relationship": "related_material",
+     "referenceLabel": "An overview of the kuntres"
+    }
+   ],
+   "order": 102805
+  },
+  {
+   "id": "TMP-M48-0006",
+   "url": "https://www.youtube.com/watch?v=6cm4fk7rAjo",
+   "title": "The Rebbe Rashab's letter on celebrating Yud Tes Kislev, with Rabbi Shlomo Katz",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0801",
+     "relationship": "related_material",
+     "referenceLabel": "One letter"
+    }
+   ],
+   "order": 102806
+  },
+  {
+   "id": "TMP-M48-0007",
+   "url": "https://www.youtube.com/watch?v=JdKvyULKan4",
+   "title": "The Rebbe's Haggadah: 28 questions and answers with Rabbi Yitzchok Minkowicz",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0810",
+     "relationship": "related_material",
+     "referenceLabel": "A short overview"
+    }
+   ],
+   "order": 102807
+  },
+  {
+   "id": "TMP-M48-0008",
+   "url": "https://www.youtube.com/watch?v=C3uYcoxy4G0",
+   "title": "Holding the Kiddush cup according to the Rebbe's Haggadah, with Rabbi Levi Y. New (Montreal Torah Center)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0810",
+     "relationship": "related_material",
+     "referenceLabel": "One passage of the commentary"
+    }
+   ],
+   "order": 102808
+  },
+  {
+   "id": "TMP-M48-0009",
+   "url": "https://www.youtube.com/watch?v=q1q7snBgj70",
+   "title": "The halachic prenuptial agreement with Rabbi Mordechai Willig (Yeshiva University)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0792",
+     "relationship": "related_material",
+     "referenceLabel": "A shiur on the subject, not on this essay"
+    }
+   ],
+   "order": 102809
+  },
+  {
+   "id": "TMP-M48-0010",
+   "url": "https://www.youtube.com/watch?v=oIZe1gNCWQ8",
+   "title": "The beis din, agunah cases and the prenuptial agreement: a panel with Rabbi Shlomo Weissmann (Orthodox Union)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0792",
+     "relationship": "related_material",
+     "referenceLabel": "A panel on the subject, not on this essay"
+    }
+   ],
+   "order": 102810
+  }
+ ]
+}

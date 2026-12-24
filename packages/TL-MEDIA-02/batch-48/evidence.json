@@ -1,0 +1,132 @@
+[
+ {
+  "id": "TMP-M48-0001",
+  "works": [
+   {
+    "workId": "W0140",
+    "work": "Tanya"
+   }
+  ],
+  "teacher": "Rabbi Yoel Kahn",
+  "coverage": "Playlist of 21 lessons, from the introduction to perek 10. The titles for perek 7 skip part 3. Yiddish is stated in every title.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M48-0002",
+  "works": [
+   {
+    "workId": "W0140",
+    "work": "Tanya"
+   }
+  ],
+  "teacher": "Rabbi Yoel Kahn",
+  "coverage": "Playlist of 7 lessons on perakim 1 to 4. Yiddish is stated in every title.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M48-0003",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Menachem Dobruskin",
+  "coverage": "Playlist of 12 numbered lessons.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M48-0004",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi YY Jacobson",
+  "coverage": "One class, 65 minutes, titled The Secret of Love number 1.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M48-0005",
+  "works": [
+   {
+    "workId": "W0164",
+    "work": "Kuntres Etz Hachaim"
+   }
+  ],
+  "teacher": "Rabbi Shais Taub",
+  "coverage": "One talk, 105 minutes, for Chof Cheshvan 5781.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M48-0006",
+  "works": [
+   {
+    "workId": "W0801",
+    "work": "Igros Kodesh — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Shlomo Katz",
+  "coverage": "One class, 32 minutes. The page does not give the volume or number of the letter.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M48-0007",
+  "works": [
+   {
+    "workId": "W0810",
+    "work": "Likkutei Taamim UMinhagim LeHaggadah Shel Pesach"
+   }
+  ],
+  "teacher": "Rabbi Yitzchok Minkowicz",
+  "coverage": "One talk, 15 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M48-0008",
+  "works": [
+   {
+    "workId": "W0810",
+    "work": "Likkutei Taamim UMinhagim LeHaggadah Shel Pesach"
+   }
+  ],
+  "teacher": "Rabbi Levi Y. New",
+  "coverage": "One class, 44 minutes, number 80 in a series on Arvei Pesachim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M48-0009",
+  "works": [
+   {
+    "workId": "W0792",
+    "work": "Prenuptial Agreement (halachic essay)"
+   }
+  ],
+  "teacher": "Rabbi Mordechai Willig",
+  "coverage": "One shiur, 52 minutes. The page does not mention this essay.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M48-0010",
+  "works": [
+   {
+    "workId": "W0792",
+    "work": "Prenuptial Agreement (halachic essay)"
+   }
+  ],
+  "teacher": "Rabbi Shlomo Weissmann",
+  "coverage": "One session, 63 minutes, Orthodox Union convention, December 28, 2014. The page does not mention this essay.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
