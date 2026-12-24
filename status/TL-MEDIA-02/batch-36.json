@@ -1,0 +1,67 @@
+{
+ "delivery": "TL-MEDIA-02/batch-36",
+ "asOf": "2026-12-24",
+ "base": "release-next 884b945 + batches 11 to 35",
+ "counts": {
+  "verified": 13
+ },
+ "records": [
+  {
+   "id": "TMP-M36-0001",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0002",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0003",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0004",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0005",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0006",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0007",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0008",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0009",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0010",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0011",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0012",
+   "status": "verified"
+  },
+  {
+   "id": "TMP-M36-0013",
+   "status": "verified"
+  }
+ ],
+ "approval": {
+  "date": "2026-12-24",
+  "by": "owner",
+  "scope": "Standing approval for verified resources from approved providers"
+ }
+}

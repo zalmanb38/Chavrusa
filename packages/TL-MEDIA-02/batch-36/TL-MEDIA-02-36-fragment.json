@@ -1,0 +1,213 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M36-0001",
+   "url": "https://www.youtube.com/watch?v=Ta-GhKttZr0",
+   "title": "Yerushalmi Nedarim with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0236",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1 and 2"
+    }
+   ],
+   "order": 101601
+  },
+  {
+   "id": "TMP-M36-0002",
+   "url": "https://www.youtube.com/watch?v=51v2RWS0ZTo",
+   "title": "Yerushalmi Nazir with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0237",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1, after the end of Nedarim"
+    }
+   ],
+   "order": 101602
+  },
+  {
+   "id": "TMP-M36-0003",
+   "url": "https://www.youtube.com/watch?v=9M4nv-lZzQw",
+   "title": "Yerushalmi Sotah with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0238",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1 and 2"
+    }
+   ],
+   "order": 101603
+  },
+  {
+   "id": "TMP-M36-0004",
+   "url": "https://www.youtube.com/watch?v=lR2pYqydLOE",
+   "title": "Yerushalmi Gittin with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0239",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1, after the end of Nazir"
+    }
+   ],
+   "order": 101604
+  },
+  {
+   "id": "TMP-M36-0005",
+   "url": "https://www.youtube.com/watch?v=A6CSUea6hS0",
+   "title": "Yerushalmi Kiddushin with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0240",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1, after the end of Gittin"
+    }
+   ],
+   "order": 101605
+  },
+  {
+   "id": "TMP-M36-0006",
+   "url": "https://www.youtube.com/watch?v=XDAaD5c39MA",
+   "title": "Yerushalmi Bava Metzia with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0242",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1, after the end of Bava Kamma"
+    }
+   ],
+   "order": 101606
+  },
+  {
+   "id": "TMP-M36-0007",
+   "url": "https://www.youtube.com/watch?v=sZ-dyOJx_8A",
+   "title": "Yerushalmi Bava Basra with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0243",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1 to 3"
+    }
+   ],
+   "order": 101607
+  },
+  {
+   "id": "TMP-M36-0008",
+   "url": "https://www.youtube.com/watch?v=VuAbAT4Zyg0",
+   "title": "Yerushalmi Makkos with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0245",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1 and 2, after the end of Shevuos"
+    }
+   ],
+   "order": 101608
+  },
+  {
+   "id": "TMP-M36-0009",
+   "url": "https://www.youtube.com/watch?v=ma0At4OaY6A",
+   "title": "Yerushalmi Shevuos with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0246",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1, after the end of Bava Basra"
+    }
+   ],
+   "order": 101609
+  },
+  {
+   "id": "TMP-M36-0010",
+   "url": "https://www.youtube.com/watch?v=dpYv4AigXBk",
+   "title": "Yerushalmi Avodah Zarah with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0247",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1 and 2"
+    }
+   ],
+   "order": 101610
+  },
+  {
+   "id": "TMP-M36-0011",
+   "url": "https://www.youtube.com/watch?v=1PMwdyr04Qo",
+   "title": "Yerushalmi Horayos with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0248",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1 and 2, after the end of Avodah Zarah"
+    }
+   ],
+   "order": 101611
+  },
+  {
+   "id": "TMP-M36-0012",
+   "url": "https://www.youtube.com/watch?v=VL_JKqNNNq8",
+   "title": "Yerushalmi Niddah with Rabbi Yosef Gavriel Bechhofer (opening lesson of the series)",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0249",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1 and 2"
+    }
+   ],
+   "order": 101612
+  },
+  {
+   "id": "TMP-M36-0013",
+   "url": "https://www.youtube.com/watch?v=r5cvigGWmrc",
+   "title": "Kuntres Hahispaalus in English (Divine Inspiration), section 2, part 1, read aloud",
+   "provider": "YouTube",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0151",
+     "relationship": "related_material",
+     "referenceLabel": "Section 2, part 1"
+    }
+   ],
+   "order": 101613
+  }
+ ]
+}
