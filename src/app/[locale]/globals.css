@@ -828,12 +828,23 @@ header.royal-header a[class*="bg-primary"]:hover {
   header.royal-header details > div { background: #0a1a31; }
 }
 
-/* Between 1280 and 1535px French and Spanish are the tightest: a little less gap, the text stays 14px and above. */
-@media (min-width: 1280px) and (max-width: 1535px) {
-  header.royal-header .nav-bar-row { gap: 0.9rem; }
+/* Between 1280 and 1679px French and Spanish are the tightest: a little less gap, the text stays 14px and above.
+   NAV-WIDTH-01: the bar's links and its account controls are now two inner groups (a divider sits between them),
+   not flat children of .nav-bar-row, so the gap has to be set on both levels or only the gap between the two
+   groups would shrink. */
+@media (min-width: 1280px) and (max-width: 1699px) {
+  header.royal-header nav { padding-inline: 1.25rem; }
+  header.royal-header .nav-bar-row,
+  header.royal-header .nav-bar-row > div { gap: 0.65rem; }
   header.royal-header .nav-bar-row a:not([class*="bg-primary"]),
   header.royal-header .nav-bar-row .library-logout { font-size: 14px; }
   header.royal-header .nav-bar-row .locale-trigger { padding-inline: 0.7rem; font-size: 14px; }
+}
+
+/* The narrowest slice of that range, with Admin's extra link also showing: a little tighter still. */
+@media (min-width: 1280px) and (max-width: 1365px) {
+  header.royal-header .nav-bar-row,
+  header.royal-header .nav-bar-row > div { gap: 0.45rem; }
 }
 
 /* Theme toggle in the header: same quiet pill as the language control, gold only on hover and focus. */
