@@ -108,10 +108,10 @@ export default function ResultCard({
           <FormatIcon format={resource.format} className="h-3.5 w-3.5" />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-3 break-words leading-snug sm:line-clamp-none">
+          <h3 className="line-clamp-4 break-words leading-snug sm:line-clamp-none">
             {he ? (
               <>
-                <span lang="he" className="me-2 font-serif text-[17px] font-bold text-[#0e2445]">{he}</span>
+                <span lang="he" className="me-2 block font-serif text-[17px] font-bold text-[#0e2445] sm:inline">{he}</span>
                 {locale === "he" || !latin ? null : <bdi className="text-[15px] font-semibold text-[#1b2430]">{latin}</bdi>}
               </>
             ) : (

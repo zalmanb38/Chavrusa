@@ -26,6 +26,7 @@ import sectionScopesFile from "@/content/library/section-scopes.json";
 import { applyRoles, usableRoles } from "./roles";
 import { libraryMode, type LibraryMode } from "./release";
 import { buildIndex, type Index } from "./search";
+import draftCopy from "@/content/library/draft-copy.json";
 import { findWorkBySegment, workSlug } from "./view";
 import type { Projection, Resource } from "./types";
 import { validateProjection } from "./validate";
@@ -39,6 +40,15 @@ export interface LoadedLibrary {
   withdrawn: Resource[];
   index: Index;
 }
+
+/** Subject names in every locale, so a Hebrew, French or Spanish word for a subject ("רמב״ם") finds its works as well. */
+const CATEGORY_NAMES: Record<string, string[]> = (() => {
+  const out: Record<string, string[]> = {};
+  for (const d of Object.values(draftCopy as unknown as Record<string, { Library?: { cat?: Record<string, string> } }>)) {
+    for (const [k, v] of Object.entries(d.Library?.cat ?? {})) (out[k] ??= []).push(...v.split("—").map((x) => x.trim()));
+  }
+  return out;
+})();
 
 let cached: LoadedLibrary | null = null;
 
@@ -106,7 +116,7 @@ export function loadLibrary(): LoadedLibrary | null {
     projection = applySections(projection, LIVE.structures, sectionScopesFile, LIVE.chabad);
     projection = applyHebrewTitles(projection, hebrewTitlesFile);
   }
-  cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works, projection.resources) };
+  cached = { mode, source, projection, withdrawn: withdrawnResources, index: buildIndex(projection.works, projection.resources, CATEGORY_NAMES) };
   return cached;
 }
 

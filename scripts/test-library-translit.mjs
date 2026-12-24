@@ -27,3 +27,11 @@ test("exact matches are never displaced by the fallback", () => {
   assert.deepEqual(titles("Shabbos"), exact);
   assert.equal(titles("zzzzqx").length, 0);
 });
+
+test("a subject's name in another language finds its works, ahead of works that only mention it in a resource title", () => {
+  const res = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8")).resources;
+  const full = s.buildIndex(cat.works, res, { Rambam: ["Rambam", "רמב״ם"] });
+  const first = (q) => s.searchWorks(full, q)[0]?.title;
+  assert.equal(first("Rambam"), "Mishneh Torah");
+  assert.equal(first("רמב״ם"), "Mishneh Torah");
+});
