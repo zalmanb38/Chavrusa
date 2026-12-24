@@ -1,0 +1,158 @@
+[
+ {
+  "id": "TMP-M29-0001",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Bitton",
+  "coverage": "25 minutes. Five lessons in all, on the story at the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0002",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Bitton",
+  "coverage": "1 hour 46 minutes. Background on sadeh achuza, hekdesh and cherem; the source is given in the listing. A second shiur follows.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0003",
+  "works": [
+   {
+    "workId": "W0175",
+    "work": "Reshimos"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Bitton",
+  "coverage": "22 minutes, one note, page 304. These notes are a separate volume from the numbered Reshimos booklets.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0004",
+  "works": [
+   {
+    "workId": "W0926",
+    "work": "Tzafnas Paneach (Rogatchover Gaon)"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Bitton",
+  "coverage": "50 minutes. About the method, not a class on the sefer. The podcast has some fifty lessons on the Rebbe and the Rogatchover.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0005",
+  "works": [
+   {
+    "workId": "W0926",
+    "work": "Tzafnas Paneach (Rogatchover Gaon)"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Bitton",
+  "coverage": "1 hour 9 minutes, a single lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0006",
+  "works": [
+   {
+    "workId": "W0198",
+    "work": "Midrash Tanchuma"
+   }
+  ],
+  "teacher": "Yoni Mozeson",
+  "coverage": "7 minutes. At least 17 of the 121 lessons in this podcast are on Midrash Tanchuma.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0007",
+  "works": [
+   {
+    "workId": "W0958",
+    "work": "Kav HaYashar"
+   }
+  ],
+  "teacher": "Rabbi Yehoshua Zitron",
+  "coverage": "67 minutes. About a dozen lessons in the podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0008",
+  "works": [
+   {
+    "workId": "W0958",
+    "work": "Kav HaYashar"
+   }
+  ],
+  "teacher": "Rabbi Zecharia Wallerstein",
+  "coverage": "78 minutes. The listing also has a class on perek 30.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0009",
+  "works": [
+   {
+    "workId": "W0900",
+    "work": "Sefer HaChinuch"
+   }
+  ],
+  "teacher": "Rabbi Dovy Grossman",
+  "coverage": "30 minutes. Seven lessons, on some of mitzvos 2 to 25.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0010",
+  "works": [
+   {
+    "workId": "W0776",
+    "work": "Kinos for Tisha B'Av (Ashkenaz)"
+   }
+  ],
+  "teacher": "Rabbi Gershon Schaffel",
+  "coverage": "71 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0011",
+  "works": [
+   {
+    "workId": "W0776",
+    "work": "Kinos for Tisha B'Av (Ashkenaz)"
+   }
+  ],
+  "teacher": "Rabbi Dr. Dovid Katz",
+  "coverage": "4 hours 42 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M29-0012",
+  "works": [
+   {
+    "workId": "W0557",
+    "work": "Ner Mitzvah"
+   }
+  ],
+  "teacher": "Rabbi Meir Riber",
+  "coverage": "22 minutes, the first of at least 14. The listing says the Maharal on Chanukah and does not name Ner Mitzvah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

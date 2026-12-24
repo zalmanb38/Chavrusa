@@ -1,0 +1,197 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M29-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1638248895?i=1000622079700",
+   "title": "The Rebbe's Hadran on Maseches Avodah Zarah with Rabbi Binyomin Bitton (episode 1 of 5)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Hadran on Avodah Zarah"
+    }
+   ],
+   "order": 100901
+  },
+  {
+   "id": "TMP-M29-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1638248895?i=1000657095209",
+   "title": "Introduction to the Rebbe's Hadran on Maseches Erchin with Rabbi Binyomin Bitton (shiur 1)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Background to the Hadran on Erchin (Likkutei Sichos, vol. 22)"
+    }
+   ],
+   "order": 100902
+  },
+  {
+   "id": "TMP-M29-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1638248895?i=1000769721451",
+   "title": "Reshimos al HaTanya: standing before one engaged in a mitzvah, with Rabbi Binyomin Bitton",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0175",
+     "relationship": "related_material",
+     "referenceLabel": "Reshimos al HaTanya, the Rebbe's notes on Tanya"
+    }
+   ],
+   "order": 100903
+  },
+  {
+   "id": "TMP-M29-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1638248895?i=1000631959693",
+   "title": "The Rebbe and the Rogatchover: a unified theory, with Rabbi Binyomin Bitton",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0926",
+     "relationship": "related_material",
+     "referenceLabel": "The Rogatchover's method of learning"
+    }
+   ],
+   "order": 100904
+  },
+  {
+   "id": "TMP-M29-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1638248895?i=1000639268235",
+   "title": "Deciphering a reference of the Rogatchover, with Rabbi Binyomin Bitton",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0926",
+     "relationship": "related_material",
+     "referenceLabel": "The Rogatchover's references, with the Rebbe's explanation of one of them"
+    }
+   ],
+   "order": 100905
+  },
+  {
+   "id": "TMP-M29-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1655901157?i=1000590080686",
+   "title": "Midrash Tanchuma on Bereishis: black fire on white fire, with Yoni Mozeson",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0198",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Bereishis"
+    }
+   ],
+   "order": 100906
+  },
+  {
+   "id": "TMP-M29-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1493353659?i=1000648156223",
+   "title": "Kav HaYashar with Rabbi Yehoshua Zitron: the preface",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0958",
+     "relationship": "related_material",
+     "referenceLabel": "Preface"
+    }
+   ],
+   "order": 100907
+  },
+  {
+   "id": "TMP-M29-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1539416095?i=1000538951930",
+   "title": "Kav HaYashar, part 1, with Rabbi Zecharia Wallerstein",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0958",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1"
+    }
+   ],
+   "order": 100908
+  },
+  {
+   "id": "TMP-M29-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1500044807?i=1000495833625",
+   "title": "Sefer HaChinuch, mitzvah 2, with Rabbi Dovy Grossman",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0900",
+     "relationship": "related_material",
+     "referenceLabel": "Mitzvah 2"
+    }
+   ],
+   "order": 100909
+  },
+  {
+   "id": "TMP-M29-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1545962419?i=1000623124029",
+   "title": "Kinnos for Tisha B'Av morning 5783, with Rabbi Gershon Schaffel",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0776",
+     "relationship": "related_material",
+     "referenceLabel": "Tisha B'Av morning"
+    }
+   ],
+   "order": 100910
+  },
+  {
+   "id": "TMP-M29-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1376833321?i=1000720529726",
+   "title": "Kinnos explained, Tisha B'Av 5785, with Rabbi Dr. Dovid Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0776",
+     "relationship": "related_material",
+     "referenceLabel": "Tisha B'Av"
+    }
+   ],
+   "order": 100911
+  },
+  {
+   "id": "TMP-M29-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1612138871?i=1000636724235",
+   "title": "The Maharal on Chanukah, part 1: four empires and four exiles, with Rabbi Meir Riber",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0557",
+     "relationship": "related_material",
+     "referenceLabel": "The Maharal on Chanukah"
+    }
+   ],
+   "order": 100912
+  }
+ ]
+}
