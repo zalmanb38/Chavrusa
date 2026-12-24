@@ -1,0 +1,145 @@
+[
+ {
+  "id": "TMP-M27-0001",
+  "works": [
+   {
+    "workId": "W0157",
+    "work": "Toras Shmuel"
+   }
+  ],
+  "teacher": "Rabbi Reuven Wolf",
+  "coverage": "160 minutes. One class; the podcast has several more on Toras Shmuel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0002",
+  "works": [
+   {
+    "workId": "W0157",
+    "work": "Toras Shmuel"
+   }
+  ],
+  "teacher": "Rabbi Reuven Wolf",
+  "coverage": "226 minutes. One class.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0003",
+  "works": [
+   {
+    "workId": "W0153",
+    "work": "Ohr Hatorah"
+   }
+  ],
+  "teacher": "Rabbi Reuven Wolf",
+  "coverage": "121 minutes. Two parts; the podcast has more on Ohr Hatorah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0004",
+  "works": [
+   {
+    "workId": "W0149",
+    "work": "Derech Chaim"
+   }
+  ],
+  "teacher": "Rabbi Reuven Wolf",
+  "coverage": "28 minutes. Three parts. The podcast names Derech Chaim as the source; an earlier batch has the same maamar under Toras Chaim.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0005",
+  "works": [
+   {
+    "workId": "W0161",
+    "work": "Kuntres Umaayan"
+   }
+  ],
+  "teacher": null,
+  "coverage": "18 minutes. About 123 classes, reaching maamar 28. The listing does not name the teacher.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0006",
+  "works": [
+   {
+    "workId": "W0968",
+    "work": "Sefer Hamaamarim — Rebbe Rashab"
+   }
+  ],
+  "teacher": "Rabbi Sharon Weiss",
+  "coverage": "14 minutes. 42 classes, to the end of chapter 21.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0007",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi YY Jacobson",
+  "coverage": "126 minutes. Based on Likkutei Sichos, Parshas Terumah.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0008",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi YY Jacobson",
+  "coverage": "149 minutes. Based on Likkutei Sichos, Parshas Tazria.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0009",
+  "works": [
+   {
+    "workId": "W0124",
+    "work": "Talmud Bavli: Tamid"
+   }
+  ],
+  "teacher": "Rabbi Eli Markowitz",
+  "coverage": "16 minutes. Eight lessons, daf 25 to 32.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0010",
+  "works": [
+   {
+    "workId": "W0124",
+    "work": "Talmud Bavli: Tamid"
+   }
+  ],
+  "teacher": "Rabbi Avi Slansky",
+  "coverage": "14 minutes. 12 short lessons and a review, reaching daf 29b.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M27-0011",
+  "works": [
+   {
+    "workId": "W0923",
+    "work": "Shaarei Orah (Gikatilla)"
+   }
+  ],
+  "teacher": "Rabbi Dovid Firestone",
+  "coverage": "53 minutes. Two lessons so far.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

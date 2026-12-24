@@ -1,0 +1,181 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M27-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id424521554?i=1000426093776",
+   "title": "Toras Shmuel 5630, Usfartem Lachem, with Rabbi Reuven Wolf (Maayon Yisroel)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0157",
+     "relationship": "related_material",
+     "referenceLabel": "Usfartem Lachem 5630"
+    }
+   ],
+   "order": 100701
+  },
+  {
+   "id": "TMP-M27-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id424521554?i=1000426093781",
+   "title": "Toras Shmuel 5627, Tiku BaChodesh Shofar, with Rabbi Reuven Wolf (Maayon Yisroel)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0157",
+     "relationship": "related_material",
+     "referenceLabel": "Tiku BaChodesh Shofar 5627"
+    }
+   ],
+   "order": 100702
+  },
+  {
+   "id": "TMP-M27-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id424521554?i=1000384846679",
+   "title": "Ohr Hatorah, Adam Ki Yihyeh BeOr Besaro, with Rabbi Reuven Wolf (Maayon Yisroel)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0153",
+     "relationship": "related_material",
+     "referenceLabel": "Adam Ki Yihyeh, part 1"
+    }
+   ],
+   "order": 100703
+  },
+  {
+   "id": "TMP-M27-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id424521554?i=1000390269007",
+   "title": "Derech Chaim, Domeh Dodi LiTzvi, part 1, with Rabbi Reuven Wolf (Maayon Yisroel)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0149",
+     "relationship": "related_material",
+     "referenceLabel": "Domeh Dodi, part 1"
+    }
+   ],
+   "order": 100704
+  },
+  {
+   "id": "TMP-M27-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1546416325?i=1000633507874",
+   "title": "Kuntres Umaayan in short daily classes (Living Chassidus, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0161",
+     "relationship": "related_material",
+     "referenceLabel": "Class 1"
+    }
+   ],
+   "order": 100705
+  },
+  {
+   "id": "TMP-M27-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1546416325?i=1000523037823",
+   "title": "The maamar Heichaltzu 5659 of the Rebbe Rashab with Rabbi Sharon Weiss (Living Chassidus, opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0968",
+     "relationship": "related_material",
+     "referenceLabel": "Heichaltzu 5659, class 1"
+    }
+   ],
+   "order": 100706
+  },
+  {
+   "id": "TMP-M27-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1092920184?i=1000550195195",
+   "title": "The Rebbe's Hadran on Maseches Chagigah with Rabbi YY Jacobson",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Hadran on Chagigah"
+    }
+   ],
+   "order": 100707
+  },
+  {
+   "id": "TMP-M27-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1092920184?i=1000555963704",
+   "title": "The Rebbe's Hadran on Maseches Kinnim with Rabbi YY Jacobson",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Hadran on Kinnim"
+    }
+   ],
+   "order": 100708
+  },
+  {
+   "id": "TMP-M27-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1493547746?i=1000469554093",
+   "title": "Talmud Bavli Tamid with Rabbi Eli Markowitz (Daf Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0124",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 25"
+    }
+   ],
+   "order": 100709
+  },
+  {
+   "id": "TMP-M27-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1521555272?i=1000622290391",
+   "title": "Talmud Bavli Tamid with Rabbi Avi Slansky (Clear and Concise, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0124",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 25b to 26a"
+    }
+   ],
+   "order": 100710
+  },
+  {
+   "id": "TMP-M27-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id6837155847?i=1000803060277",
+   "title": "Shaarei Orah of Rabbi Yosef Gikatilla with Rabbi Dovid Firestone (opening lesson of the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0923",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 1"
+    }
+   ],
+   "order": 100711
+  }
+ ]
+}
