@@ -11,11 +11,11 @@ Read `docs/operations/deployment-workflow.md` first. This file is the single pla
 Vercel is on **Pro** (confirmed 24 Dec via the Vercel API: team plan "pro"), so the Hobby 100-deployments-per-day cap and Hobby CPU allowance no longer apply. The earlier hold is lifted as a capacity constraint. What remains: **no production deploy without Zalman's explicit release go** and the exact release-candidate evidence (see `docs/operations/launch-release-plan.md`). Keep the daily deployment count and Active CPU usage as separate checks. The deployment-conserving workflow (no Previews from working branches, `preview/<topic>` on request, batched releases) stays in force because it also limits CPU and noise.
 
 ## Release checklist (add to every release PR)
-- [ ] `LEARNING_CENTER` is set in the Vercel **build** environment (the header's "My Learning" link is decided at build time). Check the setting exists; never print values.
+- [x] (24 Dec) Owner set `LEARNING_CENTER=1` and enabled it for Production (it was empty/Preview-only). The release build must include it; a build made before that change has the flag off. Original check: `LEARNING_CENTER` is set in the Vercel **build** environment (the header's "My Learning" link is decided at build time). Check the setting exists; never print values.
 - [ ] Migrations for included PRs are applied and recorded (`needs-migration` rows).
 - [ ] Zalman's release go is recorded (see HOLD status above) and no unexplained spike in today's deployments or Active CPU.
 - [ ] `verify` green on the release PR; merge with a merge commit.
-- [ ] Post-release: production smoke check, record the result in History.
+- [ ] Post-release: production smoke check, record the result in History. Include: signed-in header shows "My Learning"; /learning (Today's Learning) and My Shelf load; the flag-on audit (`LEARNING_CENTER=1`, which `npm run audit:visual` already sets) is the RC evidence.
 
 ## Local backlog (paused 23 Dec, owner walkthrough next; no deployments tonight)
 - All Resources filter consolidation.
