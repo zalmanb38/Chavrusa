@@ -53,6 +53,8 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
       <SaveControl variant="row" itemKey={resourceKey(resource.id)} initialSaved={lc.saved.has(resourceKey(resource.id))} signedIn={lc.signedIn} signInHref={`/${locale}/login?next=${encodeURIComponent(here)}`} title={resource.title} labels={saveLabels} />
     ) : undefined;
   const hasOther = t.has("fOther");
+  // Only shown when a media (audio+video) resource actually exists, so the note is never seen with nothing to explain.
+  const hasMedia = t.has("fMediaNote") && lib.projection.resources.some((r) => r.format === "media");
   const parsed = parseBrowseFormat(first(sp.format));
   // The Other facet needs its own approved label; until it exists it is neither shown nor applied.
   const format = parsed === "other" && !hasOther ? "all" : parsed;
@@ -137,7 +139,9 @@ export default async function ResourcesPage({ params, searchParams }: Props) {
               );
             })}
           </div>
-  
+
+          {hasMedia ? <p className="basis-full text-[13px] text-slate-600">{t("fMediaNote")}</p> : null}
+
           {t.has("filtersReset") && (format !== "all" || subjectFilter !== null || langSel !== null) ? (
             <Link href="/library/resources" className="order-last inline-flex min-h-11 items-center px-2 text-[14.5px] font-semibold text-[#0e2445] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
               {t("filtersReset")}

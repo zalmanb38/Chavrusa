@@ -1519,6 +1519,10 @@ test("a chapter range on a Tanach/default work still reads Perakim (unchanged)",
   assert.equal(c.latin, "Test Chumash — Perakim 8–10");
 });
 
+test("Aramaic has its own language label, shown in its own name like Hebrew and Yiddish (master audit item 11)", () => {
+  assert.equal(view.languageName("arc"), "ארמית");
+});
+
 // Owner-approved legacy scope corrections; exercise the actual committed catalogue, not the optional private projection.
 test("R0042 and R0044 keep their destinations but cannot masquerade as unqualified chapter references", () => {
   const catalogue = JSON.parse(readFileSync(new URL("../src/content/library/catalogue.json", import.meta.url), "utf8"));
