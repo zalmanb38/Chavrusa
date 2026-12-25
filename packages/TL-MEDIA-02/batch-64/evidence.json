@@ -1,0 +1,119 @@
+[
+ {
+  "id": "TMP-M64-0001",
+  "works": [
+   {
+    "workId": "W0964",
+    "work": "Sefer Charedim"
+   }
+  ],
+  "teacher": "Rabbi Dov Milstein",
+  "coverage": "Introduction, 6 minutes, from March 2022. Later lessons in the same podcast are numbered by chapter, up to chapter 70 at least.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M64-0002",
+  "works": [
+   {
+    "workId": "W0203",
+    "work": "Tikkunei Zohar"
+   }
+  ],
+  "teacher": "Rabbi Gil Nissim Damari",
+  "coverage": "One lesson, 68 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M64-0003",
+  "works": [
+   {
+    "workId": "W0203",
+    "work": "Tikkunei Zohar"
+   }
+  ],
+  "teacher": "Rabbi Yosef Shmueli",
+  "coverage": "One daf, 8 minutes. The channel describes a daily reading of the text with a melody, not a lesson.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M64-0004",
+  "works": [
+   {
+    "workId": "W0202",
+    "work": "Zohar"
+   }
+  ],
+  "teacher": "R Yitzchak Tuvia Russo",
+  "coverage": "One lesson, 60 minutes, from November 2024. More lessons by parshah are in the same podcast, which also has meditations by others.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M64-0005",
+  "works": [
+   {
+    "workId": "W0108",
+    "work": "Talmud Bavli: Zevachim"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Ornstein",
+  "coverage": "One lesson, 19 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M64-0006",
+  "works": [
+   {
+    "workId": "W0108",
+    "work": "Talmud Bavli: Zevachim"
+   }
+  ],
+  "teacher": "Rabbi Meir Shprecher",
+  "coverage": "One lesson, 43 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M64-0007",
+  "works": [
+   {
+    "workId": "W0114",
+    "work": "Talmud Bavli: Bechoros"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Ornstein",
+  "coverage": "One lesson, 20 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M64-0008",
+  "works": [
+   {
+    "workId": "W0103",
+    "work": "Talmud Bavli: Avodah Zarah"
+   }
+  ],
+  "teacher": "R Yakov Frand",
+  "coverage": "Opening lesson, 28 minutes, from November 2022. The series in the same podcast reaches daf 75 at least.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M64-0009",
+  "works": [
+   {
+    "workId": "W0096",
+    "work": "Talmud Bavli: Sanhedrin"
+   }
+  ],
+  "teacher": "R Yakov Frand",
+  "coverage": "Opening lesson, 29 minutes, from May 2025. The series was at daf 36 in December 2026.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ }
+]

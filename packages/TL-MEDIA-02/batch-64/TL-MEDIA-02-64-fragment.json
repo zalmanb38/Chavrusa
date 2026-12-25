@@ -1,0 +1,149 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M64-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1583739678?i=1000553512618",
+   "title": "Sefer Charedim in short lessons with Rabbi Dov Milstein (introduction)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0964",
+     "relationship": "related_series",
+     "referenceLabel": "Introduction; the series follows"
+    }
+   ],
+   "order": 104401
+  },
+  {
+   "id": "TMP-M64-0002",
+   "url": "https://www.youtube.com/watch?v=e68bRCW-3wo",
+   "title": "Tikkunei Zohar, first introduction, part 6, with Rabbi Gil Nissim Damari",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0203",
+     "relationship": "related_material",
+     "referenceLabel": "First introduction, part 6"
+    }
+   ],
+   "order": 104402
+  },
+  {
+   "id": "TMP-M64-0003",
+   "url": "https://www.youtube.com/watch?v=HKzkROqEVVI",
+   "title": "Tikkunei Zohar daf 1, daily reading with Rabbi Yosef Shmueli",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0203",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 1; a reading of the text"
+    }
+   ],
+   "order": 104403
+  },
+  {
+   "id": "TMP-M64-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1848678824?i=1000733541981",
+   "title": "Zohar on Parshas Noach with R Yitzchak Tuvia Russo",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0202",
+     "relationship": "related_material",
+     "referenceLabel": "Parshas Noach"
+    }
+   ],
+   "order": 104404
+  },
+  {
+   "id": "TMP-M64-0005",
+   "url": "https://www.youtube.com/watch?v=Z5xVolB3Ikc",
+   "title": "Talmud Bavli Zevachim 2 with Rabbi Eliyahu Ornstein (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0108",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104405
+  },
+  {
+   "id": "TMP-M64-0006",
+   "url": "https://www.youtube.com/watch?v=RMDkk590dvI",
+   "title": "Talmud Bavli Zevachim 2 with Rabbi Meir Shprecher (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0108",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104406
+  },
+  {
+   "id": "TMP-M64-0007",
+   "url": "https://www.youtube.com/watch?v=vQiRmlaQ76w",
+   "title": "Talmud Bavli Bechoros 2 with Rabbi Eliyahu Ornstein (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0114",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104407
+  },
+  {
+   "id": "TMP-M64-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1557587132?i=1000586911082",
+   "title": "Talmud Bavli Avodah Zarah, step by step, with R Yakov Frand (Kinyan Masechta, opening lesson)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0103",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 2a, opening lesson"
+    }
+   ],
+   "order": 104408
+  },
+  {
+   "id": "TMP-M64-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1557587132?i=1000708446193",
+   "title": "Talmud Bavli Sanhedrin, step by step, with R Yakov Frand (Kinyan Masechta, opening lesson)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0096",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 2a, opening lesson"
+    }
+   ],
+   "order": 104409
+  }
+ ]
+}
