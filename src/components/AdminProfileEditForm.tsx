@@ -8,7 +8,7 @@ import {
   OTHER_TOPIC,
   type TopicKey,
 } from "@/lib/profile-options";
-import { topicName } from "@/lib/topic-names";
+import { topicTitle } from "@/lib/topic-names";
 import LocationFields, { type LocationValue } from "@/components/LocationFields";
 import ErrorNote from "@/components/ErrorNote";
 
@@ -194,7 +194,7 @@ export default function AdminProfileEditForm({
                 }
                 className="shrink-0 accent-primary"
               />
-              {topicName(key, locale)}
+              {topicTitle(key, locale)}
             </label>
           ))}
         </div>

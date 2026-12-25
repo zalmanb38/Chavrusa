@@ -10,7 +10,7 @@ import { continueLearning, recentFirst, type ShelfRow } from "@/lib/learning-cen
 import { resolveKey } from "@/lib/learning-center/item-key";
 import { pageMetadata } from "@/lib/seo";
 import { aiChavrusaOffered } from "@/lib/ai-chavrusa/offered";
-import { topicName } from "@/lib/topic-names";
+import { topicTitle } from "@/lib/topic-names";
 import { isTopicKey } from "@/lib/profile-options";
 import TodayLearning from "@/components/learning/TodayLearning";
 import TodayZone from "@/components/learning/TodayZone";
@@ -136,7 +136,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
           <span className="block text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#7a5713] rtl:tracking-normal">{e.kindLabel}</span>
           <span className="block leading-snug">
             {e.hebrew ? <span lang="he" className="me-2 font-serif text-[18px] font-bold text-[#0e2445]">{e.hebrew}</span> : null}
-            {he && e.hebrew ? null : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{e.latin}</bdi>}
+            {e.hebrew ? (he ? null : <span className="sr-only"> {e.latin}</span>) : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{e.latin}</bdi>}
           </span>
           {e.detail ? <span className="block text-[13.5px] text-[#55657c]"><bdi>{e.detail}</bdi></span> : null}
         </span>
@@ -242,7 +242,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href="/requests" className={`${pill} border border-[#0e2445] text-[#0e2445] hover:bg-[#eef1f6]`}>{t("openRequests")}</Link>
               <Link href={browseHrefForTopic(suggestedTopic)} className={`${pill} bg-[#0e2445] text-white hover:bg-[#143765]`}>
-                {suggestedTopic && isTopicKey(suggestedTopic) ? t("findChavrusaFor", { subject: topicName(suggestedTopic, locale) }) : t("findChavrusa")}
+                {suggestedTopic && isTopicKey(suggestedTopic) ? t("findChavrusaFor", { subject: topicTitle(suggestedTopic, locale) }) : t("findChavrusa")}
               </Link>
             </div>
           </aside>

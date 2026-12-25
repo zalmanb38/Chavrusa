@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { topicName } from "@/lib/topic-names";
+import { topicTitle } from "@/lib/topic-names";
 import type { ConnectInfo } from "@/lib/connect";
 import type { SuggestionGroup } from "@/lib/suggestions";
 import SuggestedCard from "@/components/SuggestedCard";
@@ -89,7 +89,7 @@ function SuggestedSection({
   // Both names here, unlike the rows below: a heading is read once
   // on the way past, where the pair is an ornament rather than
   // repetition, and Zalman prefers it (25 Nov 2026).
-  const subject = topicName(group.topic, locale);
+  const subject = topicTitle(group.topic, locale);
 
   /*
     In a right-to-left page the track starts at its right edge and

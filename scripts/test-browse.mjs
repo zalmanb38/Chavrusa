@@ -83,7 +83,7 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/i18n/navigation": { Link: "a" },
     "@/lib/profile-options": profileOptions,
     "@/lib/locations": { locationRequired: p => p === "in_person" || p === "both" },
-    "@/lib/topic-names": { topicName: key => key },
+    "@/lib/topic-names": { topicName: key => key, topicTitle: key => key },
     "@/lib/browse-filters": filters,
     "@/lib/age-ranges": ageRanges,
     "@/lib/connect": loadSource("lib/connect.ts", {}),

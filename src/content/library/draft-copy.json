@@ -202,6 +202,8 @@
       "supplementaryH": "Supplementary resources",
       "startHereH": "Start here",
       "directLink": "Direct link",
+
+      "directCount": "plus {count, plural, one {# direct link} other {# direct links}}",
       "partialT": "Partial translation: {languages}",
       "jumpHalacha": "Halacha",
       "jumpSiman": "Siman",
@@ -433,6 +435,8 @@
       "supplementaryH": "משאבים נוספים",
       "startHereH": "התחילו כאן",
       "directLink": "קישור ישיר",
+
+      "directCount": "ועוד {count, plural, one {קישור ישיר אחד} other {# קישורים ישירים}}",
       "partialT": "תרגום חלקי: {languages}",
       "jumpHalacha": "הלכה",
       "jumpSiman": "סימן",
@@ -664,6 +668,8 @@
       "supplementaryH": "Ressources complémentaires",
       "startHereH": "Commencez ici",
       "directLink": "Lien direct",
+
+      "directCount": "plus {count, plural, one {# lien direct} other {# liens directs}}",
       "partialT": "Traduction partielle : {languages}",
       "jumpHalacha": "Halakha",
       "jumpSiman": "Siman",
@@ -895,6 +901,8 @@
       "supplementaryH": "Recursos complementarios",
       "startHereH": "Empiece aquí",
       "directLink": "Enlace directo",
+
+      "directCount": "más {count, plural, one {# enlace directo} other {# enlaces directos}}",
       "partialT": "Traducción parcial: {languages}",
       "jumpHalacha": "Halajá",
       "jumpSiman": "Simán",

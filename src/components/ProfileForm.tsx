@@ -30,7 +30,7 @@ import {
   type Level,
   type Preference,
 } from "@/lib/profile-options";
-import { topicName } from "@/lib/topic-names";
+import { topicTitle } from "@/lib/topic-names";
 import type { ProfileContacts } from "@/lib/contacts";
 import LocationFields, { type LocationValue } from "@/components/LocationFields";
 import { locationRequired } from "@/lib/locations";
@@ -524,7 +524,7 @@ export default function ProfileForm({
                     onClick={() => setTopics((prev) => (prev.includes(key) ? prev : toggle(prev, key)))}
                     className="text-start underline-offset-2 hover:underline"
                   >
-                    <span className="font-medium">{topicName(key, locale)}</span>
+                    <span className="font-medium">{topicTitle(key, locale)}</span>
                     {" — "}
                     {t(`start_${key}`)}
                     {topics.includes(key) ? " ✓" : ""}
@@ -540,16 +540,16 @@ export default function ProfileForm({
             phone, where the pair needs the full width; three where there
             is room, which takes seventeen subjects from nine rows to
             six. */}
-        <div className="grid grid-cols-1 gap-x-11 gap-y-3.5 px-1 sm:grid-cols-[repeat(2,max-content)]">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-1 px-1 sm:grid-cols-3">
           {TOPIC_KEYS.map((key) => (
-            <label key={key} className="flex min-h-9 items-center gap-2.5 text-[0.92rem]">
+            <label key={key} className="flex min-h-11 items-center gap-2.5 text-[1.05rem]">
               <input
                 type="checkbox"
                 checked={topics.includes(key)}
                 onChange={() => setTopics((prev) => toggle(prev, key))}
                 className="size-[1.1rem] shrink-0 accent-primary"
               />
-              {topicName(key, locale)}
+              {topicTitle(key, locale)}
             </label>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { OTHER_TOPIC, isTopicKey, type TopicKey } from "@/lib/profile-options";
-import { topicName } from "@/lib/topic-names";
+import { topicTitle } from "@/lib/topic-names";
 
 /** Keys a request can name: the ones the site still offers, never "other". */
 function keys(topics: readonly string[] | null | undefined): TopicKey[] {
@@ -18,7 +18,7 @@ function Chips({ topics }: { topics: TopicKey[] }) {
           key={topic}
           className="border border-slate-200 bg-slate-100 px-3 py-1 text-[15px] text-slate-700"
         >
-          {topicName(topic, locale)}
+          {topicTitle(topic, locale)}
         </li>
       ))}
     </ul>
@@ -69,7 +69,7 @@ export default function RequestedSubjects({
         {named.length > 0 && rest.length > 0 && (
           <p className="text-[13.5px] text-muted">
             {t("alsoInterestedIn", {
-              list: rest.map((topic) => topicName(topic, locale)).join(", "),
+              list: rest.map((topic) => topicTitle(topic, locale)).join(", "),
             })}
           </p>
         )}
@@ -83,7 +83,7 @@ export default function RequestedSubjects({
     return (
       <p className="text-[13px] text-muted">
         {t("youAskedToLearn")}{" "}
-        {named.map((topic) => topicName(topic, locale)).join(", ")}
+        {named.map((topic) => topicTitle(topic, locale)).join(", ")}
       </p>
     );
   }

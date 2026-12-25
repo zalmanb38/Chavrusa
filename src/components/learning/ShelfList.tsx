@@ -89,7 +89,7 @@ function Row({ entry, labels, locale }: { entry: ShelfEntry; labels: ShelfLabels
         <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
           <h2 className={entry.hebrew || entry.latin ? "leading-snug" : "sr-only"}>
             {entry.hebrew ? <span lang="he" className="me-2 font-serif text-[19px] font-bold text-[#0e2445]">{entry.hebrew}</span> : null}
-            {he && entry.hebrew ? null : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{entry.latin}</bdi>}
+            {entry.hebrew ? (he ? null : <span className="sr-only"> {entry.latin}</span>) : <bdi className="text-[15.5px] font-semibold text-[#1b2430]">{entry.latin}</bdi>}
           </h2>
           <p className="text-[13.5px] text-[#55657c]">
             <span className="font-semibold uppercase tracking-[0.1em] text-[#7a5713]">{entry.kindLabel}</span>

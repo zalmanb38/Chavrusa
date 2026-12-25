@@ -832,6 +832,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                         <div key={g.relevance} className="mt-6" id={`g-${x.role}-${g.relevance}`}>
                           <h3 className="font-serif text-xl text-[#0e2445]">
                             {t(g.head)} {fullList.length > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: fullList.length })}</span> : null}
+                            {(chabad ? 1 : 0) + (direct ? 1 : 0) > 0 ? <span className="text-[14px] text-slate-600"> · {t("directCount", { count: (chabad ? 1 : 0) + (direct ? 1 : 0) })}</span> : null}
                           </h3>
                           <p className="mt-0.5 text-[14px] text-slate-600">{t(g.desc)}</p>
                           <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(list.length + (chabad ? 1 : 0) + (direct ? 1 : 0))}`}>

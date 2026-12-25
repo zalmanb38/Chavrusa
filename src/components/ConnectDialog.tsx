@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import type { TopicKey } from "@/lib/profile-options";
-import { topicName } from "@/lib/topic-names";
+import { topicTitle } from "@/lib/topic-names";
 import {
   MAX_CONNECT_SUBJECTS,
   cleanSelection,
@@ -124,7 +124,7 @@ export default function ConnectDialog({
             onChange={() => toggle(topic)}
             className="size-5 shrink-0 accent-primary"
           />
-          <span>{topicName(topic, locale)}</span>
+          <span>{topicTitle(topic, locale)}</span>
         </label>
       </li>
     );

@@ -16,13 +16,14 @@ import {
 type Props = { schedule: TodaySchedule; locale: string; changeHref: string; zone: string | null; links: ProgramLinks; prefs: ProgramPrefs; nav: { prev: string | null; next: string | null; today: string | null } };
 type T = (key: string, values?: Record<string, string | number>) => string;
 
-/** A name in the page's language: Hebrew alone on the Hebrew site, otherwise the transliteration with the Hebrew beside it. */
+/** A Torah name is shown once, in Hebrew, in every language; the transliteration is kept for screen readers. */
 function NameLine({ name, locale }: { name: Named; locale: string }) {
   if (locale === "he") return <span lang="he" className="font-semibold text-[#1b2430]">{name.hebrew}</span>;
+  if (!name.hebrew) return <bdi className="font-semibold text-[#1b2430]">{name.latin}</bdi>;
   return (
     <>
-      <bdi className="font-semibold text-[#1b2430]">{name.latin}</bdi>
-      {name.hebrew ? <span lang="he" dir="rtl" className="ml-3 inline-block align-baseline font-serif text-[15px] text-[#55657c]">{name.hebrew}</span> : null}
+      <span lang="he" dir="rtl" className="inline-block align-baseline font-serif text-[18px] font-semibold text-[#1b2430]">{name.hebrew}</span>
+      <span className="sr-only"> {name.latin}</span>
     </>
   );
 }
@@ -54,8 +55,7 @@ function Row({ label, hebrew, children, href, openLabel }: { label: string; hebr
     <>
       <span className="min-w-0 flex-1">
         <span className="block text-[12.5px] font-semibold text-[#7a5713]">
-          {label}
-          {hebrew ? <><span aria-hidden="true"> · </span><span lang="he" dir="rtl" className="font-serif font-normal">{hebrew}</span></> : null}
+          {hebrew ? <><span className="sr-only">{label} </span><span lang="he" dir="rtl" className="font-serif text-[15px]">{hebrew}</span></> : label}
         </span>
         <span className="block text-[15.5px] leading-snug text-[#1b2430]">{children}</span>
       </span>
@@ -96,6 +96,9 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
   const tLearn = await getTranslations("Learning");
   const he = locale === "he";
   const n = makeNum(he);
+  // Torah references read in Hebrew (words and letters) whatever the page language.
+  const rx = (await getTranslations({ locale: "he", namespace: "TodayLearning" })) as unknown as T;
+  const rn = makeNum(true);
   const openLabel = tLearn("open");
   // Every assignment row has an Open link: the exact verified page when the Library has one, otherwise the publisher's Daily Study page for the day.
   const pub = chabadDailyStudyUrl(s.civil);
@@ -124,10 +127,10 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
   const showTalmud = show("dafYomi") || show("mishnahYomi") || (show("dafWeekly") && !!s.dafWeekly) || (show("yerushalmiYomi") && !!s.yerushalmiYomi);
   const showMore = (show("arukhHaShulchanYomi") && !!s.arukhHaShulchanYomi) || (show("nine29") && !!s.nine29);
 
-  const chapterText = (c: string) => (/^\d+$/.test(c) ? tx("chapterOne", { n: n.text(c) }) : tx("chapterMany", { n: n.text(c) }));
+  const chapterText = (c: string) => (/^\d+$/.test(c) ? rx("chapterOne", { n: rn.text(c) }) : rx("chapterMany", { n: rn.text(c) }));
   const psalms = (r: TodaySchedule["tehillimMonthly"]) => {
-    if (r.fromVerse !== undefined && r.toVerse !== undefined) return tx("psalmVerses", { psalm: n.one(r.from), from: n.one(r.fromVerse), to: n.one(r.toVerse) });
-    return r.from === r.to ? tx("psalmOne", { n: n.one(r.from) }) : tx("psalms", { from: n.one(r.from), to: n.one(r.to) });
+    if (r.fromVerse !== undefined && r.toVerse !== undefined) return rx("psalmVerses", { psalm: rn.one(r.from), from: rn.one(r.fromVerse), to: rn.one(r.toVerse) });
+    return r.from === r.to ? rx("psalmOne", { n: rn.one(r.from) }) : rx("psalms", { from: rn.one(r.from), to: rn.one(r.to) });
   };
 
   // Consecutive mitzvos of one kind read as one list; the publisher's order is kept.
@@ -171,7 +174,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
             ) : (
               <>
                 <NameLine name={s.chumash.parsha} locale={locale} />
-                <span className="text-[#55657c]">, {tx("portion", { n: n.one(s.chumash.portion) })}</span>
+                <span className="text-[#55657c]">, {rx("portion", { n: rn.one(s.chumash.portion) })}</span>
               </>
             )}
           </Row>) : null}
@@ -179,7 +182,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
           {show("tehillimWeekly") ? <Row label={tx("tehillimWeekly")} hebrew={he ? undefined : HEBREW_LABEL.tehillimWeekly} href={links.tehillimWeekly ?? pub} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
           {show("tanya") ? (<Row label={tt("tanya")} hebrew={he ? undefined : HEBREW_LABEL.tanya} href={links.tanya ?? pub} openLabel={openLabel}>
             <NameLine name={s.tanya.book} locale={locale} />
-            {s.tanya.chapter !== null ? <span className="text-[#55657c]">, {tx("chapterOne", { n: n.one(s.tanya.chapter) })}</span> : null}
+            {s.tanya.chapter !== null ? <span className="text-[#55657c]">, {rx("chapterOne", { n: rn.one(s.tanya.chapter) })}</span> : null}
           </Row>) : null}
           {show("hayomYom") ? (
             <Row label={tx("hayomYom")} hebrew={he ? undefined : HEBREW_LABEL.hayomYom} href={chabadHayomYomUrl(s.civil)} openLabel={openLabel}>
@@ -218,23 +221,23 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
         <Group title={tx("talmud")}>
           {show("dafYomi") ? (<Row label={tt("dafYomi")} hebrew={he ? undefined : HEBREW_LABEL.dafYomi} href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
             <NameLine name={s.dafYomi.tractate} locale={locale} />
-            <span className="text-[#55657c]"> {n.one(s.dafYomi.daf)}</span>
+            <span className="text-[#55657c]"> {rn.one(s.dafYomi.daf)}</span>
           </Row>) : null}
           {show("mishnahYomi") ? (<Row label={tx("mishnahYomi")} hebrew={he ? undefined : HEBREW_LABEL.mishnahYomi} href={links.mishnahYomi ?? s.mishnahYomiUrl} openLabel={openLabel}>
             {s.mishnahYomi.map((m, i) => (
               <span key={i} className="block">
                 <NameLine name={m.tractate} locale={locale} />
-                <span className="text-[#55657c]"> {he ? `${n.one(m.chapter)}:${n.one(m.mishnah)}` : `${m.chapter}:${m.mishnah}`}</span>
+                <span className="text-[#55657c]"> {`${rn.one(m.chapter)}:${rn.one(m.mishnah)}`}</span>
               </span>
             ))}
           </Row>) : null}
           {show("dafWeekly") && s.dafWeekly ? (<Row label={tx("dafWeekly")} hebrew={he ? undefined : HEBREW_LABEL.dafWeekly} href={s.dafWeekly.url} openLabel={openLabel}>
             <NameLine name={s.dafWeekly.tractate} locale={locale} />
-            <span className="text-[#55657c]"> {n.one(s.dafWeekly.daf)}</span>
+            <span className="text-[#55657c]"> {rn.one(s.dafWeekly.daf)}</span>
           </Row>) : null}
           {show("yerushalmiYomi") && s.yerushalmiYomi ? (<Row label={tx("yerushalmiYomi")} hebrew={he ? undefined : HEBREW_LABEL.yerushalmiYomi} href={s.yerushalmiYomi.url} openLabel={openLabel}>
             <NameLine name={s.yerushalmiYomi.tractate} locale={locale} />
-            <span className="text-[#55657c]"> {n.one(s.yerushalmiYomi.daf)}</span>
+            <span className="text-[#55657c]"> {rn.one(s.yerushalmiYomi.daf)}</span>
           </Row>) : null}
         </Group>
         ) : null}

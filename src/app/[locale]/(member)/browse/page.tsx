@@ -28,7 +28,7 @@ import {
   type TimeOfDay,
 } from "@/lib/profile-options";
 import { locationRequired } from "@/lib/locations";
-import { topicName } from "@/lib/topic-names";
+import { topicTitle } from "@/lib/topic-names";
 import { PHONE_VERIFICATION_REQUIRED } from "@/lib/verification";
 import { metaFor } from "@/lib/page-metadata";
 import { attachAgeRanges, idsWithAgeRange } from "@/lib/age-ranges";
@@ -115,7 +115,7 @@ export default async function BrowsePage({
   // A stored value from an older subject list is shown as it was saved
   // rather than crashing the page on a missing name.
   const topicLabel = (key: string) =>
-    isTopicKey(key) ? topicName(key, locale) : key;
+    isTopicKey(key) ? topicTitle(key, locale) : key;
   const mapView = filters.view === "map";
   // The third view. Suggestions are not a filter of the list — they are
   // built from the viewer's own profile — so this one turns the filter

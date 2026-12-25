@@ -35,6 +35,18 @@ export function topicName(key: TopicKey, locale: string): string {
     : `${EN[key]} · ${HE[key]}`;
 }
 
+/** Copied from each catalogue (Topics.other). */
+const OTHER_NAMES: Record<string, string> = {"en":"Other","he":"עוד","fr":"Autre","es":"Otro"};
+
+/**
+ * The one visible name of a subject on the website: the Hebrew one, in every
+ * language (owner's Hebrew-first rule). "Other" is an ordinary word, not a Torah
+ * name, so it stays in the page's language. Emails keep topicName() below.
+ */
+export function topicTitle(key: TopicKey, locale: string): string {
+  return key === OTHER_TOPIC ? (OTHER_NAMES[locale] ?? EN[key]) : HE[key];
+}
+
 /**
  * Turns a stored topic list into display labels, substituting the user's
  * own words for "Other" and dropping keys that are no longer offered.
@@ -47,9 +59,9 @@ export function topicLabels(
   return (topics ?? []).filter(isTopicKey).map((key) => {
     if (key === OTHER_TOPIC) {
       const custom = topicOther?.trim();
-      return custom && custom.length > 0 ? custom : topicName(key, locale);
+      return custom && custom.length > 0 ? custom : topicTitle(key, locale);
     }
-    return topicName(key, locale);
+    return topicTitle(key, locale);
   });
 }
 
