@@ -39,7 +39,7 @@ import RequiredMark from "@/components/RequiredMark";
 import { ANCHORS } from "@/lib/profile-progress";
 
 const inputClass =
-  "rounded-xl border border-border bg-transparent px-3.5 py-2.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none";
+  "rounded-xl border border-border bg-transparent px-3.5 py-2 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none";
 
 function toggle<T>(list: T[], value: T): T[] {
   return list.includes(value)
@@ -314,7 +314,7 @@ export default function ProfileForm({
       onChange={() => { setDirty(true); setSuccess(false); }}
       onInput={() => setDirty(true)}
       onClickCapture={(e) => { if ((e.target as HTMLElement).closest("[aria-pressed], [role='checkbox'], [role='radio'], [role='switch']")) setDirty(true); }}
-      className="form-roles flex flex-col gap-5"
+      className="form-roles flex flex-col gap-3"
     >
       {/* The page puts this in its masthead, over the photograph; it is
           still rendered here wherever the form is used without one. */}
@@ -356,7 +356,7 @@ export default function ProfileForm({
         someone whose circumstances change should find it where they left
         it.
       */}
-      <section id="sec-about" className="royal-card flex scroll-mt-24 flex-col gap-3 p-4 sm:p-5">
+      <section id="sec-about" className="royal-card flex scroll-mt-24 flex-col gap-2.5 p-4">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("about")}</h2>
       <div
         id={ANCHORS.looking}
@@ -493,7 +493,7 @@ export default function ProfileForm({
       </label>
       </section>
 
-      <section id="sec-subjects" className="royal-card flex scroll-mt-24 flex-col gap-3 p-4 sm:p-5">
+      <section id="sec-subjects" className="royal-card flex scroll-mt-24 flex-col gap-2.5 p-4">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("subjects")}</h2>
       <fieldset
         id={ANCHORS.subjects}
@@ -540,9 +540,9 @@ export default function ProfileForm({
             phone, where the pair needs the full width; three where there
             is room, which takes seventeen subjects from nine rows to
             six. */}
-        <div className="grid grid-cols-2 gap-x-4 gap-y-1 px-1 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-4 px-1 sm:grid-cols-3 md:grid-cols-4">
           {TOPIC_KEYS.map((key) => (
-            <label key={key} className="flex min-h-11 items-center gap-2.5 text-[1.05rem]">
+            <label key={key} className="flex min-h-11 items-center gap-2 text-[0.95rem] md:min-h-9">
               <input
                 type="checkbox"
                 checked={topics.includes(key)}
@@ -603,7 +603,7 @@ export default function ProfileForm({
       </label>
       </section>
 
-      <section id="sec-more" className="royal-card flex scroll-mt-24 flex-col gap-3 p-4 sm:p-5">
+      <section id="sec-more" className="royal-card flex scroll-mt-24 flex-col gap-2.5 p-4">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("more")}</h2>
       <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
         <legend className="px-1 text-sm font-medium">
@@ -738,7 +738,7 @@ export default function ProfileForm({
 
       </section>
 
-      <section id="sec-contact" className="royal-card flex scroll-mt-24 flex-col gap-3 p-4 sm:p-5">
+      <section id="sec-contact" className="royal-card flex scroll-mt-24 flex-col gap-2.5 p-4">
         <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("contact")}</h2>
       <fieldset
         id={ANCHORS.contact}
@@ -817,7 +817,7 @@ export default function ProfileForm({
         the viewport, on the page's own ground so the fields do not show
         through it.
       */}
-      <div ref={footRef} className="flex items-center gap-4">
+      <div ref={footRef} className="royal-card flex flex-wrap items-center justify-end gap-4 px-4 py-3">
         <button
           type="submit"
           disabled={saving}

@@ -580,13 +580,12 @@ export default async function RequestsPage({
           screen to report that nothing had happened. Side by side on a
           wide screen, one under the other on a phone.
         */}
-        <div className="mt-10 grid gap-7 border-t border-border pt-5 sm:grid-cols-2 sm:gap-10">
-          <section id="requests-outgoing" className="scroll-mt-20">
-            <QuietHead title={t("outgoingTitle")} count={outgoingError ? null : outgoingRows.length} />
+        <section id="requests-outgoing" className="mt-9 flex scroll-mt-20 flex-col gap-3 lg:col-start-1">
+            <SectionHead kind="outgoing" title={t("outgoingTitle")} count={outgoingError ? null : outgoingRows.length} />
             {outgoingError ? <RequestLoadError message={t("loadFailed")} /> : outgoingRows.length === 0 ? (
-              <p className="pt-2.5 text-sm text-neutral-400">{t("noOutgoing")}</p>
+              <EmptyState kind="outgoing">{t("noOutgoing")}</EmptyState>
             ) : (
-              <ul className="mt-2 flex flex-col">
+              <ul className="royal-card flex flex-col px-4 [&>li:first-child]:border-t-0">
                 {outgoingRows.map((row) => (
                   <QuietRow
                     key={row.id}
@@ -626,9 +625,9 @@ export default async function RequestsPage({
                 ))}
               </ul>
             )}
-          </section>
+        </section>
 
-          <section id="requests-blocked" className="scroll-mt-20">
+          <section id="requests-blocked" className="mt-9 scroll-mt-20 border-t border-border pt-5 lg:col-span-2">
             <QuietHead
               title={tSafety("blockedSectionTitle")}
               count={blockedError ? null : blockedRows.length}
@@ -659,7 +658,6 @@ export default async function RequestsPage({
               </ul>
             )}
           </section>
-        </div>
       </div>
     </>
   );
