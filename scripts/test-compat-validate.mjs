@@ -47,3 +47,10 @@ test("subject sections cover the requested subjects and every profile subject ma
   assert.equal(options.sectionOf("tanya"), "chassidus");
   assert.equal(options.sectionOf("tehillim"), "tehillim"); // no section: general answers only
 });
+test("inherited object keys are refused, never thrown on", () => {
+  for (const bad of ["constructor", "__proto__", "toString", "hasOwnProperty"]) {
+    assert.doesNotThrow(() => validateAnswers(JSON.parse(`{"general":{"${bad}":{"own":["x"]}}}`)));
+    assert.ok(!ok(JSON.parse(`{"general":{"${bad}":{"own":["x"]}}}`)));
+    assert.ok(!ok(JSON.parse(`{"subjects":{"${bad}":{}}}`)));
+  }
+});

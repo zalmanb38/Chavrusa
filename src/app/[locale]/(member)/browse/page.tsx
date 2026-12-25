@@ -438,8 +438,12 @@ export default async function BrowsePage({
         )
       : { groups: [], shown: 0, heldBack: 0 };
   const showFit = compatBadgesEnabled();
-  if (!showFit) {
-    for (const group of suggestions.groups) for (const sug of group.suggestions) delete sug.fit;
+  for (const group of suggestions.groups) {
+    for (const sug of group.suggestions) {
+      if (!showFit) delete sug.fit;
+      // The order already reflects private compatibility; the raw points would let a card's position reveal its nudge.
+      if (compat) { sug.score = 0; sug.possible = 1; }
+    }
   }
 
   // Photos for the people on this page who chose to be seen.

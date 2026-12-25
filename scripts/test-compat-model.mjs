@@ -37,11 +37,18 @@ test("conflicting pace that matters a lot is tension, never an exclusion", () =>
   assert.deepEqual(T(side(slow), side(fast)), ["tension", "tension"]);
   assert.ok(BONUS.tension > -0.1);
 });
-test("one-direction incompatibility is tension even if the other side is happy", () => {
-  const picky = ans({ pace: { own: ["fast"], want: "same", important: true } });
-  const easy = ans({ pace: { own: ["slow"], want: "any" } });
+test("one-direction incompatibility is tension once there is enough evidence, even if the other side is happy", () => {
+  const picky = ans({ pace: { own: ["fast"], want: "same", important: true }, depth: { own: ["iyun"], want: "same" }, role: { own: ["explain"], want: "complement" } });
+  const easy = ans({ pace: { own: ["slow"], want: "same" }, depth: { own: ["iyun"], want: "same" }, role: { own: ["ask"], want: "any" } });
   assert.equal(tierFor(side(picky), side(easy), G), "tension");
   assert.equal(tierFor(side(easy), side(picky), G), "tension");
+});
+test("anti-inference floor: a single answered question never produces a tier", () => {
+  const one = ans({ pace: { own: ["slow"], want: "same", important: true } });
+  assert.equal(tierFor(side(one), side(ans({ pace: { own: ["slow"] } })), G), "neutral");
+  assert.equal(tierFor(side(one), side(ans({ pace: { own: ["fast"] } })), G), "neutral");
+  const rashi = ans({}, { gemara: { sources: ["rashi"] } });
+  assert.equal(tierFor(side(rashi), side(ans({}, { gemara: { sources: ["rashi"] } })), G), "neutral");
 });
 test("subject overrides apply only to their subject", () => {
   const a = ans({ depth: { own: ["girsa"], want: "same" }, pace: { own: ["moderate"], want: "same" } }, { chassidus: { overrides: { depth: { own: ["iyun"], want: "same" } } } });
@@ -62,16 +69,17 @@ test("skipping the questionnaire changes nothing", () => {
 });
 test("partially completed answers count only what is answered", () => {
   const partial = ans({ pace: { own: ["slow"], want: "same" } });
-  assert.equal(tierFor(side(partial), side(partial), G), "good"); // two satisfied asks: good, but too little evidence for strong
+  assert.equal(tierFor(side(partial), side(partial), G), "neutral"); // two items in all: too little evidence to say anything about the other member
   const two = ans({ pace: { own: ["slow"], want: "same" }, depth: { own: ["pshat"], want: "same" } });
   assert.equal(tierFor(side(two), side(two), G), "strong"); // four satisfied asks across both sides
 });
 test("different Meforshim never create tension, only lift", () => {
-  const a = ans({}, { gemara: { sources: ["rashi", "tosfos"] } });
-  const b = ans({}, { gemara: { sources: ["maharsha"] } });
+  const base = { pace: { own: ["slow"], want: "same" } };
+  const a = ans(base, { gemara: { sources: ["rashi", "tosfos"] } });
+  const b = ans(base, { gemara: { sources: ["maharsha"] } });
   assert.notEqual(tierFor(side(a), side(b), G), "tension");
-  const c = ans({}, { gemara: { sources: ["rashi", "maharsha"] } });
-  assert.equal(tierFor(side(a), side(c), G), "good");
+  const c = ans(base, { gemara: { sources: ["rashi", "maharsha"] } });
+  assert.equal(tierFor(side(a), side(c), G), "strong");
 });
 test("main-text-only vs Rashi and Tosfos is a mild mismatch, not tension", () => {
   const a = ans({}, { gemara: { sources: ["main_only"] } });
@@ -82,7 +90,7 @@ test("improve/offer ability pairing is directional", () => {
   const a = ans({}, {}, { improve: ["language"], offer: ["iyun"] });
   const b = ans({}, {}, { improve: ["iyun"], offer: ["language"] });
   const items = tierFor(side(a), side(b), G);
-  assert.equal(items, "good"); // two satisfied asks: good, never tension
+  assert.equal(items, "neutral"); // two items in all: below the evidence floor
   const c = ans({ pace: { own: ["slow"], want: "same" }, depth: { own: ["pshat"], want: "same" } }, {}, { improve: ["language"], offer: ["iyun"] });
   const d = ans({ pace: { own: ["slow"], want: "same" }, depth: { own: ["pshat"], want: "same" } }, {}, { improve: ["iyun"], offer: ["language"] });
   assert.equal(tierFor(side(c), side(d), G), "strong");

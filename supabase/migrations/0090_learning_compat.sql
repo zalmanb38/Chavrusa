@@ -5,7 +5,7 @@
 -- Export and "delete everything" are handled by the app routes (own-row select/delete under RLS), so this migration re-declares NO
 -- existing function and cannot clash with 0089's learning_export/learning_delete_all. Account deletion cascades by foreign key.
 -- Activation (separate approval): set LEARNING_COMPAT=1 in the server environment and redeploy. LEARNING_COMPAT_BADGES stays unset until wording is approved.
--- Rollback: unset LEARNING_COMPAT, then (only before real answers exist) drop the three functions and the table.
+-- Rollback: unset LEARNING_COMPAT, then (only before real answers exist) drop the three functions and the two tables.
 
 begin;
 set local lock_timeout = '5s';
@@ -28,6 +28,16 @@ create policy learning_compat_owner_delete on public.learning_compat for delete 
 -- Deliberately NO insert/update policy or grant: a direct write by anyone is refused.
 -- Deliberately NO admin policy: admins do not read private answers (see the 0086 admin-RLS trap in notifications-security-review.md).
 
+-- Save throttle, kept apart from the answers so Clear (or a direct delete) cannot reset it. No client grants; cascades with the account.
+create table if not exists public.learning_compat_throttle (
+  member_id uuid primary key references public.profiles(id) on delete cascade,
+  last_at   timestamptz not null default now(),
+  day       date not null default current_date,
+  n         integer not null default 0
+);
+alter table public.learning_compat_throttle enable row level security;
+revoke all on public.learning_compat_throttle from public, anon, authenticated;
+
 -- Save: validates shape and size only (the closed vocabulary lives in app code, so adding a Mefaresh needs no migration).
 create or replace function public.learning_compat_save(p_answers jsonb)
 returns void language plpgsql security definer set search_path = '' as $$
@@ -35,10 +45,13 @@ declare me uuid := auth.uid();
 begin
   if me is null then raise exception 'not_signed_in' using errcode = '28000'; end if;
   if not private.may_interact() then raise exception 'not_allowed' using errcode = '42501'; end if;   -- suspended / unconfirmed members
-  if jsonb_typeof(p_answers) <> 'object' or p_answers->>'v' <> '1' or pg_column_size(p_answers) > 8192 then raise exception 'bad_answers' using errcode = '22023'; end if;
+  if jsonb_typeof(p_answers) is distinct from 'object' or (p_answers->>'v') is distinct from '1' or pg_column_size(p_answers) > 8192 then raise exception 'bad_answers' using errcode = '22023'; end if;
   perform pg_advisory_xact_lock(hashtextextended('learning_compat:' || me::text, 0));
-  -- probe limiter: one save a minute per member (a daily cap is an open question), so tiers cannot be used as a cheap oracle for someone else's answers
-  if exists (select 1 from public.learning_compat where member_id = me and updated_at > now() - interval '1 minute') then raise exception 'too_fast' using errcode = '54000'; end if;
+  -- probe limiter: one save a minute and 20 a day per member, counted outside the answers row (Clear cannot reset it)
+  insert into public.learning_compat_throttle (member_id) values (me) on conflict (member_id) do nothing;
+  if exists (select 1 from public.learning_compat_throttle t where t.member_id = me and (t.last_at > now() - interval '1 minute' and t.n > 0
+        or t.day = current_date and t.n >= 20)) then raise exception 'too_fast' using errcode = '54000'; end if;
+  update public.learning_compat_throttle t set last_at = now(), day = current_date, n = case when t.day = current_date then t.n + 1 else 1 end where t.member_id = me;
   insert into public.learning_compat (member_id, answers) values (me, p_answers)
   on conflict (member_id) do update set answers = excluded.answers, updated_at = now();
 end $$;
@@ -60,4 +73,4 @@ revoke all on function public.learning_compat_save(jsonb), public.learning_compa
 grant execute on function public.learning_compat_save(jsonb), public.learning_compat_clear() to authenticated;
 
 commit;
--- Rollback: drop function public.learning_compat_rows_for(uuid,uuid[]), public.learning_compat_save(jsonb), public.learning_compat_clear(); drop table public.learning_compat;
+-- Rollback: drop table public.learning_compat_throttle; drop function public.learning_compat_rows_for(uuid,uuid[]), public.learning_compat_save(jsonb), public.learning_compat_clear(); drop table public.learning_compat;

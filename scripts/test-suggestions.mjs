@@ -198,9 +198,9 @@ test("locality: confirmed same city is still a positive control", () => {
 
 // ── private learning compatibility (ranking only; never exclusion; no data = today's order)
 const A = (general, extra = {}) => ({ v: 1, general, subjects: {}, ...extra });
-const reading = A({ role: { own: ["read_aloud"], want: "complement" }, pace: { own: ["slow"], want: "same" } });
-const listening = A({ role: { own: ["listen"], want: "complement" }, pace: { own: ["slow"], want: "same" } });
-const clashing = A({ pace: { own: ["fast"], want: "same", important: true } });
+const reading = A({ role: { own: ["read_aloud"], want: "complement" }, pace: { own: ["slow"], want: "same" }, depth: { own: ["pshat"], want: "same" } });
+const listening = A({ role: { own: ["listen"], want: "complement" }, pace: { own: ["slow"], want: "same" }, depth: { own: ["pshat"], want: "same" } });
+const clashing = A({ pace: { own: ["fast"], want: "same", important: true }, depth: { own: ["iyun"], want: "same" } });
 
 test("compat data lifts a complementary pair and lowers a clash, within the same subject", () => {
   const v = person({ id: "v" });

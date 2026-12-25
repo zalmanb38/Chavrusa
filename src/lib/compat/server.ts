@@ -24,8 +24,10 @@ export async function loadCompatInput(
     if (error || !Array.isArray(data)) return undefined;
     const answers = new Map<string, Side["answers"]>();
     for (const row of data as Array<{ member_id: string; answers: unknown }>) {
-      const checked = validateAnswers(row.answers);
-      if (checked.ok) answers.set(row.member_id, checked.value);
+      try {
+        const checked = validateAnswers(row.answers);
+        if (checked.ok) answers.set(row.member_id, checked.value);
+      } catch { /* one malformed row must never switch ranking off for everyone */ }
     }
     if (answers.size === 0) return undefined;
     const byId = new Map<string, Side>();

@@ -12,7 +12,7 @@ const pick = (xs: unknown, allowed: readonly string[], max = 20): string[] | nul
   return out;
 };
 function dim(key: string, raw: unknown): DimAnswer | null {
-  const spec = DIMS[key];
+  const spec = Object.hasOwn(DIMS, key) ? DIMS[key] : undefined;
   if (!spec || typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
   const r = raw as Record<string, unknown>;
   const own = pick(r.own ?? [], spec.own);
@@ -38,7 +38,7 @@ export function validateAnswers(input: unknown): { ok: true; value: CompatAnswer
   const s = (r.subjects ?? {}) as Record<string, unknown>;
   if (typeof s !== "object" || s === null || Array.isArray(s)) return bad;
   for (const [k, v] of Object.entries(s)) {
-    const spec = SECTIONS[k];
+    const spec = Object.hasOwn(SECTIONS, k) ? SECTIONS[k] : undefined;
     if (!spec || typeof v !== "object" || v === null || Array.isArray(v)) return bad;
     const sv = v as Record<string, unknown>;
     const approach = pick(sv.approach ?? [], spec.approach), sources = pick(sv.sources ?? [], spec.sources);

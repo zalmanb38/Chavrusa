@@ -124,9 +124,9 @@ const mean = (xs: Item[]): number => xs.reduce((n, i) => n + i.s * i.w, 0) / xs.
 
 /**
  * Tier for the pair within one subject, from both directions. Rules, all deterministic:
- *  - no assessable item either way  -> neutral (skipped questionnaire, flexible, or nothing asked): no bonus, no penalty
+ *  - fewer than 2 directions assessable, or fewer than 3 items in all -> neutral (skipped, flexible, too little evidence): no bonus, no penalty
  *  - a "matters a lot" item scored 0 in either direction, or a direction scoring under 0.35 over 2+ items -> tension
- *  - strong: BOTH directions assessable, each >= 0.8, 3+ items in all (one-sided evidence can reach good, never strong)
+ *  - strong: each direction >= 0.8
  *  - good: every available direction >= 0.55
  * Never excludes anyone; only reorders within what the hard rules already allowed.
  */
@@ -134,7 +134,9 @@ export function tierFor(viewer: Side, candidate: Side, subject: string): Tier {
   const ab = direction(viewer, candidate, subject);
   const ba = direction(candidate, viewer, subject);
   const dirs = [ab, ba].filter((d) => d.length > 0);
-  if (dirs.length === 0) return "neutral";
+  // Anti-inference floor: a tier says something about the other member's answers, so it needs evidence from BOTH members and at
+  // least 3 assessed items. A member who answers one question therefore cannot read one answer off a card.
+  if (dirs.length < 2 || dirs[0].length + dirs[1].length < 3) return "neutral";
   if (dirs.some((d) => d.some((i) => i.w === 2 && i.s === 0) || (d.length >= 2 && mean(d) < 0.35))) return "tension";
   const scores = dirs.map(mean);
   const total = dirs.reduce((n, d) => n + d.length, 0);
