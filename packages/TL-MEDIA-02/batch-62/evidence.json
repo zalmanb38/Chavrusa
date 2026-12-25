@@ -1,0 +1,158 @@
+[
+ {
+  "id": "TMP-M62-0001",
+  "works": [
+   {
+    "workId": "W0784",
+    "work": "Yizkor"
+   }
+  ],
+  "teacher": "Moshe Bensoussan",
+  "coverage": "One lesson, 33 minutes, from October 2024, on the origins of the Ashkenazic custom.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0002",
+  "works": [
+   {
+    "workId": "W0763",
+    "work": "Azharos of Solomon ibn Gabirol"
+   }
+  ],
+  "teacher": "Moshe Bensoussan",
+  "coverage": "One lesson, 40 minutes, from June 2024. It is about the Azharos as a kind of piyut; the page does not name ibn Gabirol.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0003",
+  "works": [
+   {
+    "workId": "W0774",
+    "work": "Kabbolas Shabbos"
+   }
+  ],
+  "teacher": "Moshe Bensoussan",
+  "coverage": "Part 1, 34 minutes. Part 2, on the later additions such as Lecha Dodi, is in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0004",
+  "works": [
+   {
+    "workId": "W0774",
+    "work": "Kabbolas Shabbos"
+   }
+  ],
+  "teacher": "Rabbi Blackman",
+  "coverage": "One lesson, 57 minutes, from August 2020.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0005",
+  "works": [
+   {
+    "workId": "W0774",
+    "work": "Kabbolas Shabbos"
+   }
+  ],
+  "teacher": "Rabbi Falk",
+  "coverage": "One lesson, 8 minutes, from November 2025. More short lessons are in the same podcast, which has several teachers.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0006",
+  "works": [
+   {
+    "workId": "W0773",
+    "work": "Hallel"
+   }
+  ],
+  "teacher": "Rabbi Yonoson Roodyn",
+  "coverage": "Introduction, 4 minutes. More short lessons on Hallel are in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0007",
+  "works": [
+   {
+    "workId": "W0773",
+    "work": "Hallel"
+   }
+  ],
+  "teacher": "Moshe Bensoussan",
+  "coverage": "One lesson, 55 minutes, from November 2021.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0008",
+  "works": [
+   {
+    "workId": "W0770",
+    "work": "Birkas Hamazon"
+   }
+  ],
+  "teacher": "Moshe Bensoussan",
+  "coverage": "Introduction, 40 minutes, on the sources in Chazal.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0009",
+  "works": [
+   {
+    "workId": "W0770",
+    "work": "Birkas Hamazon"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Etshalom",
+  "coverage": "Part 1, 35 minutes, from August 2025.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0010",
+  "works": [
+   {
+    "workId": "W0766",
+    "work": "Shalom Aleichem"
+   }
+  ],
+  "teacher": "Rabbi Binyomin Weinrib",
+  "coverage": "One lesson, 17 minutes. The next lessons of the series continue with Shalom Aleichem.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0011",
+  "works": [
+   {
+    "workId": "W0766",
+    "work": "Shalom Aleichem"
+   }
+  ],
+  "teacher": "Chaim Dubin",
+  "coverage": "One episode, 4 minutes, from a podcast on chazanus.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M62-0012",
+  "works": [
+   {
+    "workId": "W0922",
+    "work": "Reshis Chochmah"
+   }
+  ],
+  "teacher": "Mordechai Zev Hecht",
+  "coverage": "One lesson, 41 minutes, from October 2026.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

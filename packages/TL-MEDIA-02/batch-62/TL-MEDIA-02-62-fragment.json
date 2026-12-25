@@ -1,0 +1,197 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M62-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1392266455?i=1000674107364",
+   "title": "Yizkor: a short history with Moshe Bensoussan (Netivot Israel Congregation)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0784",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson on its history"
+    }
+   ],
+   "order": 104201
+  },
+  {
+   "id": "TMP-M62-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1392266455?i=1000657999743",
+   "title": "Azharos: a Shavuos legacy, with Moshe Bensoussan (Netivot Israel Congregation)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0763",
+     "relationship": "related_material",
+     "referenceLabel": "On the Azharos in general"
+    }
+   ],
+   "order": 104202
+  },
+  {
+   "id": "TMP-M62-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1392266455?i=1000511360106",
+   "title": "Kabbolas Shabbos: its early history, part 1, with Moshe Bensoussan (Netivot Israel Congregation)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0774",
+     "relationship": "related_material",
+     "referenceLabel": "Part 1 of 2"
+    }
+   ],
+   "order": 104203
+  },
+  {
+   "id": "TMP-M62-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1519038258?i=1000487241823",
+   "title": "Kabbolas Shabbos: Mizmor LeDavid and Ana BeKoach with Rabbi Blackman (JLC Sydney)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0774",
+     "relationship": "related_material",
+     "referenceLabel": "Mizmor LeDavid and Ana BeKoach"
+    }
+   ],
+   "order": 104204
+  },
+  {
+   "id": "TMP-M62-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1493985236?i=1000737473771",
+   "title": "Kabbolas Shabbos: greeting the Shabbos, with Rabbi Falk (Neveh)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0774",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson of a series"
+    }
+   ],
+   "order": 104205
+  },
+  {
+   "id": "TMP-M62-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1641760766?i=1000604167373",
+   "title": "Hallel, the song of the soul, with Rabbi Yonoson Roodyn (introduction to the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0773",
+     "relationship": "related_series",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 104206
+  },
+  {
+   "id": "TMP-M62-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1392266455?i=1000542915233",
+   "title": "Hallel: history, ideas and customs, with Moshe Bensoussan (Netivot Israel Congregation)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0773",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson, mainly on Rosh Chodesh"
+    }
+   ],
+   "order": 104207
+  },
+  {
+   "id": "TMP-M62-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1392266455?i=1000548357074",
+   "title": "Birkas Hamazon: introduction, with Moshe Bensoussan (Netivot Israel Congregation)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0770",
+     "relationship": "related_material",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 104208
+  },
+  {
+   "id": "TMP-M62-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1140133658?i=1000721920174",
+   "title": "Birkas Hamazon, part 1, with Rabbi Yitzchak Etshalom (KMTT)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0770",
+     "relationship": "related_material",
+     "referenceLabel": "Devarim 8:10; part 1"
+    }
+   ],
+   "order": 104209
+  },
+  {
+   "id": "TMP-M62-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1542268079?i=1000795800608",
+   "title": "Shalom Aleichem: welcoming the angels with joy, with Rabbi Binyomin Weinrib",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0766",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 5 of a series on the Shabbos songs"
+    }
+   ],
+   "order": 104210
+  },
+  {
+   "id": "TMP-M62-0011",
+   "url": "https://podcasts.apple.com/us/podcast/id1580289815?i=1000718674270",
+   "title": "Shalom Aleichem in Chazanus with Chaim Dubin",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0766",
+     "relationship": "related_material",
+     "referenceLabel": "One episode"
+    }
+   ],
+   "order": 104211
+  },
+  {
+   "id": "TMP-M62-0012",
+   "url": "https://podcasts.apple.com/us/podcast/id1822321010?i=1000798940232",
+   "title": "Reishis Chochmah, Gate of Love, 2.2, with Mordechai Zev Hecht",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0922",
+     "relationship": "related_material",
+     "referenceLabel": "Gate of Love, 2.2"
+    }
+   ],
+   "order": 104212
+  }
+ ]
+}
