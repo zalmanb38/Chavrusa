@@ -1,0 +1,165 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M63-0001",
+   "url": "https://www.youtube.com/watch?v=WwpxTdW_n6U",
+   "title": "A maamar of the Alter Rebbe on teshuvah, part 1, with Rabbi Mendel Wachter",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0145",
+     "relationship": "related_material",
+     "referenceLabel": "Inyanei teshuvah, part 1 of 3"
+    }
+   ],
+   "order": 104301
+  },
+  {
+   "id": "TMP-M63-0002",
+   "url": "https://www.youtube.com/watch?v=GJCHHH-vU4Y",
+   "title": "Talmud Bavli Niddah 2 with Rabbi Akiva Margi",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0134",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104302
+  },
+  {
+   "id": "TMP-M63-0003",
+   "url": "https://www.youtube.com/watch?v=hPOfH9E47LU",
+   "title": "Talmud Bavli Niddah 2 with Rabbi Meir Shprecher (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0134",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104303
+  },
+  {
+   "id": "TMP-M63-0004",
+   "url": "https://www.youtube.com/watch?v=etvNXH9OA8Q",
+   "title": "Talmud Bavli Meilah 2 with Rabbi Meir Shprecher (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0122",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104304
+  },
+  {
+   "id": "TMP-M63-0005",
+   "url": "https://www.youtube.com/watch?v=YkJ7BAEMRI8",
+   "title": "Talmud Bavli Kerisos 2 with Rabbi Eliyahu Ornstein (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0120",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104305
+  },
+  {
+   "id": "TMP-M63-0006",
+   "url": "https://www.youtube.com/watch?v=lSeiGbP6ZBc",
+   "title": "Talmud Bavli Temurah 2 with Rabbi Eliyahu Ornstein (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0118",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104306
+  },
+  {
+   "id": "TMP-M63-0007",
+   "url": "https://www.youtube.com/watch?v=uKxwv25_Z2w",
+   "title": "Talmud Bavli Tamid 27 with Rabbi Eliyahu Ornstein (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0124",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 27"
+    }
+   ],
+   "order": 104307
+  },
+  {
+   "id": "TMP-M63-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1536978035?i=1000656241086",
+   "title": "Yizkor with Rabbi Aryeh Lebowitz (Ten Minute Halacha)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0784",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson"
+    }
+   ],
+   "order": 104308
+  },
+  {
+   "id": "TMP-M63-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1459281504?i=1000581352517",
+   "title": "The significance of Yizkor with Zalman Gordon (Torah Cafe podcast)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0784",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson"
+    }
+   ],
+   "order": 104309
+  },
+  {
+   "id": "TMP-M63-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1540154474?i=1000520902924",
+   "title": "Why we say Yizkor when we do (Chabad.org article reading)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0784",
+     "relationship": "related_material",
+     "referenceLabel": "A reading of an article"
+    }
+   ],
+   "order": 104310
+  }
+ ]
+}

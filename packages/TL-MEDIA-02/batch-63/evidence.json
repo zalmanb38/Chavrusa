@@ -1,0 +1,132 @@
+[
+ {
+  "id": "TMP-M63-0001",
+  "works": [
+   {
+    "workId": "W0145",
+    "work": "Maamarei Admur Hazaken"
+   }
+  ],
+  "teacher": "Rabbi Mendel Wachter",
+  "coverage": "Part 1, 29 minutes, from August 2026. The page names the Alter Rebbe and the opening words, but not the printed volume.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M63-0002",
+  "works": [
+   {
+    "workId": "W0134",
+    "work": "Talmud Bavli: Niddah"
+   }
+  ],
+  "teacher": "Rabbi Akiva Margi",
+  "coverage": "One lesson, 21 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M63-0003",
+  "works": [
+   {
+    "workId": "W0134",
+    "work": "Talmud Bavli: Niddah"
+   }
+  ],
+  "teacher": "Rabbi Meir Shprecher",
+  "coverage": "One lesson, 41 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M63-0004",
+  "works": [
+   {
+    "workId": "W0122",
+    "work": "Talmud Bavli: Meilah"
+   }
+  ],
+  "teacher": "Rabbi Meir Shprecher",
+  "coverage": "One lesson, 49 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M63-0005",
+  "works": [
+   {
+    "workId": "W0120",
+    "work": "Talmud Bavli: Kerisos"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Ornstein",
+  "coverage": "One lesson, 20 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M63-0006",
+  "works": [
+   {
+    "workId": "W0118",
+    "work": "Talmud Bavli: Temurah"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Ornstein",
+  "coverage": "One lesson, 15 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M63-0007",
+  "works": [
+   {
+    "workId": "W0124",
+    "work": "Talmud Bavli: Tamid"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Ornstein",
+  "coverage": "One lesson, 11 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M63-0008",
+  "works": [
+   {
+    "workId": "W0784",
+    "work": "Yizkor"
+   }
+  ],
+  "teacher": "Rabbi Aryeh Lebowitz",
+  "coverage": "One lesson, 17 minutes, from May 2024.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M63-0009",
+  "works": [
+   {
+    "workId": "W0784",
+    "work": "Yizkor"
+   }
+  ],
+  "teacher": "Zalman Gordon",
+  "coverage": "One lesson, 32 minutes, from October 2022. The podcast is under the name Zalman Gordon; it is not the TorahCafe.com site.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M63-0010",
+  "works": [
+   {
+    "workId": "W0784",
+    "work": "Yizkor"
+   }
+  ],
+  "teacher": null,
+  "coverage": "A 6-minute reading from May 2021. The podcast lists two narrators, Yisroel Beenstock and Chaya Evers; the page does not say which one reads.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ }
+]
