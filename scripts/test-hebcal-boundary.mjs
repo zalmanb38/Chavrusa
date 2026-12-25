@@ -102,3 +102,12 @@ test("the BSD-2 notice for the vendored study-cycle data ships with the source a
     assert.match(text, /EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE/);
   }
 });
+
+test("the BSD-2 notice is complete: the full original @hebcal/learning 6.13.2 licence text appears in every file that carries it", () => {
+  const norm = (t) => t.replace(/(^|\n)\s*\/\/ ?/g, " ").replace(/\s+/g, " ").trim();
+  const original = norm(readFileSync(path.join(root, "scripts", "fixtures", "hebcal-learning-6.13.2-LICENSE.txt"), "utf8"));
+  assert.match(original, /SUCH DAMAGE\.$/);
+  for (const f of ["THIRD_PARTY_NOTICES.md", "src/lib/today-learning/own/learning-data.ts", "src/lib/today-learning/own/more-data.ts"]) {
+    assert.ok(norm(readFileSync(path.join(root, f), "utf8")).includes(original), `${f} carries the complete, unaltered licence text`);
+  }
+});
