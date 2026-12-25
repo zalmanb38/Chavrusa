@@ -25,8 +25,8 @@ export default async function EndorsementLetter({ item }: { item: LocalizedEndor
             className="royal-card px-6 py-8 text-[17px] leading-[1.75] sm:px-12 sm:py-12"
           >
             {letter.opening && (
-              // At the top left of the sheet, as a letter is written, whatever the page direction.
-              <p dir="ltr" className="mb-6 text-left text-[17px] font-semibold text-brass-deep">
+              // At the top right of the sheet, where Hebrew begins, whatever the page direction.
+              <p dir="ltr" className="mb-6 text-right text-[17px] font-semibold text-brass-deep">
                 <bdi lang={/[\u0590-\u05FF]/.test(letter.opening) ? "he" : undefined}>{letter.opening}</bdi>
               </p>
             )}
