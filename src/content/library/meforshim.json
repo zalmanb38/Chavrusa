@@ -1,0 +1,2664 @@
+{
+ "schema": "chavrusa-library-meforshim-1",
+ "_note": "Canonical Mefaresh identities shared by the Torah Library and the private matchmaking preferences. id = stable lowercase slug, one per Mefaresh across all works (separate works by the same author stay separate ids and share `person`). Tier comes from Sefaria category/era metadata; study aids are Steinsaltz/Kehati/Torah Temimah. `names` = commentator name as it appears in catalogue titles. `reserved` = known Mefarshim with no catalogue resources yet (never shown).",
+ "meforshim": {
+  "abarbanel": {
+   "en": "Abarbanel",
+   "he": "אברבנאל",
+   "tier": "rishonim",
+   "names": [
+    "Abarbanel"
+   ]
+  },
+  "aderet_eliyahu": {
+   "en": "Aderet Eliyahu",
+   "he": "אדרת אליהו",
+   "tier": "acharonim",
+   "names": [
+    "Aderet Eliyahu"
+   ]
+  },
+  "alon_bakhut": {
+   "en": "Alon Bakhut",
+   "he": "אלון בכות",
+   "tier": "acharonim",
+   "names": [
+    "Alon Bakhut"
+   ]
+  },
+  "alshekh": {
+   "en": "Alshekh",
+   "he": "תורת משה - אלשיך",
+   "tier": "acharonim",
+   "names": [
+    "Alshekh"
+   ]
+  },
+  "amudei_yerushalayim": {
+   "en": "Amudei Yerushalayim",
+   "he": "עמודי ירושלים",
+   "tier": "other",
+   "names": [
+    "Amudei Yerushalayim"
+   ]
+  },
+  "annotations_of_maharatz_chajes": {
+   "en": "Annotations of Maharatz Chajes",
+   "he": "חידושים ומקורים מהר״ץ חיות",
+   "tier": "acharonim",
+   "names": [
+    "Annotations of Maharatz Chajes"
+   ]
+  },
+  "annotations_of_minchat_chinukh": {
+   "en": "Annotations of Minchat Chinukh",
+   "he": "חידושים ומקורים מבעל מנחת חינוך",
+   "tier": "acharonim",
+   "names": [
+    "Annotations of Minchat Chinukh"
+   ]
+  },
+  "arukh_laner": {
+   "en": "Arukh LaNer",
+   "he": "ערוך לנר",
+   "tier": "acharonim",
+   "names": [
+    "Arukh LaNer"
+   ]
+  },
+  "ateret_zekenim": {
+   "en": "Ateret Zekenim",
+   "he": "עטרת זקנים",
+   "tier": "acharonim",
+   "names": [
+    "Ateret Zekenim"
+   ]
+  },
+  "avi_ezer": {
+   "en": "Avi Ezer",
+   "he": "אבי עזר",
+   "tier": "acharonim",
+   "names": [
+    "Avi Ezer"
+   ]
+  },
+  "avodat_hamelekh": {
+   "en": "Avodat HaMelekh",
+   "he": "עבודת המלך",
+   "tier": "acharonim",
+   "names": [
+    "Avodat HaMelekh"
+   ]
+  },
+  "ba_al_haturim": {
+   "en": "Ba'al HaTurim",
+   "he": "בעל הטורים",
+   "tier": "rishonim",
+   "names": [
+    "Ba'al HaTurim"
+   ]
+  },
+  "ba_er_hetev": {
+   "en": "Ba'er Hetev",
+   "he": "באר היטב",
+   "tier": "acharonim",
+   "names": [
+    "Ba'er Hetev"
+   ]
+  },
+  "bartenura": {
+   "en": "Bartenura",
+   "he": "ברטנורא",
+   "tier": "rishonim",
+   "names": [
+    "Bartenura"
+   ]
+  },
+  "barukh_sheamar": {
+   "en": "Barukh SheAmar",
+   "he": "ברוך שאמר",
+   "tier": "acharonim",
+   "names": [
+    "Barukh SheAmar"
+   ]
+  },
+  "batei_hanefesh": {
+   "en": "Batei HaNefesh",
+   "he": "בתי הנפש",
+   "tier": "acharonim",
+   "names": [
+    "Batei HaNefesh"
+   ]
+  },
+  "be_er_hagolah": {
+   "en": "Be'er HaGolah",
+   "he": "באר הגולה",
+   "tier": "acharonim",
+   "names": [
+    "Be'er HaGolah"
+   ]
+  },
+  "be_er_mayim_chaim": {
+   "en": "Be'er Mayim Chaim",
+   "he": "באר מים חיים",
+   "tier": "acharonim",
+   "names": [
+    "Be'er Mayim Chaim"
+   ]
+  },
+  "beit_halevi": {
+   "en": "Beit HaLevi",
+   "he": "בית הלוי",
+   "tier": "acharonim",
+   "names": [
+    "Beit HaLevi"
+   ]
+  },
+  "beit_meir": {
+   "en": "Beit Meir",
+   "he": "בית מאיר",
+   "tier": "acharonim",
+   "names": [
+    "Beit Meir"
+   ]
+  },
+  "beit_shmuel": {
+   "en": "Beit Shmuel",
+   "he": "בית שמואל",
+   "tier": "acharonim",
+   "names": [
+    "Beit Shmuel"
+   ]
+  },
+  "bekhor_shor": {
+   "en": "Bekhor Shor",
+   "he": "בכור שור",
+   "tier": "rishonim",
+   "names": [
+    "Bekhor Shor"
+   ]
+  },
+  "ben_aryeh": {
+   "en": "Ben Aryeh",
+   "he": "בן אריה",
+   "tier": "acharonim",
+   "names": [
+    "Ben Aryeh"
+   ]
+  },
+  "ben_yehoyada": {
+   "en": "Ben Yehoyada",
+   "he": "בן יהוידע",
+   "tier": "acharonim",
+   "names": [
+    "Ben Yehoyada"
+   ]
+  },
+  "benayahu": {
+   "en": "Benayahu",
+   "he": "בניהו",
+   "tier": "acharonim",
+   "names": [
+    "Benayahu"
+   ]
+  },
+  "benei_ahuvah": {
+   "en": "Benei Ahuvah",
+   "he": "בני אהובה",
+   "tier": "acharonim",
+   "names": [
+    "Benei Ahuvah"
+   ]
+  },
+  "benei_binyamin": {
+   "en": "Benei Binyamin",
+   "he": "בני בנימין",
+   "tier": "acharonim",
+   "names": [
+    "Benei Binyamin"
+   ]
+  },
+  "beur_hagra": {
+   "en": "Beur HaGra",
+   "he": "ביאור הגר״א",
+   "tier": "other",
+   "names": [
+    "Beur HaGra"
+   ]
+  },
+  "beur_haradal": {
+   "en": "Beur HaRadal",
+   "he": "ביאור הרד״ל",
+   "tier": "other",
+   "names": [
+    "Beur HaRadal"
+   ]
+  },
+  "beur_hare_em": {
+   "en": "Beur HaRe'em",
+   "he": "באור הרא״ם",
+   "tier": "acharonim",
+   "names": [
+    "Beur HaRe'em"
+   ]
+  },
+  "binah_leittim": {
+   "en": "Binah LeIttim",
+   "he": "בינה לעתים",
+   "tier": "acharonim",
+   "names": [
+    "Binah LeIttim"
+   ]
+  },
+  "birkat_avraham": {
+   "en": "Birkat Avraham",
+   "he": "ברכת אברהם",
+   "tier": "rishonim",
+   "names": [
+    "Birkat Avraham"
+   ]
+  },
+  "boaz": {
+   "en": "Boaz",
+   "he": "בועז",
+   "tier": "acharonim",
+   "names": [
+    "Boaz"
+   ]
+  },
+  "brit_moshe": {
+   "en": "Brit Moshe",
+   "he": "ברית משה",
+   "tier": "other",
+   "names": [
+    "Brit Moshe (Sefaria)"
+   ]
+  },
+  "brit_olam": {
+   "en": "Brit Olam",
+   "he": "ברית עולם",
+   "tier": "acharonim",
+   "names": [
+    "Brit Olam"
+   ]
+  },
+  "chafetz_chaim": {
+   "en": "Chafetz Chaim",
+   "he": "חפץ חיים",
+   "tier": "other",
+   "names": [
+    "Chafetz Chaim"
+   ]
+  },
+  "chatam_sofer": {
+   "en": "Chatam Sofer",
+   "he": "חתם סופר",
+   "tier": "acharonim",
+   "names": [
+    "Chatam Sofer"
+   ]
+  },
+  "chavatzelet_hasharon": {
+   "en": "Chavatzelet HaSharon",
+   "he": "חבצלת השרון",
+   "tier": "acharonim",
+   "names": [
+    "Chavatzelet HaSharon"
+   ]
+  },
+  "chelkat_mechokek": {
+   "en": "Chelkat Mechokek",
+   "he": "חלקת מחוקק",
+   "tier": "acharonim",
+   "names": [
+    "Chelkat Mechokek"
+   ]
+  },
+  "chemdat_yamim": {
+   "en": "Chemdat Yamim",
+   "he": "חמדת ימים",
+   "tier": "acharonim",
+   "names": [
+    "Chemdat Yamim"
+   ]
+  },
+  "cheshek_shlomo": {
+   "en": "Cheshek Shlomo",
+   "he": "חשק שלמה",
+   "tier": "acharonim",
+   "names": [
+    "Cheshek Shlomo"
+   ]
+  },
+  "chiddushei_hara_ah": {
+   "en": "Chiddushei HaRa'ah",
+   "he": "רא״ה",
+   "tier": "rishonim",
+   "names": [
+    "Chiddushei HaRa'ah"
+   ]
+  },
+  "chiddushei_harambam": {
+   "en": "Chiddushei HaRambam",
+   "he": "חידושי הרמב״ם",
+   "tier": "rishonim",
+   "names": [
+    "Chiddushei HaRambam"
+   ]
+  },
+  "chiddushei_harim": {
+   "en": "Chiddushei HaRim",
+   "he": "חידושי הרי״מ",
+   "tier": "acharonim",
+   "names": [
+    "Chiddushei HaRim"
+   ]
+  },
+  "chiddushei_rabbi_akiva_eiger": {
+   "en": "Chiddushei Rabbi Akiva Eiger",
+   "he": "חידושי רבי עקיבא איגר",
+   "tier": "acharonim",
+   "names": [
+    "Chiddushei Rabbi Akiva Eiger"
+   ]
+  },
+  "chiddushei_ramban": {
+   "en": "Chiddushei Ramban",
+   "he": "חידושי רמב״ן",
+   "tier": "rishonim",
+   "names": [
+    "Chiddushei Ramban"
+   ]
+  },
+  "chiddushei_ridbaz": {
+   "en": "Chiddushei Ridbaz",
+   "he": "חידושי רידב״ז",
+   "tier": "other",
+   "names": [
+    "Chiddushei Ridbaz"
+   ]
+  },
+  "chidushei_agadot": {
+   "en": "Chidushei Agadot",
+   "he": "חידושי אגדות",
+   "tier": "acharonim",
+   "person": "maharsha",
+   "names": [
+    "Chidushei Agadot"
+   ]
+  },
+  "chidushei_chatam_sofer": {
+   "en": "Chidushei Chatam Sofer",
+   "he": "חידושי חתם סופר",
+   "tier": "acharonim",
+   "names": [
+    "Chidushei Chatam Sofer"
+   ]
+  },
+  "chidushei_halachot": {
+   "en": "Chidushei Halachot",
+   "he": "חדושי הלכות",
+   "tier": "acharonim",
+   "person": "maharsha",
+   "names": [
+    "Chidushei Halachot"
+   ]
+  },
+  "chidushei_mayim_chayim": {
+   "en": "Chidushei Mayim Chayim",
+   "he": "חידושי מים חיים",
+   "tier": "acharonim",
+   "names": [
+    "Chidushei Mayim Chayim"
+   ]
+  },
+  "chidushei_rabbi_eliyahu_of_greiditz": {
+   "en": "Chidushei Rabbi Eliyahu of Greiditz",
+   "he": "חידושי מהר״א גריידץ",
+   "tier": "other",
+   "names": [
+    "Chidushei Rabbi Eliyahu of Greiditz"
+   ]
+  },
+  "chidushim_of_machaneh_ephraim": {
+   "en": "Chidushim of Machaneh Ephraim",
+   "he": "חידושים מהגאון בעל מחנה אפרים",
+   "tier": "acharonim",
+   "names": [
+    "Chidushim of Machaneh Ephraim"
+   ]
+  },
+  "chokhmat_shlomo": {
+   "en": "Chokhmat Shlomo",
+   "he": "חכמת שלמה",
+   "tier": "acharonim",
+   "names": [
+    "Chokhmat Shlomo"
+   ]
+  },
+  "chomat_anakh": {
+   "en": "Chomat Anakh",
+   "he": "חומת אנך",
+   "tier": "acharonim",
+   "names": [
+    "Chomat Anakh"
+   ]
+  },
+  "commentary_of_mahari_kurkus_and_radbaz": {
+   "en": "Commentary of Mahari Kurkus and Radbaz",
+   "he": "באורי מהר״י קורקוס והרדב״ז",
+   "tier": "acharonim",
+   "names": [
+    "Commentary of Mahari Kurkus and Radbaz"
+   ]
+  },
+  "commentary_of_ritva": {
+   "en": "Commentary of Ritva",
+   "he": "ביאור הריטב״א",
+   "tier": "rishonim",
+   "names": [
+    "Commentary of Ritva"
+   ]
+  },
+  "commentary_of_the_rosh": {
+   "en": "Commentary of the Rosh",
+   "he": "פירוש הרא״ש",
+   "tier": "rishonim",
+   "names": [
+    "Commentary of the Rosh"
+   ]
+  },
+  "crescas": {
+   "en": "Crescas",
+   "he": "קרשקש",
+   "tier": "rishonim",
+   "names": [
+    "Crescas"
+   ]
+  },
+  "da_at_zekenim": {
+   "en": "Da'at Zekenim",
+   "he": "דעת זקנים",
+   "tier": "rishonim",
+   "names": [
+    "Da'at Zekenim"
+   ]
+  },
+  "derekh_chayyim": {
+   "en": "Derekh Chayyim",
+   "he": "דרך חיים",
+   "tier": "acharonim",
+   "names": [
+    "Derekh Chayyim"
+   ]
+  },
+  "devarim_nichumim": {
+   "en": "Devarim Nichumim",
+   "he": "דברים ניחומים",
+   "tier": "acharonim",
+   "names": [
+    "Devarim Nichumim"
+   ]
+  },
+  "devarim_tovim": {
+   "en": "Devarim Tovim",
+   "he": "דברים טובים",
+   "tier": "acharonim",
+   "names": [
+    "Devarim Tovim"
+   ]
+  },
+  "divrei_david": {
+   "en": "Divrei David",
+   "he": "דברי דוד",
+   "tier": "acharonim",
+   "names": [
+    "Divrei David"
+   ]
+  },
+  "divrei_negidim": {
+   "en": "Divrei Negidim",
+   "he": "דברי נגידים",
+   "tier": "acharonim",
+   "names": [
+    "Divrei Negidim"
+   ]
+  },
+  "divrei_shaul_edut_beyosef": {
+   "en": "Divrei Shaul Edut BeYosef",
+   "he": "דברי שאול - עדות ביוסף",
+   "tier": "acharonim",
+   "names": [
+    "Divrei Shaul Edut BeYosef"
+   ]
+  },
+  "divrei_yirmiyahu": {
+   "en": "Divrei Yirmiyahu",
+   "he": "דברי ירמיהו",
+   "tier": "acharonim",
+   "names": [
+    "Divrei Yirmiyahu"
+   ]
+  },
+  "divrey_chamudot": {
+   "en": "Divrey Chamudot",
+   "he": "דברי חמודות",
+   "tier": "rishonim",
+   "names": [
+    "Divrey Chamudot"
+   ]
+  },
+  "dor_revi_i": {
+   "en": "Dor Revi'i",
+   "he": "דור רביעי",
+   "tier": "acharonim",
+   "names": [
+    "Dor Revi'i"
+   ]
+  },
+  "efodi": {
+   "en": "Efodi",
+   "he": "אפודי",
+   "tier": "rishonim",
+   "names": [
+    "Efodi"
+   ]
+  },
+  "ein_yosef": {
+   "en": "Ein Yosef",
+   "he": "עין יוסף",
+   "tier": "other",
+   "names": [
+    "Ein Yosef"
+   ]
+  },
+  "einei_moshe": {
+   "en": "Einei Moshe",
+   "he": "עיני משה",
+   "tier": "acharonim",
+   "names": [
+    "Einei Moshe"
+   ]
+  },
+  "eliyah_rabbah": {
+   "en": "Eliyah Rabbah",
+   "he": "אליה רבה",
+   "tier": "acharonim",
+   "names": [
+    "Eliyah Rabbah"
+   ]
+  },
+  "eliyahu_rabbah": {
+   "en": "Eliyahu Rabbah",
+   "he": "אליהו רבא",
+   "tier": "acharonim",
+   "names": [
+    "Eliyahu Rabbah"
+   ]
+  },
+  "ephod_bad": {
+   "en": "Ephod Bad",
+   "he": "אפוד בד",
+   "tier": "acharonim",
+   "names": [
+    "Ephod Bad"
+   ]
+  },
+  "eshel_avraham": {
+   "en": "Eshel Avraham",
+   "he": "אשל אברהם",
+   "tier": "acharonim",
+   "names": [
+    "Eshel Avraham"
+   ]
+  },
+  "eshkol_hakofer": {
+   "en": "Eshkol HaKofer",
+   "he": "אשכול הכופר",
+   "tier": "rishonim",
+   "names": [
+    "Eshkol HaKofer"
+   ]
+  },
+  "even_ha_azel": {
+   "en": "Even Ha'azel",
+   "he": "אבן האזל",
+   "tier": "acharonim",
+   "names": [
+    "Even Ha'azel"
+   ]
+  },
+  "ezra_ben_solomon": {
+   "en": "Ezra ben Solomon",
+   "he": "עזרא בן שלמה",
+   "tier": "rishonim",
+   "names": [
+    "Ezra ben Solomon"
+   ]
+  },
+  "footnotes": {
+   "en": "Footnotes",
+   "he": "הערות שוליים",
+   "tier": "acharonim",
+   "names": [
+    "Footnotes"
+   ]
+  },
+  "geulat_olam": {
+   "en": "Geulat Olam",
+   "he": "גאולת עולם",
+   "tier": "acharonim",
+   "names": [
+    "Geulat Olam"
+   ]
+  },
+  "gevurat_ari": {
+   "en": "Gevurat Ari",
+   "he": "גבורת ארי",
+   "tier": "acharonim",
+   "names": [
+    "Gevurat Ari"
+   ]
+  },
+  "gilyon_hashas": {
+   "en": "Gilyon HaShas",
+   "he": "גליון הש״ס",
+   "tier": "acharonim",
+   "names": [
+    "Gilyon HaShas"
+   ]
+  },
+  "gra": {
+   "en": "Gra",
+   "he": "גר״א",
+   "tier": "acharonim",
+   "names": [
+    "Gra"
+   ]
+  },
+  "gur_aryeh": {
+   "en": "Gur Aryeh",
+   "he": "גור אריה",
+   "tier": "acharonim",
+   "names": [
+    "Gur Aryeh"
+   ]
+  },
+  "hagra": {
+   "en": "HaGra",
+   "he": "פירוש הגר״א",
+   "tier": "acharonim",
+   "names": [
+    "HaGra"
+   ]
+  },
+  "haktav_vehakabalah": {
+   "en": "HaKtav VeHaKabalah",
+   "he": "הכתב והקבלה",
+   "tier": "acharonim",
+   "names": [
+    "HaKtav VeHaKabalah"
+   ]
+  },
+  "hamaor_hakatan": {
+   "en": "HaMaor HaKatan",
+   "he": "המאור הקטן",
+   "tier": "rishonim",
+   "names": [
+    "HaMaor HaKatan"
+   ]
+  },
+  "haamek_davar": {
+   "en": "Haamek Davar",
+   "he": "העמק דבר",
+   "tier": "acharonim",
+   "names": [
+    "Haamek Davar"
+   ]
+  },
+  "hadar_zekenim": {
+   "en": "Hadar Zekenim",
+   "he": "הדר זקנים",
+   "tier": "rishonim",
+   "names": [
+    "Hadar Zekenim"
+   ]
+  },
+  "haflaah": {
+   "en": "Haflaah",
+   "he": "הפלאה",
+   "tier": "acharonim",
+   "names": [
+    "Haflaah"
+   ]
+  },
+  "haggahot_imrei_barukh": {
+   "en": "Haggahot Imrei Barukh",
+   "he": "הגהות אמרי ברוך",
+   "tier": "acharonim",
+   "names": [
+    "Haggahot Imrei Barukh"
+   ]
+  },
+  "haggahot_kevod_melakhim": {
+   "en": "Haggahot Kevod Melakhim",
+   "he": "הגהות כבוד מלכים",
+   "tier": "acharonim",
+   "names": [
+    "Haggahot Kevod Melakhim"
+   ]
+  },
+  "haggahot_rado": {
+   "en": "Haggahot RaDO",
+   "he": "הגהות רד״א",
+   "tier": "other",
+   "names": [
+    "Haggahot RaDO"
+   ]
+  },
+  "haggahot_rabbi_menachem_di_lonzano": {
+   "en": "Haggahot Rabbi Menachem di Lonzano",
+   "he": "הגהות מהר״ם די לונזאנו",
+   "tier": "other",
+   "names": [
+    "Haggahot Rabbi Menachem di Lonzano"
+   ]
+  },
+  "haggahot_ya_avetz": {
+   "en": "Haggahot Ya'avetz",
+   "he": "הגהות יעב״ץ",
+   "tier": "acharonim",
+   "names": [
+    "Haggahot Ya'avetz"
+   ]
+  },
+  "haggahot_yafem": {
+   "en": "Haggahot YaFeM",
+   "he": "הגהות יפ״מ",
+   "tier": "other",
+   "names": [
+    "Haggahot YaFeM"
+   ]
+  },
+  "har_hamoriyah": {
+   "en": "Har HaMoriyah",
+   "he": "הר המוריה",
+   "tier": "acharonim",
+   "names": [
+    "Har HaMoriyah"
+   ]
+  },
+  "harchev_davar": {
+   "en": "Harchev Davar",
+   "he": "הרחב דבר",
+   "tier": "acharonim",
+   "names": [
+    "Harchev Davar"
+   ]
+  },
+  "raavad": {
+   "en": "Hasagot HaRa'avad",
+   "he": "השגות הראב״ד",
+   "tier": "rishonim",
+   "names": [
+    "Hasagot HaRa'avad"
+   ]
+  },
+  "hasagot_haramban": {
+   "en": "Hasagot HaRamban",
+   "he": "השגות הרמב״ן",
+   "tier": "rishonim",
+   "names": [
+    "Hasagot HaRamban"
+   ]
+  },
+  "hilkhot_haramban": {
+   "en": "Hilkhot HaRamban",
+   "he": "הלכות הרמב״ן",
+   "tier": "rishonim",
+   "names": [
+    "Hilkhot HaRamban"
+   ]
+  },
+  "hon_ashir": {
+   "en": "Hon Ashir",
+   "he": "הון עשיר",
+   "tier": "acharonim",
+   "names": [
+    "Hon Ashir"
+   ]
+  },
+  "ibn_ezra": {
+   "en": "Ibn Ezra",
+   "he": "אבן עזרא",
+   "tier": "rishonim",
+   "names": [
+    "Ibn Ezra"
+   ]
+  },
+  "ibn_ezra_hakatzar": {
+   "en": "Ibn Ezra HaKatzar",
+   "he": "אבן עזרא",
+   "tier": "rishonim",
+   "names": [
+    "Ibn Ezra HaKatzar"
+   ]
+  },
+  "iggeret_shmuel": {
+   "en": "Iggeret Shmuel",
+   "he": "אגרת שמואל",
+   "tier": "acharonim",
+   "names": [
+    "Iggeret Shmuel"
+   ]
+  },
+  "ikar_tosafot_yom_tov": {
+   "en": "Ikar Tosafot Yom Tov",
+   "he": "עיקר תוספות יום טוב",
+   "tier": "acharonim",
+   "names": [
+    "Ikar Tosafot Yom Tov"
+   ]
+  },
+  "immanuel_of_rome": {
+   "en": "Immanuel of Rome",
+   "he": "עמנואל הרומי",
+   "tier": "rishonim",
+   "names": [
+    "Immanuel of Rome"
+   ]
+  },
+  "imrei_da_at": {
+   "en": "Imrei Da'at",
+   "he": "אמרי דעת",
+   "tier": "rishonim",
+   "names": [
+    "Imrei Da'at"
+   ]
+  },
+  "imrei_yosher": {
+   "en": "Imrei Yosher",
+   "he": "אמרי יושר",
+   "tier": "acharonim",
+   "names": [
+    "Imrei Yosher"
+   ]
+  },
+  "joseph_ibn_yahya": {
+   "en": "Joseph ibn Yahya",
+   "he": "יוסף אבן יחיא",
+   "tier": "rishonim",
+   "names": [
+    "Joseph ibn Yahya"
+   ]
+  },
+  "kehati": {
+   "en": "Kehati",
+   "he": "קהתי",
+   "tier": "studyAid",
+   "names": [
+    "Kehati"
+   ]
+  },
+  "keli_chemdah": {
+   "en": "Keli Chemdah",
+   "he": "כלי חמדה",
+   "tier": "acharonim",
+   "names": [
+    "Keli Chemdah"
+   ]
+  },
+  "kereti": {
+   "en": "Kereti",
+   "he": "כרתי",
+   "tier": "acharonim",
+   "names": [
+    "Kereti"
+   ]
+  },
+  "kessef_hakodashim": {
+   "en": "Kessef HaKodashim",
+   "he": "כסף הקדשים",
+   "tier": "acharonim",
+   "names": [
+    "Kessef HaKodashim"
+   ]
+  },
+  "kesef_mishneh": {
+   "en": "Kessef Mishneh",
+   "he": "כסף משנה",
+   "tier": "acharonim",
+   "names": [
+    "Kessef Mishneh"
+   ]
+  },
+  "ketem_paz": {
+   "en": "Ketem Paz",
+   "he": "כתם פז",
+   "tier": "rishonim",
+   "names": [
+    "Ketem Paz"
+   ]
+  },
+  "ketzot_hachoshen": {
+   "en": "Ketzot HaChoshen",
+   "he": "קצות החושן",
+   "tier": "acharonim",
+   "names": [
+    "Ketzot HaChoshen"
+   ]
+  },
+  "kikar_laaden": {
+   "en": "Kikar LaAden",
+   "he": "ככר לאדן",
+   "tier": "other",
+   "names": [
+    "Kikar LaAden"
+   ]
+  },
+  "kimcha_davshuna": {
+   "en": "Kimcha Davshuna",
+   "he": "קמחא דאבישונא",
+   "tier": "acharonim",
+   "names": [
+    "Kimcha Davshuna"
+   ]
+  },
+  "kiryat_sefer": {
+   "en": "Kiryat Sefer",
+   "he": "קרית ספר",
+   "tier": "acharonim",
+   "names": [
+    "Kiryat Sefer"
+   ]
+  },
+  "kitzur_ba_al_haturim": {
+   "en": "Kitzur Ba'al HaTurim",
+   "he": "קיצור בעל הטורים",
+   "tier": "rishonim",
+   "names": [
+    "Kitzur Ba'al HaTurim"
+   ]
+  },
+  "kli_yakar": {
+   "en": "Kli Yakar",
+   "he": "כלי יקר",
+   "tier": "acharonim",
+   "names": [
+    "Kli Yakar"
+   ]
+  },
+  "korban_haedah": {
+   "en": "Korban HaEdah",
+   "he": "קרבן העדה",
+   "tier": "other",
+   "names": [
+    "Korban HaEdah"
+   ]
+  },
+  "korban_netanel": {
+   "en": "Korban Netanel",
+   "he": "קרבן נתנאל",
+   "tier": "rishonim",
+   "names": [
+    "Korban Netanel"
+   ]
+  },
+  "kos_eliyahu": {
+   "en": "Kos Eliyahu",
+   "he": "כוס אליהו",
+   "tier": "acharonim",
+   "names": [
+    "Kos Eliyahu"
+   ]
+  },
+  "kovetz_al_yad_hachazakah": {
+   "en": "Kovetz Al Yad HaChazakah",
+   "he": "קובץ",
+   "tier": "acharonim",
+   "names": [
+    "Kovetz Al Yad HaChazakah"
+   ]
+  },
+  "lechem_dim_ah": {
+   "en": "Lechem Dim'ah",
+   "he": "לחם דמעה",
+   "tier": "acharonim",
+   "names": [
+    "Lechem Dim'ah"
+   ]
+  },
+  "lechem_mishneh": {
+   "en": "Lechem Mishneh",
+   "he": "לחם משנה",
+   "tier": "other",
+   "names": [
+    "Lechem Mishneh"
+   ]
+  },
+  "lechem_shamayim": {
+   "en": "Lechem Shamayim",
+   "he": "לחם שמים",
+   "tier": "acharonim",
+   "names": [
+    "Lechem Shamayim"
+   ]
+  },
+  "lev_shalem": {
+   "en": "Lev Shalem",
+   "he": "לב שלם",
+   "tier": "acharonim",
+   "names": [
+    "Lev Shalem"
+   ]
+  },
+  "levush_haorah": {
+   "en": "Levush HaOrah",
+   "he": "לבוש האורה",
+   "tier": "acharonim",
+   "names": [
+    "Levush HaOrah"
+   ]
+  },
+  "ma_asai_lamelekh": {
+   "en": "Ma'asai LaMelekh",
+   "he": "מעשי למלך",
+   "tier": "acharonim",
+   "names": [
+    "Ma'asai LaMelekh"
+   ]
+  },
+  "maadaney_yom_tov": {
+   "en": "Maadaney Yom Tov",
+   "he": "מעדני יום טוב",
+   "tier": "rishonim",
+   "names": [
+    "Maadaney Yom Tov"
+   ]
+  },
+  "maaseh_nissim": {
+   "en": "Maaseh Nissim",
+   "he": "מעשה ניסים",
+   "tier": "acharonim",
+   "names": [
+    "Maaseh Nissim"
+   ]
+  },
+  "maaseh_rokeach": {
+   "en": "Maaseh Rokeach",
+   "he": "מעשה רקח",
+   "tier": "acharonim",
+   "names": [
+    "Maaseh Rokeach"
+   ]
+  },
+  "machatzit_hashekel": {
+   "en": "Machatzit HaShekel",
+   "he": "מחצית השקל",
+   "tier": "acharonim",
+   "names": [
+    "Machatzit HaShekel"
+   ]
+  },
+  "magen_avot": {
+   "en": "Magen Avot",
+   "he": "מגן",
+   "tier": "rishonim",
+   "names": [
+    "Magen Avot"
+   ]
+  },
+  "maggid_mishneh": {
+   "en": "Maggid Mishneh",
+   "he": "מגיד משנה",
+   "tier": "rishonim",
+   "names": [
+    "Maggid Mishneh"
+   ]
+  },
+  "maharam": {
+   "en": "Maharam",
+   "he": "מהר״ם",
+   "tier": "acharonim",
+   "names": [
+    "Maharam"
+   ]
+  },
+  "maharam_schiff": {
+   "en": "Maharam Schiff",
+   "he": "מהר״ם שיף",
+   "tier": "acharonim",
+   "names": [
+    "Maharam Schiff"
+   ]
+  },
+  "maharam_of_padua": {
+   "en": "Maharam of Padua",
+   "he": "הגהות מהר״ם פדווא",
+   "tier": "acharonim",
+   "names": [
+    "Maharam of Padua"
+   ]
+  },
+  "malbim": {
+   "en": "Malbim",
+   "he": "מלבי״ם",
+   "tier": "acharonim",
+   "names": [
+    "Malbim"
+   ]
+  },
+  "malbim_beur_hamilot": {
+   "en": "Malbim Beur Hamilot",
+   "he": "מלבי״ם באור המילות",
+   "tier": "acharonim",
+   "names": [
+    "Malbim Beur Hamilot"
+   ]
+  },
+  "marbeh_lesaper": {
+   "en": "Marbeh Lesaper",
+   "he": "מרבה לספר",
+   "tier": "acharonim",
+   "names": [
+    "Marbeh Lesaper"
+   ]
+  },
+  "mareh_hapanim": {
+   "en": "Mareh HaPanim",
+   "he": "מראה הפנים",
+   "tier": "other",
+   "names": [
+    "Mareh HaPanim"
+   ]
+  },
+  "marit_haayin": {
+   "en": "Marit HaAyin",
+   "he": "מראית העין",
+   "tier": "acharonim",
+   "names": [
+    "Marit HaAyin"
+   ]
+  },
+  "marot_hatzoveot": {
+   "en": "Marot HaTzoveot",
+   "he": "מראות הצובאות",
+   "tier": "acharonim",
+   "names": [
+    "Marot HaTzoveot"
+   ]
+  },
+  "marpeh_la_nefesh": {
+   "en": "Marpeh la'Nefesh",
+   "he": "מרפא לנפש",
+   "tier": "rishonim",
+   "names": [
+    "Marpeh la'Nefesh"
+   ]
+  },
+  "masat_moshe": {
+   "en": "Masat Moshe",
+   "he": "משאת משה",
+   "tier": "acharonim",
+   "names": [
+    "Masat Moshe"
+   ]
+  },
+  "maskil_ledavid": {
+   "en": "Maskil LeDavid",
+   "he": "משכיל לדוד",
+   "tier": "acharonim",
+   "names": [
+    "Maskil LeDavid"
+   ]
+  },
+  "mateh_yehonatan": {
+   "en": "Mateh Yehonatan",
+   "he": "מטה יהונתן",
+   "tier": "acharonim",
+   "names": [
+    "Mateh Yehonatan"
+   ]
+  },
+  "me_irat_einayim": {
+   "en": "Me'irat Einayim",
+   "he": "מאירת עיניים",
+   "tier": "acharonim",
+   "names": [
+    "Me'irat Einayim"
+   ]
+  },
+  "mefaresh": {
+   "en": "Mefaresh",
+   "he": "מפרש",
+   "tier": "rishonim",
+   "names": [
+    "Mefaresh"
+   ]
+  },
+  "megalleh_amukkot": {
+   "en": "Megalleh Amukkot",
+   "he": "מגלה עמוקות",
+   "tier": "acharonim",
+   "names": [
+    "Megalleh Amukkot"
+   ]
+  },
+  "megillat_setarim": {
+   "en": "Megillat Setarim",
+   "he": "מגילת סתרים",
+   "tier": "acharonim",
+   "names": [
+    "Megillat Setarim"
+   ]
+  },
+  "meir_ayin": {
+   "en": "Meir Ayin",
+   "he": "מאיר עין",
+   "tier": "acharonim",
+   "names": [
+    "Meir Ayin"
+   ]
+  },
+  "meiri": {
+   "en": "Meiri",
+   "he": "מאירי",
+   "tier": "rishonim",
+   "names": [
+    "Meiri"
+   ]
+  },
+  "mekhir_yayin": {
+   "en": "Mekhir Yayin",
+   "he": "מחיר יין",
+   "tier": "acharonim",
+   "names": [
+    "Mekhir Yayin"
+   ]
+  },
+  "mekorei_harambam_lerashash": {
+   "en": "Mekorei HaRambam LeRashash",
+   "he": "מקורי הרמב״ם לרש״ש",
+   "tier": "acharonim",
+   "names": [
+    "Mekorei HaRambam LeRashash"
+   ]
+  },
+  "melekhet_shelomoh": {
+   "en": "Melekhet Shelomoh",
+   "he": "מלאכת שלמה",
+   "tier": "acharonim",
+   "names": [
+    "Melekhet Shelomoh"
+   ]
+  },
+  "menot_halevi": {
+   "en": "Menot HaLevi",
+   "he": "מנות הלוי",
+   "tier": "acharonim",
+   "names": [
+    "Menot HaLevi"
+   ]
+  },
+  "metzudat_david": {
+   "en": "Metzudat David",
+   "he": "מצודת דוד",
+   "tier": "acharonim",
+   "names": [
+    "Metzudat David"
+   ]
+  },
+  "metzudat_zion": {
+   "en": "Metzudat Zion",
+   "he": "מצודת ציון",
+   "tier": "acharonim",
+   "names": [
+    "Metzudat Zion"
+   ]
+  },
+  "midrash_bechiddush": {
+   "en": "Midrash BeChiddush",
+   "he": "מדרש בחדוש",
+   "tier": "other",
+   "names": [
+    "Midrash BeChiddush"
+   ]
+  },
+  "midrash_shmuel": {
+   "en": "Midrash Shmuel",
+   "he": "מדרש שמואל",
+   "tier": "acharonim",
+   "names": [
+    "Midrash Shmuel"
+   ]
+  },
+  "migdal_oz": {
+   "en": "Migdal Oz",
+   "he": "מגדל עוז",
+   "tier": "rishonim",
+   "names": [
+    "Migdal Oz"
+   ]
+  },
+  "mikdash_melekh": {
+   "en": "Mikdash Melekh",
+   "he": "מקדש מלך",
+   "tier": "acharonim",
+   "names": [
+    "Mikdash Melekh"
+   ]
+  },
+  "mikdash_melekh_ramaz_commentary": {
+   "en": "Mikdash Melekh, RaMaZ Commentary",
+   "he": "מקדש מלך, פירוש הרמ״ז",
+   "tier": "other",
+   "names": [
+    "Mikdash Melekh, RaMaZ Commentary"
+   ]
+  },
+  "minchat_ani": {
+   "en": "Minchat Ani",
+   "he": "מנחת עני",
+   "tier": "acharonim",
+   "names": [
+    "Minchat Ani"
+   ]
+  },
+  "minchat_chinukh": {
+   "en": "Minchat Chinukh",
+   "he": "מנחת חינוך",
+   "tier": "other",
+   "names": [
+    "Minchat Chinukh (Sefaria)"
+   ]
+  },
+  "minchat_shai": {
+   "en": "Minchat Shai",
+   "he": "מנחת שי",
+   "tier": "rishonim",
+   "names": [
+    "Minchat Shai"
+   ]
+  },
+  "minei_targuma": {
+   "en": "Minei Targuma",
+   "he": "מיני תרגומא",
+   "tier": "acharonim",
+   "names": [
+    "Minei Targuma"
+   ]
+  },
+  "mishneh_lamelech": {
+   "en": "Mishneh LaMelech",
+   "he": "משנה למלך",
+   "tier": "acharonim",
+   "names": [
+    "Mishneh LaMelech"
+   ]
+  },
+  "mizrachi": {
+   "en": "Mizrachi",
+   "he": "מזרחי",
+   "tier": "acharonim",
+   "names": [
+    "Mizrachi"
+   ]
+  },
+  "mordechai": {
+   "en": "Mordechai",
+   "he": "מרדכי",
+   "tier": "rishonim",
+   "names": [
+    "Mordechai"
+   ]
+  },
+  "motar_kinnim": {
+   "en": "Motar Kinnim",
+   "he": "מותר קנים",
+   "tier": "acharonim",
+   "names": [
+    "Motar Kinnim"
+   ]
+  },
+  "nachal_eitan": {
+   "en": "Nachal Eitan",
+   "he": "נחל איתן",
+   "tier": "acharonim",
+   "names": [
+    "Nachal Eitan"
+   ]
+  },
+  "nachal_eshkol": {
+   "en": "Nachal Eshkol",
+   "he": "נחל אשכול",
+   "tier": "acharonim",
+   "names": [
+    "Nachal Eshkol"
+   ]
+  },
+  "nachal_kedumim": {
+   "en": "Nachal Kedumim",
+   "he": "נחל קדומים",
+   "tier": "acharonim",
+   "names": [
+    "Nachal Kedumim"
+   ]
+  },
+  "nachalat_ya_akov": {
+   "en": "Nachalat Ya'akov",
+   "he": "נחלת יעקב",
+   "tier": "acharonim",
+   "names": [
+    "Nachalat Ya'akov"
+   ]
+  },
+  "naftali_seva_ratzon": {
+   "en": "Naftali Seva Ratzon",
+   "he": "נפתלי שבע רצון",
+   "tier": "acharonim",
+   "names": [
+    "Naftali Seva Ratzon"
+   ]
+  },
+  "narboni": {
+   "en": "Narboni",
+   "he": "נרבוני",
+   "tier": "rishonim",
+   "names": [
+    "Narboni"
+   ]
+  },
+  "nefesh_david": {
+   "en": "Nefesh David",
+   "he": "נפש דוד",
+   "tier": "other",
+   "names": [
+    "Nefesh David"
+   ]
+  },
+  "nekudot_hakesef": {
+   "en": "Nekudot HaKesef",
+   "he": "נקודות הכסף",
+   "tier": "acharonim",
+   "names": [
+    "Nekudot HaKesef"
+   ]
+  },
+  "netinah_lager": {
+   "en": "Netinah LaGer",
+   "he": "נתינה לגר",
+   "tier": "acharonim",
+   "names": [
+    "Netinah LaGer"
+   ]
+  },
+  "netiv_chayim": {
+   "en": "Netiv Chayim",
+   "he": "נתיב חיים",
+   "tier": "acharonim",
+   "names": [
+    "Netiv Chayim"
+   ]
+  },
+  "netiv_chesed": {
+   "en": "Netiv Chesed",
+   "he": "נתיב חסד",
+   "tier": "other",
+   "names": [
+    "Netiv Chesed"
+   ]
+  },
+  "netivot_hamishpat_beurim": {
+   "en": "Netivot HaMishpat, Beurim",
+   "he": "נתיבות המשפט, ביאורים",
+   "tier": "acharonim",
+   "names": [
+    "Netivot HaMishpat, Beurim"
+   ]
+  },
+  "netivot_hamishpat_hidushim": {
+   "en": "Netivot HaMishpat, Hidushim",
+   "he": "נתיבות המשפט, חידושים",
+   "tier": "acharonim",
+   "names": [
+    "Netivot HaMishpat, Hidushim"
+   ]
+  },
+  "noam_yerushalmi": {
+   "en": "Noam Yerushalmi",
+   "he": "נועם ירושלמי",
+   "tier": "other",
+   "names": [
+    "Noam Yerushalmi"
+   ]
+  },
+  "notes_and_corrections": {
+   "en": "Notes and Corrections",
+   "he": "הערות ותיקונים",
+   "tier": "acharonim",
+   "names": [
+    "Notes and Corrections"
+   ]
+  },
+  "notes_by_rabbi_yehoshua_hartman": {
+   "en": "Notes by Rabbi Yehoshua Hartman",
+   "he": "פירושים והערות מהרב יהושע הרטמן",
+   "tier": "acharonim",
+   "names": [
+    "Notes by Rabbi Yehoshua Hartman"
+   ]
+  },
+  "od_yosef_chai_derashot": {
+   "en": "Od Yosef Chai; Derashot",
+   "he": "עוד יוסף חי; דרשות",
+   "tier": "acharonim",
+   "names": [
+    "Od Yosef Chai; Derashot"
+   ]
+  },
+  "ohel_ya_akov": {
+   "en": "Ohel Ya'akov",
+   "he": "אהל יעקב",
+   "tier": "acharonim",
+   "names": [
+    "Ohel Ya'akov"
+   ]
+  },
+  "ohr_chadash": {
+   "en": "Ohr Chadash",
+   "he": "אור חדש",
+   "tier": "acharonim",
+   "names": [
+    "Ohr Chadash"
+   ]
+  },
+  "ohr_hachammah": {
+   "en": "Ohr HaChammah",
+   "he": "אור החמה",
+   "tier": "acharonim",
+   "names": [
+    "Ohr HaChammah"
+   ]
+  },
+  "ohr_sameach": {
+   "en": "Ohr Sameach",
+   "he": "אור שמח",
+   "tier": "acharonim",
+   "names": [
+    "Ohr Sameach"
+   ]
+  },
+  "ohr_hachaim": {
+   "en": "Or HaChaim",
+   "he": "אור החיים",
+   "tier": "acharonim",
+   "names": [
+    "Or HaChaim"
+   ]
+  },
+  "palgei_mayim": {
+   "en": "Palgei Mayim",
+   "he": "פלגי מים",
+   "tier": "acharonim",
+   "names": [
+    "Palgei Mayim"
+   ]
+  },
+  "par_echad": {
+   "en": "Par Echad",
+   "he": "פר אחד",
+   "tier": "other",
+   "names": [
+    "Par Echad"
+   ]
+  },
+  "pardes_yosef": {
+   "en": "Pardes Yosef",
+   "he": "פרדס יוסף",
+   "tier": "acharonim",
+   "names": [
+    "Pardes Yosef"
+   ]
+  },
+  "pat_lechem": {
+   "en": "Pat Lechem",
+   "he": "פת לחם",
+   "tier": "rishonim",
+   "names": [
+    "Pat Lechem"
+   ]
+  },
+  "peh_echad": {
+   "en": "Peh Echad",
+   "he": "פה אחד",
+   "tier": "acharonim",
+   "names": [
+    "Peh Echad"
+   ]
+  },
+  "peirush": {
+   "en": "Peirush",
+   "he": "פירוש",
+   "tier": "other",
+   "names": [
+    "Peirush"
+   ]
+  },
+  "peleti": {
+   "en": "Peleti",
+   "he": "פלתי",
+   "tier": "acharonim",
+   "names": [
+    "Peleti"
+   ]
+  },
+  "penei_david": {
+   "en": "Penei David",
+   "he": "פני דוד",
+   "tier": "acharonim",
+   "names": [
+    "Penei David"
+   ]
+  },
+  "penei_moshe": {
+   "en": "Penei Moshe",
+   "he": "פני משה",
+   "tier": "other",
+   "names": [
+    "Penei Moshe"
+   ]
+  },
+  "pnei_yehoshua": {
+   "en": "Penei Yehoshua",
+   "he": "פני יהושע",
+   "tier": "acharonim",
+   "names": [
+    "Penei Yehoshua"
+   ]
+  },
+  "peri_chadash": {
+   "en": "Peri Chadash",
+   "he": "פרי חדש",
+   "tier": "acharonim",
+   "names": [
+    "Peri Chadash"
+   ]
+  },
+  "peri_megadim": {
+   "en": "Peri Megadim",
+   "he": "פרי מגדים",
+   "tier": "other",
+   "names": [
+    "Peri Megadim"
+   ]
+  },
+  "perush_kadmon": {
+   "en": "Perush Kadmon",
+   "he": "פירוש קדמון",
+   "tier": "other",
+   "names": [
+    "Perush Kadmon"
+   ]
+  },
+  "petach_einayim": {
+   "en": "Petach Einayim",
+   "he": "פתח עינים",
+   "tier": "acharonim",
+   "names": [
+    "Petach Einayim"
+   ]
+  },
+  "pilpula_charifta": {
+   "en": "Pilpula Charifta",
+   "he": "פלפולא חריפתא",
+   "tier": "rishonim",
+   "names": [
+    "Pilpula Charifta"
+   ]
+  },
+  "pirkei_moshe": {
+   "en": "Pirkei Moshe",
+   "he": "פרקי משה",
+   "tier": "acharonim",
+   "names": [
+    "Pirkei Moshe"
+   ]
+  },
+  "piskei_tosafot": {
+   "en": "Piskei Tosafot",
+   "he": "פסקי תוספות",
+   "tier": "rishonim",
+   "names": [
+    "Piskei Tosafot"
+   ]
+  },
+  "pitchei_teshuva": {
+   "en": "Pitchei Teshuva",
+   "he": "פתחי תשובה",
+   "tier": "acharonim",
+   "names": [
+    "Pitchei Teshuva"
+   ]
+  },
+  "pri_yitzhak": {
+   "en": "Pri Yitzhak",
+   "he": "פרי יצחק",
+   "tier": "other",
+   "names": [
+    "Pri Yitzhak"
+   ]
+  },
+  "r_shemaiah": {
+   "en": "R' Shemaiah",
+   "he": "רבינו שמעיה",
+   "tier": "rishonim",
+   "names": [
+    "R' Shemaiah"
+   ]
+  },
+  "ra_avad": {
+   "en": "Ra'avad",
+   "he": "ראב״ד",
+   "tier": "rishonim",
+   "names": [
+    "Ra'avad"
+   ]
+  },
+  "rabbeinu_chananel": {
+   "en": "Rabbeinu Chananel",
+   "he": "רבינו חננאל",
+   "tier": "rishonim",
+   "names": [
+    "Rabbeinu Chananel"
+   ]
+  },
+  "rabbeinu_gershom": {
+   "en": "Rabbeinu Gershom",
+   "he": "רבינו גרשום",
+   "tier": "rishonim",
+   "names": [
+    "Rabbeinu Gershom"
+   ]
+  },
+  "rabbeinu_yonah": {
+   "en": "Rabbeinu Yonah",
+   "he": "רבינו יונה",
+   "tier": "rishonim",
+   "names": [
+    "Rabbeinu Yonah"
+   ]
+  },
+  "rae": {
+   "en": "Rabbi Akiva Eiger",
+   "he": "הגהות רבי עקיבא איגר",
+   "tier": "acharonim",
+   "names": [
+    "Rabbi Akiva Eiger"
+   ]
+  },
+  "radak": {
+   "en": "Radak",
+   "he": "רד״ק",
+   "tier": "rishonim",
+   "names": [
+    "Radak"
+   ]
+  },
+  "ralbag": {
+   "en": "Ralbag",
+   "he": "רלב״ג",
+   "tier": "rishonim",
+   "names": [
+    "Ralbag",
+    "Ralbag Esther",
+    "Ralbag Ruth"
+   ]
+  },
+  "ralbag_beur_hamilot": {
+   "en": "Ralbag Beur HaMilot",
+   "he": "רלב״ג ביאור המלות",
+   "tier": "rishonim",
+   "names": [
+    "Ralbag Beur HaMilot"
+   ]
+  },
+  "rambam": {
+   "en": "Rambam",
+   "he": "רמב״ם",
+   "tier": "rishonim",
+   "names": [
+    "Rambam"
+   ]
+  },
+  "ramban": {
+   "en": "Ramban",
+   "he": "רמב״ן",
+   "tier": "rishonim",
+   "names": [
+    "Ramban"
+   ]
+  },
+  "ran": {
+   "en": "Ran",
+   "he": "ר״ן",
+   "tier": "rishonim",
+   "names": [
+    "Ran"
+   ]
+  },
+  "rasag": {
+   "en": "Rasag",
+   "he": "רס״ג",
+   "tier": "rishonim",
+   "names": [
+    "Rasag"
+   ]
+  },
+  "rash_mishantz": {
+   "en": "Rash MiShantz",
+   "he": "ר״ש משאנץ",
+   "tier": "rishonim",
+   "names": [
+    "Rash MiShantz"
+   ]
+  },
+  "rashash": {
+   "en": "Rashash",
+   "he": "רש״ש",
+   "tier": "acharonim",
+   "names": [
+    "Rashash"
+   ]
+  },
+  "rashba": {
+   "en": "Rashba",
+   "he": "רשב״א",
+   "tier": "rishonim",
+   "names": [
+    "Rashba"
+   ]
+  },
+  "rashbam": {
+   "en": "Rashbam",
+   "he": "רשב״ם",
+   "tier": "rishonim",
+   "names": [
+    "Rashbam"
+   ]
+  },
+  "rashi": {
+   "en": "Rashi",
+   "he": "רש״י",
+   "tier": "rishonim",
+   "names": [
+    "Rashi"
+   ]
+  },
+  "rav_hirsch": {
+   "en": "Rav Hirsch",
+   "he": "רש״ר הירש",
+   "tier": "acharonim",
+   "names": [
+    "Rav Hirsch"
+   ]
+  },
+  "rav_nissim_gaon": {
+   "en": "Rav Nissim Gaon",
+   "he": "רב נסים גאון",
+   "tier": "rishonim",
+   "names": [
+    "Rav Nissim Gaon"
+   ]
+  },
+  "rav_peninim": {
+   "en": "Rav Peninim",
+   "he": "רב פנינים",
+   "tier": "acharonim",
+   "names": [
+    "Rav Peninim"
+   ]
+  },
+  "reggio": {
+   "en": "Reggio",
+   "he": "ביאור יש״ר",
+   "tier": "acharonim",
+   "names": [
+    "Reggio"
+   ]
+  },
+  "reshimos": {
+   "en": "Reshimos",
+   "he": "רשימות",
+   "tier": "other",
+   "names": [
+    "Reshimos"
+   ]
+  },
+  "rif": {
+   "en": "Rif",
+   "he": "רי״ף",
+   "tier": "rishonim",
+   "names": [
+    "Rif Avodah Zarah",
+    "Rif Bava Batra",
+    "Rif Bava Kamma",
+    "Rif Bava Metzia",
+    "Rif Beitzah",
+    "Rif Berakhot",
+    "Rif Chullin",
+    "Rif Eruvin",
+    "Rif Gittin",
+    "Rif Ketubot",
+    "Rif Kiddushin",
+    "Rif Makkot",
+    "Rif Megillah",
+    "Rif Moed Katan",
+    "Rif Nedarim",
+    "Rif Pesachim",
+    "Rif Rosh Hashanah",
+    "Rif Sanhedrin",
+    "Rif Shabbat",
+    "Rif Shevuot",
+    "Rif Sukkah",
+    "Rif Ta'anit",
+    "Rif Yevamot",
+    "Rif Yoma"
+   ]
+  },
+  "rif_halakhot_ketanot_menachot": {
+   "en": "Rif Halakhot Ketanot (Menachot)",
+   "he": "הלכות קטנות לרי״ף",
+   "tier": "rishonim",
+   "names": [
+    "Rif Halakhot Ketanot (Menachot)"
+   ]
+  },
+  "rishon_letzion": {
+   "en": "Rishon LeTzion",
+   "he": "ראשון לציון",
+   "tier": "acharonim",
+   "names": [
+    "Rishon LeTzion"
+   ]
+  },
+  "ritva": {
+   "en": "Ritva",
+   "he": "ריטב״א",
+   "tier": "rishonim",
+   "names": [
+    "Ritva"
+   ]
+  },
+  "riva": {
+   "en": "Riva",
+   "he": "ריב״א",
+   "tier": "rishonim",
+   "names": [
+    "Riva"
+   ]
+  },
+  "rokeach": {
+   "en": "Rokeach",
+   "he": "רוקח",
+   "tier": "rishonim",
+   "names": [
+    "Rokeach"
+   ]
+  },
+  "romemot_el": {
+   "en": "Romemot El",
+   "he": "רוממות אל",
+   "tier": "acharonim",
+   "names": [
+    "Romemot El"
+   ]
+  },
+  "rosh": {
+   "en": "Rosh",
+   "he": "פסקי הרא״ש",
+   "tier": "rishonim",
+   "names": [
+    "Rosh"
+   ]
+  },
+  "saadia_gaon": {
+   "en": "Saadia Gaon",
+   "he": "ר׳ סעדיה גאון",
+   "tier": "rishonim",
+   "names": [
+    "Saadia Gaon"
+   ]
+  },
+  "safa_echat": {
+   "en": "Safa Echat",
+   "he": "שפה אחת",
+   "tier": "other",
+   "names": [
+    "Safa Echat"
+   ]
+  },
+  "second_version_of_ibn_ezra": {
+   "en": "Second Version of Ibn Ezra",
+   "he": "אבן עזרא מהדורא תניינא",
+   "tier": "rishonim",
+   "names": [
+    "Second Version of Ibn Ezra"
+   ]
+  },
+  "seder_mishnah": {
+   "en": "Seder Mishnah",
+   "he": "סדר משנה",
+   "tier": "acharonim",
+   "names": [
+    "Seder Mishnah"
+   ]
+  },
+  "sefer_hamenucha": {
+   "en": "Sefer HaMenucha",
+   "he": "ספר המנוחה",
+   "tier": "rishonim",
+   "names": [
+    "Sefer HaMenucha"
+   ]
+  },
+  "sforno": {
+   "en": "Sforno",
+   "he": "ספורנו",
+   "tier": "rishonim",
+   "names": [
+    "Sforno"
+   ]
+  },
+  "sha_ar_hamelekh": {
+   "en": "Sha'ar HaMelekh",
+   "he": "שער המלך",
+   "tier": "acharonim",
+   "names": [
+    "Sha'ar HaMelekh"
+   ]
+  },
+  "sha_arei_teshuvah": {
+   "en": "Sha'arei Teshuvah",
+   "he": "שערי תשובה",
+   "tier": "acharonim",
+   "names": [
+    "Sha'arei Teshuvah"
+   ]
+  },
+  "sha_arei_torat_bavel": {
+   "en": "Sha'arei Torat Bavel",
+   "he": "שערי תורת בבל",
+   "tier": "acharonim",
+   "names": [
+    "Sha'arei Torat Bavel"
+   ]
+  },
+  "sha_arei_torat_eretz_yisrael": {
+   "en": "Sha'arei Torat Eretz Yisrael",
+   "he": "שערי תורת ארץ ישראל",
+   "tier": "other",
+   "names": [
+    "Sha'arei Torat Eretz Yisrael"
+   ]
+  },
+  "shadal": {
+   "en": "Shadal",
+   "he": "שד״ל",
+   "tier": "acharonim",
+   "names": [
+    "Shadal"
+   ]
+  },
+  "shelom_esther": {
+   "en": "Shelom Esther",
+   "he": "שלום",
+   "tier": "rishonim",
+   "names": [
+    "Shelom Esther"
+   ]
+  },
+  "shem_tov": {
+   "en": "Shem Tov",
+   "he": "שם טוב",
+   "tier": "rishonim",
+   "names": [
+    "Shem Tov"
+   ]
+  },
+  "sheyarei_korban": {
+   "en": "Sheyarei Korban",
+   "he": "שיירי קרבן",
+   "tier": "other",
+   "names": [
+    "Sheyarei Korban"
+   ]
+  },
+  "shibolei_haleket": {
+   "en": "Shibolei HaLeket",
+   "he": "שבלי הלקט",
+   "tier": "rishonim",
+   "names": [
+    "Shibolei HaLeket"
+   ]
+  },
+  "shita_mekubbetzet": {
+   "en": "Shita Mekubbetzet",
+   "he": "שיטה מקובצת",
+   "tier": "acharonim",
+   "names": [
+    "Shita Mekubbetzet"
+   ]
+  },
+  "shita_mekubetzet": {
+   "en": "Shita Mekubetzet",
+   "he": "שיטה מקובצת",
+   "tier": "acharonim",
+   "names": [
+    "Shita Mekubetzet"
+   ]
+  },
+  "shorshei_hayam": {
+   "en": "Shorshei HaYam",
+   "he": "שורשי הים",
+   "tier": "acharonim",
+   "names": [
+    "Shorshei HaYam"
+   ]
+  },
+  "shoshanat_haamakim": {
+   "en": "Shoshanat HaAmakim",
+   "he": "שושנת העמקים",
+   "tier": "acharonim",
+   "names": [
+    "Shoshanat HaAmakim"
+   ]
+  },
+  "sifrei_aggadah": {
+   "en": "Sifrei Aggadah",
+   "he": "ספרי דאגדתא",
+   "tier": "other",
+   "names": [
+    "Sifrei Aggadah"
+   ]
+  },
+  "siftei_chakhamim": {
+   "en": "Siftei Chakhamim",
+   "he": "שפתי חכמים",
+   "tier": "acharonim",
+   "names": [
+    "Siftei Chakhamim"
+   ]
+  },
+  "shach": {
+   "en": "Siftei Kohen",
+   "he": "שפתי כהן",
+   "tier": "acharonim",
+   "names": [
+    "Siftei Kohen"
+   ]
+  },
+  "simchat_haregel": {
+   "en": "Simchat HaRegel",
+   "he": "שמחת הרגל",
+   "tier": "acharonim",
+   "names": [
+    "Simchat HaRegel"
+   ]
+  },
+  "sirilio": {
+   "en": "Sirilio",
+   "he": "פירוש שלמה סיריליו",
+   "tier": "other",
+   "names": [
+    "Sirilio"
+   ]
+  },
+  "steinsaltz": {
+   "en": "Steinsaltz",
+   "he": "ביאור שטיינזלץ",
+   "tier": "studyAid",
+   "names": [
+    "Steinsaltz"
+   ]
+  },
+  "sulam": {
+   "en": "Sulam",
+   "he": "הסולם",
+   "tier": "contemporary",
+   "names": [
+    "Sulam"
+   ]
+  },
+  "ta_alumot_chokhmah": {
+   "en": "Ta'alumot Chokhmah",
+   "he": "תעלומות חכמה",
+   "tier": "acharonim",
+   "names": [
+    "Ta'alumot Chokhmah"
+   ]
+  },
+  "teshuvah_meyirah": {
+   "en": "Teshuvah MeYirah",
+   "he": "קונטרס תשובה מיראה",
+   "tier": "acharonim",
+   "names": [
+    "Teshuvah MeYirah"
+   ]
+  },
+  "tevele_bondi": {
+   "en": "Tevele Bondi",
+   "he": "טעבעלה באנדי",
+   "tier": "acharonim",
+   "names": [
+    "Tevele Bondi"
+   ]
+  },
+  "tiferet_yehonatan": {
+   "en": "Tiferet Yehonatan",
+   "he": "תפארת יהונתן",
+   "tier": "acharonim",
+   "names": [
+    "Tiferet Yehonatan"
+   ]
+  },
+  "tikvat_enosh": {
+   "en": "Tikvat Enosh",
+   "he": "תקות אנוש",
+   "tier": "rishonim",
+   "names": [
+    "Tikvat Enosh"
+   ]
+  },
+  "toledot_yitzchak": {
+   "en": "Toledot Yitzchak",
+   "he": "תולדות יצחק",
+   "tier": "rishonim",
+   "names": [
+    "Toledot Yitzchak"
+   ]
+  },
+  "torah_temimah": {
+   "en": "Torah Temimah",
+   "he": "תורה תמימה",
+   "tier": "studyAid",
+   "names": [
+    "Torah Temimah"
+   ]
+  },
+  "tosfos": {
+   "en": "Tosafot",
+   "he": "תוספות",
+   "tier": "rishonim",
+   "names": [
+    "Tosafot"
+   ]
+  },
+  "tosafot_chad_mikamei": {
+   "en": "Tosafot Chad Mikamei",
+   "he": "תוספות חד מקמאי",
+   "tier": "rishonim",
+   "names": [
+    "Tosafot Chad Mikamei"
+   ]
+  },
+  "tosafot_harid": {
+   "en": "Tosafot HaRid",
+   "he": "תוספות הרי״ד",
+   "tier": "other",
+   "names": [
+    "Tosafot HaRid"
+   ]
+  },
+  "tosafot_harosh": {
+   "en": "Tosafot HaRosh",
+   "he": "תוספות הרא״ש",
+   "tier": "rishonim",
+   "names": [
+    "Tosafot HaRosh"
+   ]
+  },
+  "tosafot_rabbi_akiva_eiger": {
+   "en": "Tosafot Rabbi Akiva Eiger",
+   "he": "תוספות רבי עקיבא איגר",
+   "tier": "acharonim",
+   "names": [
+    "Tosafot Rabbi Akiva Eiger"
+   ]
+  },
+  "tosafot_ri_hazaken": {
+   "en": "Tosafot Ri HaZaken",
+   "he": "תוספות ר״י הזקן",
+   "tier": "rishonim",
+   "names": [
+    "Tosafot Ri HaZaken"
+   ]
+  },
+  "tosafot_rid": {
+   "en": "Tosafot Rid",
+   "he": "תוספות רי״ד",
+   "tier": "rishonim",
+   "names": [
+    "Tosafot Rid"
+   ]
+  },
+  "tosafot_shantz": {
+   "en": "Tosafot Shantz",
+   "he": "תוספות שאנץ",
+   "tier": "rishonim",
+   "names": [
+    "Tosafot Shantz"
+   ]
+  },
+  "tosafot_yeshanim": {
+   "en": "Tosafot Yeshanim",
+   "he": "תוספות ישנים",
+   "tier": "rishonim",
+   "names": [
+    "Tosafot Yeshanim"
+   ]
+  },
+  "tosfos_yom_tov": {
+   "en": "Tosafot Yom Tov",
+   "he": "תוספות יום טוב",
+   "tier": "acharonim",
+   "names": [
+    "Tosafot Yom Tov"
+   ]
+  },
+  "tosefot_yom_tov": {
+   "en": "Tosefot Yom Tov",
+   "he": "תוספות יום טוב",
+   "tier": "acharonim",
+   "names": [
+    "Tosefot Yom Tov"
+   ]
+  },
+  "tov_halevanon": {
+   "en": "Tov haLevanon",
+   "he": "טוב הלבנון",
+   "tier": "rishonim",
+   "names": [
+    "Tov haLevanon"
+   ]
+  },
+  "taz": {
+   "en": "Turei Zahav",
+   "he": "טורי זהב",
+   "tier": "acharonim",
+   "names": [
+    "Turei Zahav"
+   ]
+  },
+  "tzafnat_pa_neach": {
+   "en": "Tzafnat Pa'neach",
+   "he": "צפנת פענח",
+   "tier": "acharonim",
+   "names": [
+    "Tzafnat Pa'neach"
+   ]
+  },
+  "tziunei_maharan": {
+   "en": "Tziunei Maharan",
+   "he": "ציוני מהר״ן",
+   "tier": "acharonim",
+   "names": [
+    "Tziunei Maharan"
+   ]
+  },
+  "tzlach": {
+   "en": "Tziyyun LeNefesh Chayyah",
+   "he": "ציון לנפש חיה",
+   "tier": "acharonim",
+   "names": [
+    "Tziyyun LeNefesh Chayyah"
+   ]
+  },
+  "tzror_hamor": {
+   "en": "Tzror HaMor",
+   "he": "צרור המור",
+   "tier": "acharonim",
+   "names": [
+    "Tzror HaMor"
+   ]
+  },
+  "urim_vetumim_tumim": {
+   "en": "Urim VeTumim, Tumim",
+   "he": "אורים ותומים — חלק התומים",
+   "tier": "acharonim",
+   "names": [
+    "Urim VeTumim, Tumim"
+   ]
+  },
+  "urim_vetumim_urim": {
+   "en": "Urim VeTumim, Urim",
+   "he": "אורים ותומים, אורים",
+   "tier": "acharonim",
+   "names": [
+    "Urim VeTumim, Urim"
+   ]
+  },
+  "vilna_gaon": {
+   "en": "Vilna Gaon",
+   "he": "גר״א",
+   "tier": "acharonim",
+   "names": [
+    "Vilna Gaon"
+   ]
+  },
+  "yaakov_emden": {
+   "en": "Yaakov Emden",
+   "he": "יעב״ץ",
+   "tier": "acharonim",
+   "names": [
+    "Yaakov Emden"
+   ]
+  },
+  "yachin": {
+   "en": "Yachin",
+   "he": "יכין",
+   "tier": "acharonim",
+   "names": [
+    "Yachin"
+   ]
+  },
+  "yad_avraham": {
+   "en": "Yad Avraham",
+   "he": "יד אברהם",
+   "tier": "acharonim",
+   "names": [
+    "Yad Avraham"
+   ]
+  },
+  "yad_david": {
+   "en": "Yad David",
+   "he": "יד דוד",
+   "tier": "other",
+   "names": [
+    "Yad David"
+   ]
+  },
+  "yad_eitan": {
+   "en": "Yad Eitan",
+   "he": "יד איתן",
+   "tier": "acharonim",
+   "names": [
+    "Yad Eitan"
+   ]
+  },
+  "yad_ephraim": {
+   "en": "Yad Ephraim",
+   "he": "יד אפרים",
+   "tier": "acharonim",
+   "names": [
+    "Yad Ephraim"
+   ]
+  },
+  "yad_ramah": {
+   "en": "Yad Ramah",
+   "he": "יד רמה",
+   "tier": "rishonim",
+   "names": [
+    "Yad Ramah"
+   ]
+  },
+  "yahel_ohr": {
+   "en": "Yahel Ohr",
+   "he": "יהל אור",
+   "tier": "other",
+   "names": [
+    "Yahel Ohr"
+   ]
+  },
+  "yam_shel_shelomoh": {
+   "en": "Yam shel Shelomoh",
+   "he": "ים של שלמה",
+   "tier": "acharonim",
+   "names": [
+    "Yam shel Shelomoh"
+   ]
+  },
+  "yekar_tiferet": {
+   "en": "Yekar Tiferet",
+   "he": "יקר תפארת",
+   "tier": "acharonim",
+   "names": [
+    "Yekar Tiferet"
+   ]
+  },
+  "yekhahen_pe_er": {
+   "en": "Yekhahen Pe'er",
+   "he": "יכהן פאר",
+   "tier": "acharonim",
+   "names": [
+    "Yekhahen Pe'er"
+   ]
+  },
+  "yesh_seder_lamishnah": {
+   "en": "Yesh Seder LaMishnah",
+   "he": "יש סדר למשנה",
+   "tier": "acharonim",
+   "names": [
+    "Yesh Seder LaMishnah"
+   ]
+  },
+  "yesha_elohim": {
+   "en": "Yesha Elohim",
+   "he": "ישע אלהים",
+   "tier": "acharonim",
+   "names": [
+    "Yesha Elohim"
+   ]
+  },
+  "yismach_yisrael": {
+   "en": "Yismach Yisrael",
+   "he": "ישמח ישראל",
+   "tier": "acharonim",
+   "names": [
+    "Yismach Yisrael"
+   ]
+  },
+  "yitzchak_yeranen": {
+   "en": "Yitzchak Yeranen",
+   "he": "יצחק ירנן",
+   "tier": "acharonim",
+   "names": [
+    "Yitzchak Yeranen"
+   ]
+  },
+  "zeroa_yamin": {
+   "en": "Zeroa Yamin",
+   "he": "זרוע ימין",
+   "tier": "acharonim",
+   "names": [
+    "Zeroa Yamin"
+   ]
+  },
+  "zevach_pesach": {
+   "en": "Zevach Pesach",
+   "he": "זבח פסח",
+   "tier": "other",
+   "names": [
+    "Zevach Pesach"
+   ]
+  },
+  "zohar_harakia": {
+   "en": "Zohar HaRakia",
+   "he": "זוהר הרקיע",
+   "tier": "other",
+   "names": [
+    "Zohar HaRakia (Sefaria)"
+   ]
+  }
+ },
+ "reserved": {
+  "magen_avraham": {
+   "en": "Magen Avraham",
+   "he": "מגן אברהם"
+  },
+  "mishnah_berurah": {
+   "en": "Mishnah Berurah",
+   "he": "משנה ברורה"
+  },
+  "beis_yosef": {
+   "en": "Beis Yosef",
+   "he": "בית יוסף"
+  },
+  "tiferes_yisrael": {
+   "en": "Tiferes Yisrael",
+   "he": "תפארת ישראל"
+  },
+  "onkelos": {
+   "en": "Targum Onkelos",
+   "he": "תרגום אונקלוס"
+  },
+  "shulchan_aruch_harav": {
+   "en": "Shulchan Aruch HaRav",
+   "he": "שולחן ערוך הרב"
+  },
+  "maharsha": {
+   "en": "Maharsha",
+   "he": "מהרש״א"
+  }
+ },
+ "primary": {
+  "categories": {
+   "Gemara": [
+    "rashi",
+    "tosfos"
+   ],
+   "Mishnah": [
+    "bartenura",
+    "rambam",
+    "tosfos_yom_tov"
+   ]
+  },
+  "collections": {
+   "Chumash": [
+    "rashi",
+    "ramban",
+    "ibn_ezra",
+    "rashbam",
+    "sforno",
+    "ohr_hachaim"
+   ]
+  },
+  "works": {
+   "W0187": [
+    "raavad",
+    "maggid_mishneh",
+    "kesef_mishneh",
+    "lechem_mishneh",
+    "mishneh_lamelech"
+   ],
+   "W0178": [
+    "magen_avraham",
+    "mishnah_berurah",
+    "taz",
+    "shach",
+    "me_irat_einayim",
+    "beit_shmuel",
+    "chelkat_mechokek"
+   ]
+  }
+ }
+}
