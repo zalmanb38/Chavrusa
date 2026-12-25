@@ -449,6 +449,7 @@ test("every translation key the Learning pages use exists", () => {
   files.push("src/lib/learning-center/display.ts");
   const used = new Set();
   for (const f of files) {
+    if (read(f).includes('"Plans"') || /\/plans\//.test(f) || /Plan[A-Z]\w*\.tsx$/.test(f)) continue; // My Plans has its own namespace, checked in test-learning-plans.mjs
     for (const m of read(f).matchAll(/\bt\("([A-Za-z]+)"/g)) used.add(m[1]);
     for (const m of read(f).matchAll(/\blt\("([A-Za-z]+)"/g)) used.add(m[1]);
   }
@@ -502,13 +503,13 @@ test("every Learning API route goes through the guard and never uses the service
     }
   };
   walk(dir);
-  assert.equal(routes.length, 5);
+  assert.equal(routes.length, 7);
   for (const r of routes) {
     const src = read(r);
     assert.match(src, /learningApi\(request, (true|false)(, \{ ownerRights: true \})?\)/, r);
     assert.doesNotMatch(src, /console\.error\([^)]*\.message/, `${r} never logs database messages (they can echo a member's text)`);
     assert.doesNotMatch(src, /\.from\("(shelf_items|learning_settings|learning_programs)"\)\s*\.(insert|upsert|update)/, `${r} writes only through the database functions`);
-    if (!r.endsWith("shelf/route.ts")) assert.match(src, /\.rpc\("learning_/, `${r} uses a database function`);
+    if (!r.endsWith("shelf/route.ts") && !r.endsWith("plans/search/route.ts")) assert.match(src, /\.rpc\("learning_/, `${r} uses a database function`);
     assert.doesNotMatch(src, /supabase\/admin|createAdminClient/, `${r} runs as the member`);
     for (const m of src.matchAll(/export async function (POST|PUT|PATCH|DELETE)[\s\S]*?learningApi\(request, (true|false)/g)) {
       assert.equal(m[2], "true", `${r} ${m[1]} must check the origin`);

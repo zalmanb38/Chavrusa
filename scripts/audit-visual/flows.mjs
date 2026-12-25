@@ -126,6 +126,17 @@ export const FLOWS = [
     waited = put();
     await t.ba("Restore", () => t.page.getByRole("button", { name: /restore/i }).click());
     const restore = await waited; t.expect(JSON.stringify(restore.postDataJSON()) === JSON.stringify({ hidden: [], visible: true }), "Restore PUT body " + restore.postData()); } },
+  { id: "LEARNING-PLAN-CREATE", title: "My Plans: build a plan, review it, then save (nothing is saved before the Save button)", user: "member", vp: "mobile", path: "/en/learning/plans/new", run: async (t) => {
+    const posts = []; t.page.on("request", (r) => { if (r.url().includes("/api/learning/plans") && r.method() === "POST") posts.push(r.postDataJSON()); });
+    await t.ba("name the plan", () => t.page.getByLabel(/plan name/i).fill("Berachos first perek"));
+    await t.ba("search the Library", () => t.page.getByLabel(/search the torah library/i).fill("Berachos"), async () => { await t.page.getByRole("button", { name: /^add$/i }).first().waitFor({ timeout: 8000 }); });
+    await t.ba("add the first result", () => t.page.getByRole("button", { name: /^add$/i }).first().click());
+    await t.ba("review", () => t.page.getByRole("button", { name: /review plan/i }).click(), async () => { await t.page.getByText(/nothing is saved until/i).waitFor(); t.expect(posts.length === 0, "nothing sent before Save"); });
+    await t.ba("save", () => t.page.getByRole("button", { name: /^save plan$/i }).click(), async () => { await t.page.waitForURL(/\/learning\/plans\/[0-9a-f-]{36}$/, { timeout: 8000 }); t.expect(posts.length === 1 && posts[0].plan.items.length === 1 && posts[0].plan.title === "Berachos first perek", "one POST with one task: " + JSON.stringify(posts)); }); } },
+  { id: "LEARNING-PLAN-PROGRESS", title: "My Plans: mark a task done, pause the plan", user: "member", vp: "desktop", path: "/en/learning/plans/00000000-0000-4000-8000-0000000000a1", run: async (t) => {
+    const patches = []; t.page.on("request", (r) => { if (r.url().includes("/api/learning/plans") && r.method() === "PATCH") patches.push(r.postDataJSON()); });
+    await t.ba("mark next task done", () => t.page.getByRole("checkbox", { name: /mark as done/i }).first().check(), async () => { await t.page.waitForTimeout(500); t.expect(patches.some((p) => p.done === true && p.item), "PATCH carries item and done: " + JSON.stringify(patches)); });
+    await t.ba("pause", () => t.page.getByRole("button", { name: /^pause$/i }).click(), async () => { await t.page.waitForTimeout(500); t.expect(patches.some((p) => p.status === "paused"), "PATCH carries status paused"); }); } },
   { id: "PROFILE-EDIT-SAVE", title: "Profile: edit a field and save", user: "member", vp: "desktop", path: "/en/profile", run: async (t) => {
     await t.ba("edit name", () => t.page.locator("input[value='Synthetic One']").first().fill("Synthetic One Edited"));
     await t.ba("Save", () => t.page.getByRole("button", { name: /^save/i }).first().click(), async () => { await t.page.waitForTimeout(1000); }); } },

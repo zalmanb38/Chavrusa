@@ -51,11 +51,16 @@ export function buildFixtures() {
       { id: "sh2", user_id: ME, item_key: "work:W0041", kind: "work", status: "saved", note: "Review Perek 1", created_at: now, updated_at: now },
       { id: "sh3", user_id: ME, item_key: "ref:W0041@2a", kind: "ref", status: "learning", note: "", created_at: now, updated_at: now },
     ],
+    learning_plans: [
+      { id: "00000000-0000-4000-8000-0000000000a1", user_id: ME, title: "Daily Gemara", subject: "gemara", level: "beginner", language: "en", format: "mixed", sessions_per_week: 3, minutes_per_session: 25, goal: "Finish the first perek of Berachos.", start_date: "2026-12-20", status: "active", created_at: now, updated_at: now },
+    ],
+    learning_plan_items: ["work:W0041", "ref:W0041@2a", "work:W0001", "resource:R0084", "work:W0041"].map((k, i) => ({ id: `00000000-0000-4000-8000-00000000b00${i}`, plan_id: "00000000-0000-4000-8000-0000000000a1", user_id: ME, position: i, item_key: k, note: "", done_at: i < 2 ? now : null })),
     contact_messages: [{ id: "m1", name: "Visitor A", email: "visitor@example.invalid", topic: "general", handled: false, spam: false, user_id: null, message: "Synthetic contact message.", created_at: now, status: "new" }],
     reports: [], messages: [], blocks: [], profile_photos: [], profile_names: [], profile_contacts: [],
   };
   const rpc = {
     discoverable_learner_count: 12,
+    learning_plan_save: "00000000-0000-4000-8000-0000000000a1",
     subject_counts: [{ topic: "gemara", learners: 4 }, { topic: "chumash", learners: 2 }, { topic: "tanya", learners: 4 }],
     admin_dashboard_stats: { members: 12, pending_photos: 0, open_reports: 0, messages: 1 },
     admin_list_users: profiles.map((p) => ({ id: p.id, email: (p.name || "newbie").split(" ")[0].toLowerCase() + "@example.invalid", name: p.name, is_admin: p.is_admin, suspended: p.suspended, created_at: p.created_at, email_confirmed_at: p.created_at, last_sign_in_at: p.created_at })),

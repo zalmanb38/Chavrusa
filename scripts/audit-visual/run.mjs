@@ -65,7 +65,7 @@ function start(cmd, a, env, name) { const p = spawn(cmd, a, { cwd: ROOT, env: { 
 async function waitFor(url, ms = 120000) { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { const r = await fetch(url); if (r.status < 500) return true; } catch {} await sleep(500); } return false; }
 const stopAll = () => { for (const p of procs) { try { process.platform === "win32" ? spawnSync("taskkill", ["/PID", String(p.pid), "/T", "/F"]) : process.kill(-p.pid, "SIGTERM"); } catch {} } };
 process.on("exit", stopAll); process.on("SIGINT", () => { stopAll(); process.exit(130); });
-const APP_ENV = { NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${FAKE_PORT}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: "audit-anon-key", SUPABASE_SERVICE_ROLE_KEY: "audit-service-key", NEXT_PUBLIC_SITE_URL: BASE, LEARNING_CENTER: "1", NEXT_TELEMETRY_DISABLED: "1" };
+const APP_ENV = { NEXT_PUBLIC_SUPABASE_URL: `http://127.0.0.1:${FAKE_PORT}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: "audit-anon-key", SUPABASE_SERVICE_ROLE_KEY: "audit-service-key", NEXT_PUBLIC_SITE_URL: BASE, LEARNING_CENTER: "1", LEARNING_PLANS: "1", NEXT_TELEMETRY_DISABLED: "1" };
 async function bringUp() {
   if (args["base-url"]) { console.log("using existing server", BASE, `(evidence: ${EVIDENCE})`); return; }
   start(process.execPath, [path.join(HERE, "fake-supabase.mjs")], { FAKE_SUPABASE_PORT: String(FAKE_PORT) }, "fake-supabase");

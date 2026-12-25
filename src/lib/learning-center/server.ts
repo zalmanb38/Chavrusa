@@ -9,6 +9,7 @@ import { loadLibrary } from "@/lib/library/data";
 import { learningCenterEnabled } from "./flag";
 import { sameOrigin } from "./request-guard";
 import type { ShelfRow } from "./shelf";
+import type { PlanItemRow, PlanRow } from "./plan";
 import { DEFAULT_PROGRAM_PREFS, programPrefsFromRow, type ProgramPrefs } from "./programs";
 import { DEFAULT_SETTINGS, type LearningSettings } from "./settings";
 
@@ -72,6 +73,13 @@ export function rpcFailure(operation: string, error: { code?: string; message?: 
     bad_timezone: ["bad_timezone", 400],
     bad_location: ["bad_location", 400],
     bad_week: ["bad_week", 400],
+    bad_title: ["bad_title", 400],
+    bad_cadence: ["bad_cadence", 400],
+    bad_date: ["bad_date", 400],
+    bad_items: ["bad_items", 400],
+    plan_full: ["plan_full", 409],
+    too_many_plans: ["too_many_plans", 409],
+    active_plan_exists: ["active_plan_exists", 409],
   };
   for (const [code, [name, status]] of Object.entries(known)) {
     if (m === code) return NextResponse.json({ error: name }, { status, headers: noStore });
@@ -117,6 +125,30 @@ export async function loadShelf(supabase: SupabaseClient, userId: string): Promi
     throw new LearningDataError(error.code ?? "unknown");
   }
   return (data ?? []) as ShelfRow[];
+}
+
+export const PLAN_COLUMNS = "id, title, subject, level, language, format, sessions_per_week, minutes_per_session, goal, start_date, status, updated_at";
+export const PLAN_ITEM_COLUMNS = "id, plan_id, position, item_key, note, done_at";
+
+/**
+ * The member's plans and their tasks. "absent" means the plan tables do not exist yet (before migration 0089): the planner is
+ * then hidden and the rest of My Learning is unaffected. Any other failed read throws; it is never shown as "no plans".
+ */
+export async function loadPlans(supabase: SupabaseClient, userId: string): Promise<{ state: "absent" } | { state: "ok"; plans: PlanRow[]; items: PlanItemRow[] }> {
+  const plans = await supabase.from("learning_plans").select(PLAN_COLUMNS).eq("user_id", userId).order("updated_at", { ascending: false }).limit(12);
+  if (plans.error) {
+    if (isMissingStorage(plans.error)) return { state: "absent" };
+    logFailure("plans read", plans.error);
+    throw new LearningDataError(plans.error.code ?? "unknown");
+  }
+  const rows = (plans.data ?? []) as PlanRow[];
+  if (rows.length === 0) return { state: "ok", plans: [], items: [] };
+  const items = await supabase.from("learning_plan_items").select(PLAN_ITEM_COLUMNS).eq("user_id", userId).order("position", { ascending: true }).limit(12 * 60);
+  if (items.error) {
+    logFailure("plan tasks read", items.error);
+    throw new LearningDataError(items.error.code ?? "unknown");
+  }
+  return { state: "ok", plans: rows, items: (items.data ?? []) as PlanItemRow[] };
 }
 
 export async function loadSettings(supabase: SupabaseClient, userId: string): Promise<LearningSettings> {

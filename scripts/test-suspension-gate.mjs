@@ -15,6 +15,10 @@ const OWN_DATA_ONLY = new Set([
   "learning/page.tsx",           // own learning data (requireMember)
   "learning/settings/page.tsx",
   "learning/shelf/page.tsx",
+  "learning/plans/page.tsx",     // own plans only (requirePlans); writes are refused for suspended members by the database
+  "learning/plans/new/page.tsx",
+  "learning/plans/[id]/page.tsx",
+  "learning/plans/[id]/edit/page.tsx",
   "learning/your-data/page.tsx", // must stay open to a suspended member
 ]);
 function pages(dir) {
@@ -78,7 +82,7 @@ test("API routes that return other members' data are not added without a suspens
   // refused by migration 0050. This list is the set audited on 2026-12-23; a new route must be added here on purpose.
   const audited = new Set(["account/delete","admin-notify","admin/env-check","admin/messages/reply","admin/photos","admin/profile","admin/user",
     "ai-chavrusa","attribution/registration","attribution/visit","auth/send-email-hook","contact","cron/admin-digest","cron/new-member-digest",
-    "cron/retention-purge","cron/session-reminders-dry-run","learning/data","learning/export","learning/programs","learning/settings","learning/shelf","matches/unmatch","messages/read",
+    "cron/retention-purge","cron/session-reminders-dry-run","learning/data","learning/export","learning/programs","learning/settings","learning/plans","learning/plans/search","learning/shelf","matches/unmatch","messages/read",
     "messages","notify","phone/send-code","phone/verify-code","photos","privacy/data-link","requests/withdraw","session","sms/inbound","unsubscribe","welcome"]);
   const found = [];
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {

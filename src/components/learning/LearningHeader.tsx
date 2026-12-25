@@ -1,8 +1,8 @@
-import { learningCenterEnabled } from "@/lib/learning-center/flag";
+import { learningCenterEnabled, learningPlansEnabled } from "@/lib/learning-center/flag";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
-export type LearningTab = "overview" | "shelf" | "settings";
+export type LearningTab = "overview" | "shelf" | "plans" | "settings";
 
 /** Navy hero and tab bar shared by the three Learning Center pages. */
 export default async function LearningHeader({ active, title, bare = false }: { active: LearningTab; title: string; bare?: boolean }) {
@@ -10,6 +10,7 @@ export default async function LearningHeader({ active, title, bare = false }: { 
   const tabs: { id: LearningTab; href: string; label: string }[] = [
     { id: "overview", href: "/learning", label: t("tabOverview") },
     { id: "shelf", href: "/learning/shelf", label: t("tabShelf") },
+    ...(learningPlansEnabled() ? [{ id: "plans" as const, href: "/learning/plans", label: t("tabPlans") }] : []),
     { id: "settings", href: "/learning/settings", label: t("tabSettings") },
   ];
   return (

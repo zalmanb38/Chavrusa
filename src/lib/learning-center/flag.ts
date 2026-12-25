@@ -12,3 +12,14 @@ export function learningCenterEnabled(
 ): boolean {
   return env.LEARNING_CENTER === "1";
 }
+
+/**
+ * My Plans (personal learning plans) switch. Needs the Learning Center on AND LEARNING_PLANS=1, so the planner appears only
+ * after migration 0089 has been applied and the owner has chosen to turn it on. With it off there is no tab, the pages answer
+ * "not found" and the write routes refuse; the rest of My Learning is unchanged.
+ */
+export function learningPlansEnabled(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return learningCenterEnabled(env) && env.LEARNING_PLANS === "1";
+}
