@@ -1,0 +1,117 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M61-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1553041800?i=1000584065719",
+   "title": "Talmud Bavli Nedarim with Rabbi Chaim Sabato (Daf Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0080",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104101
+  },
+  {
+   "id": "TMP-M61-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1493349734?i=1000583568585",
+   "title": "Talmud Bavli Nedarim with Rabbi Yitzchak Etshalom (Daf Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0080",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 2a to 3b"
+    }
+   ],
+   "order": 104102
+  },
+  {
+   "id": "TMP-M61-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1553041800?i=1000660754673",
+   "title": "Talmud Bavli Bava Basra with Rabbi Chaim Sabato (Daf Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0094",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104103
+  },
+  {
+   "id": "TMP-M61-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1493349734?i=1000659934058",
+   "title": "Talmud Bavli Bava Basra with Rabbi Yitzchak Etshalom (Daf Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0094",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 2a to 3a"
+    }
+   ],
+   "order": 104104
+  },
+  {
+   "id": "TMP-M61-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1493349734?i=1000805967436",
+   "title": "Talmud Bavli Temurah with Rabbi Yitzchak Etshalom (Daf Yomi, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0118",
+     "relationship": "related_series",
+     "referenceLabel": "Daf 2a to 3a"
+    }
+   ],
+   "order": 104105
+  },
+  {
+   "id": "TMP-M61-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1451683049?i=1000461652465",
+   "title": "Ahavas Chesed with Rabbi Michoel Frank (introduction to the series)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0966",
+     "relationship": "related_series",
+     "referenceLabel": "Introduction"
+    }
+   ],
+   "order": 104106
+  },
+  {
+   "id": "TMP-M61-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1576111172?i=1000748413180",
+   "title": "Shemiras Halashon, Shaar HaTorah, chapter 1, with Rabbi Uri Yehuda Greenspan (lesson 246)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0196",
+     "relationship": "related_series",
+     "referenceLabel": "Shaar HaTorah, chapter 1"
+    }
+   ],
+   "order": 104107
+  }
+ ]
+}

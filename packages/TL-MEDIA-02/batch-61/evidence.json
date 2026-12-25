@@ -1,0 +1,93 @@
+[
+ {
+  "id": "TMP-M61-0001",
+  "works": [
+   {
+    "workId": "W0080",
+    "work": "Talmud Bavli: Nedarim"
+   }
+  ],
+  "teacher": "Rabbi Chaim Sabato",
+  "coverage": "Daf 2, 13 minutes. More lessons on the masechta are in the same podcast; not every daf was checked.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M61-0002",
+  "works": [
+   {
+    "workId": "W0080",
+    "work": "Talmud Bavli: Nedarim"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Etshalom",
+  "coverage": "Daf 2a to 3b, 32 minutes. More lessons on the masechta are in the same podcast; not every daf was checked.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M61-0003",
+  "works": [
+   {
+    "workId": "W0094",
+    "work": "Talmud Bavli: Bava Basra"
+   }
+  ],
+  "teacher": "Rabbi Chaim Sabato",
+  "coverage": "Daf 2, 26 minutes. More lessons on the masechta are in the same podcast; not every daf was checked.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M61-0004",
+  "works": [
+   {
+    "workId": "W0094",
+    "work": "Talmud Bavli: Bava Basra"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Etshalom",
+  "coverage": "Daf 2a to 3a, 19 minutes. More lessons on the masechta are in the same podcast; not every daf was checked.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M61-0005",
+  "works": [
+   {
+    "workId": "W0118",
+    "work": "Talmud Bavli: Temurah"
+   }
+  ],
+  "teacher": "Rabbi Yitzchak Etshalom",
+  "coverage": "Daf 2a to 3a, 23 minutes, from December 2026. The series on this masechta began this month and may still be in progress.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M61-0006",
+  "works": [
+   {
+    "workId": "W0966",
+    "work": "Ahavas Chesed"
+   }
+  ],
+  "teacher": "Rabbi Michoel Frank",
+  "coverage": "Introduction, 5 minutes. The podcast has 32 lessons on the sefer, up to chapter 11.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M61-0007",
+  "works": [
+   {
+    "workId": "W0196",
+    "work": "Shemiras Halashon"
+   }
+  ],
+  "teacher": "Rabbi Uri Yehuda Greenspan",
+  "coverage": "Lesson 246, 11 minutes, the first on Shaar HaTorah. The series on the sefer began in November 2022.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
