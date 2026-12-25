@@ -1307,6 +1307,7 @@
     "shelfNone": "בחרו משהו ששמרתם"
   },
   "TodayLearning": {
+    "done": "סיום",
     "title": "לימוד יומי",
     "tehillimMonthly": "תהלים – מחזור חודשי",
     "tehillimWeekly": "תהלים – מחזור שבועי",
@@ -1326,7 +1327,7 @@
     "psalmVerses": "תהלים {psalm}:{from}–{to}",
     "chapterOne": "פרק {n}",
     "chapterMany": "פרקים {n}",
-    "dayOfCycle": "יום {n} מתוך 339",
+    "dayOfCycle": "יום {n} מתוך של״ט",
     "positive": "מצוות עשה {list}",
     "negative": "מצוות לא תעשה {list}",
     "openChabad": "ללימוד באתר Chabad.org",

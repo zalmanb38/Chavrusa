@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 import { friendlyTimeZone } from "@/lib/learning-center/zone-name";
 import { TodayHiddenBar, TodayPrefs } from "@/components/learning/TodayPrefs";
 import { shownPrograms, type ProgramKey, type ProgramPrefs } from "@/lib/learning-center/programs";
-import { calendarProvider } from "@/lib/today-learning/provider";
+import { toHebrewNumeral } from "@/lib/library/reference";
 import type { ProgramLinks } from "@/lib/today-learning/links";
 import {
   PROGRAM_STATUS,
@@ -81,9 +81,24 @@ function Group({ title, children, wide }: { title: string; children: React.React
   );
 }
 
-/** Numbers as the page's language writes them: Hebrew letters on the Hebrew site (no geresh marks, as Chabad.org prints references), digits elsewhere. */
+/** A Torah reference, the same way for every program: the Sefer or Masechta prominent, then each part of the place in it, muted, set off by commas. */
+function Ref({ name, parts }: { name: React.ReactNode; parts: (string | null | false)[] }) {
+  return (
+    <>
+      {name}
+      {parts.filter(Boolean).map((p, i) => (
+        <span key={i} lang="he" className="text-[#55657c]">, {p}</span>
+      ))}
+    </>
+  );
+}
+
+/** A Hebrew name written out as the prominent part of a reference. */
+const Main = ({ children }: { children: React.ReactNode }) => <span lang="he" className="font-semibold text-[#1b2430]">{children}</span>;
+
+/** Numbers as the page's language writes them: Hebrew letters with geresh and gershayim on the Hebrew site (owner, 25 December), digits elsewhere. */
 function makeNum(he: boolean) {
-  const one = (n: number) => (he ? calendarProvider.numerals(n) : String(n));
+  const one = (n: number) => (he ? toHebrewNumeral(n) : String(n));
   /** "16-18" and "1-21, 22-33" keep their shape; every number inside is converted and every range uses an en dash. */
   const text = (s: string) => s.replace(/\d+/g, (d) => one(Number(d))).replace(/(?<=[^\s,])-(?=[^\s,])/g, "–");
   return { one, text };
@@ -95,7 +110,6 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
   const tt = await getTranslations("Topics");
   const tLearn = await getTranslations("Learning");
   const he = locale === "he";
-  const n = makeNum(he);
   // Torah references read in Hebrew (words and letters) whatever the page language.
   const rx = (await getTranslations({ locale: "he", namespace: "TodayLearning" })) as unknown as T;
   const rn = makeNum(true);
@@ -112,7 +126,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
   const show = (k: ProgramKey) => shown.has(k);
   const labels = {
     customize: tx("customize"), hint: tx("customizeHint"), restore: tx("restore"), hide: tx("hideToday"),
-    show: tx("showToday"), hiddenBar: tx("hiddenBar"), saved: tx("prefsSaved"), failed: tx("prefsFailed"),
+    show: tx("showToday"), done: tx("done"), hiddenBar: tx("hiddenBar"), saved: tx("prefsSaved"), failed: tx("prefsFailed"),
   };
   if (!prefs.visible) return <TodayHiddenBar initial={prefs} labels={labels} />;
   const choices: { key: ProgramKey; label: string }[] = [
@@ -130,8 +144,12 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
 
   const chapterText = (c: string) => (/^\d+$/.test(c) ? rx("chapterOne", { n: rn.text(c) }) : rx("chapterMany", { n: rn.text(c) }));
   const psalms = (r: TodaySchedule["tehillimMonthly"]) => {
-    if (r.fromVerse !== undefined && r.toVerse !== undefined) return rx("psalmVerses", { psalm: rn.one(r.from), from: rn.one(r.fromVerse), to: rn.one(r.toVerse) });
-    return r.from === r.to ? rx("psalmOne", { n: rn.one(r.from) }) : rx("psalms", { from: rn.one(r.from), to: rn.one(r.to) });
+    const text = r.fromVerse !== undefined && r.toVerse !== undefined
+      ? rx("psalmVerses", { psalm: rn.one(r.from), from: rn.one(r.fromVerse), to: rn.one(r.toVerse) })
+      : r.from === r.to ? rx("psalmOne", { n: rn.one(r.from) }) : rx("psalms", { from: rn.one(r.from), to: rn.one(r.to) });
+    // "תהלים" is the Sefer; what follows it is the place.
+    const at = text.indexOf(" ");
+    return <><Main>{text.slice(0, at)}</Main> <span lang="he" className="text-[#55657c]">{text.slice(at + 1)}</span></>;
   };
 
   // Consecutive mitzvos of one kind read as one list; the publisher's order is kept.
@@ -139,8 +157,8 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
   for (const it of sh.items) {
     const last = sefer[sefer.length - 1];
     if (it.kind === "text") sefer.push(it);
-    else if (last && last.kind === it.kind) last.list += `, ${n.one(it.n)}`;
-    else sefer.push({ kind: it.kind, list: n.one(it.n) });
+    else if (last && last.kind === it.kind) last.list += `, ${rn.one(it.n)}`;
+    else sefer.push({ kind: it.kind, list: rn.one(it.n) });
   }
 
   const hebrewLine = he ? s.hebrewDate.text.hebrew : locale === "en" ? s.hebrewDate.text.latin : `${s.hebrewDate.day} ${s.hebrewDate.month.latin} ${s.hebrewDate.year}`;
@@ -178,20 +196,18 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
               <span className="text-[#6b4c10]">{tx("yomTovChumash")}</span>
             ) : (
               <>
-                <NameLine name={s.chumash.parsha} locale={locale} />
-                <span className="text-[#55657c]">, {rx("portion", { n: rn.one(s.chumash.portion) })}</span>
+                <Ref name={<NameLine name={s.chumash.parsha} locale={locale} />} parts={[rx("portion", { n: rn.one(s.chumash.portion) })]} />
               </>
             )}
           </Row>) : null}
           {show("tehillimMonthly") ? (<Row label={tx("tehillimMonthly")} hebrew={he ? undefined : HEBREW_LABEL.tehillimMonthly} rtl href={links.tehillimMonthly ?? pub} openLabel={openLabel}>{psalms(s.tehillimMonthly)}</Row>) : null}
           {show("tehillimWeekly") ? <Row label={tx("tehillimWeekly")} hebrew={he ? undefined : HEBREW_LABEL.tehillimWeekly} rtl href={links.tehillimWeekly ?? pub} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
           {show("tanya") ? (<Row label={tt("tanya")} hebrew={he ? undefined : HEBREW_LABEL.tanya} rtl href={links.tanya ?? pub} openLabel={openLabel}>
-            <NameLine name={s.tanya.book} locale={locale} />
-            {s.tanya.chapter !== null ? <span className="text-[#55657c]">, {rx("chapterOne", { n: rn.one(s.tanya.chapter) })}</span> : null}
+            <Ref name={<NameLine name={s.tanya.book} locale={locale} />} parts={[s.tanya.chapter !== null && rx("chapterOne", { n: rn.one(s.tanya.chapter) })]} />
           </Row>) : null}
           {show("hayomYom") ? (
-            <Row label={tx("hayomYom")} hebrew={he ? undefined : HEBREW_LABEL.hayomYom} href={chabadHayomYomUrl(s.civil)} openLabel={openLabel}>
-              <span lang={he ? "he" : undefined}>{he ? n.one(s.hayomYom.day) : s.hayomYom.day} {he ? s.hayomYom.month.hebrew : s.hayomYom.month.latin}</span>
+            <Row label={tx("hayomYom")} hebrew={he ? undefined : HEBREW_LABEL.hayomYom} rtl href={chabadHayomYomUrl(s.civil)} openLabel={openLabel}>
+              <Main>{rn.one(s.hayomYom.day)} {s.hayomYom.month.hebrew}</Main>
             </Row>
           ) : null}
         </Group>
@@ -200,22 +216,20 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
         {showRambam ? (
         <Group title={rt("rambam")}>
           {show("rambam1") ? (<Row label={tx("rambam1Short")} hebrew={he ? undefined : HEBREW_LABEL.rambam1} rtl href={pub} openLabel={openLabel}>
-            <NameLine name={s.rambam1.book} locale={locale} />
-            <span className="text-[#55657c]">, {chapterText(s.rambam1.chapter)}</span>
+            <Ref name={<NameLine name={s.rambam1.book} locale={locale} />} parts={[chapterText(s.rambam1.chapter)]} />
           </Row>) : null}
           {show("rambam3") ? (<Row label={tx("rambam3Short")} hebrew={he ? undefined : HEBREW_LABEL.rambam3} rtl href={pub} openLabel={openLabel}>
             {s.rambam3.map((r, i) => (
               <span key={i} className="block">
-                <NameLine name={r.book} locale={locale} />
-                <span className="text-[#55657c]">, {chapterText(r.chapter)}</span>
+                <Ref name={<NameLine name={r.book} locale={locale} />} parts={[chapterText(r.chapter)]} />
               </span>
             ))}
           </Row>) : null}
-          {show("seferHamitzvos") ? (<Row label={tx("seferHamitzvos")} hebrew={he ? undefined : HEBREW_LABEL.seferHamitzvos} href={pub} openLabel={openLabel}>
-            <span className="text-[#55657c]">{tx("dayOfCycle", { n: sh.day })}</span>
+          {show("seferHamitzvos") ? (<Row label={tx("seferHamitzvos")} hebrew={he ? undefined : HEBREW_LABEL.seferHamitzvos} rtl href={pub} openLabel={openLabel}>
+            <span lang="he" className="block text-[#55657c]">{rx("dayOfCycle", { n: rn.one(sh.day) })}</span>
             {sefer.map((g, i) => (
               <span key={i} className="block">
-                {g.kind === "text" ? <bdi>{g.text}</bdi> : tx(g.kind === "positive" ? "positive" : "negative", { list: g.list })}
+                {g.kind === "text" ? <bdi>{g.text}</bdi> : <><Main>{rx(g.kind, { list: "" }).trim()}</Main> <span lang="he" className="text-[#55657c]">{g.list}</span></>}
               </span>
             ))}
           </Row>) : null}
@@ -225,37 +239,31 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
         {showTalmud ? (
         <Group title={rx("talmud")}>
           {show("dafYomi") ? (<Row label={tt("dafYomi")} hebrew={he ? undefined : HEBREW_LABEL.dafYomi} rtl href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
-            <NameLine name={s.dafYomi.tractate} locale={locale} />
-            <span lang="he"> דף {rn.one(s.dafYomi.daf)}</span>
+            <Ref name={<NameLine name={s.dafYomi.tractate} locale={locale} />} parts={[`דף ${rn.one(s.dafYomi.daf)}`]} />
           </Row>) : null}
           {show("mishnahYomi") ? (<Row label={tx("mishnahYomi")} hebrew={he ? undefined : HEBREW_LABEL.mishnahYomi} rtl href={links.mishnahYomi ?? s.mishnahYomiUrl} openLabel={openLabel}>
             {s.mishnahYomi.map((m, i) => (
               <span key={i} className="block">
-                <NameLine name={m.tractate} locale={locale} />
-                <span lang="he"> פרק {rn.one(m.chapter)} משנה {rn.one(m.mishnah)}</span>
+                <Ref name={<NameLine name={m.tractate} locale={locale} />} parts={[`פרק ${rn.one(m.chapter)}`, `משנה ${rn.one(m.mishnah)}`]} />
               </span>
             ))}
           </Row>) : null}
           {show("dafWeekly") && s.dafWeekly ? (<Row label={tx("dafWeekly")} hebrew={he ? undefined : HEBREW_LABEL.dafWeekly} rtl href={s.dafWeekly.url} openLabel={openLabel}>
-            <NameLine name={s.dafWeekly.tractate} locale={locale} />
-            <span lang="he"> דף {rn.one(s.dafWeekly.daf)}</span>
+            <Ref name={<NameLine name={s.dafWeekly.tractate} locale={locale} />} parts={[`דף ${rn.one(s.dafWeekly.daf)}`]} />
           </Row>) : null}
           {show("yerushalmiYomi") && s.yerushalmiYomi ? (<Row label={tx("yerushalmiYomi")} hebrew={he ? undefined : HEBREW_LABEL.yerushalmiYomi} rtl href={s.yerushalmiYomi.url} openLabel={openLabel}>
-            <NameLine name={s.yerushalmiYomi.tractate} locale={locale} />
-            <span lang="he"> דף {rn.one(s.yerushalmiYomi.daf)}</span>
+            <Ref name={<NameLine name={s.yerushalmiYomi.tractate} locale={locale} />} parts={[`דף ${rn.one(s.yerushalmiYomi.daf)}`]} />
           </Row>) : null}
         </Group>
         ) : null}
 
         {showMore ? (
-        <Group title={tx("moreTitle")} wide>
+        <Group title={rx("moreTitle")} wide>
           {show("arukhHaShulchanYomi") && s.arukhHaShulchanYomi ? (<Row label={tx("arukhHaShulchanYomi")} hebrew={he ? undefined : HEBREW_LABEL.arukhHaShulchanYomi} rtl href={s.arukhHaShulchanYomi.url} openLabel={openLabel}>
-            <NameLine name={s.arukhHaShulchanYomi.section} locale={locale} />
-            <span className="text-[#55657c]"> <bdi>{rn.text(s.arukhHaShulchanYomi.ref.replaceAll("-", "–"))}</bdi></span>
+            <Ref name={<NameLine name={s.arukhHaShulchanYomi.section} locale={locale} />} parts={[rn.text(s.arukhHaShulchanYomi.ref.replaceAll("-", "–"))]} />
           </Row>) : null}
           {show("nine29") && s.nine29 ? (<Row label={tx("nine29")} hebrew={he ? undefined : HEBREW_LABEL.nine29} rtl href={s.nine29.url} openLabel={openLabel}>
-            <NameLine name={s.nine29.book} locale={locale} />
-            <span className="text-[#55657c]"> {rn.one(s.nine29.chapter)}</span>
+            <Ref name={<NameLine name={s.nine29.book} locale={locale} />} parts={[rx("chapterOne", { n: rn.one(s.nine29.chapter) })]} />
           </Row>) : null}
         </Group>
         ) : null}

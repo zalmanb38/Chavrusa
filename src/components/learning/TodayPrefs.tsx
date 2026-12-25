@@ -13,6 +13,7 @@ export interface TodayPrefsLabels {
   hiddenBar: string;
   saved: string;
   failed: string;
+  done: string;
 }
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]";
@@ -43,8 +44,15 @@ function useSavePrefs(initial: ProgramPrefs) {
 export function TodayPrefs({ initial, programs, labels }: { initial: ProgramPrefs; programs: { key: ProgramKey; label: string }[]; labels: TodayPrefsLabels }) {
   const { prefs, status, save } = useSavePrefs(initial);
   const toggle = (key: ProgramKey) => void save(toggledPrefs(prefs, key));
+  // Each change is already saved; Done only closes the panel and returns to its button.
+  const panel = useRef<HTMLDetailsElement>(null);
+  const close = () => {
+    if (!panel.current) return;
+    panel.current.open = false;
+    panel.current.querySelector("summary")?.focus();
+  };
   return (
-    <details className="group relative">
+    <details ref={panel} className="group relative">
       <summary className={`tl-custom inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full border border-[#e8dcc0] px-3.5 text-[13.5px] font-semibold text-[#1c4b8f] [&::-webkit-details-marker]:hidden ${FOCUS}`}>
         <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h8M13 4h1M2 12h1M6 12h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /><circle cx="11.5" cy="4" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.5" /><circle cx="4.5" cy="12" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
         {labels.customize}
@@ -65,6 +73,7 @@ export function TodayPrefs({ initial, programs, labels }: { initial: ProgramPref
           <span role="status" aria-live="polite" className={`text-[14px] ${status === "failed" ? "text-[#8a2b1d]" : "text-[#55657c]"}`}>
             {status === "saved" ? labels.saved : status === "failed" ? labels.failed : ""}
           </span>
+          <button type="button" onClick={close} className={`ms-auto inline-flex min-h-11 items-center rounded-full bg-[#0e2445] px-6 text-[14.5px] font-semibold text-white hover:bg-[#143765] ${FOCUS}`}>{labels.done}</button>
         </div>
       </fieldset>
     </details>

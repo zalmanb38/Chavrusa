@@ -159,7 +159,10 @@ export default function ProfileForm({
   const needsDisplayNamePrompt =
     initialProfile !== null &&
     !initialProfile.display_name_set &&
-    (initialProfile.name ?? "").trim() !== "";
+    (initialProfile.name ?? "").trim() !== "" &&
+    // Only when the public name really differs from the full name it came from (owner, 25 December).
+    initialFullName.trim() !== "" &&
+    initialFullName.trim() !== (initialProfile.name ?? "").trim();
 
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
