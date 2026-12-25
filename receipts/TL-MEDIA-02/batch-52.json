@@ -1,0 +1,65 @@
+{
+ "delivery": "TL-MEDIA-02 batch-52",
+ "commit": "squash of PR #299 on release-next",
+ "branch": "release-next",
+ "pr": 299,
+ "date": "2026-12-25",
+ "records": [
+  {
+   "id": "TMP-M52-0001",
+   "status": "integrated",
+   "permanentId": "R11167"
+  },
+  {
+   "id": "TMP-M52-0002",
+   "status": "integrated",
+   "permanentId": "R11168"
+  },
+  {
+   "id": "TMP-M52-0003",
+   "status": "integrated",
+   "permanentId": "R11169"
+  },
+  {
+   "id": "TMP-M52-0004",
+   "status": "integrated",
+   "permanentId": "R11170"
+  },
+  {
+   "id": "TMP-M52-0005",
+   "status": "integrated",
+   "permanentId": "R11171"
+  },
+  {
+   "id": "TMP-M52-0006",
+   "status": "integrated",
+   "permanentId": "R11172"
+  },
+  {
+   "id": "TMP-M52-0007",
+   "status": "integrated",
+   "permanentId": "R11173"
+  },
+  {
+   "id": "TMP-M52-0008",
+   "status": "integrated",
+   "permanentId": "R11174"
+  },
+  {
+   "id": "TMP-M52-0009",
+   "status": "integrated",
+   "permanentId": "R11175"
+  },
+  {
+   "id": "TMP-M52-0010",
+   "status": "integrated",
+   "permanentId": "R11176"
+  },
+  {
+   "id": "TMP-M52-0011",
+   "status": "integrated",
+   "permanentId": "R11177"
+  }
+ ],
+ "notes": "TL-INTEGRATE-01; ids R10952-R11253; duplicate rule via scripts/apply-library-batch.mjs; language null; not deployed."
+}

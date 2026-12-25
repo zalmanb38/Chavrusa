@@ -1,0 +1,60 @@
+{
+ "delivery": "TL-MEDIA-02 batch-54",
+ "commit": "squash of PR #299 on release-next",
+ "branch": "release-next",
+ "pr": 299,
+ "date": "2026-12-25",
+ "records": [
+  {
+   "id": "TMP-M54-0001",
+   "status": "integrated",
+   "permanentId": "R11188"
+  },
+  {
+   "id": "TMP-M54-0002",
+   "status": "integrated",
+   "permanentId": "R11189"
+  },
+  {
+   "id": "TMP-M54-0003",
+   "status": "integrated",
+   "permanentId": "R11190"
+  },
+  {
+   "id": "TMP-M54-0004",
+   "status": "integrated",
+   "permanentId": "R11191"
+  },
+  {
+   "id": "TMP-M54-0005",
+   "status": "integrated",
+   "permanentId": "R11192"
+  },
+  {
+   "id": "TMP-M54-0006",
+   "status": "integrated",
+   "permanentId": "R11193"
+  },
+  {
+   "id": "TMP-M54-0007",
+   "status": "integrated",
+   "permanentId": "R11194"
+  },
+  {
+   "id": "TMP-M54-0008",
+   "status": "integrated",
+   "permanentId": "R11195"
+  },
+  {
+   "id": "TMP-M54-0009",
+   "status": "integrated",
+   "permanentId": "R11196"
+  },
+  {
+   "id": "TMP-M54-0010",
+   "status": "integrated",
+   "permanentId": "R11197"
+  }
+ ],
+ "notes": "TL-INTEGRATE-01; ids R10952-R11253; duplicate rule via scripts/apply-library-batch.mjs; language null; not deployed."
+}
