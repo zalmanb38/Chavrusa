@@ -31,7 +31,9 @@ await db.exec(STUBS);
 await db.exec(MIGRATION);
 // Today's Learning choices (0076), which My Learning reads.
 await db.exec(readFileSync(new URL("supabase/migrations/0076_learning_program_choices.sql", root), "utf8"));
-await db.exec("update private.feature_flags set enabled = true where name = 'learning_center'");
+// Personal plans (0089, unapplied in production): loaded here only, into the throwaway database.
+await db.exec(readFileSync(new URL("supabase/migrations/0089_learning_plans.sql", root), "utf8"));
+await db.exec("update private.feature_flags set enabled = true");
 
 let queue = Promise.resolve();
 const serial = (fn) => (queue = queue.then(fn, fn));
@@ -44,11 +46,14 @@ const run = (uid, sql, params) => serial(async () => {
 });
 
 const COLUMNS = {
+  learning_plans: ["id", "user_id", "title", "subject", "level", "language", "format", "sessions_per_week", "minutes_per_session", "goal", "start_date", "status", "created_at", "updated_at"],
+  learning_plan_items: ["id", "plan_id", "user_id", "position", "item_key", "note", "done_at", "created_at", "updated_at"],
   shelf_items: ["id", "user_id", "item_key", "kind", "status", "note", "created_at", "updated_at"],
   learning_programs: ["id", "hidden_programs", "today_visible", "created_at", "updated_at"],
   learning_settings: ["id", "timezone", "location", "week_starts_on", "created_at", "updated_at"],
 };
 const RPC = {
+  learning_plan_save: ["p_id", "p_plan"], learning_plan_set_status: ["p_id", "p_status"], learning_plan_set_done: ["p_item", "p_done"],
   learning_shelf_add: ["p_key", "p_status", "p_note"], learning_shelf_update: ["p_id", "p_status", "p_note"],
   learning_programs_save: ["p_hidden", "p_visible"],
   learning_settings_save: ["p_timezone", "p_location", "p_week_starts_on"], learning_export: [], learning_delete_all: [],
@@ -77,6 +82,7 @@ http.createServer(async (req, res) => {
       await run(null, "delete from public.shelf_items");
       await run(null, "delete from public.learning_settings");
       await run(null, "delete from public.learning_programs");
+      await run(null, "delete from public.learning_plans");
       await run(null, "update private.feature_flags set enabled = true");
       return send(200, {});
     }
@@ -137,7 +143,9 @@ http.createServer(async (req, res) => {
     const [col, dir] = (url.searchParams.get("order") ?? "").split(".");
     const order = COLUMNS[name].includes(col) ? ` order by ${col} ${dir === "desc" ? "desc" : "asc"}` : "";
     const limit = Number(url.searchParams.get("limit")) || 1000;
-    const rows = await run(account.id, `select ${cols.join(", ")} from public.${name}${clause}${order} limit ${limit}`, params);
+    // PostgREST sends a date as YYYY-MM-DD; PGlite would hand back a full timestamp.
+    const list = (cols.includes("*") ? cols : cols.map((c) => (c === "start_date" ? "start_date::text as start_date" : c))).join(", ");
+    const rows = await run(account.id, `select ${list} from public.${name}${clause}${order} limit ${limit}`, params);
     return single ? one(rows) : send(200, rows);
   } catch (e) {
     const code = e.code ?? "XX000";

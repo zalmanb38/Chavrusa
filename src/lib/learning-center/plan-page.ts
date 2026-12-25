@@ -24,6 +24,7 @@ export async function requirePlans(locale: string, path: string) {
 export async function builderLabels(): Promise<PlanBuilderLabels> {
   const t = await getTranslations("Plans");
   const topics = await getTranslations("Topics");
+  const learning = await getTranslations("Learning");
   const subjects: Record<string, string> = {};
   for (const k of TOPIC_KEYS) subjects[k] = topics(k);
   return {
@@ -36,6 +37,7 @@ export async function builderLabels(): Promise<PlanBuilderLabels> {
     noTasksYet: t("noTasksYet"), needTask: t("needTask"), needTitle: t("needTitle"), needDate: t("needDate"), review: t("review"), back: t("back"), save: t("save"), saving: t("saving"),
     reviewTitle: t("reviewTitle"), reviewHint: t("reviewHint"), pausedNote: t("pausedNote"), schedule: t("schedule"), weekN: t("week", { n: "{n}" }),
     failed: t("failed"), tooMany: t("tooMany"), full: t("full"), cancel: t("cancel"),
+    note: learning("noteLabel"), notePlaceholder: learning("notePlaceholder"),
   };
 }
 

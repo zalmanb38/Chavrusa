@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { MAX_GOAL, MAX_PLAN_ITEMS, MAX_TITLE, MINUTES_RANGE, PLAN_FORMATS, PLAN_LANGUAGES, PLAN_LEVELS, SESSIONS_RANGE, isPlanDate, moveItem, scheduleDates, type PlanFormat, type PlanLevel } from "@/lib/learning-center/plan";
+import { MAX_NOTE_LENGTH } from "@/lib/learning-center/shelf";
 
 export interface BuilderTask { id?: string; key: string; note?: string; title: string; hebrew: string | null; detail: string; available: boolean }
 export interface PickOption { key: string; title: string; hebrew: string | null; detail: string }
@@ -14,7 +15,7 @@ export interface PlanBuilderLabels {
   tasks: string; tasksHint: string; searchLabel: string; searchPlaceholder: string; fromShelf: string; add: string; added: string; resources: string; noResults: string; searching: string;
   unavailable: string; moveUp: string; moveDown: string; remove: string; noTasksYet: string; needTask: string; needTitle: string; needDate: string;
   review: string; back: string; save: string; saving: string; reviewTitle: string; reviewHint: string; pausedNote: string; schedule: string; weekN: string;
-  failed: string; tooMany: string; full: string; cancel: string;
+  failed: string; tooMany: string; full: string; cancel: string; note: string; notePlaceholder: string;
 }
 
 export interface BuilderInitial { id?: string; title: string; subject: string; level: PlanLevel; language: string; format: PlanFormat; sessionsPerWeek: number; minutesPerSession: number; goal: string; startDate: string; status: "active" | "paused" | "archived"; tasks: BuilderTask[] }
@@ -151,7 +152,10 @@ export default function PlanBuilder({ initial, labels, locale, shelf, hasOtherAc
                 {w.idx.map((i) => (
                   <li key={v.tasks[i].key} className="flex items-start gap-3 text-[15px]">
                     <span className="w-24 shrink-0 text-[13.5px] text-[#55657c]">{fmtDate(dates[i])}</span>
-                    <TaskName t={v.tasks[i]} locale={locale} />
+                    <span className="min-w-0">
+                      <TaskName t={v.tasks[i]} locale={locale} />
+                      {v.tasks[i].note?.trim() ? <span dir="auto" className="mt-0.5 block whitespace-pre-wrap break-words text-[14px] italic text-[#3a4a63]">{v.tasks[i].note}</span> : null}
+                    </span>
                   </li>
                 ))}
               </ol>
@@ -228,12 +232,16 @@ export default function PlanBuilder({ initial, labels, locale, shelf, hasOtherAc
         {v.tasks.length === 0 ? <p className="rounded-xl border border-dashed border-[#c9d1de] px-3 py-3 text-[14.5px] text-[#55657c]">{labels.noTasksYet}</p> : (
           <ol className="space-y-2">
             {v.tasks.map((t, i) => (
-              <li key={t.key} className="flex items-center gap-2 rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-3 py-2">
+              <li key={t.key} className="flex flex-wrap items-center gap-2 rounded-xl border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-3 py-2">
                 <span className="w-6 shrink-0 text-center text-[13.5px] font-semibold text-[#7a5713]">{i + 1}</span>
                 <span className="min-w-0 flex-1 text-[15px]">{t.available ? <TaskName t={t} locale={locale} /> : <span className="text-[#6b4c10]">{labels.unavailable}</span>}</span>
                 <button type="button" aria-label={labels.moveUp} title={labels.moveUp} disabled={i === 0} onClick={() => set("tasks", moveItem(v.tasks, i, -1))} className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#1c4b8f] hover:bg-[#eef2f8] disabled:opacity-30">↑</button>
                 <button type="button" aria-label={labels.moveDown} title={labels.moveDown} disabled={i === v.tasks.length - 1} onClick={() => set("tasks", moveItem(v.tasks, i, 1))} className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#1c4b8f] hover:bg-[#eef2f8] disabled:opacity-30">↓</button>
                 <button type="button" aria-label={labels.remove} title={labels.remove} onClick={() => set("tasks", v.tasks.filter((_, j) => j !== i))} className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#8a2b1d] hover:bg-[#fbeeea]">✕</button>
+                <details className="w-full ps-8">
+                  <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-[14px] font-semibold text-[#0e2445] underline-offset-2 hover:underline">{labels.note}{t.note ? <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#c48f2a]" /> : null}</summary>
+                  <textarea dir="auto" rows={2} maxLength={MAX_NOTE_LENGTH} value={t.note ?? ""} placeholder={labels.notePlaceholder} aria-label={labels.note} onChange={(e) => set("tasks", v.tasks.map((x, j) => (j === i ? { ...x, note: e.target.value } : x)))} className={`${inputCls} py-2`} />
+                </details>
               </li>
             ))}
           </ol>
