@@ -1,5 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
+import type { PreviewCard } from "@/components/BrowseWall";
+import { isCompleteCard } from "@/lib/preview-cards";
 
 /**
  * Cached reads of the public, caller-independent counts.
@@ -48,8 +50,12 @@ const cachedMemberCount = unstable_cache(
   { revalidate: REVALIDATE_SECONDS },
 );
 const cachedPreviewCards = unstable_cache(
-  () => callRpc<unknown[]>("browse_preview_cards", { wanted: 4 }),
-  ["public-preview-cards"],
+  // Ask for the most the function gives (8), then keep up to four complete ones.
+  async () =>
+    (await callRpc<PreviewCard[]>("browse_preview_cards", { wanted: 8 }))
+      .filter(isCompleteCard)
+      .slice(0, 4),
+  ["public-preview-cards-complete"],
   { revalidate: REVALIDATE_SECONDS },
 );
 

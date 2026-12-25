@@ -173,13 +173,13 @@ export default async function ProfilePage({
 
   return (
     <>
-      <PageMasthead src={MASTHEAD_PHOTOS.profile} width="profile" priority>
-        <h1 className="text-[1.75rem] font-semibold sm:text-[28px]">
+      <PageMasthead src={MASTHEAD_PHOTOS.profile} width="profile" priority compact>
+        <h1 className="text-[20px] font-semibold sm:text-[22px]">
           {profileRow?.name ? tProfile("editTitle") : tProfile("title")}
         </h1>
       </PageMasthead>
 
-    <div className="mx-auto w-full max-w-[1060px] px-6 pt-3 pb-8 sm:px-8">
+    <div className="profile-compact mx-auto w-full max-w-[1060px] px-6 pt-2 pb-8 sm:px-8">
       {/*
         Two columns from lg.
 
@@ -190,7 +190,7 @@ export default async function ProfilePage({
         filled — rather than at the top, where they scroll away as soon
         as somebody starts answering.
       */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-3 lg:grid-cols-[230px_1fr]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-2 lg:grid-cols-[190px_1fr]">
         <aside className="max-lg:contents lg:sticky lg:top-20 lg:self-start">
           {/* First on the page: the one element that answers "is this
               working yet?", and the only one that can send somebody
@@ -220,8 +220,8 @@ export default async function ProfilePage({
                 wide screen: the second box is about the first, and
                 stacking them put a question and its answer a screen
                 apart. */}
-            <section id="sec-notifications" className="royal-card mt-3 flex scroll-mt-24 flex-col gap-3 p-4">
-            <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("notifications")}</h2>
+            <section id="sec-notifications" className="royal-card mt-1 flex scroll-mt-24 flex-col gap-2 p-3">
+            <h2 className="border-b border-brass pb-1 text-base font-semibold">{tSec("notifications")}</h2>
             <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
             <div id={ANCHORS.phone} className="scroll-mt-20">
               <PhoneVerification
@@ -252,8 +252,8 @@ export default async function ProfilePage({
             </div>
             </section>
 
-            <section id="sec-photo" className="royal-card mt-3 flex scroll-mt-24 flex-col gap-3 p-4">
-            <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("photo")}</h2>
+            <section id="sec-photo" className="royal-card mt-1 flex scroll-mt-24 flex-col gap-2 p-3">
+            <h2 className="border-b border-brass pb-1 text-base font-semibold">{tSec("photo")}</h2>
             <div id={ANCHORS.photo} className="scroll-mt-20">
               <PhotoUpload
                 initialStatus={photoRow?.status ?? null}
@@ -276,7 +276,7 @@ export default async function ProfilePage({
                 clicked. Shown because people forget which address they
                 signed up with, and it is only ever your own, never
                 anyone else's, at any match status. */}
-            <section id="sec-account" className="royal-card mt-3 flex scroll-mt-24 flex-col gap-1 p-4">
+            <section id="sec-account" className="royal-card mt-1 flex scroll-mt-24 flex-col gap-1 p-3">
               <h2 className="text-[13px] tracking-[0.14em] text-muted uppercase">
                 {tAccount("emailLabel")}
               </h2>
@@ -296,8 +296,8 @@ export default async function ProfilePage({
             {/* Only while self-service deletion is switched on in the
                 environment; with the flag off the card does not exist. */}
             {process.env.ACCOUNT_SELF_DELETE_ENABLED === "true" && user.email && (
-              <section id="sec-delete" className="royal-card mt-3 flex scroll-mt-24 flex-col gap-3 p-4">
-                <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tDelete("title")}</h2>
+              <section id="sec-delete" className="royal-card mt-1 flex scroll-mt-24 flex-col gap-2 p-3">
+                <h2 className="border-b border-brass pb-1 text-base font-semibold">{tDelete("title")}</h2>
                 <DeleteAccountCard email={user.email} supportEmail={SUPPORT_EMAIL} />
               </section>
             )}

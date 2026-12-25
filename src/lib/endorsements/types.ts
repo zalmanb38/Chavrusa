@@ -44,6 +44,8 @@ export type EndorsementEntry = {
   name: string;
   /** Only a title the endorser has confirmed. */
   title?: string;
+  /** An organisation named in the title or signature, linked to its own site. */
+  link?: { label: string; href: string };
   /** Only an affiliation the endorser has confirmed; never implied. */
   affiliation?: string;
   /** Language of the original letter. */

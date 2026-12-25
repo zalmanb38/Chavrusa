@@ -7,7 +7,7 @@ export type BackLinkItem = { href: string; hebrew?: string; label: string };
 function Chevron() {
   // Points toward "back": left in left-to-right pages, right in Hebrew.
   return (
-    <span aria-hidden="true" className="text-[#c48f2a]">
+    <span aria-hidden="true" className="text-[#e8cd8a]">
       <span className="rtl:hidden">‹</span>
       <span className="hidden rtl:inline">›</span>
     </span>
@@ -15,7 +15,7 @@ function Chevron() {
 }
 
 export default function BackLinks({ items, label, align = "start", className = "" }: { items: BackLinkItem[]; label: string; align?: "start" | "center"; className?: string }) {
-  const pill = "border-[#d9c48f] bg-white text-[#0e2445] hover:bg-[#f7f1e1] focus-visible:outline-[#1c4b8f]";
+  const pill = "border-[#c48f2a] bg-[#173a7a] text-white hover:bg-[#1f4a99] focus-visible:outline-[#1c4b8f]";
   return (
     <nav aria-label={label} className={className}>
       <ul className={`flex flex-wrap items-center gap-2 ${align === "center" ? "justify-center" : "justify-start"}`}>
@@ -26,7 +26,7 @@ export default function BackLinks({ items, label, align = "start", className = "
               {it.hebrew ? (
                 <>
                   <span lang="he" dir="rtl" className="font-serif text-[15px]">{it.hebrew}</span>
-                  <bdi className="text-[13.5px] font-normal text-slate-600">{it.label}</bdi>
+                  <bdi className="text-[13.5px] font-normal text-[#e8cd8a]">{it.label}</bdi>
                 </>
               ) : (
                 <bdi className="text-[13.5px]">{it.label}</bdi>

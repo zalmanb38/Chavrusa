@@ -80,7 +80,6 @@ export default function NotificationChannel({ initial, owner, verified, countryA
   return <section id="sec-email" className="scroll-mt-24 rounded-2xl border border-border bg-surface p-3">
     <fieldset>
       <legend className="text-sm font-medium">{t("title")}</legend>
-      <p className="text-sm text-muted">{t("hint")}</p>
       <div className="flex flex-wrap gap-x-5">
         {control("email", t("channelEmail"), p.activity_emails && !mixed)}
         {control("text", t("channelSms"), p.channel !== "email" && !p.stopped)}

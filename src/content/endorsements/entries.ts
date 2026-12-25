@@ -9,6 +9,7 @@ export const ENDORSEMENTS: EndorsementEntry[] = [
     "id": "rabbi-yossi-paltiel",
     "name": "Rabbi Yossi Paltiel",
     "title": "Founder, Inside Chassidus",
+    "link": { "label": "Inside Chassidus", "href": "https://insidechassidus.org/" },
     "language": "en",
     "excerpt": "Chavrusa Link is an initiative which I think is wonderful, and I support it wholeheartedly.",
     "excerptEdited": true,

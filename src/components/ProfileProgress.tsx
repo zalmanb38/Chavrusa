@@ -47,15 +47,15 @@ export default function ProfileProgressStrip({
 
   return (
     <section aria-label={t("label")}>
-      <div className="flex items-center gap-3 border-b border-border pb-4 max-lg:border-b-0 max-lg:pb-3">
+      <div className="flex items-center gap-3 border-b border-border pb-2 max-lg:border-b-0 max-lg:pb-1">
         <Dial
           percent={percent}
           complete={complete}
           label={`${headline}. ${sub}`}
         />
-        <span className="flex min-w-0 flex-1 flex-col text-sm">
+        <span className="flex min-w-0 flex-1 flex-col text-[13px] leading-tight">
           <span className="font-medium">{headline}</span>
-          <span className="text-[13px] text-muted">{sub}</span>
+          <span className="text-[12px] text-muted">{sub}</span>
         </span>
       </div>
     </section>

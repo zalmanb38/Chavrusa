@@ -28,6 +28,7 @@ export default function PageMasthead({
   className,
   width = "wide",
   priority = false,
+  compact = false,
 }: {
   /** Photograph for this page. Each page has its own. */
   /** Omit for a clean background with no photograph. */
@@ -40,6 +41,8 @@ export default function PageMasthead({
    */
   width?: "wide" | "reading" | "profile" | "form" | "contact" | "formWithRail";
   priority?: boolean;
+  /** A short band, for a long form page. */
+  compact?: boolean;
 }) {
   const column = {
     wide: "max-w-[1240px] px-6 sm:px-11",
@@ -106,7 +109,7 @@ export default function PageMasthead({
       </div>
 
       <div
-        className={`mx-auto flex min-h-[96px] w-full flex-col justify-end pt-5 pb-4 sm:min-h-[116px] ${column}`}
+        className={`mx-auto flex w-full flex-col justify-end ${compact ? "min-h-[52px] pt-2 pb-2" : "min-h-[96px] pt-5 pb-4 sm:min-h-[116px]"} ${column}`}
       >
         <div className={className}>{children}</div>
       </div>

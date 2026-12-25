@@ -57,13 +57,13 @@ export default function ProfileSectionNav({
       </select>
 
       {/* Wide: a ruled list down the side. */}
-      <ul className="hidden gap-1 lg:flex lg:flex-col">
+      <ul className="hidden lg:flex lg:flex-col">
         {sections.map((s) => (
           <li key={s.id}>
             <a
               href={`#${s.id}`}
               aria-current={active === s.id ? "true" : undefined}
-              className={`flex items-center gap-2.5 rounded-full px-4 py-2 text-sm ${
+              className={`flex items-center gap-2 rounded-full px-3 py-1 text-[13px] ${
                 active === s.id
                   ? "bg-[#0e2445] font-medium text-white"
                   : "text-muted hover:bg-surface hover:text-foreground"

@@ -946,3 +946,17 @@ header.royal-header {
   :root:not([data-theme="light"]) .endorse-band { background: #211e17; }
 }
 :root[data-theme="dark"] .endorse-band { background: #211e17; }
+
+/* My Profile, compact (owner, 25 December): helper text is small, muted sans-serif; labels carry the hierarchy. */
+.profile-compact .text-xs,
+.profile-compact p.text-muted,
+.profile-compact span.text-muted,
+.profile-compact [class*="text-[13px]"].text-muted {
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.profile-compact form { gap: 0.5rem; }
+.profile-compact label.flex-col,
+.profile-compact fieldset > .flex-col { gap: 0.25rem; }

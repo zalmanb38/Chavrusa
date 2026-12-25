@@ -33,9 +33,9 @@ export default async function EndorsementsPage({
   const t = await getTranslations("Endorsements");
 
   return (
-    <div className="mx-auto w-full max-w-[1240px] px-6 pt-10 pb-16 sm:px-14">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <h1 className="text-[2.125rem] leading-[1.1] font-semibold text-[var(--heading)] sm:text-[2.75rem]">
+    <div className="mx-auto w-full max-w-[1240px] px-6 pt-5 pb-10 sm:px-14">
+      <div className="flex flex-col items-center gap-1 text-center">
+        <h1 className="text-[1.4rem] leading-[1.2] font-semibold text-[var(--heading)] sm:text-[1.6rem]">
           {t("heading")}
         </h1>
         <span className="royal-rule" aria-hidden="true"><i /></span>
@@ -51,7 +51,7 @@ export default async function EndorsementsPage({
         </nav>
       )}
 
-      <div className="mt-10 flex flex-col gap-20">
+      <div className="mt-4 flex flex-col gap-12">
         {entries.map((e) => (
           <EndorsementLetter key={e.id} item={localize(e, locale)} />
         ))}

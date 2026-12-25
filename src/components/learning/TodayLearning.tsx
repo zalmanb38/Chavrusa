@@ -99,6 +99,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
   // Torah references read in Hebrew (words and letters) whatever the page language.
   const rx = (await getTranslations({ locale: "he", namespace: "TodayLearning" })) as unknown as T;
   const rn = makeNum(true);
+  const rt = await getTranslations({ locale: "he", namespace: "Topics" });
   const openLabel = tLearn("open");
   // Every assignment row has an Open link: the exact verified page when the Library has one, otherwise the publisher's Daily Study page for the day.
   const pub = chabadDailyStudyUrl(s.civil);
@@ -115,11 +116,11 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
   };
   if (!prefs.visible) return <TodayHiddenBar initial={prefs} labels={labels} />;
   const choices: { key: ProgramKey; label: string }[] = [
-    { key: "chumash", label: tt("chumash") }, { key: "tehillimMonthly", label: tx("tehillimMonthly") }, { key: "tehillimWeekly", label: tx("tehillimWeekly") },
-    { key: "tanya", label: tt("tanya") }, { key: "hayomYom", label: tx("hayomYom") }, { key: "rambam1", label: tx("rambam1") },
-    { key: "rambam3", label: tx("rambam3") }, { key: "seferHamitzvos", label: tx("seferHamitzvos") }, { key: "dafYomi", label: tt("dafYomi") },
-    { key: "mishnahYomi", label: tx("mishnahYomi") }, { key: "dafWeekly", label: tx("dafWeekly") }, { key: "yerushalmiYomi", label: tx("yerushalmiYomi") },
-    { key: "arukhHaShulchanYomi", label: tx("arukhHaShulchanYomi") }, { key: "nine29", label: tx("nine29") },
+    { key: "chumash", label: rt("chumash") }, { key: "tehillimMonthly", label: rx("tehillimMonthly") }, { key: "tehillimWeekly", label: rx("tehillimWeekly") },
+    { key: "tanya", label: rt("tanya") }, { key: "hayomYom", label: rx("hayomYom") }, { key: "rambam1", label: rx("rambam1") },
+    { key: "rambam3", label: rx("rambam3") }, { key: "seferHamitzvos", label: rx("seferHamitzvos") }, { key: "dafYomi", label: rt("dafYomi") },
+    { key: "mishnahYomi", label: rx("mishnahYomi") }, { key: "dafWeekly", label: rx("dafWeekly") }, { key: "yerushalmiYomi", label: rx("yerushalmiYomi") },
+    { key: "arukhHaShulchanYomi", label: rx("arukhHaShulchanYomi") }, { key: "nine29", label: rx("nine29") },
   ].filter((c) => PROGRAM_STATUS[c.key as ProgramKey] === "verified") as { key: ProgramKey; label: string }[];
   const anyShown = choices.some((c) => show(c.key));
   const showChitas = (["chumash", "tehillimMonthly", "tehillimWeekly", "tanya", "hayomYom"] as ProgramKey[]).some(show);
@@ -149,8 +150,11 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 sm:px-[18px]">
         <h2 id="today-h" className="font-serif text-[21px] font-bold leading-tight text-[#0e2445] sm:text-[22px]">{tx("title")}</h2>
         <p className="flex flex-col border-s-2 border-[#c48f2a] ps-3.5 leading-tight">
-          {he ? null : <span lang="he" dir="rtl" className="w-fit font-serif text-[20px] font-bold text-[#7a5713]">{s.hebrewDate.text.hebrew}</span>}
-          <span lang={he ? "he" : undefined} className={`font-serif font-semibold text-[#7a5713] ${he ? "text-[20px]" : "mt-0.5 text-[15px]"}`}>{hebrewLine}</span>
+          <span className="flex flex-wrap items-baseline gap-x-2">
+            {he ? null : <span lang="he" dir="rtl" className="font-serif text-[18px] font-bold text-[#7a5713]">{s.hebrewDate.text.hebrew}</span>}
+            {he ? null : <span aria-hidden="true" className="text-[11px] text-[#c48f2a]">✦</span>}
+            <span lang={he ? "he" : undefined} className={`font-serif font-semibold text-[#7a5713] ${he ? "text-[18px]" : "text-[15px]"}`}>{hebrewLine}</span>
+          </span>
           <time dateTime={`${s.civil.y}-${String(s.civil.m).padStart(2, "0")}-${String(s.civil.d).padStart(2, "0")}`} className="mt-0.5 text-[13px] text-[#55657c]">{dateText}</time>
         </p>
         <span className="flex-1" />
@@ -168,7 +172,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
 
       <div className="tl-cols grid border-t border-[#e8dcc0] lg:grid-cols-3">
         {showChitas ? (
-        <Group title={tt("chitas")}>
+        <Group title={rt("chitas")}>
           {show("chumash") ? (<Row label={tt("chumash")} hebrew={he ? undefined : HEBREW_LABEL.chumash} rtl={!(s.chumash.yomTovToday || s.chumash.basis === "unverified")} href={pub} openLabel={openLabel}>
             {s.chumash.yomTovToday || s.chumash.basis === "unverified" ? (
               <span className="text-[#6b4c10]">{tx("yomTovChumash")}</span>
@@ -194,7 +198,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
         ) : null}
 
         {showRambam ? (
-        <Group title={tt("rambam")}>
+        <Group title={rt("rambam")}>
           {show("rambam1") ? (<Row label={tx("rambam1Short")} hebrew={he ? undefined : HEBREW_LABEL.rambam1} rtl href={pub} openLabel={openLabel}>
             <NameLine name={s.rambam1.book} locale={locale} />
             <span className="text-[#55657c]">, {chapterText(s.rambam1.chapter)}</span>
@@ -219,7 +223,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
         ) : null}
 
         {showTalmud ? (
-        <Group title={tx("talmud")}>
+        <Group title={rx("talmud")}>
           {show("dafYomi") ? (<Row label={tt("dafYomi")} hebrew={he ? undefined : HEBREW_LABEL.dafYomi} rtl href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
             <NameLine name={s.dafYomi.tractate} locale={locale} />
             <span lang="he"> דף {rn.one(s.dafYomi.daf)}</span>

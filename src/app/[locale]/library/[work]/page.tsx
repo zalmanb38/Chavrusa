@@ -389,7 +389,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <span className="sr-only"> ({hero.kicker.en})</span>
             </p>
           ) : null}
-          <BannerTitle locale={locale} titles={[hero.primary, hero.secondary]} />
+          {/* The five Chumashim read "ספר בראשית" (owner, 25 December). */}
+          <BannerTitle locale={locale} titles={[hero.primary, hero.secondary].map((v) => (v && work.collection === "Chumash" && /[\u0590-\u05FF]/.test(v) && !v.startsWith("ספר ") ? `ספר ${v}` : v))} />
           {refLine ? (
             <p className="text-center text-[16px] text-[#e8cd8a]">
               <bdi {...(refLine.hebrew ? { lang: "he", dir: "rtl" as const } : {})}>{refLine.text}</bdi>
@@ -435,8 +436,9 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   verses={entryNow.chapters}
                   perek={req && req.scheme === "numeric" ? req.parts[0] : undefined}
                   possuk={req && req.scheme === "numeric" ? req.parts[1] : undefined}
-                  perekLabel={t("jumpPerek")}
-                  possukLabel={mishnahFields ? t("jumpMishnahOpt") : t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}
+                  // Tanach: the two field names are Hebrew in every language (owner, 25 December).
+                  perekLabel={work.category === "Tanach" ? "פרק" : t("jumpPerek")}
+                  possukLabel={work.category === "Tanach" ? "פסוק" : mishnahFields ? t("jumpMishnahOpt") : t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}
                 />
               ) : perekFields ? (
                 <>

@@ -37,7 +37,8 @@ export default function ChumashEntries({ works, entries, locale, opens, sr }: { 
         })}
       </ul>
       {cards.length > 0 || parsha ? (
-        <ul dir={TORAH_ORDER_DIR} className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        // Each card is as wide as a Chumash arch above; the three learning cards are also shorter (owner, 25 December).
+        <ul dir={TORAH_ORDER_DIR} className="mt-3 flex flex-wrap items-center justify-center gap-3 [&>li]:w-[calc((100%-0.75rem)/2)] sm:[&>li]:w-[calc((100%-2.25rem)/4)] lg:[&>li]:w-[calc((100%-3rem)/5)]">
         {parsha ? (
           <li>
             <a href={parsha.url} target="_blank" rel="noopener noreferrer" dir={locale === "he" ? "rtl" : "ltr"} className={ARCH}>
@@ -59,11 +60,11 @@ export default function ChumashEntries({ works, entries, locale, opens, sr }: { 
                   target="_blank"
                   rel="noopener noreferrer"
                   dir={locale === "he" ? "rtl" : "ltr"}
-                  className="flex h-full min-h-[112px] flex-col items-center justify-center rounded-xl border border-[#c48f2a] bg-gradient-to-b from-white to-[#fdf8ec] px-3 py-3 text-center shadow-[0_6px_18px_rgba(14,36,69,.10)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(14,36,69,.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
+                  className="flex min-h-[92px] flex-col items-center justify-center rounded-xl border border-[#c48f2a] bg-gradient-to-b from-white to-[#fdf8ec] px-2 py-2 text-center shadow-[0_6px_18px_rgba(14,36,69,.10)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(14,36,69,.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                 >
-                  <span lang="he" className="font-serif text-[19px] font-bold leading-tight text-[#0e2445]">{t.primary}</span>
-                  {t.secondary ? <bdi className="mt-1 text-[15px] font-semibold text-[#1b2430]">{t.secondary}</bdi> : null}
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-[#55657c]">
+                  <span lang="he" className="font-serif text-[16px] font-bold leading-tight text-[#0e2445]">{t.primary}</span>
+                  {t.secondary ? <bdi className="mt-0.5 text-[13px] font-semibold leading-tight text-[#1b2430]">{t.secondary}</bdi> : null}
+                  <span className="mt-1 inline-flex items-center gap-1.5 text-[12px] text-[#55657c]">
                     {e.provider}
                     <ExternalMark className="h-3 w-3" />
                   </span>

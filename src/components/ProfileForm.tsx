@@ -39,7 +39,7 @@ import RequiredMark from "@/components/RequiredMark";
 import { ANCHORS } from "@/lib/profile-progress";
 
 const inputClass =
-  "rounded-xl border border-border bg-transparent px-3.5 py-2 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none";
+  "rounded-xl border border-border bg-transparent px-3.5 py-1.5 text-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none";
 
 function toggle<T>(list: T[], value: T): T[] {
   return list.includes(value)
@@ -323,22 +323,8 @@ export default function ProfileForm({
           {initialProfile?.name ? t("editTitle") : t("title")}
         </h1>
       )}
-      {!initialProfile?.name && (
-        <p className="text-sm text-muted">{t("completeYourProfile")}</p>
-      )}
 
-      {/* Said once, at the top, because the alternative is tagging forty
-          fields "optional" — and a form where nearly every label carries
-          a tag is no easier to skim than one where none does. */}
-      <p className="text-sm text-muted">
-        {/* An asterisk is a neutral character, so at the head of a Hebrew
-            line it would be laid out as if it belonged to the Latin run
-            and jump to the far end. bdi isolates it, and it stays where
-            the sentence starts. */}
-        {locale !== "en" && <bdi aria-hidden="true" className="text-clay">
-          *
-        </bdi>}{" "}
-        {/* The asterisk inside the sentence matches the red mark on the fields. */}
+      <p className="text-xs text-muted">
         {t("formRequiredLegend").split("*").flatMap((part, i) => (i ? [<bdi key={i} className="text-clay">*</bdi>, part] : [part]))}
       </p>
 
@@ -356,8 +342,8 @@ export default function ProfileForm({
         someone whose circumstances change should find it where they left
         it.
       */}
-      <section id="sec-about" className="royal-card flex scroll-mt-24 flex-col gap-2.5 p-4">
-        <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("about")}</h2>
+      <section id="sec-about" className="royal-card flex scroll-mt-24 flex-col gap-2 p-3">
+        <h2 className="border-b border-brass pb-1 text-base font-semibold">{tSec("about")}</h2>
       <div
         id={ANCHORS.looking}
         className="flex scroll-mt-20 flex-col gap-1.5"
@@ -370,25 +356,15 @@ export default function ProfileForm({
             checked={isLooking}
             onChange={(e) => setIsLooking(e.target.checked)}
             className="accent-primary h-4 w-4 shrink-0"
-            aria-describedby="looking-hint"
           />
           {t("lookingLegend")}
         </label>
-        <p id="looking-hint" className="text-xs text-muted">
-          {t("lookingHint")}
-        </p>
-        {/* Said only to the people it is actually about. Somebody who has
-            just found a chavrusa is the one most likely to read this
-            switch as "I'm done" and turn it off by reflex. */}
-        {(initialProfile?.match_count ?? 0) > 0 && (
-          <p className="text-xs text-muted">{t("lookingMatchedNote")}</p>
-        )}
       </div>
 
       {/* Two to a row from sm. These are short answers, and a column of
           one-line fields each the width of the page reads as a longer
           form than it is. */}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
       <label
         id={ANCHORS.name}
         className="flex scroll-mt-20 flex-col gap-1.5 text-sm"
@@ -425,7 +401,7 @@ export default function ProfileForm({
 
 
 
-      <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
+      <fieldset className="flex flex-col gap-2.5 border-t border-border pt-2">
         <legend className="px-1 text-sm font-medium">
           {t("languagesSpoken")}
         </legend>
@@ -489,51 +465,18 @@ export default function ProfileForm({
             {t("showOnProfile")}
           </span>
         )}
-        <span className="text-xs text-muted">{t("ageRangeVisibilityHint")}</span>
       </label>
       </section>
 
-      <section id="sec-subjects" className="royal-card flex scroll-mt-24 flex-col gap-2.5 p-4">
-        <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("subjects")}</h2>
+      <section id="sec-subjects" className="royal-card flex scroll-mt-24 flex-col gap-2 p-3">
+        <h2 className="border-b border-brass pb-1 text-base font-semibold">{tSec("subjects")}</h2>
       <fieldset
         id={ANCHORS.subjects}
-        className="flex scroll-mt-20 flex-col gap-4 border-t border-border pt-4"
+        className="flex scroll-mt-20 flex-col gap-2 border-t border-border pt-2"
       >
         <legend className="px-1 text-sm font-medium">
           <RequiredMark /> {t("topicsOfInterest")}
         </legend>
-        {/* Said to everybody, before they tick anything, and in the
-            page's ordinary voice rather than as a quiet footnote. The
-            whole of Browse now reads these boxes as "subjects this
-            person wants a chavrusa for", so the instruction has to be
-            read before the boxes, not after a match. (Zalman,
-            2 Dec 2026.) */}
-        <p className="text-sm leading-relaxed">{t("topicsUncheckHint")}</p>
-        {/* Optional, collapsed and easy to ignore: gentle first subjects for
-            someone unsure what to pick. Tapping one only adds it; every
-            subject stays freely choosable. */}
-        {(topics.length === 0 || level === "beginner") && (
-          <details className="rounded-lg border border-border px-3 py-2 text-sm">
-            <summary className="cursor-pointer font-medium">{t("startToggle")}</summary>
-            <p className="mt-2 leading-relaxed text-muted">{t("startIntro")}</p>
-            <ul className="mt-2 flex flex-col gap-1.5">
-              {(["chumash", "tehillim", "mishnah", "pirkeiAvos", "halacha", "chassidus"] as const).map((key) => (
-                <li key={key}>
-                  <button
-                    type="button"
-                    onClick={() => setTopics((prev) => (prev.includes(key) ? prev : toggle(prev, key)))}
-                    className="text-start underline-offset-2 hover:underline"
-                  >
-                    <span className="font-medium">{topicTitle(key, locale)}</span>
-                    {" — "}
-                    {t(`start_${key}`)}
-                    {topics.includes(key) ? " ✓" : ""}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
         {/* Columns sized to the longest pair of names rather than to a
             share of the row: an even split left the two columns far
             apart, with every label trailing white space. One column on a
@@ -603,13 +546,12 @@ export default function ProfileForm({
       </label>
       </section>
 
-      <section id="sec-more" className="royal-card flex scroll-mt-24 flex-col gap-2.5 p-4">
-        <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("more")}</h2>
-      <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
+      <section id="sec-more" className="royal-card flex scroll-mt-24 flex-col gap-2 p-3">
+        <h2 className="border-b border-brass pb-1 text-base font-semibold">{tSec("more")}</h2>
+      <fieldset className="flex flex-col gap-2.5 border-t border-border pt-2">
         <legend className="px-1 text-sm font-medium">
           {t("studyLanguages")}
         </legend>
-        <p className="-mt-2 text-xs text-muted">{t("studyLanguagesHint")}</p>
         <button type="button" aria-expanded={studyOpen} aria-controls="study-options"
           onClick={() => setStudyOpen(v => !v)}
           className="flex min-h-11 items-center justify-between rounded-lg border border-border px-3 text-start text-sm md:hidden">
@@ -689,7 +631,7 @@ export default function ProfileForm({
         <textarea
           value={blurb}
           maxLength={400}
-          rows={3}
+          rows={2}
           placeholder={t("blurbPlaceholder")}
           onChange={(e) => setBlurb(e.target.value)}
           className={inputClass}
@@ -697,7 +639,7 @@ export default function ProfileForm({
         <span className="text-xs text-muted">{t("blurbHint")}</span>
       </label>
 
-      <fieldset className="flex flex-col gap-2.5 border-t border-border pt-4">
+      <fieldset className="flex flex-col gap-2.5 border-t border-border pt-2">
         <legend className="px-1 text-sm font-medium">
           {t("formLearningPreference")}
         </legend>
@@ -731,18 +673,18 @@ export default function ProfileForm({
           value={availability}
           placeholder={t("availabilityPlaceholder")}
           onChange={(e) => setAvailability(e.target.value)}
-          rows={3}
+          rows={2}
           className={inputClass}
         />
       </label>
 
       </section>
 
-      <section id="sec-contact" className="royal-card flex scroll-mt-24 flex-col gap-2.5 p-4">
-        <h2 className="border-b-2 border-brass pb-2 text-xl font-semibold">{tSec("contact")}</h2>
+      <section id="sec-contact" className="royal-card flex scroll-mt-24 flex-col gap-2 p-3">
+        <h2 className="border-b border-brass pb-1 text-base font-semibold">{tSec("contact")}</h2>
       <fieldset
         id={ANCHORS.contact}
-        className="flex scroll-mt-20 flex-col gap-4 border-t border-border pt-5"
+        className="flex scroll-mt-20 flex-col gap-2 border-t border-border pt-2"
       >
         <legend className="px-1 text-sm font-medium">
           <RequiredMark /> {t("contactSectionTitle")}
@@ -753,7 +695,7 @@ export default function ProfileForm({
             a mark on a group needs a sentence to be read correctly. */}
         <p className="-mt-1 text-xs text-muted">{t("contactRequiredHint")}</p>
 
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-3">
         <label className="flex flex-col gap-1.5 text-sm">
           {t("whatsapp")}
           <input

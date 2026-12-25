@@ -168,7 +168,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
               />
             ) : (
               <nav aria-label={navLabels.collections} className={barFrame}>
-                <ul dir={TORAH_ORDER_DIR} className="flex flex-wrap divide-x divide-[#e8dcc0] rtl:divide-x-reverse">
+                <ul dir={TORAH_ORDER_DIR} className="flex flex-wrap divide-x divide-[#e8dcc0]">
                   {navGroups.map((g) => {
                     const l = splitLabel(libraryCollection(locale, g.collection ?? ""));
                     const on = colSel === g.collection;

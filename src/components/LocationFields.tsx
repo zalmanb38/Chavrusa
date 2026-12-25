@@ -52,11 +52,8 @@ export default function LocationFields({
     (value.city !== "" && !cities.includes(value.city));
 
   return (
-    <fieldset className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4">
+    <fieldset className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-3">
       <legend className="px-1 text-sm font-medium">{t("sectionTitle")}</legend>
-      <p className="-mt-2 text-xs text-muted">
-        {required ? t("requiredHint") : t("optionalHint")}
-      </p>
 
       {/* Country, state and city are one answer given in three steps, so
           they sit on one row rather than three. The two below them are a
