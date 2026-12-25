@@ -1,0 +1,165 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M65-0001",
+   "url": "https://www.youtube.com/watch?v=w0cJK-kWvok",
+   "title": "The maamar Baruch SheAsa Nissim 5560 of the Alter Rebbe, part 1, with Rabbi Reuven Wolf (Maayon Yisroel)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0145",
+     "relationship": "related_material",
+     "referenceLabel": "Baruch SheAsa Nissim 5560, part 1 of 4"
+    }
+   ],
+   "order": 104501
+  },
+  {
+   "id": "TMP-M65-0002",
+   "url": "https://www.youtube.com/watch?v=6IdNWa_qSkM",
+   "title": "Ohr Hatorah, Vayeitzei: the Biur on Vayashkem Lavan, with Rabbi Reuven Wolf (Maayon Yisroel)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0153",
+     "relationship": "related_material",
+     "referenceLabel": "Vayeitzei, Biur on Vayashkem Lavan"
+    }
+   ],
+   "order": 104502
+  },
+  {
+   "id": "TMP-M65-0003",
+   "url": "https://www.youtube.com/watch?v=C80CGtLW9Xc",
+   "title": "Toras Shmuel 5631, Vayechi Yaakov, with Rabbi Reuven Wolf (Maayon Yisroel)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0157",
+     "relationship": "related_material",
+     "referenceLabel": "Vayechi Yaakov 5631"
+    }
+   ],
+   "order": 104503
+  },
+  {
+   "id": "TMP-M65-0004",
+   "url": "https://www.youtube.com/watch?v=tjSHc5pW_08",
+   "title": "The maamar Vayiten Lecha HaElokim 5728 of the Rebbe with Rabbi Reuven Wolf (Maayon Yisroel)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0173",
+     "relationship": "related_material",
+     "referenceLabel": "Vayiten Lecha HaElokim 5728"
+    }
+   ],
+   "order": 104504
+  },
+  {
+   "id": "TMP-M65-0005",
+   "url": "https://www.youtube.com/watch?v=GPCJAvHuIW4",
+   "title": "Talmud Bavli Makkos 2 with Rabbi Eliyahu Ornstein (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0098",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104505
+  },
+  {
+   "id": "TMP-M65-0006",
+   "url": "https://www.youtube.com/watch?v=Z9sKV5kpj4g",
+   "title": "Talmud Bavli Nazir 2 with Rabbi Efraim Segal (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0082",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104506
+  },
+  {
+   "id": "TMP-M65-0007",
+   "url": "https://www.youtube.com/watch?v=uuDT3-AVVVw",
+   "title": "Talmud Bavli Taanis 2 with Rabbi Meir Shprecher (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0068",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104507
+  },
+  {
+   "id": "TMP-M65-0008",
+   "url": "https://www.youtube.com/watch?v=pNbBjtt97WA",
+   "title": "Talmud Bavli Moed Katan 2 with Rabbi Meir Shprecher (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0072",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104508
+  },
+  {
+   "id": "TMP-M65-0009",
+   "url": "https://www.youtube.com/watch?v=Rp3PiTS4NyE",
+   "title": "Talmud Bavli Yevamos 2 with Rabbi Meir Shprecher (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0076",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104509
+  },
+  {
+   "id": "TMP-M65-0010",
+   "url": "https://www.youtube.com/watch?v=A_OxSHPDdb0",
+   "title": "Talmud Bavli Sukkah 2 with Rabbi Meir Shprecher (Dirshu)",
+   "provider": "YouTube",
+   "format": "video",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0062",
+     "relationship": "related_material",
+     "referenceLabel": "Daf 2"
+    }
+   ],
+   "order": 104510
+  }
+ ]
+}

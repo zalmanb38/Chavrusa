@@ -1,0 +1,132 @@
+[
+ {
+  "id": "TMP-M65-0001",
+  "works": [
+   {
+    "workId": "W0145",
+    "work": "Maamarei Admur Hazaken"
+   }
+  ],
+  "teacher": "Rabbi Reuven Wolf",
+  "coverage": "Part 1, 42 minutes. The page calls it the first maamar for Yud Tes Kislev. Parts 2 to 4 are on the same channel.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M65-0002",
+  "works": [
+   {
+    "workId": "W0153",
+    "work": "Ohr Hatorah"
+   }
+  ],
+  "teacher": "Rabbi Reuven Wolf",
+  "coverage": "One lesson, 2 hours 26 minutes, from 2015.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M65-0003",
+  "works": [
+   {
+    "workId": "W0157",
+    "work": "Toras Shmuel"
+   }
+  ],
+  "teacher": "Rabbi Reuven Wolf",
+  "coverage": "One lesson, 2 hours 27 minutes. The page gives the opening words and the year 5631, which is in the time of the Rebbe Maharash; it does not name the sefer.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M65-0004",
+  "works": [
+   {
+    "workId": "W0173",
+    "work": "Sefer Hamaamarim — The Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Reuven Wolf",
+  "coverage": "One lesson, 2 hours 4 minutes. The page names Sefer HaMaamarim Melukat, volume 4.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M65-0005",
+  "works": [
+   {
+    "workId": "W0098",
+    "work": "Talmud Bavli: Makkos"
+   }
+  ],
+  "teacher": "Rabbi Eliyahu Ornstein",
+  "coverage": "One lesson, 20 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M65-0006",
+  "works": [
+   {
+    "workId": "W0082",
+    "work": "Talmud Bavli: Nazir"
+   }
+  ],
+  "teacher": "Rabbi Efraim Segal",
+  "coverage": "One lesson, 16 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M65-0007",
+  "works": [
+   {
+    "workId": "W0068",
+    "work": "Talmud Bavli: Taanis"
+   }
+  ],
+  "teacher": "Rabbi Meir Shprecher",
+  "coverage": "One lesson, 60 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M65-0008",
+  "works": [
+   {
+    "workId": "W0072",
+    "work": "Talmud Bavli: Moed Katan"
+   }
+  ],
+  "teacher": "Rabbi Meir Shprecher",
+  "coverage": "One lesson, 65 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M65-0009",
+  "works": [
+   {
+    "workId": "W0076",
+    "work": "Talmud Bavli: Yevamos"
+   }
+  ],
+  "teacher": "Rabbi Meir Shprecher",
+  "coverage": "One lesson, 60 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ },
+ {
+  "id": "TMP-M65-0010",
+  "works": [
+   {
+    "workId": "W0062",
+    "work": "Talmud Bavli: Sukkah"
+   }
+  ],
+  "teacher": "Rabbi Meir Shprecher",
+  "coverage": "One lesson, 61 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-25"
+ }
+]
