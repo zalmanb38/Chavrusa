@@ -382,29 +382,32 @@ export default async function WorkPage({ params, searchParams }: Props) {
             </p>
           ) : null}
           </div>
-          {lc && saveLabels ? (
-            <div className="flex max-w-full flex-wrap items-center justify-center gap-2">
-              <SaveControl variant="hero" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
-              {bookmarkScope && lc.signedIn ? (
-                <SaveControl variant="hero" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
-              ) : null}
-            </div>
-          ) : null}
         </div>
       </section>
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-        <BackLinks
-          label="breadcrumb"
-          className="mt-3 max-w-full"
-          items={[
-            { href: "/library", label: t("crumbLib") },
-            locale === "he"
-              ? { href: `/library/subject/${subjectSlug(work.category)}`, label: libraryCategory("he", work.category) }
-              : { href: `/library/subject/${subjectSlug(work.category)}`, hebrew: libraryCategory("he", work.category), label: libraryCategory(locale, work.category) },
-            ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
-          ]}
-        />
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <BackLinks
+            label="breadcrumb"
+            className="min-w-0 max-w-full"
+            items={[
+              { href: "/library", label: t("crumbLib") },
+              locale === "he"
+                ? { href: `/library/subject/${subjectSlug(work.category)}`, label: libraryCategory("he", work.category) }
+                : { href: `/library/subject/${subjectSlug(work.category)}`, hebrew: libraryCategory("he", work.category), label: libraryCategory(locale, work.category) },
+              ...(parent ? [{ href: `/library/${workSlug(parent)}`, label: locale === "he" && parent.hebrewTitle ? parent.hebrewTitle : parent.title }] : []),
+            ]}
+          />
+
+          {lc && saveLabels ? (
+            <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+              <SaveControl variant="bar" itemKey={workKey(work.id)} initialSaved={lc.saved.has(workKey(work.id))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
+              {bookmarkScope && lc.signedIn ? (
+                <SaveControl variant="bar" kind="bookmark" itemKey={refKey(work.id, bookmarkScope)} initialSaved={lc.saved.has(refKey(work.id, bookmarkScope))} signedIn={lc.signedIn} signInHref={signInHref} title={hero.primary} labels={saveLabels} />
+              ) : null}
+            </div>
+          ) : null}
+        </div>
         {view.box ? (
           <form
             action={`/${locale}${base}`}
