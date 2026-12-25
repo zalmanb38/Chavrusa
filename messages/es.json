@@ -1439,7 +1439,7 @@
     "reviewHint": "Revisa el calendario. No se guarda nada hasta que pulses Guardar plan.",
     "pausedNote": "Ya tienes un plan activo, así que este se guardará en pausa. Podrás reanudarlo más tarde.",
     "schedule": "Calendario",
-    "tooMany": "Has llegado al límite de 12 planes. Elimina o archiva uno primero.",
+    "tooMany": "Has llegado al límite de 12 planes. Los planes archivados también cuentan, así que elimina primero un plan.",
     "full": "Un plan puede tener un máximo de 60 tareas.",
     "cancel": "Cancelar",
     "backToPlans": "Volver a Mis planes",
