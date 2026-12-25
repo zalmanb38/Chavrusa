@@ -192,17 +192,16 @@ export default async function WorkPage({ params, searchParams }: Props) {
 
   const view = buildWorkView(lib.projection, work, { ref: refRaw, format, lang, ed, sec }, LIVE.structures as unknown as Structures, lib.withdrawn, LIVE.chabad, PERAKIM);
   const req = view.request;
+  // One label per reference (owner, 24 December): the Hebrew one in every language when it is known, never doubled with Latin.
   const refLine =
     req?.scheme === "bavli"
-      ? locale === "he"
-        ? { latin: `${t("dafL")} ${dafDisplay(req.daf, req.amud).hebrew}`, hebrew: null }
-        : { latin: `${t("dafL")} ${dafDisplay(req.daf, req.amud).latin}`, hebrew: dafDisplay(req.daf, req.amud).hebrew }
+      ? { text: `דף ${dafDisplay(req.daf, req.amud).hebrew}`, short: dafDisplay(req.daf, req.amud).hebrew, hebrew: true }
       : req
         ? (() => {
-            // A plain chapter/verse/siman request reads with its traditional unit words: Hebrew on Hebrew pages, transliterated elsewhere.
             const plain = !req.section && req.portion === undefined ? numericRefLabel(work, req.parts) : null;
-            if (plain) return locale === "he" ? { latin: plain.hebrew, hebrew: null } : { latin: plain.latin, hebrew: plain.hebrew };
-            return { latin: [req.section ? sectionLabel(locale, req.section, LIVE.labels) : null, req.parts.join(":"), req.portion ? `${t("portionW")} ${req.portion}` : null].filter(Boolean).join(" "), hebrew: null };
+            if (plain) return { text: plain.hebrew, short: plain.hebrew, hebrew: true };
+            const text = [req.section ? sectionLabel(locale, req.section, LIVE.labels) : null, req.parts.join(":"), req.portion ? `${t("portionW")} ${req.portion}` : null].filter(Boolean).join(" ");
+            return { text, short: text, hebrew: false };
           })()
         : null;
 
@@ -378,14 +377,8 @@ export default async function WorkPage({ params, searchParams }: Props) {
           ) : null}
           <BannerTitle locale={locale} titles={[hero.primary, hero.secondary]} />
           {refLine ? (
-            <p className="text-center text-[15px] text-[#e8cd8a]">
-              <bdi>{refLine.latin}</bdi>
-              {refLine.hebrew ? (
-                <>
-                  {" · "}
-                  <bdi dir="rtl">{refLine.hebrew}</bdi>
-                </>
-              ) : null}
+            <p className="text-center text-[16px] text-[#e8cd8a]">
+              <bdi {...(refLine.hebrew ? { lang: "he", dir: "rtl" as const } : {})}>{refLine.text}</bdi>
             </p>
           ) : null}
           </div>
@@ -439,7 +432,6 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   last={dafFields.last}
                   daf={req && req.scheme === "bavli" ? req.daf : view.ambiguousDaf ?? undefined}
                   amud={req && req.scheme === "bavli" ? req.amud : undefined}
-                  hebrewOnly={locale === "he"}
                   dafLabel={t("dafL")}
                   amudLabel={t("amudL")}
                 />
@@ -448,7 +440,6 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   verses={entryNow.chapters}
                   perek={req && req.scheme === "numeric" ? req.parts[0] : undefined}
                   possuk={req && req.scheme === "numeric" ? req.parts[1] : undefined}
-                  hebrewOnly={locale === "he"}
                   perekLabel={t("jumpPerek")}
                   possukLabel={t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}
                 />
@@ -541,12 +532,6 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       href={`${base}${stateQuery(state, { ref: dafKey(view.ambiguousDaf!, amud) })}`}
                       className="inline-flex min-h-11 items-center rounded-full border border-[#7a5713] bg-white px-5 font-semibold text-[#6b4c10] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                     >
-                      {locale === "he" ? null : (
-                        <>
-                          <bdi>{dafDisplay(view.ambiguousDaf!, amud).latin}</bdi>
-                          {" · "}
-                        </>
-                      )}
                       <bdi dir="rtl">{dafDisplay(view.ambiguousDaf!, amud).hebrew}</bdi>
                     </Link>
                   ))}
@@ -664,13 +649,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 <span className="min-w-28 px-2 text-center">
                   <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-600">{t("dafL")}</span>
                   <span className="block font-serif text-[17px] text-[#0e2445]">
-                    <bdi>{refLine.latin.replace(`${t("dafL")} `, "")}</bdi>
-                    {refLine.hebrew ? (
-                      <>
-                        {" "}
-                        <bdi dir="rtl">{refLine.hebrew}</bdi>
-                      </>
-                    ) : null}
+                    <bdi {...(refLine.hebrew ? { lang: "he", dir: "rtl" as const } : {})}>{refLine.short}</bdi>
                   </span>
                 </span>
                 {view.sequence.next ? (
@@ -690,12 +669,12 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <nav aria-label={t("seqL")} className="mt-3 flex flex-wrap items-center gap-2">
                 {view.sequence.previous ? (
                   <Link href={`${base}${stateQuery(state, { ref: view.sequence.previous })}`} className={chip(false)} rel="prev">
-                    <span aria-hidden="true" className="rtl:rotate-180">‹</span>&nbsp;{t("seqPrev")}&nbsp;<bdi>{refLabel(view.sequence.previous, locale, work.scheme)}</bdi>
+                    <span aria-hidden="true" className="rtl:rotate-180">‹</span>&nbsp;{t("seqPrev")}&nbsp;<bdi>{refLabel(view.sequence.previous, "he", work.scheme)}</bdi>
                   </Link>
                 ) : null}
                 {view.sequence.next ? (
                   <Link href={`${base}${stateQuery(state, { ref: view.sequence.next })}`} className={chip(false)} rel="next">
-                    {t("seqNext")}&nbsp;<bdi>{refLabel(view.sequence.next, locale, work.scheme)}</bdi>&nbsp;<span aria-hidden="true" className="rtl:rotate-180">›</span>
+                    {t("seqNext")}&nbsp;<bdi>{refLabel(view.sequence.next, "he", work.scheme)}</bdi>&nbsp;<span aria-hidden="true" className="rtl:rotate-180">›</span>
                   </Link>
                 ) : null}
               </nav>
@@ -707,7 +686,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 {[view.available.previous, view.available.next].map((k) =>
                   k ? (
                     <Link key={k} href={`${base}${stateQuery(state, { ref: k })}`} className={chip(false)}>
-                      <bdi>{refLabel(k, locale, work.scheme)}</bdi>
+                      <bdi>{refLabel(k, "he", work.scheme)}</bdi>
                     </Link>
                   ) : null,
                 )}
