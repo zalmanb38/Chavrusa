@@ -18,10 +18,6 @@ export default function ResetPasswordPage() {
 
   const [verifying, setVerifying] = useState(true);
   const [verifyError, setVerifyError] = useState<string | null>(null);
-  // The underlying provider message, shown small under ours. Without it a
-  // failure here is indistinguishable from any other, which made this bug
-  // hard to place twice over.
-  const [errorDetail, setErrorDetail] = useState<string | null>(null);
 
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -35,14 +31,14 @@ export default function ResetPasswordPage() {
       if (cancelled) return;
       setVerifying(false);
       setVerifyError(null);
-      setErrorDetail(null);
     }
 
     function fail(detail?: string) {
       if (cancelled) return;
       setVerifying(false);
       setVerifyError(t("resetLinkInvalid"));
-      setErrorDetail(detail ?? null);
+      // The reason is for diagnosis only: members see the plain message, never a provider or internal code.
+      if (detail) console.warn("password reset link:", detail);
     }
 
     // Implicit-flow links put the session — and any error — in the URL
@@ -191,11 +187,6 @@ export default function ResetPasswordPage() {
                 {t("requestNewLink")}
               </Link>
             </ErrorNote>
-            {errorDetail && (
-              <p className="text-xs text-muted" dir="ltr">
-                {errorDetail}
-              </p>
-            )}
           </div>
         ) : success ? (
           <p className="text-sm text-accent">{t("resetPasswordSuccess")}</p>

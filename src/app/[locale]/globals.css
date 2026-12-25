@@ -658,6 +658,11 @@ header.royal-header a[class*="bg-primary"]:hover {
 /* Focus rings on navy bands: the default accent is too dark there. */
 .royal-footer :focus-visible,
 .royal-hero :focus-visible,
+/* The band is navy in both themes, so its ivory stays light when the page is dark. */
+.royal-band {
+  --ivory: #ffffff;
+  --color-ivory: #ffffff;
+}
 .royal-band :focus-visible {
   outline-color: #e8cd8a;
 }
@@ -754,7 +759,7 @@ header.royal-header a[class*="bg-primary"]:hover {
   :root:not([data-theme="light"]) [data-library] .bg-\[\#0e2445\].text-white { background-color: #1c3a6b; }
   :root:not([data-theme="light"]) [data-library] .hover\:bg-\[\#fdf8ec\]:hover { background-color: #1b3560; }
   :root:not([data-theme="light"]) [data-library] .shadow-\[0_6px_18px_rgba\(14\,36\,69\,\.09\)\] { box-shadow: 0 6px 18px rgba(0,0,0,.35); }
-  :root:not([data-theme="light"]) [data-library] input, :root:not([data-theme="light"]) [data-library] textarea, :root:not([data-theme="light"]) [data-library] select { background-color: #f3f5f8; color: #1b2430; }
+  :root:not([data-theme="light"]) [data-library] input, :root:not([data-theme="light"]) [data-library] textarea, :root:not([data-theme="light"]) [data-library] select { background-color: #0f2446; color: #f1e6c4; }
   :root:not([data-theme="light"]) [data-library] a:focus-visible, :root:not([data-theme="light"]) [data-library] button:focus-visible, :root:not([data-theme="light"]) [data-library] summary:focus-visible { outline-color: #e8cd8a; }
 }
 :root[data-theme="dark"] [data-library] .library-parchment, :root[data-theme="dark"] [data-library] .library-parchment { background-color: #0a1a31; }
@@ -771,7 +776,7 @@ header.royal-header a[class*="bg-primary"]:hover {
 :root[data-theme="dark"] [data-library] .bg-\[\#0e2445\].text-white { background-color: #1c3a6b; }
 :root[data-theme="dark"] [data-library] .hover\:bg-\[\#fdf8ec\]:hover { background-color: #1b3560; }
 :root[data-theme="dark"] [data-library] .shadow-\[0_6px_18px_rgba\(14\,36\,69\,\.09\)\] { box-shadow: 0 6px 18px rgba(0,0,0,.35); }
-:root[data-theme="dark"] [data-library] input, :root[data-theme="dark"] [data-library] textarea, :root[data-theme="dark"] [data-library] select { background-color: #f3f5f8; color: #1b2430; }
+:root[data-theme="dark"] [data-library] input, :root[data-theme="dark"] [data-library] textarea, :root[data-theme="dark"] [data-library] select { background-color: #0f2446; color: #f1e6c4; }
 :root[data-theme="dark"] [data-library] a:focus-visible, :root[data-theme="dark"] [data-library] button:focus-visible, :root[data-theme="dark"] [data-library] summary:focus-visible { outline-color: #e8cd8a; }
 
 @media (prefers-color-scheme: dark) {

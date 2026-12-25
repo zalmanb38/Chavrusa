@@ -55,7 +55,7 @@ export default async function DirectoryPage({ params, searchParams }: Props) {
             <section key={g.subject ?? "general"} aria-labelledby={`dirs-${g.subject ?? "general"}`}>
               <div className="flex items-center"><SectionRule id={`dirs-${g.subject ?? "general"}`} title={g.subject ? libraryCategory(locale, g.subject) : t("dirGeneral")} /></div>
               <div className="mt-3">
-                <DirectoryList entries={g.entries} locale={locale} flat labels={{ kinds: {}, partner: t("dirPartner"), opens: t("opens"), sr: t("sr"), headingLevel: "h3" }} />
+                <DirectoryList entries={g.entries} locale={locale} flat labels={{ kinds: {}, actions: { website: t("dirAWebsite"), app: t("dirAApp"), teacher: t("dirATeacher") }, partner: t("dirPartner"), opens: t("opens"), sr: t("sr"), headingLevel: "h3" }} />
               </div>
             </section>
           ))}

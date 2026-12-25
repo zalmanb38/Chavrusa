@@ -166,8 +166,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
   const lang = many(sp.lang).slice(0, 6);
   const ed = (first(sp.ed) ?? "").slice(0, 80);
   const sec = (first(sp.sec) ?? "").slice(0, 80);
-  const perekFields = work.category === "Tanach" && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const entryNow = LIVE.structures.works[work.id] as { kind?: string; chapters?: number[] } | undefined;
+  // Mishnah has the same two bounded levels as Tanach, offered only where the verified counts exist.
+  const mishnahFields = work.category === "Mishnah" && entryNow?.kind === "chapter-mishnah" && Array.isArray(entryNow.chapters) && t.has("jumpMishnahOpt");
+  const perekFields = (work.category === "Tanach" || mishnahFields) && work.scheme === "numeric" && !work.sections?.length && !work.subunits && t.has("jumpPerek") && t.has("jumpPossuk");
   const bavli = work.category !== "Mishnah" ? (LIVE.structures.works[work.id] as { kind?: string; first?: [number, string]; last?: [number, string] } | undefined) : undefined;
   const dafFields = bavli?.kind === "amud" && bavli.first && bavli.last && t.has("amudL") ? { first: bavli.first[0], last: bavli.last[0] } : null;
   const perekChapters = (perekFields || work.category === "Mishnah") && t.has("jumpPerek") && entryNow && entryNow.kind !== "amud" && entryNow.kind !== "sections" && Array.isArray(entryNow.chapters) ? entryNow.chapters.length : 0;
@@ -204,6 +206,19 @@ export default async function WorkPage({ params, searchParams }: Props) {
             return { text, short: text, hebrew: false };
           })()
         : null;
+
+  const unitSlug = (LIVE.structures.works[work.id] as { slug?: string } | undefined)?.slug ?? "";
+  // The Shulchan Aruch family is entered by Siman.
+  const simanWork = /^(Shulchan_Arukh|Tur|Arukh_HaShulchan|Mishnah_Berurah)/.test(unitSlug) && t.has("jumpTitleSiman");
+  // A reference as shown: Hebrew letters where the unit is known, otherwise the plain key.
+  const heRef = (key: string) =>
+    work.scheme === "bavli" ? refLabel(key, "he", work.scheme) : /^\d+(:\d+)?$/.test(key) && !work.sections?.length && !work.subunits ? numericRefLabel(work, key.split(":").map(Number))?.hebrew ?? key : key;
+  // Perakim or Simanim only when every entry in the group is exactly one; a mixed group keeps the general label.
+  const partsLabel = (items: readonly Classified[]) => {
+    const unit = simanWork ? "textSimanim" : work.category === "Tanach" || work.category === "Mishnah" ? "textPerakim" : null;
+    const whole = items.every((i) => i.association.scope?.scheme === "numeric" && i.association.scope.from.length === 1);
+    return unit && whole && t.has(unit) ? t(unit) : t("textParts");
+  };
 
   // Halacha numbers are offered only where the verified structure counts them (two levels: Perek, then Halacha).
   const sectionEntry = view.section
@@ -369,10 +384,9 @@ export default async function WorkPage({ params, searchParams }: Props) {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-y-1 px-6 sm:px-10 lg:px-14">
           <div className="w-full min-w-0">
           {hero.kicker && locale !== "he" ? (
-            <p className="text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-[#e8cd8a]">
-              <bdi>{hero.kicker.en}</bdi>
-              {" · "}
-              <bdi dir="rtl">{hero.kicker.he}</bdi>
+            <p className="text-center text-[12px] font-semibold text-[#e8cd8a]">
+              <bdi lang="he" dir="rtl">{hero.kicker.he}</bdi>
+              <span className="sr-only"> ({hero.kicker.en})</span>
             </p>
           ) : null}
           <BannerTitle locale={locale} titles={[hero.primary, hero.secondary]} />
@@ -422,10 +436,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
             {dafFields ? (
               <p id="ref-h" className="block text-[14px] font-semibold text-[#0e2445]">{t("jumpTitleBavli")}</p>
             ) : perekFields ? (
-              <p id="ref-h" className="block text-[14px] font-semibold text-[#0e2445]">{t.has("jumpTitleTanach") ? t("jumpTitleTanach") : t("jumpT")}</p>
+              <p id="ref-h" className="block text-[14px] font-semibold text-[#0e2445]">{mishnahFields ? t("jumpTitleMishnah") : t.has("jumpTitleTanach") ? t("jumpTitleTanach") : t("jumpT")}</p>
             ) : (
               <label htmlFor="ref" className="block text-[14px] font-semibold text-[#0e2445]">
-                {t("jumpT")}
+                {simanWork ? t("jumpTitleSiman") : t("jumpT")}
               </label>
             )}
             <div className={`mt-2 flex gap-2 ${perekFields || dafFields ? "items-end" : ""}`} {...(perekFields || dafFields ? { role: "group", "aria-labelledby": "ref-h" } : {})}>
@@ -444,7 +458,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                   perek={req && req.scheme === "numeric" ? req.parts[0] : undefined}
                   possuk={req && req.scheme === "numeric" ? req.parts[1] : undefined}
                   perekLabel={t("jumpPerek")}
-                  possukLabel={t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}
+                  possukLabel={mishnahFields ? t("jumpMishnahOpt") : t.has("jumpPossukOpt") ? t("jumpPossukOpt") : t("jumpPossuk")}
                 />
               ) : perekFields ? (
                 <>
@@ -471,7 +485,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 type="text"
                 maxLength={40}
                 defaultValue={refRaw}
-                placeholder={view.box === "bavli" ? t("jumpPh") : work.subunits === "portion" ? t("jumpPhPortion") : t("jumpPhNum")}
+                placeholder={view.box === "bavli" ? t("jumpPh") : simanWork ? t("jumpPhSiman") : work.subunits === "portion" ? t("jumpPhPortion") : t("jumpPhNum")}
                 autoComplete="off"
                 className="min-h-11 w-full rounded-full border border-[#d9dee6] px-4 text-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
               />
@@ -488,12 +502,12 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <details className="mt-3 rounded-xl border border-[#e1e5ec] px-3 py-1.5" open={perekOpen || work.category === "Mishnah"}>
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
                   <span>{t("jumpPerek")}</span>
-                  <span className="text-[13px] font-normal text-slate-600">{perekNow !== null && perekNow >= 1 && perekNow <= perekChapters ? <><bdi className="font-semibold text-[#0e2445]">{perekNow}</bdi>{" · "}</> : null}1–{perekChapters} <span aria-hidden="true">▾</span></span>
+                  <span className="text-[13px] font-normal text-slate-600">{perekNow !== null && perekNow >= 1 && perekNow <= perekChapters ? <><bdi className="font-semibold text-[#0e2445]">{toHebrewNumeral(perekNow)}</bdi>{" · "}</> : null}<bdi dir="rtl">{toHebrewNumeral(1)}–{toHebrewNumeral(perekChapters)}</bdi> <span aria-hidden="true">▾</span></span>
                 </summary>
                 <div dir={TORAH_ORDER_DIR} className="flex flex-wrap gap-2 pb-2 pt-1" role="group" aria-label={t("jumpPerek")}>
                   {Array.from({ length: perekChapters }, (_, i) => i + 1).map((n) => (
                     <Link key={n} href={`${base}${stateQuery(state, { ref: String(n) })}`} aria-current={perekNow === n ? "true" : undefined} className={`${chip(perekNow === n)} min-w-10 justify-center`}>
-                      {n}
+                      {toHebrewNumeral(n)}
                     </Link>
                   ))}
                 </div>
@@ -505,7 +519,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-3 text-[14px] font-semibold text-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]">
                   <span>{t("jumpPerek")}</span>
                   <span className="text-[13px] font-normal text-slate-600">
-                    {view.perek ? <><bdi className="font-semibold text-[#0e2445]">{view.perek.n}</bdi>{" · "}<bdi dir="rtl">{view.perek.he}</bdi>{" · "}</> : null}1–{bavliPerakim.length} <span aria-hidden="true">▾</span>
+                    {view.perek ? <><bdi className="font-semibold text-[#0e2445]">{toHebrewNumeral(view.perek.n)}</bdi>{" · "}<bdi dir="rtl">{view.perek.he}</bdi>{" · "}</> : null}<bdi dir="rtl">{toHebrewNumeral(1)}–{toHebrewNumeral(bavliPerakim.length)}</bdi> <span aria-hidden="true">▾</span>
                   </span>
                 </summary>
                 <div dir={TORAH_ORDER_DIR} className="flex flex-wrap gap-2 pb-2 pt-1" role="group" aria-label={t("jumpPerek")}>
@@ -514,10 +528,10 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       key={pk.n}
                       href={`${base}${stateQuery(state, { ref: dafKey(pk.from[0], pk.from[1]) })}`}
                       aria-current={view.perek?.n === pk.n ? "true" : undefined}
-                      title={`${pk.he} · ${dafDisplay(pk.from[0], pk.from[1]).latin}–${dafDisplay(pk.to[0], pk.to[1]).latin}`}
+                      title={`${pk.he} · ${dafDisplay(pk.from[0], pk.from[1]).hebrew}–${dafDisplay(pk.to[0], pk.to[1]).hebrew}`}
                       className={`${chip(view.perek?.n === pk.n)} min-w-10 justify-center`}
                     >
-                      {pk.n}
+                      {toHebrewNumeral(pk.n)}
                     </Link>
                   ))}
                 </div>
@@ -672,12 +686,12 @@ export default async function WorkPage({ params, searchParams }: Props) {
               <nav aria-label={t("seqL")} className="mt-3 flex flex-wrap items-center gap-2">
                 {view.sequence.previous ? (
                   <Link href={`${base}${stateQuery(state, { ref: view.sequence.previous })}`} className={chip(false)} rel="prev">
-                    <span aria-hidden="true" className="rtl:rotate-180">‹</span>&nbsp;{t("seqPrev")}&nbsp;<bdi>{refLabel(view.sequence.previous, "he", work.scheme)}</bdi>
+                    <span aria-hidden="true" className="rtl:rotate-180">‹</span>&nbsp;{t("seqPrev")}&nbsp;<bdi>{heRef(view.sequence.previous)}</bdi>
                   </Link>
                 ) : null}
                 {view.sequence.next ? (
                   <Link href={`${base}${stateQuery(state, { ref: view.sequence.next })}`} className={chip(false)} rel="next">
-                    {t("seqNext")}&nbsp;<bdi>{refLabel(view.sequence.next, "he", work.scheme)}</bdi>&nbsp;<span aria-hidden="true" className="rtl:rotate-180">›</span>
+                    {t("seqNext")}&nbsp;<bdi>{heRef(view.sequence.next)}</bdi>&nbsp;<span aria-hidden="true" className="rtl:rotate-180">›</span>
                   </Link>
                 ) : null}
               </nav>
@@ -689,7 +703,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
                 {[view.available.previous, view.available.next].map((k) =>
                   k ? (
                     <Link key={k} href={`${base}${stateQuery(state, { ref: k })}`} className={chip(false)}>
-                      <bdi>{refLabel(k, "he", work.scheme)}</bdi>
+                      <bdi>{heRef(k)}</bdi>
                     </Link>
                   ) : null,
                 )}
@@ -847,12 +861,12 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       })
                       .map((g, gi) => (
                       <div key={`${g.section ?? "whole"}${g.suffix}`} className={gi === 0 ? "" : "mt-4"}>
-                        {g.part ? <h3 className={g.part === "textWhole" || (g.part === "textParts" && g.items.length > MANY) ? "sr-only" : "mt-2 text-[13.5px] font-semibold text-[#55657c]"}>{t(g.part)}</h3> : null}
+                        {g.part ? <h3 className={g.part === "textWhole" || (g.part === "textParts" && g.items.length > MANY) ? "sr-only" : "mt-2 text-[13.5px] font-semibold text-[#55657c]"}>{g.part === "textParts" ? partsLabel(g.items) : t(g.part)}</h3> : null}
                         {g.section ? <h3 className="mt-4 font-serif text-xl text-[#0e2445]"><bdi>{sectionLabel(locale, g.section, LIVE.labels)}</bdi></h3> : null}
                         {g.part === "textParts" && g.items.length > MANY ? (
                           <SearchablePicker
                             dir={TORAH_ORDER_DIR}
-                            label={t("textParts")}
+                            label={partsLabel(g.items)}
                             searchLabel={t("searchGo")}
                             items={orderRows(g.items).map((i) => ({ href: i.resource.url, label: i.resource.title, external: true }))}
                           />

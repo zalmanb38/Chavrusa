@@ -3,6 +3,7 @@
   "entries": [
     {
       "id": "W-insidechassidus",
+      "group": "insidechassidus",
       "kind": "website",
       "name": "Inside Chassidus",
       "url": "https://insidechassidus.org",
@@ -20,6 +21,7 @@
     },
     {
       "id": "W-theyeshiva",
+      "group": "theyeshiva",
       "kind": "website",
       "name": "TheYeshiva.net",
       "url": "https://www.theyeshiva.net",
@@ -37,6 +39,7 @@
     },
     {
       "id": "W-meaningfullife",
+      "group": "meaningfullife",
       "kind": "website",
       "name": "Meaningful Life Center",
       "url": "https://www.meaningfullife.com",
@@ -54,6 +57,7 @@
     },
     {
       "id": "W-itsgoodtoknow",
+      "group": "itsgoodtoknow",
       "kind": "website",
       "name": "It's Good to Know",
       "url": "https://itsgoodtoknow.org",
@@ -131,6 +135,7 @@
     },
     {
       "id": "W-alldaf",
+      "group": "alldaf",
       "kind": "website",
       "name": "All Daf",
       "url": "https://alldaf.org",
@@ -148,6 +153,7 @@
     },
     {
       "id": "W-allmishnah",
+      "group": "allmishnah",
       "kind": "website",
       "name": "All Mishnah",
       "url": "https://allmishnah.org",
@@ -182,6 +188,7 @@
     },
     {
       "id": "A-alldaf",
+      "group": "alldaf",
       "kind": "app",
       "name": "All Daf",
       "url": "https://apps.apple.com/us/app/all-daf/id1480151101",
@@ -199,6 +206,7 @@
     },
     {
       "id": "A-allmishnah",
+      "group": "allmishnah",
       "kind": "app",
       "name": "All Mishnah",
       "url": "https://apps.apple.com/us/app/all-mishnah/id1598932850",
@@ -216,6 +224,7 @@
     },
     {
       "id": "A-insidechassidus",
+      "group": "insidechassidus",
       "kind": "app",
       "name": "Inside Chassidus",
       "url": "https://apps.apple.com/us/app/inside-chassidus/id1485498089",
@@ -233,6 +242,7 @@
     },
     {
       "id": "A-theyeshiva",
+      "group": "theyeshiva",
       "kind": "app",
       "name": "TheYeshiva (Rabbi YY Jacobson)",
       "url": "https://apps.apple.com/us/app/theyeshiva-rabbi-yy-jacobson/id6743551778",
@@ -250,6 +260,7 @@
     },
     {
       "id": "T-paltiel",
+      "group": "insidechassidus",
       "kind": "teacher",
       "name": "Rabbi Yossi Paltiel",
       "url": "https://insidechassidus.org",
@@ -267,6 +278,7 @@
     },
     {
       "id": "T-yyjacobson",
+      "group": "theyeshiva",
       "kind": "teacher",
       "name": "Rabbi YY Jacobson",
       "url": "https://www.theyeshiva.net",
@@ -284,6 +296,7 @@
     },
     {
       "id": "T-simonjacobson",
+      "group": "meaningfullife",
       "kind": "teacher",
       "name": "Rabbi Simon Jacobson",
       "url": "https://www.meaningfullife.com/rabbi-simon-jacobson/",
@@ -301,6 +314,7 @@
     },
     {
       "id": "T-friedman",
+      "group": "itsgoodtoknow",
       "kind": "teacher",
       "name": "Rabbi Manis Friedman",
       "url": "https://itsgoodtoknow.org",

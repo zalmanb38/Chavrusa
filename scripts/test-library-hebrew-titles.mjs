@@ -71,8 +71,8 @@ test("search finds a work by a resource's Hebrew title, original English title a
 
 test("fr/es structural terms", () => {
   const d = read("draft-copy.json");
-  assert.equal(d.fr.Library.jumpPerek, "Chapitre");
-  assert.equal(d.es.Library.jumpPerek, "Capítulo");
+  assert.equal(d.fr.Library.jumpPerek, "Perek");
+  assert.equal(d.es.Library.jumpPerek, "Perek");
   assert.equal(d.es.Library.jumpSiman, "Simán");
   assert.equal(d.fr.Library.jumpSiman, "Siman");
   assert.equal(d.fr.Library.secMef, "Commentaires");

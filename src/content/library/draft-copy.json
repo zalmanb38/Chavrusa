@@ -219,7 +219,16 @@
       "dirKorganization": "Organizations",
       "dirPartner": "Partner",
       "dirD": "Websites, apps and teachers for further learning.",
-      "dirGeneral": "General"
+      "dirGeneral": "General",
+      "jumpTitleMishnah": "Go to a Perek and Mishnah",
+      "jumpMishnahOpt": "Mishnah (optional)",
+      "jumpTitleSiman": "Go to a Siman",
+      "jumpPhSiman": "Enter a Siman, e.g. 1 or 1:2",
+      "textPerakim": "Perakim",
+      "textSimanim": "Simanim",
+      "dirAWebsite": "Website",
+      "dirAApp": "iOS app",
+      "dirATeacher": "Teacher page"
     }
   },
   "he": {
@@ -441,7 +450,16 @@
       "dirKorganization": "ארגונים",
       "dirPartner": "שותף",
       "dirD": "אתרים, אפליקציות ומרצים ללימוד נוסף.",
-      "dirGeneral": "כללי"
+      "dirGeneral": "כללי",
+      "jumpTitleMishnah": "מעבר לפרק ולמשנה",
+      "jumpMishnahOpt": "משנה (לא חובה)",
+      "jumpTitleSiman": "מעבר לסימן",
+      "jumpPhSiman": "הזינו סימן, למשל 1 או 1:2",
+      "textPerakim": "פרקים",
+      "textSimanim": "סימנים",
+      "dirAWebsite": "אתר",
+      "dirAApp": "אפליקציית iOS",
+      "dirATeacher": "עמוד המרצה"
     }
   },
   "fr": {
@@ -551,10 +569,10 @@
       "parshiyotH": "Parachiot",
       "parshaBack": "Toutes les Parachiot",
       "parshaNone": "Aucune ressource d’étude n’est encore répertoriée pour cette Parasha.",
-      "jumpPerek": "Chapitre",
-      "jumpPossuk": "Pasouk",
-      "jumpPossukOpt": "Pasouk (facultatif)",
-      "jumpTitleTanach": "Aller à un chapitre et un pasouk",
+      "jumpPerek": "Perek",
+      "jumpPossuk": "Possuk",
+      "jumpPossukOpt": "Possuk (facultatif)",
+      "jumpTitleTanach": "Aller à un Perek et un Possuk",
       "subjSearch": "Rechercher dans {subject}",
       "subjSearchShort": "Chercher un Sefer",
       "resRes": "Ressources d’étude",
@@ -652,7 +670,7 @@
       "jumpSeif": "Se'if",
       "textWhole": "Texte complet",
       "textParts": "Chapitres et sections",
-      "jumpMishnah": "Michna",
+      "jumpMishnah": "Mishnah",
       "jumpMitzvah": "Mitsva",
       "jumpShoresh": "Choresh",
       "dirH": "Sites et applications d'étude",
@@ -663,7 +681,16 @@
       "dirKorganization": "Organisations",
       "dirPartner": "Partenaire",
       "dirD": "Sites, applications et enseignants pour aller plus loin.",
-      "dirGeneral": "Général"
+      "dirGeneral": "Général",
+      "jumpTitleMishnah": "Aller à un Perek et une Mishnah",
+      "jumpMishnahOpt": "Mishnah (facultatif)",
+      "jumpTitleSiman": "Aller à un Siman",
+      "jumpPhSiman": "Saisir un Siman, p. ex. 1 ou 1:2",
+      "textPerakim": "Perakim",
+      "textSimanim": "Simanim",
+      "dirAWebsite": "Site web",
+      "dirAApp": "Application iOS",
+      "dirATeacher": "Page de l’enseignant"
     }
   },
   "es": {
@@ -773,10 +800,10 @@
       "parshiyotH": "Parashot",
       "parshaBack": "Todas las Parashot",
       "parshaNone": "Todavía no hay recursos de estudio listados para esta Parashá.",
-      "jumpPerek": "Capítulo",
-      "jumpPossuk": "Pasuk",
-      "jumpPossukOpt": "Pasuk (opcional)",
-      "jumpTitleTanach": "Ir a un capítulo y un pasuk",
+      "jumpPerek": "Perek",
+      "jumpPossuk": "Possuk",
+      "jumpPossukOpt": "Possuk (opcional)",
+      "jumpTitleTanach": "Ir a un Perek y un Possuk",
       "subjSearch": "Buscar en {subject}",
       "subjSearchShort": "Buscar un Sefer",
       "resRes": "Recursos de estudio",
@@ -885,7 +912,16 @@
       "dirKorganization": "Organizaciones",
       "dirPartner": "Socio",
       "dirD": "Sitios web, apps y maestros para seguir estudiando.",
-      "dirGeneral": "General"
+      "dirGeneral": "General",
+      "jumpTitleMishnah": "Ir a un Perek y una Mishnah",
+      "jumpMishnahOpt": "Mishnah (opcional)",
+      "jumpTitleSiman": "Ir a un Siman",
+      "jumpPhSiman": "Introduce un Siman, p. ej. 1 o 1:2",
+      "textPerakim": "Perakim",
+      "textSimanim": "Simanim",
+      "dirAWebsite": "Sitio web",
+      "dirAApp": "App para iOS",
+      "dirATeacher": "Página del maestro"
     }
   }
 }

@@ -143,7 +143,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
         <BackLinks label="breadcrumb" className="mt-3" items={[{ href: "/library", label: t("crumbLib") }]} />
         {category === "Gemara" && !q && !talmud ? (
           <div className="mt-6 flex items-center">
-            <SectionRule title={locale === "he" ? "תלמוד בבלי" : "Talmud Bavli"} />
+            <SectionRule title="תלמוד בבלי" />
           </div>
         ) : null}
         {talmud ? (
@@ -151,7 +151,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             {talmudKinds.map((k) => (
               <Link key={k} href={`/library/subject/${slug}${talmudParam(k) ? `?talmud=${talmudParam(k)}` : ""}`} aria-current={talmud === k ? "true" : undefined} className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-5 font-serif text-[18px] ${chipBase} ${talmud === k ? "border-[#0e2445] bg-[#0e2445] text-white" : "border-[#c48f2a] bg-white text-[#0e2445]"}`}>
                 <span lang="he">{k === "bavli" ? "תלמוד בבלי" : k === "yerushalmi" ? "תלמוד ירושלמי" : libraryCollection("he", KETANOS_COLLECTION)}</span>
-                {locale === "he" ? null : <bdi className="text-[14px] opacity-80">{k === "bavli" ? "Talmud Bavli" : k === "yerushalmi" ? "Talmud Yerushalmi" : splitLabel(libraryCollection(locale, KETANOS_COLLECTION)).latin}</bdi>}
+                {locale === "he" ? null : <span className="sr-only"> ({k === "bavli" ? "Talmud Bavli" : k === "yerushalmi" ? "Talmud Yerushalmi" : splitLabel(libraryCollection(locale, KETANOS_COLLECTION)).latin})</span>}
               </Link>
             ))}
           </nav>
@@ -203,7 +203,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
                 {g.collection ? (
                   // Every collection is labelled, except Chumash opening the Tanach page: the section bar already names it (owner request).
                   <div className={gi === 0 && g.collection === "Chumash" && !q ? "sr-only" : "mb-2 flex items-center"}>
-                    <SectionRule id={`coll-${gi}`} title={(locale !== "he" && splitLabel(libraryCollection(locale, g.collection)).latin) || splitLabel(libraryCollection(locale, g.collection)).hebrew} />
+                    <SectionRule id={`coll-${gi}`} title={splitLabel(libraryCollection(locale, g.collection)).hebrew} />
                   </div>
                 ) : null}
                 {g.collection === "Chumash" && !q && learnEntries.length > 0 ? (
@@ -269,7 +269,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
           <section className="mt-10" aria-labelledby="subject-directory-h">
             <h2 id="subject-directory-h" className="font-serif text-xl text-[#0e2445]">{t("dirH")}</h2>
             <div className="mt-3">
-              <DirectoryList entries={directoryEntries} locale={locale} labels={{ kinds: Object.fromEntries((["website", "app", "teacher", "program", "organization"] as const).map((k) => [k, t(`dirK${k}`)])), partner: t("dirPartner"), opens: t("opens"), sr: t("sr"), headingLevel: "h3" }} />
+              <DirectoryList entries={directoryEntries} locale={locale} labels={{ kinds: Object.fromEntries((["website", "app", "teacher", "program", "organization"] as const).map((k) => [k, t(`dirK${k}`)])), actions: { website: t("dirAWebsite"), app: t("dirAApp"), teacher: t("dirATeacher") }, partner: t("dirPartner"), opens: t("opens"), sr: t("sr"), headingLevel: "h3" }} />
             </div>
           </section>
         ) : null}

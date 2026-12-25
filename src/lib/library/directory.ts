@@ -15,6 +15,8 @@ export interface DirectoryEntry {
   desc?: Record<string, string>;
   /** Catalogue categories (subject names) the entry is shown under; empty means the central directory only. */
   subjects: string[];
+  /** Set by hand when entries are verifiably one provider (its site, app and teacher); they are shown on one card. */
+  group?: string;
   relationship: "external" | "partner";
   confirmedBy?: string;
   approved: boolean;
@@ -41,4 +43,14 @@ export function groupBySubject(entries: readonly DirectoryEntry[]): { subject: s
   const general = entries.filter((e) => e.subjects.length === 0);
   if (general.length > 0) out.push({ subject: null, entries: general });
   return out;
+}
+
+/** Entries of one declared group together, in their first position; the website leads, otherwise the first entry. */
+export function consolidateDirectory(entries: readonly DirectoryEntry[]): { lead: DirectoryEntry; members: DirectoryEntry[] }[] {
+  const byKey = new Map<string, DirectoryEntry[]>();
+  for (const e of entries) {
+    const key = e.group ?? e.id;
+    byKey.set(key, [...(byKey.get(key) ?? []), e]);
+  }
+  return [...byKey.values()].map((members) => ({ lead: members.find((m) => m.kind === "website") ?? members[0], members }));
 }

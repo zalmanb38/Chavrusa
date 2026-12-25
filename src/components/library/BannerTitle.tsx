@@ -1,6 +1,6 @@
 /**
- * The title of a Library banner: English on the left, Hebrew on the right, at equal weight with a fine divider.
- * Hebrew pages show the Hebrew name alone. `titles` may arrive in either order.
+ * The title of a Library banner: the Hebrew name alone when there is one, in every language (owner, 24 December).
+ * The other name stays available to screen readers. `titles` may arrive in either order.
  */
 export default function BannerTitle({ locale, titles }: { locale: string; titles: readonly (string | null | undefined)[] }) {
   const all = titles.filter((v): v is string => Boolean(v));
@@ -15,9 +15,8 @@ export default function BannerTitle({ locale, titles }: { locale: string; titles
   }
   return (
     <h1 dir="ltr" className="flex flex-wrap items-center justify-center gap-x-3.5 text-center font-serif text-[25px] leading-tight sm:text-[28px]">
-      {other ? <bdi>{other}</bdi> : null}
-      {other && hebrew ? <span aria-hidden="true" className="h-6 w-px bg-[#c48f2a]" /> : null}
-      {hebrew ? <bdi lang="he" dir="rtl" className="text-[#e8cd8a]">{hebrew}</bdi> : null}
+      {hebrew ? <bdi lang="he" dir="rtl" className="text-[30px] text-[#e8cd8a] sm:text-[34px]">{hebrew}</bdi> : <bdi>{other}</bdi>}
+      {hebrew && other ? <span className="sr-only"> ({other})</span> : null}
     </h1>
   );
 }
