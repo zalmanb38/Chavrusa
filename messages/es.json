@@ -54,7 +54,9 @@
     "termsTitle": "Términos del servicio",
     "termsDescription": "Los términos que se aplican al usar Chavrusa Link.",
     "safetyTitle": "Consejos de seguridad para el estudio en Chavrusa",
-    "safetyDescription": "Consejos prácticos para estudiar juntos con seguridad: conocerse primero, proteger tu privacidad y acordar el primer encuentro en un lugar público."
+    "safetyDescription": "Consejos prácticos para estudiar juntos con seguridad: conocerse primero, proteger tu privacidad y acordar el primer encuentro en un lugar público.",
+    "endorsementsTitle": "Cartas de apoyo",
+    "endorsementsDescription": "Cartas de apoyo a Chavrusa Link de líderes de la Torá."
   },
   "Nav": {
     "skipToContent": "Saltar al contenido principal",
@@ -400,7 +402,6 @@
     "filterKeyword": "Palabra clave",
     "filterKeywordPlaceholder": "Buscar por Séfer o palabra clave",
     "showFilters": "Filtros",
-
     "moreFilters": "Más filtros",
     "fewerFilters": "Menos filtros",
     "applyFilters": "Aplicar filtros",
@@ -1447,5 +1448,11 @@
     "backToPlans": "Volver a Mis planes",
     "metaDescription": "Tus planes de estudio privados.",
     "loadFailed": "No se pudieron cargar tus planes. Inténtalo de nuevo."
+  },
+  "Endorsements": {
+    "heading": "Cartas de apoyo",
+    "readFull": "Leer la carta completa",
+    "shownInOriginal": "Esta carta se presenta en su idioma original, el inglés.",
+    "originalLetter": "Carta original (en inglés)"
   }
 }

@@ -44,3 +44,6 @@ next-env.d.ts
 # Torah Library: real catalogue projection stays local until a separate release approval
 /src/content/library/private/
 audit-output/
+
+# local endorsement design-review data (never commit unapproved letters)
+/.endorsements-preview/

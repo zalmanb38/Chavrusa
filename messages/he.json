@@ -54,7 +54,9 @@
     "termsTitle": "תנאי שימוש",
     "termsDescription": "התנאים החלים על השימוש ב-Chavrusa Link.",
     "safetyTitle": "הנחיות בטיחות ללימוד בחברותא",
-    "safetyDescription": "עצות מעשיות ללמוד יחד בבטחה: להכיר קודם, לשמור על הפרטיות ולקבוע את המפגש הראשון במקום ציבורי."
+    "safetyDescription": "עצות מעשיות ללמוד יחד בבטחה: להכיר קודם, לשמור על הפרטיות ולקבוע את המפגש הראשון במקום ציבורי.",
+    "endorsementsTitle": "מכתבי תמיכה",
+    "endorsementsDescription": "מכתבי תמיכה ב-Chavrusa Link ממנהיגי תורה."
   },
   "Nav": {
     "skipToContent": "דלגו לתוכן הראשי",
@@ -400,7 +402,6 @@
     "filterKeyword": "מילת מפתח",
     "filterKeywordPlaceholder": "חיפוש לפי ספר או מילת מפתח",
     "showFilters": "סינון",
-
     "moreFilters": "עוד מסננים",
     "fewerFilters": "פחות מסננים",
     "applyFilters": "החלת הסינון",
@@ -1448,5 +1449,11 @@
     "backToPlans": "חזרה לתוכניות שלי",
     "metaDescription": "תוכניות הלימוד הפרטיות שלכם.",
     "loadFailed": "לא ניתן היה לטעון את התוכניות. נסו שוב."
+  },
+  "Endorsements": {
+    "heading": "מכתבי תמיכה",
+    "readFull": "לקריאת המכתב המלא",
+    "shownInOriginal": "המכתב מוצג בשפת המקור, אנגלית.",
+    "originalLetter": "המכתב המקורי (באנגלית)"
   }
 }
