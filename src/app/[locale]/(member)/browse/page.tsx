@@ -55,6 +55,8 @@ import FilterPopover from "@/components/FilterPopover";
 import BrowseMapView from "@/components/BrowseMapView";
 import SuggestedSections from "@/components/SuggestedSections";
 import { buildSuggestions, type Viewer } from "@/lib/suggestions";
+import { compatBadgesEnabled, compatEnabled } from "@/lib/compat/flag";
+import { loadCompatInput } from "@/lib/compat/server";
 import { signedPhotoUrls } from "@/lib/photos";
 import {
   buildConnectStatusMap,
@@ -422,13 +424,27 @@ export default async function BrowsePage({
   // Suggestions are arithmetic over the rows already read — no second
   // query, no stored ranking, nothing anybody else can see.
   const viewerTopics = ((viewer?.topics ?? []) as string[]).filter(isTopicKey);
+  // Private learning compatibility (flag off by default): loaded on the server, scored here, only a tier ever leaves it.
+  const compat =
+    suggestedView && viewer && compatEnabled()
+      ? await loadCompatInput(user.id, viewer.level, profiles)
+      : undefined;
   const suggestions =
     suggestedView && viewer
       ? buildSuggestions(
           { ...(viewerWithAge as unknown as Viewer), id: user.id },
           profiles,
+          compat,
         )
       : { groups: [], shown: 0, heldBack: 0 };
+  const showFit = compatBadgesEnabled();
+  for (const group of suggestions.groups) {
+    for (const sug of group.suggestions) {
+      if (!showFit) delete sug.fit;
+      // The order already reflects private compatibility; the raw points would let a card's position reveal its nudge.
+      if (compat) { sug.score = 0; sug.possible = 1; }
+    }
+  }
 
   // Photos for the people on this page who chose to be seen.
   //
@@ -488,6 +504,11 @@ export default async function BrowsePage({
               ? tSuggested("intro")
               : (pagedList && resultTotal > 1000 ? t("resultCountApprox", { count: resultTotal }) : t("resultCount", { count: resultTotal }))}
           </p>
+          {suggestedView && compatEnabled() && (
+            <Link href="/learning-style" className="inline-flex min-h-11 items-center text-[14.5px] font-semibold text-accent underline underline-offset-2">
+              {tSuggested("improveLink")}
+            </Link>
+          )}
         </div>
 
         {/* Suggested / List / Map as a segmented control on a hairline.
@@ -847,6 +868,7 @@ export default async function BrowsePage({
                   viewerTopics={viewerTopics}
                   connectStatuses={connectStatuses}
                   photoUrls={photoUrls}
+                  showFit={showFit}
                 />
               </>
             )

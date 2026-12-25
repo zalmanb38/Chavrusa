@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { resolveKey } from "@/lib/learning-center/item-key";
 import { DEFAULT_SETTINGS } from "@/lib/learning-center/settings";
-import { learningApi, libraryProjection, noStore, rpcFailure } from "@/lib/learning-center/server";
+import { isMissingStorage, learningApi, libraryProjection, noStore, rpcFailure } from "@/lib/learning-center/server";
 
 type ExportItem = { item_key: string; kind: string; status: string; note: string; created_at: string; updated_at: string };
 type ExportSnapshot = { settings: { timezone: string; location: string; week_starts_on: string } | null; items: ExportItem[] };
@@ -21,8 +21,12 @@ export async function GET(request: Request) {
     // The function always returns an object with an items array; anything else is a failure, not "no data".
     return NextResponse.json({ error: "failed" }, { status: 500, headers: noStore });
   }
+  // The member's private learning-style answers (migration 0090). A missing table means the feature was never applied: nothing to export.
+  const own = await ctx.supabase.from("learning_compat").select("answers, updated_at").eq("member_id", ctx.user.id).maybeSingle();
+  if (own.error && !isMissingStorage(own.error)) return rpcFailure("export learning style", own.error);
   const projection = libraryProjection();
   const payload = {
+    learningStyle: own.data ? { answers: own.data.answers, updatedAt: own.data.updated_at } : null,
     format: "chavrusa-learning-export-1",
     exportedAt: new Date().toISOString(),
     settings: { ...DEFAULT_SETTINGS, ...(snap.settings ?? {}) },

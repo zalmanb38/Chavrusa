@@ -90,6 +90,8 @@ function fixture({ fail = false, blocked = [], anonymous = false } = {}) {
     "@/lib/photos": { signedPhotoUrls: () => [] },
     "@/lib/verification": { PHONE_VERIFICATION_REQUIRED: false },
     "@/lib/suggestions": {},
+    "@/lib/compat/flag": { compatEnabled: () => false, compatBadgesEnabled: () => false },
+    "@/lib/compat/server": {},
     "@/lib/seo": {},
     "@/lib/page-metadata": {},
   };

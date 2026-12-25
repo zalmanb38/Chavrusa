@@ -1090,7 +1090,10 @@
     "emptyTitle": "Pas encore de suggestions.",
     "emptyBody": "Personne sur le site n'étudie encore les sujets de votre profil. En attendant, parcourir tout le monde est le plus rapide pour trouver quelqu'un.",
     "emptyCta": "Parcourir tout le monde",
-    "heldBack": "{count, plural, =1 {# autre personne partage vos sujets} other {# autres personnes partagent vos sujets}} — les titres ci-dessus mènent à toutes."
+    "heldBack": "{count, plural, =1 {# autre personne partage vos sujets} other {# autres personnes partagent vos sujets}} — les titres ci-dessus mènent à toutes.",
+    "improveLink": "Améliorer vos suggestions",
+    "fitStrong": "Forte compatibilité d'étude",
+    "fitGood": "Style d'étude compatible"
   },
   "EmailChange": {
     "pendingTitle": "Confirmation par e-mail reçue",
@@ -1447,5 +1450,189 @@
     "readFull": "Lire la lettre complète",
     "shownInOriginal": "Cette lettre est présentée dans sa langue originale, l'anglais.",
     "originalLetter": "Lettre originale (en anglais)"
+  },
+  "Compat": {
+    "title": "Style d'étude",
+    "private": "Privé. Sert uniquement à améliorer vos suggestions. Jamais montré à personne.",
+    "optional": "Facultatif. Passez ce que vous voulez.",
+    "usually": "En général, je…",
+    "inChav": "Dans une chavrusa, je voudrais quelqu'un…",
+    "matters": "Très important",
+    "save": "Enregistrer",
+    "clear": "Effacer mes réponses",
+    "subjectTitle": "Par sujet",
+    "subjectHint": "Seuls vos sujets apparaissent. Laissez vide pour garder vos réponses générales.",
+    "approach": "Ma façon de l'étudier",
+    "sources": "Commentaires que j'aime",
+    "diff": "Différent pour ce sujet",
+    "same": "Semblable à moi",
+    "complement": "Qui me complète",
+    "any": "Sans préférence",
+    "flexible": "Flexible",
+    "saved": "Enregistré",
+    "cleared": "Réponses effacées",
+    "error": "L'enregistrement a échoué. Réessayez.",
+    "back": "Retour aux suggestions",
+    "skills": "Compétences",
+    "tooFast": "Patientez une minute avant de réenregistrer.",
+    "dim": {
+      "role": "Ma façon de participer",
+      "pace": "Rythme",
+      "depth": "Profondeur",
+      "atmosphere": "Ambiance",
+      "method": "Méthode",
+      "goals": "Objectifs",
+      "experience": "Expérience",
+      "ability": "Compétences"
+    },
+    "opt": {
+      "role": {
+        "read_aloud": "Lire à voix haute",
+        "listen": "Écouter et suivre",
+        "explain": "Expliquer",
+        "ask": "Poser des questions et discuter",
+        "take_turns": "Alterner à parts égales",
+        "flexible": "Flexible"
+      },
+      "pace": {
+        "slow": "Lent et approfondi",
+        "moderate": "Modéré",
+        "fast": "Rapide",
+        "flexible": "Selon le texte"
+      },
+      "depth": {
+        "girsa": "Girsa (couvrir le texte)",
+        "pshat": "Pshat",
+        "detailed": "Détaillé",
+        "iyun": "Iyoun",
+        "practical": "Application pratique",
+        "flexible": "Selon le sujet"
+      },
+      "atmosphere": {
+        "focused": "Uniquement l'étude",
+        "mostly_learning": "Surtout l'étude, un peu de conversation",
+        "balanced": "Étude et conversation",
+        "friendship": "Étude et amitié",
+        "flexible": "Flexible"
+      },
+      "method": {
+        "translate": "Lire et traduire",
+        "discuss": "Discuter et analyser",
+        "qa": "Questions-réponses",
+        "structured": "Structuré, avec objectifs",
+        "related": "Explorer des sources liées",
+        "review": "Révision",
+        "prepare": "Préparer à l'avance",
+        "scratch": "Étudier ensemble depuis zéro"
+      },
+      "goals": {
+        "cover": "Couvrir une quantité de texte",
+        "deeper": "Comprendre en profondeur",
+        "retain": "Réviser et retenir",
+        "consistency": "Étudier régulièrement"
+      },
+      "experience": {}
+    },
+    "want": {
+      "role": {},
+      "pace": {
+        "slower": "Plus lent que moi",
+        "faster": "Plus rapide que moi"
+      },
+      "depth": {
+        "deeper": "Plus approfondi que moi",
+        "lighter": "Plus direct"
+      },
+      "atmosphere": {},
+      "method": {},
+      "goals": {},
+      "experience": {
+        "similar": "De niveau similaire",
+        "more": "Plus expérimenté",
+        "less": "Moins expérimenté"
+      }
+    },
+    "skill": {
+      "text": "Lecture du texte",
+      "language": "Hébreu, araméen, yiddish",
+      "iyun": "Iyoun",
+      "retain": "Révision et mémorisation"
+    },
+    "wantsLabel": "Je voudrais quelqu'un…",
+    "improve": "Je veux progresser en…",
+    "offer": "Je peux aider en…",
+    "approachName": {
+      "daf_yomi": "Daf Yomi",
+      "amud_yomi": "Amud Yomi",
+      "girsa": "Girsa",
+      "pshat": "Pshat",
+      "iyun": "Iyun",
+      "halacha_lemaaseh": "Halacha lemaaseh",
+      "review": "Review",
+      "basic": "Basic explanation",
+      "biurim": "In-depth Biurim",
+      "compare": "Comparing related Maamarim",
+      "original_sources": "Original sources",
+      "avodah": "Practical Avodah",
+      "related_maamarim": "Related Sichos and Maamarim",
+      "one_perek": "One Perek daily",
+      "three_perakim": "Three Perakim daily",
+      "practical": "Practical Halacha",
+      "underlying_sources": "Underlying sources",
+      "flexible": "Flexible",
+      "depth_girsa": "Girsa"
+    },
+    "sourceName": {
+      "main_only": "Main text alone",
+      "rashi": "Rashi",
+      "tosfos": "Tosfos",
+      "rif": "Rif",
+      "rosh": "Rosh",
+      "ramban": "Ramban",
+      "rashba": "Rashba",
+      "ritva": "Ritva",
+      "ran": "Ran",
+      "meiri": "Meiri",
+      "maharsha": "Maharsha",
+      "maharam": "Maharam",
+      "pnei_yehoshua": "Pnei Yehoshua",
+      "tzlach": "Tzlach",
+      "rae": "Rabbi Akiva Eiger",
+      "other_rishonim": "Other Rishonim",
+      "other_acharonim": "Other Acharonim",
+      "halachic_sources": "Halachic sources",
+      "other_meforshim": "Other Meforshim",
+      "ibn_ezra": "Ibn Ezra",
+      "rashbam": "Rashbam",
+      "sforno": "Sforno",
+      "ohr_hachaim": "Ohr Hachaim",
+      "kli_yakar": "Kli Yakar",
+      "onkelos": "Targum Onkelos",
+      "midrash": "Midrash",
+      "chassidic": "Chassidic explanations",
+      "bartenura": "Bartenura",
+      "rambam_mishnah": "Rambam's Peirush",
+      "tosfos_yom_tov": "Tosfos Yom Tov",
+      "tiferes_yisrael": "Tiferes Yisrael",
+      "kesef_mishneh": "Kesef Mishneh",
+      "maggid_mishneh": "Maggid Mishneh",
+      "lechem_mishneh": "Lechem Mishneh",
+      "mishneh_lamelech": "Mishneh LaMelech",
+      "raavad": "Raavad",
+      "beis_yosef": "Beis Yosef",
+      "magen_avraham": "Magen Avraham",
+      "taz": "Taz",
+      "shach": "Shach",
+      "mishnah_berurah": "Mishnah Berurah",
+      "shulchan_aruch_harav": "Shulchan Aruch HaRav"
+    },
+    "section": {
+      "gemara": "Gemara",
+      "chumash": "Chumash and Tanach",
+      "mishnah": "Mishnayos",
+      "chassidus": "Tanya and Chassidus",
+      "rambam": "Rambam",
+      "halacha": "Halacha and Shulchan Aruch"
+    }
   }
 }
