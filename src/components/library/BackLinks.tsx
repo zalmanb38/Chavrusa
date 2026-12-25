@@ -1,4 +1,4 @@
-// "Back" navigation for Library pages: clear, tappable pills below the title and search, outside the blue header (owner, 24 December).
+// "Back" navigation for Library pages: quiet, tappable pills just above the text or results they return from (design review, 25 December).
 // Torah Library first, then the subject, then (for a commentary or similar) the parent Sefer. The current page is not repeated.
 import { Link } from "@/i18n/navigation";
 
@@ -15,21 +15,21 @@ function Chevron() {
 }
 
 export default function BackLinks({ items, label, align = "start", className = "" }: { items: BackLinkItem[]; label: string; align?: "start" | "center"; className?: string }) {
-  const pill = "border-[#c48f2a] bg-[#0e2445] text-white hover:bg-[#12305c] focus-visible:outline-[#1c4b8f]";
+  const pill = "border-[#d9c48f] bg-white text-[#0e2445] hover:bg-[#f7f1e1] focus-visible:outline-[#1c4b8f]";
   return (
     <nav aria-label={label} className={className}>
       <ul className={`flex flex-wrap items-center gap-2 ${align === "center" ? "justify-center" : "justify-start"}`}>
         {items.map((it) => (
           <li key={it.href}>
-            <Link href={it.href} className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 focus-visible:outline-2 focus-visible:outline-offset-2 ${pill}`}>
+            <Link href={it.href} className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 focus-visible:outline-2 focus-visible:outline-offset-2 ${pill}`}>
               <Chevron />
               {it.hebrew ? (
                 <>
-                  <span lang="he" dir="rtl" className="font-serif text-[16px]">{it.hebrew}</span>
-                  <bdi className="text-[14.5px] font-normal opacity-80">{it.label}</bdi>
+                  <span lang="he" dir="rtl" className="font-serif text-[15px]">{it.hebrew}</span>
+                  <bdi className="text-[13.5px] font-normal text-slate-600">{it.label}</bdi>
                 </>
               ) : (
-                <bdi className="text-[14.5px]">{it.label}</bdi>
+                <bdi className="text-[13.5px]">{it.label}</bdi>
               )}
             </Link>
           </li>

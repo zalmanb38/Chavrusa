@@ -140,7 +140,6 @@ export default async function SubjectPage({ params, searchParams }: Props) {
       </section>
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10 lg:px-14">
-        <BackLinks label="breadcrumb" className="mt-3" items={[{ href: "/library", label: t("crumbLib") }]} />
         {category === "Gemara" && !q && !talmud ? (
           <div className="mt-6 flex items-center">
             <SectionRule title="תלמוד בבלי" />
@@ -194,6 +193,7 @@ export default async function SubjectPage({ params, searchParams }: Props) {
             ) : null}
           </>
         ) : null}
+        <BackLinks label="breadcrumb" className="mt-3" items={[{ href: "/library", label: t("crumbLib") }]} />
         {list.length === 0 ? (
           <p className="mt-10 text-slate-700">{t("noWorks")}</p>
         ) : (
