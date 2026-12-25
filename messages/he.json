@@ -572,6 +572,8 @@
     "phoneNotVerified": "(לא מאומת)",
     "dashboardTitle": "לוח בקרה",
     "usersTitle": "משתמשים",
+    "orphanLoginsTitle": "התחברויות ללא פרופיל",
+    "orphanLoginsIntro": "לכניסות האלה אין פרופיל, ולכן הן לא מופיעות ברשימת המשתמשים. בדרך כלל זה לא קורה. בדקו אותן ומחקו את אלה שאינכם מכירים.",
     "blocksTitle": "חסימות",
     "statTotalUsers": "חברים",
     "statSignupsThisWeek": "הצטרפו השבוע",
