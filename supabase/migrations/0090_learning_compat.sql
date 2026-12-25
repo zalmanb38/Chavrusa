@@ -21,7 +21,9 @@ alter table public.learning_compat enable row level security;
 
 revoke all on public.learning_compat from public, anon, authenticated;
 grant select, delete on public.learning_compat to authenticated;      -- own row only, by the policies below
+drop policy if exists learning_compat_owner_select on public.learning_compat;
 create policy learning_compat_owner_select on public.learning_compat for select to authenticated using (member_id = (select auth.uid()));
+drop policy if exists learning_compat_owner_delete on public.learning_compat;
 create policy learning_compat_owner_delete on public.learning_compat for delete to authenticated using (member_id = (select auth.uid()));
 -- Deliberately NO insert/update policy or grant: a direct write by anyone is refused.
 -- Deliberately NO admin policy: admins do not read private answers (see the 0086 admin-RLS trap in notifications-security-review.md).
