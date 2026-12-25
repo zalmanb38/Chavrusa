@@ -908,3 +908,34 @@ header.royal-header {
   :root:not([data-theme="light"]) [data-library] .bg-\[\#eef1f6\], :root:not([data-theme="light"]) [data-library] .bg-\[\#f1f3f6\] { background-color: #1b2f52; border-color: #33476b; }
 }
 :root[data-theme="dark"] [data-library] .bg-\[\#eef1f6\], :root[data-theme="dark"] [data-library] .bg-\[\#f1f3f6\] { background-color: #1b2f52; border-color: #33476b; }
+
+/* Form text roles (owner, 24 December): names of fields stand out, help is small and quiet, typed text stays readable. */
+.form-roles label,
+.form-roles legend {
+  font-weight: 600;
+}
+.form-roles label:has(> input[type="checkbox"]),
+.form-roles label:has(> input[type="radio"]),
+.form-roles input,
+.form-roles select,
+.form-roles textarea {
+  font-weight: 400;
+}
+.form-roles .text-xs,
+.form-roles p.text-muted {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.form-roles ::placeholder {
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+/* 16px in fields on phones, so iOS does not zoom the page on focus. */
+@media (max-width: 767px) {
+  .form-roles input:not([type="checkbox"]):not([type="radio"]),
+  .form-roles select,
+  .form-roles textarea {
+    font-size: 1rem;
+  }
+}

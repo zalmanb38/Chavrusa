@@ -63,7 +63,7 @@ export default function ForgotPasswordPage() {
         {sent ? (
           <p className="text-sm text-accent">{t("resetLinkSent")}</p>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="form-roles flex flex-col gap-4">
             <label className="flex flex-col gap-1.5 text-sm">
               {t("email")}
               <input

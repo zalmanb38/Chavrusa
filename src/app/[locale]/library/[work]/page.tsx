@@ -831,10 +831,9 @@ export default async function WorkPage({ params, searchParams }: Props) {
                       return (
                         <div key={g.relevance} className="mt-6" id={`g-${x.role}-${g.relevance}`}>
                           <h3 className="font-serif text-xl text-[#0e2445]">
-                            <span aria-hidden="true" className="me-3 inline-block rounded-full border border-[#d9dee6] bg-white px-3 py-0.5 align-middle font-sans text-[13px] font-medium">{t(g.badge)}</span>
                             {t(g.head)} {fullList.length > 0 ? <span className="text-[16px] text-slate-600">· {t("resCount", { count: fullList.length })}</span> : null}
                           </h3>
-                          <p className="mt-1 text-slate-700">{t(g.desc)}</p>
+                          <p className="mt-0.5 text-[14px] text-slate-600">{t(g.desc)}</p>
                           <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(list.length + (chabad ? 1 : 0) + (direct ? 1 : 0))}`}>
                             {/* Chabad.org is the preferred provider, so its direct link leads; then the stored cards (Chabad.org before Sefaria), then the Sefaria direct link. */}
                             {chabad ? <ResultCard work={work} locale={locale} compact key={chabad.resource.id} item={chabad} t={t} showBadge={false} note={t("directLink")} /> : null}

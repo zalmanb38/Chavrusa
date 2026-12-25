@@ -449,7 +449,7 @@ export default async function RequestsPage({
                       {/* The same short form Browse shows, rather than every
                           answer on the profile: the decision here is whether
                           to say yes, and the name above carries the rest. */}
-                      <ProfileDetails profile={row.requester} compact />
+                      <ProfileDetails profile={row.requester} compact fullBlurb />
 
                       {row.status === "pending" && (
                         <RequestedSubjects

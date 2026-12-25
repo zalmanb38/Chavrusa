@@ -191,7 +191,7 @@ export default function ResetPasswordPage() {
         ) : success ? (
           <p className="text-sm text-accent">{t("resetPasswordSuccess")}</p>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} className="form-roles flex flex-col gap-4">
             <PasswordField
               label={t("newPassword")}
               name="password"

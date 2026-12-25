@@ -194,7 +194,7 @@ export default function SignupPage() {
           <span className="h-px flex-1 bg-border" />
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+        <form onSubmit={handleSubmit} className="form-roles flex flex-col gap-3.5">
           <label className="flex flex-col gap-1.5 text-sm">
             {t("email")}
             <input

@@ -314,7 +314,7 @@ export default function ProfileForm({
       onChange={() => { setDirty(true); setSuccess(false); }}
       onInput={() => setDirty(true)}
       onClickCapture={(e) => { if ((e.target as HTMLElement).closest("[aria-pressed], [role='checkbox'], [role='radio'], [role='switch']")) setDirty(true); }}
-      className="flex flex-col gap-5"
+      className="form-roles flex flex-col gap-5"
     >
       {/* The page puts this in its masthead, over the photograph; it is
           still rendered here wherever the form is used without one. */}
@@ -338,7 +338,8 @@ export default function ProfileForm({
         {locale !== "en" && <bdi aria-hidden="true" className="text-clay">
           *
         </bdi>}{" "}
-        {t("formRequiredLegend")}
+        {/* The asterisk inside the sentence matches the red mark on the fields. */}
+        {t("formRequiredLegend").split("*").flatMap((part, i) => (i ? [<bdi key={i} className="text-clay">*</bdi>, part] : [part]))}
       </p>
 
       {needsDisplayNamePrompt && (
@@ -541,7 +542,7 @@ export default function ProfileForm({
             six. */}
         <div className="grid grid-cols-1 gap-x-11 gap-y-3.5 px-1 sm:grid-cols-[repeat(2,max-content)]">
           {TOPIC_KEYS.map((key) => (
-            <label key={key} className="flex items-center gap-2.5 text-[0.97rem]">
+            <label key={key} className="flex min-h-9 items-center gap-2.5 text-[0.92rem]">
               <input
                 type="checkbox"
                 checked={topics.includes(key)}

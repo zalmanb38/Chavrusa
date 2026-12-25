@@ -66,7 +66,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+    <form onSubmit={handleSubmit} className="form-roles flex flex-col gap-3.5">
       {/* Said once, at the top, the same way the profile form says it. */}
       <p className="text-sm text-muted">
         {/* An asterisk is a neutral character, so at the head of a Hebrew

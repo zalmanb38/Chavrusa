@@ -6,6 +6,11 @@ import type { Work } from "@/lib/library/types";
 
 type T = (key: string, values?: Record<string, string | number>) => string;
 
+/** "Talmud Bavli: Brachos 3a", "Mishnah Berakhot / 1:1": a collection, a one or two word name and a reference, nothing else. */
+export function isPlainRestatement(title: string): boolean {
+  return /^((Talmud (Bavli|Yerushalmi)|Mishnah|Mishneh Torah)[: ]+)?[A-Z][A-Za-z'’]+( [A-Z][A-Za-z'’]+)?( *\/? *\d+[ab]?([:.]\d+)?)?$/.test(title.trim());
+}
+
 const BADGE: Record<string, { key: string; style: string; mark: string }> = {
   exact: { key: "bEx", style: "border-[#35603c] bg-[#e9f2ea] text-[#2a4d30]", mark: "✓" },
   partial: { key: "bPa", style: "border-[#7a5713] bg-[#fbf3df] text-[#6b4c10]", mark: "◐" },
@@ -101,6 +106,8 @@ export default function ResultCard({
     // The publisher is named once: a title or edition that repeats it in brackets drops the repeat.
     const once = (text: string) => publisherOnce(text, resource.provider);
     const original = (canonical && (locale === "he" || resource.title.trim().toLowerCase() !== canonical.latin.toLowerCase())) || (hebrew && locale === "he") ? resource.title : null;
+    // A publisher title that is only the work name and the reference adds nothing under the Hebrew title.
+    const restates = Boolean(canonical && original && isPlainRestatement(once(original) || original));
     const frameC = "block rounded-lg border border-[#e1e5ec] border-s-[3px] border-s-[#c48f2a] bg-white px-3 py-1.5 shadow-[0_1px_4px_rgba(14,36,69,.05)]";
     const rowBody = (
       <div className="flex items-center gap-3">
@@ -112,7 +119,7 @@ export default function ResultCard({
             {he ? (
               <>
                 <span lang="he" className="me-2 block font-serif text-[17px] font-bold text-[#0e2445] sm:inline">{he}</span>
-                {locale === "he" || !latin ? null : <bdi className="text-[15px] font-semibold text-[#1b2430]">{latin}</bdi>}
+                {locale === "he" || !latin ? null : canonical ? <span className="sr-only"> ({latin})</span> : <bdi className="text-[14px] italic text-[#55657c]">{latin}</bdi>}
               </>
             ) : (
               <bdi className="text-[15px] font-semibold text-[#1b2430]">{once(resource.title) || resource.title}</bdi>
@@ -120,7 +127,7 @@ export default function ResultCard({
           </h3>
           <p className="flex flex-wrap items-center gap-x-2 text-[13px] text-[#55657c]">
             <span className="font-semibold">{resource.provider}</span>
-            {original && once(original) ? <bdi>{once(original)}</bdi> : null}
+            {original && once(original) ? <bdi className={restates ? "sr-only" : "italic"}>{once(original)}</bdi> : null}
             {association.edition && (canonical || !association.referenceLabel) && once(association.edition) ? <bdi>{once(association.edition)}</bdi> : null}
             {association.referenceLabel && !canonical ? <bdi>{association.referenceLabel}</bdi> : null}
             {kicker ? <bdi className="font-semibold text-[#0e2445]">{kicker}</bdi> : null}

@@ -124,10 +124,13 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 export default function ProfileDetails({
   profile,
   compact = false,
+  fullBlurb = false,
   viewerTopics,
 }: {
   profile: ProfileDetailFields;
   compact?: boolean;
+  /** Show the whole biography even in a list: somebody deciding on a request needs to read it. */
+  fullBlurb?: boolean;
   /** The viewer's own subjects, so a shared one can be told apart from the rest. */
   viewerTopics?: readonly string[];
 }) {
@@ -234,7 +237,7 @@ export default function ProfileDetails({
       {profile.blurb && (
         <p
           className={`max-w-[46em] border-s-2 border-brass ps-3 text-[14.5px] text-muted italic ${
-            compact ? "line-clamp-1" : ""
+            compact && !fullBlurb ? "line-clamp-1" : ""
           }`}
         >
           <UserText>{profile.blurb}</UserText>

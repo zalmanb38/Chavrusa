@@ -91,7 +91,7 @@ export default async function ShelfPage({ params, searchParams }: Props) {
       <LearningHeader active="shelf" title={t("shelfTitle")} />
       <div className="mx-auto max-w-4xl px-6 sm:px-10">
         <div className="mt-3 rounded-2xl border border-t-[3px] border-[rgba(196,143,42,.42)] border-t-[#c48f2a] bg-white p-3 shadow-[0_6px_18px_rgba(14,36,69,.09)]">
-          <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="group" aria-label={t("statusLabel")}>
+          <div className="flex flex-wrap gap-1.5 *:flex-auto sm:gap-2 sm:*:flex-none" role="group" aria-label={t("statusLabel")}>
             {statusChips.map((c) => (
               <Link key={c.label} href={qs({ status: c.id, page: 1 })} aria-current={status === c.id ? "true" : undefined} className={chip(status === c.id)}>
                 {c.label} <span className="text-[13px] opacity-80">{c.n}</span>
@@ -102,17 +102,17 @@ export default async function ShelfPage({ params, searchParams }: Props) {
             {status ? <input type="hidden" name="status" value={status} /> : null}
             {covers ? <input type="hidden" name="view" value="bookshelf" /> : null}
             <input type="search" name="q" defaultValue={query} maxLength={80} placeholder={t("shelfSearch")} aria-label={t("shelfSearch")} className={`${field} col-span-2 min-w-0 sm:flex-1`} />
-            <select name="kind" defaultValue={kind ?? ""} aria-label={t("shelfKind")} className={`${field} w-full min-w-0 sm:w-auto`}>
+            <select name="kind" defaultValue={kind ?? ""} aria-label={t("shelfKind")} className={`${field} order-2 w-full min-w-0 sm:order-none sm:w-auto`}>
               <option value="">{t("kindAll")}</option>
               {kinds.map((k) => (
                 <option key={k.id} value={k.id}>{k.label}</option>
               ))}
             </select>
-            <select name="sort" defaultValue={byTitle ? "title" : ""} aria-label={t("shelfSort")} className={`${field} col-span-2 w-full min-w-0 sm:w-auto`}>
+            <select name="sort" defaultValue={byTitle ? "title" : ""} aria-label={t("shelfSort")} className={`${field} order-1 col-span-2 w-full min-w-0 sm:order-none sm:w-auto`}>
               <option value="">{t("sortRecent")}</option>
               <option value="title">{t("sortTitle")}</option>
             </select>
-            <button type="submit" className="min-h-11 rounded-full bg-[#0e2445] px-5 text-[14.5px] font-semibold text-white">{t("shelfApply")}</button>
+            <button type="submit" className="order-3 min-h-11 sm:order-none rounded-full bg-[#0e2445] px-5 text-[14.5px] font-semibold text-white">{t("shelfApply")}</button>
           </form>
         </div>
 
