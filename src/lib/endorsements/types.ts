@@ -48,8 +48,10 @@ export type EndorsementEntry = {
   affiliation?: string;
   /** Language of the original letter. */
   language: Locale;
-  /** The approved homepage excerpt, verbatim from the letter. */
+  /** The approved homepage excerpt. Verbatim from the letter unless `excerptEdited` is set. */
   excerpt: string;
+  /** True when the excerpt is an edited quotation approved by the endorser, not a verbatim extract. */
+  excerptEdited?: boolean;
   /** The complete letter. Optional: a short statement may be excerpt-only. */
   letter?: EndorsementLetter;
   /** Link to the original document (PDF/scan), if one is approved for display. */

@@ -21,7 +21,6 @@ export default async function EndorsementHome({
   const t = await getTranslations("Endorsements");
   const { entry, excerpt, textLanguage } = item;
   const quoteDir = isRtl(textLanguage) ? "rtl" : "ltr";
-  const attribution = [entry.name, entry.title].filter(Boolean).join(", ");
   const href = { pathname: "/endorsements" as const, hash: entry.id };
 
   const readFull = (
@@ -55,7 +54,8 @@ export default async function EndorsementHome({
             </p>
           </blockquote>
           <figcaption dir={quoteDir} className="text-[15px] tracking-wide text-brass-deep">
-            <span aria-hidden>— </span>{attribution}
+            <span className="block font-semibold">{entry.name}</span>
+            {entry.title && <span className="block text-[14px] text-muted">{entry.title}</span>}
           </figcaption>
           {readFull}
         </figure>
