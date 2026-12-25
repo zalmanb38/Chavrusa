@@ -1,0 +1,106 @@
+[
+ {
+  "id": "TMP-M60-0001",
+  "works": [
+   {
+    "workId": "W0168",
+    "work": "Igros Kodesh — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "Lesson 1, 28 minutes. The page names Igros Kodesh, volume 6, page 295. The later lessons are on the same site.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M60-0002",
+  "works": [
+   {
+    "workId": "W0168",
+    "work": "Igros Kodesh — Frierdiker Rebbe"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "One lesson, 31 minutes. The page does not say in which volume the letter is printed.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M60-0003",
+  "works": [
+   {
+    "workId": "W0800",
+    "work": "Igros Kodesh — Tzemach Tzedek"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "Lesson 1, 30 minutes. The page does not say where the letter is printed.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M60-0004",
+  "works": [
+   {
+    "workId": "W0800",
+    "work": "Igros Kodesh — Tzemach Tzedek"
+   }
+  ],
+  "teacher": "Rabbi Moshe Levin",
+  "coverage": "One lesson, 26 minutes, published the week after the series on the letter about worry.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M60-0005",
+  "works": [
+   {
+    "workId": "W0174",
+    "work": "Igros Kodesh — The Rebbe"
+   }
+  ],
+  "teacher": "Mordechai Zev Hecht",
+  "coverage": "Lesson 5, 53 minutes. Lessons 1 to 4 are in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M60-0006",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi Asher Farkash",
+  "coverage": "Part 1, 22 minutes. Parts 2 to 5 are in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M60-0007",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi Asher Farkash",
+  "coverage": "Part 1, 49 minutes. Parts 2 and 3 are in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M60-0008",
+  "works": [
+   {
+    "workId": "W0176",
+    "work": "Hadranim"
+   }
+  ],
+  "teacher": "Rabbi YY Jacobson",
+  "coverage": "Part 1, 59 minutes. Part 2 is in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]

@@ -1,0 +1,133 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M60-0001",
+   "url": "https://www.buzzsprout.com/264977/episodes/8363253",
+   "title": "What is my mission in life? A letter of the Frierdiker Rebbe with Rabbi Moshe Levin (lesson 1 of 5)",
+   "provider": "Chassidus In Depth",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0168",
+     "relationship": "related_material",
+     "referenceLabel": "Igros Kodesh, vol. 6, p. 295; lesson 1 of 5"
+    }
+   ],
+   "order": 104001
+  },
+  {
+   "id": "TMP-M60-0002",
+   "url": "https://www.buzzsprout.com/264977/episodes/13511728",
+   "title": "Brotherhood: a letter of the Frierdiker Rebbe with Rabbi Moshe Levin",
+   "provider": "Chassidus In Depth",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0168",
+     "relationship": "related_material",
+     "referenceLabel": "One letter"
+    }
+   ],
+   "order": 104002
+  },
+  {
+   "id": "TMP-M60-0003",
+   "url": "https://www.buzzsprout.com/264977/episodes/14213860",
+   "title": "Why shouldn't I worry? A letter of the Tzemach Tzedek with Rabbi Moshe Levin (opening lesson of the series)",
+   "provider": "Chassidus In Depth",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0800",
+     "relationship": "related_material",
+     "referenceLabel": "One letter, lesson 1"
+    }
+   ],
+   "order": 104003
+  },
+  {
+   "id": "TMP-M60-0004",
+   "url": "https://www.buzzsprout.com/264977/episodes/14241049",
+   "title": "One takeaway from the letter of the Tzemach Tzedek, with Rabbi Moshe Levin",
+   "provider": "Chassidus In Depth",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0800",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson on a letter"
+    }
+   ],
+   "order": 104004
+  },
+  {
+   "id": "TMP-M60-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1822321010?i=1000714216249",
+   "title": "Igros Kodesh of the Rebbe on integrity, with Mordechai Zev Hecht",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0174",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 5 of a short series"
+    }
+   ],
+   "order": 104005
+  },
+  {
+   "id": "TMP-M60-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1521182392?i=1000610911186",
+   "title": "The Rebbe's Hadran on the Rambam 5735, part 1, with Rabbi Asher Farkash",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Hadran on the Rambam 5735, part 1 of 5"
+    }
+   ],
+   "order": 104006
+  },
+  {
+   "id": "TMP-M60-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1521182392?i=1000525363565",
+   "title": "The Rebbe's Hadran on the Rambam 5749, part 1, with Rabbi Asher Farkash",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Hadran on the Rambam 5749, part 1 of 3"
+    }
+   ],
+   "order": 104007
+  },
+  {
+   "id": "TMP-M60-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1092920184?i=1000517830480",
+   "title": "The Rebbe's Hadran on Maseches Yoma, part 1, with Rabbi YY Jacobson",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0176",
+     "relationship": "related_material",
+     "referenceLabel": "Likkutei Sichos, vol. 17, Acharei; part 1 of 2"
+    }
+   ],
+   "order": 104008
+  }
+ ]
+}
