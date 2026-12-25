@@ -9712,125 +9712,1333 @@
    "fp": "596e9ee124e06282",
    "label": "Apple Podcasts: Zechariah with Rabbi David Sabato (Yeshivat Birkat Moshe): introduction and the first nevuah"
   },
+  "R10952": {
+   "fp": "f939d7d5a5e55f5b",
+   "label": "Apple Podcasts: The wedding maamar Lecha Dodi of the Frierdiker Rebbe with Rabbi Elie Estrin (part 1)"
+  },
+  "R10953": {
+   "fp": "49eedfdec0ff82c7",
+   "label": "Apple Podcasts: The wedding maamar Lecha Dodi of the Frierdiker Rebbe with Rabbi Shais Taub (part 1)"
+  },
+  "R10954": {
+   "fp": "89db8d9dc2a88edd",
+   "label": "Apple Podcasts: Be'er HaGolah of the Maharal, sixth be'er, perek 1, with Rabbi Eli Reingold (Amud Yomi)"
+  },
+  "R10955": {
+   "fp": "210618a43af62376",
+   "label": "Apple Podcasts: Emunos VeDeos with Rabbi Shnayor Burton, part 1: introduction and creation"
+  },
+  "R10956": {
+   "fp": "e60634f7b3a56f85",
+   "label": "Apple Podcasts: Mei HaShiloach on the parsha with Rabbi Efraim Arnberg: Bereishis"
+  },
+  "R10957": {
+   "fp": "cff38671653ecdb2",
+   "label": "Apple Podcasts: Shir HaKavod (Anim Zemiros): its meaning and how it is said, with Rabbi Yehoshua Eisenberg"
+  },
+  "R10958": {
+   "fp": "956b34a8bbce060c",
+   "label": "Apple Podcasts: The minhag of Lecha Dodi with Rabbi Yaakov Klein (Inner Dimension of Shabbos)"
+  },
+  "R10959": {
+   "fp": "5f9feca42fe06abb",
+   "label": "OU Torah: Yerushalmi Sanhedrin, daf 1, with Rabbi Yosef Grossman (opening lesson of the series)"
+  },
   "R1096": {
    "fp": "d7c9c63e86cb4959",
    "label": "Sefaria: Chiddushei Ramban on Bavli Gittin"
+  },
+  "R10960": {
+   "fp": "eb1f404911ae7ca6",
+   "label": "Apple Podcasts: Netzach Yisrael, perek 18, part 1, with Rabbi Avi Zakutinsky (Hashevaynu)"
+  },
+  "R10961": {
+   "fp": "c413099f6b0417e4",
+   "label": "Apple Podcasts: Golus and Geulah in the Maharal: Netzach Yisrael, perek 30, with Rabbi Aaron Lopiansky"
+  },
+  "R10962": {
+   "fp": "868092e8b431ecae",
+   "label": "Apple Podcasts: Pri Tzadik on Parshas Vayeira with Rav Chaim Kanterovitz (Yeshivat Orayta)"
+  },
+  "R10963": {
+   "fp": "ca327afd94c3576d",
+   "label": "Apple Podcasts: Shem MiShmuel on Parshas Vayeitzei with Rabbi Fyvel Shuster"
+  },
+  "R10964": {
+   "fp": "c3d8d98bbbec64cf",
+   "label": "Apple Podcasts: Esh Kodesh on Parshas Chukas 5702 with Rabbi Ami Silver"
+  },
+  "R10965": {
+   "fp": "4f7dfb70cbc32054",
+   "label": "YouTube: Baad Kodesh, the letter of the Mitteler Rebbe, with Rabbi Shais Taub (class 1 of 5)"
+  },
+  "R10966": {
+   "fp": "2b6424d35a47a44f",
+   "label": "Chabad.org: Baad Kodesh: the letter of the Mitteler Rebbe in English (A Judgment of Truth and Mercy)"
+  },
+  "R10967": {
+   "fp": "ca0150ed49ebd71e",
+   "label": "YouTube: The maamar Pizar Nosan of the Frierdiker Rebbe, from older editions of Maaneh Lashon, with Rabbi Mendy Greenstein"
+  },
+  "R10968": {
+   "fp": "53cadda9ae9b7440",
+   "label": "YouTube: The maamar on visiting the grave of a Tzaddik, of the Mitteler Rebbe, with Rabbi Mendy Greenstein"
+  },
+  "R10969": {
+   "fp": "bf536e9ae475f4f5",
+   "label": "YouTube: Maamarei Admur Hazaken, the short maamarim, with Prof. Maoz Kahana (Beit Avi Chai)"
   },
   "R1097": {
    "fp": "3217022de7f98f6f",
    "label": "Sefaria: Chidushei Halachot on Bavli Gittin"
   },
+  "R10970": {
+   "fp": "e02cd0a0efb934c6",
+   "label": "YouTube: Maamarim of the Rebbe Maharash with Rabbi Mendel Wachter"
+  },
+  "R10971": {
+   "fp": "772f78af1648da82",
+   "label": "YouTube: The maamar Kamti Ani Liftoach LeDodi of the Tzemach Tzedek with Rabbi Mendel Wachter"
+  },
+  "R10972": {
+   "fp": "68ac71fcc67ccd8d",
+   "label": "YouTube: Kuntres Haavodah with Rabbi Mendel Wachter"
+  },
+  "R10973": {
+   "fp": "42ed4b61a528feb4",
+   "label": "YouTube: Kuntres Haavodah, perek 1, part 9, with Rabbi Yosef Yitzchak Ofen"
+  },
+  "R10974": {
+   "fp": "a78b7652f522fa7b",
+   "label": "YouTube: Kuntres Etz Hachaim with Rabbi Mendel Wachter"
+  },
+  "R10975": {
+   "fp": "ffa5bc35aca0ac34",
+   "label": "YouTube: Pirkei DeRabbi Eliezer, the opening perakim, with Rabbi Yisrael Abergel"
+  },
+  "R10976": {
+   "fp": "699dcbbbf0c2cd8d",
+   "label": "YouTube: Pirkei DeRabbi Eliezer, perek 3: the name of Moshiach, with Rabbi Yaakov Yadid (Orot Karmiel)"
+  },
+  "R10977": {
+   "fp": "432c338d62875868",
+   "label": "YouTube: Pirkei DeRabbi Eliezer, lesson 107: the end of Haman and Zeresh, with Rabbi Lior Raviav"
+  },
+  "R10978": {
+   "fp": "4ccb512cb3fdfd8b",
+   "label": "YouTube: Derech Etz Chaim of the Ramchal with Rabbi Yosef Ben Porat (one class)"
+  },
+  "R10979": {
+   "fp": "9e960b0843c32bba",
+   "label": "YouTube: Rabbi Moshe of Coucy, author of Sefer Mitzvos Gadol, in two minutes with Meir Asulin"
+  },
   "R1098": {
    "fp": "9323285d585af857",
    "label": "Sefaria: Meiri on Bavli Gittin"
+  },
+  "R10980": {
+   "fp": "6122d61aaf8fac3c",
+   "label": "YouTube: Sefer HaYashar: days of love and days of hatred, with Nadav Nisan Ben Israel"
+  },
+  "R10981": {
+   "fp": "754e9a0bd9082143",
+   "label": "YouTube: The halachic Midrashim and the source of the halachos, with Rabbi Aharon Levy (Introduction to the Talmud, lesson 3)"
+  },
+  "R10982": {
+   "fp": "e644a28e482ca433",
+   "label": "YouTube: The halachic prenuptial agreement: a short talk with Rabbi Michael Whitman"
+  },
+  "R10983": {
+   "fp": "dbfda1e2e04c8b0f",
+   "label": "YouTube: Kesser Malchus, lesson 1: introduction, with Dr. Ariel Zinder (Beit Avi Chai)"
+  },
+  "R10984": {
+   "fp": "b0c2eb2e5f3bd412",
+   "label": "YouTube: Seder Olam and how Chazal recorded history, with Prof. Isaiah Gafni (Bar-Ilan University)"
+  },
+  "R10985": {
+   "fp": "f8d424d3f92a9d29",
+   "label": "YouTube: Rabbi Peretz of Corbeil, author of the glosses on the Semak, with Prof. Judah Galinsky (Bar-Ilan University)"
+  },
+  "R10986": {
+   "fp": "c9c83ac2fbe07b48",
+   "label": "YouTube: Sefer HaBahir, chapter 1: Aleph, Beis, Gimmel, with Rabbi Naftali Citron"
+  },
+  "R10987": {
+   "fp": "98eb00e68e600b45",
+   "label": "YouTube: Sefer HaBahir, lesson 4: truth, peace and wholeness, with Rabbi Yakov Nagen (Yeshivat Otniel)"
+  },
+  "R10988": {
+   "fp": "e8e5f0bd7a4e2e21",
+   "label": "YouTube: Pri Etz Chaim on the kavanos of Chanukah, lesson 3, with Rabbi Yoel Chakun"
+  },
+  "R10989": {
+   "fp": "a3ce558b1e1ba6ea",
+   "label": "YouTube: Zohar Chadash on Megillas Rus, part 8, with Rabbi Gil Nissim Damari"
   },
   "R1099": {
    "fp": "a0e8b4dd0d4ba35f",
    "label": "Sefaria: Rashba on Bavli Gittin"
   },
+  "R10990": {
+   "fp": "f915cc0281340d57",
+   "label": "YouTube: Tikkunei Zohar from the first Tikkun with Rabbi Daniel Ashur"
+  },
+  "R10991": {
+   "fp": "ec4a6950885a2d3f",
+   "label": "YouTube: Shaar HaGilgulim, hakdamah 27, with Rabbi Yuval Nagar"
+  },
+  "R10992": {
+   "fp": "dc9b4bed3d842ebf",
+   "label": "YouTube: Talmud Eser HaSefiros, part 2, lesson 1, with Rabbi Avraham Mordechai Gottlieb"
+  },
+  "R10993": {
+   "fp": "7a799b73b9a21815",
+   "label": "YouTube: The Tzetl Katan of Noam Elimelech, os 11, with Rabbi Tal Shaulian (Yeshivat Holon)"
+  },
+  "R10994": {
+   "fp": "07dd5590685e0d77",
+   "label": "YouTube: Midrash Tanchuma on Parshas Noach, os 1 and 2, with Rabbi Shaked Bohadana"
+  },
+  "R10995": {
+   "fp": "15643ab1e95e8e20",
+   "label": "YouTube: Kuntres Hahispaalus in English (Divine Inspiration), section 2, part 1, read aloud"
+  },
+  "R10996": {
+   "fp": "5ba27f07ae7431ad",
+   "label": "YouTube: Tzavaas Harivash with Rabbi Daniel Stavsky (Beis HaBaal Shem Tov)"
+  },
+  "R10997": {
+   "fp": "cbb5ddc4d3cc8678",
+   "label": "YouTube: Kesser Shem Tov: the letter of the Baal Shem Tov, part 1, with Rabbi Gil Nissim Damari"
+  },
+  "R10998": {
+   "fp": "b0b2174279a365d4",
+   "label": "YouTube: Rabbi Yaakov Yosef of Polonne, author of the Toldos, with Rabbi Sheinfeld"
+  },
+  "R10999": {
+   "fp": "dca1d56d67f7658a",
+   "label": "YouTube: Me'or Einayim on Parshas Naso with Rabbi Dovid Moshe Blau"
+  },
   "R1100": {
    "fp": "7a4d895d563030ef",
    "label": "Sefaria: Rashi on Bavli Gittin"
+  },
+  "R11000": {
+   "fp": "53af80541eda3865",
+   "label": "YouTube: Mei HaShiloach on Parshas Pinchas with Rabbi Dovid Moshe Blau"
+  },
+  "R11001": {
+   "fp": "ec7645bea0f31fc5",
+   "label": "YouTube: Rabbi Moshe Cordovero, the Ramak, with Rabbi Sheinfeld"
+  },
+  "R11002": {
+   "fp": "6a29e1befa6c08e7",
+   "label": "YouTube: Rabbi Tzvi Elimelech of Dinov, author of Bnei Yissaschar, with Rabbi Sheinfeld"
+  },
+  "R11003": {
+   "fp": "2ae935c98f136154",
+   "label": "YouTube: Rabbi Elimelech of Lizhensk, author of Noam Elimelech, with Rabbi Sheinfeld"
+  },
+  "R11004": {
+   "fp": "b3e83de9b0661d28",
+   "label": "YouTube: Hemshech Tishrei 5664 of the Rebbe Rashab: the maamar Tiku, with Rabbi Asher Farkash"
+  },
+  "R11005": {
+   "fp": "9160fe898745053c",
+   "label": "YouTube: Hemshech Shavuos 5665 of the Rebbe Rashab with Rabbi Asher Farkash"
+  },
+  "R11006": {
+   "fp": "4551b297b3bd278d",
+   "label": "YouTube: Gevuros Hashem of the Maharal, lesson 1, with Rabbi Shlomi Shapira (Yeshivat Ramat Gan)"
+  },
+  "R11007": {
+   "fp": "d2dad4b704f47ad0",
+   "label": "YouTube: Gevuros Hashem of the Maharal, perek 5: Avraham and Ur Kasdim, with Rabbi Avraham Wasserman (Yeshivat Ramat Gan)"
+  },
+  "R11008": {
+   "fp": "473f1c67232a0a6b",
+   "label": "YouTube: Tiferes Yisrael of the Maharal with Rabbi Noam Maman"
+  },
+  "R11009": {
+   "fp": "2cf2a32ae010f879",
+   "label": "YouTube: Orchos Tzaddikim, Shaar HaGaavah, with Rabbi Moshe Chaim Har-Noy"
   },
   "R1101": {
    "fp": "e43ee2b594aef952",
    "label": "Sefaria: Rif Gittin"
   },
+  "R11010": {
+   "fp": "3f24cd39ee0a7e96",
+   "label": "YouTube: Shaar HaBitachon of Chovos HaLevavos with Rabbi Yosef Ben Porat"
+  },
+  "R11011": {
+   "fp": "359d78190bfee8b0",
+   "label": "YouTube: Sefer Yetzirah, perek 1, mishnah 1, with Rabbi Yakov Nagen (Yeshivat Otniel)"
+  },
+  "R11012": {
+   "fp": "5e6e918f6e5bd7b0",
+   "label": "YouTube: Shaar HaKavanos and the Siddur of the Rashash: Shavuos, part 1, with Rabbi Ephraim Goldstein"
+  },
+  "R11013": {
+   "fp": "881b385033b07668",
+   "label": "YouTube: The merit of learning Tanna DeVei Eliyahu, with Rabbi Shalom Farkash"
+  },
+  "R11014": {
+   "fp": "c43284746fa66397",
+   "label": "YouTube: The maamar Keitzad Merakdin of the Alter Rebbe with Rabbi Baruch Shenhav"
+  },
+  "R11015": {
+   "fp": "56461087f64de805",
+   "label": "YouTube: Perek Shirah: What Do Animals Do All Day? with Rabbi Daniel Glatstein"
+  },
+  "R11016": {
+   "fp": "65fa24d4b19a789d",
+   "label": "YouTube: The Song of Nature: an introduction to Perek Shirah with Rabbi Michael Skobac"
+  },
+  "R11017": {
+   "fp": "228edde824d82c7a",
+   "label": "YouTube: Rabbi Yitzchak Arama, author of Akeidas Yitzchak, in two minutes with Meir Asulin"
+  },
+  "R11018": {
+   "fp": "57603e1b6279a2fc",
+   "label": "YouTube: Rabbi Elazar Azikri, author of Sefer Charedim and Yedid Nefesh, in two minutes with Meir Asulin"
+  },
+  "R11019": {
+   "fp": "f989e0b64ec89836",
+   "label": "YouTube: The Magen Avraham: Rabbi Avraham Gombiner and his commentary, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)"
+  },
   "R1102": {
    "fp": "645776e2bfb46cf2",
    "label": "Sefaria: Rosh on Bavli Gittin"
+  },
+  "R11020": {
+   "fp": "d456de6952c89be9",
+   "label": "YouTube: The Shach: Rabbi Shabsai HaKohen and his commentary, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)"
+  },
+  "R11021": {
+   "fp": "254f88be1c1537e7",
+   "label": "YouTube: The Taz: Rabbi David HaLevi Segal and his commentary, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)"
+  },
+  "R11022": {
+   "fp": "839f9e94dc485048",
+   "label": "YouTube: The Shelah: Rabbi Yeshayah HaLevi Horowitz and his sefer, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)"
+  },
+  "R11023": {
+   "fp": "cebb91560fe2e506",
+   "label": "YouTube: The Tur: Rabbi Yaakov ben Asher and his work, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)"
+  },
+  "R11024": {
+   "fp": "b6897d719056db15",
+   "label": "YouTube: Rabbi Yosef Karo, author of the Beis Yosef, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)"
+  },
+  "R11025": {
+   "fp": "485bd5793dd9c6e4",
+   "label": "YouTube: Rabbi Yaakov ibn Chaviv, compiler of Ein Yaakov, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)"
+  },
+  "R11026": {
+   "fp": "10c3583e1da2801a",
+   "label": "YouTube: Rabbi Yehudah HaChassid and Sefer Chasidim, with Rabbi Binyamin Holtzman (Yeshivat Maale Gilboa)"
+  },
+  "R11027": {
+   "fp": "2b79ea65ab7773cf",
+   "label": "YouTube: Tur and Beis Yosef, halachah in practice, with Rabbi Reuven Golan"
+  },
+  "R11028": {
+   "fp": "5f3ad84d69d28933",
+   "label": "YouTube: Tur and Beis Yosef, Hilchos Tzitzis, siman 9, with Rabbi Alon Atia"
+  },
+  "R11029": {
+   "fp": "10c0007e2a0912a8",
+   "label": "YouTube: Ein Yaakov, Berachos 2a, lesson 1, with Rabbi Meir Fogel"
   },
   "R1103": {
    "fp": "1a69cf00494b0b2f",
    "label": "Sefaria: Steinsaltz on Bavli Gittin"
   },
+  "R11030": {
+   "fp": "a9a8dd19ccbff691",
+   "label": "YouTube: Moreh Nevuchim with Rabbi Oury Cherki (Machon Meir)"
+  },
+  "R11031": {
+   "fp": "784018b41aab7bf1",
+   "label": "YouTube: Moreh Nevuchim, perek by perek, with Rabbi Yitzchok Lowy"
+  },
+  "R11032": {
+   "fp": "299275ebad4b1ced",
+   "label": "YouTube: Shem MiShmuel on the parshah with Rabbi Chananya Rakel (Yeshivat Avinoam)"
+  },
+  "R11033": {
+   "fp": "b3ec8801d0bdbb5e",
+   "label": "YouTube: A Moment of Sefas Emes: Parshas Bereishis, with Rabbi Aharon Bek (Yeshivat Sderot)"
+  },
+  "R11034": {
+   "fp": "6b2dbe426d2fe115",
+   "label": "YouTube: An introduction to learning Likkutei Halachos, with Rabbi Yiftach Shmilovitz"
+  },
+  "R11035": {
+   "fp": "7f0afef983751023",
+   "label": "YouTube: The parshah through Pri Tzadik with Rabbi Ohad Tirosh (Bnei David)"
+  },
+  "R11036": {
+   "fp": "62460b98d6a77ed5",
+   "label": "YouTube: How sins become merits: Tzidkas HaTzadik for Elul and Tishrei, with Rabbi Eyal Vered (Machon Meir)"
+  },
+  "R11037": {
+   "fp": "54b8610b452aead0",
+   "label": "YouTube: Kedushas Levi for Chanukah with Rabbi Yitzchok Lowy"
+  },
+  "R11038": {
+   "fp": "fbd9d8a19e32ce23",
+   "label": "YouTube: The Rebbe's reshimah of 17 Sivan 5701, written in Lisbon, with Rabbi YY Jacobson"
+  },
+  "R11039": {
+   "fp": "fc70331559ee25d0",
+   "label": "YouTube: The Rogatchover, author of Tzafnas Paneach, and his way of learning, with Rabbi Eliezer Shenvald"
+  },
   "R1104": {
    "fp": "3c604d0a22d52fdf",
    "label": "Sefaria: Tosafot on Bavli Gittin"
+  },
+  "R11040": {
+   "fp": "4c6ec116390023b2",
+   "label": "YouTube: The maamar Yom Tov shel Rosh Hashanah 5665 of the Rebbe Rashab with Rabbi Asher Farkash"
+  },
+  "R11041": {
+   "fp": "b5de72bca1e95a64",
+   "label": "YouTube: The maamar Anochi Anochi 5669 of the Rebbe Rashab with Rabbi Asher Farkash"
+  },
+  "R11042": {
+   "fp": "d2ee1e095a6384f3",
+   "label": "YouTube: Hallel in the teaching of the Tzemach Tzedek, with Rabbi Shlomi Shapira (Yeshivat Ramat Gan)"
+  },
+  "R11043": {
+   "fp": "ee484aff429ba7f8",
+   "label": "YouTube: Maor VaShemesh on Parshas Mishpatim with Arbel Even-Chen"
+  },
+  "R11044": {
+   "fp": "832a76e3d5cd2405",
+   "label": "YouTube: Sippurei Maasiyos: The Lost Princess, with Rabbi Maoz Shokron"
+  },
+  "R11045": {
+   "fp": "14c6df428c122a77",
+   "label": "YouTube: The Zohar in the order of the parshah with Rabbi Gil Nissim Damari"
+  },
+  "R11046": {
+   "fp": "da1025b92e8e10c7",
+   "label": "YouTube: Shaar HaGilgulim with Rabbi Gil Nissim Damari"
+  },
+  "R11047": {
+   "fp": "1732e528dddb08ae",
+   "label": "YouTube: Reishis Chochmah, Gate of Fear, with Rabbi Ronen Shaulov"
+  },
+  "R11048": {
+   "fp": "2d8c4c08c2ba450c",
+   "label": "YouTube: Tanna DeVei Eliyahu, perek 1, with Rabbi Ronen Shaulov"
+  },
+  "R11049": {
+   "fp": "0fb7d5a517d82d41",
+   "label": "YouTube: Cheshbon HaNefesh in short lessons with Rabbi Avi Slansky (Hachzek)"
   },
   "R1105": {
    "fp": "dbb881ecb8cf11cd",
    "label": "Sefaria: Tosafot Rid on Bavli Gittin"
   },
+  "R11050": {
+   "fp": "3edbdea8c5fbeb62",
+   "label": "YouTube: Ahavas Chesed of the Chofetz Chaim, lesson 1, with Rabbi Eliyahu Shear"
+  },
+  "R11051": {
+   "fp": "1172453fbe0840d2",
+   "label": "YouTube: Mishnah Yoma, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11052": {
+   "fp": "9db5a1b2a8a87540",
+   "label": "YouTube: Mishnah Shekalim, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11053": {
+   "fp": "7b4e641c3b70901c",
+   "label": "YouTube: Mishnah Sukkah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11054": {
+   "fp": "b2badf4568dfb5d7",
+   "label": "YouTube: Mishnah Beitzah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11055": {
+   "fp": "0dc33b2f92c1cf8e",
+   "label": "YouTube: Mishnah Yevamos, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11056": {
+   "fp": "f0fb67fc2d442f0b",
+   "label": "YouTube: Mishnah Sotah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11057": {
+   "fp": "32ae42249ffa6221",
+   "label": "YouTube: Mishnah Kiddushin, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11058": {
+   "fp": "8985aaf2180fc368",
+   "label": "YouTube: Mishnah Bava Basra, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11059": {
+   "fp": "8dea7c7f315bd6a8",
+   "label": "YouTube: Mishnah Shevuos, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
   "R1106": {
    "fp": "f17ad2cc001b8014",
    "label": "Sefaria: Chiddushei Ramban on Bavli Kiddushin"
+  },
+  "R11060": {
+   "fp": "116514cd21d2eeda",
+   "label": "YouTube: Mishnah Shabbos, from the first three perakim, with Rabbi Avraham Farkash"
+  },
+  "R11061": {
+   "fp": "3c239eb7bbad7c2b",
+   "label": "YouTube: Hemshech Ayin Beis, sections 1 to 52, with Rabbi Tidhar Eilon"
+  },
+  "R11062": {
+   "fp": "32eb066082a2fe4c",
+   "label": "YouTube: The maamar Ad Sheyafuach Hayom 5633 of the Rebbe Maharash with Rabbi Menachem Dobruskin"
+  },
+  "R11063": {
+   "fp": "248ea3b65d463979",
+   "label": "YouTube: The maamar Hu Echad Ve'ein Sheini Lo 5628 of the Rebbe Maharash with Rabbi Menachem Dobruskin"
+  },
+  "R11064": {
+   "fp": "0003965c42afb15b",
+   "label": "YouTube: Ovadiah with Rabbi Oury Cherki (Machon Meir)"
+  },
+  "R11065": {
+   "fp": "eb64cc24df793b52",
+   "label": "YouTube: Iggeres HaRamban for today, with Rabbi Hagai Lundin (Machon Meir)"
+  },
+  "R11066": {
+   "fp": "a861f8808f1fb88d",
+   "label": "YouTube: Mishnah Peah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11067": {
+   "fp": "04307348462b162f",
+   "label": "YouTube: Mishnah Kilayim, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11068": {
+   "fp": "c2e34297706bf71f",
+   "label": "YouTube: Mishnah Terumos, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11069": {
+   "fp": "4fb9e556f4b70e2c",
+   "label": "YouTube: Mishnah Maasros, one Mishnah at a time, with Rabbi Yishai Avidan"
   },
   "R1107": {
    "fp": "3a7789b9fbb3bdca",
    "label": "Sefaria: Chidushei Halachot on Bavli Kiddushin"
   },
+  "R11070": {
+   "fp": "61c06891d67ca1c7",
+   "label": "YouTube: Mishnah Orlah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11071": {
+   "fp": "aabce4c19a30c943",
+   "label": "YouTube: Mishnah Bikkurim, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11072": {
+   "fp": "9f3088a465a4f721",
+   "label": "YouTube: Mishnah Shabbos, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11073": {
+   "fp": "34d814a0498e8213",
+   "label": "YouTube: Mishnah Eruvin, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11074": {
+   "fp": "6704e77371768aa5",
+   "label": "YouTube: Mishnah Pesachim, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11075": {
+   "fp": "9f5ef0e5d4521550",
+   "label": "YouTube: Mishnah Rosh Hashanah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11076": {
+   "fp": "32dca5d0a90b5e53",
+   "label": "YouTube: Mishnah Taanis, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11077": {
+   "fp": "3982412e5dc4d551",
+   "label": "YouTube: Mishnah Megillah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11078": {
+   "fp": "983b48250da48296",
+   "label": "YouTube: Mishnah Chagigah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11079": {
+   "fp": "531c708816f92f1f",
+   "label": "YouTube: Talmud Bavli Tamid 27 with Rabbi Meir Shprecher (Dirshu)"
+  },
   "R1108": {
    "fp": "2414e8158bfaac6b",
    "label": "Sefaria: Meiri on Bavli Kiddushin"
+  },
+  "R11080": {
+   "fp": "399fa1dab7697775",
+   "label": "YouTube: Talmud Bavli Tamid 27 with Rabbi Efraim Segal (Dirshu)"
+  },
+  "R11081": {
+   "fp": "bfeaef9a1a700031",
+   "label": "YouTube: Kuntres Umaayan with Rabbi Boaz Aharon"
+  },
+  "R11082": {
+   "fp": "ee590db41f54d097",
+   "label": "YouTube: Inyana Shel Toras HaChassidus, section 12, part 2, with Rabbi Yair Calev"
+  },
+  "R11083": {
+   "fp": "fea92a4cca058d23",
+   "label": "YouTube: Mishnah Uktzin, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11084": {
+   "fp": "6951cf1d4dae8735",
+   "label": "YouTube: Mishnah Yadayim, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11085": {
+   "fp": "e59f101086fefb4e",
+   "label": "YouTube: Mishnah Tevul Yom, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11086": {
+   "fp": "30a5764476b04bf4",
+   "label": "YouTube: Mishnah Zavim, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11087": {
+   "fp": "5b95dcadba25e797",
+   "label": "YouTube: Mishnah Machshirin, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11088": {
+   "fp": "97d526b283ff6558",
+   "label": "YouTube: Mishnah Niddah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11089": {
+   "fp": "b8a01743d0f4da5d",
+   "label": "YouTube: Mishnah Mikvaos, one Mishnah at a time, with Rabbi Yishai Avidan"
   },
   "R1109": {
    "fp": "12c198e5b4c31f93",
    "label": "Sefaria: Rashba on Bavli Kiddushin"
   },
+  "R11090": {
+   "fp": "1d10a46483e5bd5d",
+   "label": "YouTube: Mishnah Taharos, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11091": {
+   "fp": "92a62b7f4f11487c",
+   "label": "YouTube: Mishnah Parah, one Mishnah at a time, with Rabbi Yishai Avidan"
+  },
+  "R11092": {
+   "fp": "85c6d0ee9b4e4153",
+   "label": "YouTube: Bereishis Rabbah with Rabbi Zeev Sultanovich (Yeshivat Har Bracha)"
+  },
+  "R11093": {
+   "fp": "236de2712e2a327b",
+   "label": "YouTube: Classes in the Alter Rebbe's Shulchan Aruch with Rabbi Levi Y. New (Montreal Torah Center)"
+  },
+  "R11094": {
+   "fp": "17f1550ff3b2b022",
+   "label": "YouTube: A Sukkos maamar of the Rebbe Maharash, on the shade of the sechach, with Rabbi Menachem Dobruskin"
+  },
+  "R11095": {
+   "fp": "4d18070e38d98dd7",
+   "label": "YouTube: The Alter Rebbe's Siddur and what it introduced, with Rabbi Levi Yitzchak Raskin"
+  },
+  "R11096": {
+   "fp": "406d5b82f2b34916",
+   "label": "YouTube: The Alter Rebbe's Siddur and the Siddur of the Arizal, with Rabbi Shlomo Levi Yitzchak Journo"
+  },
+  "R11097": {
+   "fp": "228dc325bae2d360",
+   "label": "YouTube: The nusach of the Shabbos tefillos in the Alter Rebbe's Siddur, with Rabbi Mordechai Shmuel Ashkenazi"
+  },
+  "R11098": {
+   "fp": "84759ba88af54f22",
+   "label": "YouTube: Tikkunei Zohar, class 1, with Rabbi Yakov Yitzhok Abrahams"
+  },
+  "R11099": {
+   "fp": "90ec87f96fbc2560",
+   "label": "YouTube: Zohar Chadash, Midrash Rus, with Rabbi Shimon Cohen"
+  },
   "R1110": {
    "fp": "44ca99845971ee38",
    "label": "Sefaria: Rashi on Bavli Kiddushin"
+  },
+  "R11100": {
+   "fp": "328729ee9669fa8d",
+   "label": "YouTube: Zohar Chadash on Megillas Eichah with the Sulam commentary, lesson 1 (Beit Midrash HaSulam)"
+  },
+  "R11101": {
+   "fp": "a385632bbffafb1b",
+   "label": "YouTube: Talmud Eser HaSefiros in ten minutes, page by page, with Rabbi Yochai Yemini"
+  },
+  "R11102": {
+   "fp": "1188acb7d2eea40b",
+   "label": "YouTube: Talmud Eser HaSefiros, part 1, with Rabbi David Agmon"
+  },
+  "R11103": {
+   "fp": "d4ed10743dfeae65",
+   "label": "YouTube: Shemiras Halashon: short lessons on the laws of speech with Rabbi Duvi Bensoussan"
+  },
+  "R11104": {
+   "fp": "6e2281fdc2739185",
+   "label": "YouTube: Pesikta DeRav Kahana: from Bein HaMetzarim to consolation, with Prof. Arnon Atzmon (Beit Avi Chai)"
+  },
+  "R11105": {
+   "fp": "3a224b2028775735",
+   "label": "YouTube: Yehudah and Rome in Bereishis Rabbah, with Dr. David Sabato (Beit Avi Chai)"
+  },
+  "R11106": {
+   "fp": "077a1570251a9fe0",
+   "label": "YouTube: Emunos VeDeos of Rav Saadya Gaon with Rabbi Aharon Levi"
+  },
+  "R11107": {
+   "fp": "faed3fbc0ee10b6a",
+   "label": "YouTube: Shaarei Orah of Rabbi Yosef Gikatilla with Yakov Kirsh (Conscious Judaism)"
+  },
+  "R11108": {
+   "fp": "96efca870e6a9107",
+   "label": "YouTube: Derech Etz Chaim of the Ramchal: how to approach learning Torah, with Rabbi Yehoshua Zuckerman"
+  },
+  "R11109": {
+   "fp": "8078a6ad53e662c3",
+   "label": "YouTube: Sefer Yetzirah, lesson 1, with Rabbi Yoram Rosenberg"
   },
   "R1111": {
    "fp": "3283eb2d7f795ef2",
    "label": "Sefaria: Rif Kiddushin"
   },
+  "R11110": {
+   "fp": "33c5b8fcd14e3d85",
+   "label": "YouTube: Shaar HaKavanos, lesson 1, with Rabbi Yoram Rosenberg"
+  },
+  "R11111": {
+   "fp": "5fa919a7434c7568",
+   "label": "YouTube: Unesaneh Tokef: a shiur with Rabbi Avraham Sharar"
+  },
+  "R11112": {
+   "fp": "f19c30cee14b7aec",
+   "label": "YouTube: Selichos in the Moroccan nusach, sung piyut by piyut, with Avihu Elbaz"
+  },
+  "R11113": {
+   "fp": "93447462528496ee",
+   "label": "YouTube: Yahel Ohr of the Tzemach Tzedek for Parshas Vayigash, with Rabbi Yosef Avraham Pizem"
+  },
+  "R11114": {
+   "fp": "097f25c0ec7dfba7",
+   "label": "YouTube: Yahel Ohr of the Tzemach Tzedek for Parshas Mikeitz, with Rabbi Yosef Avraham Pizem"
+  },
+  "R11115": {
+   "fp": "b2ede359401f3f8a",
+   "label": "YouTube: The Alter Rebbe's letter after his release on Yud Tes Kislev, with Rabbi Asher Farkash"
+  },
+  "R11116": {
+   "fp": "860f3ce099f15abc",
+   "label": "YouTube: Hilchos Mikvaos and how a mikveh is built, with Rabbi Levi Yitzchak Garelik (Rabbinical Center of Europe)"
+  },
+  "R11117": {
+   "fp": "8309ecc3a9800dae",
+   "label": "YouTube: What is a mikveh built bor al gabei bor? With Rabbi Shlomo Goldfarb (Stump the Rabbi)"
+  },
+  "R11118": {
+   "fp": "f6c5ee47eee5e528",
+   "label": "YouTube: Hilchos Shidduchin, with Rabbi Eliyahu Bar Shalom (Rabbinical Center of Europe)"
+  },
+  "R11119": {
+   "fp": "b192a689f7be83f6",
+   "label": "YouTube: The parts of a Jewish marriage, with Rabbi Eliyahu Bar Shalom (Rabbinical Center of Europe)"
+  },
   "R1112": {
    "fp": "9d39eb7aa11a37c2",
    "label": "Sefaria: Ritva on Bavli Kiddushin"
+  },
+  "R11120": {
+   "fp": "e38d172faab0e48c",
+   "label": "YouTube: Shemitas kesafim according to Sefer Yereim, with Rabbi Ehrenreich (Eretz Hemdah)"
+  },
+  "R11121": {
+   "fp": "6a61f1b45192bc8b",
+   "label": "YouTube: The Rebbe's explanation of the wording of the Haggadah: a shiur in Likkutei Sichos, volume 17"
+  },
+  "R11122": {
+   "fp": "a7c023b23fa631ca",
+   "label": "YouTube: Iggeres HaRamban with Rabbi Noam Tzachor"
+  },
+  "R11123": {
+   "fp": "30ddddb977aefdb6",
+   "label": "YouTube: The Rebbe's Hadran on Shas, part 1, with Rabbi Moishe New (Montreal Torah Center)"
+  },
+  "R11124": {
+   "fp": "43a1d462d920fdca",
+   "label": "YouTube: The Rebbe's Hadran on Maseches Shabbos, part 1, with Rabbi YY Jacobson"
+  },
+  "R11125": {
+   "fp": "d35398a05d962be9",
+   "label": "YouTube: The Rebbe's Hadran on Maseches Shabbos, part 2, with Rabbi YY Jacobson"
+  },
+  "R11126": {
+   "fp": "04a8ef15c8aeadff",
+   "label": "YouTube: The Rebbe's siyum on Maseches Sheviis, with Rabbi YY Jacobson"
+  },
+  "R11127": {
+   "fp": "a9285d275db5ae6e",
+   "label": "YouTube: The Hadran recited at a Siyum HaShas, led by Rabbi Nagel (Young Israel of Houston)"
+  },
+  "R11128": {
+   "fp": "0dbd03fcc92ce878",
+   "label": "YouTube: A sicha of the Frierdiker Rebbe: the mem before and the mem after, with Rabbi Eliezer Zaklikovsky"
+  },
+  "R11129": {
+   "fp": "7f76b8ab1b6d41ea",
+   "label": "YouTube: Gram kibbui on Shabbos and Yom Tov, with Rabbi Ovadia Yosef, grandson of the Rishon LeZion"
   },
   "R1113": {
    "fp": "d9ca5936ec80e4ab",
    "label": "Sefaria: Steinsaltz on Bavli Kiddushin"
   },
+  "R11130": {
+   "fp": "ffc3bc1a1ba1044e",
+   "label": "YouTube: Gram kibbui: a shiur klali in Maseches Beitzah with Rabbi Moshe Lichtenstein (Yeshivat Har Etzion)"
+  },
+  "R11131": {
+   "fp": "ca3930062fdfc256",
+   "label": "YouTube: Shaar HaYichud VehaEmunah with Rabbi Yoel Kahn, in Yiddish"
+  },
+  "R11132": {
+   "fp": "6360b43fe05e7066",
+   "label": "YouTube: Iggeres HaTeshuvah with Rabbi Yoel Kahn, in Yiddish"
+  },
+  "R11133": {
+   "fp": "f179ff0910d073a7",
+   "label": "YouTube: The maamar Heichaltzu 5659 of the Rebbe Rashab with Rabbi Menachem Dobruskin"
+  },
+  "R11134": {
+   "fp": "d8c7556161d78faa",
+   "label": "YouTube: The maamar Heichaltzu of the Rebbe Rashab, class 1, with Rabbi YY Jacobson"
+  },
+  "R11135": {
+   "fp": "e2b9570211bbc032",
+   "label": "YouTube: Kuntres Etz Hachaim: what is in it, with Rabbi Shais Taub"
+  },
+  "R11136": {
+   "fp": "13a859fd5ab22219",
+   "label": "YouTube: The Rebbe Rashab's letter on celebrating Yud Tes Kislev, with Rabbi Shlomo Katz"
+  },
+  "R11137": {
+   "fp": "bd8e998de51cbefd",
+   "label": "YouTube: The Rebbe's Haggadah: 28 questions and answers with Rabbi Yitzchok Minkowicz"
+  },
+  "R11138": {
+   "fp": "5b06612da8986277",
+   "label": "YouTube: Holding the Kiddush cup according to the Rebbe's Haggadah, with Rabbi Levi Y. New (Montreal Torah Center)"
+  },
+  "R11139": {
+   "fp": "f79dd555a9a2848b",
+   "label": "YouTube: The halachic prenuptial agreement with Rabbi Mordechai Willig (Yeshiva University)"
+  },
   "R1114": {
    "fp": "7e753cb88afee063",
    "label": "Sefaria: Tosafot on Bavli Kiddushin"
+  },
+  "R11140": {
+   "fp": "a226577bd355ad60",
+   "label": "YouTube: The beis din, agunah cases and the prenuptial agreement: a panel with Rabbi Shlomo Weissmann (Orthodox Union)"
+  },
+  "R11141": {
+   "fp": "7a7a48878057aa60",
+   "label": "YouTube: The maamar Vekibel Hayehudim 5711 of the Rebbe with Rabbi Chaim Shalom Deitsch"
+  },
+  "R11142": {
+   "fp": "269731750dd75d1b",
+   "label": "YouTube: The maamar Nosata Liyreiacha Nes 5711 of the Rebbe with Rabbi Chaim Shalom Deitsch"
+  },
+  "R11143": {
+   "fp": "0e63d9612cbd200d",
+   "label": "YouTube: Basi LeGani 5714 of the Rebbe with Rabbi Chaim Shalom Deitsch"
+  },
+  "R11144": {
+   "fp": "54c197d7a60eeaab",
+   "label": "YouTube: The maamar Padah BeShalom Nafshi 5713 of the Rebbe with Rabbi Menachem Dobruskin"
+  },
+  "R11145": {
+   "fp": "f354b50fec875971",
+   "label": "YouTube: The maamar Vayisu MiMarah from Ohr Hatorah with Rabbi Chaim Shalom Deitsch"
+  },
+  "R11146": {
+   "fp": "98fe6b30a9166c55",
+   "label": "YouTube: The maamar Tiku BaChodesh Shofar from Likkutei Torah with Rabbi Chaim Shalom Deitsch"
+  },
+  "R11147": {
+   "fp": "dc5a96c6e3e06da1",
+   "label": "YouTube: The maamar Ani LeDodi from Likkutei Torah with Rabbi Chaim Shalom Deitsch"
+  },
+  "R11148": {
+   "fp": "21d102c0d1066281",
+   "label": "YouTube: The maamar Chayav Inish from Torah Or, part 1, with Rabbi Yoel Kahn, in Yiddish"
+  },
+  "R11149": {
+   "fp": "9c956716d4b09703",
+   "label": "YouTube: The maamar Chayav Inish from Torah Or, part 2, with Rabbi Yoel Kahn, in Yiddish"
   },
   "R1115": {
    "fp": "553842c6d73a2bcd",
    "label": "Sefaria: Tosafot Rid on Bavli Kiddushin"
   },
+  "R11150": {
+   "fp": "e46e4f1196628bf5",
+   "label": "YouTube: Tomer Devorah, short daily lessons with Rabbi Uri Sherki"
+  },
+  "R11151": {
+   "fp": "17bd57e1dde276d6",
+   "label": "YouTube: Maamarim of the Frierdiker Rebbe with Rabbi Mendel Wachter"
+  },
+  "R11152": {
+   "fp": "4f9a18c895f092cb",
+   "label": "YouTube: Maamarim of the Rebbe Rashab with Rabbi Mendel Wachter"
+  },
+  "R11153": {
+   "fp": "d6229b798bd1469e",
+   "label": "YouTube: Ohr Hatorah: the maamarim for Pesach with Rabbi Mendel Wachter"
+  },
+  "R11154": {
+   "fp": "9de6f8cc53f194c5",
+   "label": "YouTube: Ohr Hatorah on Megillas Esther: the maamar Vayikach Haman with Rabbi Mendy Greenstein"
+  },
+  "R11155": {
+   "fp": "914bf4a666d08824",
+   "label": "YouTube: Torah Or through the year with Rabbi Mendel Wachter (5778)"
+  },
+  "R11156": {
+   "fp": "6fe05ef76fe69485",
+   "label": "YouTube: Likkutei Torah through the year with Rabbi Mendel Wachter (5778)"
+  },
+  "R11157": {
+   "fp": "555de1e283994891",
+   "label": "YouTube: Rosh Hashanah Musaf, nusach Sefard, for the baal tefillah, with Sagi Ben Baruch"
+  },
+  "R11158": {
+   "fp": "27c212162aef2dc7",
+   "label": "YouTube: The Pesach Haggadah read in the tradition of the Jews of Aden"
+  },
+  "R11159": {
+   "fp": "0e95b8bdd62e2109",
+   "label": "YouTube: On visiting the resting place of a tzaddik: a maamar of the Mitteler Rebbe with Rabbi Mendy Greenstein (lesson 1)"
+  },
   "R1116": {
    "fp": "8cd8646e29f9266d",
    "label": "Sefaria: Chidushei Halachot on Bavli Bava Kamma"
+  },
+  "R11160": {
+   "fp": "7c4c37b0a60ee012",
+   "label": "YouTube: Baad Kodesh, the letter of the Mitteler Rebbe, with Rabbi Shais Taub (class 2 of 5)"
+  },
+  "R11161": {
+   "fp": "5d034147bcad3c3e",
+   "label": "YouTube: Baad Kodesh, the letter of the Mitteler Rebbe, with Rabbi Shais Taub (class 5 of 5)"
+  },
+  "R11162": {
+   "fp": "bce46b021a546830",
+   "label": "YouTube: The maamar Veyasfu Anavim 5697 of the Frierdiker Rebbe with Rabbi Menachem Dobruskin (a middle lesson)"
+  },
+  "R11163": {
+   "fp": "10cd76b8b3c65463",
+   "label": "YouTube: Maamarim from Torah Or and Likkutei Torah explained by Rabbi Chaim Yosef Ginzburg"
+  },
+  "R11164": {
+   "fp": "5dc4a7a15582d97d",
+   "label": "YouTube: The maamar Padah BeShalom Nafshi 5736 of the Rebbe with Rabbi Chaim Yosef Ginzburg"
+  },
+  "R11165": {
+   "fp": "5dbbcf45b86e7057",
+   "label": "YouTube: Rabbi Yaakov Yosef of Polonne: a second yahrzeit shiur with Rabbi Sheinfeld (5783)"
+  },
+  "R11166": {
+   "fp": "a9545cf3fcc2d8fb",
+   "label": "YouTube: Acharei Mos and Yom Kippur, opening with the Pesikta DeRav Kahana, with Rabbi Eliyahu Meir Faivelson"
+  },
+  "R11167": {
+   "fp": "f0700b6bedd3ee28",
+   "label": "YouTube: Mishnah Peah, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11168": {
+   "fp": "4c1d331041b93d74",
+   "label": "YouTube: Mishnah Orlah, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11169": {
+   "fp": "8e981e552af982e1",
+   "label": "YouTube: Mishnah Yoma, a Perek at a time, with Rabbi Boaz Shalom"
   },
   "R1117": {
    "fp": "fa85a2e25af9a7e5",
    "label": "Sefaria: Meiri on Bavli Bava Kamma"
   },
+  "R11170": {
+   "fp": "fa4398042ab856b3",
+   "label": "YouTube: Mishnah Sanhedrin, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11171": {
+   "fp": "b5c0bbd29bb55264",
+   "label": "YouTube: Mishnah Zevachim, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11172": {
+   "fp": "b30d7dae0decb817",
+   "label": "YouTube: Mishnah Kilayim, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11173": {
+   "fp": "b746b0ba62f07ccc",
+   "label": "YouTube: Mishnah Terumos, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11174": {
+   "fp": "5dd32353b1252a62",
+   "label": "YouTube: Mishnah Maasros, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11175": {
+   "fp": "1790fd5b16ff1f1e",
+   "label": "YouTube: Mishnah Maaser Sheni, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11176": {
+   "fp": "6ae8903a932c6628",
+   "label": "YouTube: Mishnah Bikkurim, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11177": {
+   "fp": "a20f2eaaf5e4ad99",
+   "label": "YouTube: Mishnah Bava Metzia, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11178": {
+   "fp": "13b419cf3f7b22e0",
+   "label": "YouTube: Mishnah Sukkah, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11179": {
+   "fp": "3c7ec79721cd29d4",
+   "label": "YouTube: Mishnah Beitzah, a Perek at a time, with Rabbi Boaz Shalom"
+  },
   "R1118": {
    "fp": "6b92b6c9afc29430",
    "label": "Sefaria: Rabbeinu Chananel on Bavli Bava Kamma"
+  },
+  "R11180": {
+   "fp": "46289482d4c9d4a6",
+   "label": "YouTube: Mishnah Rosh Hashanah, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11181": {
+   "fp": "47c79d1a926212b8",
+   "label": "YouTube: Mishnah Taanis, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11182": {
+   "fp": "b2ae076a8239359d",
+   "label": "YouTube: Mishnah Megillah, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11183": {
+   "fp": "b45c2ff3672cdc25",
+   "label": "YouTube: Mishnah Chagigah, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11184": {
+   "fp": "c5067e7952de46d4",
+   "label": "YouTube: Mishnah Yevamos, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11185": {
+   "fp": "8f45ed799633f62c",
+   "label": "YouTube: Mishnah Bava Kamma, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11186": {
+   "fp": "dabcae3e0675eb90",
+   "label": "YouTube: Mishnah Makkos, a Perek at a time, with Rabbi Boaz Shalom"
+  },
+  "R11187": {
+   "fp": "0a18f28aca234cb6",
+   "label": "YouTube: Mishnah Pesachim, Perek 1, with Rabbi Boaz Shalom"
+  },
+  "R11188": {
+   "fp": "be4ad6acfc16b099",
+   "label": "Apple Podcasts: Maamarim of the Rebbe Rashab with Rabbi Dovid Faiden"
+  },
+  "R11189": {
+   "fp": "a890f331985b71f9",
+   "label": "Apple Podcasts: The maamar Vayomer Lo Yehonasan 5670 of the Rebbe Rashab with Rabbi Dovid Faiden (lesson 1)"
   },
   "R1119": {
    "fp": "7743346504fa223b",
    "label": "Sefaria: Rashba on Bavli Bava Kamma"
   },
+  "R11190": {
+   "fp": "df86024b5b24b202",
+   "label": "Apple Podcasts: The maamar Tuv Taam 5665 of the Rebbe Rashab with Rabbi Dovid Faiden (lesson 1)"
+  },
+  "R11191": {
+   "fp": "a2ac1f1e6e19f64f",
+   "label": "Apple Podcasts: The maamar Min Hameitzar 5660 of the Rebbe Rashab with Rabbi Dovid Faiden (lesson 1)"
+  },
+  "R11192": {
+   "fp": "dbd98aef14cb6c0c",
+   "label": "YouTube: The maamar Ein HaKadosh Baruch Hu Ba BeTrunya of the Rebbe Rashab with Rabbi Moshe Genuth (part 1)"
+  },
+  "R11193": {
+   "fp": "5dd514a98dc1ea20",
+   "label": "YouTube: Ohr Hatorah, Vayakhel: the maamar Vayakhel Moshe with Rabbi Mendy Greenstein"
+  },
+  "R11194": {
+   "fp": "e16e50fda0809dbf",
+   "label": "YouTube: Ohr Hatorah, Bamidbar: the maamar Vayedaber Hashem with Rabbi Mendy Greenstein"
+  },
+  "R11195": {
+   "fp": "a377fed3b2aaeabc",
+   "label": "YouTube: Ohr Hatorah, Beshalach: the maamar Vachamushim Alu with Rabbi Mendy Greenstein"
+  },
+  "R11196": {
+   "fp": "da7f14263039555f",
+   "label": "Apple Podcasts: Newly found passages of the Alter Rebbe's Shulchan Aruch: Beis Din and censorship, with Mordechai Dinerman"
+  },
+  "R11197": {
+   "fp": "316e1b979b968e87",
+   "label": "Apple Podcasts: Newly found passages of the Alter Rebbe's Shulchan Aruch: the status of other religions, with Mordechai Dinerman"
+  },
+  "R11198": {
+   "fp": "61ef9c86706f7c07",
+   "label": "YouTube: Mishnah Tamid in depth with Rabbi Avie Walfish (Drisha)"
+  },
+  "R11199": {
+   "fp": "4356bafd5be75cee",
+   "label": "YouTube: Mishnah Middos in depth with Rabbi Avie Walfish (Drisha)"
+  },
   "R1120": {
    "fp": "fcb3112eb95e4079",
    "label": "Sefaria: Rashi on Bavli Bava Kamma"
+  },
+  "R11200": {
+   "fp": "3a805f89353c3e1c",
+   "label": "YouTube: Mishnah Kerisos in depth with Rabbi David Silber (Drisha)"
+  },
+  "R11201": {
+   "fp": "1730aab3f67e2b52",
+   "label": "YouTube: Nesivos Olam: Nesiv HaLashon with Rabbi Bezalel Daniel (Yeshivat Birkat Moshe)"
+  },
+  "R11202": {
+   "fp": "773f7577fa062108",
+   "label": "YouTube: Tzidkas HaTzadik, sections 91 and 94, with Rabbi Yuval Regev"
+  },
+  "R11203": {
+   "fp": "4afb31f9ba6fdaa3",
+   "label": "Apple Podcasts: Yerushalmi Shabbos with Rabbi Shimon Spitzer (opening lesson of the series)"
+  },
+  "R11204": {
+   "fp": "f99bc252b6536a71",
+   "label": "Apple Podcasts: Yerushalmi Taanis with Rabbi Shimon Spitzer (opening lesson of the series)"
+  },
+  "R11205": {
+   "fp": "8ba26b4ab59c0048",
+   "label": "Apple Podcasts: Yerushalmi Megillah with Rabbi Shimon Spitzer (opening lesson of the series)"
+  },
+  "R11206": {
+   "fp": "f53b728ba2930e65",
+   "label": "Apple Podcasts: Yerushalmi Chagigah with Rabbi Shimon Spitzer (opening lesson of the series)"
+  },
+  "R11207": {
+   "fp": "e95684f00bbc3eec",
+   "label": "YouTube: Kesser Malchus, selections in the Yemenite tradition, recited by Rabbi Shalom Yemini"
+  },
+  "R11208": {
+   "fp": "1bcc6c004d12cbc3",
+   "label": "YouTube: The Pesach Haggadah in the Yemenite tradition, read by Adir Vashdi"
+  },
+  "R11209": {
+   "fp": "d97e3e99cdfa5ef6",
+   "label": "YouTube: The power of Tikkun HaKlali with Gedale Fenster"
   },
   "R1121": {
    "fp": "52b42a9c52e4ad92",
    "label": "Sefaria: Rif Bava Kamma"
   },
+  "R11210": {
+   "fp": "f8a5f7615f5667ba",
+   "label": "YouTube: Azharos of Solomon ibn Gabirol, a short excerpt in the Moroccan tradition"
+  },
+  "R11211": {
+   "fp": "d0ac5eecc0f47828",
+   "label": "Apple Podcasts: Toras Chaim on Parshas Vayigash with Yoni Rendler"
+  },
+  "R11212": {
+   "fp": "e330d1d54190894f",
+   "label": "Apple Podcasts: Toras Chaim on Parshas Vayeitzei, part 1, with Yoni Rendler"
+  },
+  "R11213": {
+   "fp": "1f16128aaacb0e2d",
+   "label": "Apple Podcasts: Toras Chaim on Parshas Shemos, part 1, with Yoni Rendler"
+  },
+  "R11214": {
+   "fp": "264c0a1bb26beec8",
+   "label": "Apple Podcasts: The maamar Padah BeShalom from Shaarei Teshuvah, part 1, with Yoni Rendler"
+  },
+  "R11215": {
+   "fp": "539863c02fd1acea",
+   "label": "Apple Podcasts: Padah BeShalom from Shaarei Teshuvah, for Yud Kislev, with Yoni Rendler"
+  },
+  "R11216": {
+   "fp": "6c04bb8913f51580",
+   "label": "Apple Podcasts: Siddur Im Dach on Lag BaOmer with Yoni Rendler"
+  },
+  "R11217": {
+   "fp": "6813e0decdbf5642",
+   "label": "Apple Podcasts: Shaar HaYichud of the Mitteler Rebbe with Rabbi Joey Rosenfeld (opening lesson of the series)"
+  },
+  "R11218": {
+   "fp": "787def77ef9c384b",
+   "label": "Apple Podcasts: Our History Through Sichos with Rabbi Yossi Paltiel (opening lesson of the series)"
+  },
+  "R11219": {
+   "fp": "dfbe6cb4bb1401f9",
+   "label": "Apple Podcasts: Sefer HaSichos 5752 on the Midbar, part 1, with Rabbi Yossi Paltiel"
+  },
   "R1122": {
    "fp": "1517f8962df93d78",
    "label": "Sefaria: Rosh on Bavli Bava Kamma"
+  },
+  "R11220": {
+   "fp": "a8f4586d1d13cf65",
+   "label": "Apple Podcasts: Mishnah Meilah with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)"
+  },
+  "R11221": {
+   "fp": "1f529ea13366d7d7",
+   "label": "Apple Podcasts: Mishnah Meilah with Reuven Spolter (Mishnah Yomit, opening lesson of the masechta)"
+  },
+  "R11222": {
+   "fp": "3e3a45ea09cf1804",
+   "label": "Apple Podcasts: Mishnah Horayos with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)"
+  },
+  "R11223": {
+   "fp": "91c8740a159f5736",
+   "label": "Apple Podcasts: Mishnah Horayos with Rabbi Joel Padowitz (Mishna U'Mada, opening lesson of the masechta)"
+  },
+  "R11224": {
+   "fp": "b068451ed4fdcba3",
+   "label": "Apple Podcasts: Mishnah Bechoros with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)"
+  },
+  "R11225": {
+   "fp": "6b925cd4381a5171",
+   "label": "Apple Podcasts: Mishnah Bechoros with Rabbi Joel Padowitz (Mishna U'Mada, opening lesson of the masechta)"
+  },
+  "R11226": {
+   "fp": "80c9ea908fc2d28c",
+   "label": "Apple Podcasts: Mishnah Arachin with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)"
+  },
+  "R11227": {
+   "fp": "74b5dacdbacb5636",
+   "label": "Apple Podcasts: Mishnah Arachin with Reuven Spolter (Mishnah Yomit, opening lesson of the masechta)"
+  },
+  "R11228": {
+   "fp": "b446cb315048652f",
+   "label": "Apple Podcasts: Mishnah Avodah Zarah with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)"
+  },
+  "R11229": {
+   "fp": "c00940ddfa309e7a",
+   "label": "Apple Podcasts: Mishnah Avodah Zarah with Rabbi Joel Padowitz (Mishna U'Mada, opening lesson of the masechta)"
   },
   "R1123": {
    "fp": "51a23a67efe26277",
    "label": "Sefaria: Steinsaltz on Bavli Bava Kamma"
   },
+  "R11230": {
+   "fp": "3391eda6c7369214",
+   "label": "Apple Podcasts: Ohev Yisrael on Parshas Ki Sisa with Rabbi YY Jacobson"
+  },
+  "R11231": {
+   "fp": "d729ebb050d65066",
+   "label": "Apple Podcasts: Sefer HaIkarim on how tefillah works, part 1, with Rabbi Matt Schneeweiss"
+  },
+  "R11232": {
+   "fp": "059702760a787af1",
+   "label": "Apple Podcasts: Esh Kodesh on Parshas Bo with Rav Shlomo Katz"
+  },
+  "R11233": {
+   "fp": "2e20f3dd874d92f1",
+   "label": "Apple Podcasts: Understanding Shalom Aleichem with Rabbi Avi Wiesenfeld"
+  },
+  "R11234": {
+   "fp": "6f10182c7177e295",
+   "label": "Apple Podcasts: Understanding Yedid Nefesh with Rabbi Avi Wiesenfeld"
+  },
+  "R11235": {
+   "fp": "29c6acabb5007156",
+   "label": "Apple Podcasts: Anim Zemiros: a ten minute halacha with Rabbi Aryeh Lebowitz"
+  },
+  "R11236": {
+   "fp": "1712691619f70c6a",
+   "label": "Apple Podcasts: Akdamus Milin, Shavuos 5784, with Rav Gershon Ribner"
+  },
+  "R11237": {
+   "fp": "8dbbcf849b9c4894",
+   "label": "Apple Podcasts: The power of Unesaneh Tokef: a Shabbos Shuvah drashah with Rabbi Rubin (Kehillas Ohr Yisroel of Baltimore)"
+  },
+  "R11238": {
+   "fp": "34dfbcd566d03975",
+   "label": "Apple Podcasts: Unesaneh Tokef: a short history with Moshe Bensoussan (Netivot Israel Congregation)"
+  },
+  "R11239": {
+   "fp": "0dc4910e0b09e287",
+   "label": "Chassidus In Depth: What is my mission in life? A letter of the Frierdiker Rebbe with Rabbi Moshe Levin (lesson 1 of 5)"
+  },
   "R1124": {
    "fp": "eb1a13145cb15f90",
    "label": "Sefaria: Tosafot on Bavli Bava Kamma"
   },
+  "R11240": {
+   "fp": "3f056a1f05c34b2c",
+   "label": "Chassidus In Depth: Brotherhood: a letter of the Frierdiker Rebbe with Rabbi Moshe Levin"
+  },
+  "R11241": {
+   "fp": "739b97f7d496a4b9",
+   "label": "Chassidus In Depth: Why shouldn't I worry? A letter of the Tzemach Tzedek with Rabbi Moshe Levin (opening lesson of the series)"
+  },
+  "R11242": {
+   "fp": "cafb19e0cf6b4b48",
+   "label": "Chassidus In Depth: One takeaway from the letter of the Tzemach Tzedek, with Rabbi Moshe Levin"
+  },
+  "R11243": {
+   "fp": "a2e30bf3bf006838",
+   "label": "Apple Podcasts: Igros Kodesh of the Rebbe on integrity, with Mordechai Zev Hecht"
+  },
+  "R11244": {
+   "fp": "0fb97d667e45b3bb",
+   "label": "Apple Podcasts: The Rebbe's Hadran on the Rambam 5735, part 1, with Rabbi Asher Farkash"
+  },
+  "R11245": {
+   "fp": "1ee51a2454f1b814",
+   "label": "Apple Podcasts: The Rebbe's Hadran on the Rambam 5749, part 1, with Rabbi Asher Farkash"
+  },
+  "R11246": {
+   "fp": "597b5ceb734dbb92",
+   "label": "Apple Podcasts: The Rebbe's Hadran on Maseches Yoma, part 1, with Rabbi YY Jacobson"
+  },
+  "R11247": {
+   "fp": "42911e48e92cbe7c",
+   "label": "Apple Podcasts: Talmud Bavli Nedarim with Rabbi Chaim Sabato (Daf Yomi, opening lesson of the masechta)"
+  },
+  "R11248": {
+   "fp": "73b47aef71888cd0",
+   "label": "Apple Podcasts: Talmud Bavli Nedarim with Rabbi Yitzchak Etshalom (Daf Yomi, opening lesson of the masechta)"
+  },
+  "R11249": {
+   "fp": "75a541266e3f81cf",
+   "label": "Apple Podcasts: Talmud Bavli Bava Basra with Rabbi Chaim Sabato (Daf Yomi, opening lesson of the masechta)"
+  },
   "R1125": {
    "fp": "e3538b06c351f158",
    "label": "Sefaria: Tosafot Rid on Bavli Bava Kamma"
+  },
+  "R11250": {
+   "fp": "92d495b79f420499",
+   "label": "Apple Podcasts: Talmud Bavli Bava Basra with Rabbi Yitzchak Etshalom (Daf Yomi, opening lesson of the masechta)"
+  },
+  "R11251": {
+   "fp": "e314709260821fbe",
+   "label": "Apple Podcasts: Talmud Bavli Temurah with Rabbi Yitzchak Etshalom (Daf Yomi, opening lesson of the masechta)"
+  },
+  "R11252": {
+   "fp": "f7f270e611013def",
+   "label": "Apple Podcasts: Ahavas Chesed with Rabbi Michoel Frank (introduction to the series)"
+  },
+  "R11253": {
+   "fp": "8bfda85e14b84ea8",
+   "label": "Apple Podcasts: Shemiras Halashon, Shaar HaTorah, chapter 1, with Rabbi Uri Yehuda Greenspan (lesson 246)"
   },
   "R1126": {
    "fp": "80e46e7431d04b37",

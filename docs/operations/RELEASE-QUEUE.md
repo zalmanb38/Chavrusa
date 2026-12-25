@@ -56,6 +56,7 @@ Working master register item 20 (nav/filter/form/title decluttering), I pushed a
 
 ## Queue
 | PR | Owner | Labels | Migration | Verified | Preview tested | Notes |
+| PENDING | Cloud | ready-for-release | none | verify + 991 tests green locally | no | Torah Library TL-INTEGRATE-01: TL-MEDIA-02 batches 32-61, 302 of 319 resources (R10952-R11253), 17 held; 8,184 resources. Catalogue/roles/tests only; merge to release-next does not deploy. |
 | #293 | Cloud | ready-for-release | none | verify + 991 tests green locally | no | Torah Library TL-MEDIA-02 batches 11-31: 452 resources (R10500-R10951), batch-12 correction, 2 held (Rav Dahan, Rav Shoshan); 7,882 resources. Catalogue/roles/tests only; not part of frozen candidate 884b945. |
 | #241 #245 #253 | Cloud (infra) | merged into release-next | none | verify + tests green; independent reviews done | no | Vercel CPU work: static/ISR public pages (Home, About, legal, sign-in, Privacy), header filled by /api/session, (member) route group + suspension gate, Library plain pages shared 1 h (existing pages only). After deploy check: `curl -I` list in docs/operations/monitoring-and-incident-response.md section 6. Measured local CPU in /mnt/project-files/vercel-caching/CHECKPOINT-2026-12-23.md. |
 | (infra follow-up) | Cloud (infra) | ready-for-release | none | tsc + lint + 841 tests green | no | Header counts refresh after actions and on sign-in/out; monitoring, incident response and Pro settings runbook (docs only). |
