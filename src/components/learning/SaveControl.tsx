@@ -27,7 +27,7 @@ function Icon({ filled }: { filled: boolean }) {
 
 /**
  * Save a Library item to My Shelf. One control for every place the Library offers it:
- *   hero  - the pill under a Sefer's title (on navy)
+ *   bar   - labelled pill (icon-only when signed out) beside the breadcrumb, on the light page, never in the banner
  *   row   - an icon button on a resource row (on white)
  * Signed-out visitors get a link to sign in and come back to the same page.
  * Nothing about the member is rendered into the page: the saved state arrives
@@ -49,7 +49,7 @@ export default function SaveControl({
   signInHref: string;
   title: string;
   labels: SaveLabels;
-  variant: "hero" | "row";
+  variant: "bar" | "row";
   kind?: "item" | "bookmark";
 }) {
   const [saved, setSaved] = useState(initialSaved);
@@ -67,22 +67,23 @@ export default function SaveControl({
   }
 
   const text = kind === "bookmark" ? (saved ? labels.bookmarked : labels.bookmark) : saved ? labels.saved : labels.save;
-  const aria = variant === "row" ? (saved ? labels.savedAria : labels.saveAria).replace("{title}", title) : undefined;
-
-  const look =
-    variant === "hero"
-      ? `inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-[15px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8cd8a] ${
-          saved ? "border-[#e8cd8a] bg-[#e8cd8a] text-[#0e2445]" : "border-[#e8cd8a] bg-transparent text-white hover:bg-white/10"
-        }`
-      : `inline-flex h-11 w-11 items-center justify-center rounded-full border transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
-          saved ? "border-[#c48f2a] bg-[#0e2445] text-[#e8cd8a]" : "border-[#d9dee6] bg-white text-[#0e2445] hover:border-[#c48f2a]"
-        }`;
+  const circle = `inline-flex h-11 w-11 items-center justify-center rounded-full border transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
+    saved ? "border-[#c48f2a] bg-[#0e2445] text-[#e8cd8a]" : "border-[#d9dee6] bg-white text-[#0e2445] hover:border-[#c48f2a]"
+  }`;
+  // "bar" sits on the light page below the header (never inside the blue banner): a labelled pill once signed in,
+  // and the same compact icon as a row for a signed-out visitor, who gets no standalone sign-in banner.
+  const pill = `inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[14.5px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f] ${
+    saved ? "border-[#c48f2a] bg-[#0e2445] text-[#e8cd8a]" : "border-[#d9dee6] bg-white text-[#0e2445] hover:border-[#c48f2a]"
+  }`;
+  const iconOnly = variant === "row" || !signedIn;
+  const look = iconOnly ? circle : pill;
+  const aria = iconOnly ? (kind === "bookmark" ? text : (saved ? labels.savedAria : labels.saveAria).replace("{title}", title)) : undefined;
 
   if (!signedIn) {
     return (
-      <a href={signInHref} className={look} aria-label={aria ?? undefined} title={variant === "row" ? labels.signIn : undefined}>
+      <a href={signInHref} className={look} aria-label={aria ?? undefined} title={labels.signIn}>
         <Icon filled={false} />
-        {variant === "hero" ? <span>{labels.signIn}</span> : <span className="sr-only">{labels.signIn}</span>}
+        <span className="sr-only">{labels.signIn}</span>
       </a>
     );
   }
@@ -115,11 +116,11 @@ export default function SaveControl({
 
   return (
     <span className="inline-flex flex-col items-center">
-      <button type="button" onClick={toggle} aria-pressed={saved} aria-label={aria} title={variant === "row" ? text : undefined} aria-disabled={busy} className={look}>
+      <button type="button" onClick={toggle} aria-pressed={saved} aria-label={aria} title={iconOnly ? text : undefined} aria-disabled={busy} className={look}>
         <Icon filled={saved} />
-        {variant === "hero" ? <span>{text}</span> : <span className="sr-only">{text}</span>}
+        {iconOnly ? <span className="sr-only">{text}</span> : <span>{text}</span>}
       </button>
-      <span role="status" aria-live="polite" className={message ? "mt-1 max-w-56 text-center text-[13px] text-[#f3c9a0]" : "sr-only"}>
+      <span role="status" aria-live="polite" className={message ? "mt-1 max-w-56 text-center text-[13px] text-[#8a3b12]" : "sr-only"}>
         {message}
       </span>
     </span>
