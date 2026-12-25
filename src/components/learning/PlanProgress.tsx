@@ -101,7 +101,7 @@ export default function PlanProgress({ planId, status, tasks: initial, labels, l
 
       {tasks.length === 0 ? <p className="text-[15px] text-[#55657c]">{labels.noTasks}</p> : weeks.map((w) => (
         <section key={w.week} aria-label={labels.week.replace("{n}", String(w.week))} className="rounded-2xl border border-[#e1e5ec] bg-white p-3">
-          <h3 className="mb-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#7a5713] rtl:tracking-normal">{labels.week.replace("{n}", String(w.week))}</h3>
+          <h2 className="mb-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#7a5713] rtl:tracking-normal">{labels.week.replace("{n}", String(w.week))}</h2>
           <ul className="space-y-1.5">
             {w.tasks.map((t) => (
               <li key={t.id} className={`flex items-center gap-3 rounded-xl border border-[#e1e5ec] border-s-[3px] px-3 py-1.5 ${t.id === next?.id ? "border-s-[#c48f2a] bg-[#fbf6e8]" : "border-s-[#e1e5ec]"}`}>

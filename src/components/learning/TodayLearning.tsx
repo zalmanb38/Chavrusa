@@ -50,14 +50,14 @@ const HEBREW_LABEL: Partial<Record<ProgramKey, string>> = {
 };
 
 /** One assignment. The whole row is the link, so there is no separate "Open"; the chevron is only a hint. */
-function Row({ label, hebrew, children, href, openLabel }: { label: string; hebrew?: string; children: React.ReactNode; href?: string | null; openLabel?: string }) {
+function Row({ label, hebrew, rtl, children, href, openLabel }: { /** The value is a Torah reference in Hebrew: lay it out as one right-to-left run. */ rtl?: boolean; label: string; hebrew?: string; children: React.ReactNode; href?: string | null; openLabel?: string }) {
   const body = (
     <>
       <span className="min-w-0 flex-1">
         <span className="block text-[12.5px] font-semibold text-[#7a5713]">
           {hebrew ? <><span className="sr-only">{label} </span><span lang="he" dir="rtl" className="font-serif text-[15px]">{hebrew}</span></> : label}
         </span>
-        <span className="block text-[15.5px] leading-snug text-[#1b2430]">{children}</span>
+        <span dir={rtl ? "rtl" : undefined} className={`block text-[15.5px] leading-snug text-[#1b2430]${rtl ? " w-fit max-w-full" : ""}`}>{children}</span>
       </span>
       {href ? (
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0 text-[#c48f2a] rtl:-scale-x-100"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -168,7 +168,7 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
       <div className="tl-cols grid border-t border-[#e8dcc0] lg:grid-cols-3">
         {showChitas ? (
         <Group title={tt("chitas")}>
-          {show("chumash") ? (<Row label={tt("chumash")} hebrew={he ? undefined : HEBREW_LABEL.chumash} href={pub} openLabel={openLabel}>
+          {show("chumash") ? (<Row label={tt("chumash")} hebrew={he ? undefined : HEBREW_LABEL.chumash} rtl={!(s.chumash.yomTovToday || s.chumash.basis === "unverified")} href={pub} openLabel={openLabel}>
             {s.chumash.yomTovToday || s.chumash.basis === "unverified" ? (
               <span className="text-[#6b4c10]">{tx("yomTovChumash")}</span>
             ) : (
@@ -178,9 +178,9 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
               </>
             )}
           </Row>) : null}
-          {show("tehillimMonthly") ? (<Row label={tx("tehillimMonthly")} hebrew={he ? undefined : HEBREW_LABEL.tehillimMonthly} href={links.tehillimMonthly ?? pub} openLabel={openLabel}>{psalms(s.tehillimMonthly)}</Row>) : null}
-          {show("tehillimWeekly") ? <Row label={tx("tehillimWeekly")} hebrew={he ? undefined : HEBREW_LABEL.tehillimWeekly} href={links.tehillimWeekly ?? pub} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
-          {show("tanya") ? (<Row label={tt("tanya")} hebrew={he ? undefined : HEBREW_LABEL.tanya} href={links.tanya ?? pub} openLabel={openLabel}>
+          {show("tehillimMonthly") ? (<Row label={tx("tehillimMonthly")} hebrew={he ? undefined : HEBREW_LABEL.tehillimMonthly} rtl href={links.tehillimMonthly ?? pub} openLabel={openLabel}>{psalms(s.tehillimMonthly)}</Row>) : null}
+          {show("tehillimWeekly") ? <Row label={tx("tehillimWeekly")} hebrew={he ? undefined : HEBREW_LABEL.tehillimWeekly} rtl href={links.tehillimWeekly ?? pub} openLabel={openLabel}>{psalms(s.tehillimWeekly)}</Row> : null}
+          {show("tanya") ? (<Row label={tt("tanya")} hebrew={he ? undefined : HEBREW_LABEL.tanya} rtl href={links.tanya ?? pub} openLabel={openLabel}>
             <NameLine name={s.tanya.book} locale={locale} />
             {s.tanya.chapter !== null ? <span className="text-[#55657c]">, {rx("chapterOne", { n: rn.one(s.tanya.chapter) })}</span> : null}
           </Row>) : null}
@@ -194,11 +194,11 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
 
         {showRambam ? (
         <Group title={tt("rambam")}>
-          {show("rambam1") ? (<Row label={tx("rambam1Short")} hebrew={he ? undefined : HEBREW_LABEL.rambam1} href={pub} openLabel={openLabel}>
+          {show("rambam1") ? (<Row label={tx("rambam1Short")} hebrew={he ? undefined : HEBREW_LABEL.rambam1} rtl href={pub} openLabel={openLabel}>
             <NameLine name={s.rambam1.book} locale={locale} />
             <span className="text-[#55657c]">, {chapterText(s.rambam1.chapter)}</span>
           </Row>) : null}
-          {show("rambam3") ? (<Row label={tx("rambam3Short")} hebrew={he ? undefined : HEBREW_LABEL.rambam3} href={pub} openLabel={openLabel}>
+          {show("rambam3") ? (<Row label={tx("rambam3Short")} hebrew={he ? undefined : HEBREW_LABEL.rambam3} rtl href={pub} openLabel={openLabel}>
             {s.rambam3.map((r, i) => (
               <span key={i} className="block">
                 <NameLine name={r.book} locale={locale} />
@@ -219,11 +219,11 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
 
         {showTalmud ? (
         <Group title={tx("talmud")}>
-          {show("dafYomi") ? (<Row label={tt("dafYomi")} hebrew={he ? undefined : HEBREW_LABEL.dafYomi} href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
+          {show("dafYomi") ? (<Row label={tt("dafYomi")} hebrew={he ? undefined : HEBREW_LABEL.dafYomi} rtl href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
             <NameLine name={s.dafYomi.tractate} locale={locale} />
             <span className="text-[#55657c]"> {rn.one(s.dafYomi.daf)}</span>
           </Row>) : null}
-          {show("mishnahYomi") ? (<Row label={tx("mishnahYomi")} hebrew={he ? undefined : HEBREW_LABEL.mishnahYomi} href={links.mishnahYomi ?? s.mishnahYomiUrl} openLabel={openLabel}>
+          {show("mishnahYomi") ? (<Row label={tx("mishnahYomi")} hebrew={he ? undefined : HEBREW_LABEL.mishnahYomi} rtl href={links.mishnahYomi ?? s.mishnahYomiUrl} openLabel={openLabel}>
             {s.mishnahYomi.map((m, i) => (
               <span key={i} className="block">
                 <NameLine name={m.tractate} locale={locale} />
@@ -231,11 +231,11 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
               </span>
             ))}
           </Row>) : null}
-          {show("dafWeekly") && s.dafWeekly ? (<Row label={tx("dafWeekly")} hebrew={he ? undefined : HEBREW_LABEL.dafWeekly} href={s.dafWeekly.url} openLabel={openLabel}>
+          {show("dafWeekly") && s.dafWeekly ? (<Row label={tx("dafWeekly")} hebrew={he ? undefined : HEBREW_LABEL.dafWeekly} rtl href={s.dafWeekly.url} openLabel={openLabel}>
             <NameLine name={s.dafWeekly.tractate} locale={locale} />
             <span className="text-[#55657c]"> {rn.one(s.dafWeekly.daf)}</span>
           </Row>) : null}
-          {show("yerushalmiYomi") && s.yerushalmiYomi ? (<Row label={tx("yerushalmiYomi")} hebrew={he ? undefined : HEBREW_LABEL.yerushalmiYomi} href={s.yerushalmiYomi.url} openLabel={openLabel}>
+          {show("yerushalmiYomi") && s.yerushalmiYomi ? (<Row label={tx("yerushalmiYomi")} hebrew={he ? undefined : HEBREW_LABEL.yerushalmiYomi} rtl href={s.yerushalmiYomi.url} openLabel={openLabel}>
             <NameLine name={s.yerushalmiYomi.tractate} locale={locale} />
             <span className="text-[#55657c]"> {rn.one(s.yerushalmiYomi.daf)}</span>
           </Row>) : null}
@@ -244,13 +244,13 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
 
         {showMore ? (
         <Group title={tx("moreTitle")} wide>
-          {show("arukhHaShulchanYomi") && s.arukhHaShulchanYomi ? (<Row label={tx("arukhHaShulchanYomi")} hebrew={he ? undefined : HEBREW_LABEL.arukhHaShulchanYomi} href={s.arukhHaShulchanYomi.url} openLabel={openLabel}>
+          {show("arukhHaShulchanYomi") && s.arukhHaShulchanYomi ? (<Row label={tx("arukhHaShulchanYomi")} hebrew={he ? undefined : HEBREW_LABEL.arukhHaShulchanYomi} rtl href={s.arukhHaShulchanYomi.url} openLabel={openLabel}>
             <NameLine name={s.arukhHaShulchanYomi.section} locale={locale} />
-            <span className="text-[#55657c]"> <bdi>{n.text(s.arukhHaShulchanYomi.ref.replaceAll("-", "–"))}</bdi></span>
+            <span className="text-[#55657c]"> <bdi>{rn.text(s.arukhHaShulchanYomi.ref.replaceAll("-", "–"))}</bdi></span>
           </Row>) : null}
-          {show("nine29") && s.nine29 ? (<Row label={tx("nine29")} hebrew={he ? undefined : HEBREW_LABEL.nine29} href={s.nine29.url} openLabel={openLabel}>
+          {show("nine29") && s.nine29 ? (<Row label={tx("nine29")} hebrew={he ? undefined : HEBREW_LABEL.nine29} rtl href={s.nine29.url} openLabel={openLabel}>
             <NameLine name={s.nine29.book} locale={locale} />
-            <span className="text-[#55657c]"> {n.one(s.nine29.chapter)}</span>
+            <span className="text-[#55657c]"> {rn.one(s.nine29.chapter)}</span>
           </Row>) : null}
         </Group>
         ) : null}

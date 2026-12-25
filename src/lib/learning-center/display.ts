@@ -20,10 +20,12 @@ export function describeRow(row: ShelfRow, projection: Projection | null, locale
   const lib = libraryCopy(locale);
   let detail = "";
   if (item.kind === "resource") detail = item.provider ?? "";
-  else if (item.kind === "work" && item.category) detail = libraryCategory(locale, item.category);
+  else if (item.kind === "work" && item.category) detail = libraryCategory("he", item.category);
   else if (item.kind === "ref" && item.scope && item.scopeLabel) {
-    const label = locale === "he" ? (item.scopeLabel.hebrew ?? item.scopeLabel.latin) : item.scopeLabel.latin;
-    detail = item.scope.scheme === "bavli" ? `${lib("dafL")} ${label}` : label;
+    // Torah references and subjects read in Hebrew on every locale; the catalogued Latin form is the fallback.
+    const he = item.scopeLabel.hebrew;
+    const label = he ?? item.scopeLabel.latin;
+    detail = item.scope.scheme === "bavli" ? `${he ? libraryCopy("he")("dafL") : lib("dafL")} ${label}` : label;
   }
   const topic = item.work ? topicForWork(item.work) : null;
   return {
