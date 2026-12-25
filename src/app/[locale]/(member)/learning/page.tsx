@@ -5,7 +5,8 @@ import LearningHeader from "@/components/learning/LearningHeader";
 import { describeRow } from "@/lib/learning-center/display";
 import { browseHrefForTopic, topicForWork } from "@/lib/learning-center/matching";
 import { requireMember } from "@/lib/learning-center/page";
-import { libraryProjection, loadProgramPrefs, loadSettings, loadShelf } from "@/lib/learning-center/server";
+import { libraryProjection, loadPlans, loadProgramPrefs, loadSettings, loadShelf } from "@/lib/learning-center/server";
+import { learningPlansEnabled } from "@/lib/learning-center/flag";
 import { continueLearning, recentFirst, type ShelfRow } from "@/lib/learning-center/shelf";
 import { resolveKey } from "@/lib/learning-center/item-key";
 import { pageMetadata } from "@/lib/seo";
@@ -48,6 +49,7 @@ export default async function LearningOverview({ params, searchParams }: Props) 
   const { supabase, user } = await requireMember(locale, "/learning");
   const t = await getTranslations("Learning");
   const tz = await getTranslations("TodayLearning");
+  const tp = await getTranslations("Plans");
   const projection = libraryProjection();
 
   const nowIso = new Date().toISOString();
@@ -158,6 +160,9 @@ export default async function LearningOverview({ params, searchParams }: Props) 
     );
   };
 
+  // A plan read that fails must never take the overview down with it.
+  const plans = learningPlansEnabled() ? await loadPlans(supabase, user.id).catch(() => null) : null;
+  const activePlan = plans?.state === "ok" ? plans.plans.find((p) => p.status === "active") ?? null : null;
   return (
     <div className="library-parchment pb-16">
       <LearningHeader active="overview" title={t("title")} />
@@ -193,6 +198,16 @@ export default async function LearningOverview({ params, searchParams }: Props) 
 
         <div className="mt-3 grid gap-3 lg:grid-cols-[1.45fr_1fr]">
           <div className="grid content-start gap-3">
+            {plans?.state === "ok" ? (
+              <section aria-labelledby="plans-h" className={card}>
+                <h2 id="plans-h" className="tl-rule font-serif text-xl font-bold text-[#0e2445]">{tp("title")}</h2>
+                {activePlan ? null : <p className="mt-2 text-[15px] text-[#55657c]">{plans.plans.length ? tp("intro") : tp("empty")}</p>}
+                <p className="mt-2 flex flex-wrap items-center gap-2">
+                  {activePlan ? <Link href={`/learning/plans/${activePlan.id}`} className={`${pill} bg-[#0e2445] text-white hover:bg-[#143765]`}><bdi>{activePlan.title}</bdi></Link> : null}
+                  <Link href={plans.plans.length ? "/learning/plans" : "/learning/plans/new"} className={`${pill} border border-[#0e2445] text-[#0e2445] hover:bg-[#eef1f6]`}>{plans.plans.length ? tp("title") : tp("create")}</Link>
+                </p>
+              </section>
+            ) : null}
             {resuming.length ? (
               <section aria-labelledby="continue-h" className={card}>
                 <h2 id="continue-h" className="tl-rule font-serif text-xl font-bold text-[#0e2445]">{t("continueH")}</h2>

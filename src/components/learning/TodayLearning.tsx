@@ -54,10 +54,10 @@ function Row({ label, hebrew, rtl, children, href, openLabel }: { /** The value 
   const body = (
     <>
       <span className="min-w-0 flex-1">
-        <span className="block text-[12.5px] font-semibold text-[#7a5713]">
+        <span className="block text-[13px] font-semibold text-[#7a5713]">
           {hebrew ? <><span className="sr-only">{label} </span><span lang="he" dir="rtl" className="font-serif text-[15px]">{hebrew}</span></> : label}
         </span>
-        <span dir={rtl ? "rtl" : undefined} className={`block text-[15.5px] leading-snug text-[#1b2430]${rtl ? " w-fit max-w-full" : ""}`}>{children}</span>
+        <span dir={rtl ? "rtl" : undefined} className={`block text-[17px] font-semibold leading-snug text-[#1b2430]${rtl ? " w-fit max-w-full" : ""}`}>{children}</span>
       </span>
       {href ? (
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0 text-[#c48f2a] rtl:-scale-x-100"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -149,7 +149,8 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 sm:px-[18px]">
         <h2 id="today-h" className="font-serif text-[21px] font-bold leading-tight text-[#0e2445] sm:text-[22px]">{tx("title")}</h2>
         <p className="flex flex-col border-s-2 border-[#c48f2a] ps-3.5 leading-tight">
-          <span lang={he ? "he" : undefined} className="font-serif text-[18px] font-semibold text-[#7a5713]">{hebrewLine}</span>
+          {he ? null : <span lang="he" dir="rtl" className="w-fit font-serif text-[20px] font-bold text-[#7a5713]">{s.hebrewDate.text.hebrew}</span>}
+          <span lang={he ? "he" : undefined} className={`font-serif font-semibold text-[#7a5713] ${he ? "text-[20px]" : "mt-0.5 text-[15px]"}`}>{hebrewLine}</span>
           <time dateTime={`${s.civil.y}-${String(s.civil.m).padStart(2, "0")}-${String(s.civil.d).padStart(2, "0")}`} className="mt-0.5 text-[13px] text-[#55657c]">{dateText}</time>
         </p>
         <span className="flex-1" />
@@ -221,23 +222,23 @@ export default async function TodayLearning({ schedule: s, locale, changeHref, z
         <Group title={tx("talmud")}>
           {show("dafYomi") ? (<Row label={tt("dafYomi")} hebrew={he ? undefined : HEBREW_LABEL.dafYomi} rtl href={links.dafYomi ?? s.dafYomi.url} openLabel={openLabel}>
             <NameLine name={s.dafYomi.tractate} locale={locale} />
-            <span className="text-[#55657c]"> {rn.one(s.dafYomi.daf)}</span>
+            <span lang="he"> דף {rn.one(s.dafYomi.daf)}</span>
           </Row>) : null}
           {show("mishnahYomi") ? (<Row label={tx("mishnahYomi")} hebrew={he ? undefined : HEBREW_LABEL.mishnahYomi} rtl href={links.mishnahYomi ?? s.mishnahYomiUrl} openLabel={openLabel}>
             {s.mishnahYomi.map((m, i) => (
               <span key={i} className="block">
                 <NameLine name={m.tractate} locale={locale} />
-                <span className="text-[#55657c]"> {`${rn.one(m.chapter)}:${rn.one(m.mishnah)}`}</span>
+                <span lang="he"> פרק {rn.one(m.chapter)} משנה {rn.one(m.mishnah)}</span>
               </span>
             ))}
           </Row>) : null}
           {show("dafWeekly") && s.dafWeekly ? (<Row label={tx("dafWeekly")} hebrew={he ? undefined : HEBREW_LABEL.dafWeekly} rtl href={s.dafWeekly.url} openLabel={openLabel}>
             <NameLine name={s.dafWeekly.tractate} locale={locale} />
-            <span className="text-[#55657c]"> {rn.one(s.dafWeekly.daf)}</span>
+            <span lang="he"> דף {rn.one(s.dafWeekly.daf)}</span>
           </Row>) : null}
           {show("yerushalmiYomi") && s.yerushalmiYomi ? (<Row label={tx("yerushalmiYomi")} hebrew={he ? undefined : HEBREW_LABEL.yerushalmiYomi} rtl href={s.yerushalmiYomi.url} openLabel={openLabel}>
             <NameLine name={s.yerushalmiYomi.tractate} locale={locale} />
-            <span className="text-[#55657c]"> {rn.one(s.yerushalmiYomi.daf)}</span>
+            <span lang="he"> דף {rn.one(s.yerushalmiYomi.daf)}</span>
           </Row>) : null}
         </Group>
         ) : null}
