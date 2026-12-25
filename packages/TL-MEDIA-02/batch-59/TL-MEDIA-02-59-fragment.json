@@ -1,0 +1,149 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M59-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1549734696?i=1000551607452",
+   "title": "Ohev Yisrael on Parshas Ki Sisa with Rabbi YY Jacobson",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0931",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson, Parshas Ki Sisa"
+    }
+   ],
+   "order": 103901
+  },
+  {
+   "id": "TMP-M59-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1548193224?i=1000598853791",
+   "title": "Sefer HaIkarim on how tefillah works, part 1, with Rabbi Matt Schneeweiss",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0948",
+     "relationship": "related_material",
+     "referenceLabel": "Maamar 4, perek 17; part 1 of 2"
+    }
+   ],
+   "order": 103902
+  },
+  {
+   "id": "TMP-M59-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1866884812?i=1000744157565",
+   "title": "Esh Kodesh on Parshas Bo with Rav Shlomo Katz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0941",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson, Parshas Bo"
+    }
+   ],
+   "order": 103903
+  },
+  {
+   "id": "TMP-M59-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1472364727?i=1000677813402",
+   "title": "Understanding Shalom Aleichem with Rabbi Avi Wiesenfeld",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0766",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 2 of a series on the Shabbos zemiros"
+    }
+   ],
+   "order": 103904
+  },
+  {
+   "id": "TMP-M59-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1472364727?i=1000750527535",
+   "title": "Understanding Yedid Nefesh with Rabbi Avi Wiesenfeld",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0768",
+     "relationship": "related_material",
+     "referenceLabel": "Lesson 15 of a series on the Shabbos zemiros"
+    }
+   ],
+   "order": 103905
+  },
+  {
+   "id": "TMP-M59-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1536978035?i=1000506893868",
+   "title": "Anim Zemiros: a ten minute halacha with Rabbi Aryeh Lebowitz",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0767",
+     "relationship": "related_material",
+     "referenceLabel": "One halacha lesson"
+    }
+   ],
+   "order": 103906
+  },
+  {
+   "id": "TMP-M59-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1565409987?i=1000658463710",
+   "title": "Akdamus Milin, Shavuos 5784, with Rav Gershon Ribner",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0769",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson"
+    }
+   ],
+   "order": 103907
+  },
+  {
+   "id": "TMP-M59-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1736357379?i=1000671890270",
+   "title": "The power of Unesaneh Tokef: a Shabbos Shuvah drashah with Rabbi Rubin (Kehillas Ohr Yisroel of Baltimore)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0762",
+     "relationship": "related_material",
+     "referenceLabel": "One drashah, recorded for women"
+    }
+   ],
+   "order": 103908
+  },
+  {
+   "id": "TMP-M59-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1392266455?i=1000671499370",
+   "title": "Unesaneh Tokef: a short history with Moshe Bensoussan (Netivot Israel Congregation)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0762",
+     "relationship": "related_material",
+     "referenceLabel": "One lesson on its history"
+    }
+   ],
+   "order": 103909
+  }
+ ]
+}

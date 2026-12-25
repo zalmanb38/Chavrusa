@@ -1,0 +1,119 @@
+[
+ {
+  "id": "TMP-M59-0001",
+  "works": [
+   {
+    "workId": "W0931",
+    "work": "Ohev Yisrael"
+   }
+  ],
+  "teacher": "Rabbi YY Jacobson",
+  "coverage": "One lesson, 48 minutes, from February 2022.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M59-0002",
+  "works": [
+   {
+    "workId": "W0948",
+    "work": "Sefer HaIkarim"
+   }
+  ],
+  "teacher": "Rabbi Matt Schneeweiss",
+  "coverage": "Part 1, 68 minutes. The page gives the source as Sefer HaIkarim 4:17. Part 2 is in the same podcast.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M59-0003",
+  "works": [
+   {
+    "workId": "W0941",
+    "work": "Esh Kodesh"
+   }
+  ],
+  "teacher": "Rav Shlomo Katz",
+  "coverage": "One lesson, 58 minutes, on a drashah of the winter of 1940.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M59-0004",
+  "works": [
+   {
+    "workId": "W0766",
+    "work": "Shalom Aleichem"
+   }
+  ],
+  "teacher": "Rabbi Avi Wiesenfeld",
+  "coverage": "One lesson, 11 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M59-0005",
+  "works": [
+   {
+    "workId": "W0768",
+    "work": "Yedid Nefesh"
+   }
+  ],
+  "teacher": "Rabbi Avi Wiesenfeld",
+  "coverage": "One lesson, 9 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M59-0006",
+  "works": [
+   {
+    "workId": "W0767",
+    "work": "Shir HaKavod"
+   }
+  ],
+  "teacher": "Rabbi Aryeh Lebowitz",
+  "coverage": "One lesson, 13 minutes.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M59-0007",
+  "works": [
+   {
+    "workId": "W0769",
+    "work": "Akdamut Milin"
+   }
+  ],
+  "teacher": "Rav Gershon Ribner",
+  "coverage": "One lesson, 21 minutes, from May 2024.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M59-0008",
+  "works": [
+   {
+    "workId": "W0762",
+    "work": "Unesaneh Tokef"
+   }
+  ],
+  "teacher": "Rabbi Rubin",
+  "coverage": "One drashah, 55 minutes, from September 2024. The podcast says that all its shiurim are given by Rabbi Rubin.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M59-0009",
+  "works": [
+   {
+    "workId": "W0762",
+    "work": "Unesaneh Tokef"
+   }
+  ],
+  "teacher": "Moshe Bensoussan",
+  "coverage": "One lesson, 18 minutes, from October 2024.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
