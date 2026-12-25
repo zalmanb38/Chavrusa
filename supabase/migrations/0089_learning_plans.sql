@@ -23,6 +23,14 @@
 -- Safe to re-run. Reversible: drop function learning_plan_save, learning_plan_set_status, learning_plan_set_done; drop table
 -- learning_plan_items, learning_plans; re-apply the 0076 definitions of learning_export and learning_delete_all.
 
+-- Activation (coordinated, separate owner approval after this migration is applied):
+--   1. update private.feature_flags set enabled = true where name = 'learning_plans';   (learning_center must already be true)
+--   2. set LEARNING_PLANS=1 in the build environment and redeploy.
+-- Rollback (non-destructive; never drop the tables once members have real plans):
+--   1. set LEARNING_PLANS off and redeploy;  2. update private.feature_flags set enabled = false where name = 'learning_plans';
+--   Plans are kept, still readable, exportable and deletable by their owner; writes are refused. Dropping the tables is only
+--   acceptable before any real plan exists (rollback of a fresh apply).
+
 begin;
 set local lock_timeout = '5s';
 set local statement_timeout = '30s';
@@ -37,6 +45,23 @@ begin
     raise exception 'learning_plans: migrations 0064 and 0076 are not applied';
   end if;
 end $$;
+
+-- The planner's own fail-closed gate, separate from the Learning Center's. A missing row means FALSE; this migration
+-- inserts it disabled. The three plan functions refuse to write unless BOTH gates are open. Reading, export and
+-- delete-all stay available to the owner whatever the gates say (data rights).
+insert into private.feature_flags (name, enabled) values ('learning_plans', false)
+  on conflict (name) do nothing;
+
+create or replace function private.learning_plans_enabled()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select coalesce((select f.enabled from private.feature_flags f where f.name = 'learning_plans'), false)
+$$;
+revoke all on function private.learning_plans_enabled() from public, anon, authenticated;
 
 create table if not exists public.learning_plans (
   id uuid primary key default gen_random_uuid(),
@@ -134,6 +159,7 @@ declare
 begin
   if v_uid is null then raise exception 'unauthenticated' using errcode = '28000'; end if;
   if not private.learning_center_enabled() then raise exception 'learning_disabled' using errcode = 'P0001'; end if;
+  if not private.learning_plans_enabled() then raise exception 'learning_disabled' using errcode = 'P0001'; end if;
   if not (select private.may_interact()) then raise exception 'not_allowed' using errcode = '42501'; end if;
   if p_plan is null or jsonb_typeof(p_plan) <> 'object' then raise exception 'bad_request' using errcode = 'P0001'; end if;
 
@@ -239,6 +265,7 @@ declare
 begin
   if v_uid is null then raise exception 'unauthenticated' using errcode = '28000'; end if;
   if not private.learning_center_enabled() then raise exception 'learning_disabled' using errcode = 'P0001'; end if;
+  if not private.learning_plans_enabled() then raise exception 'learning_disabled' using errcode = 'P0001'; end if;
   if not (select private.may_interact()) then raise exception 'not_allowed' using errcode = '42501'; end if;
   if p_id is null or p_status is null or p_status not in ('active', 'paused', 'archived') then raise exception 'bad_status' using errcode = 'P0001'; end if;
   perform pg_advisory_xact_lock(hashtextextended(v_uid::text, 54));
@@ -264,6 +291,7 @@ declare
 begin
   if v_uid is null then raise exception 'unauthenticated' using errcode = '28000'; end if;
   if not private.learning_center_enabled() then raise exception 'learning_disabled' using errcode = 'P0001'; end if;
+  if not private.learning_plans_enabled() then raise exception 'learning_disabled' using errcode = 'P0001'; end if;
   if not (select private.may_interact()) then raise exception 'not_allowed' using errcode = '42501'; end if;
   if p_item is null or p_done is null then raise exception 'bad_request' using errcode = 'P0001'; end if;
   perform pg_advisory_xact_lock(hashtextextended(v_uid::text, 54));

@@ -1439,7 +1439,7 @@
     "reviewHint": "Check the schedule below. Nothing is saved until you press Save plan.",
     "pausedNote": "You already have an active plan, so this one will be saved as paused. You can resume it later.",
     "schedule": "Schedule",
-    "tooMany": "You have reached the limit of 12 plans. Delete or archive one first.",
+    "tooMany": "You have reached the limit of 12 plans. Archived plans count too, so delete one plan first.",
     "full": "A plan can have at most 60 tasks.",
     "cancel": "Cancel",
     "backToPlans": "Back to My Plans",

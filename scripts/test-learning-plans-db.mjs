@@ -76,7 +76,7 @@ before(async () => {
   await db.exec(M64);
   await db.exec(M77);
   await db.exec(M89);
-  await q("update private.feature_flags set enabled = true where name = 'learning_center'");
+  await q("update private.feature_flags set enabled = true where name in ('learning_center', 'learning_plans')");
 });
 after(async () => { if (db) await db.close(); });
 
@@ -205,4 +205,32 @@ test("export includes plans and tasks; delete-all removes them and reports count
   await q("delete from public.profiles where id = $1", [A]);
   assert.equal(await count("select count(*)::int as n from public.learning_plan_items where user_id = $1", [A]), 0, "cascade removes tasks");
   assert.equal(await count("select count(*)::int as n from public.learning_plans where user_id = $1", [A]), 0, "cascade removes plans");
+});
+
+test("the planner has its own fail-closed gate: Learning Center on, plans off refuses every plan write", { skip }, async () => {
+  await as(null);
+  await q("insert into public.profiles (id, suspended) values ('00000000-0000-0000-0000-0000000000a9', false) on conflict do nothing");
+  await q("insert into public.age_confirmations (user_id) values ('00000000-0000-0000-0000-0000000000a9') on conflict do nothing");
+  const A = "00000000-0000-0000-0000-0000000000a9"; // a fresh member: the cascade test above removed the first one
+  assert.equal(await count("select count(*)::int as n from private.feature_flags where name = 'learning_plans'"), 1);
+  await db.exec("delete from private.feature_flags where name = 'learning_plans'"); // a missing row means closed
+  await as("authenticated", A);
+  await assert.rejects(save(null, plan()), /learning_disabled/);
+  await as(null);
+  await q("insert into private.feature_flags (name, enabled) values ('learning_plans', true)");
+  await as("authenticated", A);
+  const id = await save(null, plan({ title: "Gate test" }));
+  const [item] = await tasks(id);
+  await as(null);
+  await q("update private.feature_flags set enabled = false where name = 'learning_plans'");
+  await as("authenticated", A);
+  await assert.rejects(save(id, plan()), /learning_disabled/);
+  await assert.rejects(q("select public.learning_plan_set_status($1::uuid, 'paused')", [id]), /learning_disabled/);
+  await assert.rejects(q("select public.learning_plan_set_done($1::uuid, true)", [item.id]), /learning_disabled/);
+  // The owner's own data stays readable, exportable and deletable with the planner off.
+  assert.equal(await count("select count(*)::int as n from public.learning_plans where id = $1", [id]), 1);
+  assert.ok((await q("select public.learning_export() as e"))[0].e.plans.length >= 1);
+  assert.ok((await q("select public.learning_delete_all() as d"))[0].d.plans >= 1);
+  await as(null);
+  await q("update private.feature_flags set enabled = true where name = 'learning_plans'");
 });
