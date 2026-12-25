@@ -18,6 +18,9 @@ import { orderChoices } from "@/lib/library/providers";
 import type { Classified } from "@/lib/library/classify";
 import orderTable from "@/content/library/commentary-order.json";
 import { orderCommentary } from "@/lib/library/commentaryorder";
+import MeforshimList from "@/components/library/MeforshimList";
+import meforshimRegistry from "@/content/library/meforshim.json";
+import { CONTROL_LABELS, SECTION_LABELS, buildNameIndex, groupMeforshim, labelLocale, type MeforshimRegistry } from "@/lib/library/meforshim";
 import OpenOnHash from "@/components/library/OpenOnHash";
 import ParshiyosIndex from "@/components/library/ParshiyosIndex";
 import { findParsha, parshaRange, parshiyosOf, scopeWithinParsha } from "@/lib/library/parshiyos";
@@ -367,6 +370,7 @@ export default async function WorkPage({ params, searchParams }: Props) {
         .filter((x) => x.entries.length > 0 || (x.role === "main" && (view.derived !== null || view.derivedChabad !== null)))
     : sectionsOnPage;
   const roleCount = (x: { items: Classified[] }) => x.items.length;
+  const meforshimIndex = buildNameIndex(meforshimRegistry as unknown as MeforshimRegistry);
   const moreLink = (key: string, anchor: string, shown: number, total: number) =>
     total > shown ? (
       <p className="mt-3 flex flex-wrap items-center gap-3 text-[14px] text-slate-600">
@@ -848,7 +852,29 @@ export default async function WorkPage({ params, searchParams }: Props) {
                         </div>
                       );
                     })
-                  ) : x.role === "commentary" || x.role === "targum" ? (
+                  ) : x.role === "commentary" ? (
+                    <MeforshimList
+                      locale={locale}
+                      torahDir={TORAH_ORDER_DIR}
+                      labels={CONTROL_LABELS[labelLocale(locale)]}
+                      sections={groupMeforshim(x.entries, (e) => e.item.resource.title, work, meforshimRegistry as unknown as MeforshimRegistry, orderTable, meforshimIndex).map((s) => ({
+                        key: s.key,
+                        title: SECTION_LABELS[s.key][labelLocale(locale)],
+                        groups: s.groups.map((g) => ({
+                          id: g.id,
+                          en: g.en,
+                          he: g.he,
+                          countLabel: t("resCount", { count: g.entries.length }),
+                          links: g.entries.map((e) => {
+                            const r = e.item.resource;
+                            const full = locale === "he" && r.hebrewTitle ? r.hebrewTitle : r.title;
+                            const label = locale === "he" ? (full.split(" על ").slice(1).join(" על ") || full) : (full.split(/ on | al | to /).slice(1).join(" on ") || full);
+                            return { key: r.id + e.item.association.workId, url: r.url, label, provider: r.provider, save: saveSlot(r) };
+                          }),
+                        })),
+                      }))}
+                    />
+                  ) : x.role === "targum" ? (
                     <>
                       <ul dir={TORAH_ORDER_DIR} className={`mt-3 ${rowsClass(page(roleEntries(x), x.role).shown.length)}`}>{page(roleEntries(x), x.role).shown.map(card)}</ul>
                       {moreLink(x.role, `sec-${x.role}`, page(roleEntries(x), x.role).shown.length, x.entries.length)}
