@@ -1,0 +1,165 @@
+{
+ "works": [],
+ "resources": [
+  {
+   "id": "TMP-M58-0001",
+   "url": "https://podcasts.apple.com/us/podcast/id1601867899?i=1000754015170",
+   "title": "Mishnah Meilah with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0121",
+     "relationship": "related_series",
+     "referenceLabel": "1:1-2"
+    }
+   ],
+   "order": 103801
+  },
+  {
+   "id": "TMP-M58-0002",
+   "url": "https://podcasts.apple.com/us/podcast/id1671398994?i=1000753837802",
+   "title": "Mishnah Meilah with Reuven Spolter (Mishnah Yomit, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0121",
+     "relationship": "related_series",
+     "referenceLabel": "1:1"
+    }
+   ],
+   "order": 103802
+  },
+  {
+   "id": "TMP-M58-0003",
+   "url": "https://podcasts.apple.com/us/podcast/id1601867899?i=1000716008185",
+   "title": "Mishnah Horayos with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0105",
+     "relationship": "related_series",
+     "referenceLabel": "1:1, after Avos 6:11"
+    }
+   ],
+   "order": 103803
+  },
+  {
+   "id": "TMP-M58-0004",
+   "url": "https://podcasts.apple.com/us/podcast/id1665961752?i=1000702746095",
+   "title": "Mishnah Horayos with Rabbi Joel Padowitz (Mishna U'Mada, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0105",
+     "relationship": "related_series",
+     "referenceLabel": "1:1"
+    }
+   ],
+   "order": 103804
+  },
+  {
+   "id": "TMP-M58-0005",
+   "url": "https://podcasts.apple.com/us/podcast/id1601867899?i=1000738525121",
+   "title": "Mishnah Bechoros with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0113",
+     "relationship": "related_series",
+     "referenceLabel": "1:1, after Chullin 12:5"
+    }
+   ],
+   "order": 103805
+  },
+  {
+   "id": "TMP-M58-0006",
+   "url": "https://podcasts.apple.com/us/podcast/id1665961752?i=1000738645454",
+   "title": "Mishnah Bechoros with Rabbi Joel Padowitz (Mishna U'Mada, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0113",
+     "relationship": "related_series",
+     "referenceLabel": "Introduction to the masechta"
+    }
+   ],
+   "order": 103806
+  },
+  {
+   "id": "TMP-M58-0007",
+   "url": "https://podcasts.apple.com/us/podcast/id1601867899?i=1000743515472",
+   "title": "Mishnah Arachin with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0115",
+     "relationship": "related_series",
+     "referenceLabel": "1:1-2"
+    }
+   ],
+   "order": 103807
+  },
+  {
+   "id": "TMP-M58-0008",
+   "url": "https://podcasts.apple.com/us/podcast/id1671398994?i=1000743471209",
+   "title": "Mishnah Arachin with Reuven Spolter (Mishnah Yomit, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0115",
+     "relationship": "related_series",
+     "referenceLabel": "1:1"
+    }
+   ],
+   "order": 103808
+  },
+  {
+   "id": "TMP-M58-0009",
+   "url": "https://podcasts.apple.com/us/podcast/id1601867899?i=1000703891054",
+   "title": "Mishnah Avodah Zarah with Rabbi Zecharia Resnik (The Quick Mishnah, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0102",
+     "relationship": "related_series",
+     "referenceLabel": "1:1, after Eduyos 8:7"
+    }
+   ],
+   "order": 103809
+  },
+  {
+   "id": "TMP-M58-0010",
+   "url": "https://podcasts.apple.com/us/podcast/id1665961752?i=1000675528119",
+   "title": "Mishnah Avodah Zarah with Rabbi Joel Padowitz (Mishna U'Mada, opening lesson of the masechta)",
+   "provider": "Apple Podcasts",
+   "format": "audio",
+   "language": null,
+   "associations": [
+    {
+     "workId": "W0102",
+     "relationship": "related_series",
+     "referenceLabel": "Introduction to the masechta"
+    }
+   ],
+   "order": 103810
+  }
+ ]
+}

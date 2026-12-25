@@ -1,0 +1,132 @@
+[
+ {
+  "id": "TMP-M58-0001",
+  "works": [
+   {
+    "workId": "W0121",
+    "work": "Mishnah Meilah"
+   }
+  ],
+  "teacher": "Rabbi Zecharia Resnik",
+  "coverage": "Lesson on 1:1-2, 7 minutes. The feed holds the lessons to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M58-0002",
+  "works": [
+   {
+    "workId": "W0121",
+    "work": "Mishnah Meilah"
+   }
+  ],
+  "teacher": "Reuven Spolter",
+  "coverage": "Lesson on 1:1, 6 minutes. The feed holds a lesson for each Mishnah to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M58-0003",
+  "works": [
+   {
+    "workId": "W0105",
+    "work": "Mishnah Horayos"
+   }
+  ],
+  "teacher": "Rabbi Zecharia Resnik",
+  "coverage": "Lesson on Avos 6:11 and Horayos 1:1, 5 minutes. The feed holds the lessons to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M58-0004",
+  "works": [
+   {
+    "workId": "W0105",
+    "work": "Mishnah Horayos"
+   }
+  ],
+  "teacher": "Rabbi Joel Padowitz",
+  "coverage": "Lesson on 1:1, 13 minutes. The feed holds the lessons to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M58-0005",
+  "works": [
+   {
+    "workId": "W0113",
+    "work": "Mishnah Bechoros"
+   }
+  ],
+  "teacher": "Rabbi Zecharia Resnik",
+  "coverage": "Lesson on Chullin 12:5 and Bechoros 1:1, 5 minutes. The feed holds the lessons to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M58-0006",
+  "works": [
+   {
+    "workId": "W0113",
+    "work": "Mishnah Bechoros"
+   }
+  ],
+  "teacher": "Rabbi Joel Padowitz",
+  "coverage": "Introduction, 22 minutes. The feed holds the lessons to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M58-0007",
+  "works": [
+   {
+    "workId": "W0115",
+    "work": "Mishnah Arachin"
+   }
+  ],
+  "teacher": "Rabbi Zecharia Resnik",
+  "coverage": "Lesson on 1:1-2, 4 minutes. The feed holds the lessons to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M58-0008",
+  "works": [
+   {
+    "workId": "W0115",
+    "work": "Mishnah Arachin"
+   }
+  ],
+  "teacher": "Reuven Spolter",
+  "coverage": "Lesson on 1:1, 7 minutes. The feed holds a lesson for each Mishnah to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M58-0009",
+  "works": [
+   {
+    "workId": "W0102",
+    "work": "Mishnah Avodah Zarah"
+   }
+  ],
+  "teacher": "Rabbi Zecharia Resnik",
+  "coverage": "Lesson on Eduyos 8:7 and Avodah Zarah 1:1, 5 minutes. The feed holds the lessons to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ },
+ {
+  "id": "TMP-M58-0010",
+  "works": [
+   {
+    "workId": "W0102",
+    "work": "Mishnah Avodah Zarah"
+   }
+  ],
+  "teacher": "Rabbi Joel Padowitz",
+  "coverage": "Introduction, 13 minutes. The feed holds the lessons to the end of the masechta.",
+  "spokenLanguage": "unverified",
+  "check": "played, 2026-12-24"
+ }
+]
