@@ -399,6 +399,8 @@
     "nearNeedsCity": "La recherche par distance nécessite une ville sur votre profil, choisie dans la liste.",
     "filterKeyword": "Mot-clé",
     "filterKeywordPlaceholder": "Rechercher un Séfer ou un mot-clé",
+    "showFilters": "Filtres",
+
     "moreFilters": "Plus de filtres",
     "fewerFilters": "Moins de filtres",
     "applyFilters": "Appliquer les filtres",

@@ -175,7 +175,7 @@ export default function RecurringSeder({
         </label>
       </div>
       <div className="flex items-center gap-3">
-        <button type="submit" disabled={busy} className="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground disabled:opacity-50">
+        <button type="submit" disabled={busy} className="min-h-11 rounded-lg bg-primary px-4 py-1.5 text-[13.5px] font-medium text-primary-foreground disabled:opacity-50">
           {byAgreement ? t("proposeSubmit") : t("recurringSave")}
         </button>
         {(series || weeklySuggestion) && (
@@ -206,7 +206,7 @@ export default function RecurringSeder({
           ) : (
             <>
               <button type="button" disabled={busy || passed} onClick={() => answer(s.id, true)}
-                className="rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50">
+                className="min-h-11 rounded-sm bg-primary px-3 py-1 text-[13.5px] font-semibold text-primary-foreground disabled:opacity-50">
                 {t("confirm")}
               </button>
               <button type="button" disabled={busy} onClick={onOther}

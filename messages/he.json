@@ -399,6 +399,8 @@
     "nearNeedsCity": "חיפוש לפי מרחק מחייב עיר בפרופיל שלכם, שנבחרה מתוך הרשימה.",
     "filterKeyword": "מילת מפתח",
     "filterKeywordPlaceholder": "חיפוש לפי ספר או מילת מפתח",
+    "showFilters": "סינון",
+
     "moreFilters": "עוד מסננים",
     "fewerFilters": "פחות מסננים",
     "applyFilters": "החלת הסינון",
