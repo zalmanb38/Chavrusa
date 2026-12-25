@@ -7,7 +7,7 @@ import { TOPIC_KEYS } from "@/lib/profile-options";
 import { learningPlansEnabled } from "./flag";
 import { describeKey } from "./plan-display";
 import { PLAN_FORMATS, PLAN_LEVELS, planTasks, type PlanItemRow, type PlanRow } from "./plan";
-import { libraryProjection, loadPlans, loadShelf } from "./server";
+import { libraryProjection, loadPlans, loadSettings, loadShelf } from "./server";
 import { requireMember } from "./page";
 
 /** The page guard: feature off or table missing is a 404, so the site works before the migration. */
@@ -16,7 +16,9 @@ export async function requirePlans(locale: string, path: string) {
   const { supabase, user } = await requireMember(locale, path);
   const data = await loadPlans(supabase, user.id);
   if (data.state === "absent") notFound();
-  return { supabase, user, plans: data.plans, items: data.items };
+  // The member’s calendar (Israel or diaspora) decides which days are Yom Tov, so sessions never land on one.
+  const israel = (await loadSettings(supabase, user.id)).location === "israel";
+  return { supabase, user, plans: data.plans, items: data.items, israel };
 }
 
 export async function builderLabels(): Promise<PlanBuilderLabels> {
@@ -48,13 +50,13 @@ export async function progressLabels(): Promise<PlanProgressLabels> {
 
 export const formatDay = (locale: string, iso: string) => new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
-export function viewTasks(plan: PlanRow, items: PlanItemRow[], locale: string): { tasks: ViewTask[]; dateText: Record<string, string> } {
+export function viewTasks(plan: PlanRow, items: PlanItemRow[], locale: string, israel = false): { tasks: ViewTask[]; dateText: Record<string, string> } {
   const projection = libraryProjection();
   const dateText: Record<string, string> = {};
-  const tasks = planTasks(plan, items).map((t): ViewTask => {
+  const tasks = planTasks(plan, items, israel).map((t): ViewTask => {
     const v = describeKey(t.item_key, projection, locale);
     dateText[t.id] = formatDay(locale, t.date);
-    return { id: t.id, week: t.week, date: t.date, done: t.done_at !== null, available: v.available, title: v.latin || v.hebrew || "", hebrew: v.hebrew, detail: v.detail, href: v.href, external: v.external };
+    return { id: t.id, week: t.week, date: t.date, done: t.done_at !== null, note: t.note, available: v.available, title: v.latin || v.hebrew || "", hebrew: v.hebrew, detail: v.detail, href: v.href, external: v.external };
   });
   return { tasks, dateText };
 }

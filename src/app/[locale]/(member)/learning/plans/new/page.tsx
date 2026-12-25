@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function NewPlanPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { supabase, user, plans } = await requirePlans(locale, "/learning/plans/new");
+  const { supabase, user, plans, israel } = await requirePlans(locale, "/learning/plans/new");
   const t = await getTranslations("Plans");
   const today = new Date().toISOString().slice(0, 10);
   const shelf = await shelfOptions(supabase, user.id, locale);
@@ -33,6 +33,7 @@ export default async function NewPlanPage({ params }: Props) {
           locale={locale}
           shelf={shelf}
           hasOtherActive={plans.some((p) => p.status === "active")}
+          israel={israel}
         />
       </div>
     </div>

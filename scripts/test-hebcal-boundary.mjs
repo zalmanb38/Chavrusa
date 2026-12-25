@@ -99,5 +99,6 @@ test("the BSD-2 notice for the vendored study-cycle data ships with the source a
     assert.match(text, /Copyright \(c\) 2026, hebcal/);
     assert.match(text, /Redistributions of source code must retain the above copyright notice/);
     assert.match(text, /Redistributions in binary form must reproduce the above copyright notice/);
+    assert.match(text, /EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE/);
   }
 });

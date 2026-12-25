@@ -6,6 +6,8 @@
 // Items are Library keys (work:, resource:, pathway:, ref:) the server has resolved against the catalogue. The weekly schedule
 // is computed here from the order, the sessions a week and the start date; it is never stored.
 
+import { epochDayOfCivil } from "../today-learning/own/hebrew-calendar";
+import { isYomTov } from "../today-learning/own/torah-reading";
 import { KEY_PATTERN } from "./item-key";
 import { MAX_NOTE_LENGTH } from "./shelf";
 
@@ -125,25 +127,31 @@ const toDate = (iso: string) => { const [y, m, d] = iso.split("-").map(Number); 
 const toIso = (t: number) => new Date(t).toISOString().slice(0, 10);
 
 /**
- * The date of each task, in order. Tasks fill the week's sessions in turn; the sessions of a week are spread evenly over its seven
- * days starting from the start date (3 a week from a Sunday falls on Sunday, Tuesday and Thursday). Pure arithmetic, so
+ * The date of each task, in order. Learning here is on a phone or computer, so nothing is ever dated on Shabbos or Yom Tov
+ * (`israel` picks one or two days of Yom Tov). Tasks fill the week's sessions in turn, spread evenly over the permitted days of
+ * the seven starting at the start date (3 a week from a Sunday falls on Sunday, Tuesday and Thursday). Pure arithmetic, so
  * reordering, adding or removing a task simply re-dates the ones after it.
  */
-export function scheduleDates(startDate: string, sessionsPerWeek: number, count: number): string[] {
+export function scheduleDates(startDate: string, sessionsPerWeek: number, count: number, israel = false): string[] {
   const start = toDate(startDate);
-  return Array.from({ length: count }, (_, i) => {
-    const week = Math.floor(i / sessionsPerWeek);
-    const slot = i % sessionsPerWeek;
-    return toIso(start + (week * 7 + Math.floor((slot * 7) / sessionsPerWeek)) * DAY);
-  });
+  const permitted = (t: number) => new Date(t).getUTCDay() !== 6 && !isYomTov(epochDayOfCivil(new Date(t).getUTCFullYear(), new Date(t).getUTCMonth() + 1, new Date(t).getUTCDate()), israel);
+  const out: string[] = [];
+  for (let week = 0; out.length < count; week++) {
+    // Never empty: no seven days are all Shabbos and Yom Tov.
+    const days = Array.from({ length: 7 }, (_, d) => start + (week * 7 + d) * DAY).filter(permitted);
+    for (let slot = 0; slot < sessionsPerWeek && out.length < count; slot++) {
+      out.push(toIso(days[Math.floor((slot * days.length) / sessionsPerWeek)]));
+    }
+  }
+  return out;
 }
 
 export interface PlanTask extends PlanItemRow { date: string; week: number }
 
 /** The tasks of a plan, in order, each with its date and 1-based week. */
-export function planTasks(plan: Pick<PlanRow, "start_date" | "sessions_per_week">, items: readonly PlanItemRow[]): PlanTask[] {
+export function planTasks(plan: Pick<PlanRow, "start_date" | "sessions_per_week">, items: readonly PlanItemRow[], israel = false): PlanTask[] {
   const sorted = [...items].sort((a, b) => a.position - b.position);
-  const dates = scheduleDates(plan.start_date, plan.sessions_per_week, sorted.length);
+  const dates = scheduleDates(plan.start_date, plan.sessions_per_week, sorted.length, israel);
   return sorted.map((it, i) => ({ ...it, date: dates[i], week: Math.floor(i / plan.sessions_per_week) + 1 }));
 }
 

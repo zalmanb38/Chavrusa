@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PlansPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { plans, items } = await requirePlans(locale, "/learning/plans");
+  const { plans, items, israel } = await requirePlans(locale, "/learning/plans");
   const t = await getTranslations("Plans");
   const projection = libraryProjection();
   const card = "block rounded-2xl border border-[rgba(196,143,42,.42)] bg-white p-4 shadow-[0_6px_18px_rgba(14,36,69,.07)]";
@@ -27,7 +27,7 @@ export default async function PlansPage({ params }: Props) {
   const status = { active: t("statusActive"), paused: t("statusPaused"), archived: t("statusArchived") };
 
   function summary(p: PlanRow) {
-    const tasks = planTasks(p, items.filter((i) => i.plan_id === p.id));
+    const tasks = planTasks(p, items.filter((i) => i.plan_id === p.id), israel);
     const prog = planProgress(tasks);
     const next = nextTask(tasks);
     const v = next ? describeKey(next.item_key, projection, locale) : null;

@@ -19,7 +19,7 @@ export default async function EditPlanPage({ params }: Props) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   if (!isUuid(id)) notFound();
-  const { supabase, user, plans, items } = await requirePlans(locale, `/learning/plans/${id}/edit`);
+  const { supabase, user, plans, items, israel } = await requirePlans(locale, `/learning/plans/${id}/edit`);
   const plan = plans.find((p) => p.id === id);
   if (!plan) notFound();
   const t = await getTranslations("Plans");
@@ -34,6 +34,7 @@ export default async function EditPlanPage({ params }: Props) {
           locale={locale}
           shelf={shelf}
           hasOtherActive={false}
+          israel={israel}
         />
       </div>
     </div>
