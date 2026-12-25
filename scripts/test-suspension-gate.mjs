@@ -79,10 +79,10 @@ test("the guard fails closed and redirects suspended members to support, not to 
 
 test("API routes that return other members' data are not added without a suspension check", () => {
   // The list catches a new route directory, not a changed route. Today none return other members' data: the member API routes return only ok/error for the caller's own rows, and writes are
-  // refused by migration 0050. This list is the set audited on 2026-12-23; a new route must be added here on purpose.
+  // refused by migration 0050 (compat: own answers only, write function refuses suspended members). This list is the set audited on 2026-12-23; a new route must be added here on purpose.
   const audited = new Set(["account/delete","admin-notify","admin/env-check","admin/messages/reply","admin/photos","admin/profile","admin/user",
     "ai-chavrusa","attribution/registration","attribution/visit","auth/send-email-hook","contact","cron/admin-digest","cron/new-member-digest",
-    "cron/retention-purge","cron/session-reminders-dry-run","learning/data","learning/export","learning/programs","learning/settings","learning/plans","learning/plans/search","learning/shelf","matches/unmatch","messages/read",
+    "cron/retention-purge","cron/session-reminders-dry-run","compat","learning/data","learning/export","learning/programs","learning/settings","learning/plans","learning/plans/search","learning/shelf","matches/unmatch","messages/read",
     "messages","notify","phone/send-code","phone/verify-code","photos","privacy/data-link","requests/withdraw","session","sms/inbound","unsubscribe","welcome"]);
   const found = [];
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => {

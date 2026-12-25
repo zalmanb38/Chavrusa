@@ -6,6 +6,7 @@ import { compatEnabled } from "@/lib/compat/flag";
 import { sectionOf, SECTIONS } from "@/lib/compat/options";
 import { validateAnswers } from "@/lib/compat/validate";
 import { pageMetadata } from "@/lib/seo";
+import { requireActiveMember } from "@/lib/supabase/active-member";
 import { createClient } from "@/lib/supabase/server";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LearningStylePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
+  await requireActiveMember(locale);
   if (!compatEnabled()) notFound();
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
