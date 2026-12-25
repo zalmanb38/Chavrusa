@@ -79,7 +79,8 @@ export default function ResultCard({
   const { resource, relevance, association } = item;
   const badge = BADGE[relevance];
   // On Hebrew pages an approved Hebrew resource title leads the card and the original title stays beneath it, unchanged.
-  const approvedHe = locale === "he" ? resource.hebrewTitle : undefined;
+  // A verified Hebrew title of the resource itself (a commentary, say) leads in every language.
+  const approvedHe = resource.hebrewTitle;
   const canonical = approvedHe ? { hebrew: approvedHe, latin: resource.title } : work && association.workId === work.id ? canonicalCardTitle(work, association) : null;
   const host = hostOf(resource.url);
   const codes = languagesOf(resource);
@@ -119,7 +120,7 @@ export default function ResultCard({
             {he ? (
               <>
                 <span lang="he" className="me-2 block font-serif text-[17px] font-bold text-[#0e2445] sm:inline">{he}</span>
-                {locale === "he" || !latin ? null : canonical ? <span className="sr-only"> ({latin})</span> : <bdi className="text-[14px] italic text-[#55657c]">{latin}</bdi>}
+                {locale === "he" || !latin ? null : canonical && (!approvedHe || isPlainRestatement(latin)) ? <span className="sr-only"> ({latin})</span> : <bdi className="text-[14px] italic text-[#55657c]">{latin}</bdi>}
               </>
             ) : (
               <bdi className="text-[15px] font-semibold text-[#1b2430]">{once(resource.title) || resource.title}</bdi>

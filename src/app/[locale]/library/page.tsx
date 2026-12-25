@@ -6,12 +6,13 @@ import { Link } from "@/i18n/navigation";
 import BilingualTitle from "@/components/library/BilingualTitle";
 import { TORAH_ORDER_DIR } from "@/lib/library/direction";
 import { FormatIcon } from "@/components/library/ResultCard";
+import { languagesOf } from "@/lib/library/language";
 import { browseCounts } from "@/lib/library/browse";
 import { libraryCategory, libraryCopy, libraryMetaCopy } from "@/lib/library/copy";
 import { loadLibrary, workSlug } from "@/lib/library/data";
 import { dafKey } from "@/lib/library/reference";
 import { normalizeTitle, searchWithReference, searchWorks, MAX_QUERY } from "@/lib/library/search";
-import { SUPPLEMENTARY_SUBJECTS, hostOf, sortSubjects, subjectSlug, workTitles } from "@/lib/library/view";
+import { SUPPLEMENTARY_SUBJECTS, hostOf, languageName, sortSubjects, subjectSlug, workTitles } from "@/lib/library/view";
 import { pageMetadata } from "@/lib/seo";
 
 // The library is switched off unless it has been released (or is being
@@ -214,15 +215,25 @@ export default async function LibraryHome({ params, searchParams }: Props) {
                         rel="noopener noreferrer"
                         className="block rounded-xl border border-[#d9dee6] bg-white px-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]"
                       >
-                        {hebrewOf(r) ? (
+                        {r.hebrewTitle ?? hebrewOf(r) ? (
                           <span lang="he" className="mb-0.5 block font-serif text-[22px] leading-tight text-[#0e2445]">
-                            {hebrewOf(r)}
+                            {r.hebrewTitle ?? hebrewOf(r)}
                           </span>
                         ) : null}
-                        <bdi className={locale === "he" ? "text-[14px] text-slate-600" : "font-semibold"}>{r.title}</bdi>
+                        <bdi className={locale === "he" ? "text-[14px] text-slate-600" : "text-[14.5px] italic text-slate-700"}>{r.title}</bdi>
                         <span className="block text-[13.5px] text-slate-600">
                           <span className="flex flex-wrap gap-x-3">
-                            <span>{r.provider}</span>
+                            <span className="font-semibold">{r.provider}</span>
+                            {/* Format and verified languages tell otherwise identical results apart. */}
+                            {r.format === "text" || r.format === "audio" || r.format === "video" ? (
+                              <span className="inline-flex items-center gap-1">
+                                <FormatIcon format={r.format} className="h-3.5 w-3.5" />
+                                {t(r.format === "text" ? "fRead" : r.format === "audio" ? "fListen" : "fWatch")}
+                              </span>
+                            ) : null}
+                            {languagesOf(r).length ? (
+                              <span>{languagesOf(r).map((c) => (<bdi key={c} className="ms-1 first:ms-0">{languageName(c)}</bdi>))}</span>
+                            ) : null}
                             <span>
                               {t("opens")} <bdi dir="ltr">{hostOf(r.url)}</bdi>
                               <span className="sr-only"> ({t("sr")})</span>
