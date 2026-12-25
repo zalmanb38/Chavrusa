@@ -43,7 +43,7 @@ test("bounds are enforced", () => {
 test("the schedule is deterministic and spreads sessions over the week", () => {
   assert.deepEqual(plan.scheduleDates("2027-01-03", 3, 6), ["2027-01-03", "2027-01-05", "2027-01-07", "2027-01-10", "2027-01-12", "2027-01-14"]);
   assert.deepEqual(plan.scheduleDates("2027-01-03", 1, 3), ["2027-01-03", "2027-01-10", "2027-01-17"]);
-  assert.deepEqual(plan.scheduleDates("2027-01-03", 7, 8).slice(6), ["2027-01-09", "2027-01-10"]);
+  assert.deepEqual(plan.scheduleDates("2027-01-03", 7, 8).slice(6), ["2027-01-08", "2027-01-10"]); // the 9th is Shabbos
   assert.deepEqual(plan.scheduleDates("2027-01-03", 3, 0), []);
   assert.deepEqual(plan.scheduleDates("2027-01-03", 3, 4), plan.scheduleDates("2027-01-03", 3, 4));
 });
@@ -112,4 +112,19 @@ test("every translation key the My Plans pages use exists", () => {
   for (const f of files) for (const m of read(f).matchAll(/\b(?:t|tp)\("([A-Za-z]+)"/g)) used.add(m[1]);
   assert.ok(used.size > 40);
   assert.deepEqual([...used].filter((k) => !(k in en)), []);
+});
+
+test("sessions are never dated on Shabbos or Yom Tov", () => {
+  // 7 a week from Sunday 3 January 2027: Shabbos the 9th is skipped, and the week's extra session shares a day.
+  const week = plan.scheduleDates("2027-01-03", 7, 7);
+  assert.equal(week.includes("2027-01-09"), false);
+  assert.equal(week.at(-1), "2027-01-08");
+  // Pesach 5787 begins Thursday 22 April 2027: in the diaspora the 22nd and 23rd are Yom Tov, in Israel only the 22nd.
+  const diaspora = plan.scheduleDates("2027-04-22", 7, 7);
+  const israel = plan.scheduleDates("2027-04-22", 7, 7, true);
+  for (const d of ["2027-04-22", "2027-04-23", "2027-04-24", "2027-04-28"]) assert.equal(diaspora.includes(d), false, d);
+  assert.equal(israel.includes("2027-04-22"), false);
+  assert.equal(israel.includes("2027-04-23"), true);
+  // A plan that starts on Shabbos begins the next permitted day.
+  assert.equal(plan.scheduleDates("2027-01-09", 1, 1)[0], "2027-01-10");
 });

@@ -20,11 +20,11 @@ export default async function PlanPage({ params }: Props) {
   const { locale, id } = await params;
   setRequestLocale(locale);
   if (!isUuid(id)) notFound();
-  const { plans, items } = await requirePlans(locale, `/learning/plans/${id}`);
+  const { plans, items, israel } = await requirePlans(locale, `/learning/plans/${id}`);
   const plan = plans.find((p) => p.id === id);
   if (!plan) notFound();
   const t = await getTranslations("Plans");
-  const { tasks, dateText } = viewTasks(plan, items.filter((i) => i.plan_id === id), locale);
+  const { tasks, dateText } = viewTasks(plan, items.filter((i) => i.plan_id === id), locale, israel);
   const status = { active: t("statusActive"), paused: t("statusPaused"), archived: t("statusArchived") }[plan.status];
   return (
     <div className="library-parchment pb-16">

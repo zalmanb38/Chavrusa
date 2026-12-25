@@ -603,6 +603,16 @@ export default async function BrowsePage({
               className="min-h-[44px] w-full min-w-[12rem] border border-border bg-transparent px-3 py-2 text-sm focus:border-primary focus:outline-none sm:w-auto sm:flex-1"
             />
 
+            {/* Phones: the dropdowns sit behind one button so people and the map start on the first screen. A plain
+                checkbox keeps this working without JavaScript; the hidden fields still submit with the form. */}
+            <input id="browse-filters" type="checkbox" className="peer sr-only sm:hidden" />
+            <label htmlFor="browse-filters" className="flex min-h-[44px] cursor-pointer items-center border border-border px-4 text-[13.5px] font-semibold select-none peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 sm:hidden">
+              {t("showFilters")}
+              {placeFilterCount + selectedTopics.length + selectedLanguages.length + selectedPreferences.length > 0 ? ` (${placeFilterCount + selectedTopics.length + selectedLanguages.length + selectedPreferences.length})` : ""}
+              <span aria-hidden="true" className="ms-2">▾</span>
+            </label>
+            <div className="hidden w-full flex-wrap items-center gap-2 peer-checked:flex sm:contents">
+
             <MultiSelectFilter
               inline
               name="topic"
@@ -663,6 +673,7 @@ export default async function BrowsePage({
             >
               {t("applyFilters")}
             </button>
+            </div>
           </div>
 
 
@@ -675,7 +686,7 @@ export default async function BrowsePage({
             so an applied filter is never hidden behind a closed section —
             that would leave people wondering why their results look odd.
           */}
-          <details className="group" open={advancedFilterCount > 0}>
+          <details className={`group${advancedFilterCount > 0 ? "" : " max-sm:[form:not(:has(#browse-filters:checked))_&]:hidden"}`} open={advancedFilterCount > 0}>
             <summary className="flex min-h-[44px] w-fit cursor-pointer items-center text-[13.5px] text-slate-600 underline underline-offset-4 select-none hover:text-brass">
               <span className="group-open:hidden">
                 {t("moreFilters")}

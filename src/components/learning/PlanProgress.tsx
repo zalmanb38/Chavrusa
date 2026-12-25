@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Link, useRouter } from "@/i18n/navigation";
 
-export interface ViewTask { id: string; week: number; date: string; done: boolean; available: boolean; title: string; hebrew: string | null; detail: string; href: string | null; external: boolean }
+export interface ViewTask { id: string; week: number; date: string; done: boolean; available: boolean; title: string; hebrew: string | null; detail: string; href: string | null; external: boolean; note?: string }
 
 export interface PlanProgressLabels {
   week: string; markDone: string; markUndone: string; open: string; unavailable: string; failed: string; progress: string; allDone: string; nextUp: string; resume: string;
@@ -86,7 +86,7 @@ export default function PlanProgress({ planId, status, tasks: initial, labels, l
               <>
                 <p className="text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#7a5713] rtl:tracking-normal">{labels.nextUp}</p>
                 <p className="mt-0.5 text-[16.5px] leading-snug">
-                  {next.hebrew && locale === "he" ? <span lang="he" className="font-serif font-bold text-[#0e2445]">{next.hebrew}</span> : <bdi className="font-semibold text-[#1b2430]">{next.title}</bdi>}
+                  {next.hebrew ? <span lang="he" className="font-serif text-[18px] font-bold text-[#0e2445]">{next.hebrew}</span> : <bdi className="font-semibold text-[#1b2430]">{next.title}</bdi>}
                   <span className="ms-2 text-[14px] text-[#55657c]">{labels.due.replace("{date}", dateText[next.id] ?? next.date)}</span>
                 </p>
                 {next.href ? (
@@ -108,10 +108,11 @@ export default function PlanProgress({ planId, status, tasks: initial, labels, l
                 <input type="checkbox" checked={t.done} onChange={() => toggle(t)} aria-label={t.done ? labels.markUndone : labels.markDone} className="h-6 w-6 shrink-0 accent-[#0e2445] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1c4b8f]" />
                 <span className="min-w-0 flex-1">
                   <span className={`block text-[15.5px] leading-snug ${t.done ? "text-[#55657c] line-through" : ""}`}>
-                    {!t.available ? <span className="text-[#6b4c10]">{labels.unavailable}</span> : t.hebrew && locale === "he" ? <span lang="he" className="font-serif font-bold text-[#0e2445]">{t.hebrew}</span> : <bdi className="font-semibold text-[#1b2430]">{t.title}</bdi>}
-                    {t.available && t.hebrew && locale !== "he" ? <span lang="he" dir="rtl" className="mx-2 font-serif text-[15px] text-[#55657c]">{t.hebrew}</span> : null}
+                    {!t.available ? <span className="text-[#6b4c10]">{labels.unavailable}</span> : t.hebrew ? <span lang="he" className="font-serif text-[18px] font-bold text-[#0e2445]">{t.hebrew}</span> : <bdi className="font-semibold text-[#1b2430]">{t.title}</bdi>}
+                    {t.available && t.hebrew && locale !== "he" ? <span className="sr-only"> {t.title}</span> : null}
                   </span>
                   <span className="block text-[13px] text-[#55657c]">{dateText[t.id] ?? t.date}{t.detail ? ` · ${t.detail}` : ""}</span>
+                  {t.note ? <span dir="auto" className="mt-1 block whitespace-pre-wrap break-words border-s-2 border-[#c48f2a] ps-2 text-[14px] italic text-[#3a4a63]">{t.note}</span> : null}
                 </span>
                 {t.available && t.href ? (
                   t.external ? <a href={t.href} target="_blank" rel="noopener noreferrer" className={`${secondary} !min-h-10 !px-4 text-[14px]`}>{labels.open}<span className="sr-only"> ↗</span></a>

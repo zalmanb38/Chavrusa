@@ -399,6 +399,8 @@
     "nearNeedsCity": "La recherche par distance nécessite une ville sur votre profil, choisie dans la liste.",
     "filterKeyword": "Mot-clé",
     "filterKeywordPlaceholder": "Rechercher un Séfer ou un mot-clé",
+    "showFilters": "Filtres",
+
     "moreFilters": "Plus de filtres",
     "fewerFilters": "Moins de filtres",
     "applyFilters": "Appliquer les filtres",
@@ -1439,7 +1441,7 @@
     "reviewHint": "Vérifiez le calendrier ci-dessous. Rien n’est enregistré tant que vous n’appuyez pas sur Enregistrer le plan.",
     "pausedNote": "Vous avez déjà un plan actif : celui-ci sera enregistré en pause. Vous pourrez le reprendre plus tard.",
     "schedule": "Calendrier",
-    "tooMany": "Vous avez atteint la limite de 12 plans. Supprimez ou archivez-en un d’abord.",
+    "tooMany": "Vous avez atteint la limite de 12 plans. Les plans archivés comptent aussi : supprimez d’abord un plan.",
     "full": "Un plan peut contenir 60 tâches au maximum.",
     "cancel": "Annuler",
     "backToPlans": "Retour à Mes plans",

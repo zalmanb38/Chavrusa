@@ -28,14 +28,14 @@ function TaskName({ t, locale }: { t: Pick<BuilderTask, "title" | "hebrew" | "de
   if (!t.available) return <span className="text-[#6b4c10]">—</span>;
   return (
     <span className="min-w-0">
-      {t.hebrew && locale === "he" ? <span lang="he" className="font-serif text-[17px] font-bold text-[#0e2445]">{t.hebrew}</span> : <bdi className="font-semibold text-[#1b2430]">{t.title}</bdi>}
-      {t.hebrew && locale !== "he" ? <span lang="he" dir="rtl" className="mx-2 font-serif text-[15px] text-[#55657c]">{t.hebrew}</span> : null}
+      {t.hebrew ? <span lang="he" className="font-serif text-[17px] font-bold text-[#0e2445]">{t.hebrew}</span> : <bdi className="font-semibold text-[#1b2430]">{t.title}</bdi>}
+      {t.hebrew && locale !== "he" ? <span className="sr-only"> {t.title}</span> : null}
       {t.detail ? <span className="block text-[13px] text-[#55657c]">{t.detail}</span> : null}
     </span>
   );
 }
 
-export default function PlanBuilder({ initial, labels, locale, shelf, hasOtherActive }: { initial: BuilderInitial; labels: PlanBuilderLabels; locale: string; shelf: PickOption[]; hasOtherActive: boolean }) {
+export default function PlanBuilder({ initial, labels, locale, shelf, hasOtherActive, israel = false }: { initial: BuilderInitial; labels: PlanBuilderLabels; locale: string; shelf: PickOption[]; hasOtherActive: boolean; israel?: boolean }) {
   const router = useRouter();
   const tp = useTranslations("Plans");
   const [v, setV] = useState(initial);
@@ -125,7 +125,7 @@ export default function PlanBuilder({ initial, labels, locale, shelf, hasOtherAc
   }
 
   const langName = (code: string) => { try { return new Intl.DisplayNames([locale], { type: "language" }).of(code) ?? code; } catch { return code; } };
-  const dates = scheduleDates(isPlanDate(v.startDate) ? v.startDate : "2027-01-03", v.sessionsPerWeek, v.tasks.length);
+  const dates = scheduleDates(isPlanDate(v.startDate) ? v.startDate : "2027-01-03", v.sessionsPerWeek, v.tasks.length, israel);
   const fmtDate = (iso: string) => new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
   const label = "mb-1 block text-[14px] font-semibold text-[#0e2445]";
 
