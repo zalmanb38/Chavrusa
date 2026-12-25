@@ -26,7 +26,9 @@ export default function SuggestedSections({
   viewerTopics,
   connectStatuses,
   photoUrls,
+  showFit = false,
 }: {
+  showFit?: boolean;
   groups: SuggestionGroup[];
   heldBack: number;
   currentUserId: string;
@@ -45,6 +47,7 @@ export default function SuggestedSections({
           viewerTopics={viewerTopics}
           connectStatuses={connectStatuses}
           photoUrls={photoUrls}
+          showFit={showFit}
         />
       ))}
 
@@ -73,7 +76,9 @@ function SuggestedSection({
   viewerTopics,
   connectStatuses,
   photoUrls,
+  showFit,
 }: {
+  showFit: boolean;
   group: SuggestionGroup;
   currentUserId: string;
   viewerTopics: readonly string[];
@@ -190,6 +195,7 @@ function SuggestedSection({
               connectStatuses[suggestion.profile.id]?.retryAfter ?? null
             }
             photoUrl={photoUrls[suggestion.profile.id] ?? null}
+            showFit={showFit}
           />
         ))}
       </ul>

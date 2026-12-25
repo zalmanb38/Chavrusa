@@ -36,6 +36,7 @@ export default function SuggestedCard({
   photoUrl = null,
   className = "",
   viewerTopics,
+  showFit = false,
 }: {
   suggestion: Suggestion;
   /** The section's subject, so the strip can lead with it. */
@@ -49,8 +50,11 @@ export default function SuggestedCard({
   /** Width and snapping, set by the carousel the card sits in. */
   className?: string;
   viewerTopics: readonly string[];
+  /** Show the optional private-learning-fit label (off until its wording is approved). */
+  showFit?: boolean;
 }) {
   const t = useTranslations("Browse");
+  const tSug = useTranslations("Suggested");
   const tNav = useTranslations("Nav");
   const { profile } = suggestion;
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -110,6 +114,11 @@ export default function SuggestedCard({
           <span className="text-[13px] text-muted">
             <ProfileLocation profile={profile} />
           </span>
+          {showFit && suggestion.fit?.[topic as keyof typeof suggestion.fit] && (
+            <span className="mt-1 inline-block w-fit rounded-full bg-[#f4e9cf] px-3 py-0.5 text-[12.5px] font-semibold text-[#7a5713] dark:bg-[#4a3a14] dark:text-[#e8cd8a]">
+              {tSug(suggestion.fit[topic as keyof typeof suggestion.fit] === "strong" ? "fitStrong" : "fitGood")}
+            </span>
+          )}
           {/* No "already has a chavrusa" line here. A suggestion is made
               under one subject, and somebody who still lists that subject
               is by definition looking for somebody to learn it with —

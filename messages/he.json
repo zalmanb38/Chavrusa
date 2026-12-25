@@ -1098,7 +1098,10 @@
     "emptyTitle": "אין עדיין הצעות.",
     "emptyBody": "אף אחד באתר לא לומד עדיין את הנושאים שבפרופיל שלכם. עד אז, עיון בכל הלומדים הוא הדרך המהירה למצוא מישהו.",
     "emptyCta": "לעיין בכולם",
-    "heldBack": "{count, plural, one {עוד אדם אחד חולק איתכם נושאים} two {עוד # אנשים חולקים איתכם נושאים} other {עוד # אנשים חולקים איתכם נושאים}} — הכותרות שלמעלה מקשרות לכולם."
+    "heldBack": "{count, plural, one {עוד אדם אחד חולק איתכם נושאים} two {עוד # אנשים חולקים איתכם נושאים} other {עוד # אנשים חולקים איתכם נושאים}} — הכותרות שלמעלה מקשרות לכולם.",
+    "improveLink": "שפרו את ההצעות",
+    "fitStrong": "התאמה חזקה בלימוד",
+    "fitGood": "סגנון לימוד תואם"
   },
   "EmailChange": {
     "pendingTitle": "אישור האימייל התקבל",
@@ -1455,5 +1458,189 @@
     "readFull": "לקריאת המכתב המלא",
     "shownInOriginal": "המכתב מוצג בשפת המקור, אנגלית.",
     "originalLetter": "המכתב המקורי (באנגלית)"
+  },
+  "Compat": {
+    "title": "סגנון לימוד",
+    "private": "פרטי. משמש רק לשיפור ההצעות שלכם, ואינו מוצג לאיש.",
+    "optional": "רשות. אפשר לדלג על הכול.",
+    "usually": "בדרך כלל אני…",
+    "inChav": "בחברותא הייתי רוצה מישהו…",
+    "matters": "חשוב לי במיוחד",
+    "save": "שמירה",
+    "clear": "מחיקת התשובות",
+    "subjectTitle": "לפי נושא",
+    "subjectHint": "מוצגים רק הנושאים שלכם. השאירו ריק כדי להשתמש בתשובות הכלליות.",
+    "approach": "איך אני לומד/ת את זה",
+    "sources": "מפרשים שאני אוהב",
+    "diff": "שונה בנושא הזה",
+    "same": "דומה לי",
+    "complement": "משלים אותי",
+    "any": "אין העדפה",
+    "flexible": "לפי העניין",
+    "saved": "נשמר",
+    "cleared": "התשובות נמחקו",
+    "error": "השמירה נכשלה. נסו שוב.",
+    "back": "חזרה להצעות",
+    "skills": "כישורים",
+    "tooFast": "המתינו דקה לפני שמירה נוספת.",
+    "dim": {
+      "role": "איך אני משתתף/ת",
+      "pace": "קצב",
+      "depth": "עומק",
+      "atmosphere": "אווירה",
+      "method": "שיטה",
+      "goals": "מטרות",
+      "experience": "ניסיון",
+      "ability": "כישורים"
+    },
+    "opt": {
+      "role": {
+        "read_aloud": "לקרוא בקול",
+        "listen": "להקשיב וללוות",
+        "explain": "להסביר",
+        "ask": "לשאול ולדון",
+        "take_turns": "להתחלף בשווה",
+        "flexible": "לפי העניין"
+      },
+      "pace": {
+        "slow": "איטי ויסודי",
+        "moderate": "בינוני",
+        "fast": "מהיר",
+        "flexible": "לפי החומר"
+      },
+      "depth": {
+        "girsa": "גירסא",
+        "pshat": "פשט",
+        "detailed": "מפורט",
+        "iyun": "עיון",
+        "practical": "הלכה למעשה",
+        "flexible": "לפי הנושא"
+      },
+      "atmosphere": {
+        "focused": "לימוד בלבד",
+        "mostly_learning": "בעיקר לימוד, קצת שיחה",
+        "balanced": "לימוד ושיחה בשווה",
+        "friendship": "לימוד וחברות",
+        "flexible": "לפי העניין"
+      },
+      "method": {
+        "translate": "לקרוא ולתרגם",
+        "discuss": "לדון ולנתח",
+        "qa": "שאלות ותשובות",
+        "structured": "מובנה, עם יעדים",
+        "related": "לחקור מקורות קשורים",
+        "review": "חזרה",
+        "prepare": "הכנה מראש",
+        "scratch": "ללמוד יחד מאפס"
+      },
+      "goals": {
+        "cover": "לסיים כמות חומר",
+        "deeper": "הבנה עמוקה",
+        "retain": "חזרה וזכירה",
+        "consistency": "קביעות בלימוד"
+      },
+      "experience": {}
+    },
+    "want": {
+      "role": {},
+      "pace": {
+        "slower": "איטי ממני",
+        "faster": "מהיר ממני"
+      },
+      "depth": {
+        "deeper": "עמוק ממני",
+        "lighter": "פשוט יותר"
+      },
+      "atmosphere": {},
+      "method": {},
+      "goals": {},
+      "experience": {
+        "similar": "ברמה דומה",
+        "more": "מנוסה ממני",
+        "less": "פחות מנוסה"
+      }
+    },
+    "skill": {
+      "text": "קריאת הטקסט",
+      "language": "עברית, ארמית, יידיש",
+      "iyun": "עיון",
+      "retain": "חזרה וזכירה"
+    },
+    "wantsLabel": "הייתי רוצה מישהו…",
+    "improve": "אני רוצה להשתפר ב…",
+    "offer": "אני יכול/ה לעזור ב…",
+    "approachName": {
+      "daf_yomi": "דף יומי",
+      "amud_yomi": "עמוד יומי",
+      "girsa": "גירסא",
+      "pshat": "פשט",
+      "iyun": "עיון",
+      "halacha_lemaaseh": "הלכה למעשה",
+      "review": "חזרה",
+      "basic": "הסבר בסיסי",
+      "biurim": "ביאורים מעמיקים",
+      "compare": "השוואת מאמרים קשורים",
+      "original_sources": "מקורות מקוריים",
+      "avodah": "עבודה מעשית",
+      "related_maamarim": "שיחות ומאמרים קשורים",
+      "one_perek": "פרק אחד ביום",
+      "three_perakim": "שלושה פרקים ביום",
+      "practical": "הלכה למעשה",
+      "underlying_sources": "המקורות",
+      "flexible": "לפי העניין",
+      "depth_girsa": "גירסא"
+    },
+    "sourceName": {
+      "main_only": "הטקסט בלבד",
+      "rashi": "רש״י",
+      "tosfos": "תוספות",
+      "rif": "ריף",
+      "rosh": "רא״ש",
+      "ramban": "רמב״ן",
+      "rashba": "רשב״א",
+      "ritva": "ריטב״א",
+      "ran": "ר״ן",
+      "meiri": "מאירי",
+      "maharsha": "מהרש״א",
+      "maharam": "מהר״ם",
+      "pnei_yehoshua": "פני יהושע",
+      "tzlach": "צל״ח",
+      "rae": "רבי עקיבא איגר",
+      "other_rishonim": "ראשונים אחרים",
+      "other_acharonim": "אחרונים אחרים",
+      "halachic_sources": "מקורות הלכתיים",
+      "other_meforshim": "מפרשים אחרים",
+      "ibn_ezra": "אבן עזרא",
+      "rashbam": "רשב״ם",
+      "sforno": "ספורנו",
+      "ohr_hachaim": "אור החיים",
+      "kli_yakar": "כלי יקר",
+      "onkelos": "תרגום אונקלוס",
+      "midrash": "מדרש",
+      "chassidic": "ביאורי חסידות",
+      "bartenura": "ברטנורא",
+      "rambam_mishnah": "פירוש הרמב״ם",
+      "tosfos_yom_tov": "תוספות יום טוב",
+      "tiferes_yisrael": "תפארת ישראל",
+      "kesef_mishneh": "כסף משנה",
+      "maggid_mishneh": "מגיד משנה",
+      "lechem_mishneh": "לחם משנה",
+      "mishneh_lamelech": "משנה למלך",
+      "raavad": "הראב״ד",
+      "beis_yosef": "בית יוסף",
+      "magen_avraham": "מגן אברהם",
+      "taz": "ט״ז",
+      "shach": "ש״ך",
+      "mishnah_berurah": "משנה ברורה",
+      "shulchan_aruch_harav": "שולחן ערוך הרב"
+    },
+    "section": {
+      "gemara": "גמרא",
+      "chumash": "חומש ותנ״ך",
+      "mishnah": "משניות",
+      "chassidus": "תניא וחסידות",
+      "rambam": "רמב״ם",
+      "halacha": "הלכה ושולחן ערוך"
+    }
   }
 }

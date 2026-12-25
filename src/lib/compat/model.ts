@@ -112,7 +112,8 @@ function direction(a: Side, b: Side, subject: string): Item[] {
   if (A.improve?.length && B.offer?.length) push("ability", hit(A.improve, B.offer) ? 1 : 0, 1);
   // Subject extras are similarity-only and always weight 1, so they can lift a pair but never create tension.
   const as = A.subjects[subject], bs = B.subjects[subject];
-  const sa = (as?.sources ?? []), sb = (bs?.sources ?? []);
+  const named = (xs: string[] | undefined) => (xs ?? []).filter((x) => !x.startsWith("other")); // "other ..." names nothing, so never a match
+  const sa = named(as?.sources), sb = named(bs?.sources);
   if (sa.length && sb.length) push("sources", hit(sa, sb) ? 1 : 0.25, 1);
   const pa = real(as?.approach), pb = real(bs?.approach);
   if (pa.length && pb.length) push("approach", hit(pa, pb) ? 1 : 0.25, 1);

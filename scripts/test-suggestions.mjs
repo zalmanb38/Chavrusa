@@ -27,7 +27,11 @@ const filters = loadSource("lib/browse-filters.ts", {
   "@/lib/city-coords": cityCoords,
 });
 const locations = loadSource("lib/locations.ts", {});
+const compatModel = loadSource("lib/compat/model.ts", {});
+const compatOptions = loadSource("lib/compat/options.ts", {});
 const { buildSuggestions, PER_TOPIC, TOTAL_ROWS } = loadSource("lib/suggestions.ts", {
+  "@/lib/compat/model": compatModel,
+  "@/lib/compat/options": compatOptions,
   "@/lib/profile-options": options,
   "@/lib/locations": locations,
   "@/lib/browse-filters": filters,
@@ -190,4 +194,33 @@ test("locality: confirmed same city is still a positive control", () => {
   assert.equal(placeOf(
     inPerson({ country: "IL", city: "Jerusalem" }),
     inPerson({ country: "IL", city: "Jerusalem" })).shared, true);
+});
+
+// ── private learning compatibility (ranking only; never exclusion; no data = today's order)
+const A = (general, extra = {}) => ({ v: 1, general, subjects: {}, ...extra });
+const reading = A({ role: { own: ["read_aloud"], want: "complement" }, pace: { own: ["slow"], want: "same" } });
+const listening = A({ role: { own: ["listen"], want: "complement" }, pace: { own: ["slow"], want: "same" } });
+const clashing = A({ pace: { own: ["fast"], want: "same", important: true } });
+
+test("compat data lifts a complementary pair and lowers a clash, within the same subject", () => {
+  const v = person({ id: "v" });
+  const clash = person({ id: "a-clash", name: "Aaa" });
+  const plain = person({ id: "b-plain", name: "Bbb" });
+  const fit = person({ id: "c-fit", name: "Ccc" });
+  const side = (answers) => ({ answers, level: "intermediate" });
+  const input = { viewer: side(reading), byId: new Map([["a-clash", side(clashing)], ["c-fit", side(listening)]]) };
+  const none = buildSuggestions(v, [clash, plain, fit]);
+  same(ids(none, "gemara"), ["a-clash", "b-plain", "c-fit"]); // today's order: by name
+  const withCompat = buildSuggestions(v, [clash, plain, fit], input);
+  same(ids(withCompat, "gemara"), ["c-fit", "b-plain", "a-clash"]);
+  assert.equal(withCompat.groups[0].suggestions[0].fit.gemara, "strong");
+  assert.equal(withCompat.shown, 3); // nobody excluded
+});
+test("compat never carries more than a positive tier onto a suggestion", () => {
+  const v = person({ id: "v" });
+  const c = person({ id: "c" });
+  const side = (answers) => ({ answers, level: null });
+  const r = buildSuggestions(v, [c], { viewer: side(reading), byId: new Map([["c", side(clashing)]]) });
+  assert.equal(r.groups[0].suggestions[0].fit, undefined); // tension is ranking-only and invisible
+  assert.ok(!JSON.stringify(r).includes("read_aloud"));
 });

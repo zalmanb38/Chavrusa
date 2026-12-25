@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { learningApi, noStore, rpcFailure } from "@/lib/learning-center/server";
+import { isMissingStorage, learningApi, noStore, rpcFailure } from "@/lib/learning-center/server";
 
 /**
  * Delete everything the Learning Center holds for this member. Nothing else is touched.
@@ -11,5 +11,8 @@ export async function DELETE(request: Request) {
   if (!ctx.ok) return ctx.response;
   const { error } = await ctx.supabase.rpc("learning_delete_all");
   if (error) return rpcFailure("delete all", error);
+  // Also the member's private learning-style answers (migration 0090), by their own row-level delete. Absent table: nothing to delete.
+  const compat = await ctx.supabase.from("learning_compat").delete().eq("member_id", ctx.user.id);
+  if (compat.error && !isMissingStorage(compat.error)) return rpcFailure("delete learning style", compat.error);
   return NextResponse.json({ ok: true }, { headers: noStore });
 }

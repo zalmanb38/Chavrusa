@@ -21,6 +21,14 @@ import {
 } from "@/lib/profile-options";
 import { coordsOf, distanceKm, visibleAgeRange } from "@/lib/browse-filters";
 import { hasRegions } from "@/lib/locations";
+import { BONUS, tierFor, type Side, type Tier } from "@/lib/compat/model";
+import { sectionOf } from "@/lib/compat/options";
+
+/**
+ * Private learning compatibility, already loaded on the server. Answers never leave this module: only the positive tiers
+ * ("strong", "good") are copied onto a suggestion, per subject, and nothing else about the answers is kept.
+ */
+export interface CompatInput { viewer: Side; byId: ReadonlyMap<string, Side> }
 
 /** The viewer's own row. Same columns Browse already selects. */
 export type Viewer = Pick<
@@ -95,6 +103,8 @@ export interface Suggestion {
   cells: FitCell[];
   /** Every subject the two share, viewer's order. */
   sharedTopics: TopicKey[];
+  /** Positive private-compatibility tier per shared subject. Ranking uses every tier; only these two are ever carried to the page. */
+  fit?: Partial<Record<TopicKey, "strong" | "good">>;
 }
 
 /** One subject's section on the page. */
@@ -407,6 +417,7 @@ function scorePair(
 export function buildSuggestions(
   viewer: Viewer,
   candidates: Profile[],
+  compat?: CompatInput,
 ): SuggestionResult {
   // A subject ticked twice would otherwise make two headings and score
   // the same overlap twice.
@@ -472,6 +483,19 @@ export function buildSuggestions(
   // in any order the person chose, so "the first shared subject" is very
   // nearly always the same subject for everyone, and the other sections
   // were left empty while the first one held the entire site.
+  // Learning compatibility only reorders within a subject, by a bounded nudge (see BONUS). Without compat data nothing below runs.
+  const tierOf = new Map<string, Tier>();
+  if (compat) {
+    for (const suggestion of scored) {
+      const other = compat.byId.get(suggestion.profile.id);
+      if (!other) continue;
+      for (const topic of suggestion.sharedTopics) {
+        const tier = tierFor(compat.viewer, other, sectionOf(topic));
+        tierOf.set(`${suggestion.profile.id}|${topic}`, tier);
+        if (tier === "strong" || tier === "good") suggestion.fit = { ...suggestion.fit, [topic]: tier };
+      }
+    }
+  }
   const byTopic = new Map<TopicKey, Suggestion[]>();
   for (const suggestion of scored) {
     for (const topic of suggestion.sharedTopics) {
@@ -488,6 +512,10 @@ export function buildSuggestions(
   for (const topic of viewerTopics) {
     const list = byTopic.get(topic) ?? [];
     if (list.length === 0) continue;
+    if (compat) {
+      const key = (x: Suggestion) => x.score / x.possible + BONUS[tierOf.get(`${x.profile.id}|${topic}`) ?? "neutral"];
+      list.sort((a, b) => key(b) - key(a)); // stable: ties keep the existing order
+    }
 
     const room = Math.max(0, TOTAL_ROWS - rows);
     const take = list.slice(0, Math.min(PER_TOPIC, room));
