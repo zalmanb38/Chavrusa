@@ -939,3 +939,10 @@ header.royal-header {
     font-size: 1rem;
   }
 }
+
+/* The endorsement's own band: warm ivory beside the navy and gold. */
+.endorse-band { background: #fbf5e6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .endorse-band { background: #211e17; }
+}
+:root[data-theme="dark"] .endorse-band { background: #211e17; }

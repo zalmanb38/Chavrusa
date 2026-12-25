@@ -265,13 +265,13 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* ── Frequently asked questions ───────────────────────────────── */}
-      <HomeFaq />
-
-      {/* ── Words of Encouragement (renders nothing without a published entry) */}
+      {/* Endorsement: its own band, above the questions. Renders nothing without a published entry. */}
       {featured && (
         <EndorsementHome item={localize(featured, locale)} />
       )}
+
+      {/* ── Frequently asked questions ───────────────────────────────── */}
+      <HomeFaq />
 
       {/* ── Closing CTA: the one full-bleed colour band on the page ──── */}
       <section className="royal-band royal-lattice border-t-2 border-brass bg-[#0e2445] text-ivory">
