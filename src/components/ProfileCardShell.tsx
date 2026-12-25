@@ -40,7 +40,7 @@ export default function ProfileCardShell({
 }) {
   return (
     <li
-      className={`royal-card flex flex-col gap-3.5 px-5 py-5 transition-shadow hover:shadow-[0_10px_26px_-12px_rgba(14,36,69,0.32)] ${className}`}
+      className={`royal-card flex min-w-0 flex-col gap-2.5 px-4 py-3.5 transition-shadow hover:shadow-[0_10px_26px_-12px_rgba(14,36,69,0.32)] ${className}`}
     >
       <div className="flex items-center gap-3.5">
         {photo}
@@ -56,7 +56,7 @@ export default function ProfileCardShell({
       {/* Connect is the one filled action on the row — the primary way
           forward; everything else here is a quieter, secondary way to
           learn more or to act on the row without leaving the list. */}
-      <div className="mt-auto flex items-center gap-3 border-t border-border pt-3">
+      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border pt-2.5">
         {connect}
 
         <button

@@ -15,7 +15,7 @@ import MapErrorBoundary from "@/components/MapErrorBoundary";
 const BrowseMap = dynamic(() => import("@/components/BrowseMap"), {
   ssr: false,
   loading: () => (
-    <div className="h-[min(65vh,520px)] animate-pulse rounded-2xl border border-border bg-surface" />
+    <div className="h-[min(55vh,440px)] animate-pulse rounded-2xl border border-border bg-surface" />
   ),
 });
 
@@ -132,7 +132,7 @@ export default function BrowseMapView({
               {t("clearSelection")}
             </button>
           </div>
-          <ul className="flex flex-col gap-4">
+          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {selectedProfiles.map((profile) => (
               <BrowseCard
                 key={profile.id}

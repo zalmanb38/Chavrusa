@@ -36,7 +36,7 @@ export default function SuggestedSections({
   photoUrls: Record<string, string>;
 }) {
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-5">
       {groups.map((group) => (
         <SuggestedSection
           key={group.topic}
@@ -172,12 +172,12 @@ function SuggestedSection({
       <ul
         ref={trackRef}
         onScroll={measure}
-        className="-mx-1 flex snap-x snap-mandatory gap-x-5 overflow-x-auto px-1 py-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-1 flex snap-x snap-mandatory gap-x-4 overflow-x-auto px-1 py-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {group.suggestions.map((suggestion, index) => (
           <SuggestedCard
             key={suggestion.profile.id}
-            className="w-full shrink-0 snap-start lg:w-[calc((100%-1.25rem)/2)] xl:w-[calc((100%-2.5rem)/3)]"
+            className="w-full shrink-0 snap-start md:w-[calc((100%-1rem)/2)] xl:w-[calc((100%-2rem)/3)]"
             suggestion={suggestion}
             topic={group.topic}
             currentUserId={currentUserId}

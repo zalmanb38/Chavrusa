@@ -95,7 +95,7 @@ export default function BrowseMap({
     // Leaflet positions its controls and panes with left/right offsets that
     // a Hebrew page's RTL direction would mirror. The map is a geographic
     // surface, not text, so it stays LTR under every locale.
-    <div dir="ltr" className="overflow-hidden rounded-2xl border border-border">
+    <div dir="ltr" className="relative isolate z-0 overflow-hidden rounded-2xl border border-border">
       <MapContainer
         ref={mapRef}
         center={[35, -40]}
@@ -103,7 +103,7 @@ export default function BrowseMap({
         minZoom={2}
         scrollWheelZoom={false}
         worldCopyJump
-        style={{ height: "min(65vh, 520px)", width: "100%" }}
+        style={{ height: "min(55vh, 440px)", width: "100%" }}
       >
         <TileLayer key={tiles.url} url={tiles.url} attribution={tiles.attribution} />
         <FitToClusters clusters={clusters} city={city} revision={revision} />

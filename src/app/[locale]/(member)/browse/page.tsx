@@ -575,7 +575,7 @@ export default async function BrowsePage({
             steps. The subject headings link into Browse for anyone who
             wants the controls back. */}
         {!suggestedView && (
-<form className="royal-card flex flex-col gap-3 px-5 py-4">
+<form className="royal-card flex flex-col gap-2 px-4 py-3">
           {editionPath && <input type="hidden" name="edition" value={filters.edition} />}
           {editionPath && filters.editionTopic && <input type="hidden" name="editionTopic" value={filters.editionTopic} />}
           {/*
@@ -793,7 +793,7 @@ export default async function BrowsePage({
         </form>
         )}
 
-        <section className="flex flex-col gap-5 border-t border-border pt-6">
+        <section className="flex flex-col gap-4 pt-4">
           {suggestedView ? (
             viewerTopics.length === 0 ? (
               // Nothing to suggest from. One sentence on what happened,
@@ -930,10 +930,9 @@ export default async function BrowsePage({
           ) : (
             <>
               {profiles.length > 0 && (
-                /* Two columns from xl. A row that fills the width of a
-                   desktop holds one person's name and then 700px of
-                   paper; two of them hold two people. */
-                <ul className="grid gap-5 xl:grid-cols-2">
+                /* One column on a phone, two on a tablet, three on a desktop: a
+                   card holds a name and a few tags, not a full row. */
+                <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {profiles.map((profile) => (
                     <BrowseCard
                       key={profile.id}
