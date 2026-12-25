@@ -4,6 +4,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import ShareButton from "@/components/ShareButton";
 import HomeFaq from "@/components/HomeFaq";
+import EndorsementHome from "@/components/EndorsementHome";
+import { getFeaturedEndorsement, localize } from "@/lib/endorsements/registry";
 import LaunchStatsCard from "@/components/LaunchStatsCard";
 import { topicNameEn, topicNameHe } from "@/lib/topic-names";
 import { metaFor } from "@/lib/page-metadata";
@@ -54,6 +56,7 @@ export default async function HomePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const featured = getFeaturedEndorsement();
   setRequestLocale(locale);
 
   const t = await getTranslations("Home");
@@ -264,6 +267,11 @@ export default async function HomePage({
 
       {/* ── Frequently asked questions ───────────────────────────────── */}
       <HomeFaq />
+
+      {/* ── Words of Encouragement (renders nothing without a published entry) */}
+      {featured && (
+        <EndorsementHome item={localize(featured, locale)} />
+      )}
 
       {/* ── Closing CTA: the one full-bleed colour band on the page ──── */}
       <section className="royal-band royal-lattice border-t-2 border-brass bg-[#0e2445] text-ivory">

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
  */
 export async function metaFor(
   locale: string,
-  key: "home" | "about" | "browse" | "contact" | "signup" | "privacy" | "terms" | "safety",
+  key: "home" | "about" | "browse" | "contact" | "signup" | "privacy" | "terms" | "safety" | "endorsements",
   path: string,
   options: { noindex?: boolean } = {},
 ): Promise<Metadata> {

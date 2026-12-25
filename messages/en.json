@@ -54,7 +54,9 @@
     "termsTitle": "Terms of Service",
     "termsDescription": "The terms that apply when you use Chavrusa Link.",
     "safetyTitle": "Safety Guidelines for Chavrusa Learning",
-    "safetyDescription": "Practical guidance for learning together safely: get acquainted first, protect your privacy and arrange your first meeting in a public place."
+    "safetyDescription": "Practical guidance for learning together safely: get acquainted first, protect your privacy and arrange your first meeting in a public place.",
+    "endorsementsTitle": "Endorsements",
+    "endorsementsDescription": "Letters of support for Chavrusa Link from Torah leaders."
   },
   "Nav": {
     "skipToContent": "Skip to main content",
@@ -400,7 +402,6 @@
     "filterKeyword": "Keyword",
     "filterKeywordPlaceholder": "Search by Sefer or keyword",
     "showFilters": "Filters",
-
     "moreFilters": "More filters",
     "fewerFilters": "Fewer filters",
     "applyFilters": "Apply filters",
@@ -1447,5 +1448,11 @@
     "backToPlans": "Back to My Plans",
     "metaDescription": "Your private learning plans.",
     "loadFailed": "Your plans could not be loaded. Please try again."
+  },
+  "Endorsements": {
+    "heading": "Endorsements",
+    "readFull": "Read the full letter",
+    "shownInOriginal": "This letter is presented in its original English.",
+    "originalLetter": "Original letter (English)"
   }
 }
