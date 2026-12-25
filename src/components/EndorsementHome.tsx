@@ -32,9 +32,9 @@ export default async function EndorsementHome({
   return (
       <section
         aria-labelledby="endorse-h"
-        className="mx-auto w-full max-w-[1240px] px-6 pb-12 sm:px-14"
+        className="endorse-band mb-10 w-full border-y border-brass/40 px-6 py-10 sm:px-14"
       >
-        <div className="flex flex-col items-center gap-3 pt-6 text-center">
+        <div className="flex flex-col items-center gap-3 text-center">
           <h2 id="endorse-h" className="text-[28px] font-semibold text-[var(--heading)]">
             {t("heading")}
           </h2>
@@ -49,7 +49,7 @@ export default async function EndorsementHome({
             </p>
           </blockquote>
           <figcaption dir={quoteDir} className="text-[15px] tracking-wide text-brass-deep">
-            <span className="block font-semibold">{entry.name}</span>
+            <span className="block text-[19px] font-bold">{entry.name}</span>
             {entry.title && <span className="block text-[14px] text-muted">{entry.title}</span>}
           </figcaption>
           {readFull}
